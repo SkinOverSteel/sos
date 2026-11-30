@@ -90,8 +90,9 @@ export default function AppointmentSheetPage() {
         one page and hand it over.
       </p>
       <p className="sos-note" style={{ maxWidth: "62ch" }}>
-        Nothing you type here is saved or sent. It stays in this tab until you
-        print it or close it. The reasoning behind each section is in{" "}
+        Nothing you type here is sent, and nothing is saved unless you choose
+        “Save to Prep Packet”, which keeps it in this browser only. Otherwise it
+        stays in this tab until you print it or close it. The reasoning behind each section is in{" "}
         <Link href="/learn/urologist-visit">the urologist visit, on your terms</Link>.
       </p>
 

@@ -2300,6 +2300,94 @@ a.sos-card:hover {
   .sos-sheet__out > div { grid-template-columns: 1fr; gap: 4px; }
 }
 
+/* ---- Clinician Prep Packet (/prep-packet) and calculator scenario presets ----
+   Colours from tokens only. The clear-data control is prominent by placement
+   and weight, not by the emergency red, which stays reserved for medical
+   safety signals. */
+.sos-packet__bar,
+.sos-packet__danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: 1px solid var(--sos-line);
+  border-radius: var(--sos-radius-md);
+  background: var(--sos-e1);
+}
+.sos-packet__danger { border: 2px solid var(--sos-text-hi); background: var(--sos-e2); }
+.sos-packet__danger-title {
+  font-family: var(--sos-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sos-text-hi);
+  margin: 0 0 4px;
+}
+.sos-packet__btn-danger {
+  border: 2px solid var(--sos-text-hi);
+  color: var(--sos-text-hi);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sos-packet__btn-danger:hover { background: var(--sos-text-hi); color: var(--sos-e0); }
+.sos-packet__privacy { display: flex; gap: 10px; align-items: baseline; margin: 0; font-size: 14.5px; color: var(--sos-text-md); }
+.sos-packet__dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--sos-grade-established); }
+.sos-packet__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.sos-packet__section { margin-bottom: 18px; }
+.sos-packet__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.sos-packet__link { font-family: var(--sos-mono); font-size: 12.5px; color: var(--sos-copper); }
+.sos-packet__grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: end; }
+.sos-packet__value { margin: 0; font-family: var(--sos-mono); font-size: 14px; color: var(--sos-text-hi); }
+.sos-packet__prompts { margin: 12px 0 0; padding-left: 18px; list-style: disc; display: grid; gap: 10px; color: var(--sos-text-md); }
+.sos-packet__qs { margin: 14px 0; padding-left: 22px; list-style: decimal; display: grid; gap: 12px; }
+.sos-packet__qtools { display: flex; gap: 8px; margin-top: 6px; }
+.sos-packet__mini {
+  font-family: var(--sos-mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--sos-line);
+  border-radius: var(--sos-radius-sm);
+  color: var(--sos-text-md);
+  background: transparent;
+  cursor: pointer;
+}
+.sos-packet__mini:hover:not(:disabled) { border-color: var(--sos-copper); color: var(--sos-copper); }
+.sos-packet__mini:disabled { opacity: 0.4; cursor: not-allowed; }
+.sos-packet__add { display: flex; flex-wrap: wrap; gap: 10px; }
+.sos-packet__add .sos-field { flex: 1 1 240px; }
+/* The print summary is a read-only render; on screen the editable brief is the UI. */
+.sos-packet__print { display: none; }
+
+.sos-scenario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  border: 1px dashed var(--sos-line);
+  border-left: 3px solid var(--sos-copper);
+  border-radius: var(--sos-radius-md);
+  background: var(--sos-e1);
+}
+.sos-scenario__kicker { margin: 0 0 4px; font-family: var(--sos-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sos-text-lo); }
+.sos-scenario__label { margin: 0; font-weight: 600; color: var(--sos-text-hi); }
+.sos-scenario__teaches { margin: 4px 0 0; font-size: 14.5px; color: var(--sos-text-md); }
+
+@media print {
+  .no-print { display: none !important; }
+  .sos-packet__print { display: block; }
+  /* one page: tighten the summary rows */
+  .sos-packet__print .sos-sheet__out > div { padding: 5px 0; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; font-size: 11pt; }
+  .sos-packet__print .sos-sheet__out li { break-inside: avoid; }
+}
+
 /* the Log's testosterone checkpoints: one dated window per row */
 .sos-checkpoints { list-style: none; margin: 0 0 var(--sos-space-3); padding: 0; }
 .sos-checkpoints li {

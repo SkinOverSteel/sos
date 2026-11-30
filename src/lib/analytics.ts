@@ -1,4 +1,5 @@
 import { track } from "@vercel/analytics";
+import { isKnownScenarioId } from "@/lib/scenarios";
 
 export type SafeAnalyticsEvent =
   | "tool_launched"
@@ -39,6 +40,8 @@ export function sanitizeAnalyticsProps(
   const clean: SafeAnalyticsProps = {};
   for (const [key, val] of Object.entries(raw)) {
     if (!ALLOWED_PROP_KEYS.has(key)) continue;
+    // A scenario is only ever an editorial preset id, never free text from a URL.
+    if (key === "scenario" && !isKnownScenarioId(val)) continue;
     if (typeof val === "string" || typeof val === "boolean") {
       clean[key] = val;
     }

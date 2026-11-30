@@ -28,6 +28,8 @@ const PAGES = [
   "/learn/testosterone-test-cost",
   "/tools/erectile-function-score",
   "/tools/appointment-sheet",
+  "/tools/treatment-cost?scenario=ed-bundled-clinic",
+  "/prep-packet",
 ];
 
 type AxeResult = { violations: { id: string; impact: string; help: string; nodes: { target: string[]; failureSummary?: string }[] }[] };

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { trackSafeEvent } from "@/lib/analytics";
-import { parseScenarioPreset } from "@/lib/scenarios";
+import { ScenarioBanner, useScenarioPreset } from "@/components/ScenarioBanner";
 import { PrepPacketBanner } from "@/components/PrepPacketBanner";
 import { updatePacket } from "@/lib/prep-packet";
 
@@ -94,30 +94,34 @@ function ExportRow({ k, v }: { k: string; v: string }) {
   );
 }
 
-function getInitialFreeTPreset() {
-  if (typeof window === "undefined") return null;
-  const params = new URLSearchParams(window.location.search);
-  const preset = parseScenarioPreset(params.get("scenario"));
-  return preset && preset.kind === "free-t" ? preset : null;
-}
-
 export function FreeTestosteroneCalc() {
-  const [initialPreset] = useState(getInitialFreeTPreset);
-  const [totalT, setTotalT] = useState(() => initialPreset?.totalT ?? "");
-  const [tUnit, setTUnit] = useState<TUnit>(() => initialPreset?.tUnit ?? "ng/dL");
-  const [shbg, setShbg] = useState(() => initialPreset?.shbg ?? "");
-  const [albumin, setAlbumin] = useState(() => initialPreset?.albumin ?? "");
+  const [totalT, setTotalT] = useState("");
+  const [tUnit, setTUnit] = useState<TUnit>("ng/dL");
+  const [shbg, setShbg] = useState("");
+  const [albumin, setAlbumin] = useState("");
   const [aUnit, setAUnit] = useState<AUnit>("g/dL");
-  const [shown, setShown] = useState(() => Boolean(initialPreset));
+  const [shown, setShown] = useState(false);
+  // True only after the member presses Calculate: a preset is shown but never saved.
+  const [saved, setSaved] = useState(false);
   const [stamp, setStamp] = useState("");
   const resultRef = useRef<HTMLDivElement>(null);
+
+  const scenario = useScenarioPreset("free-t", (p) => {
+    setTotalT(p.totalT);
+    setTUnit(p.tUnit);
+    setShbg(p.shbg);
+    setAlbumin(p.albumin);
+    setAUnit("g/dL");
+    setShown(true);
+    setSaved(false);
+  });
 
   useEffect(() => {
     trackSafeEvent("tool_launched", {
       tool: "free-testosterone",
-      ...(initialPreset ? { scenario: initialPreset.id } : {}),
+      ...(scenario.active ? { scenario: scenario.active.id } : {}),
     });
-  }, [initialPreset]);
+  }, [scenario.active]);
 
   const tt = parseFloat(totalT);
   const sh = parseFloat(shbg);
@@ -152,22 +156,20 @@ export function FreeTestosteroneCalc() {
       },
     }));
     setShown(true);
+    setSaved(true);
     trackSafeEvent("calculator_calculated", { tool: "free-testosterone" });
-    setStamp(
-      new Date().toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      }),
-    );
     setStamp(dateStr);
     requestAnimationFrame(() => resultRef.current?.focus());
   }
   function clear() {
     setTotalT("");
+    setTUnit("ng/dL");
     setShbg("");
     setAlbumin("");
+    setAUnit("g/dL");
     setShown(false);
+    setSaved(false);
+    scenario.dismiss();
   }
 
   return (
@@ -179,6 +181,8 @@ export function FreeTestosteroneCalc() {
         <strong style={{ color: "var(--sos-text-md)" }}>albumin</strong>. Everything runs in
         your browser; nothing you enter is saved or sent.
       </p>
+
+      <ScenarioBanner preset={scenario.active} onReset={clear} />
 
       <form
         onSubmit={(e) => {
@@ -280,7 +284,8 @@ export function FreeTestosteroneCalc() {
         <p className="sos-note">
           Calculating saves the lab values, estimates, and date in this
           browser’s <a href="/prep-packet">Clinician Prep Packet</a>. You can clear
-          the saved values there.
+          the saved values there. An example scenario is not saved unless you
+          press Calculate.
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
           <button
@@ -379,7 +384,7 @@ export function FreeTestosteroneCalc() {
           </div>
 
           <PrepPacketBanner
-            visible={shown && Boolean(result)}
+            visible={saved && shown && Boolean(result)}
             label="Lab snapshot added to your Clinician Prep Packet"
           />
 

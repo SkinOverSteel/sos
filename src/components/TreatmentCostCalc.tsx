@@ -5,7 +5,9 @@ import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { trackSafeEvent } from "@/lib/analytics";
-import { parseScenarioPreset } from "@/lib/scenarios";
+import { ScenarioBanner, useScenarioPreset } from "@/components/ScenarioBanner";
+import { updatePacket } from "@/lib/prep-packet";
+import { PrepPacketBanner } from "@/components/PrepPacketBanner";
 
 /**
  * ED / TRT treatment-cost estimator. Adds up the real stack (labs, consult,
@@ -189,16 +191,8 @@ const num = (s: string, d = 0) => {
   return Number.isFinite(v) && v >= 0 ? v : d;
 };
 
-function getInitialCostPreset() {
-  if (typeof window === "undefined") return null;
-  const params = new URLSearchParams(window.location.search);
-  const preset = parseScenarioPreset(params.get("scenario"));
-  return preset && preset.kind === "cost" ? preset : null;
-}
-
 export function TreatmentCostCalc() {
-  const [initialPreset] = useState(getInitialCostPreset);
-  const [track, setTrack] = useState<Track>(() => initialPreset?.track ?? "ed");
+  const [track, setTrack] = useState<Track>("ed");
 
   // Shared: labs + consult
   const [labCost, setLabCost] = useState("150");
@@ -210,9 +204,7 @@ export function TreatmentCostCalc() {
 
   // ED
   const [drug, setDrug] = useState<EdDrug>("sildenafil");
-  const [edChannel, setEdChannel] = useState<EdChannel>(
-    () => initialPreset?.edChannel ?? "coupon"
-  );
+  const [edChannel, setEdChannel] = useState<EdChannel>("coupon");
   const [dosesPerMonth, setDosesPerMonth] = useState("8");
   const [tabOverride, setTabOverride] = useState("");
 
@@ -220,12 +212,6 @@ export function TreatmentCostCalc() {
   const [weeklyMg, setWeeklyMg] = useState("120");
   const [trtChannel, setTrtChannel] = useState<TrtChannel>("compounding");
 
-  useEffect(() => {
-    trackSafeEvent("tool_launched", {
-      tool: "treatment-cost",
-      ...(initialPreset ? { scenario: initialPreset.id } : {}),
-    });
-  }, [initialPreset]);
   const [vialRetail, setVialRetail] = useState(String(TRT_VIAL_RETAIL));
   const [compDiscount, setCompDiscount] = useState(String(COMPOUNDING_DISCOUNT_DEFAULT));
   const [clinicMonthly, setClinicMonthly] = useState(String(CLINIC_BUNDLE_MONTHLY));
@@ -238,6 +224,42 @@ export function TreatmentCostCalc() {
 
   const [shown, setShown] = useState(false);
   const [stamp, setStamp] = useState("");
+  const [savedToPacket, setSavedToPacket] = useState(false);
+
+  /** Every input back to the tool's documented defaults. */
+  function resetInputs() {
+    setTrack("ed");
+    setLabCost("150"); setLabsPerYear("2");
+    setConsult("selfpay"); setConsultCost("200"); setConsultsPerYear("2"); setTelemedMonthly("30");
+    setDrug("sildenafil"); setEdChannel("coupon"); setDosesPerMonth("8"); setTabOverride("");
+    setWeeklyMg("120"); setTrtChannel("compounding");
+    setVialRetail(String(TRT_VIAL_RETAIL)); setCompDiscount(String(COMPOUNDING_DISCOUNT_DEFAULT));
+    setClinicMonthly(String(CLINIC_BUNDLE_MONTHLY));
+    setHcg(false); setHcgMonthly("120"); setAi(false); setAiMonthly("12");
+    setSupplies(true); setSuppliesMonthly("10");
+    setShown(false); setSavedToPacket(false);
+  }
+
+  const scenario = useScenarioPreset("cost", (p) => {
+    setTrack(p.track);
+    if (p.drug) setDrug(p.drug);
+    if (p.edChannel) setEdChannel(p.edChannel);
+    if (p.dosesPerMonth) setDosesPerMonth(p.dosesPerMonth);
+    if (p.consult) setConsult(p.consult);
+    if (p.trtChannel) setTrtChannel(p.trtChannel);
+  });
+
+  useEffect(() => {
+    trackSafeEvent("tool_launched", {
+      tool: "treatment-cost",
+      ...(scenario.active ? { scenario: scenario.active.id } : {}),
+    });
+  }, [scenario.active]);
+
+  function resetAll() {
+    resetInputs();
+    scenario.dismiss();
+  }
   const resultRef = useRef<HTMLDivElement>(null);
 
   const calc = useMemo(() => {
@@ -293,6 +315,7 @@ export function TreatmentCostCalc() {
 
   function estimate() {
     setShown(true);
+    setSavedToPacket(false);
     setStamp(new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }));
     requestAnimationFrame(() => resultRef.current?.focus());
   }
@@ -315,8 +338,11 @@ export function TreatmentCostCalc() {
         Every number below is a starting point you can overwrite with your own quote.
         Defaults come from public 2026 U.S. cash-price listings and the ranges in{" "}
         <Link href="/learn/what-it-costs">what it costs</Link>. Everything runs in your
-        browser; nothing you enter is saved or sent.
+        browser; nothing you enter is sent, and nothing is saved unless you press
+        “Save to Prep Packet” after an estimate.
       </p>
+
+      <ScenarioBanner preset={scenario.active} onReset={resetAll} />
 
       <form
         onSubmit={(e) => {
@@ -543,6 +569,33 @@ export function TreatmentCostCalc() {
                 ))}
               </tbody>
             </table>
+
+            <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center", margin: "0 0 18px" }}>
+              <button
+                type="button"
+                className="sos-btn sos-btn--ghost"
+                onClick={() => {
+                  const date = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+                  updatePacket((prev) => ({
+                    ...prev,
+                    costEstimate: {
+                      mode: track === "ed" ? `ED · ${ED_DRUG_LABEL[drug]}` : "Testosterone therapy",
+                      channel: track === "ed" ? ED_CHANNEL_LABEL[edChannel] : TRT_CHANNEL_LABEL[trtChannel],
+                      annualTotal: Math.round(calc.total),
+                      monthlyTotal: Math.round(calc.total / 12),
+                      date,
+                    },
+                  }));
+                  setSavedToPacket(true);
+                }}
+              >
+                Save to Prep Packet
+              </button>
+              <button type="button" className="sos-btn sos-btn--ghost" onClick={resetAll}>
+                Reset to defaults
+              </button>
+            </div>
+            <PrepPacketBanner visible={savedToPacket} label="Cost estimate added to your Clinician Prep Packet" />
 
             {track === "trt" && trtChannel === "compounding" && savings > 0 && (
               <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "14px" }}>

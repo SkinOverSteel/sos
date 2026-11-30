@@ -39,6 +39,16 @@ export type MedicationsHistory = {
   updatedAt?: string;
 };
 
+/** What the appointment worksheet holds, saved only when the member presses "Save to Prep Packet". */
+export type AppointmentNotes = {
+  situation: string;
+  started: string;
+  onset: string;
+  morning: string;
+  labsBringing: string[];
+  updatedAt?: string;
+};
+
 export type ClinicianQuestion = {
   id: string;
   text: string;
@@ -51,6 +61,7 @@ export type ClinicianPrepPacket = {
   labSnapshot?: LabSnapshot;
   costEstimate?: CostEstimate;
   medicationsHistory?: MedicationsHistory;
+  appointment?: AppointmentNotes;
   questions: ClinicianQuestion[];
 };
 
@@ -82,6 +93,7 @@ export function loadPacket(): ClinicianPrepPacket {
         labSnapshot: parsed.labSnapshot,
         costEstimate: parsed.costEstimate,
         medicationsHistory: parsed.medicationsHistory,
+        appointment: parsed.appointment,
         questions: Array.isArray(parsed.questions) ? parsed.questions : [],
       };
     }
@@ -127,6 +139,38 @@ export function clearPacket(): void {
   }
 }
 
+/**
+ * Every key this site writes to browser storage. "Clear all local data" removes
+ * all of them, in both localStorage and sessionStorage, plus any stray key with
+ * the site's prefixes, so nothing the tools saved survives.
+ */
+export const LOCAL_DATA_KEYS = [
+  PREP_PACKET_STORAGE_KEY,
+  "sos.log.v1",
+  "sos.nearme.account",
+] as const;
+
+export function isSiteStorageKey(key: string): boolean {
+  return key.startsWith("sos.") || key.startsWith("sos_");
+}
+
+export function clearAllLocalData(): void {
+  if (typeof window === "undefined") return;
+  for (const store of [window.localStorage, window.sessionStorage]) {
+    try {
+      const keys = new Set<string>(LOCAL_DATA_KEYS);
+      for (let i = 0; i < store.length; i++) {
+        const k = store.key(i);
+        if (k && isSiteStorageKey(k)) keys.add(k);
+      }
+      keys.forEach((k) => store.removeItem(k));
+    } catch {
+      // Storage blocked: nothing to clear.
+    }
+  }
+  window.dispatchEvent(new CustomEvent(PACKET_EVENT, { detail: createEmptyPacket() }));
+}
+
 export function subscribePacket(
   listener: (packet: ClinicianPrepPacket) => void
 ): () => void {
@@ -152,85 +196,158 @@ export function subscribePacket(
 }
 
 /**
- * Rule-based, strictly non-diagnostic discussion prompts based on entered numbers.
+ * Discussion prompts and questions from the values the member entered.
+ *
+ * Rules (tested in tests/prep-packet.test.ts):
+ * - Neutral and non-diagnostic: each item names a value and asks the clinician
+ *   what it means. Never "you have", "you need", a diagnosis, a dose, or a drug
+ *   to start or stop.
+ * - Thresholds are commonly cited reference points, stated as context, not as
+ *   cut-offs that decide anything.
+ * - Pure functions of their inputs, so they can be tested without a browser.
  */
+const NMOL_TO_NGDL = 28.84;
+
+function totalNgDl(labs: LabSnapshot): number | null {
+  if (typeof labs.totalT !== "number" || !Number.isFinite(labs.totalT)) return null;
+  return labs.totalTUnit === "nmol/L" ? labs.totalT * NMOL_TO_NGDL : labs.totalT;
+}
+
+function numeric(v: string | undefined): number | null {
+  if (!v) return null;
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function lowFreeWithInRangeTotal(labs: LabSnapshot | undefined): boolean {
+  if (!labs) return false;
+  const total = totalNgDl(labs);
+  return total !== null && total >= 350 && typeof labs.freeT === "number" && labs.freeT < 6.5;
+}
+
 export function getSmartPrompts(packet: ClinicianPrepPacket): SmartPrompt[] {
   const prompts: SmartPrompt[] = [];
   const labs = packet.labSnapshot;
   const shim = packet.symptomBaseline;
+  const total = labs ? totalNgDl(labs) : null;
 
-  if (labs && typeof labs.totalT === "number" && typeof labs.freeT === "number") {
-    const totalNgDl =
-      labs.totalTUnit === "nmol/L" ? labs.totalT * 28.84 : labs.totalT;
-    // Reference context: Total T >= 350 ng/dL while calculated Free T < 6.5 ng/dL (65 pg/mL)
-    if (totalNgDl >= 350 && labs.freeT < 6.5) {
-      prompts.push({
-        id: "normal-total-low-free",
-        title: "Total T vs. Calculated Free T",
-        body: "Total T is within common reference ranges while calculated Free T is low — consider asking your clinician about SHBG drivers (e.g., thyroid function, liver health, or medication effects).",
-      });
-    } else if (totalNgDl < 300) {
-      prompts.push({
-        id: "low-total-t-confirm",
-        title: "Confirming Morning Total T",
-        body: "Guidelines typically recommend confirming a low morning Total T with a repeat fasting draw (before 10:00 AM) plus LH/FSH to distinguish primary vs. secondary patterns.",
-      });
-    }
+  if (lowFreeWithInRangeTotal(labs)) {
+    prompts.push({
+      id: "normal-total-low-free",
+      title: "Total T vs. calculated free T",
+      body: "Total T sits inside common reference ranges while the calculated free T is on the low side. A question worth asking is what may be influencing SHBG (thyroid, liver, medications) and whether a measured free T is useful.",
+    });
+  } else if (total !== null && total < 300) {
+    prompts.push({
+      id: "low-total-t-confirm",
+      title: "Confirming a single Total T",
+      body: "Guidelines generally ask for a repeat morning draw before reading one Total T value, often with LH and FSH. Ask whether a repeat makes sense in your case.",
+    });
   }
 
   if (labs && typeof labs.shbg === "number" && labs.shbg > 55) {
     prompts.push({
       id: "elevated-shbg",
-      title: "Elevated SHBG Context",
-      body: "SHBG above ~55 nmol/L binds a larger fraction of Total T. Ask whether repeating Free T by equilibrium dialysis or checking thyroid/metabolic markers makes sense.",
+      title: "SHBG context",
+      body: "An SHBG above roughly 55 nmol/L binds more of the Total T. Ask how your clinician reads free T alongside it.",
     });
   }
 
   if (shim && shim.score <= 16) {
     prompts.push({
       id: "shim-workup",
-      title: "Erectile Function & Vascular/Metabolic Context",
-      body: "An IIEF-5 score of 16 or below often prompts clinicians to review cardiovascular risk factors (blood pressure, lipids, HbA1c, fasting insulin) alongside hormone labs.",
+      title: "Erectile function and the wider picture",
+      body: "Clinicians often look at blood pressure, lipids, and glucose markers alongside an IIEF-5 score in this range, because erectile function and vascular health are linked.",
+    });
+  }
+
+  const a1c = numeric(labs?.hba1c);
+  if (a1c !== null && a1c >= 5.7) {
+    prompts.push({
+      id: "a1c-context",
+      title: "HbA1c context",
+      body: "An HbA1c at or above 5.7% is the commonly cited reference point for further glucose review. Ask what your result means for you.",
     });
   }
 
   if (!labs) {
     prompts.push({
       id: "no-labs-yet",
-      title: "Baseline Lab Panel",
-      body: "If you haven't had recent labs, consider asking for a morning fasting draw including Total T, SHBG, Albumin (for calculated Free T), LH, FSH, and HbA1c.",
+      title: "Baseline labs",
+      body: "No labs are saved here. You can ask which tests your clinician would want first, and whether a morning fasting draw matters for them.",
     });
   }
 
   return prompts;
 }
 
-export function getSeededQuestions(packet: ClinicianPrepPacket): ClinicianQuestion[] {
+export function getSeededQuestions(
+  packet: ClinicianPrepPacket,
+  log: LogSummary | null = null
+): ClinicianQuestion[] {
   const qs: ClinicianQuestion[] = [];
   const labs = packet.labSnapshot;
   const shim = packet.symptomBaseline;
+  const total = labs ? totalNgDl(labs) : null;
 
-  if (labs && typeof labs.totalT === "number" && typeof labs.freeT === "number") {
-    const totalNgDl =
-      labs.totalTUnit === "nmol/L" ? labs.totalT * 28.84 : labs.totalT;
-    if (totalNgDl >= 350 && labs.freeT < 6.5) {
-      qs.push({
-        id: "q-shbg-drivers",
-        text: "My Total T is in range, but calculated Free T is low. Could we look at what is driving SHBG and whether equilibrium dialysis Free T is warranted?",
-      });
-    }
+  if (shim) {
+    qs.push({
+      id: "q-shim",
+      text: `My self-scored IIEF-5 was ${shim.score} of 25 on ${shim.date}. How do you read that alongside my history?`,
+    });
   }
-
   if (shim && shim.score <= 16) {
     qs.push({
       id: "q-vascular-metabolic",
-      text: "Given my IIEF-5 score, which vascular or metabolic labs (e.g., HbA1c, fasting insulin, lipids) should we check alongside hormones?",
+      text: "Are there cardiovascular or metabolic checks (blood pressure, lipids, HbA1c) you would want alongside hormone labs?",
     });
   }
-
+  if (lowFreeWithInRangeTotal(labs)) {
+    qs.push({
+      id: "q-shbg-drivers",
+      text: "My Total T looks in range but the calculated free T is lower. Is SHBG worth looking into, and would a measured free T help?",
+    });
+  } else if (total !== null && total < 300) {
+    qs.push({
+      id: "q-repeat-draw",
+      text: "Should this Total T be repeated with a morning draw before we interpret it?",
+    });
+  } else if (labs && typeof labs.shbg === "number" && labs.shbg > 55) {
+    qs.push({
+      id: "q-shbg",
+      text: "My SHBG is on the higher side. How does that change how you read my testosterone numbers?",
+    });
+  }
+  const morning = packet.appointment?.morning;
+  if (morning && /fewer|gone/i.test(morning)) {
+    qs.push({
+      id: "q-morning",
+      text: `I noted morning erections as "${morning.toLowerCase()}". What does that tell you, if anything?`,
+    });
+  }
+  if (packet.medicationsHistory?.currentMeds?.trim()) {
+    qs.push({
+      id: "q-meds",
+      text: "Could anything I currently take be contributing, and is there anything that should not be combined with possible treatments?",
+    });
+  }
+  if (packet.costEstimate) {
+    qs.push({
+      id: "q-cost",
+      text: `I estimated about $${packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/month for ${packet.costEstimate.mode} (${packet.costEstimate.channel}). Are there lower-cost legitimate options you would consider equivalent?`,
+    });
+  }
+  if (log && log.checkInCount > 0) {
+    qs.push({
+      id: "q-log",
+      text: `I have ${log.checkInCount} weekly check-in${log.checkInCount === 1 ? "" : "s"} logged${
+        log.interventionName ? ` on ${log.interventionName}` : ""
+      }. Does that trend change anything about the plan?`,
+    });
+  }
   qs.push({
     id: "q-next-step",
-    text: "Based on my history and current medications, what is the most conservative next step to test before considering long-term therapy?",
+    text: "What would you suggest as a reasonable next step, and what should I watch for before we next talk?",
   });
 
   return qs;
@@ -238,29 +355,55 @@ export function getSeededQuestions(packet: ClinicianPrepPacket): ClinicianQuesti
 
 export type LogSummary = {
   baselineDate?: string;
+  baselineShim?: number | null;
+  interventionName?: string;
   latestDate?: string;
   checkInCount: number;
+  latestFirmness?: number;
+  latestConfidence?: number;
   latestNotes?: string;
+  latestSideEffects?: string;
+  outcome?: string;
 };
+
+/** Summarise a raw stored Log (sos.log.v1). Pure and tolerant of partial data. */
+export function summarizeLog(raw: unknown): LogSummary | null {
+  if (!raw || typeof raw !== "object") return null;
+  const parsed = raw as {
+    baseline?: { date?: string; shim?: number | null };
+    intervention?: { name?: string } | null;
+    checkins?: Array<{
+      date?: string;
+      notes?: string;
+      sideEffects?: string;
+      firmness?: number;
+      confidence?: number;
+    }>;
+    outcome?: { result?: string } | null;
+  };
+  const checkins = Array.isArray(parsed.checkins) ? parsed.checkins : [];
+  const sorted = [...checkins].sort((a, b) => String(a.date ?? "").localeCompare(String(b.date ?? "")));
+  const latest = sorted[sorted.length - 1];
+  if (!parsed.baseline?.date && !parsed.intervention && checkins.length === 0) return null;
+  return {
+    baselineDate: parsed.baseline?.date,
+    baselineShim: parsed.baseline?.shim ?? null,
+    interventionName: parsed.intervention?.name || undefined,
+    latestDate: latest?.date,
+    checkInCount: checkins.length,
+    latestFirmness: latest?.firmness,
+    latestConfidence: latest?.confidence,
+    latestNotes: latest?.notes || undefined,
+    latestSideEffects: latest?.sideEffects || undefined,
+    outcome: parsed.outcome?.result,
+  };
+}
 
 export function readLogSummary(): LogSummary | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem("sos.log.v1");
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as {
-      baseline?: { date?: string };
-      checkIns?: Array<{ date?: string; notes?: string }>;
-    };
-    const checkIns = Array.isArray(parsed.checkIns) ? parsed.checkIns : [];
-    const latest = checkIns.length > 0 ? checkIns[checkIns.length - 1] : undefined;
-    if (!parsed.baseline && checkIns.length === 0) return null;
-    return {
-      baselineDate: parsed.baseline?.date,
-      latestDate: latest?.date,
-      checkInCount: checkIns.length,
-      latestNotes: latest?.notes,
-    };
+    return raw ? summarizeLog(JSON.parse(raw)) : null;
   } catch {
     return null;
   }
@@ -317,7 +460,20 @@ export function packetToPlainText(
   }
   lines.push("");
 
-  lines.push("3. CURRENT MEDICATIONS & HISTORY");
+  lines.push("3. WHAT IS HAPPENING (APPOINTMENT WORKSHEET)");
+  const ap = packet.appointment;
+  if (ap && (ap.situation || ap.started || ap.onset || ap.morning || ap.labsBringing.length)) {
+    if (ap.situation) lines.push(`   In my words: ${ap.situation}`);
+    if (ap.started || ap.onset)
+      lines.push(`   Onset: ${[ap.started, ap.onset && `${ap.onset} onset`].filter(Boolean).join(" · ")}`);
+    if (ap.morning) lines.push(`   Morning erections: ${ap.morning}`);
+    if (ap.labsBringing.length) lines.push(`   Lab reports brought: ${ap.labsBringing.join(", ")}`);
+  } else {
+    lines.push("   Not recorded yet.");
+  }
+  lines.push("");
+
+  lines.push("4. CURRENT MEDICATIONS & HISTORY");
   if (packet.medicationsHistory) {
     const m = packet.medicationsHistory;
     if (m.whatChanged) lines.push(`   What changed: ${m.whatChanged}`);
@@ -328,8 +484,24 @@ export function packetToPlainText(
   }
   lines.push("");
 
+  if (packet.costEstimate) {
+    const c = packet.costEstimate;
+    lines.push("5. COST ESTIMATE (MEMBER'S OWN ESTIMATE)");
+    lines.push(`   ${c.mode} · ${c.channel}: ~$${c.monthlyTotal}/mo, ~$${c.annualTotal}/yr (${c.date})`);
+    lines.push("");
+  }
+
   if (logSummary) {
-    lines.push("4. PROTOCOL LOG SUMMARY");
+    lines.push("6. THE LOG (N=1 TRACKER) SUMMARY");
+    if (logSummary.interventionName) lines.push(`   Intervention: ${logSummary.interventionName}`);
+    if (logSummary.baselineDate)
+      lines.push(
+        `   Baseline: ${logSummary.baselineDate}${
+          logSummary.baselineShim != null ? ` · IIEF-5 ${logSummary.baselineShim}/25` : ""
+        }`
+      );
+    if (logSummary.latestSideEffects) lines.push(`   Latest side effects noted: ${logSummary.latestSideEffects}`);
+    if (logSummary.outcome) lines.push(`   Outcome: ${logSummary.outcome}`);
     lines.push(
       `   Check-ins recorded: ${logSummary.checkInCount}${
         logSummary.latestDate ? ` (latest: ${logSummary.latestDate})` : ""
