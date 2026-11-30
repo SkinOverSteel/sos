@@ -34,8 +34,8 @@ cost-effective web application. Live at skinoversteel.com.
 
 ## Evidence grading system (brand component, render as outline badges)
 
-- ESTABLISHED  #5FA983 (dark) / #3E7A5A (light) — guideline-level evidence
-- EMERGING     #CFA145 (dark) / #A87B1E (light) — early/mixed research
+- ESTABLISHED  #5FA983 (dark) / #37704F (light) — guideline-level evidence
+- EMERGING     #CFA145 (dark) / #83600F (light) — early/mixed research
 - ANECDOTE     #8B95A0 (dark) / #5C6873 (light) — member n=1, fenced off
 - HIGH RISK    red-family, same outline style — practices where evidence
   points to injury. Implemented: EvidenceBadge grade "high-risk" →

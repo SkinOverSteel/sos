@@ -27,6 +27,7 @@ const PAGES = [
   "/learn/what-it-costs",
   "/learn/testosterone-test-cost",
   "/tools/erectile-function-score",
+  "/tools/free-testosterone?scenario=high-shbg-low-free-t",
   "/tools/appointment-sheet",
 ];
 
