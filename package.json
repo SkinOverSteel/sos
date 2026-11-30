@@ -12,6 +12,7 @@
     "lint": "eslint",
     "gsc": "node scripts/gsc-report.mjs sc-domain:skinoversteel.com",
     "gsc:index": "node scripts/gsc-request-indexing.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts tests/*.test.mjs",
     "test:e2e": "playwright test",
     "data:upload": "node scripts/upload-nearme-data.mjs",
     "geo:upload": "node scripts/upload-geo.mjs",
