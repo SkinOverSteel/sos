@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrepPacketPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <header className="no-print mb-8">
         <p className="sos-kicker">Clinician Prep Packet</p>
         <h1 className="text-3xl font-bold tracking-tight mt-1">
@@ -24,6 +24,6 @@ export default function PrepPacketPage() {
       </header>
 
       <PrepPacketView />
-    </main>
+    </div>
   );
 }

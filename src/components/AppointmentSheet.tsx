@@ -3,13 +3,17 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
+import { PrepPacketBanner } from "@/components/PrepPacketBanner";
+import { updatePacket } from "@/lib/prep-packet";
 
 /**
  * The appointment sheet: the raw material a clinician needs, on one printed
  * page. It is a form and a printout and nothing else: state lives in memory
  * only (no storage, no network), so closing the tab discards it. That is
  * deliberate; this is the tool most likely to be filled in on a shared
- * computer the night before a visit.
+ * computer the night before a visit. The one exception is the explicit
+ * "Save to Prep Packet" button, which copies it into this browser's
+ * localStorage only when pressed.
  *
  * It records the member's own history and questions. It never suggests a
  * test, a drug or a dose.
@@ -53,6 +57,7 @@ export function AppointmentSheet() {
   const [labs, setLabs] = useState<string[]>([]);
   const [questions, setQuestions] = useState<string[]>([]);
   const [ownQuestions, setOwnQuestions] = useState("");
+  const [saved, setSaved] = useState(false);
 
   const shimNum = Number(shim);
   const shimValid = shim !== "" && Number.isInteger(shimNum) && shimNum >= 5 && shimNum <= 25;
@@ -207,6 +212,41 @@ export function AppointmentSheet() {
           {empty ? "Fill in at least one section first." : "Nothing is saved. Print it before you close this tab."}
         </span>
       </div>
+      <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap", margin: "0 0 14px" }}>
+        <button
+          type="button"
+          className="sos-btn sos-btn--ghost"
+          disabled={empty}
+          onClick={() => {
+            updatePacket((prev) => {
+              const existing = prev.questions;
+              const add = allQuestions
+                .filter((q) => !existing.some((e) => e.text === q))
+                .map((q, i) => ({ id: `q-sheet-${Date.now()}-${i}`, text: q }));
+              return {
+                ...prev,
+                appointment: { situation, started, onset, morning, labsBringing: LABS.filter((l) => labs.includes(l)), updatedAt: new Date().toISOString() },
+                medicationsHistory: taking
+                  ? { whatChanged: prev.medicationsHistory?.whatChanged ?? "", duration: prev.medicationsHistory?.duration ?? "", currentMeds: taking }
+                  : prev.medicationsHistory,
+                // A score typed here never overwrites one from the self-check itself.
+                symptomBaseline:
+                  prev.symptomBaseline ??
+                  (shimValid ? { score: shimNum, severity: "self-reported total", date: stamp } : undefined),
+                questions: [...existing, ...add],
+              };
+            });
+            setSaved(true);
+          }}
+          style={{ cursor: empty ? "not-allowed" : "pointer", opacity: empty ? 0.5 : 1 }}
+        >
+          Save to Prep Packet on this device
+        </button>
+        <span className="sos-note" style={{ fontSize: "13px" }}>
+          Optional. Stores this sheet in this browser only. Skip it on a shared computer.
+        </span>
+      </div>
+      <PrepPacketBanner visible={saved} label="Appointment sheet added to your Clinician Prep Packet" />
 
       <div className="sos-clinician-print">
         <ClinicianLetterhead title="Appointment sheet" date={stamp} legend={false}>

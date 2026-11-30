@@ -1,0 +1,71 @@
+import { test, expect } from "@playwright/test";
+
+/**
+ * Clinician Prep Packet + scenario presets: local-only, editable, one printed
+ * page, and a clear-all that leaves nothing behind.
+ */
+const PACKET = "sos_clinician_packet_v1";
+
+test("a scenario preset loads hypothetical values, saves nothing, and resets to blank", async ({ page }) => {
+  await page.goto("/tools/free-testosterone?scenario=high-shbg-low-free-t&totalT=150");
+  const banner = page.locator(".sos-scenario");
+  await expect(banner).toContainText("Hypothetical");
+  await expect(page.locator("form input").first()).toHaveValue("520"); // value params are ignored
+  expect(await page.evaluate((k) => localStorage.getItem(k), PACKET)).toBeNull();
+
+  await page.getByRole("button", { name: "Clear example · start blank" }).click();
+  await expect(banner).toHaveCount(0);
+  await expect(page.locator("form input").first()).toHaveValue("");
+  expect(new URL(page.url()).searchParams.has("scenario")).toBe(false);
+});
+
+test("an unknown or wrong-tool preset falls back to blank inputs", async ({ page }) => {
+  await page.goto("/tools/treatment-cost?scenario=high-shbg-low-free-t");
+  await expect(page.locator(".sos-scenario")).toHaveCount(0);
+  await page.goto("/tools/free-testosterone?scenario=does-not-exist");
+  await expect(page.locator(".sos-scenario")).toHaveCount(0);
+  await expect(page.locator("form input").first()).toHaveValue("");
+});
+
+test("tools feed the packet, it prints on one page, and clear-all empties storage", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (r) => r.method() !== "GET" && sent.push(`${r.method()} ${r.url()}`));
+
+  await page.goto("/tools/treatment-cost?scenario=ed-bundled-clinic");
+  await page.getByRole("button", { name: "Estimate the year" }).click();
+  await page.getByRole("button", { name: "Save to Prep Packet" }).click();
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "sos.log.v1",
+      JSON.stringify({
+        version: 1, createdAt: "", updatedAt: "",
+        baseline: { date: "2026-10-01", shim: 15, notes: "" },
+        intervention: { category: "pde5", name: "Tadalafil", regimen: "", prescriber: "", started: "" },
+        checkins: [{ id: "a", date: "2026-10-08", firmness: 3, confidence: 3, sideEffects: "", notes: "" }],
+        outcome: null,
+      })
+    )
+  );
+
+  await page.goto("/prep-packet");
+  const qs = page.locator(".sos-packet__qs textarea");
+  await expect(qs.filter({ hasText: "/month" })).toHaveCount(1);
+  await expect(qs.filter({ hasText: "1 weekly check-in logged on Tadalafil" })).toHaveCount(1);
+
+  await qs.first().fill("My own question");
+  await page.reload();
+  await expect(page.locator(".sos-packet__qs textarea").first()).toHaveValue("My own question");
+
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".sos-packet__print")).toBeVisible();
+  await expect(page.locator(".sos-packet__danger")).toBeHidden();
+  const pdf = await page.pdf({ format: "Letter" });
+  expect(pdf.toString("latin1").match(/\/Count (\d+)/)?.[1]).toBe("1");
+  await page.emulateMedia({ media: "screen" });
+
+  await page.getByRole("button", { name: "Clear All Local Data" }).click();
+  await page.getByRole("button", { name: "Yes, delete everything" }).click();
+  await expect(page.locator(".sos-packet__danger [role=status]")).toContainText("cleared");
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("sos")))).toEqual([]);
+  expect(sent).toEqual([]);
+});
