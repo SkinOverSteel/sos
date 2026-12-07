@@ -2718,7 +2718,7 @@ a.sos-card:hover {
 
 .sos-log-section-head h2 span { color: var(--sos-copper); }
 .sos-log-recorded { color: var(--sos-grade-established); }
-.sos-log-table { overflow-x: auto; }
+.sos-log-table { position: relative; overflow-x: auto; }
 .sos-log-table table { min-width: 28rem; overflow-wrap: anywhere; }
 
 @media (max-width: 640px) {
@@ -2842,3 +2842,11 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
 .sos-journal .sos-q { font: 600 19px/1.35 var(--sos-sans); }
 
 .sos-journal .sos-readout { background: var(--journal-panel); }
+
+.sos-journal .sos-log-empty { background: var(--journal-panel); }
+.sos-journal .sos-packet__section,
+.sos-journal .sos-log-section {
+  box-shadow: none;
+  border-color: var(--journal-rule);
+}
+.sos-journal .sos-packet__mini { min-height: 44px; }
