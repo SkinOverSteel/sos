@@ -2850,3 +2850,18 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   border-color: var(--journal-rule);
 }
 .sos-journal .sos-packet__mini { min-height: 44px; }
+
+.sos-methodology-grades {
+  display: grid;
+  gap: 12px;
+}
+.sos-methodology-grade {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: start;
+  justify-items: start;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .sos-methodology-grade { grid-template-columns: 1fr; }
+}

@@ -86,12 +86,11 @@ export default function MethodologyPage() {
           have different levels of support, which we explain alongside the
           citations. High Risk flags potential harm.
         </p>
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        <div className="sos-methodology-grades">
           {GRADES.map(({ grade, def }) => (
             <div
               key={grade}
-              className="sos-card"
-              style={{ display: "flex", flexDirection: "column", gap: "10px" }}
+              className="sos-card sos-methodology-grade"
             >
               <EvidenceBadge grade={grade} />
               <p className="sos-prose" style={{ fontSize: "15.5px" }}>
