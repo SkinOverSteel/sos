@@ -1,3 +1,4 @@
+import { StageMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HexMap } from "@/components/nearme/HexMapLazy";
@@ -40,7 +41,7 @@ export default function MapPage() {
     <div className="sos-container" style={{ maxWidth: 1040 }}>
       <JsonLd data={jsonLd} />
       <p className="sos-kicker" style={{ marginBottom: 14 }}>
-        Map · <b>Metabolic Infrastructure Index</b> · {META.region} · {META.built}
+        <StageMark stage="care" />Map · <b>Metabolic Infrastructure Index</b> · {META.region} · {META.built}
       </p>
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>Where the infrastructure is</h1>
       <p className="sos-prose" style={{ marginBottom: 22, maxWidth: "64ch" }}>

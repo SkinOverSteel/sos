@@ -1,3 +1,4 @@
+import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AssayGrader } from "@/components/AssayGrader";
@@ -80,7 +81,7 @@ export default function AssayGraderPage() {
       </nav>
 
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        Tools · <b>Grader</b>
+        <ToolIcon slug="assay-grader" className="instrument-mark" />Tools · <b>Grader</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
         Blood panel assay grader

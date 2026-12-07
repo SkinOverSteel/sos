@@ -1,7 +1,5 @@
+import { morseUnits } from "@/assets/brand/signals";
 import type { CSSProperties, HTMLAttributes } from "react";
-
-// ··· ––– ···: three dots, three dashes, three dots.
-const PATTERN = ["dot", "dot", "dot", "dash", "dash", "dash", "dot", "dot", "dot"] as const;
 
 type MorseSOSProps = {
   /** "loading" animates the pattern as a transmitting signal; "divider" is the static signature (default). */
@@ -49,8 +47,8 @@ export function MorseSOS({
 
   return (
     <div className={classes} style={style} {...a11y}>
-      {PATTERN.map((kind, i) => (
-        <i key={i} className={kind} />
+      {morseUnits.map((unit, i) => (
+        <i key={i} className={unit === 1 ? "dot" : "dash"} />
       ))}
     </div>
   );

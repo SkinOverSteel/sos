@@ -1,3 +1,4 @@
+import { BindingDiagram } from "@/components/graphics/BindingDiagram";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -182,6 +183,7 @@ export default function ReadYourLabsPage() {
       </p>
 
       <MarkerGroup title="The hormones" markers={HORMONES} />
+      <BindingDiagram />
       <MarkerGroup title="The metabolism (the drivers underneath)" markers={METABOLIC} />
       <MarkerGroup title="Safety baselines (before & during treatment)" markers={SAFETY} />
 

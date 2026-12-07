@@ -8,6 +8,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { WordmarkSvg } from "@/components/WordmarkSvg";
 import { MorseSOS } from "@/components/MorseSOS";
 import "./globals.css";
+import "@/assets/brand/graphics.css";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -86,6 +87,8 @@ export default function RootLayout({
         />
         <header className="sos-header">
           <Link href="/" className="sos-header__brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icon.svg" width="28" height="28" alt="" />
             <Wordmark />
           </Link>
           <nav className="sos-header__nav" aria-label="Primary">

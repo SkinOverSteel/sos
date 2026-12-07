@@ -1,3 +1,4 @@
+import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppointmentSheet } from "@/components/AppointmentSheet";
@@ -77,7 +78,7 @@ export default function AppointmentSheetPage() {
       </nav>
 
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        Tools · <b>Worksheet</b>
+        <ToolIcon slug="appointment-sheet" className="instrument-mark" />Tools · <b>Worksheet</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
         The appointment sheet

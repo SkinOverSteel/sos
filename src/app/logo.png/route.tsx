@@ -1,3 +1,5 @@
+import { shareInk } from "@/assets/brand/share-palette";
+import { ShareSignal } from "@/components/graphics/ShareSignal";
 import { ImageResponse } from "next/og";
 
 /**
@@ -10,11 +12,6 @@ export const dynamic = "force-static";
 
 const SIZE = 512;
 
-// Field-theme tokens (inlined; ImageResponse can't read external CSS).
-const E0 = "#090A0C";
-const SKIN = "#D98A52"; // the one warm voice: wordmark "Skin" + Morse
-const BONE = "#ECEEF1";
-
 export function GET() {
   return new ImageResponse(
     (
@@ -26,7 +23,7 @@ export function GET() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "56px",
-          backgroundColor: E0,
+          backgroundColor: shareInk.ground,
           backgroundImage: `radial-gradient(520px 360px at 12% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 62%)`,
         }}
       >
@@ -39,28 +36,14 @@ export function GET() {
             letterSpacing: -1,
           }}
         >
-          <span style={{ color: SKIN, fontSize: 104, fontStyle: "italic" }}>
-            SKIN
+          <span style={{ color: shareInk.skin, fontSize: 104, fontStyle: "italic" }}>
+            shareInk.skin
           </span>
-          <span style={{ color: BONE, fontSize: 104 }}>OVER</span>
-          <span style={{ color: BONE, fontSize: 104 }}>STEEL</span>
+          <span style={{ color: shareInk.title, fontSize: 104 }}>OVER</span>
+          <span style={{ color: shareInk.title, fontSize: 104 }}>STEEL</span>
         </div>
 
-        {/* Morse SOS ( ··· ––– ··· ): the brand's signature device. */}
-        <div style={{ display: "flex", alignItems: "center", marginTop: 40 }}>
-          {[8, 8, 8, 34, 34, 34, 8, 8, 8].map((w, i) => (
-            <div
-              key={i}
-              style={{
-                width: w,
-                height: 8,
-                borderRadius: 0,
-                backgroundColor: SKIN,
-                marginRight: 10,
-              }}
-            />
-          ))}
-        </div>
+        <ShareSignal />
       </div>
     ),
     { width: SIZE, height: SIZE },

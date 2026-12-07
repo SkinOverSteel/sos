@@ -1,3 +1,4 @@
+import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -80,7 +81,7 @@ export default function ErectileFunctionScorePage() {
       </nav>
 
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        Tools · <b>Self-assessment</b>
+        <ToolIcon slug="erectile-function-score" className="instrument-mark" />Tools · <b>Self-assessment</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
         SHIM score (IIEF-5)

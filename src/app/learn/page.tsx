@@ -1,3 +1,4 @@
+import { SituationMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
 import Link from "next/link";
@@ -73,6 +74,7 @@ export default function LearnHub() {
               href={r.href}
               className={`sos-card sos-route${r.href === "/support" ? " sos-route--urgent" : ""}`}
             >
+              <SituationMark kind={r.mark} />
               <h3 className="sos-route__title">{r.title}</h3>
               <p className="sos-route__text">
                 <strong>Best for.</strong> {r.bestFor}

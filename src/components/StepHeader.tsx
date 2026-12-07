@@ -1,3 +1,5 @@
+import { StageMark } from "@/components/graphics/Signals";
+import { stages as STEPS } from "@/assets/brand/signals";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -10,13 +12,7 @@ import type { ReactNode } from "react";
  * Steps are fixed site-wide: 01 Understand (Learn), 02 Measure (Tools),
  * 03 Find care (Near me, Directory), 04 Track (The Log).
  */
-export const STEPS = {
-  understand: { step: "01", verb: "Understand" },
-  measure: { step: "02", verb: "Measure" },
-  care: { step: "03", verb: "Find care" },
-  track: { step: "04", verb: "Track" },
-} as const;
-
+export { STEPS };
 export type StepKey = keyof typeof STEPS;
 
 export function StepHeader({
@@ -43,7 +39,7 @@ export function StepHeader({
     <div className={["sos-home__section-head", className].filter(Boolean).join(" ")}>
       <div>
         <p className="sos-home__step">
-          <b>{n}</b> · {verb}
+          <StageMark stage={step} /><b>{n}</b> · {verb}
         </p>
         <Tag id={id} className="sos-home__title">
           {title}
