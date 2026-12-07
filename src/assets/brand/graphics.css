@@ -89,3 +89,27 @@
 @media print {
   .sos-figure:has(.clinical-plate) { break-inside: avoid; }
 }
+
+.vessel-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 30%);
+  grid-template-areas: "kicker plate" "title plate";
+  align-content: center;
+  column-gap: clamp(20px, 4vw, 56px);
+  padding-block: 12px 24px;
+}
+.vessel-opening .sos-kicker { grid-area: kicker; align-self: end; margin-bottom: 12px; }
+.vessel-opening h1 { grid-area: title; align-self: start; }
+@media (min-width: 601px) {
+  .sos-journal .vessel-opening h1.sos-h1 { font-size: clamp(38px, 4.2vw, 52px); }
+}
+.vessel-opening img { grid-area: plate; align-self: center; width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .vessel-opening {
+    grid-template-columns: 1fr 112px;
+    grid-template-areas: "kicker plate" "title title";
+    row-gap: 8px;
+    padding-block: 0 18px;
+  }
+  .vessel-opening .sos-kicker { align-self: center; margin: 0; }
+}

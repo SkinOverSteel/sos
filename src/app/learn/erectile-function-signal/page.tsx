@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
+import Image from "next/image";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
@@ -34,12 +35,11 @@ export default function SignalPage() {
     <article className="sos-container">
       <JsonLd data={withReview(jsonLd, "erectile-function-signal")} />
       <Breadcrumbs slug="erectile-function-signal" />
-      <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        <b>Why it matters</b>
-      </p>
-      <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Erectile function is a signal
-      </h1>
+      <header className="vessel-opening">
+        <p className="sos-kicker"><b>Why it matters</b></p>
+        <h1 className="sos-h1">Erectile function is a signal</h1>
+        <Image src="/editorial/vessel-engraving.svg" alt="" width={340} height={238} unoptimized />
+      </header>
       <ArticleMeta slug="erectile-function-signal" />
 
       <MorseSOS style={{ margin: "34px 0" }} />
