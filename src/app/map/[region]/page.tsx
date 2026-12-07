@@ -113,7 +113,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
       />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginTop: 22 }}>
-        <div className="sos-card sos-card--deep">
+        <div className="sos-frame sos-frame--pad">
           <h2 className="sos-h2" style={{ marginBottom: 10 }}>In the dataset</h2>
           <ul className="sos-note" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 4 }}>
             {KINDS.map((k) => (
@@ -125,7 +125,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
           </ul>
         </div>
         {trtCities.length > 0 && (
-          <div className="sos-card sos-card--deep">
+          <div className="sos-frame sos-frame--pad">
             <h2 className="sos-h2" style={{ marginBottom: 10 }}>TRT by city</h2>
             <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>
               {trtCities.map((c) => (
@@ -135,7 +135,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
           </div>
         )}
         {glpCities.length > 0 && (
-          <div className="sos-card sos-card--deep">
+          <div className="sos-frame sos-frame--pad">
             <h2 className="sos-h2" style={{ marginBottom: 10 }}>GLP-1 by city</h2>
             <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>
               {glpCities.map((c) => (

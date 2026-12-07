@@ -45,7 +45,7 @@ export default function MapPage() {
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>Where the infrastructure is</h1>
       <p className="sos-prose" style={{ marginBottom: 22, maxWidth: "64ch" }}>
         Every hex is scored 0–100 on the clinics, prescribers, pharmacies, and gyms inside it and
-        next to it. Brighter copper is denser. The national view is county-scale; each state and
+        next to it. Brighter cells are denser. The national view is county-scale; each state and
         each of the {META.metros} mapped metros has its own finer grid. It says where the businesses
         are. It says nothing about who lives there.
       </p>
@@ -53,7 +53,7 @@ export default function MapPage() {
       <HexMap region="us" resolutions={[4, 5]} bbox={US_VIEW} labels={metroLabels} height={620} initialZoom={1} showLegend national />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginTop: 22 }}>
-        <div className="sos-card sos-card--deep">
+        <div className="sos-frame sos-frame--pad">
           <h2 className="sos-h2" style={{ marginBottom: 10 }}>Reading the index</h2>
           <ul className="sos-note" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 4 }}>
             {[75, 50, 25, 5].map((v) => (
@@ -67,7 +67,7 @@ export default function MapPage() {
             Weights: {KINDS.map((k) => `${KIND_SHORT[k]} ${Math.round(META.weights[k] * 100)}%`).join(" · ")}. Outside the mapped metros the gym layer is absent and the other three are reweighted.
           </p>
         </div>
-        <div className="sos-card sos-card--deep">
+        <div className="sos-frame sos-frame--pad">
           <h2 className="sos-h2" style={{ marginBottom: 4 }}>Metros at street scale</h2>
           <p className="sos-note" style={{ marginBottom: 10 }}>
             <Link href="/map/rankings">Ranked by index →</Link>
@@ -81,7 +81,7 @@ export default function MapPage() {
             ))}
           </ol>
         </div>
-        <div className="sos-card sos-card--deep">
+        <div className="sos-frame sos-frame--pad">
           <h2 className="sos-h2" style={{ marginBottom: 10 }}>States</h2>
           <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "4px 10px" }}>
             {topStates.map((s) => (
