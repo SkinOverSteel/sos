@@ -170,15 +170,15 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
             : "Nothing within 25 miles in the current dataset."}
         </p>
       ) : (
-        <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+        <ol className="sos-entries">
           {list.map((p, i) => {
             const price = priceLabel(p);
             const loc = locationLabel(p);
             return (
-              <li key={p.id} className="sos-card" style={{ padding: "12px 14px", display: "grid", gridTemplateColumns: "28px 1fr auto", gap: 10, alignItems: "start" }}>
+              <li key={p.id} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr auto", gap: 10, alignItems: "start" }}>
                 <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
                 <div style={{ minWidth: 0 }}>
-                  <p style={{ fontFamily: "var(--sos-serif)", fontSize: 16.5, color: "var(--sos-text-hi)", margin: 0 }}>{titleCase(p.n)}</p>
+                  <p className="sos-entry__name" style={{ margin: 0 }}>{titleCase(p.n)}</p>
                   <p className="sos-note" style={{ margin: "2px 0 0" }}>
                     {[p.a && titleCase(p.a), p.c, p.z].filter(Boolean).join(" · ")}{loc ? ` · ${loc}` : ""}
                   </p>
@@ -190,7 +190,7 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
                   </p>
                 </div>
                 <div style={{ textAlign: "right", fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-md)", whiteSpace: "nowrap" }}>
-                  <div style={{ color: "var(--sos-text-hi)", fontSize: 14 }}>{p.miles < 10 ? p.miles.toFixed(1) : Math.round(p.miles)} mi</div>
+                  <div className="sos-num" style={{ color: "var(--sos-text-hi)", fontSize: 14 }}>{p.miles < 10 ? p.miles.toFixed(1) : Math.round(p.miles)} mi</div>
                   <div style={{ color: "var(--sos-text-lo)", fontSize: 11, letterSpacing: "0.04em" }} title={`${sourceLabel(p.s)} · confidence ${p.cf}`}>
                     {SHORT[kind]} · {confidenceLabel(p.cf)}
                   </div>

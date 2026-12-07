@@ -164,15 +164,15 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         {all.length} listed ({list.length} named{generic.length ? `, ${generic.length} specialty-only` : ""}) · published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>). Member ranges replace it at three reports.
       </p>
 
-      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>
+      <ol className="sos-entries">
         {list.map((p, i) => {
           const price = priceLabel(p);
           const loc = locationLabel(p);
           return (
-            <li key={p.id} className="sos-card" style={{ padding: "12px 14px", display: "grid", gridTemplateColumns: "28px 1fr", gap: 10 }}>
+            <li key={p.id} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 10 }}>
               <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <p style={{ fontFamily: "var(--sos-serif)", fontSize: 16.5, color: "var(--sos-text-hi)", margin: 0 }}>{titleCase(p.n)}</p>
+                <p className="sos-entry__name" style={{ margin: 0 }}>{titleCase(p.n)}</p>
                 <p className="sos-note" style={{ margin: "2px 0 0" }}>{[p.a && titleCase(p.a), p.z].filter(Boolean).join(" · ")}{loc ? ` · ${loc}` : ""}</p>
                 <p className="sos-note" style={{ margin: "4px 0 0" }}>
                   {sourceLabel(p.s)} · {confidenceLabel(p.cf)} · {price.member ? `members report ${price.text}` : "no member reports yet"}
@@ -184,7 +184,7 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
       </ol>
 
       {generic.length > 0 && (
-        <details className="sos-card sos-card--deep" style={{ marginTop: 14, padding: "12px 16px" }}>
+        <details className="sos-frame" style={{ marginTop: 14, padding: "12px 16px" }}>
           <summary className="sos-note" style={{ cursor: "pointer", color: "var(--sos-text-md)" }}>
             {generic.length} specialty-only {generic.length === 1 ? "practice" : "practices"}: individual NPI records with no business name on file, shown by specialty and address only
           </summary>

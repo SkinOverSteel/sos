@@ -175,3 +175,15 @@
   .sos-frame--pad { break-inside: avoid; }
   .sos-entry { break-inside: avoid; }
 }
+
+/* ---- near-me results + city lists: numbered ledger rows ---- */
+.sos-row { padding: var(--sos-space-3) 0; border-bottom: 1px solid var(--sos-line); background: none; }
+.sos-row:hover { background: var(--sos-copper-glow); }
+.sos-entries > .sos-row > span:first-child { font-variant-numeric: tabular-nums; }
+
+/* ---- map: the plate the geography sits on ---- */
+.sos-map-frame { background: var(--sos-steel); }
+[data-theme="field"] .sos-map-frame :is(button, select) { border-radius: var(--sos-radius-sm); }
+.sos-ledger tbody th { text-transform: none; letter-spacing: normal; font-size: 15px; color: var(--sos-text-hi); }
+.sos-rank.sos-ledger tbody th { font-weight: 600 !important; }
+@media print { .sos-map-frame { border-color: #000; } .sos-row { break-inside: avoid; } }

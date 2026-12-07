@@ -9,7 +9,7 @@ import { GeoLayer } from "./GeoLayer";
  * Hex map rendered as SVG from the exported GeoJSON (no tile server, no
  * third-party script, so the site's CSP stays closed). Works for any region
  * the ETL exported: "us" (r4/r5), "states/tx" (r6/r7), "metros/dfw"
- * (r7/r8/r9). The resolution follows zoom. Colour is copper opacity by MII,
+ * (r7/r8/r9). The resolution follows zoom. Colour is accent opacity by MII,
  * quantised to the legend bands, over the land drawn by GeoLayer — the map
  * reads as instrumentation on the steel ground, not a heatmap.
  *
@@ -306,7 +306,7 @@ export function HexMap({
   };
 
   return (
-    <div style={{ position: "relative", background: "var(--sos-e1)", border: "1px solid var(--sos-line)", borderRadius: "10px", overflow: "hidden" }}>
+    <div className="sos-frame sos-map-frame" style={{ position: "relative", overflow: "hidden" }}>
       <style>{`
         .sos-focus-halo { animation: sosFocusPulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes sosFocusPulse { 0% { opacity: .5; transform: scale(.6); } 70% { opacity: 0; } 100% { opacity: 0; transform: scale(2.4); } }

@@ -55,7 +55,7 @@ export default function RankingsPage() {
       </p>
 
       <div style={{ overflowX: "auto", margin: "0 -4px" }}>
-        <table className="sos-rank" style={{ width: "100%", minWidth: 560, borderCollapse: "collapse" }}>
+        <table className="sos-rank sos-ledger" style={{ minWidth: 560 }}>
           <caption className="sos-note" style={{ captionSide: "top", textAlign: "left", marginBottom: 10 }}>
             MII on the national scale · {KINDS.map((k) => KIND_SHORT[k]).join(" · ")} are businesses counted in the metro
           </caption>
@@ -127,7 +127,7 @@ function td(
   align: "left" | "right" = "left",
 ): React.CSSProperties {
   return {
-    fontFamily: family === "mono" ? "var(--sos-mono)" : "var(--sos-serif)",
+    fontFamily: family === "mono" ? "var(--sos-mono)" : "var(--sos-sans)",
     fontSize: family === "mono" ? 13 : 16,
     color: `var(--sos-text-${tone})`,
     textAlign: align,
