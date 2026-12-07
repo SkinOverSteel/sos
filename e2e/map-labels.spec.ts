@@ -1,0 +1,17 @@
+import { expect, test } from "@playwright/test";
+
+test("map labels keep their screen size when resized and zoomed", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/map");
+  const denver = page.locator(".map-plot text").filter({ hasText: /^Denver$/ });
+  const screenSize = () => denver.evaluate(node =>
+    parseFloat(getComputedStyle(node).fontSize) * (node as SVGTextElement).getScreenCTM()!.a
+  );
+
+  await expect.poll(screenSize).toBeCloseTo(12, 1);
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  await expect.poll(screenSize).toBeCloseTo(12, 1);
+  await page.setViewportSize({ width: 1120, height: 844 });
+  await expect.poll(screenSize).toBeCloseTo(12, 1);
+});

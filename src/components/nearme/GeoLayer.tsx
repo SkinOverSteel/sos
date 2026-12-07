@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 
 /**
  * The static geography that sits UNDER the hex grid: US land as the E1 "steel"
@@ -75,9 +75,11 @@ type Props = {
   zoom: number;
   /** viewBox units per label glyph, matched to the HexMap's metro labels. */
   labelPx: number;
+  metros: { name: string; lon: number; lat: number }[];
+  children: ReactNode;
 };
 
-export function GeoLayer({ project, region, zoom, labelPx }: Props) {
+export function GeoLayer({ project, region, zoom, labelPx, metros, children }: Props) {
   const [nation, setNation] = useState<Nation | null>(null);
   const [states, setStates] = useState<States | null>(null);
   const [counties, setCounties] = useState<Counties | null>(null);
@@ -106,38 +108,50 @@ export function GeoLayer({ project, region, zoom, labelPx }: Props) {
   const countyLines = useMemo(() => (counties ? linePath(counties.lines, project) : ""), [counties, project]);
   const countyMajor = useMemo(() => (counties ? linePath(counties.major, project) : ""), [counties, project]);
 
+  const labels = useMemo(() => {
+    const cities = metros.filter(city => detail || zoom >= 1.8 || /^(Seattle|Los Angeles|Denver|Dallas|Chicago|Atlanta|New York)/.test(city.name));
+    const candidates = [
+      ...cities.map(city => ({ ...city, text: city.name, size: labelPx })),
+      ...(!detail && zoom >= 1.8 ? states?.labels ?? [] : []).map(state => ({
+        ...state, text: state.a, size: labelPx * 11 / 12,
+      })),
+    ];
+    // Reserve a padded box for each label, in projection units. Cities get
+    // first choice; state abbreviations fill the remaining space on zoom.
+    const placed: { text: string; x: number; y: number; size: number; halfWidth: number }[] = [];
+    for (const { lon, lat, text, size } of candidates) {
+      const [x, y] = project(lon, lat);
+      const halfWidth = size * (text.length * 0.38 + 0.35);
+      if (placed.some(other => Math.abs(y - other.y) < labelPx * 1.35 &&
+        Math.abs(x - other.x) < halfWidth + other.halfWidth)) continue;
+      placed.push({ text, x, y, size, halfWidth });
+    }
+    return placed;
+  }, [metros, states, detail, zoom, labelPx, project]);
+
   // Strokes are in viewBox units; divide by zoom to hold a steady on-screen weight.
   const w = (px: number) => px / zoom;
 
   return (
-    <g aria-hidden="true" style={{ pointerEvents: "none" }}>
-      {land && <path d={land} fill="var(--sos-e1)" fillRule="evenodd" stroke="none" />}
-      {detail && countyLines && (
-        <path d={countyLines} fill="none" stroke="var(--sos-line-soft)" strokeWidth={w(0.4)} strokeOpacity={0.7} />
-      )}
-      {detail
-        ? countyMajor && <path d={countyMajor} fill="none" stroke="var(--sos-line)" strokeWidth={w(0.8)} />
-        : stateLines && <path d={stateLines} fill="none" stroke="var(--sos-line)" strokeWidth={w(0.7)} strokeOpacity={0.9} />}
-      {!detail && zoom >= 1.8 &&
-        states?.labels.map((s) => {
-          const [x, y] = project(s.lon, s.lat);
-          return (
-            <text
-              key={s.a}
-              x={x}
-              y={y}
-              textAnchor="middle"
-              dominantBaseline="central"
-              fontFamily="var(--sos-mono)"
-              fontSize={labelPx * 0.82}
-              letterSpacing="0.1em"
-              fill="var(--sos-text-lo)"
-              style={{ textTransform: "uppercase" }}
-            >
-              {s.a}
-            </text>
-          );
-        })}
-    </g>
+    <>
+      <g aria-hidden="true" style={{ pointerEvents: "none" }}>
+        {land && <path d={land} fill="var(--sos-e1)" fillRule="evenodd" stroke="none" />}
+        {detail && countyLines && (
+          <path d={countyLines} fill="none" stroke="var(--sos-line-soft)" strokeWidth={w(0.4)} strokeOpacity={0.7} />
+        )}
+        {detail
+          ? countyMajor && <path d={countyMajor} fill="none" stroke="var(--sos-line)" strokeWidth={w(0.8)} />
+          : stateLines && <path d={stateLines} fill="none" stroke="var(--sos-line)" strokeWidth={w(0.7)} strokeOpacity={0.9} />}
+      </g>
+      {children}
+      <g aria-hidden="true" pointerEvents="none" textAnchor="middle" dominantBaseline="central"
+        fontFamily="var(--sos-mono)" fill="var(--sos-text-hi)"
+        stroke="var(--sos-e0)" strokeWidth={labelPx / 4} strokeLinejoin="round"
+        style={{ textTransform: "uppercase", paintOrder: "stroke" }}>
+        {labels.map(({ text, x, y, size }) => (
+          <text key={text} x={x} y={y} fontSize={size} letterSpacing={size * 0.08}>{text}</text>
+        ))}
+      </g>
+    </>
   );
 }

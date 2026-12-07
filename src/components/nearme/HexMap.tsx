@@ -267,7 +267,19 @@ export function HexMap({
     prevPaths.current = paths;
   }, [features, paths]);
 
-  const labelPx = (11 * Math.max(1, H / height)) / Math.sqrt(z);
+  // The SVG uses xMidYMid meet: the smaller dimension sets its scale.
+  const [baseScale, setBaseScale] = useState(1);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      const scale = Math.min(contentRect.width / W, contentRect.height / H);
+      if (scale > 0) setBaseScale(scale);
+    });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [H]);
+  const labelPx = 12 / (baseScale * z);
   const zoomBy = (k: number) => animateTo(viewRef.current.z * k, viewRef.current.cx, viewRef.current.cy);
   const zoomAt = (k: number, fx: number, fy: number) => {
     const b = boxOf(viewRef.current);
@@ -385,33 +397,16 @@ export function HexMap({
           }}
         >
           <rect x={-W} y={-H} width={W * 3} height={H * 3} fill="var(--sos-e0)" />
-          <GeoLayer project={project} region={region} zoom={z} labelPx={labelPx} />
-          {exit && (
-            <g style={{ opacity: exit.op, transition: "opacity 200ms ease", pointerEvents: "none" }}>
-              {exit.paths.map((p) => hex(p, false))}
+          <GeoLayer project={project} region={region} zoom={z} labelPx={labelPx} metros={labels}>
+            {exit && (
+              <g style={{ opacity: exit.op, transition: "opacity 200ms ease", pointerEvents: "none" }}>
+                {exit.paths.map((p) => hex(p, false))}
+              </g>
+            )}
+            <g style={{ opacity: enterOp, transition: "opacity 200ms ease" }}>
+              {paths.map((p) => hex(p, true))}
             </g>
-          )}
-          <g style={{ opacity: enterOp, transition: "opacity 200ms ease" }}>
-            {paths.map((p) => hex(p, true))}
-          </g>
-          {labels.filter((c) => region !== "us" || z >= 1.8 || /^(Seattle|Los Angeles|Denver|Dallas|Chicago|Atlanta|New York)/.test(c.name)).map((c) => {
-            const [x, y] = project(c.lon, c.lat);
-            return (
-              <text
-                key={c.name}
-                x={x}
-                y={y}
-                textAnchor="middle"
-                fontFamily="var(--sos-mono)"
-                fontSize={labelPx}
-                letterSpacing="0.08em"
-                fill="var(--sos-text-md)"
-                style={{ pointerEvents: "none", textTransform: "uppercase", paintOrder: "stroke", stroke: "var(--sos-e0)", strokeWidth: labelPx / 4 }}
-              >
-                {c.name}
-              </text>
-            );
-          })}
+          </GeoLayer>
           {focusXY && (
             <g transform={`translate(${focusXY[0]} ${focusXY[1]})`} style={{ pointerEvents: "none" }}>
               {ring25 > 0 && (
