@@ -257,7 +257,7 @@ export function HexMap({
             setExit((e) => (e && e.id === id ? { ...e, op: 0 } : e));
           }),
         );
-        const t = setTimeout(() => setExit((e) => (e && e.id === id ? null : e)), 280);
+        const t = setTimeout(() => setExit((e) => (e && e.id === id ? null : e)), 220);
         prevFeat.current = features;
         prevPaths.current = paths;
         return () => { cancelAnimationFrame(r1); clearTimeout(t); };
@@ -291,6 +291,7 @@ export function HexMap({
     return (
       <path
         key={p.f.properties.h3}
+        data-cell={interactive ? p.f.properties.h3 : undefined}
         d={p.d}
         fill="var(--sos-copper)"
         fillOpacity={on ? Math.min(0.92, miiOpacity(m) + 0.22) : miiOpacity(m)}
@@ -298,7 +299,9 @@ export function HexMap({
         strokeWidth={on ? 1.4 / z : 0}
         style={on ? { filter: "drop-shadow(0 0 3px var(--sos-copper-hot))" } : undefined}
         onPointerEnter={interactive ? () => setHover(p.f) : undefined}
-        onPointerLeave={interactive ? () => setHover((h) => (h === p.f ? null : h)) : undefined}
+        onPointerLeave={interactive ? (event) => {
+          if (event.pointerType !== "touch") setHover((h) => h === p.f ? null : h);
+        } : undefined}
       >
         <title>{`MII ${m} · ${p.f.properties.n} listings`}</title>
       </path>
@@ -307,183 +310,197 @@ export function HexMap({
 
   return (
     <div className="sos-frame sos-map-frame" style={{ position: "relative", overflow: "hidden" }}>
-      <style>{`
-        .sos-focus-halo { animation: sosFocusPulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-        @keyframes sosFocusPulse { 0% { opacity: .5; transform: scale(.6); } 70% { opacity: 0; } 100% { opacity: 0; transform: scale(2.4); } }
-        @media (prefers-reduced-motion: reduce) { .sos-focus-halo { animation: none; opacity: .4; transform: none; } }
-      `}</style>
-      <svg
-        ref={svgRef}
-        role="img"
-        aria-label="Hex map colored by Metabolic Infrastructure Index"
-        tabIndex={0}
-        viewBox={`${vx} ${vy} ${vw} ${vh}`}
-        style={{ display: "block", width: "100%", height, cursor: dragging ? "grabbing" : "grab", outline: "none", touchAction: "none" }}
-        onWheel={(e) => {
-          e.preventDefault();
-          const [fx, fy] = frac(e);
-          zoomAt(e.deltaY < 0 ? 1.18 : 1 / 1.18, fx, fy);
-        }}
-        onDoubleClick={(e) => {
-          const [fx, fy] = frac(e);
-          zoomAt(1.8, fx, fy);
-        }}
-        onPointerDown={(e) => {
-          drag.current = { x: e.clientX, y: e.clientY, cx: viewRef.current.cx, cy: viewRef.current.cy };
-          setDragging(true);
-          setTip(null);
-          (e.target as Element).setPointerCapture?.(e.pointerId);
-        }}
-        onPointerMove={(e) => {
-          if (!svgRef.current) return;
-          if (drag.current) {
-            const scale = W / viewRef.current.z / svgRef.current.clientWidth;
-            jump(viewRef.current.z, drag.current.cx - (e.clientX - drag.current.x) * scale, drag.current.cy - (e.clientY - drag.current.y) * scale);
-            return;
-          }
-          if (hoverRef.current) {
-            const r = svgRef.current.getBoundingClientRect();
-            const x = e.clientX - r.left, y = e.clientY - r.top;
-            setTip({ x, y, flipX: x > r.width - 190, flipY: y > r.height - 96 });
-          }
-        }}
-        onPointerUp={() => {
-          drag.current = null;
-          setDragging(false);
-        }}
-        onPointerLeave={() => {
-          drag.current = null;
-          setDragging(false);
-          setHover(null);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "+" || e.key === "=") zoomBy(1.25);
-          else if (e.key === "-") zoomBy(0.8);
-          else if (e.key === "ArrowLeft") pan(-40, 0);
-          else if (e.key === "ArrowRight") pan(40, 0);
-          else if (e.key === "ArrowUp") pan(0, -40);
-          else if (e.key === "ArrowDown") pan(0, 40);
-          else return;
-          e.preventDefault();
-        }}
-      >
-        <rect x={-W} y={-H} width={W * 3} height={H * 3} fill="var(--sos-e0)" />
-        <GeoLayer project={project} region={region} zoom={z} labelPx={labelPx} />
-        {exit && (
-          <g style={{ opacity: exit.op, transition: "opacity 260ms ease", pointerEvents: "none" }}>
-            {exit.paths.map((p) => hex(p, false))}
-          </g>
-        )}
-        <g style={{ opacity: enterOp, transition: "opacity 260ms ease" }}>
-          {paths.map((p) => hex(p, true))}
-        </g>
-        {labels.map((c) => {
-          const [x, y] = project(c.lon, c.lat);
-          return (
-            <text
-              key={c.name}
-              x={x}
-              y={y}
-              textAnchor="middle"
-              fontFamily="var(--sos-mono)"
-              fontSize={labelPx}
-              letterSpacing="0.08em"
-              fill="var(--sos-text-md)"
-              style={{ pointerEvents: "none", textTransform: "uppercase", paintOrder: "stroke", stroke: "var(--sos-e0)", strokeWidth: labelPx / 4 }}
-            >
-              {c.name}
-            </text>
-          );
-        })}
-        {focusXY && (
-          <g transform={`translate(${focusXY[0]} ${focusXY[1]})`} style={{ pointerEvents: "none" }}>
-            {ring25 > 0 && (
-              <circle r={ring25} fill="none" stroke="var(--sos-text-md)" strokeOpacity={0.5} strokeWidth={0.8 / z} strokeDasharray={`${3 / z} ${3 / z}`} />
-            )}
-            <circle className="sos-focus-halo" r={9 / z} fill="none" stroke="var(--sos-copper-hot)" strokeWidth={2 / z} />
-            <circle r={9 / z} fill="none" stroke="var(--sos-text-hi)" strokeWidth={1.4 / z} />
-            <circle r={2.5 / z} fill="var(--sos-text-hi)" />
-          </g>
-        )}
-      </svg>
-
-      <div style={{ position: "absolute", top: 10, right: 10, display: "flex", gap: 4 }}>
-        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.3)} style={btn}>+</button>
-        <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.3)} style={btn}>−</button>
-        <button type="button" aria-label="Reset view" onClick={() => animateTo(home().z, home().cx, home().cy)} style={{ ...btn, fontSize: 13 }}>⟲</button>
-      </div>
-
-      {showLegend && (
-        <div
-          style={{ position: "absolute", top: 10, left: 10, fontFamily: "var(--sos-mono)", fontSize: 11, letterSpacing: "0.04em", color: "var(--sos-text-md)", background: "rgba(18,22,26,0.82)", border: "1px solid var(--sos-line)", borderRadius: 8, padding: "9px 11px", display: "grid", gap: 4 }}
+      <div className="map-plot" style={{ position: "relative" }}>
+        <svg
+          ref={svgRef}
+          role="img"
+          aria-label="Hex map colored by Metabolic Infrastructure Index. Arrow keys pan, plus and minus zoom, Enter reads the nearest cell to the center."
+          tabIndex={0}
+          viewBox={`${vx} ${vy} ${vw} ${vh}`}
+          style={{ display: "block", width: "100%", height, cursor: dragging ? "grabbing" : "grab", outline: "none", touchAction: "none" }}
+          onWheel={(e) => {
+            e.preventDefault();
+            const [fx, fy] = frac(e);
+            zoomAt(e.deltaY < 0 ? 1.18 : 1 / 1.18, fx, fy);
+          }}
+          onDoubleClick={(e) => {
+            const [fx, fy] = frac(e);
+            zoomAt(1.8, fx, fy);
+          }}
+          onPointerDown={(e) => {
+            drag.current = { x: e.clientX, y: e.clientY, cx: viewRef.current.cx, cy: viewRef.current.cy };
+            setDragging(true);
+            setTip(null);
+            (e.target as Element).setPointerCapture?.(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            if (!svgRef.current) return;
+            if (drag.current) {
+              const scale = W / viewRef.current.z / svgRef.current.clientWidth;
+              jump(viewRef.current.z, drag.current.cx - (e.clientX - drag.current.x) * scale, drag.current.cy - (e.clientY - drag.current.y) * scale);
+              return;
+            }
+            if (hoverRef.current) {
+              const r = svgRef.current.getBoundingClientRect();
+              const x = e.clientX - r.left, y = e.clientY - r.top;
+              setTip({ x, y, flipX: x > r.width - 190, flipY: y > r.height - 96 });
+            }
+          }}
+          onPointerUp={(event) => {
+            const start = drag.current;
+            if (event.pointerType === "touch" && start && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) {
+              const cell = document.elementFromPoint(event.clientX, event.clientY)?.getAttribute("data-cell");
+              setHover(paths.find(({ f }) => f.properties.h3 === cell)?.f ?? null);
+            }
+            drag.current = null;
+            setDragging(false);
+          }}
+          onPointerCancel={() => { drag.current = null; setDragging(false); }}
+          onPointerLeave={(event) => {
+            drag.current = null;
+            setDragging(false);
+            if (event.pointerType !== "touch") setHover(null);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "+" || e.key === "=") zoomBy(1.25);
+            else if (e.key === "-") zoomBy(0.8);
+            else if (e.key === "ArrowLeft") pan(-40, 0);
+            else if (e.key === "ArrowRight") pan(40, 0);
+            else if (e.key === "ArrowUp") pan(0, -40);
+            else if (e.key === "ArrowDown") pan(0, 40);
+            else if (e.key === "Enter") {
+              // Read the closest visible cell to the center after keyboard panning.
+              let distance = Infinity;
+              let closest: Feature | null = null;
+              for (const { f } of paths) {
+                const [lon, lat] = f.geometry.coordinates[0][0];
+                const [x, y] = project(lon, lat);
+                if (x < vx || x > vx + vw || y < vy || y > vy + vh) continue;
+                const d = Math.hypot(x - vx - vw / 2, y - vy - vh / 2);
+                if (d < distance) { closest = f; distance = d; }
+              }
+              setHover(closest);
+              setTip(null);
+            } else return;
+            e.preventDefault();
+          }}
         >
-          <div style={{ color: "var(--sos-text-lo)", textTransform: "uppercase", marginBottom: 2 }}>Index</div>
+          <rect x={-W} y={-H} width={W * 3} height={H * 3} fill="var(--sos-e0)" />
+          <GeoLayer project={project} region={region} zoom={z} labelPx={labelPx} />
+          {exit && (
+            <g style={{ opacity: exit.op, transition: "opacity 200ms ease", pointerEvents: "none" }}>
+              {exit.paths.map((p) => hex(p, false))}
+            </g>
+          )}
+          <g style={{ opacity: enterOp, transition: "opacity 200ms ease" }}>
+            {paths.map((p) => hex(p, true))}
+          </g>
+          {labels.filter((c) => region !== "us" || z >= 1.8 || /^(Seattle|Los Angeles|Denver|Dallas|Chicago|Atlanta|New York)/.test(c.name)).map((c) => {
+            const [x, y] = project(c.lon, c.lat);
+            return (
+              <text
+                key={c.name}
+                x={x}
+                y={y}
+                textAnchor="middle"
+                fontFamily="var(--sos-mono)"
+                fontSize={labelPx}
+                letterSpacing="0.08em"
+                fill="var(--sos-text-md)"
+                style={{ pointerEvents: "none", textTransform: "uppercase", paintOrder: "stroke", stroke: "var(--sos-e0)", strokeWidth: labelPx / 4 }}
+              >
+                {c.name}
+              </text>
+            );
+          })}
+          {focusXY && (
+            <g transform={`translate(${focusXY[0]} ${focusXY[1]})`} style={{ pointerEvents: "none" }}>
+              {ring25 > 0 && (
+                <circle r={ring25} fill="none" stroke="var(--sos-text-md)" strokeOpacity={0.5} strokeWidth={0.8 / z} strokeDasharray={`${3 / z} ${3 / z}`} />
+              )}
+              <circle r={12 / z} fill="none" stroke="var(--sos-copper-hot)" strokeWidth={2 / z} />
+              <circle r={9 / z} fill="none" stroke="var(--sos-text-hi)" strokeWidth={1.4 / z} />
+              <circle r={2.5 / z} fill="var(--sos-text-hi)" />
+            </g>
+          )}
+        </svg>
+
+        <div style={{ position: "absolute", top: 10, right: 10, display: "flex", gap: 4 }}>
+          <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.3)} style={btn}>+</button>
+          <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.3)} style={btn}>−</button>
+          <button type="button" aria-label="Reset view" onClick={() => animateTo(home().z, home().cx, home().cy)} style={{ ...btn, fontSize: 13 }}>⟲</button>
+        </div>
+
+        {hover && tip && !dragging && (
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: tip.x + (tip.flipX ? -14 : 14),
+              top: tip.y + (tip.flipY ? -14 : 14),
+              transform: `translate(${tip.flipX ? "-100%" : "0"}, ${tip.flipY ? "-100%" : "0"})`,
+              pointerEvents: "none",
+              fontFamily: "var(--sos-mono)",
+              fontSize: 11.5,
+              lineHeight: 1.5,
+              letterSpacing: "0.03em",
+              color: "var(--sos-text-md)",
+              background: "rgba(18,22,26,0.94)",
+              border: "1px solid var(--sos-line)",
+              borderRadius: 8,
+              padding: "7px 9px",
+              whiteSpace: "nowrap",
+              boxShadow: "0 4px 14px rgba(0,0,0,0.45)",
+              zIndex: 2,
+            }}
+          >
+            <div>
+              <b style={{ color: "var(--sos-text-hi)", fontSize: 13 }}>MII {val(hover)}</b>
+              <span style={{ color: "var(--sos-copper-hot)" }}> · {miiBand(val(hover))}</span>
+            </div>
+            <div style={{ color: "var(--sos-text-lo)" }}>
+              TRT {hover.properties.trt} · GLP-1 {hover.properties.glp1} · Rx {hover.properties.pharmacy} · gym {hover.properties.gym}
+            </div>
+            <div style={{ color: "var(--sos-text-lo)" }}>
+              {hover.properties.n} listings{hover.properties.coverage === "registry" ? " · registry only" : ""}
+            </div>
+          </div>
+        )}
+
+        {showReadout && (
+          <div
+            aria-live="polite"
+            style={{ position: "absolute", left: 10, bottom: 10, fontFamily: "var(--sos-mono)", fontSize: 12, letterSpacing: "0.04em", color: "var(--sos-text-md)", background: "rgba(18,22,26,0.85)", border: "1px solid var(--sos-line)", borderRadius: 8, padding: "8px 10px", maxWidth: "calc(100% - 20px)" }}
+          >
+            {error ? (
+              "Map data unavailable."
+            ) : hover ? (
+              <>
+                <b style={{ color: "var(--sos-text-hi)" }}>MII {val(hover)}</b> · {miiBand(val(hover))} · r{res}
+                {hover.properties.coverage === "registry" ? " · registry layers only" : ""}
+                <br />
+                TRT {hover.properties.trt} · GLP-1 {hover.properties.glp1} · Rx {hover.properties.pharmacy} · gym {hover.properties.gym}
+              </>
+            ) : (
+              <>
+                res {res} · {paths.length} hexes · drag to pan, wheel to zoom
+              </>
+            )}
+          </div>
+        )}
+      </div>
+      {showLegend && (
+        <div className="density-legend">
+          <div style={{ color: "var(--sos-text-lo)", textTransform: "uppercase", marginBottom: 2 }}>Density index</div>
           {[80, 60, 35, 10].map((v) => (
             <div key={v} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 3, background: "var(--sos-copper)", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
+              <span aria-hidden="true" style={{ width: 14, height: 14, clipPath: "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)", background: "var(--sos-copper)", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
               {miiBand(v)}
             </div>
           ))}
         </div>
       )}
 
-      {hover && tip && !dragging && (
-        <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            left: tip.x + (tip.flipX ? -14 : 14),
-            top: tip.y + (tip.flipY ? -14 : 14),
-            transform: `translate(${tip.flipX ? "-100%" : "0"}, ${tip.flipY ? "-100%" : "0"})`,
-            pointerEvents: "none",
-            fontFamily: "var(--sos-mono)",
-            fontSize: 11.5,
-            lineHeight: 1.5,
-            letterSpacing: "0.03em",
-            color: "var(--sos-text-md)",
-            background: "rgba(18,22,26,0.94)",
-            border: "1px solid var(--sos-line)",
-            borderRadius: 8,
-            padding: "7px 9px",
-            whiteSpace: "nowrap",
-            boxShadow: "0 4px 14px rgba(0,0,0,0.45)",
-            zIndex: 2,
-          }}
-        >
-          <div>
-            <b style={{ color: "var(--sos-text-hi)", fontSize: 13 }}>MII {val(hover)}</b>
-            <span style={{ color: "var(--sos-copper-hot)" }}> · {miiBand(val(hover))}</span>
-          </div>
-          <div style={{ color: "var(--sos-text-lo)" }}>
-            TRT {hover.properties.trt} · GLP-1 {hover.properties.glp1} · Rx {hover.properties.pharmacy} · gym {hover.properties.gym}
-          </div>
-          <div style={{ color: "var(--sos-text-lo)" }}>
-            {hover.properties.n} listings{hover.properties.coverage === "registry" ? " · registry only" : ""}
-          </div>
-        </div>
-      )}
-
-      {showReadout && (
-        <div
-          aria-live="polite"
-          style={{ position: "absolute", left: 10, bottom: 10, fontFamily: "var(--sos-mono)", fontSize: 12, letterSpacing: "0.04em", color: "var(--sos-text-md)", background: "rgba(18,22,26,0.85)", border: "1px solid var(--sos-line)", borderRadius: 8, padding: "8px 10px", maxWidth: "calc(100% - 20px)" }}
-        >
-          {error ? (
-            "Map data unavailable."
-          ) : hover ? (
-            <>
-              <b style={{ color: "var(--sos-text-hi)" }}>MII {val(hover)}</b> · {miiBand(val(hover))} · r{res}
-              {hover.properties.coverage === "registry" ? " · registry layers only" : ""}
-              <br />
-              TRT {hover.properties.trt} · GLP-1 {hover.properties.glp1} · Rx {hover.properties.pharmacy} · gym {hover.properties.gym}
-            </>
-          ) : (
-            <>
-              res {res} · {paths.length} hexes · drag to pan, wheel to zoom
-            </>
-          )}
-        </div>
-      )}
     </div>
   );
 }

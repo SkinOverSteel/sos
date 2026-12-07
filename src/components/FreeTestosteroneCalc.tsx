@@ -342,6 +342,7 @@ export function FreeTestosteroneCalc() {
                   {fmt(result.freePct, 1)}% of total
                 </strong>
               </p>
+              <div className="fraction-track" aria-hidden="true"><i style={{ width: Math.min(100, Math.max(0, result.freePct)) + "%" }} /></div>
             </div>
 
             <div>
@@ -355,6 +356,7 @@ export function FreeTestosteroneCalc() {
               <p className="sos-note" style={{ marginTop: "4px" }}>
                 {fmt(result.bioNmolL, 1)} nmol/L · {fmt(result.bioPct, 0)}% of total
               </p>
+              <div className="fraction-track" aria-hidden="true"><i style={{ width: Math.min(100, Math.max(0, result.bioPct)) + "%" }} /></div>
             </div>
           </div>
 

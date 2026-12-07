@@ -56,7 +56,7 @@ export function ArticleMeta({
       >
         {a.deck}
       </p>
-      <div
+      <div className="article-review-band"
         style={{
           display: "flex",
           alignItems: "center",

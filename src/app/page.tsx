@@ -1,4 +1,3 @@
-import { MorseSOS } from "@/components/MorseSOS";
 import { MaterialSection } from "@/components/graphics/MaterialSection";
 import { SituationMark, StageMark } from "@/components/graphics/Signals";
 import Link from "next/link";
@@ -69,7 +68,6 @@ export default function Home() {
                   Get support now
                 </Link>
               </div>
-              <div className="sos-home__material" aria-hidden="true"><MorseSOS /></div>
             </div>
 
             {/* The instrument panel: zip finder, self-check, the Log —

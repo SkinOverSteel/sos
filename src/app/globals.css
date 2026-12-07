@@ -828,13 +828,6 @@ a.sos-card:hover {
     transparent 58%
   ) var(--sos-e0);
 }
-.sos-home__material {
-  height: clamp(66px, 9vw, 106px);
-  margin-top: 26px;
-  background: var(--sos-steel) url("/editorial/evening-cuff.webp") center / cover no-repeat;
-  border: 1px solid var(--sos-line);
-  border-radius: var(--sos-radius-md);
-}
 .sos-home__section .sos-home__title,
 .sos-home__log .sos-home__title {
   scroll-margin-top: 100px;
@@ -2801,7 +2794,7 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   outline-offset: 2px;
 }
 @media (max-width: 640px) {
-  .sos-journal-care .sos-map-frame > svg { max-height: 370px; }
+  .sos-journal-care .sos-map-frame .map-plot > svg { max-height: 370px; }
 }
 
 .sos-journal {

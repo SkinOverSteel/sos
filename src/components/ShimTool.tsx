@@ -116,6 +116,14 @@ function bandFor(total: number): Band {
   };
 }
 
+const scaleBands: { label: string; scores: number[] }[] = [];
+for (let score = 5; score <= 25; score++) {
+  const { label } = bandFor(score);
+  const previous = scaleBands.at(-1);
+  if (previous?.label === label) previous.scores.push(score);
+  else scaleBands.push({ label, scores: [score] });
+}
+
 // Short item labels for the clinician summary (order matches QUESTIONS).
 const ITEM_SHORT = [
   "Confidence",
@@ -289,6 +297,21 @@ export function ShimTool() {
               <span className="sos-unit"> / 25</span>
             </span>
             <span className={`sos-badge sos-badge--${band.tone}`}>{band.label}</span>
+          </div>
+
+          <div className="score-scale" aria-label="SHIM scoring bands">
+            <div className="score-scale__ticks" aria-hidden="true">
+              {scaleBands.map(({ label, scores }) => (
+                <div key={label} style={{ flex: scores.length }}>
+                  {scores.map((n) => <i key={n} className={n === total ? "selected" : undefined} />)}
+                </div>
+              ))}
+            </div>
+            <p>{scaleBands.map(({ label, scores }) => (
+              <span key={label} className={label === band.label ? "selected" : undefined}>
+                {scores[0]}–{scores.at(-1)} {label}
+              </span>
+            ))}</p>
           </div>
 
           <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>

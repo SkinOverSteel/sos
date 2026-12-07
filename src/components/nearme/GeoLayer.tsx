@@ -118,7 +118,7 @@ export function GeoLayer({ project, region, zoom, labelPx }: Props) {
       {detail
         ? countyMajor && <path d={countyMajor} fill="none" stroke="var(--sos-line)" strokeWidth={w(0.8)} />
         : stateLines && <path d={stateLines} fill="none" stroke="var(--sos-line)" strokeWidth={w(0.7)} strokeOpacity={0.9} />}
-      {!detail &&
+      {!detail && zoom >= 1.8 &&
         states?.labels.map((s) => {
           const [x, y] = project(s.lon, s.lat);
           return (

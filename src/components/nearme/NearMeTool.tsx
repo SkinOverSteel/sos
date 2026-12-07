@@ -154,12 +154,19 @@ function stateBox(h: ZipHit): Bbox {
   return { south: h.lat - 1.5, north: h.lat + 1.5, west: h.lon - 2, east: h.lon + 2 };
 }
 
+const categoryPaths: Record<Kind, string> = {
+  trt: "M8 3h8v4H8zM9 7v2l-2 2v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8l-2-2V7M8 14h8",
+  glp1: "m4 20 3-6L17 4l3 3L10 17zM14 7l3 3",
+  pharmacy: "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
+  gym: "M3 8v8m4-11v14m0-7h10m0-7v14m4-11v8",
+};
+
 function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; pool: Poi[]; lat: number; lon: number; inMetro: boolean; onReport: (p: Ranked) => void }) {
   const list = nearest(pool, lat, lon, kind);
   const pub = PUBLISHED_PRICE[kind];
   return (
     <section style={{ marginBottom: 30 }}>
-      <h2 className="sos-h2" style={{ marginBottom: 4 }}>{KIND_LABELS[kind]}</h2>
+      <h2 className="sos-h2" style={{ marginBottom: 4 }}><svg className="category-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={categoryPaths[kind]} /></svg>{KIND_LABELS[kind]}</h2>
       <p className="sos-note" style={{ marginBottom: 12 }}>
         Published range ${pub.low}–${pub.high}{pub.unit} · <Link href={pub.href}>{pub.source}</Link>
       </p>

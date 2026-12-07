@@ -1,9 +1,9 @@
-/** The CSS token follows the active theme. Static share images use the field swatch. */
+/** The CSS token follows the active theme. Static share images use the Journal paper swatch. */
 export const evidence = {
-  established: { label: "Established", token: "--sos-grade-established", ink: "#5FB58A", path: "M2 8l4 4 8-9" },
-  emerging: { label: "Emerging", token: "--sos-grade-emerging", ink: "#D9A84E", path: "M2 13V9m5 4V6m5 7V2" },
-  anecdote: { label: "Anecdote", token: "--sos-grade-anecdote", ink: "#949FAB", path: "M2 3h12v8H7l-4 3v-3H2z" },
-  "high-risk": { label: "High risk", token: "--sos-emergency-hot", ink: "#FF6B5E", path: "M8 1.5 15 14H1zM8 6v3m0 2v.3" },
+  established: { label: "Established", token: "--sos-grade-established", ink: "#37704F", path: "M2 8l4 4 8-9" },
+  emerging: { label: "Emerging", token: "--sos-grade-emerging", ink: "#805a17", path: "M2 13V9m5 4V6m5 7V2" },
+  anecdote: { label: "Anecdote", token: "--sos-grade-anecdote", ink: "#515d68", path: "M2 3h12v8H7l-4 3v-3H2z" },
+  "high-risk": { label: "High risk", token: "--sos-emergency-hot", ink: "#981a0f", path: "M8 1.5 15 14H1zM8 6v3m0 2v.3" },
 } as const;
 export type Grade = keyof typeof evidence;
 

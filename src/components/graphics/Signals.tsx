@@ -11,13 +11,13 @@ export function EvidenceMark({ grade, color = "currentColor", size = 14 }: {
 }
 
 export function StageMark({ stage }: { stage: keyof typeof stages }) {
-  return (
-    <svg className="stage-mark" viewBox="0 0 44 12" width="44" height="12" aria-hidden="true">
-      {Object.keys(stages).map((key, i) => (
-        <rect key={key} x={1 + 11 * i} y="2" width="8" height="8" stroke="currentColor" fill={stage === key ? "currentColor" : "none"} />
-      ))}
-    </svg>
-  );
+  const paths = {
+    understand: "M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14",
+    measure: "m3 15 13-12 5 5L8 21zM8 11l3 3m1-7 3 3",
+    care: "M18.5 9c0 5-6.5 12-6.5 12S5.5 14 5.5 9a6.5 6.5 0 1 1 13 0zM14.5 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z",
+    track: "M3 4v16h18M6 15l4-5 4 2 6-7",
+  };
+  return <svg className="stage-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[stage]} /></svg>;
 }
 
 export function SituationMark({ kind }: { kind: keyof typeof situationPaths }) {
