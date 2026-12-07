@@ -13,7 +13,7 @@ export function CostShares({ lines, total }: {
         <g key={name} transform={`translate(0 ${i * 24 + 15})`}>
           <text fill="currentColor">{name}</text>
           <path d="M98 -4h178" stroke="var(--sos-line)" />
-          <rect x="98" y="-7" width={1.78 * percent} height="6" fill="var(--sos-copper)" />
+          <rect x="98" y="-7" width={1.78 * percent} height="6" fill="currentColor" />
           <text x="319" textAnchor="end" fill="currentColor">{Math.round(percent)}%</text>
         </g>
       ))}

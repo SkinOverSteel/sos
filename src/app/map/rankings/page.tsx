@@ -80,7 +80,7 @@ export default function RankingsPage() {
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 8, justifyContent: "flex-end" }}>
                     <span
                       aria-hidden="true"
-                      style={{ width: 12, height: 12, borderRadius: 3, background: "var(--sos-copper)", opacity: miiOpacity(m.mii_us), border: "1px solid var(--sos-line)" }}
+                      style={{ width: 12, height: 12, borderRadius: 3, background: "var(--sos-text-hi)", opacity: miiOpacity(m.mii_us), border: "1px solid var(--sos-line)" }}
                     />
                     {m.mii_us}
                     <span style={{ color: "var(--sos-text-lo)", fontSize: 11, width: 52, textAlign: "left" }}>{miiBand(m.mii_us)}</span>

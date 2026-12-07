@@ -1930,7 +1930,7 @@ a.sos-card:hover {
   height: 2px;
   transform-origin: left center;
   transform: scaleX(var(--p, 0));
-  background: linear-gradient(90deg, var(--sos-copper), var(--sos-copper-hot));
+  background: var(--sos-copper);
   z-index: 60;
   transition: transform 0.1s linear;
 }
@@ -2736,12 +2736,36 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   --sos-text-hi: var(--journal-ink);
   --sos-text-md: var(--journal-body);
   --sos-text-lo: var(--journal-muted);
-  --sos-line: var(--journal-control);
+  --sos-line: var(--journal-rule);
   --sos-line-soft: var(--journal-rule);
   --sos-line-control: var(--journal-control);
-  --sos-copper: var(--journal-copper);
-  --sos-copper-hot: var(--journal-copper);
-  --sos-signal: var(--journal-copper);
+  --sos-copper: var(--journal-accent);
+  --sos-copper-hot: var(--journal-accent);
+  --sos-signal: var(--journal-accent);
+  --sos-skin: var(--journal-muted);
+  --sos-copper-deep: var(--journal-accent);
+  --sos-copper-glow: rgb(51 95 91 / 9%);
+  --sos-grade-established: var(--journal-accent);
+  --sos-grade-emerging: var(--journal-accent);
+  --sos-grade-anecdote: var(--journal-accent);
+  --sos-emergency-hot: var(--journal-ink);
+  --sos-emergency: var(--journal-ink);
+  --sos-emergency-glow: var(--journal-panel);
+  --sos-steel: var(--journal-graphite);
+  --sos-steel-2: var(--journal-steel);
+  --sos-steel-3: var(--journal-steel);
+  --sos-steel-line: var(--journal-control-dark);
+  --sos-steel-line-soft: var(--journal-rule-dark);
+  --sos-on-steel-hi: var(--journal-bone);
+  --sos-on-steel: var(--journal-body-dark);
+  --sos-on-steel-lo: var(--journal-muted-dark);
+  --sos-steel-grain: none;
+  --sos-steel-edge: none;
+  --sos-steel-shadow: none;
+  --sos-edge-hi: none;
+  --sos-shadow-1: none;
+  --sos-shadow-2: none;
+  --sos-shadow-3: none;
   color: var(--sos-text-md);
   font-family: var(--sos-sans);
 }
@@ -2757,11 +2781,12 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   font-size: clamp(38px, 5.4vw, 60px);
 }
 :is(.sos-journal, .sos-journal-care) :is(.sos-prose, .sos-page-head p:not(.sos-home__step)) {
-  font: 400 17px/1.55 var(--sos-sans);
+  font: 400 17px/1.6 var(--sos-sans);
 }
 :is(.sos-journal, .sos-journal-care) .sos-btn--primary {
-  background: var(--journal-copper);
+  background: var(--journal-ink);
   color: var(--journal-panel);
+  box-shadow: none;
 }
 :is(.sos-journal, .sos-journal-care) :is(.sos-field, .sos-btn, .sos-map-frame button) {
   min-height: 44px;
@@ -2772,8 +2797,8 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   --sos-e0: var(--sos-steel);
   --sos-e1: var(--sos-steel-3);
   --sos-e2: var(--sos-steel-2);
-  --sos-copper: var(--journal-map-copper);
-  --sos-copper-hot: var(--journal-map-copper);
+  --sos-copper: var(--journal-accent-dark);
+  --sos-copper-hot: var(--journal-accent-dark);
   --sos-text-hi: var(--sos-on-steel-hi);
   --sos-text-md: var(--sos-on-steel);
   --sos-text-lo: var(--sos-on-steel-lo);
@@ -2790,7 +2815,7 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   border-color: var(--journal-control);
 }
 :is(.sos-journal, .sos-journal-care) .sos-field:focus-visible {
-  outline: 2px solid var(--journal-copper);
+  outline: 2px solid var(--journal-accent);
   outline-offset: 2px;
 }
 @media (max-width: 640px) {
@@ -2800,9 +2825,8 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
 .sos-journal {
   background: var(--journal-paper);
   --sos-e3: var(--journal-panel);
-  --sos-skin: var(--journal-copper);
-  --sos-copper-on-steel: var(--journal-map-copper);
-  --sos-copper-on-steel-fill: var(--journal-map-copper);
+  --sos-copper-on-steel: var(--journal-accent-dark);
+  --sos-copper-on-steel-fill: var(--journal-accent-dark);
   --sos-mono: var(--sos-sans);
 }
 .sos-journal .sos-home__masthead { background: var(--journal-paper); }
@@ -2830,7 +2854,7 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
 }
 .sos-journal .sos-opt--sel {
   background: var(--sos-copper-glow);
-  border-color: var(--journal-copper);
+  border-color: var(--journal-accent);
 }
 .sos-journal .sos-q { font: 600 19px/1.35 var(--sos-sans); }
 
@@ -2857,4 +2881,59 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
 }
 @media (max-width: 640px) {
   .sos-methodology-grade { grid-template-columns: 1fr; }
+}
+
+/* Keep the section number and its mark together across the index and headings. */
+.sos-journal :is(.sos-home__spine-n, .sos-home__step) {
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .1em;
+}
+.sos-journal .sos-home__section { padding-block-start: var(--journal-section-gap); }
+.sos-journal .sos-ruler { height: 1px; background: var(--journal-rule); mask: none; }
+.sos-journal .sos-ruler::before { content: none; }
+.sos-header {
+  background: var(--journal-graphite);
+  --sos-text-hi: var(--journal-bone);
+  --sos-text-md: var(--journal-body-dark);
+  --sos-copper: var(--journal-accent-dark);
+  --sos-copper-glow: var(--journal-accent-dark);
+  --sos-emergency-hot: var(--journal-control-dark);
+  --sos-mono: var(--sos-sans);
+}
+:is(.sos-journal, .sos-journal-care) :is(.sos-btn, .sos-card, .sos-field, .sos-readout, .sos-home__panel, .sos-home__spine, .sos-map-frame),
+.sos-header :is(.sos-header__link, .sos-header__support) { border-radius: var(--journal-radius); }
+:is(.sos-journal, .sos-journal-care) :is(.sos-btn--ghost, .sos-opt) { border-color: var(--journal-control); }
+.sos-journal .sos-home__panel--steel .sos-btn--primary {
+  background: var(--journal-bone);
+  color: var(--journal-graphite);
+}
+.sos-journal .sos-home__panel--steel .sos-field {
+  color: var(--journal-ink);
+  background: var(--journal-panel);
+  border-color: var(--journal-control);
+}
+.sos-journal .sos-home__panel--steel .sos-field::placeholder { color: var(--journal-muted); }
+.sos-journal .sos-home__panel--steel, .sos-journal .sos-home__spine {
+  border-color: var(--journal-rule-dark);
+  box-shadow: none;
+}
+:is(.sos-journal, .sos-journal-care) :is(td, output, .sos-num, .cost-shares, .clinical-plate, .score-scale) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+:is(.sos-journal, .sos-journal-care) :focus-visible { outline-offset: 3px; }
+.sos-journal .sos-home__panel--steel :focus-visible { outline: 2px solid var(--journal-accent-dark); }
+
+.sos-journal .sos-home__spine .stage-mark { color: var(--journal-muted-dark); }
+.sos-journal :is(.sos-home__step b, .sos-kicker, .stage-mark, .instrument-mark) { color: var(--sos-text-lo); }
+.sos-journal .sos-home__log .sos-home__step b { color: var(--journal-muted-dark); }
+.sos-journal :is(.sos-home__step b, .sos-home__spine-n) { font-weight: 600; }
+.sos-journal .sos-home__panel--steel { padding: var(--sos-space-6); }
+.sos-journal :is(.sos-readout, .sos-card) { box-shadow: none; }
+.sos-foot {
+  --sos-steel: var(--journal-graphite);
+  --sos-steel-grain: none;
+  --sos-on-steel-hi: var(--journal-bone);
+  --sos-on-steel: var(--journal-body-dark);
+  --sos-on-steel-lo: var(--journal-muted-dark);
+  --sos-copper-on-steel: var(--journal-accent-dark);
 }

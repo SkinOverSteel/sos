@@ -5,7 +5,7 @@
 //
 // Reads the r4 US hex layer (NEXT_PUBLIC_NEARME_DATA_BASE when it is a URL,
 // else the local public/data/nearme copy), the geography in src/data/geo, the
-// metro list in src/data/nearme, and the warm palette from brand/tokens.css,
+// metro list in src/data/nearme, and the Journal palette from brand/tokens.css,
 // then writes public/map/us-preview.svg. Commit the result; it changes only
 // when the data does. Projection and bands match components/nearme/HexMap.
 
@@ -22,19 +22,18 @@ const project = (lon, lat) => [
   ((BBOX.north - lat) / (BBOX.north - BBOX.south)) * H,
 ];
 
-// --- palette: the warm block of the single source of truth (the warm theme is
-// the canonical app theme, so the static map ships on the cream ground too).
+// Match the Journal instrument surfaces used by HexMap.
 const tokens = readFileSync("brand/tokens.css", "utf8");
-const warm = tokens.split('[data-theme="warm"]')[1].split("/* ---- signature")[0];
 const token = (name) => {
-  const m = warm.match(new RegExp(`--sos-${name}:\\s*(#[0-9A-Fa-f]{6}|rgba?\\([^)]*\\))`));
-  if (!m) throw new Error(`token --sos-${name} not found in brand/tokens.css`);
-  return m[1];
+  const match = tokens.match(new RegExp(`--journal-${name}:\\s*(#[0-9a-f]{6})`, "i"));
+  if (!match) throw new Error(`Missing Journal token: ${name}`);
+  return match[1];
 };
-const C = { e0: token("e0"), e1: token("e1"), line: token("line"), copper: token("copper"), md: token("text-md"), lo: token("text-lo") };
+const C = { e0: token("graphite"), e1: token("steel"), line: token("control-dark"),
+  density: token("bone"), md: token("body-dark"), lo: token("muted-dark") };
 
 // --- bands, as lib/nearme.ts miiOpacity
-const opacity = (mii) => (mii >= 75 ? 0.7 : mii >= 50 ? 0.49 : mii >= 25 ? 0.285 : mii >= 5 ? 0.12 : 0);
+const opacity = (mii) => (mii >= 75 ? 0.97 : mii >= 50 ? 0.76 : mii >= 25 ? 0.57 : mii >= 5 ? 0.43 : 0);
 
 // --- data
 const base = (process.env.NEXT_PUBLIC_NEARME_DATA_BASE ?? "/data/nearme").replace(/\/$/, "");
@@ -96,7 +95,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 <rect width="${W}" height="${H}" fill="${C.e0}"/>
 <path d="${land}" fill="${C.e1}" fill-rule="evenodd"/>
 <path d="${stateLines}" fill="none" stroke="${C.line}" stroke-width="0.7" stroke-opacity="0.9"/>
-${[...bands.entries()].sort((a, b) => a[0] - b[0]).map(([op, d]) => `<path d="${d}" fill="${C.copper}" fill-opacity="${op}"/>`).join("\n")}
+${[...bands.entries()].sort((a, b) => a[0] - b[0]).map(([op, d]) => `<path d="${d}" fill="${C.density}" fill-opacity="${op}"/>`).join("\n")}
 <g>${stateLabels}</g>
 <g>${metroLabels}</g>
 </svg>

@@ -24,7 +24,7 @@ export function SituationMark({ kind }: { kind: keyof typeof situationPaths }) {
   return (
     <svg className={'situation-mark situation-mark--' + kind} viewBox="0 0 68 36" width="68" height="36" aria-hidden="true" fill="none" stroke="currentColor">
       <path d="M1 9V1h8m50 0h8v8M1 27v8h8m50 0h8v-8" opacity=".48" />
-      <path d={situationPaths[kind]} transform="translate(3 1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={situationPaths[kind]} transform="translate(3 1)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

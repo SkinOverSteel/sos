@@ -91,7 +91,7 @@ export function card(kicker: string, title: string, label: string, color: string
 
         {/* middle: section kicker + the page title (hero) */}
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ borderTop: "2px solid #b9b1a4", paddingTop: 20, fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: shareInk.muted, marginBottom: 22 }}>
+          <div style={{ borderTop: "1px solid #cbc9c0", paddingTop: 20, fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: shareInk.muted, marginBottom: 22 }}>
             {kicker}
           </div>
           <div style={{ fontFamily: "Journal Serif", fontSize: titleSize(title), fontWeight: 500, lineHeight: 1.05, color: shareInk.title, maxWidth: 1010 }}>
@@ -114,7 +114,7 @@ export function articleOg(slug: string) {
   const a = articles.find((x) => x.slug === slug);
   if (!a) return card("Skin Over Steel", "Men's health, evidence-graded", "Guide", shareInk.signal);
   const g = evidence[a.grade];
-  return card(a.section, a.title, g.label, g.ink, a.grade);
+  return card(a.section, a.title, g.label, shareInk.signal, a.grade);
 }
 
 export function articleAlt(slug: string) {
@@ -124,7 +124,7 @@ export function articleAlt(slug: string) {
 
 /** A standalone page that is neither an article nor a tool (e.g. /labs). */
 export function pageOg(kicker: string, title: string, label: string, grade?: Grade) {
-  return card(kicker, title, label, grade ? evidence[grade].ink : shareInk.signal, grade);
+  return card(kicker, title, label, shareInk.signal, grade);
 }
 
 export function toolOg(slug: string) {
@@ -181,7 +181,7 @@ export function rankingsOg() {
                 </span>
                 <span style={{ width: 360, fontSize: 28, color: shareInk.title }}>{m.name}</span>
                 <div style={{ display: "flex", alignItems: "center", width: 320 }}>
-                  <div style={{ display: "flex", width: Math.round((m.mii_us / max) * 260), height: 18, borderRadius: 0, backgroundColor: shareInk.signal, opacity: Math.max(miiOpacity(m.mii_us), 0.35) }} />
+                  <div style={{ display: "flex", width: Math.round((m.mii_us / max) * 260), height: 18, borderRadius: 0, backgroundColor: shareInk.body, opacity: Math.max(miiOpacity(m.mii_us), 0.35) }} />
                   <span style={{ marginLeft: 14, fontSize: 24, fontWeight: 600, color: shareInk.title }}>{m.mii_us}</span>
                 </div>
               </div>

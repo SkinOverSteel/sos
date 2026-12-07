@@ -147,17 +147,16 @@ export default function Home() {
                 <li key={a.slug} className={hasArtwork ? "sos-home__list-lead" : undefined}>
                   <Link href={`/learn/${a.slug}`} className="sos-home__entry">
                     {hasArtwork && (
-                      // This pre-sized WebP needs no image optimization or client runtime.
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src="/editorial/clinical-signal.webp"
-                        width={760}
-                        height={304}
-                        alt=""
-                        className="sos-home__entry-image"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <svg className="sos-home__entry-image" viewBox="0 0 380 152" width="380" height="152" aria-hidden="true" fill="none" strokeWidth="1.6" strokeLinecap="round">
+                        <path d="M16 76h348" stroke="var(--journal-control)" strokeDasharray="2 5" />
+                        {[12, 28, 48].map((radius, index) => (
+                          <g key={radius} transform={`translate(${64 + index * 120} 76)`} stroke="var(--journal-body)">
+                            <circle r={radius} />
+                            <circle r={radius - 7.2} />
+                            <path d={`M${-radius} 58h${radius * 2}m0 -3v6m${-radius * 2} -6v6`} />
+                          </g>
+                        ))}
+                      </svg>
                     )}
                     <span className="sos-home__entry-body">
                       <span className="sos-home__tile-meta">

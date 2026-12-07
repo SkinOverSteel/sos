@@ -176,16 +176,16 @@ export function miiBand(mii: number): string {
 }
 
 /**
- * Copper fill opacity for an index value, quantised to the four bands above so
+ * Neutral fill opacity for an index value, quantised to the four bands above so
  * the map reads as banded instrumentation and every legend swatch is exactly
  * the colour the map paints. Near-empty cells return 0 so the land shows
- * through instead of a copper haze. Single source of truth for map + legend.
+ * through instead of a tinted haze. Single source of truth for map + legend.
  */
 export function miiOpacity(mii: number): number {
-  if (mii >= 75) return 0.7;
-  if (mii >= 50) return 0.49;
-  if (mii >= 25) return 0.285;
-  if (mii >= 5) return 0.12;
+  if (mii >= 75) return 0.97;
+  if (mii >= 50) return 0.76;
+  if (mii >= 25) return 0.57;
+  if (mii >= 5) return 0.43;
   return 0;
 }
 
