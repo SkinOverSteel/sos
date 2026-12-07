@@ -1,6 +1,7 @@
+import { BindingDiagram } from "@/components/graphics/BindingDiagram";
+import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
-import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -81,7 +82,7 @@ export default function FreeTestosteronePage() {
       </nav>
 
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        Tools · <b>Calculator</b>
+        <ToolIcon slug="free-testosterone" className="instrument-mark" />Tools · <b>Calculator</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
         Bioavailable testosterone calculator
@@ -96,7 +97,7 @@ export default function FreeTestosteronePage() {
         that tracks closest to the gold standard.
       </p>
 
-      <MorseSOS style={{ margin: "28px 0 34px" }} />
+      <BindingDiagram />
 
       <FreeTestosteroneCalc />
 

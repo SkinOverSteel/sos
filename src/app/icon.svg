@@ -1,23 +1,8 @@
-<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skin Over Steel">
-  <defs>
-    <radialGradient id="sosGlow" cx="18%" cy="0%" r="85%">
-      <stop offset="0%" stop-color="#5CC8E0" stop-opacity="0.16"/>
-      <stop offset="60%" stop-color="#0E1014" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <!-- gunmetal steel plate: the field theme's engineered ground -->
-  <rect width="32" height="32" rx="4" fill="#0E1014"/>
-  <rect width="32" height="32" rx="4" fill="url(#sosGlow)"/>
-  <rect x="0.5" y="0.5" width="31" height="31" rx="3.5" fill="none" stroke="#2C323C" stroke-width="1"/>
-  <!-- warm copper italic S: the skin, over steel -->
-  <text x="16.4" y="21.4" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif"
-        font-size="21" font-weight="700" font-style="italic"
-        fill="#D98A52">S</text>
-  <!-- signature: Morse SOS dots ( ··· ), square-cut -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Skin Over Steel">
+  <rect width="32" height="32" rx="5" fill="#0E1014"/>
   <g fill="#D98A52">
-    <rect x="11.3" y="25.3" width="2.2" height="2.2"/>
-    <rect x="14.9" y="25.3" width="2.2" height="2.2"/>
-    <rect x="18.5" y="25.3" width="2.2" height="2.2"/>
+    <circle cx="10" cy="9" r="2"/><circle cx="16" cy="9" r="2"/><circle cx="22" cy="9" r="2"/>
+    <circle cx="10" cy="23" r="2"/><circle cx="16" cy="23" r="2"/><circle cx="22" cy="23" r="2"/>
   </g>
+  <path d="M4 15h6v3H4zm9-1h6v3h-6zm9-1h6v3h-6z" fill="#ECEEF1"/>
 </svg>

@@ -1,3 +1,4 @@
+import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
 import Link from "next/link";
@@ -36,6 +37,7 @@ export default function ToolsHub() {
                   marginBottom: "10px",
                 }}
               >
+                <ToolIcon slug={t.slug} className="instrument-mark" />
                 <span className="sos-kicker">
                   {t.status === "live" ? t.kind : `${t.kind} · In development`}
                 </span>

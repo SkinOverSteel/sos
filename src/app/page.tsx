@@ -1,3 +1,6 @@
+import { MorseSOS } from "@/components/MorseSOS";
+import { MaterialSection } from "@/components/graphics/MaterialSection";
+import { SituationMark, StageMark } from "@/components/graphics/Signals";
 import Link from "next/link";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -66,12 +69,15 @@ export default function Home() {
                   Get support now
                 </Link>
               </div>
-              <div className="sos-home__material" aria-hidden="true" />
+              <div className="sos-home__material" aria-hidden="true"><MorseSOS /></div>
             </div>
 
             {/* The instrument panel: zip finder, self-check, the Log —
                 rendered as the machined steel instrument module. */}
-            <UtilityPanel idPrefix="home" headingHidden steel />
+            <div>
+              <MaterialSection />
+              <UtilityPanel idPrefix="home" headingHidden steel />
+            </div>
           </div>
 
           <div className="sos-ruler" aria-hidden="true" />
@@ -82,7 +88,7 @@ export default function Home() {
                 return (
                   <li key={key} className="sos-home__spine-step">
                     <a className="sos-home__spine-link" href={`#${target}`}>
-                      <span className="sos-home__spine-n" aria-hidden="true">{step}</span>
+                      <span className="sos-home__spine-n" aria-hidden="true">{step}<StageMark stage={key} /></span>
                       <span className="sos-home__spine-v">{verb}</span>
                       <span className="sos-home__spine-d">{note}</span>
                     </a>
@@ -119,6 +125,7 @@ export default function Home() {
                   href={r.href}
                   className={`sos-home__tile${crisis ? " sos-home__tile--alert" : ""}`}
                 >
+                  <SituationMark kind={r.mark} />
                   <h3 className="sos-home__tile-title">{r.title}</h3>
                   <p className="sos-home__tile-body">{r.bestFor}</p>
                   <p

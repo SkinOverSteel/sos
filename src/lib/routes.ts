@@ -6,7 +6,10 @@
  * that path. The one non-/learn route is deliberate: the crisis path belongs
  * one tap away, not buried mid-list.
  */
+import type { situationPaths } from "@/assets/brand/signals";
+
 export type Route = {
+  mark: keyof typeof situationPaths;
   title: string;
   bestFor: string;
   leavesWith: string;
@@ -16,6 +19,7 @@ export type Route = {
 
 export const ROUTES: Route[] = [
   {
+    mark: "signal",
     title: "First sign, no answers",
     bestFor:
       "Something has changed and you can't explain it: weaker erections, less interest, a signal you don't know how to read.",
@@ -25,6 +29,7 @@ export const ROUTES: Route[] = [
     startWith: "Erectile function is a signal",
   },
   {
+    mark: "labs",
     title: "Labs in hand, no context",
     bestFor:
       "A PDF full of numbers and reference ranges, and nobody has told you what any of them mean.",
@@ -34,6 +39,7 @@ export const ROUTES: Route[] = [
     startWith: "Read your labs",
   },
   {
+    mark: "treatment",
     title: "Weighing treatment",
     bestFor:
       "Which pill, daily or on-demand, whether testosterone belongs in the picture, and what comes next when pills stop working.",
@@ -43,6 +49,7 @@ export const ROUTES: Route[] = [
     startWith: "The PDE5 line-up",
   },
   {
+    mark: "cost",
     title: "Quoted a price",
     bestFor:
       "A $400 quote on a $3 molecule, a subscription you can't unwind, or a stack of charges you can't parse.",
@@ -52,6 +59,7 @@ export const ROUTES: Route[] = [
     startWith: "What it costs",
   },
   {
+    mark: "urgent",
     title: "Something went wrong",
     bestFor:
       "An erection that has lasted too long, a reaction that worries you, or a question that needs an answer tonight.",

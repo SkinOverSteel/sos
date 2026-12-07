@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { MorseSOS } from "@/components/MorseSOS";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
@@ -117,12 +118,7 @@ export default function SupportPage() {
         >
           Prolonged erection (priapism)
         </h1>
-        <span
-          className="sos-badge sos-badge--established"
-          style={{ color: "var(--sos-grade-established)" }}
-        >
-          Established
-        </span>
+        <EvidenceBadge grade="established" />
 
         <MorseSOS style={{ margin: "34px 0" }} />
 

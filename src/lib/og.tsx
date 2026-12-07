@@ -1,5 +1,8 @@
+import { shareInk } from "@/assets/brand/share-palette";
 import { ImageResponse } from "next/og";
-import type { Grade } from "@/components/EvidenceBadge";
+import { evidence, type Grade } from "@/assets/brand/signals";
+import { ShareSignal } from "@/components/graphics/ShareSignal";
+import { EvidenceMark } from "@/components/graphics/Signals";
 import { articles } from "@/lib/articles";
 import { tools } from "@/lib/tools";
 import { METROS, miiOpacity } from "@/lib/nearme";
@@ -18,22 +21,6 @@ import { METROS, miiOpacity } from "@/lib/nearme";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Field-theme tokens (inlined; ImageResponse can't read external CSS). The card
-// sits on the obsidian ground so a shared link unfurls to match the site it opens.
-const E0 = "#090A0C";
-const COPPER = "#5CC8E0"; // accent role = signal cyan
-const SKIN = "#D98A52"; // the one warm voice: wordmark "Skin" + Morse
-const INK = "#ECEEF1";
-const LOW = "#8E98A4";
-
-// Field-theme grade colors (from brand/tokens.css, [data-theme="field"]).
-const GRADE: Record<Grade, { label: string; color: string }> = {
-  established: { label: "Established", color: "#5FB58A" },
-  emerging: { label: "Emerging", color: "#D9A84E" },
-  anecdote: { label: "Anecdote", color: "#949FAB" },
-  "high-risk": { label: "High risk", color: "#FF6B5E" },
-};
-
 // Scale the hero down as the title grows so long titles still fit two lines.
 function titleSize(title: string) {
   const n = title.length;
@@ -44,7 +31,7 @@ function titleSize(title: string) {
 
 // Outline pill: grade badge (articles) or "Tool" tag. Outline only, never
 // filled, per the brand's instrument-not-mood rule for evidence badges.
-function pill(label: string, color: string) {
+function pill(label: string, color: string, grade?: Grade) {
   return (
     <div
       style={{
@@ -60,13 +47,13 @@ function pill(label: string, color: string) {
         letterSpacing: 3,
       }}
     >
-      <div style={{ width: 12, height: 12, backgroundColor: color }} />
+      {grade && <EvidenceMark grade={grade} color={color} size={26} />}
       <span style={{ textTransform: "uppercase" }}>{label}</span>
     </div>
   );
 }
 
-function card(kicker: string, title: string, label: string, color: string) {
+function card(kicker: string, title: string, label: string, color: string, grade?: Grade) {
   return new ImageResponse(
     (
       <div
@@ -77,37 +64,33 @@ function card(kicker: string, title: string, label: string, color: string) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 76,
-          backgroundColor: E0,
+          backgroundColor: shareInk.ground,
           backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 60%)`,
         }}
       >
         {/* header: wordmark + grade/tool pill */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "baseline", fontSize: 30, fontWeight: 800 }}>
-            <span style={{ color: SKIN, fontStyle: "italic" }}>Skin</span>
-            <span style={{ color: INK, marginLeft: 12, letterSpacing: 1 }}>OVER STEEL</span>
+            <span style={{ color: shareInk.skin, fontStyle: "italic" }}>Skin</span>
+            <span style={{ color: shareInk.title, marginLeft: 12, letterSpacing: 1 }}>OVER STEEL</span>
           </div>
-          {pill(label, color)}
+          {pill(label, color, grade)}
         </div>
 
         {/* middle: section kicker + the page title (hero) */}
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: LOW, marginBottom: 22 }}>
+          <div style={{ fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: shareInk.muted, marginBottom: 22 }}>
             {kicker}
           </div>
-          <div style={{ fontSize: titleSize(title), fontWeight: 800, lineHeight: 1.05, color: INK, maxWidth: 1010 }}>
+          <div style={{ fontSize: titleSize(title), fontWeight: 800, lineHeight: 1.05, color: shareInk.title, maxWidth: 1010 }}>
             {title}
           </div>
         </div>
 
         {/* footer: domain + Morse SOS ( ··· ––– ··· ) signature */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span style={{ fontSize: 22, letterSpacing: 2, color: LOW }}>skinoversteel.com</span>
-          <div style={{ display: "flex", alignItems: "center" }}>
-            {[10, 10, 10, 44, 44, 44, 10, 10, 10].map((w, i) => (
-              <div key={i} style={{ width: w, height: 10, borderRadius: 0, backgroundColor: SKIN, marginLeft: 12 }} />
-            ))}
-          </div>
+          <span style={{ fontSize: 22, letterSpacing: 2, color: shareInk.muted }}>skinoversteel.com</span>
+          <ShareSignal />
         </div>
       </div>
     ),
@@ -117,9 +100,9 @@ function card(kicker: string, title: string, label: string, color: string) {
 
 export function articleOg(slug: string) {
   const a = articles.find((x) => x.slug === slug);
-  if (!a) return card("Skin Over Steel", "Men's health, evidence-graded", "Guide", COPPER);
-  const g = GRADE[a.grade];
-  return card(a.section, a.title, g.label, g.color);
+  if (!a) return card("Skin Over Steel", "Men's health, evidence-graded", "Guide", shareInk.signal);
+  const g = evidence[a.grade];
+  return card(a.section, a.title, g.label, g.ink, a.grade);
 }
 
 export function articleAlt(slug: string) {
@@ -129,13 +112,13 @@ export function articleAlt(slug: string) {
 
 /** A standalone page that is neither an article nor a tool (e.g. /labs). */
 export function pageOg(kicker: string, title: string, label: string, grade?: Grade) {
-  return card(kicker, title, label, grade ? GRADE[grade].color : COPPER);
+  return card(kicker, title, label, grade ? evidence[grade].ink : shareInk.signal, grade);
 }
 
 export function toolOg(slug: string) {
   const t = tools.find((x) => x.slug === slug);
-  if (!t) return card("Skin Over Steel", "Men's health, evidence-graded", "Tool", COPPER);
-  return card(t.kind, t.title, "Tool", COPPER);
+  if (!t) return card("Skin Over Steel", "Men's health, evidence-graded", "Tool", shareInk.signal);
+  return card(t.kind, t.title, "Tool", shareInk.signal);
 }
 
 export function toolAlt(slug: string) {
@@ -162,35 +145,35 @@ export function rankingsOg() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 64,
-          backgroundColor: E0,
+          backgroundColor: shareInk.ground,
           backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 60%)`,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "baseline", fontSize: 30, fontWeight: 800 }}>
-            <span style={{ color: SKIN, fontStyle: "italic" }}>Skin</span>
-            <span style={{ color: INK, marginLeft: 12, letterSpacing: 1 }}>OVER STEEL</span>
+            <span style={{ color: shareInk.skin, fontStyle: "italic" }}>Skin</span>
+            <span style={{ color: shareInk.title, marginLeft: 12, letterSpacing: 1 }}>OVER STEEL</span>
           </div>
-          {pill("Metros ranked", COPPER)}
+          {pill("Metros ranked", shareInk.signal)}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 20, letterSpacing: 6, textTransform: "uppercase", color: LOW, marginBottom: 14 }}>
+          <div style={{ fontSize: 20, letterSpacing: 6, textTransform: "uppercase", color: shareInk.muted, marginBottom: 14 }}>
             Metabolic Infrastructure Index
           </div>
-          <div style={{ fontSize: 48, fontWeight: 800, lineHeight: 1.05, color: INK, marginBottom: 26 }}>
+          <div style={{ fontSize: 48, fontWeight: 800, lineHeight: 1.05, color: shareInk.title, marginBottom: 26 }}>
             Where the access actually is
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             {top.map((m, i) => (
               <div key={m.slug} style={{ display: "flex", alignItems: "center", marginBottom: 12 }}>
-                <span style={{ width: 44, fontSize: 24, fontWeight: 700, color: i === 0 ? COPPER : LOW }}>
+                <span style={{ width: 44, fontSize: 24, fontWeight: 700, color: i === 0 ? shareInk.signal : shareInk.muted }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span style={{ width: 360, fontSize: 28, color: INK }}>{m.name}</span>
+                <span style={{ width: 360, fontSize: 28, color: shareInk.title }}>{m.name}</span>
                 <div style={{ display: "flex", alignItems: "center", width: 320 }}>
-                  <div style={{ display: "flex", width: Math.round((m.mii_us / max) * 260), height: 18, borderRadius: 0, backgroundColor: COPPER, opacity: Math.max(miiOpacity(m.mii_us), 0.35) }} />
-                  <span style={{ marginLeft: 14, fontSize: 24, fontWeight: 600, color: INK }}>{m.mii_us}</span>
+                  <div style={{ display: "flex", width: Math.round((m.mii_us / max) * 260), height: 18, borderRadius: 0, backgroundColor: shareInk.signal, opacity: Math.max(miiOpacity(m.mii_us), 0.35) }} />
+                  <span style={{ marginLeft: 14, fontSize: 24, fontWeight: 600, color: shareInk.title }}>{m.mii_us}</span>
                 </div>
               </div>
             ))}
@@ -198,12 +181,8 @@ export function rankingsOg() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span style={{ fontSize: 20, letterSpacing: 2, color: LOW }}>skinoversteel.com/map · infrastructure, not people</span>
-          <div style={{ display: "flex", alignItems: "center" }}>
-            {[10, 10, 10, 44, 44, 44, 10, 10, 10].map((w, i) => (
-              <div key={i} style={{ width: w, height: 10, borderRadius: 0, backgroundColor: SKIN, marginLeft: 12 }} />
-            ))}
-          </div>
+          <span style={{ fontSize: 20, letterSpacing: 2, color: shareInk.muted }}>skinoversteel.com/map · infrastructure, not people</span>
+          <ShareSignal />
         </div>
       </div>
     ),

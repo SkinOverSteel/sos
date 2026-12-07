@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CostShares } from "@/components/graphics/CostShares";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -150,39 +151,6 @@ function ExportRow({ k, v }: { k: string; v: string }) {
       <td style={{ padding: "6px 0", color: "var(--sos-text-lo)" }}>{k}</td>
       <td style={{ padding: "6px 0", textAlign: "right", fontWeight: 700, color: "var(--sos-text-hi)" }}>{v}</td>
     </tr>
-  );
-}
-
-/** Stacked annual-cost bar: where the money actually goes. */
-function StackBar({ lines, total }: { lines: Line[]; total: number }) {
-  const colors = ["var(--sos-copper)", "var(--sos-text-md)", "var(--sos-text-lo)", "var(--sos-line)"];
-  const W = 600;
-  const placed = lines.reduce<(Line & { w: number; x: number })[]>((acc, l) => {
-    const w = total > 0 ? (l.annual / total) * W : 0;
-    const x = acc.length ? acc[acc.length - 1].x + acc[acc.length - 1].w : 0;
-    return [...acc, { ...l, w, x }];
-  }, []);
-  return (
-    <svg viewBox={`0 0 ${W} 56`} width="100%" height="56" role="img" aria-label="Share of annual cost by line item">
-      {placed.map((s, i) => (
-        <rect key={s.k} x={s.x} y={8} width={Math.max(s.w, 0)} height={22} fill={colors[i % colors.length]} />
-      ))}
-      {placed.map((s) =>
-        s.w < 60 ? null : (
-          <text
-            key={s.k}
-            x={s.x + s.w / 2}
-            y={48}
-            textAnchor="middle"
-            fontSize="11"
-            fontFamily="var(--sos-mono)"
-            fill="var(--sos-text-md)"
-          >
-            {s.k} {Math.round((s.annual / total) * 100)}%
-          </text>
-        ),
-      )}
-    </svg>
   );
 }
 
@@ -567,7 +535,7 @@ export function TreatmentCostCalc() {
               </div>
             </div>
 
-            <StackBar lines={calc.lines} total={calc.total} />
+            <CostShares lines={calc.lines} total={calc.total} />
 
             <table className="sos-ledger" style={{ margin: "14px 0 18px" }}>
               <caption>Annual cost stack</caption>

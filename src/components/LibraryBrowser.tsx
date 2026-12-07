@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
+import { evidence } from "@/assets/brand/signals";
 import type { Article } from "@/lib/articles";
 
 /**
@@ -27,10 +28,7 @@ export const SECTION_ORDER = [
 
 const GRADES: { value: Grade | "all"; label: string }[] = [
   { value: "all", label: "All grades" },
-  { value: "established", label: "Established" },
-  { value: "emerging", label: "Emerging" },
-  { value: "anecdote", label: "Anecdote" },
-  { value: "high-risk", label: "High Risk" },
+  ...(Object.keys(evidence) as Grade[]).map(value => ({ value, label: evidence[value].label })),
 ];
 
 function sectionRank(s: string) {

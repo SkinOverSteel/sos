@@ -1,3 +1,4 @@
+import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -83,7 +84,7 @@ export default function TreatmentCostPage() {
       </nav>
 
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        Tools · <b>Calculator</b>
+        <ToolIcon slug="treatment-cost" className="instrument-mark" />Tools · <b>Calculator</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
         The treatment-cost estimator
