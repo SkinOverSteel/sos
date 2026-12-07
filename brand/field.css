@@ -20,8 +20,8 @@
 }
 [data-theme="field"] :is(h3, .sos-h3) { font-stretch: var(--sos-heading-width); font-weight: var(--sos-heading-weight); letter-spacing: 0.03em; line-height: 1.1; }
 [data-theme="field"] :is(em, .sos-voice) { color: var(--sos-skin); }      /* vulnerable copy = skin */
-[data-theme="field"] a { color: var(--sos-signal); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-[data-theme="field"] a:hover { color: var(--sos-copper-hot); }
+[data-theme="field"] a:not([class]) { color: var(--sos-signal); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+[data-theme="field"] a:not([class]):hover { color: var(--sos-copper-hot); }
 [data-theme="field"] :focus-visible { outline: 2px solid var(--sos-signal); outline-offset: 2px; border-radius: 0; }
 [data-theme="field"] :is(.sos-num, td, output, time, data, .sos-mono) { font-variant-numeric: tabular-nums slashed-zero; }
 
@@ -73,8 +73,8 @@
 .sos-router--urgent a { box-shadow: inset 3px 0 0 var(--sos-emergency); padding-left: var(--sos-space-4); }
 
 /* ---- instrument: calculator / grader inputs + readout ---- */
-.sos-field { display: grid; gap: 6px; }
-.sos-field label { font: 600 11px var(--sos-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sos-text-md); }
+.sos-ctl { display: grid; gap: 6px; }
+.sos-ctl label { font: 600 11px var(--sos-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sos-text-md); }
 [data-theme="field"] :is(input, select, textarea) {
   background: var(--sos-e3); color: var(--sos-text-hi); border: 1px solid var(--sos-line-control);
   border-radius: var(--sos-radius-sm); padding: 10px 12px; font: 500 15px var(--sos-mono); font-variant-numeric: tabular-nums; }
@@ -135,4 +135,43 @@
   [data-theme="field"] .sos-frame::before, [data-theme="field"] .sos-frame::after { display: none; }
   .sos-ledger tr, .sos-frame, .sos-alarm { break-inside: avoid; }
   .sos-readout__band i[aria-current] { background: #000 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* Nested light islands (ClinicianLetterhead forces data-theme="light") keep
+   their own document typography, not the field display cut. */
+[data-theme="field"] [data-theme="light"] :is(h1, h2, h3, .sos-h1, .sos-h2, .sos-h3) {
+  text-transform: none; letter-spacing: normal; font-stretch: normal; line-height: 1.2;
+}
+[data-theme="field"] [data-theme="light"] a:not([class]) { color: var(--sos-copper); }
+
+/* ---- shared helpers for migrated surfaces ---- */
+.sos-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* frame with its first h2 promoted to the head bar (appointment sheet, Log steps) */
+.sos-frame--pad { padding: 0 var(--sos-space-5) var(--sos-space-5); }
+.sos-frame--pad > h2:first-child,
+.sos-frame--pad > .sos-log-section-head:first-child {
+  margin: 0 calc(-1 * var(--sos-space-5)) var(--sos-space-5) !important;
+  padding: var(--sos-space-3) var(--sos-space-5); border-bottom: 1px solid var(--sos-line);
+}
+.sos-frame--pad > h2:first-child,
+.sos-frame--pad > .sos-log-section-head:first-child h2 {
+  font: 600 12px/1.3 var(--sos-mono) !important; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sos-text-hi); display: flex; gap: 12px; align-items: baseline;
+}
+.sos-index-n, .sos-frame--pad .sos-log-section-head h2 span { color: var(--sos-text-lo); font-variant-numeric: tabular-nums; }
+
+/* ranked directory entries: ledger rows, not cards */
+.sos-entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sos-line); counter-reset: none; }
+.sos-entry { position: relative; padding: var(--sos-space-5) 0 var(--sos-space-5) 4.5ch; border-bottom: 1px solid var(--sos-line); }
+.sos-entry__rank { position: absolute; left: 0; top: calc(var(--sos-space-5) + 2px); font: 600 12px var(--sos-mono);
+  color: var(--sos-text-lo); font-variant-numeric: tabular-nums; }
+.sos-entry__name { font: 700 17px/1.25 var(--sos-sans); color: var(--sos-text-hi); }
+.sos-entry__score { font: 600 13px var(--sos-mono); color: var(--sos-signal, var(--sos-copper-hot));
+  border: 1px solid currentColor; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+
+@media print {
+  .sos-frame--pad { break-inside: avoid; }
+  .sos-entry { break-inside: avoid; }
 }

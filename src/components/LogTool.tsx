@@ -61,7 +61,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="sos-card sos-log-section" id={`log-step-${num}`} aria-labelledby={`log-title-${num}`}>
+    <section className="sos-frame sos-frame--pad sos-log-section" id={`log-step-${num}`} aria-labelledby={`log-title-${num}`}>
       <div className="sos-log-section-head">
         <h2 id={`log-title-${num}`}>
           <span aria-hidden="true">{num.padStart(2, "0")}</span>
@@ -659,34 +659,27 @@ export function LogTool() {
             {trendBlock}
             {sorted.length > 0 && (
               <div className="sos-log-table" role="region" aria-label="Recorded check-ins" tabIndex={0}>
-                <table
-                  style={{
-                    width: "100%",
-                    borderCollapse: "collapse",
-                    fontFamily: "var(--sos-mono)",
-                    fontSize: "13px",
-                    marginTop: "24px",
-                  }}
-                >
+                <table className="sos-ledger" style={{ marginTop: "24px" }}>
+                  <caption className="sos-sr-only">Recorded check-ins</caption>
                   <thead>
-                    <tr style={{ color: "var(--sos-text-lo)", textAlign: "left" }}>
-                      <th style={{ padding: "6px 0", fontWeight: 500 }}>Wk</th>
-                      <th style={{ padding: "6px 0", fontWeight: 500 }}>Date</th>
-                      <th style={{ padding: "6px 0", fontWeight: 500 }}>Firm</th>
-                      <th style={{ padding: "6px 0", fontWeight: 500 }}>Conf</th>
-                      <th style={{ padding: "6px 0", fontWeight: 500 }}>Side effects</th>
-                      <th aria-label="Remove" />
+                    <tr>
+                      <th scope="col" className="n">Wk</th>
+                      <th scope="col">Date</th>
+                      <th scope="col" className="n">Firm</th>
+                      <th scope="col" className="n">Conf</th>
+                      <th scope="col">Side effects</th>
+                      <th scope="col"><span className="sos-sr-only">Remove</span></th>
                     </tr>
                   </thead>
                   <tbody>
                     {sorted.map((c) => (
-                      <tr key={c.id} style={{ borderTop: "1px solid var(--sos-line)", color: "var(--sos-text-md)" }}>
-                        <td style={{ padding: "8px 8px 8px 0" }}>{weekOf(log, c.date)}</td>
-                        <td style={{ padding: "8px 8px 8px 0" }}>{formatDate(c.date)}</td>
-                        <td style={{ padding: "8px 8px 8px 0", color: "var(--sos-text-hi)" }}>{c.firmness}</td>
-                        <td style={{ padding: "8px 8px 8px 0", color: "var(--sos-text-hi)" }}>{c.confidence}</td>
-                        <td style={{ padding: "8px 8px 8px 0" }}>{c.sideEffects || "—"}</td>
-                        <td style={{ padding: "8px 0", textAlign: "right" }}>
+                      <tr key={c.id}>
+                        <td className="n">{weekOf(log, c.date)}</td>
+                        <td>{formatDate(c.date)}</td>
+                        <td className="n" style={{ color: "var(--sos-text-hi)" }}>{c.firmness}</td>
+                        <td className="n" style={{ color: "var(--sos-text-hi)" }}>{c.confidence}</td>
+                        <td>{c.sideEffects || "—"}</td>
+                        <td className="n">
                           <button
                             type="button"
                             onClick={() => removeCheckin(c.id)}

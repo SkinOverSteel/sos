@@ -122,7 +122,13 @@ export function AssayGrader() {
         saved or sent.
       </p>
 
+      <div className="sos-frame">
+      <div className="sos-frame__head">
+        <span>Androgen assay grader</span>
+        <span>Endocrine Society 2018 · local only</span>
+      </div>
       <form
+        className="sos-frame__body"
         onSubmit={(e) => {
           e.preventDefault();
           grade();
@@ -174,6 +180,7 @@ export function AssayGrader() {
           </button>
         </div>
       </form>
+      </div>
 
       {result ? (
         <div
@@ -181,7 +188,7 @@ export function AssayGrader() {
           tabIndex={-1}
           role="status"
           aria-live="polite"
-          className="sos-card sos-card--deep"
+          className="sos-readout"
           style={{ marginTop: "34px", outline: "none" }}
         >
           <p className="sos-kicker" style={{ marginBottom: "12px" }}>

@@ -27,11 +27,11 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
-// Warm page token: colors the mobile browser chrome (address bar) before the
-// manifest loads. Matches manifest theme_color/background_color (the warm
-// theme's E0 cream ground).
+// Field page token: colors the mobile browser chrome (address bar) before the
+// manifest loads. Matches manifest theme_color/background_color (the field
+// theme's E0 obsidian floor).
 export const viewport: Viewport = {
-  themeColor: "#FAF5EE",
+  themeColor: "#090A0C",
 };
 
 export const metadata: Metadata = {
@@ -69,7 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="warm"
+      data-theme="field"
       className={`${archivo.variable} ${sourceSerif.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

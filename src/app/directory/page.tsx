@@ -122,11 +122,11 @@ export default function DirectoryPage() {
             <p className="sos-note" style={{ marginBottom: "16px", maxWidth: "64ch" }}>
               {CATEGORY_INTROS[cat]}
             </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-              {list.map((p) => (
-                <ProviderCard key={p.slug} provider={p} />
+            <ol className="sos-entries" aria-label={`${CATEGORY_LABELS[cat]}, ranked by trust score`}>
+              {list.map((p, i) => (
+                <ProviderCard key={p.slug} provider={p} rank={i + 1} />
               ))}
-            </div>
+            </ol>
           </section>
         );
       })}
@@ -136,6 +136,7 @@ export default function DirectoryPage() {
         is a paid or referral relationship, it is disclosed at the link. A paid
         relationship never changes an evidence grade or a ranking.
       </p>
+      <SignalRail className="sos-rail--close" />
     </div>
   );
 }
@@ -176,11 +177,12 @@ const listStyle: React.CSSProperties = {
   fontSize: "16px",
 };
 
-function ProviderCard({ provider: p }: { provider: Provider }) {
+function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number }) {
   const score = trustScore(p);
   const link = providerLink(p);
   return (
-    <div className="sos-card">
+    <li className="sos-entry">
+      <span className="sos-entry__rank" aria-hidden="true">{String(rank).padStart(2, "0")}</span>
       <div
         style={{
           display: "flex",
@@ -191,13 +193,8 @@ function ProviderCard({ provider: p }: { provider: Provider }) {
           marginBottom: "8px",
         }}
       >
-        <span className="sos-h2" style={{ textTransform: "none", fontSize: "16px" }}>
-          {p.name}
-        </span>
-        <span
-          style={{ fontFamily: "var(--sos-mono)", fontSize: "13px", color: "var(--sos-copper-hot)" }}
-          title="Trust score, from criteria only"
-        >
+        <span className="sos-entry__name">{p.name}</span>
+        <span className="sos-entry__score" title="Trust score, from criteria only">
           Trust {score}
         </span>
       </div>
@@ -276,10 +273,7 @@ function ProviderCard({ provider: p }: { provider: Provider }) {
       </div>
 
       {link.isReferral && (
-        <p
-          className="sos-note"
-          style={{ marginTop: "10px", fontSize: "12px" }}
-        >
+        <p className="sos-disclose" style={{ marginTop: "10px" }}>
           Referral link
           {p.affiliateNetwork
             ? ` (${AFFILIATE_NETWORK_LABELS[p.affiliateNetwork]})`
@@ -302,7 +296,6 @@ function ProviderCard({ provider: p }: { provider: Provider }) {
           <span style={{ color: "var(--sos-copper-hot)" }}>Basis:</span> {p.sourceNote}
         </p>
       )}
-      <SignalRail className="sos-rail--close" />
-    </div>
+    </li>
   );
 }

@@ -184,7 +184,13 @@ export function FreeTestosteroneCalc() {
 
       <ScenarioBanner preset={scenario.active} onReset={clear} />
 
+      <div className="sos-frame">
+      <div className="sos-frame__head">
+        <span>Free T · bioavailable T</span>
+        <span>Vermeulen 1999 · local only</span>
+      </div>
       <form
+        className="sos-frame__body"
         onSubmit={(e) => {
           e.preventDefault();
           calculate();
@@ -305,6 +311,7 @@ export function FreeTestosteroneCalc() {
           )}
         </div>
       </form>
+      </div>
 
       {shown && result && (
         <>
@@ -313,7 +320,7 @@ export function FreeTestosteroneCalc() {
           tabIndex={-1}
           role="status"
           aria-live="polite"
-          className="sos-card sos-card--deep"
+          className="sos-readout"
           style={{ marginTop: "34px", outline: "none" }}
         >
           <p className="sos-kicker" style={{ marginBottom: "18px" }}>
@@ -325,17 +332,9 @@ export function FreeTestosteroneCalc() {
               <p className="sos-q-num" style={{ marginBottom: "6px" }}>
                 Free testosterone
               </p>
-              <p
-                style={{
-                  fontFamily: "var(--sos-mono)",
-                  fontSize: "34px",
-                  fontWeight: 600,
-                  color: "var(--sos-text-hi)",
-                  lineHeight: 1.05,
-                }}
-              >
+              <p className="sos-readout__v sos-num">
                 {fmt(result.freeNgdl)}
-                <span style={{ fontSize: "16px", color: "var(--sos-text-lo)" }}> ng/dL</span>
+                <span className="sos-unit"> ng/dL</span>
               </p>
               <p className="sos-note" style={{ marginTop: "4px" }}>
                 {fmt(result.freeNmolL, 2)} nmol/L · {fmt(result.freePgml, 0)} pg/mL ·{" "}
@@ -349,17 +348,9 @@ export function FreeTestosteroneCalc() {
               <p className="sos-q-num" style={{ marginBottom: "6px" }}>
                 Bioavailable testosterone
               </p>
-              <p
-                style={{
-                  fontFamily: "var(--sos-mono)",
-                  fontSize: "34px",
-                  fontWeight: 600,
-                  color: "var(--sos-text-hi)",
-                  lineHeight: 1.05,
-                }}
-              >
+              <p className="sos-readout__v sos-num">
                 {fmt(result.bioNgdl, 0)}
-                <span style={{ fontSize: "16px", color: "var(--sos-text-lo)" }}> ng/dL</span>
+                <span className="sos-unit"> ng/dL</span>
               </p>
               <p className="sos-note" style={{ marginTop: "4px" }}>
                 {fmt(result.bioNmolL, 1)} nmol/L · {fmt(result.bioPct, 0)}% of total

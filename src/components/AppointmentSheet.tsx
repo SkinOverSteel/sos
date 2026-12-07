@@ -69,8 +69,8 @@ export function AppointmentSheet() {
 
   return (
     <div>
-      <section className="sos-card" style={{ marginBottom: "18px" }}>
-        <h2 className="sos-h2" style={{ marginBottom: "16px" }}>1 · What is happening</h2>
+      <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
+        <h2 className="sos-h2" style={{ marginBottom: "16px" }}><span className="sos-index-n">01</span> What is happening</h2>
         <label className="sos-label" htmlFor={`${uid}-sit`}>In your words</label>
         <textarea
           id={`${uid}-sit`}
@@ -116,8 +116,8 @@ export function AppointmentSheet() {
         </div>
       </section>
 
-      <section className="sos-card" style={{ marginBottom: "18px" }}>
-        <h2 className="sos-h2" style={{ marginBottom: "16px" }}>2 · Your score</h2>
+      <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
+        <h2 className="sos-h2" style={{ marginBottom: "16px" }}><span className="sos-index-n">02</span> Your score</h2>
         <label className="sos-label" htmlFor={`${uid}-shim`}>SHIM (IIEF-5) total · optional</label>
         <input
           id={`${uid}-shim`}
@@ -139,8 +139,8 @@ export function AppointmentSheet() {
         </p>
       </section>
 
-      <section className="sos-card" style={{ marginBottom: "18px" }}>
-        <h2 className="sos-h2" style={{ marginBottom: "16px" }}>3 · Everything you take</h2>
+      <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
+        <h2 className="sos-h2" style={{ marginBottom: "16px" }}><span className="sos-index-n">03</span> Everything you take</h2>
         <label className="sos-label" htmlFor={`${uid}-take`}>Medications, supplements, anything else</label>
         <textarea
           id={`${uid}-take`}
@@ -156,8 +156,8 @@ export function AppointmentSheet() {
         </p>
       </section>
 
-      <section className="sos-card" style={{ marginBottom: "18px" }}>
-        <h2 className="sos-h2" style={{ marginBottom: "6px" }}>4 · Labs you are bringing</h2>
+      <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
+        <h2 className="sos-h2" style={{ marginBottom: "6px" }}><span className="sos-index-n">04</span> Labs you are bringing</h2>
         <p className="sos-note" style={{ marginBottom: "14px", fontSize: "13px" }}>
           Tick the results you have and bring the report itself.{" "}
           <Link href="/labs">The lab checklists</Link> say what each is for.
@@ -172,8 +172,8 @@ export function AppointmentSheet() {
         </div>
       </section>
 
-      <section className="sos-card" style={{ marginBottom: "18px" }}>
-        <h2 className="sos-h2" style={{ marginBottom: "14px" }}>5 · Questions to ask</h2>
+      <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
+        <h2 className="sos-h2" style={{ marginBottom: "14px" }}><span className="sos-index-n">05</span> Questions to ask</h2>
         <div className="sos-sheet__checks sos-sheet__checks--wide">
           {QUESTIONS.map((q) => (
             <label key={q} className="sos-sheet__check">
