@@ -114,6 +114,32 @@ export function articleOg(slug: string) {
   const a = articles.find((x) => x.slug === slug);
   if (!a) return card("Skin Over Steel", "Men's health, evidence-graded", "Guide", shareInk.signal);
   const g = evidence[a.grade];
+  if (slug === "erectile-function-signal") {
+    const vessel = readFileSync(join(process.cwd(), "public/editorial/vessel-engraving.svg"));
+    return new ImageResponse(
+      <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", backgroundColor: shareInk.ground, color: shareInk.title, fontFamily: "Journal Sans" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 60px", backgroundColor: "#20282b" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, color: "#f4efe6", fontFamily: "Journal Serif", fontSize: 40 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={tile} width={56} height={56} alt="" />Skin Over Steel
+          </div>
+          {pill(g.label, "#b4d2ca", a.grade)}
+        </div>
+        <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "space-between", padding: "0 60px" }}>
+          <div style={{ display: "flex", flexDirection: "column", width: 644 }}>
+            <span style={{ color: shareInk.muted, textTransform: "uppercase", fontSize: 23, letterSpacing: 3 }}>{a.section}</span>
+            <span style={{ marginTop: 22, fontFamily: "Journal Serif", fontSize: 66, lineHeight: 1.04 }}>{a.title}</span>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`data:image/svg+xml;base64,${vessel.toString("base64")}`} width={430} height={301} alt="" />
+        </div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0 60px", padding: "24px 0 40px", borderTop: "1px solid #cbc9c0", color: shareInk.muted, fontSize: 23 }}>
+          <span>skinoversteel.com</span><ShareSignal />
+        </div>
+      </div>,
+      { ...size, fonts },
+    );
+  }
   return card(a.section, a.title, g.label, shareInk.signal, a.grade);
 }
 
