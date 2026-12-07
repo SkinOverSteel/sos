@@ -1,9 +1,9 @@
-/** Field-theme inks for renderers without CSS custom properties (Next ImageResponse). */
+/** Literal Journal inks for ImageResponse, which cannot resolve CSS tokens. */
 export const shareInk = {
-  ground: "#090A0C",
-  signal: "#5CC8E0",
-  skin: "#D98A52",
-  title: "#ECEEF1",
-  body: "#B9C1CB",
-  muted: "#8E98A4",
+  ground: "#f5f1e8",
+  signal: "#814323",
+  skin: "#814323",
+  title: "#252722",
+  body: "#44463f",
+  muted: "#5b5d54",
 } as const;

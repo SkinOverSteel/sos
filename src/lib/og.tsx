@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { shareInk } from "@/assets/brand/share-palette";
 import { ImageResponse } from "next/og";
 import { evidence, type Grade } from "@/assets/brand/signals";
@@ -15,11 +17,24 @@ import { METROS, miiOpacity } from "@/lib/nearme";
  *
  * The hero is the page's own title with its evidence grade rendered as the
  * brand's outline badge, so a shared link carries the trust signal (the grade)
- * before anyone clicks. Mirrors opengraph-image.tsx (steel plate, copper glow,
- * Morse SOS signature); tokens are inlined because ImageResponse can't read CSS.
+ * before anyone clicks. Literal Journal inks and local fonts render on the server.
  */
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const fontsDir = join(process.cwd(), "src/assets/brand/share-fonts");
+const fonts = [
+  { name: "Journal Serif", data: readFileSync(join(fontsDir, "serif.ttf")), weight: 500 as const },
+  { name: "Journal Sans", data: readFileSync(join(fontsDir, "sans.ttf")), weight: 600 as const },
+];
+const tile = "data:image/png;base64," + readFileSync(join(process.cwd(), "public/icon-192.png")).toString("base64");
+
+function ShareBrand() {
+  return <div style={{ display: "flex", alignItems: "center", gap: 16, color: shareInk.title, fontSize: 32 }}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={tile} width={56} height={56} alt="" />SKIN OVER STEEL
+  </div>;
+}
 
 // Scale the hero down as the title grows so long titles still fit two lines.
 function titleSize(title: string) {
@@ -53,7 +68,7 @@ function pill(label: string, color: string, grade?: Grade) {
   );
 }
 
-function card(kicker: string, title: string, label: string, color: string, grade?: Grade) {
+export function card(kicker: string, title: string, label: string, color: string, grade?: Grade) {
   return new ImageResponse(
     (
       <div
@@ -65,24 +80,21 @@ function card(kicker: string, title: string, label: string, color: string, grade
           justifyContent: "space-between",
           padding: 76,
           backgroundColor: shareInk.ground,
-          backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 60%)`,
+          fontFamily: "Journal Sans",
         }}
       >
         {/* header: wordmark + grade/tool pill */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "baseline", fontSize: 30, fontWeight: 800 }}>
-            <span style={{ color: shareInk.skin, fontStyle: "italic" }}>Skin</span>
-            <span style={{ color: shareInk.title, marginLeft: 12, letterSpacing: 1 }}>OVER STEEL</span>
-          </div>
+          <ShareBrand />
           {pill(label, color, grade)}
         </div>
 
         {/* middle: section kicker + the page title (hero) */}
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: shareInk.muted, marginBottom: 22 }}>
+          <div style={{ borderTop: "2px solid #b9b1a4", paddingTop: 20, fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: shareInk.muted, marginBottom: 22 }}>
             {kicker}
           </div>
-          <div style={{ fontSize: titleSize(title), fontWeight: 800, lineHeight: 1.05, color: shareInk.title, maxWidth: 1010 }}>
+          <div style={{ fontFamily: "Journal Serif", fontSize: titleSize(title), fontWeight: 500, lineHeight: 1.05, color: shareInk.title, maxWidth: 1010 }}>
             {title}
           </div>
         </div>
@@ -94,7 +106,7 @@ function card(kicker: string, title: string, label: string, color: string, grade
         </div>
       </div>
     ),
-    { ...size },
+    { ...size, fonts },
   );
 }
 
@@ -146,14 +158,11 @@ export function rankingsOg() {
           justifyContent: "space-between",
           padding: 64,
           backgroundColor: shareInk.ground,
-          backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 60%)`,
+          fontFamily: "Journal Sans",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "baseline", fontSize: 30, fontWeight: 800 }}>
-            <span style={{ color: shareInk.skin, fontStyle: "italic" }}>Skin</span>
-            <span style={{ color: shareInk.title, marginLeft: 12, letterSpacing: 1 }}>OVER STEEL</span>
-          </div>
+          <ShareBrand />
           {pill("Metros ranked", shareInk.signal)}
         </div>
 
@@ -161,7 +170,7 @@ export function rankingsOg() {
           <div style={{ fontSize: 20, letterSpacing: 6, textTransform: "uppercase", color: shareInk.muted, marginBottom: 14 }}>
             Metabolic Infrastructure Index
           </div>
-          <div style={{ fontSize: 48, fontWeight: 800, lineHeight: 1.05, color: shareInk.title, marginBottom: 26 }}>
+          <div style={{ fontFamily: "Journal Serif", fontSize: 48, fontWeight: 500, lineHeight: 1.05, color: shareInk.title, marginBottom: 26 }}>
             Where the access actually is
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -186,7 +195,7 @@ export function rankingsOg() {
         </div>
       </div>
     ),
-    { ...size },
+    { ...size, fonts },
   );
 }
 

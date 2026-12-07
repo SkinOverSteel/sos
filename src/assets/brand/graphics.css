@@ -7,17 +7,15 @@
 .situation-mark { flex: none; margin-bottom: 8px; color: var(--sos-copper); }
 .situation-mark--urgent { color: var(--sos-emergency-hot); }
 .binding-diagram { display: block; width: min(100%, 460px); margin: 24px 0; color: var(--sos-text-md); border-block: 1px solid var(--sos-line); }
-.sos-home__material { display: flex; align-items: flex-end; padding: 12px; }
-.sos-home__material .sos-morse { background: var(--sos-steel); padding: 9px 12px; border-inline-start: 2px solid var(--sos-skin, var(--sos-copper)); }
 @media print {
-  .sos-home__material, .stage-mark, .situation-mark, .instrument-mark { display: none; }
+  .stage-mark, .situation-mark, .instrument-mark { display: none; }
   .binding-diagram, .evidence-badge { color: #222 !important; break-inside: avoid; }
 }
 .cost-shares { width: min(100%, 32rem); color: var(--sos-text-md); font: 12px var(--sos-mono); }
-.material-section { width: 100%; height: auto; margin-bottom: 20px; }
+.material-section { display: block; width: 100%; height: auto; aspect-ratio: 440 / 170; margin-bottom: 20px; }
 .sos-lib__row .sos-seg { max-width: 100%; flex-wrap: wrap; }
 .sos-header__support { border-color: var(--sos-emergency-hot); }
-@media (max-width: 900px), print {
+@media print {
   .material-section { display: none; }
 }
 @media (max-width: 640px) {
@@ -31,4 +29,42 @@
 @page clinician { margin: 12mm; }
 @media print {
   body:has(.sos-clinician-print) { page: clinician; }
+}
+
+/* The number, its units and its scale stay together at every width. */
+.sos-journal .sos-readout { border-top: 2px solid var(--sos-copper); }
+.score-scale { margin: 0 0 1.25rem; }
+.score-scale__ticks, .score-scale__ticks > div { display: flex; align-items: end; gap: 2px; }
+.score-scale__ticks { gap: 6px; }
+.score-scale__ticks i { flex: 1; height: 9px; background: var(--sos-line-control); }
+.score-scale__ticks i.selected { height: 21px; background: var(--sos-copper); }
+.score-scale p { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .6rem 0; color: var(--sos-text-md); font: 12px/1.55 var(--sos-mono); }
+.score-scale span.selected { color: var(--sos-text-hi); font-weight: 700; text-decoration: underline; }
+.fraction-track { width: 10rem; max-width: 100%; height: 5px; background: var(--sos-line); margin: .6rem 0 .2rem; }
+.fraction-track i, .workup-tiers i { display: block; height: 100%; background: var(--sos-copper); }
+.clinical-plate { padding: clamp(12px, 3vw, 26px); color: var(--sos-text-hi); }
+.clinical-plate > strong { font: 500 clamp(19px, 3vw, 25px)/1.25 var(--sos-serif); }
+.clinical-plate p, .clinical-plate span, .vessel-sample b { display: block; font: 13px/1.5 var(--sos-mono); color: var(--sos-text-md); }
+.vessel-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--sos-line); }
+.vessel-sample { text-align: center; padding: .6rem 0; }
+.sos-figure .vessel-sample svg { width: min(100%, 140px); height: auto; margin: auto; }
+.vessel-sample b { color: var(--sos-copper); font-weight: 600; }
+.workup-tiers { list-style: none; padding: 0; }
+.workup-tiers li { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--sos-line); padding: .75rem 0; }
+.workup-tiers i { height: 4px; margin-top: .4rem; }
+.article-review-band { border-top: 1px solid var(--sos-line); padding-top: .75rem; }
+.sos-journal blockquote { border-inline-start: 2px solid var(--sos-copper); padding-inline-start: 1rem; }
+.evidence-badge svg { flex: none; }
+.category-mark { vertical-align: -.1em; margin-right: .45em; color: var(--sos-copper); }
+.density-legend { position: absolute; top: 10px; left: 10px; display: grid; gap: 4px; padding: 9px 11px; background: var(--sos-e0); border: 1px solid var(--sos-line); font: 12px/1.5 var(--sos-mono); color: var(--sos-text-md); }
+@media (max-width: 600px) {
+  .density-legend { position: static; display: flex; gap: .3rem 1rem; flex-wrap: wrap; border-width: 1px 0 0; }
+  .density-legend > :first-child { width: 100%; }
+  .vessel-grid, .workup-tiers li { grid-template-columns: 1fr; }
+  .workup-tiers li { gap: .3rem; }
+  .vessel-sample { display: grid; grid-template-columns: 86px 1fr; gap: .8rem; text-align: left; align-items: center; }
+  .vessel-sample + .vessel-sample { border-top: 1px solid var(--sos-line-soft); }
+}
+@media screen and (prefers-color-scheme: dark) {
+  .material-section { background: #222624; --sos-copper: #e3a278; --sos-line-control: #767c76; --sos-text-lo: #a9ada6; }
 }

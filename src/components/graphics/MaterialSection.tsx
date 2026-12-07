@@ -1,20 +1,26 @@
-/** Brand illustration: a folded organic surface over a ruled, machined section. */
+import { useId } from "react";
+
+/** Oblique projection of one contour sampled across a ruled plane. */
 export function MaterialSection() {
+  const contour = useId();
   return (
-    <svg className="material-section" viewBox="0 -12 420 152" aria-hidden="true" fill="none">
-      <g stroke="var(--sos-line-control)" strokeWidth=".85">
-        <path d="m28 88 199 32 166-51M28 93l199 32 166-51M28 98l199 32 166-51" />
-        {Array.from({ length: 17 }, (_, i) => (
-          <path key={i} d={`M${28 + i * 10.4} ${88 - i * 3.2}l199 32`} />
+    <svg className="material-section" viewBox="0 0 440 170" width="440" height="170" aria-hidden="true" fill="none">
+      <defs>
+        <path id={contour} d="M27 107C58 107 70 121 95 103S135 26 163 42s32 71 65 71h46" />
+      </defs>
+      <g stroke="var(--sos-line-control)" strokeWidth=".8">
+        <path d="m27 123 247 6 136-51-247-6zM27 127l247 6 136-51M27 131l247 6 136-51" />
+        {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${30+i*20} ${123+i*.5}l136-51`} />)}
+      </g>
+      <g stroke="var(--sos-copper)" strokeWidth="1.25">
+        {Array.from({ length: 18 }, (_, i) => (
+          <use key={i} href={`#${contour}`} transform={`translate(${i*8} ${-i*2.7+12})`} />
         ))}
       </g>
-      <g stroke="var(--sos-skin, var(--sos-copper))" strokeWidth="1.2">
-        {Array.from({ length: 17 }, (_, i) => (
-          <path key={i} transform={`translate(${i * 10.4} ${-i * 3.2})`}
-            d="M28 86c35 6 42-47 83-39s57 79 116 70" />
-        ))}
+      <g stroke="var(--sos-text-lo)">
+        <path d="M12 20V8h12m392 0h12v12M12 143v12h12m392 0h12v-12M36 151h113" />
+        {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${38+i*10} 151v-${i%5===0?7:3}`} />)}
       </g>
-      <path d="M4 20V7h14m384 0h14v13M4 120v13h14m384 0h14v-13" stroke="var(--sos-line-control)" />
     </svg>
   );
 }
