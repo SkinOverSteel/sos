@@ -42,20 +42,30 @@ cost-effective web application. Live at skinoversteel.com.
   --sos-emergency token, defined + rendered live on /methodology.
 Badges are outline-only on dark (instrumentation, not mood). Never fill.
 
-## Brand system (see /brand/*.html — v3 warm is canonical for the app)
+## Brand system (see /brand/*.html — v4 field is canonical for the app)
 
 Concept: "skin over steel" — warm/organic always layered OVER rigid/engineered.
 SOS = Morse distress signal, claimed deliberately: "The signal, answered."
 Signature device: Morse SOS pattern (··· ––– ···) as divider/loading state.
 
 Fonts (all Google Fonts, free):
-- Display/headings: Archivo variable — weight 700–850. On the canonical warm
+- Display/headings: Archivo variable — weight 700–850. On the warm
   theme the display relaxes to sentence case at natural width (the human,
   welcoming voice); the dark theme keeps the condensed uppercase instrument cut.
 - Body: Source Serif 4 — the warm human voice; italic + accent = vulnerable copy.
 - Utility/data: IBM Plex Mono — logs, metadata, badges, UI instrument voice.
 
-Warm palette (CANONICAL — the app's live theme, `[data-theme="warm"]`):
+Field palette (CANONICAL — the app's live theme, `[data-theme="field"]`;
+spec: docs/design/field-theme.md, components: /brand/field.css):
+- E0 #090A0C obsidian · E1 #0E1014 gunmetal · E2 #15181E steel · E3 #1C2028 well
+- rules #2C323C / #1E222A · control border #66707E · text #ECEEF1 / #B9C1CB / #8E98A4
+- Signal cyan #5CC8E0 fills the accent role (`--sos-copper`) for links/active
+  data. Copper #D98A52 survives as `--sos-skin`, the only warm voice (Morse,
+  vulnerable italics). Grades: established #5FB58A, emerging #D9A84E, anecdote
+  #949FAB. Emergency crimson #FF4A3D (small text #FF6B5E): safety only.
+- Display is condensed uppercase; depth from 1px rules, not shadow; radii 2–6px.
+- Print: field pages render ink-on-white; the clinician letterhead stays light.
+Warm palette (alternate, `[data-theme="warm"]`):
 - E0 #FAF5EE cream page · E1 #F4ECE1 panel · E2 #FFFFFF card · E3 #EFE4D5 raised
 - lines #E4D7C6 / #EFE6D9 · ink #2A2320 / #4C433B / #6B5F53
 - Accent terracotta #B0462A (hover #8E3620) — the ONLY warm color, ~10% of any

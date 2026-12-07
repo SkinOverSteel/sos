@@ -20,8 +20,8 @@
 }
 [data-theme="field"] :is(h3, .sos-h3) { font-stretch: var(--sos-heading-width); font-weight: var(--sos-heading-weight); letter-spacing: 0.03em; line-height: 1.1; }
 [data-theme="field"] :is(em, .sos-voice) { color: var(--sos-skin); }      /* vulnerable copy = skin */
-[data-theme="field"] a { color: var(--sos-signal); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-[data-theme="field"] a:hover { color: var(--sos-copper-hot); }
+[data-theme="field"] a:not([class]) { color: var(--sos-signal); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+[data-theme="field"] a:not([class]):hover { color: var(--sos-copper-hot); }
 [data-theme="field"] :focus-visible { outline: 2px solid var(--sos-signal); outline-offset: 2px; border-radius: 0; }
 [data-theme="field"] :is(.sos-num, td, output, time, data, .sos-mono) { font-variant-numeric: tabular-nums slashed-zero; }
 
@@ -73,8 +73,8 @@
 .sos-router--urgent a { box-shadow: inset 3px 0 0 var(--sos-emergency); padding-left: var(--sos-space-4); }
 
 /* ---- instrument: calculator / grader inputs + readout ---- */
-.sos-field { display: grid; gap: 6px; }
-.sos-field label { font: 600 11px var(--sos-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sos-text-md); }
+.sos-ctl { display: grid; gap: 6px; }
+.sos-ctl label { font: 600 11px var(--sos-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sos-text-md); }
 [data-theme="field"] :is(input, select, textarea) {
   background: var(--sos-e3); color: var(--sos-text-hi); border: 1px solid var(--sos-line-control);
   border-radius: var(--sos-radius-sm); padding: 10px 12px; font: 500 15px var(--sos-mono); font-variant-numeric: tabular-nums; }
@@ -136,3 +136,10 @@
   .sos-ledger tr, .sos-frame, .sos-alarm { break-inside: avoid; }
   .sos-readout__band i[aria-current] { background: #000 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Nested light islands (ClinicianLetterhead forces data-theme="light") keep
+   their own document typography, not the field display cut. */
+[data-theme="field"] [data-theme="light"] :is(h1, h2, h3, .sos-h1, .sos-h2, .sos-h3) {
+  text-transform: none; letter-spacing: normal; font-stretch: normal; line-height: 1.2;
+}
+[data-theme="field"] [data-theme="light"] a:not([class]) { color: var(--sos-copper); }
