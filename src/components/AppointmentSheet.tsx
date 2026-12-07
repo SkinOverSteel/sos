@@ -1,5 +1,8 @@
 "use client";
 
+import "./journal-calculator.css";
+import "./journal-worksheets.css";
+
 import { useId, useState } from "react";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
@@ -68,7 +71,7 @@ export function AppointmentSheet() {
     !situation && !started && !onset && !morning && !shimValid && !taking && labs.length === 0 && allQuestions.length === 0;
 
   return (
-    <div>
+    <div className="journal-calculator appointment-sheet">
       <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}><span className="sos-index-n">01</span> What is happening</h2>
         <label className="sos-label" htmlFor={`${uid}-sit`}>In your words</label>
@@ -204,7 +207,6 @@ export function AppointmentSheet() {
           className="sos-btn sos-btn--primary"
           onClick={() => window.print()}
           disabled={empty}
-          style={{ border: 0, cursor: empty ? "not-allowed" : "pointer", opacity: empty ? 0.5 : 1 }}
         >
           Print / save as PDF
         </button>
@@ -238,7 +240,6 @@ export function AppointmentSheet() {
             });
             setSaved(true);
           }}
-          style={{ cursor: empty ? "not-allowed" : "pointer", opacity: empty ? 0.5 : 1 }}
         >
           Save to Prep Packet on this device
         </button>

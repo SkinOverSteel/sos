@@ -1,0 +1,81 @@
+.assay-grader fieldset { min-width: 0; }
+.assay-grader .sos-seg { flex-wrap: wrap; }
+.assay-grade {
+  margin: 0 0 8px;
+  font: 500 clamp(34px, 5vw, 48px)/1.08 var(--sos-serif);
+  letter-spacing: -.025em;
+}
+.assay-findings { list-style: none; padding: 0; margin: 0 0 20px; }
+.assay-findings li {
+  display: grid;
+  grid-template-columns: 1em 1fr;
+  gap: 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--journal-rule);
+}
+.assay-findings strong { display: block; font: 600 17px/1.4 var(--sos-sans); }
+@media screen {
+  .appointment-sheet .sos-frame {
+    padding: clamp(16px, 4vw, 32px);
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .appointment-sheet .sos-frame h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 0;
+    font: 500 clamp(26px, 4vw, 36px)/1.15 var(--sos-serif);
+    letter-spacing: -.025em;
+  }
+  .appointment-sheet .sos-index-n {
+    font: 500 16px/1 var(--sos-serif);
+    font-variant-numeric: tabular-nums;
+    color: var(--journal-muted);
+  }
+  .appointment-sheet :is(select, textarea).sos-field {
+    min-height: 44px;
+    font: 400 16px/1.45 var(--sos-sans);
+    background: var(--journal-panel);
+    border: 1px solid var(--journal-control);
+    border-radius: var(--journal-radius);
+  }
+  .appointment-sheet :is(select, textarea).sos-field:focus-visible {
+    outline: var(--journal-focus-width) solid var(--journal-accent);
+    outline-offset: var(--journal-focus-offset);
+  }
+  .appointment-sheet .sos-sheet__check {
+    align-items: baseline;
+    padding-block: 10px;
+    min-height: 44px;
+    border-top: 1px solid var(--journal-rule);
+    font: 400 16px/1.45 var(--sos-sans);
+  }
+  .appointment-sheet .sos-letterhead {
+    padding: clamp(16px, 4vw, 36px);
+    border-radius: var(--journal-radius);
+    background: var(--journal-panel);
+    color: var(--journal-ink);
+  }
+  .appointment-sheet .sos-letterhead__head {
+    --sos-copper: var(--journal-ink);
+    border-bottom: 1px solid var(--journal-control);
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  .appointment-sheet .sos-letterhead__title {
+    font: 500 clamp(32px, 5vw, 46px)/1.1 var(--sos-serif);
+    letter-spacing: -.025em;
+  }
+  .appointment-sheet .sos-sheet__out dt {
+    font: 600 13px/1.5 var(--sos-sans);
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--journal-muted);
+  }
+  .appointment-sheet .sos-sheet__out dd {
+    overflow-wrap: anywhere;
+    font: 400 16px/1.45 var(--sos-sans);
+    font-variant-numeric: tabular-nums;
+  }
+}
