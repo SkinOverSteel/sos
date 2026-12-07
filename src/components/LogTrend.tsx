@@ -50,7 +50,7 @@ export function LogTrend({ title, points, anchors }: Props) {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         width="100%"
-        role="img"
+        role="group"
         aria-label={`${title}, weeks ${minW} to ${maxW}: ${sorted.map((p) => `week ${p.week} ${p.value}`).join(", ")}`}
         style={{ display: "block", maxWidth: `${W}px`, fontFamily: "var(--sos-mono)", overflow: "visible" }}
         onMouseLeave={() => setHover(null)}
@@ -87,6 +87,7 @@ export function LogTrend({ title, points, anchors }: Props) {
               onFocus={() => setHover(i)}
               onBlur={() => setHover(null)}
               tabIndex={0}
+              role="img"
               aria-label={`Week ${p.week}, ${p.date}: ${p.value} of 5`}
               style={{ outline: "none" }}
             />
