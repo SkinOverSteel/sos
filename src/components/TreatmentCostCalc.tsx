@@ -344,7 +344,13 @@ export function TreatmentCostCalc() {
 
       <ScenarioBanner preset={scenario.active} onReset={resetAll} />
 
+      <div className="sos-frame">
+      <div className="sos-frame__head">
+        <span>Treatment cost estimator</span>
+        <span>USD · cash-price market ranges</span>
+      </div>
       <form
+        className="sos-frame__body"
         onSubmit={(e) => {
           e.preventDefault();
           estimate();
@@ -526,6 +532,7 @@ export function TreatmentCostCalc() {
           </button>
         </div>
       </form>
+      </div>
 
       {shown && (
         <>
@@ -534,7 +541,7 @@ export function TreatmentCostCalc() {
             tabIndex={-1}
             role="status"
             aria-live="polite"
-            className="sos-card sos-card--deep"
+            className="sos-readout"
             style={{ marginTop: "34px", outline: "none" }}
           >
             <p className="sos-kicker" style={{ marginBottom: "18px" }}>
@@ -546,7 +553,7 @@ export function TreatmentCostCalc() {
                 <p className="sos-q-num" style={{ marginBottom: "6px" }}>
                   Per month
                 </p>
-                <p style={{ fontFamily: "var(--sos-mono)", fontSize: "34px", fontWeight: 600, color: "var(--sos-text-hi)", lineHeight: 1.05 }}>
+                <p className="sos-readout__v sos-num">
                   {money(calc.total / 12)}
                 </p>
               </div>
@@ -554,7 +561,7 @@ export function TreatmentCostCalc() {
                 <p className="sos-q-num" style={{ marginBottom: "6px" }}>
                   Per year
                 </p>
-                <p style={{ fontFamily: "var(--sos-mono)", fontSize: "34px", fontWeight: 600, color: "var(--sos-text-hi)", lineHeight: 1.05 }}>
+                <p className="sos-readout__v sos-num">
                   {money(calc.total)}
                 </p>
               </div>
@@ -562,12 +569,22 @@ export function TreatmentCostCalc() {
 
             <StackBar lines={calc.lines} total={calc.total} />
 
-            <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--sos-mono)", fontSize: "13px", margin: "14px 0 18px" }}>
+            <table className="sos-ledger" style={{ margin: "14px 0 18px" }}>
+              <caption>Annual cost stack</caption>
+              <thead>
+                <tr><th scope="col">Line</th><th scope="col" className="n">Per year</th></tr>
+              </thead>
               <tbody>
                 {calc.lines.map((l) => (
-                  <ExportRow key={l.k} k={l.note ? `${l.k} · ${l.note}` : l.k} v={`${money(l.annual)}/yr`} />
+                  <tr key={l.k}>
+                    <td>{l.k}{l.note ? <span className="src"> · {l.note}</span> : null}</td>
+                    <td className="n">{money(l.annual)}</td>
+                  </tr>
                 ))}
               </tbody>
+              <tfoot>
+                <tr><td>Total</td><td className="n">{money(calc.total)}</td></tr>
+              </tfoot>
             </table>
 
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center", margin: "0 0 18px" }}>

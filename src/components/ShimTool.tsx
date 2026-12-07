@@ -199,7 +199,13 @@ export function ShimTool() {
         the saved result there.
       </p>
 
+      <div className="sos-frame">
+      <div className="sos-frame__head">
+        <span>IIEF-5 / SHIM · 5 items</span>
+        <span>Rosen 1999 · local only</span>
+      </div>
       <form
+        className="sos-frame__body"
         onSubmit={(e) => {
           e.preventDefault();
           reveal();
@@ -254,6 +260,7 @@ export function ShimTool() {
           </span>
         </div>
       </form>
+      </div>
 
       {shown && band && (
         <>
@@ -262,7 +269,7 @@ export function ShimTool() {
           tabIndex={-1}
           role="status"
           aria-live="polite"
-          className="sos-card sos-card--deep"
+          className="sos-readout"
           style={{ marginTop: "34px", outline: "none" }}
         >
           <p className="sos-kicker" style={{ marginBottom: "16px" }}>
@@ -277,17 +284,9 @@ export function ShimTool() {
               marginBottom: "18px",
             }}
           >
-            <span
-              style={{
-                fontFamily: "var(--sos-mono)",
-                fontSize: "44px",
-                fontWeight: 600,
-                color: "var(--sos-text-hi)",
-                lineHeight: 1,
-              }}
-            >
+            <span className="sos-readout__v sos-num">
               {total}
-              <span style={{ fontSize: "22px", color: "var(--sos-text-lo)" }}> / 25</span>
+              <span className="sos-unit"> / 25</span>
             </span>
             <span className={`sos-badge sos-badge--${band.tone}`}>{band.label}</span>
           </div>
