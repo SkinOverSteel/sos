@@ -1,0 +1,101 @@
+.journal-calculator .sos-frame,
+.journal-calculator .sos-readout {
+  background: var(--journal-panel);
+  border-radius: var(--journal-radius);
+  box-shadow: none;
+}
+.journal-calculator .sos-frame::before,
+.journal-calculator .sos-frame::after { display: none; }
+.journal-calculator .sos-frame__head {
+  padding: 14px clamp(16px, 4vw, 32px);
+  background: var(--journal-paper);
+  letter-spacing: var(--journal-eyebrow-tracking);
+}
+.journal-calculator .sos-frame__body,
+.journal-calculator .sos-readout { padding: clamp(16px, 4vw, 32px); }
+.journal-calculator .sos-frame__body { display: grid; gap: 24px; }
+.journal-calculator legend {
+  width: 100%;
+  padding-block: 14px 10px;
+  border-top: 1px solid var(--journal-rule);
+  color: var(--journal-ink);
+  font: 500 26px/1.15 var(--sos-serif);
+  text-transform: none;
+  letter-spacing: -.02em;
+}
+.journal-calculator .sos-label {
+  font: 550 16px/1.35 var(--sos-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.calculator-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 16px;
+}
+.calculator-hint {
+  margin: 5px 0 0;
+  font: 400 14px/1.4 var(--sos-sans);
+  color: var(--journal-muted);
+}
+.journal-calculator input.sos-field {
+  min-height: 44px;
+  font: 500 18px/1.2 var(--sos-sans);
+  font-variant-numeric: tabular-nums;
+  background: var(--journal-panel);
+  border: 1px solid var(--journal-control);
+  border-radius: var(--journal-radius);
+}
+.journal-calculator .sos-seg {
+  max-width: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  gap: 4px;
+}
+.journal-calculator .sos-seg button {
+  padding: 8px 10px;
+  min-height: 44px;
+  border: 1px solid var(--journal-control);
+  border-radius: var(--journal-radius);
+  color: var(--journal-body);
+  font: 500 14px/1.3 var(--sos-sans);
+  letter-spacing: normal;
+}
+.journal-calculator .sos-seg button[aria-pressed="true"] {
+  background: var(--journal-accent);
+  border-color: var(--journal-accent);
+  color: var(--journal-panel);
+}
+.journal-calculator .sos-btn:disabled {
+  background: var(--journal-paper);
+  color: var(--journal-muted);
+  border: 1px solid var(--journal-rule);
+  cursor: not-allowed;
+}
+.journal-calculator :is(input.sos-field, .sos-seg button, .sos-readout):focus-visible {
+  outline: var(--journal-focus-width) solid var(--journal-accent);
+  outline-offset: var(--journal-focus-offset);
+  box-shadow: none;
+}
+.journal-calculator .sos-readout { margin-top: 34px; border-top: 2px solid var(--journal-ink); }
+.calculator-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--journal-rule);
+}
+.calculator-totals .sos-readout__v {
+  font: 500 clamp(36px, 5vw, 56px)/1.1 var(--sos-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--journal-ink);
+}
+.calculator-totals .sos-unit { white-space: nowrap; font: 500 15px/1 var(--sos-sans); }
+.calculator-totals .fraction-track { width: 100%; }
+.journal-calculator .cost-shares { width: min(100%, 24rem); }
+@media (max-width: 540px) {
+  .calculator-totals:has(.fraction-track) { grid-template-columns: 1fr; }
+  .calculator-totals:has(.fraction-track) > div + div { border-top: 1px solid var(--journal-rule); padding-top: 14px; }
+}

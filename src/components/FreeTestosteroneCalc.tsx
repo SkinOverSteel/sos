@@ -1,5 +1,7 @@
 "use client";
 
+import "./journal-calculator.css";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
@@ -173,7 +175,7 @@ export function FreeTestosteroneCalc() {
   }
 
   return (
-    <div>
+    <div className="journal-calculator">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
         You&apos;ll need three numbers from a blood test:{" "}
         <strong style={{ color: "var(--sos-text-md)" }}>total testosterone</strong>,{" "}
@@ -195,7 +197,6 @@ export function FreeTestosteroneCalc() {
           e.preventDefault();
           calculate();
         }}
-        style={{ display: "flex", flexDirection: "column", gap: "22px" }}
       >
         {/* Total testosterone */}
         <div>
@@ -298,11 +299,6 @@ export function FreeTestosteroneCalc() {
             type="submit"
             className="sos-btn sos-btn--primary"
             disabled={!valid}
-            style={{
-              border: "none",
-              cursor: valid ? "pointer" : "not-allowed",
-              opacity: valid ? 1 : 0.45,
-            }}
           >
             Calculate free T
           </button>
@@ -321,13 +317,12 @@ export function FreeTestosteroneCalc() {
           role="status"
           aria-live="polite"
           className="sos-readout"
-          style={{ marginTop: "34px", outline: "none" }}
         >
           <p className="sos-kicker" style={{ marginBottom: "18px" }}>
             Your result
           </p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "28px", marginBottom: "20px" }}>
+          <div className="calculator-totals">
             <div>
               <p className="sos-q-num" style={{ marginBottom: "6px" }}>
                 Free testosterone
