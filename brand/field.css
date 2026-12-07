@@ -1,0 +1,138 @@
+/* Skin Over Steel — FIELD theme component layer.
+   Everything is scoped to [data-theme="field"], so warm (canonical) and the
+   clinician print path (data-theme="light") are untouched. Colors come only
+   from tokens.css. Principles: 1px rules over shadow, mono + tabular-nums for
+   every number, outline-only grades, crimson only for safety. */
+
+[data-theme="field"] {
+  --f-rule: 1px solid var(--sos-line);
+  --f-rule-soft: 1px solid var(--sos-line-soft);
+  --f-label: 600 11px/1.2 var(--sos-mono);
+  --f-track: 0.12em;
+}
+
+/* ---- type: stark display, warm serif body, instrument mono ---- */
+[data-theme="field"] body { background: var(--sos-e0); color: var(--sos-text-md); }
+[data-theme="field"] :is(h1, h2, h3, .sos-h1, .sos-h2) {
+  font-family: var(--sos-sans); color: var(--sos-text-hi);
+  font-stretch: var(--sos-display-width); font-weight: var(--sos-display-weight);
+  text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.98;
+}
+[data-theme="field"] :is(h3, .sos-h3) { font-stretch: var(--sos-heading-width); font-weight: var(--sos-heading-weight); letter-spacing: 0.03em; line-height: 1.1; }
+[data-theme="field"] :is(em, .sos-voice) { color: var(--sos-skin); }      /* vulnerable copy = skin */
+[data-theme="field"] a { color: var(--sos-signal); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+[data-theme="field"] a:hover { color: var(--sos-copper-hot); }
+[data-theme="field"] :focus-visible { outline: 2px solid var(--sos-signal); outline-offset: 2px; border-radius: 0; }
+[data-theme="field"] :is(.sos-num, td, output, time, data, .sos-mono) { font-variant-numeric: tabular-nums slashed-zero; }
+
+/* ---- motif: Morse is skin-colored, square-cut; index numbers ---- */
+[data-theme="field"] .sos-morse i { background: var(--sos-skin); border-radius: 0; height: 3px; }
+[data-theme="field"] .sos-morse .dot { width: 3px; }
+[data-theme="field"] .sos-morse .dash { width: 18px; }
+.sos-index { font: var(--f-label); letter-spacing: var(--f-track); color: var(--sos-text-lo);
+  font-variant-numeric: tabular-nums; }
+.sos-index::before { content: "§ "; color: var(--sos-line-control, var(--sos-text-lo)); }
+
+/* ---- frame: calibrated plate with corner registration ticks ---- */
+.sos-frame { position: relative; background: var(--sos-e1); border: 1px solid var(--sos-line);
+  border-radius: var(--sos-radius); box-shadow: var(--sos-edge-hi); }
+[data-theme="field"] .sos-frame::before, [data-theme="field"] .sos-frame::after {
+  content: ""; position: absolute; width: 9px; height: 9px; pointer-events: none;
+  border-color: var(--sos-text-lo); border-style: solid; }
+[data-theme="field"] .sos-frame::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+[data-theme="field"] .sos-frame::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+.sos-frame__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sos-space-4);
+  padding: var(--sos-space-3) var(--sos-space-5); border-bottom: 1px solid var(--sos-line);
+  font: var(--f-label, 600 11px var(--sos-mono)); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sos-text-lo); }
+.sos-frame__body { padding: var(--sos-space-5); }
+
+/* ---- evidence grades: stamped outline tags ---- */
+[data-theme="field"] .sos-badge { border-width: 1px; border-radius: var(--sos-radius-pill);
+  padding: 4px 9px 4px 8px; letter-spacing: 0.14em; background: transparent; }
+[data-theme="field"] .sos-badge::before { border-radius: 0; width: 6px; height: 6px; }
+.sos-badge--high-risk { color: var(--sos-emergency-hot); }
+[data-theme="field"] .sos-badge--high-risk::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 8px; height: 7px; }
+
+/* ---- article header: grade + citations as a spec strip ---- */
+.sos-spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  border-top: 1px solid var(--sos-line); border-bottom: 1px solid var(--sos-line); }
+.sos-spec > div { padding: var(--sos-space-3) var(--sos-space-4); border-left: 1px solid var(--sos-line-soft); }
+.sos-spec > div:first-child { border-left: 0; padding-left: 0; }
+.sos-spec dt { font: 600 10.5px/1.3 var(--sos-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sos-text-lo); }
+.sos-spec dd { margin: 4px 0 0; font: 500 13.5px/1.35 var(--sos-mono); color: var(--sos-text-hi); font-variant-numeric: tabular-nums; }
+
+/* ---- router: numbered situation rows, not cards ---- */
+.sos-router { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sos-line); }
+.sos-router a { display: grid; grid-template-columns: 3.5ch 1fr auto; gap: var(--sos-space-4); align-items: baseline;
+  padding: var(--sos-space-4) 0; border-bottom: 1px solid var(--sos-line); color: var(--sos-text-hi); text-decoration: none; }
+.sos-router a:hover { background: var(--sos-copper-glow); }
+.sos-router a:hover .sos-router__go { color: var(--sos-signal); transform: translateX(3px); }
+.sos-router__n { font: 600 12px var(--sos-mono); color: var(--sos-text-lo); font-variant-numeric: tabular-nums; }
+.sos-router__t { font: 700 19px/1.2 var(--sos-sans); }
+.sos-router__go { font: 500 12px var(--sos-mono); color: var(--sos-text-lo); transition: transform var(--sos-dur) var(--sos-ease); }
+.sos-router--urgent a { box-shadow: inset 3px 0 0 var(--sos-emergency); padding-left: var(--sos-space-4); }
+
+/* ---- instrument: calculator / grader inputs + readout ---- */
+.sos-field { display: grid; gap: 6px; }
+.sos-field label { font: 600 11px var(--sos-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sos-text-md); }
+[data-theme="field"] :is(input, select, textarea) {
+  background: var(--sos-e3); color: var(--sos-text-hi); border: 1px solid var(--sos-line-control);
+  border-radius: var(--sos-radius-sm); padding: 10px 12px; font: 500 15px var(--sos-mono); font-variant-numeric: tabular-nums; }
+[data-theme="field"] :is(input, select, textarea):focus-visible { border-color: var(--sos-signal); outline-offset: 0; }
+.sos-unit { font: 500 12px var(--sos-mono); color: var(--sos-text-lo); }
+.sos-readout { background: var(--sos-steel); border: 1px solid var(--sos-line); padding: var(--sos-space-5);
+  display: grid; gap: var(--sos-space-2); }
+.sos-readout__v { font: 600 clamp(32px, 6vw, 48px)/1 var(--sos-mono); color: var(--sos-text-hi); font-variant-numeric: tabular-nums slashed-zero; }
+.sos-readout__band { height: 6px; display: grid; grid-auto-flow: column; gap: 2px; }
+.sos-readout__band i { background: var(--sos-line); }
+.sos-readout__band i[aria-current] { background: var(--sos-signal); }
+
+/* ---- ledger: cost stacks, assay tables, log entries ---- */
+.sos-ledger { width: 100%; border-collapse: collapse; font: 500 13.5px/1.4 var(--sos-mono); font-variant-numeric: tabular-nums slashed-zero; }
+.sos-ledger caption { text-align: left; padding-bottom: var(--sos-space-2); font: 600 11px var(--sos-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sos-text-lo); }
+.sos-ledger th { text-align: left; font-weight: 600; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sos-text-lo); padding: 8px 12px; border-bottom: 1px solid var(--sos-line); }
+.sos-ledger td { padding: 9px 12px; border-bottom: 1px solid var(--sos-line-soft); color: var(--sos-text-md); }
+.sos-ledger :is(td, th).n { text-align: right; }
+.sos-ledger tbody tr:hover td { background: var(--sos-e2); }
+.sos-ledger tfoot td { border-top: 1px solid var(--sos-text-lo); border-bottom: 0; color: var(--sos-text-hi); font-weight: 600; }
+.sos-ledger .flag-lo, .sos-ledger .flag-hi { color: var(--sos-grade-emerging); }
+.sos-ledger .flag-crit { color: var(--sos-emergency-hot); font-weight: 600; }
+.sos-ledger .src { color: var(--sos-text-lo); font-size: 12px; }
+
+/* ---- disclosure: FTC/affiliate as a plain audit line, never hidden ---- */
+.sos-disclose { font: 500 12px/1.5 var(--sos-mono); color: var(--sos-text-md); border-left: 2px solid var(--sos-text-lo);
+  padding: 6px 0 6px 12px; }
+
+/* ---- emergency: the only filled-red surface on the site ---- */
+.sos-alarm { border: 1px solid var(--sos-emergency); background: var(--sos-emergency-glow);
+  box-shadow: inset 4px 0 0 var(--sos-emergency); padding: var(--sos-space-4) var(--sos-space-5); color: var(--sos-text-hi); }
+.sos-alarm__k { font: 700 11px var(--sos-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sos-emergency-hot); }
+
+/* ---- directory / map listings ---- */
+.sos-listing { display: grid; grid-template-columns: 1fr auto; gap: var(--sos-space-2) var(--sos-space-4);
+  padding: var(--sos-space-4) 0; border-bottom: 1px solid var(--sos-line); }
+.sos-listing__meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 12px var(--sos-mono); color: var(--sos-text-lo); }
+.sos-listing__meta b { color: var(--sos-text-md); font-weight: 600; }
+.sos-listing__dist { font: 600 13px var(--sos-mono); color: var(--sos-text-hi); font-variant-numeric: tabular-nums; }
+[data-theme="field"] .sos-map { filter: grayscale(1) invert(0.92) contrast(0.9) brightness(0.85); }  /* raster tiles → steel plate */
+
+/* ---- print: any field page prints as ink-on-white, ≥7:1, no dark ink dump ---- */
+@media print {
+  [data-theme="field"] {
+    color-scheme: light;
+    --sos-e0: #fff; --sos-e1: #fff; --sos-e2: #fff; --sos-e3: #fff; --sos-steel: #fff;
+    --sos-line: #000; --sos-line-soft: #9a9a9a; --sos-line-control: #000;
+    --sos-text-hi: #000; --sos-text-md: #111; --sos-text-lo: #3a3a3a;
+    --sos-signal: #000; --sos-copper: #000; --sos-skin: #000;
+    --sos-grade-established: #1E5236; --sos-grade-emerging: #5E4300;
+    --sos-grade-anecdote: #3E4852; --sos-emergency: #9A0E05; --sos-emergency-hot: #9A0E05;
+    --sos-copper-glow: transparent; --sos-emergency-glow: transparent;
+  }
+  [data-theme="field"] body { font-size: 11pt; }
+  [data-theme="field"] a { color: #000; text-decoration: none; }
+  [data-theme="field"] a[href^="http"]::after { content: " ⟨" attr(href) "⟩"; font: 8pt var(--sos-mono); }
+  [data-theme="field"] .sos-frame::before, [data-theme="field"] .sos-frame::after { display: none; }
+  .sos-ledger tr, .sos-frame, .sos-alarm { break-inside: avoid; }
+  .sos-readout__band i[aria-current] { background: #000 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

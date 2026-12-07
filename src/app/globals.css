@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../../brand/tokens.css";
+@import "../../brand/field.css";
 
 /* Map next/font variables onto the SOS type tokens (single source of truth
    for the families stays in /brand/tokens.css; these just prepend the

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="field">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOS — Field theme reference (v4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="field.css">
+<style>
+  body{margin:0;font:17px/1.6 var(--sos-serif)} main{max-width:1040px;margin:0 auto;padding:48px 24px;display:grid;gap:48px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center} .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));border:1px solid var(--sos-line)}
+  .sw div{padding:14px 12px;border-right:1px solid var(--sos-line-soft);font:500 11px/1.5 var(--sos-mono);color:var(--sos-text-md)}
+  .sw span{display:block;height:36px;margin-bottom:8px;border:1px solid var(--sos-line)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="sos-index">00 · Field manual</span>
+  <h1 style="font-size:clamp(44px,8vw,88px);margin:12px 0">The signal,<br>answered.</h1>
+  <div class="sos-morse" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dash"></i><i class="dash"></i><i class="dash"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <p style="max-width:60ch">The conversation your urologist doesn't have time for. <em>Nothing here is a protocol to run alone</em>. It's what you need to know before you walk into the appointment.</p>
+</header>
+
+<section>
+  <span class="sos-index">01 · Surfaces &amp; signal</span>
+  <div class="sw" style="margin-top:12px">
+    <div><span style="background:var(--sos-e0)"></span>E0 #090A0C</div><div><span style="background:var(--sos-e1)"></span>E1 #0E1014</div>
+    <div><span style="background:var(--sos-e2)"></span>E2 #15181E</div><div><span style="background:var(--sos-e3)"></span>E3 #1C2028</div>
+    <div><span style="background:var(--sos-signal)"></span>Signal #5CC8E0</div><div><span style="background:var(--sos-skin)"></span>Skin #D98A52</div>
+    <div><span style="background:var(--sos-emergency)"></span>Emergency #FF4A3D</div>
+  </div>
+</section>
+
+<section>
+  <span class="sos-index">02 · Evidence grades</span>
+  <div class="row" style="margin-top:12px">
+    <span class="sos-badge sos-badge--established">Established</span><span class="sos-badge sos-badge--emerging">Emerging</span>
+    <span class="sos-badge sos-badge--anecdote">Anecdote</span><span class="sos-badge sos-badge--high-risk">High risk</span>
+  </div>
+  <dl class="sos-spec" style="margin-top:20px">
+    <div><dt>Grade</dt><dd>Established</dd></div><div><dt>Sources</dt><dd>14 cited · AUA 2018</dd></div>
+    <div><dt>Reviewed</dt><dd>2026-11-02</dd></div><div><dt>Read</dt><dd>09 min</dd></div>
+  </dl>
+</section>
+
+<section>
+  <span class="sos-index">03 · Situation router</span>
+  <ol class="sos-router" style="margin-top:12px">
+    <li class="sos-router--urgent"><a href="#"><span class="sos-router__n">!!</span><span class="sos-router__t">Erection lasting over 4 hours</span><span class="sos-router__go">ER now →</span></a></li>
+    <li><a href="#"><span class="sos-router__n">01</span><span class="sos-router__t">Understand: something changed</span><span class="sos-router__go">49 articles →</span></a></li>
+    <li><a href="#"><span class="sos-router__n">02</span><span class="sos-router__t">Measure: put numbers on it</span><span class="sos-router__go">5 tools →</span></a></li>
+    <li><a href="#"><span class="sos-router__n">03</span><span class="sos-router__t">Find care: licensed, near you</span><span class="sos-router__go">by ZIP →</span></a></li>
+    <li><a href="#"><span class="sos-router__n">04</span><span class="sos-router__t">Track: your protocol log</span><span class="sos-router__go">private →</span></a></li>
+  </ol>
+</section>
+
+<section class="grid2">
+  <div class="sos-frame">
+    <div class="sos-frame__head"><span>Free T calculator</span><span>Vermeulen · local only</span></div>
+    <div class="sos-frame__body" style="display:grid;gap:14px">
+      <div class="sos-field"><label for="tt">Total T</label><input id="tt" inputmode="decimal" value="512"><span class="sos-unit">ng/dL</span></div>
+      <div class="sos-field"><label for="shbg">SHBG</label><input id="shbg" inputmode="decimal" value="38.0"><span class="sos-unit">nmol/L</span></div>
+      <output class="sos-readout" for="tt shbg">
+        <span class="sos-unit">Free T (calc.)</span><span class="sos-readout__v">10.4 <small class="sos-unit">ng/dL</small></span>
+        <span class="sos-readout__band" aria-hidden="true"><i></i><i></i><i aria-current="true"></i><i></i><i></i></span>
+      </output>
+    </div>
+  </div>
+  <div class="sos-frame">
+    <div class="sos-frame__head"><span>Cost estimate</span><span>USD · cash price</span></div>
+    <div class="sos-frame__body">
+      <table class="sos-ledger"><caption>Annual, telemed TRT workup</caption>
+        <thead><tr><th>Line</th><th class="n">Low</th><th class="n">High</th></tr></thead>
+        <tbody><tr><td>Baseline panel ×2</td><td class="n">89.00</td><td class="n">240.00</td></tr>
+        <tr><td>Consult</td><td class="n">0.00</td><td class="n">199.00</td></tr>
+        <tr><td>Monitoring ×3</td><td class="n">120.00</td><td class="n">360.00</td></tr></tbody>
+        <tfoot><tr><td>Total</td><td class="n">209.00</td><td class="n">799.00</td></tr></tfoot>
+      </table>
+      <p class="sos-disclose" style="margin:16px 0 0">Disclosure: no listed provider pays for placement or grade.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sos-index">04 · Safety</span>
+  <div class="sos-alarm" role="alert" style="margin-top:12px">
+    <div class="sos-alarm__k">Medical emergency · 4-hour mark</div>
+    <p style="margin:6px 0 0">An erection lasting over 4 hours is ischemic until proven otherwise. Follow your prescriber's sheet, then go to the ER. Don't wait it out.</p>
+  </div>
+</section>
+
+<section>
+  <span class="sos-index">05 · Directory</span>
+  <div class="sos-listing"><strong style="color:var(--sos-text-hi)">Licensed compounding pharmacy (sample)</strong><span class="sos-listing__dist">3.2 mi</span>
+    <div class="sos-listing__meta"><span><b>Rx</b> required</span><span><b>503A</b> licensed</span><span>Verified 2026-10</span><span>No paid placement</span></div></div>
+</section>
+</main>
+</body>
+</html>
