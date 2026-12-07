@@ -86,7 +86,7 @@ export default function MapPage() {
           <h2 className="sos-h2" style={{ marginBottom: 10 }}>States</h2>
           <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "4px 10px" }}>
             {topStates.map((s) => (
-              <Link key={s.state} href={`/map/${s.slug}`} style={{ color: "var(--sos-text-md)" }}>{s.state}</Link>
+              <Link key={s.state} href={`/map/${s.slug}`} style={{ color: "var(--sos-text-md)", minWidth: 24, minHeight: 24 }}>{s.state}</Link>
             ))}
           </p>
         </div>

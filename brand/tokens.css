@@ -6,9 +6,9 @@
 
 :root {
   /* type */
-  --sos-serif: 'Source Serif 4', Georgia, serif;      /* body / human voice */
-  --sos-sans: 'Archivo', system-ui, sans-serif;       /* display / headings */
-  --sos-mono: 'IBM Plex Mono', ui-monospace, monospace; /* data / UI voice */
+  --sos-serif: 'Newsreader', Georgia, serif;
+  --sos-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --sos-mono: var(--sos-sans); /* compatibility with existing UI and data labels */
 
   --sos-display-weight: 850;
   --sos-display-width: 78%;    /* font-stretch */
@@ -306,7 +306,8 @@
 
 /* Journal reading surfaces and graphite instruments. */
 :root {
-  --journal-paper: #f5f1e8;
+  --journal-skin-paper: #f5f1e8;
+  --journal-paper: var(--journal-skin-paper);
   --journal-panel: #faf8f3;
   --journal-ink: #252722;
   --journal-body: #41443d;
@@ -322,6 +323,11 @@
   --journal-accent-dark: #a0c8bf;
   --journal-control-dark: #86938f;
   --journal-rule-dark: rgb(244 239 230 / 20%);
+  --journal-hairline: 1px;
   --journal-radius: 3px;
+  --journal-shadow: none;
+  --journal-focus-width: 2px;
+  --journal-focus-offset: 3px;
+  --journal-eyebrow-tracking: .1em;
   --journal-section-gap: clamp(40px, 6vw, 72px);
 }
