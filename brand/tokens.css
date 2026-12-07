@@ -158,7 +158,7 @@
    This is the canonical app theme (set site-wide on <html data-theme="warm">).
    The spine (evidence grades, copper accent, safety red) is preserved so
    nothing in the brand's meaning drifts. */
-[data-theme="warm"] {
+[data-theme="warm"], .sos-journal {
   color-scheme: light;
   --sos-e0: #FAF5EE;   /* warm page — cream, invitational */
   --sos-e1: #F4ECE1;   /* panel */
