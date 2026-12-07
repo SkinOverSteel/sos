@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Archivo, Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { TrackClicks } from "@/components/TrackClicks";
 import { siteJsonLd } from "@/lib/jsonld";
@@ -10,22 +10,23 @@ import { MorseSOS } from "@/components/MorseSOS";
 import "./globals.css";
 import "@/assets/brand/graphics.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
+const newsreader = localFont({
+  variable: "--font-newsreader",
+  src: [
+    { path: "./_fonts/newsreader-normal.woff2", weight: "200 800", style: "normal" },
+    { path: "./_fonts/newsreader-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const plexSans = localFont({
+  variable: "--font-ibm-plex-sans",
+  src: [
+    { path: "./_fonts/ibm-plex-sans-normal.woff2", weight: "100 700", style: "normal" },
+    { path: "./_fonts/ibm-plex-sans-italic.woff2", weight: "100 700", style: "italic" },
+  ],
+  display: "swap",
 });
 
 // Field page token: colors the mobile browser chrome (address bar) before the
@@ -71,7 +72,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="field"
-      className={`${archivo.variable} ${sourceSerif.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${plexSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="sos-skip">
