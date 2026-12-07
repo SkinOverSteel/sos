@@ -57,13 +57,13 @@ export default async function RegionMapPage({ params }: { params: Params }) {
   const cityPool = r.metro
     ? CITIES.filter((c) => r.metro!.states.includes(c.state)).filter((c) => c.total >= 5)
     : CITIES.filter((c) => c.state === r.state!.state);
+  const bbox = r.metro ? r.metro.bbox : stateBox(r.state!.state);
   const labels = cityPool
     .slice()
     .sort((a, b) => b.total - a.total)
-    .slice(0, r.metro ? 14 : 10)
     .map((c) => ({ name: c.city, ...cityCenter(c.state, c.city) }))
-    .filter((c) => c.lat !== 0);
-  const bbox = r.metro ? r.metro.bbox : stateBox(r.state!.state);
+    .filter(({ lat, lon }) => lat >= bbox.south && lat <= bbox.north && lon >= bbox.west && lon <= bbox.east)
+    .slice(0, r.metro ? 14 : 10);
   const trtCities = citiesWithPages("trt", r.state?.state).filter((c) => !r.metro || r.metro.states.includes(c.state)).slice(0, 30);
   const glpCities = citiesWithPages("glp1", r.state?.state).filter((c) => !r.metro || r.metro.states.includes(c.state)).slice(0, 30);
 
@@ -84,7 +84,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
   };
 
   return (
-    <div className="sos-container sos-journal-care" style={{ maxWidth: 1040 }}>
+    <div className="sos-container sos-journal-care sos-region-map" style={{ maxWidth: 1040 }}>
       <JsonLd data={jsonLd} />
       <nav aria-label="Breadcrumb" className="sos-note" style={{ marginBottom: 14 }}>
         <Link href="/" style={{ color: "var(--sos-text-md)" }}>Home</Link> › <Link href="/map" style={{ color: "var(--sos-text-md)" }}>Map</Link> › {name}

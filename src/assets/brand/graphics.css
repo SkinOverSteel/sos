@@ -65,6 +65,23 @@
   .vessel-sample { display: grid; grid-template-columns: 86px 1fr; gap: .8rem; text-align: left; align-items: center; }
   .vessel-sample + .vessel-sample { border-top: 1px solid var(--sos-line-soft); }
 }
+.map-readout {
+  position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px);
+  padding: 8px 10px; border: 1px solid var(--sos-line); border-radius: var(--journal-radius);
+  background: var(--sos-e0); color: var(--sos-text-md);
+  font-family: var(--sos-mono); font-size: 12px; letter-spacing: .04em;
+}
+.sos-region-map .map-readout, .sos-region-map .density-legend {
+  position: static; max-width: none; padding: 9px 14px;
+  border-width: 1px 0 0; border-radius: 0; border-color: var(--sos-line-soft);
+  font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums;
+}
+.sos-region-map .density-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
+@media (max-width: 600px) {
+  .sos-region-map .density-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sos-region-map .density-legend > :first-child { grid-column: 1 / -1; }
+}
+
 @media screen and (prefers-color-scheme: dark) {
   .material-section { background: var(--journal-graphite); --sos-text-md: var(--journal-body-dark); --sos-line-control: var(--journal-control-dark); }
 }

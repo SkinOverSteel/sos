@@ -76,10 +76,12 @@ type Props = {
   /** viewBox units per label glyph, matched to the HexMap's metro labels. */
   labelPx: number;
   metros: { name: string; lon: number; lat: number }[];
+  left: number;
+  right: number;
   children: ReactNode;
 };
 
-export function GeoLayer({ project, region, zoom, labelPx, metros, children }: Props) {
+export function GeoLayer({ project, region, zoom, labelPx, metros, left, right, children }: Props) {
   const [nation, setNation] = useState<Nation | null>(null);
   const [states, setStates] = useState<States | null>(null);
   const [counties, setCounties] = useState<Counties | null>(null);
@@ -120,14 +122,18 @@ export function GeoLayer({ project, region, zoom, labelPx, metros, children }: P
     // first choice; state abbreviations fill the remaining space on zoom.
     const placed: { text: string; x: number; y: number; size: number; halfWidth: number }[] = [];
     for (const { lon, lat, text, size } of candidates) {
-      const [x, y] = project(lon, lat);
+      const [center, y] = project(lon, lat);
       const halfWidth = size * (text.length * 0.38 + 0.35);
+      // In regional views keep the full name inside the edge nearest its city.
+      const x = detail && center >= left && center <= right && halfWidth * 2 < right - left
+        ? Math.max(left + halfWidth, Math.min(right - halfWidth, center))
+        : center;
       if (placed.some(other => Math.abs(y - other.y) < labelPx * 1.35 &&
         Math.abs(x - other.x) < halfWidth + other.halfWidth)) continue;
       placed.push({ text, x, y, size, halfWidth });
     }
     return placed;
-  }, [metros, states, detail, zoom, labelPx, project]);
+  }, [metros, states, detail, zoom, labelPx, project, left, right]);
 
   // Strokes are in viewBox units; divide by zoom to hold a steady on-screen weight.
   const w = (px: number) => px / zoom;

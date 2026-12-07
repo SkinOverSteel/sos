@@ -397,7 +397,7 @@ export function HexMap({
           }}
         >
           <rect x={-W} y={-H} width={W * 3} height={H * 3} fill="var(--sos-e0)" />
-          <GeoLayer project={project} region={region} zoom={z} labelPx={labelPx} metros={labels}>
+          <GeoLayer project={project} region={region} zoom={z} labelPx={labelPx} metros={labels} left={vx} right={vx + vw}>
             {exit && (
               <g style={{ opacity: exit.op, transition: "opacity 200ms ease", pointerEvents: "none" }}>
                 {exit.paths.map((p) => hex(p, false))}
@@ -462,8 +462,9 @@ export function HexMap({
 
         {showReadout && (
           <div
+            className="map-readout"
             aria-live="polite"
-            style={{ position: "absolute", left: 10, bottom: 10, fontFamily: "var(--sos-mono)", fontSize: 12, letterSpacing: "0.04em", color: "var(--sos-text-md)", background: "var(--sos-e0)", border: "1px solid var(--sos-line)", borderRadius: "var(--journal-radius)", padding: "8px 10px", maxWidth: "calc(100% - 20px)" }}
+
           >
             {error ? (
               "Map data unavailable."
