@@ -24,7 +24,6 @@ const jsonLd = {
 };
 
 const mono = "var(--sos-mono)";
-const serif = "var(--sos-serif)";
 const sans = "var(--sos-sans)";
 
 export default function SupportPage() {
@@ -78,7 +77,7 @@ export default function SupportPage() {
           </p>
           <p
             style={{
-              fontFamily: serif,
+              fontFamily: sans,
               fontSize: "16px",
               lineHeight: 1.55,
               color: "var(--sos-text-md)",
@@ -103,19 +102,7 @@ export default function SupportPage() {
         >
           Safety · Penile injection therapy (ICP / trimix)
         </p>
-        <h1
-          style={{
-            fontFamily: sans,
-            fontWeight: 800,
-            fontStretch: "84%",
-            fontSize: "clamp(30px, 5vw, 44px)",
-            lineHeight: 1.02,
-            letterSpacing: "-0.01em",
-            textTransform: "uppercase",
-            color: "var(--sos-text-hi)",
-            marginBottom: "16px",
-          }}
-        >
+        <h1 className="sos-h1" style={{ marginBottom: "16px" }}>
           Prolonged erection (priapism)
         </h1>
         <EvidenceBadge grade="established" />
@@ -362,7 +349,7 @@ export default function SupportPage() {
 }
 
 const pStyle: React.CSSProperties = {
-  fontFamily: serif,
+  fontFamily: sans,
   fontSize: "18px",
   lineHeight: 1.65,
   color: "var(--sos-text-md)",
@@ -374,7 +361,7 @@ const ulStyle: React.CSSProperties = {
   gap: "16px",
 };
 const liStyle: React.CSSProperties = {
-  fontFamily: serif,
+  fontFamily: sans,
   fontSize: "17px",
   lineHeight: 1.6,
   color: "var(--sos-text-md)",
@@ -396,18 +383,7 @@ function Section({
 }) {
   return (
     <section style={{ marginTop: "40px" }}>
-      <h2
-        style={{
-          fontFamily: sans,
-          fontWeight: 700,
-          fontStretch: "90%",
-          fontSize: "14.5px",
-          letterSpacing: "0.03em",
-          textTransform: "uppercase",
-          color: "var(--sos-text-hi)",
-          marginBottom: "16px",
-        }}
-      >
+      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
         {title}
       </h2>
       {children}
