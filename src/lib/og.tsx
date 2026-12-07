@@ -18,19 +18,20 @@ import { METROS, miiOpacity } from "@/lib/nearme";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Warm-theme tokens (inlined; ImageResponse can't read external CSS). The card
-// sits on the cream ground so a shared link unfurls to match the site it opens.
-const E0 = "#FAF5EE";
-const COPPER = "#B0462A";
-const INK = "#2A2320";
-const LOW = "#6B5F53";
+// Field-theme tokens (inlined; ImageResponse can't read external CSS). The card
+// sits on the obsidian ground so a shared link unfurls to match the site it opens.
+const E0 = "#090A0C";
+const COPPER = "#5CC8E0"; // accent role = signal cyan
+const SKIN = "#D98A52"; // the one warm voice: wordmark "Skin" + Morse
+const INK = "#ECEEF1";
+const LOW = "#8E98A4";
 
-// Warm-theme grade colors (from brand/tokens.css; darkened to read on cream).
+// Field-theme grade colors (from brand/tokens.css, [data-theme="field"]).
 const GRADE: Record<Grade, { label: string; color: string }> = {
-  established: { label: "Established", color: "#37704F" },
-  emerging: { label: "Emerging", color: "#83600F" },
-  anecdote: { label: "Anecdote", color: "#5C6873" },
-  "high-risk": { label: "High risk", color: "#B81E12" },
+  established: { label: "Established", color: "#5FB58A" },
+  emerging: { label: "Emerging", color: "#D9A84E" },
+  anecdote: { label: "Anecdote", color: "#949FAB" },
+  "high-risk": { label: "High risk", color: "#FF6B5E" },
 };
 
 // Scale the hero down as the title grows so long titles still fit two lines.
@@ -52,14 +53,14 @@ function pill(label: string, color: string) {
         gap: 12,
         border: `2px solid ${color}`,
         color,
-        borderRadius: 999,
+        borderRadius: 3,
         padding: "10px 22px",
         fontSize: 24,
         fontWeight: 600,
         letterSpacing: 3,
       }}
     >
-      <div style={{ width: 13, height: 13, borderRadius: 999, backgroundColor: color }} />
+      <div style={{ width: 12, height: 12, backgroundColor: color }} />
       <span style={{ textTransform: "uppercase" }}>{label}</span>
     </div>
   );
@@ -77,13 +78,13 @@ function card(kicker: string, title: string, label: string, color: string) {
           justifyContent: "space-between",
           padding: 76,
           backgroundColor: E0,
-          backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(176,70,42,0.15), rgba(250,245,238,0) 60%)`,
+          backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 60%)`,
         }}
       >
         {/* header: wordmark + grade/tool pill */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "baseline", fontSize: 30, fontWeight: 800 }}>
-            <span style={{ color: COPPER, fontStyle: "italic" }}>Skin</span>
+            <span style={{ color: SKIN, fontStyle: "italic" }}>Skin</span>
             <span style={{ color: INK, marginLeft: 12, letterSpacing: 1 }}>OVER STEEL</span>
           </div>
           {pill(label, color)}
@@ -104,7 +105,7 @@ function card(kicker: string, title: string, label: string, color: string) {
           <span style={{ fontSize: 22, letterSpacing: 2, color: LOW }}>skinoversteel.com</span>
           <div style={{ display: "flex", alignItems: "center" }}>
             {[10, 10, 10, 44, 44, 44, 10, 10, 10].map((w, i) => (
-              <div key={i} style={{ width: w, height: 10, borderRadius: 5, backgroundColor: COPPER, marginLeft: 12 }} />
+              <div key={i} style={{ width: w, height: 10, borderRadius: 0, backgroundColor: SKIN, marginLeft: 12 }} />
             ))}
           </div>
         </div>
@@ -162,12 +163,12 @@ export function rankingsOg() {
           justifyContent: "space-between",
           padding: 64,
           backgroundColor: E0,
-          backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(176,70,42,0.15), rgba(250,245,238,0) 60%)`,
+          backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 60%)`,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "baseline", fontSize: 30, fontWeight: 800 }}>
-            <span style={{ color: COPPER, fontStyle: "italic" }}>Skin</span>
+            <span style={{ color: SKIN, fontStyle: "italic" }}>Skin</span>
             <span style={{ color: INK, marginLeft: 12, letterSpacing: 1 }}>OVER STEEL</span>
           </div>
           {pill("Metros ranked", COPPER)}
@@ -188,7 +189,7 @@ export function rankingsOg() {
                 </span>
                 <span style={{ width: 360, fontSize: 28, color: INK }}>{m.name}</span>
                 <div style={{ display: "flex", alignItems: "center", width: 320 }}>
-                  <div style={{ display: "flex", width: Math.round((m.mii_us / max) * 260), height: 18, borderRadius: 4, backgroundColor: COPPER, opacity: Math.max(miiOpacity(m.mii_us), 0.35) }} />
+                  <div style={{ display: "flex", width: Math.round((m.mii_us / max) * 260), height: 18, borderRadius: 0, backgroundColor: COPPER, opacity: Math.max(miiOpacity(m.mii_us), 0.35) }} />
                   <span style={{ marginLeft: 14, fontSize: 24, fontWeight: 600, color: INK }}>{m.mii_us}</span>
                 </div>
               </div>
@@ -200,7 +201,7 @@ export function rankingsOg() {
           <span style={{ fontSize: 20, letterSpacing: 2, color: LOW }}>skinoversteel.com/map · infrastructure, not people</span>
           <div style={{ display: "flex", alignItems: "center" }}>
             {[10, 10, 10, 44, 44, 44, 10, 10, 10].map((w, i) => (
-              <div key={i} style={{ width: w, height: 10, borderRadius: 5, backgroundColor: COPPER, marginLeft: 12 }} />
+              <div key={i} style={{ width: w, height: 10, borderRadius: 0, backgroundColor: SKIN, marginLeft: 12 }} />
             ))}
           </div>
         </div>
