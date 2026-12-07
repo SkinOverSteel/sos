@@ -1,5 +1,8 @@
 "use client";
 
+import "./journal-calculator.css";
+import "./journal-worksheets.css";
+
 import { useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -59,7 +62,7 @@ function Seg<T extends string>({
 }) {
   return (
     <fieldset style={{ border: "none", margin: 0, padding: 0 }}>
-      <legend className="sos-label" style={{ marginBottom: hint ? "2px" : "8px" }}>
+      <legend>
         {legend}
       </legend>
       {hint ? (
@@ -114,7 +117,7 @@ export function AssayGrader() {
   }
 
   return (
-    <div>
+    <div className="journal-calculator assay-grader">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
         Pick what the panel you&apos;re looking at actually lists — the method
         names are usually in the test title or the &ldquo;what&apos;s
@@ -133,7 +136,6 @@ export function AssayGrader() {
           e.preventDefault();
           grade();
         }}
-        style={{ display: "flex", flexDirection: "column", gap: "24px" }}
       >
         <Seg
           legend="Total testosterone, measured by"
@@ -189,39 +191,20 @@ export function AssayGrader() {
           role="status"
           aria-live="polite"
           className="sos-readout"
-          style={{ marginTop: "34px", outline: "none" }}
         >
           <p className="sos-kicker" style={{ marginBottom: "12px" }}>
             Panel grade
           </p>
-          <p
-            style={{
-              fontFamily: "var(--sos-mono)",
-              fontSize: "22px",
-              fontWeight: 600,
-              letterSpacing: "0.02em",
-              color: `var(--sos-grade-${TIER_GRADE[result.tier]})`,
-              margin: "0 0 10px",
-            }}
-          >
+          <p className="assay-grade" style={{ color: `var(--sos-grade-${TIER_GRADE[result.tier]})` }}>
             {TIER_LABEL[result.tier]}
           </p>
           <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "20px" }}>
             {result.headline}
           </p>
 
-          <ul
-            style={{
-              listStyle: "none",
-              margin: "0 0 20px",
-              padding: 0,
-              display: "flex",
-              flexDirection: "column",
-              gap: "12px",
-            }}
-          >
+          <ul className="assay-findings">
             {result.findings.map((f) => (
-              <li key={f.title} style={{ display: "flex", gap: "12px" }}>
+              <li key={f.title}>
                 <span
                   aria-hidden="true"
                   style={{
