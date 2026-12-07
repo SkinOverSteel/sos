@@ -68,3 +68,7 @@
 @media screen and (prefers-color-scheme: dark) {
   .material-section { background: #222624; --sos-copper: #e3a278; --sos-line-control: #767c76; --sos-text-lo: #a9ada6; }
 }
+
+@media print {
+  .sos-figure:has(.clinical-plate) { break-inside: avoid; }
+}

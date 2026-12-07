@@ -188,7 +188,7 @@ export default function EdWorkupPage() {
               How deep it goes. The first tier of story, exam, and labs
               is the whole workup for most men, and it is the tier that catches
               diabetes and heart risk. Each narrower tier is reserved for the
-              situations on the right, which are the guideline&apos;s own
+              situations listed for that tier, which are the guideline&apos;s own
               indications for specialized testing. Widths illustrative.
             </>
           }
