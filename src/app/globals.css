@@ -3020,3 +3020,86 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   .sos-home__tool-name { grid-column: 1; }
   .sos-home__tool-pay { grid-area: 1 / 2 / 3 / 3; align-self: center; }
 }
+
+/* SHIM: a ruled questionnaire followed by the scored reading. */
+.shim { font-variant-numeric: lining-nums tabular-nums; }
+.shim .sos-frame__body,
+.shim .sos-readout { padding: clamp(16px, 4vw, 36px); }
+.shim .sos-fieldset { margin: 0 0 clamp(28px, 5vw, 44px); }
+.shim .sos-q {
+  margin-bottom: 14px;
+  font: 500 clamp(23px, 3vw, 30px)/1.16 var(--sos-serif);
+  letter-spacing: -.02em;
+}
+.shim .sos-q-num {
+  display: block;
+  color: var(--journal-muted);
+  font: 600 12px/1.4 var(--sos-sans);
+  letter-spacing: var(--journal-eyebrow-tracking);
+}
+.shim button + .sos-q-num { margin: 0; }
+.shim-options { border-bottom: 1px solid var(--journal-rule); }
+.shim .sos-opt {
+  min-height: 46px;
+  padding: 10px 12px;
+  font: 400 16px/1.45 var(--sos-sans);
+  border: 0;
+  border-top: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: transparent;
+}
+.shim .sos-opt:hover { background: var(--journal-paper); }
+.shim .sos-opt--sel {
+  background: var(--journal-paper);
+  box-shadow: inset 3px 0 var(--journal-accent);
+  font-weight: 600;
+}
+.shim .sos-opt:has(input:focus-visible),
+.shim .sos-readout:focus-visible {
+  outline: var(--journal-focus-width) solid var(--journal-accent);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+.shim button:disabled {
+  cursor: not-allowed;
+  background: var(--journal-paper);
+  border: 1px solid var(--journal-rule);
+  color: var(--journal-muted);
+}
+.shim .sos-readout { margin-top: 34px; border-top: 2px solid var(--journal-ink); }
+.shim-score {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-bottom: 22px;
+}
+.shim-score .sos-readout__v {
+  color: var(--journal-ink);
+  font: 500 clamp(46px, 7vw, 64px)/1 var(--sos-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.shim-score .sos-unit { color: var(--journal-muted); font: 400 19px/1 var(--sos-sans); }
+.shim-band { color: var(--journal-ink); font: 500 25px/1.15 var(--sos-serif); }
+.shim .score-scale p {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  border-block: 1px solid var(--journal-rule);
+  font: 400 14px/1.35 var(--sos-sans);
+}
+.shim .score-scale p span { padding: 8px; }
+.shim .score-scale p b { display: block; font-variant-numeric: tabular-nums; }
+.shim .score-scale p .selected {
+  background: var(--journal-paper);
+  box-shadow: inset 0 2px var(--journal-accent);
+  color: var(--journal-accent);
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .shim .score-scale p { grid-template-columns: 1fr; }
+  .shim .score-scale p span { display: flex; gap: 8px; padding: 4px 10px; }
+  .shim .score-scale p b { min-width: 4ch; }
+  .shim .score-scale p .selected { box-shadow: inset 3px 0 var(--journal-accent); }
+}

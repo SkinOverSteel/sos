@@ -199,7 +199,7 @@ export function ShimTool() {
   const band = shown ? bandFor(total) : null;
 
   return (
-    <div>
+    <div className="shim">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
         Answer for the <strong style={{ color: "var(--sos-text-md)" }}>past six months</strong>.
         Showing your result saves the score, severity band, and date in this
@@ -220,12 +220,12 @@ export function ShimTool() {
         }}
       >
         {QUESTIONS.map((q, qi) => (
-          <fieldset key={q.id} className="sos-fieldset" style={{ marginBottom: "30px" }}>
-            <p className="sos-q-num">
-              Question {qi + 1} of {QUESTIONS.length}
-            </p>
-            <legend className="sos-q">{q.prompt}</legend>
-            <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
+          <fieldset key={q.id} className="sos-fieldset">
+            <legend className="sos-q">
+              <span className="sos-q-num">Question {qi + 1} of {QUESTIONS.length}</span>
+              {q.prompt}
+            </legend>
+            <div className="shim-options">
               {q.options.map((opt, oi) => {
                 const value = oi + 1;
                 const selected = answers[qi] === value;
@@ -255,11 +255,6 @@ export function ShimTool() {
             type="submit"
             className="sos-btn sos-btn--primary"
             disabled={!complete}
-            style={{
-              border: "none",
-              cursor: complete ? "pointer" : "not-allowed",
-              opacity: complete ? 1 : 0.45,
-            }}
           >
             Read my score
           </button>
@@ -278,25 +273,16 @@ export function ShimTool() {
           role="status"
           aria-live="polite"
           className="sos-readout"
-          style={{ marginTop: "34px", outline: "none" }}
         >
           <p className="sos-kicker" style={{ marginBottom: "16px" }}>
             Your result
           </p>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "baseline",
-              gap: "16px",
-              flexWrap: "wrap",
-              marginBottom: "18px",
-            }}
-          >
+          <div className="shim-score">
             <span className="sos-readout__v sos-num">
               {total}
               <span className="sos-unit"> / 25</span>
             </span>
-            <span className={`sos-badge sos-badge--${band.tone}`}>{band.label}</span>
+            <span className="shim-band">{band.label}</span>
           </div>
 
           <div className="score-scale" aria-label="SHIM scoring bands">
@@ -309,7 +295,7 @@ export function ShimTool() {
             </div>
             <p>{scaleBands.map(({ label, scores }) => (
               <span key={label} className={label === band.label ? "selected" : undefined}>
-                {scores[0]}–{scores.at(-1)} {label}
+                <b>{scores[0]}–{scores.at(-1)}</b> {label}
               </span>
             ))}</p>
           </div>
