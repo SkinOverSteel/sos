@@ -304,16 +304,24 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Journal care pages: paper for reading, graphite for the density map. */
+/* Journal reading surfaces and graphite instruments. */
 :root {
   --journal-paper: #f5f1e8;
   --journal-panel: #faf8f3;
-  --journal-rule: #c2bcaf;
-  --journal-control: #827c72;
   --journal-ink: #252722;
-  --journal-body: #44463f;
-  --journal-muted: #5b5d54;
-  --journal-copper: #814323;
+  --journal-body: #41443d;
+  --journal-muted: #575c54;
+  --journal-accent: #335f5b;
+  --journal-control: #807d73;
+  --journal-rule: rgb(37 39 34 / 20%);
+  --journal-graphite: #20282b;
+  --journal-steel: #2c3639;
   --journal-bone: #f4efe6;
-  --journal-map-copper: #d98a52;
+  --journal-body-dark: #d4d8d2;
+  --journal-muted-dark: #b3bdb8;
+  --journal-accent-dark: #a0c8bf;
+  --journal-control-dark: #86938f;
+  --journal-rule-dark: rgb(244 239 230 / 20%);
+  --journal-radius: 3px;
+  --journal-section-gap: clamp(40px, 6vw, 72px);
 }

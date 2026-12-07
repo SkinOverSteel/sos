@@ -32,7 +32,7 @@ const plexMono = IBM_Plex_Mono({
 // manifest loads. Matches manifest theme_color/background_color (the field
 // theme's E0 obsidian floor).
 export const viewport: Viewport = {
-  themeColor: "#090A0C",
+  themeColor: "#20282b",
 };
 
 export const metadata: Metadata = {

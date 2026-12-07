@@ -59,7 +59,7 @@ export default function MapPage() {
           <ul className="sos-note" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 4 }}>
             {[75, 50, 25, 5].map((v) => (
               <li key={v} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span aria-hidden="true" style={{ width: 16, height: 16, borderRadius: 4, background: "var(--sos-copper)", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
+                <span aria-hidden="true" style={{ width: 16, height: 16, borderRadius: 4, background: "var(--sos-text-hi)", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
                 {v}+ · {miiBand(v)}
               </li>
             ))}

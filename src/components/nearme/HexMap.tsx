@@ -293,11 +293,10 @@ export function HexMap({
         key={p.f.properties.h3}
         data-cell={interactive ? p.f.properties.h3 : undefined}
         d={p.d}
-        fill="var(--sos-copper)"
-        fillOpacity={on ? Math.min(0.92, miiOpacity(m) + 0.22) : miiOpacity(m)}
-        stroke={on ? "var(--sos-text-hi)" : "none"}
+        fill={on ? "var(--sos-copper)" : "var(--sos-text-hi)"}
+        fillOpacity={on ? 1 : miiOpacity(m)}
+        stroke={on ? "var(--sos-e0)" : "none"}
         strokeWidth={on ? 1.4 / z : 0}
-        style={on ? { filter: "drop-shadow(0 0 3px var(--sos-copper-hot))" } : undefined}
         onPointerEnter={interactive ? () => setHover(p.f) : undefined}
         onPointerLeave={interactive ? (event) => {
           if (event.pointerType !== "touch") setHover((h) => h === p.f ? null : h);
@@ -445,12 +444,11 @@ export function HexMap({
               lineHeight: 1.5,
               letterSpacing: "0.03em",
               color: "var(--sos-text-md)",
-              background: "rgba(18,22,26,0.94)",
+              background: "var(--sos-e0)",
               border: "1px solid var(--sos-line)",
-              borderRadius: 8,
+              borderRadius: "var(--journal-radius)",
               padding: "7px 9px",
               whiteSpace: "nowrap",
-              boxShadow: "0 4px 14px rgba(0,0,0,0.45)",
               zIndex: 2,
             }}
           >
@@ -470,7 +468,7 @@ export function HexMap({
         {showReadout && (
           <div
             aria-live="polite"
-            style={{ position: "absolute", left: 10, bottom: 10, fontFamily: "var(--sos-mono)", fontSize: 12, letterSpacing: "0.04em", color: "var(--sos-text-md)", background: "rgba(18,22,26,0.85)", border: "1px solid var(--sos-line)", borderRadius: 8, padding: "8px 10px", maxWidth: "calc(100% - 20px)" }}
+            style={{ position: "absolute", left: 10, bottom: 10, fontFamily: "var(--sos-mono)", fontSize: 12, letterSpacing: "0.04em", color: "var(--sos-text-md)", background: "var(--sos-e0)", border: "1px solid var(--sos-line)", borderRadius: "var(--journal-radius)", padding: "8px 10px", maxWidth: "calc(100% - 20px)" }}
           >
             {error ? (
               "Map data unavailable."
@@ -494,7 +492,7 @@ export function HexMap({
           <div style={{ color: "var(--sos-text-lo)", textTransform: "uppercase", marginBottom: 2 }}>Density index</div>
           {[80, 60, 35, 10].map((v) => (
             <div key={v} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span aria-hidden="true" style={{ width: 14, height: 14, clipPath: "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)", background: "var(--sos-copper)", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
+              <span aria-hidden="true" style={{ width: 14, height: 14, clipPath: "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)", background: "var(--sos-text-hi)", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
               {miiBand(v)}
             </div>
           ))}
@@ -516,7 +514,7 @@ const btn: React.CSSProperties = {
   color: "var(--sos-text-hi)",
   background: "var(--sos-e2)",
   border: "1px solid var(--sos-line)",
-  borderRadius: 8,
+  borderRadius: "var(--journal-radius)",
   cursor: "pointer",
 };
 
