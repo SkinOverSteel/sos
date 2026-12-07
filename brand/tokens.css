@@ -303,3 +303,17 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Journal care pages: paper for reading, graphite for the density map. */
+:root {
+  --journal-paper: #f5f1e8;
+  --journal-panel: #faf8f3;
+  --journal-rule: #c2bcaf;
+  --journal-control: #827c72;
+  --journal-ink: #252722;
+  --journal-body: #44463f;
+  --journal-muted: #5b5d54;
+  --journal-copper: #814323;
+  --journal-bone: #f4efe6;
+  --journal-map-copper: #d98a52;
+}

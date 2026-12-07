@@ -84,7 +84,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
   };
 
   return (
-    <div className="sos-container" style={{ maxWidth: 1040 }}>
+    <div className="sos-container sos-journal-care" style={{ maxWidth: 1040 }}>
       <JsonLd data={jsonLd} />
       <nav aria-label="Breadcrumb" className="sos-note" style={{ marginBottom: 14 }}>
         <Link href="/" style={{ color: "var(--sos-text-md)" }}>Home</Link> › <Link href="/map" style={{ color: "var(--sos-text-md)" }}>Map</Link> › {name}
