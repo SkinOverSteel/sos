@@ -264,7 +264,7 @@ export default function RetatrutidePage() {
         </p>
       </Section>
 
-      <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
+      <div className="sos-card sos-card--deep journal-sources">
         <h2 className="sos-kicker" style={{ marginBottom: "14px" }}>Sources &amp; important note</h2>
         <ul className="sos-note" style={{ listStyle: "none", padding: 0, display: "grid", gap: "14px" }}>
           {sources.map((source) => (

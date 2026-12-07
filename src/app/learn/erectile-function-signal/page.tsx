@@ -57,14 +57,14 @@ export default function SignalPage() {
       </p>
 
       <Section title="Why the signal shows up here first">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <p className="sos-prose" style={{ marginBottom: "12px" }}>
           The same lining that runs through your heart&apos;s arteries (the
           endothelium) runs through the arteries of the penis. When that lining
           starts to stiffen or fur with plaque, blood flow suffers everywhere.
           But the penile arteries are <strong>smaller</strong>, so they choke
           first. The result can precede chest symptoms by years.
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <p className="sos-prose">
           In other words, ED and cardiovascular disease are often two faces of{" "}
           <em>the same underlying disorder</em> (systemic endothelial
           dysfunction) showing up in the most sensitive place first.
@@ -89,12 +89,12 @@ export default function SignalPage() {
       </Section>
 
       <Section title="What it can be warning about">
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+        <div className="journal-claims">
+          <div className="journal-claim">
+            <h3>
               Cardiovascular disease
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <p className="sos-prose">
               Research consistently finds ED often precedes cardiovascular
               disease by roughly <strong>2–5 years</strong>, a window in which
               risk can actually be measured and lowered. Guidelines increasingly
@@ -102,11 +102,11 @@ export default function SignalPage() {
               especially in a younger or otherwise healthy man.
             </p>
           </div>
-          <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+          <div className="journal-claim">
+            <h3>
               Metabolic disease: insulin resistance &amp; diabetes
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <p className="sos-prose">
               Insulin resistance impairs the same nitric-oxide signaling, and it
               tracks with low testosterone and low SHBG, a relationship that runs
               both directions. ED can be the first clinical sign of insulin
@@ -159,20 +159,20 @@ export default function SignalPage() {
         </p>
       </Section>
 
-      <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
+      <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note
         </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://www.mayoclinic.org/diseases-conditions/erectile-dysfunction/in-depth/erectile-dysfunction/art-20045141" target="_blank" rel="noopener noreferrer">Mayo Clinic (ED: a sign of heart disease?)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/24011423/" target="_blank" rel="noopener noreferrer">systematic review of ED &amp; cardiovascular disease</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9405076/" target="_blank" rel="noopener noreferrer">review of endothelial dysfunction, ED &amp; CVD</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/16387561/" target="_blank" rel="noopener noreferrer">Montorsi et al., the artery size hypothesis (Am J Cardiol 2005)</a>{" "}with the calibers as summarized in{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4442980/" target="_blank" rel="noopener noreferrer">ED and cardiovascular disease (PMC)</a>{" "}and{" "}
-          <a href="https://cuaj.ca/index.php/journal/article/view/2311" target="_blank" rel="noopener noreferrer">Brock, CUAJ 2014</a>; and{" "}
-          <a href="https://diabetesjournals.org/care/article/34/7/1669/38648/Low-Testosterone-Associated-With-Obesity-and-the" target="_blank" rel="noopener noreferrer">Diabetes Care (low testosterone, metabolic syndrome &amp; T2D)</a>.
-        </p>
+        <div className="journal-references">
+          <p>Drawn from:</p>
+          <ul>
+            <li><a href="https://www.mayoclinic.org/diseases-conditions/erectile-dysfunction/in-depth/erectile-dysfunction/art-20045141" target="_blank" rel="noopener noreferrer">Mayo Clinic (ED: a sign of heart disease?)</a>;</li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/24011423/" target="_blank" rel="noopener noreferrer">systematic review of ED &amp; cardiovascular disease</a>;</li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9405076/" target="_blank" rel="noopener noreferrer">review of endothelial dysfunction, ED &amp; CVD</a>;</li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/16387561/" target="_blank" rel="noopener noreferrer">Montorsi et al., the artery size hypothesis (Am J Cardiol 2005)</a>{" "}with the calibers as summarized in{" "}<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4442980/" target="_blank" rel="noopener noreferrer">ED and cardiovascular disease (PMC)</a>{" "}and{" "}<a href="https://cuaj.ca/index.php/journal/article/view/2311" target="_blank" rel="noopener noreferrer">Brock, CUAJ 2014</a>; and</li>
+            <li><a href="https://diabetesjournals.org/care/article/34/7/1669/38648/Low-Testosterone-Associated-With-Obesity-and-the" target="_blank" rel="noopener noreferrer">Diabetes Care (low testosterone, metabolic syndrome &amp; T2D)</a>.</li>
+          </ul>
+        </div>
         <p className="sos-note">
           This is general education, not medical advice, and not a substitute for
           evaluation by a licensed clinician. If you have new or worsening
@@ -190,7 +190,6 @@ const list: React.CSSProperties = {
   display: "flex",
   flexDirection: "column",
   gap: "12px",
-  fontSize: "16px",
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

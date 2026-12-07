@@ -436,7 +436,7 @@ export default function PostProstatectomyRehabilitationPage() {
         </p>
       </section>
 
-      <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
+      <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note
         </p>
