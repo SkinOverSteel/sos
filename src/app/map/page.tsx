@@ -38,7 +38,7 @@ export default function MapPage() {
   const topMetros = [...METROS].sort((a, b) => b.mii_us - a.mii_us);
   const topStates = [...STATES].sort((a, b) => b.total - a.total);
   return (
-    <div className="sos-container" style={{ maxWidth: 1040 }}>
+    <div className="sos-container sos-journal-care" style={{ maxWidth: 1040 }}>
       <JsonLd data={jsonLd} />
       <p className="sos-kicker" style={{ marginBottom: 14 }}>
         <StageMark stage="care" />Map · <b>Metabolic Infrastructure Index</b> · {META.region} · {META.built}

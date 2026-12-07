@@ -29,7 +29,7 @@ const jsonLd = {
 
 export default function NearMePage() {
   return (
-    <div className="sos-container" style={{ maxWidth: 880 }}>
+    <div className="sos-container sos-journal-care" style={{ maxWidth: 880 }}>
       <JsonLd data={jsonLd} />
       <StepHeader as="h1" step="care" title="Who treats this near you" className="sos-page-head" more={{ href: "/map/rankings", label: "Metros ranked →" }}>
         Enter a zip and get the nearest testosterone clinics, GLP-1 prescribers, licensed
