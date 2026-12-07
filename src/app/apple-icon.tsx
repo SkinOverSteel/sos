@@ -3,8 +3,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 /**
- * Apple touch icon (180×180). Padded, opaque warm copper plate with a cream
- * italic "S" mark + Morse SOS dots, mirrors src/app/icon.svg, sized for the
+ * Apple touch icon (180×180). Padded, opaque gunmetal steel plate with a
+ * warm copper italic "S" mark (skin over steel) + Morse SOS dots, mirrors src/app/icon.svg, sized for the
  * iOS home-screen tile (no transparency, generous padding per Apple guidance).
  *
  * The "S" is set in Source Serif 4 (the brand serif) to match the favicon.
@@ -18,10 +18,10 @@ export const dynamic = "force-static";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-// Warm-theme tokens (inlined; ImageResponse can't read external CSS).
-// The tile is a saturated copper plate with a cream mark, to pop at icon size.
-const PLATE = "#B0462A";
-const MARK = "#FAF5EE";
+// Field-theme tokens (inlined; ImageResponse can't read external CSS).
+// The tile is a steel plate with the warm skin mark over it (7.0:1 on E1).
+const PLATE = "#0E1014";
+const MARK = "#D98A52";
 
 export default async function AppleIcon() {
   const serif = await readFile(
@@ -40,7 +40,7 @@ export default async function AppleIcon() {
           justifyContent: "center",
           backgroundColor: PLATE,
           backgroundImage:
-            "radial-gradient(200px 150px at 20% 0%, rgba(230,163,104,0.42), rgba(176,70,42,0) 62%)",
+            "radial-gradient(200px 150px at 20% 0%, rgba(92,200,224,0.14), rgba(14,16,20,0) 62%)",
         }}
       >
         <div
@@ -64,7 +64,7 @@ export default async function AppleIcon() {
               style={{
                 width: 12,
                 height: 12,
-                borderRadius: 6,
+                borderRadius: 0,
                 backgroundColor: MARK,
                 marginRight: i < 2 ? 14 : 0,
               }}

@@ -10,10 +10,10 @@ export const dynamic = "force-static";
 
 const SIZE = 512;
 
-// Warm-theme tokens (inlined; ImageResponse can't read external CSS).
-const E0 = "#FAF5EE";
-const COPPER = "#B0462A";
-const BONE = "#2A2320";
+// Field-theme tokens (inlined; ImageResponse can't read external CSS).
+const E0 = "#090A0C";
+const SKIN = "#D98A52"; // the one warm voice: wordmark "Skin" + Morse
+const BONE = "#ECEEF1";
 
 export function GET() {
   return new ImageResponse(
@@ -27,7 +27,7 @@ export function GET() {
           justifyContent: "center",
           padding: "56px",
           backgroundColor: E0,
-          backgroundImage: `radial-gradient(520px 360px at 12% -10%, rgba(176,70,42,0.17), rgba(250,245,238,0) 62%)`,
+          backgroundImage: `radial-gradient(520px 360px at 12% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 62%)`,
         }}
       >
         <div
@@ -39,7 +39,7 @@ export function GET() {
             letterSpacing: -1,
           }}
         >
-          <span style={{ color: COPPER, fontSize: 104, fontStyle: "italic" }}>
+          <span style={{ color: SKIN, fontSize: 104, fontStyle: "italic" }}>
             SKIN
           </span>
           <span style={{ color: BONE, fontSize: 104 }}>OVER</span>
@@ -54,8 +54,8 @@ export function GET() {
               style={{
                 width: w,
                 height: 8,
-                borderRadius: 4,
-                backgroundColor: COPPER,
+                borderRadius: 0,
+                backgroundColor: SKIN,
                 marginRight: 10,
               }}
             />

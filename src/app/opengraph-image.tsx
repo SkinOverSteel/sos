@@ -5,12 +5,13 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Warm-theme tokens (inlined; ImageResponse can't read external CSS).
-const E0 = "#FAF5EE";
-const COPPER = "#B0462A";
-const BONE = "#2A2320";
-const MUTED = "#4C433B";
-const LOW = "#6B5F53";
+// Field-theme tokens (inlined; ImageResponse can't read external CSS).
+const E0 = "#090A0C";
+const COPPER = "#5CC8E0"; // accent role = signal cyan
+const SKIN = "#D98A52"; // the one warm voice: wordmark "Skin" + Morse
+const BONE = "#ECEEF1";
+const MUTED = "#B9C1CB";
+const LOW = "#8E98A4";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -24,7 +25,7 @@ export default function OpengraphImage() {
           justifyContent: "center",
           padding: "80px",
           backgroundColor: E0,
-          backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(176,70,42,0.15), rgba(250,245,238,0) 60%)`,
+          backgroundImage: `radial-gradient(900px 520px at 15% -10%, rgba(92,200,224,0.10), rgba(9,10,12,0) 60%)`,
         }}
       >
         <div
@@ -43,7 +44,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", fontSize: 118, fontWeight: 800, lineHeight: 1 }}>
-          <span style={{ color: COPPER, fontStyle: "italic" }}>Skin</span>
+          <span style={{ color: SKIN, fontStyle: "italic" }}>Skin</span>
           <span style={{ color: BONE, marginLeft: 24, letterSpacing: -2 }}>
             OVER STEEL
           </span>
@@ -69,8 +70,8 @@ export default function OpengraphImage() {
               style={{
                 width: w,
                 height: 10,
-                borderRadius: 5,
-                backgroundColor: COPPER,
+                borderRadius: 0,
+                backgroundColor: SKIN,
                 marginRight: 14,
               }}
             />
