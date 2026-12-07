@@ -291,6 +291,7 @@ export function HexMap({
     return (
       <path
         key={p.f.properties.h3}
+        data-cell={interactive ? p.f.properties.h3 : undefined}
         d={p.d}
         fill="var(--sos-copper)"
         fillOpacity={on ? Math.min(0.92, miiOpacity(m) + 0.22) : miiOpacity(m)}
@@ -345,7 +346,12 @@ export function HexMap({
               setTip({ x, y, flipX: x > r.width - 190, flipY: y > r.height - 96 });
             }
           }}
-          onPointerUp={() => {
+          onPointerUp={(event) => {
+            const start = drag.current;
+            if (event.pointerType === "touch" && start && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) {
+              const cell = document.elementFromPoint(event.clientX, event.clientY)?.getAttribute("data-cell");
+              setHover(paths.find(({ f }) => f.properties.h3 === cell)?.f ?? null);
+            }
             drag.current = null;
             setDragging(false);
           }}
