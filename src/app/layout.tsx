@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { TrackClicks } from "@/components/TrackClicks";
 import { siteJsonLd } from "@/lib/jsonld";
 import { Wordmark } from "@/components/Wordmark";
-import { WordmarkSvg } from "@/components/WordmarkSvg";
 import { MorseSOS } from "@/components/MorseSOS";
 import "./globals.css";
 import "@/assets/brand/graphics.css";
@@ -148,11 +147,15 @@ export default function RootLayout({
               changes an evidence grade or a ranking.
             </p>
             <div className="sos-foot__sig">
-              <MorseSOS dim label="Morse code S O S" />
-              <Link href="/" aria-label="Skin Over Steel home" style={{ display: "inline-flex" }}>
-                <WordmarkSvg height={16} style={{ color: "var(--sos-on-steel-hi)" }} />
-              </Link>
+              <div className="sos-foot__rule"><MorseSOS /></div>
               <p className="sos-foot__tag">The signal, answered.</p>
+              <p className="sos-foot__note">What the evidence says. What to ask next.</p>
+              <Link className="sos-foot__brand" href="/" aria-label="Skin Over Steel home">
+                <svg viewBox="4 4 24 24" aria-hidden="true">
+                  <path fill="var(--sos-skin)" d="M12 6h14l-4 4H12v4h8l4 4v4l-4 4H6l4-4h10v-4h-8l-4-4v-4z" />
+                </svg>
+                Skin Over Steel
+              </Link>
             </div>
           </div>
         </footer>

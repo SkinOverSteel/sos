@@ -1861,24 +1861,61 @@ a.sos-card:hover {
 }
 .sos-foot__sig {
   margin-top: 36px;
-  padding-top: 24px;
-  border-top: 1px solid var(--sos-steel-line-soft);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  display: grid;
+  justify-items: center;
   text-align: center;
 }
-.sos-foot__sig .sos-morse.dim i {
-  background: var(--sos-copper-on-steel-fill);
+.sos-foot__rule {
+  width: min(100%, 480px);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
 }
+.sos-foot__rule::before,
+.sos-foot__rule::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--journal-control-dark);
+}
+.sos-foot__rule .sos-morse { gap: 3.5px; }
+.sos-foot__rule i {
+  height: 3.5px;
+  background: var(--journal-body-dark);
+  border-radius: 0.5px;
+}
+.sos-foot__rule .dot { width: 3.5px; }
+.sos-foot__rule .dash { width: 10.5px; }
+.sos-foot__rule i:is(:nth-child(3), :nth-child(6)) { margin-right: 7px; }
 .sos-foot__tag {
-  font-family: var(--sos-serif);
-  font-style: italic;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--sos-copper-on-steel);
   margin: 0;
+  color: var(--journal-bone);
+  font: italic 450 clamp(38px, 5.1vw, 67px)/1.08 var(--sos-serif);
+  letter-spacing: -.04em;
+}
+.sos-foot__note {
+  margin: 9px 0 0;
+  font: 400 17px/1.55 var(--sos-sans);
+}
+.sos-foot__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 31px;
+  min-height: 44px;
+  color: var(--journal-bone);
+  font: 570 25px/1 var(--sos-serif);
+  letter-spacing: -.028em;
+  text-decoration: none;
+}
+.sos-foot__brand svg { width: .92em; height: .92em; transform: translateY(-1px); }
+.sos-foot__brand:focus-visible { outline: 2px solid var(--journal-accent-dark); outline-offset: 4px; }
+
+@media (max-width: 600px) {
+  .sos-foot__rule { max-width: 240px; margin-bottom: 20px; }
+  .sos-foot__tag { font-size: clamp(32px, 9.5vw, 42px); }
+  .sos-foot__note { margin-top: 6px; font-size: 15px; }
+  .sos-foot__brand { margin-top: 24px; font-size: 23px; gap: 8px; }
 }
 
 /* ======================================================================
