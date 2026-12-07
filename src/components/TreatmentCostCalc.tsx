@@ -1,5 +1,7 @@
 "use client";
 
+import "./journal-calculator.css";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CostShares } from "@/components/graphics/CostShares";
 import Link from "next/link";
@@ -92,7 +94,6 @@ function NumField({
     <div>
       <label className="sos-label" htmlFor={id}>
         {label}
-        {hint ? <span style={{ color: "var(--sos-text-lo)" }}> · {hint}</span> : null}
       </label>
       <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
         {prefix ? (
@@ -102,6 +103,7 @@ function NumField({
         ) : null}
         <input
           id={id}
+          aria-describedby={hint ? id + "-hint" : undefined}
           className="sos-field"
           type="number"
           inputMode="decimal"
@@ -116,6 +118,7 @@ function NumField({
           </span>
         ) : null}
       </div>
+      {hint && <p className="calculator-hint" id={id + "-hint"}>{hint}</p>}
     </div>
   );
 }
@@ -292,7 +295,6 @@ export function TreatmentCostCalc() {
   const savings =
     track === "trt" && calc.retailComparison !== null && medLine ? calc.retailComparison - medLine.annual : 0;
 
-  const grid2 = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" } as const;
 
   const ancillaries = [
     { id: "hcg", on: hcg, set: setHcg, v: hcgMonthly, setV: setHcgMonthly, l: "hCG (fertility / testicular volume)", hint: "compounded, ~$80–$150/mo" },
@@ -301,7 +303,7 @@ export function TreatmentCostCalc() {
   ];
 
   return (
-    <div>
+    <div className="journal-calculator">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
         Every number below is a starting point you can overwrite with your own quote.
         Defaults come from public 2026 U.S. cash-price listings and the ranges in{" "}
@@ -323,7 +325,6 @@ export function TreatmentCostCalc() {
           e.preventDefault();
           estimate();
         }}
-        style={{ display: "flex", flexDirection: "column", gap: "22px" }}
       >
         <Seg<Track>
           label="What are you costing out?"
@@ -340,7 +341,7 @@ export function TreatmentCostCalc() {
 
         <fieldset className="sos-fieldset">
           <legend className="sos-kicker">Labs</legend>
-          <div style={grid2}>
+          <div className="calculator-fields">
             <NumField id="labCost" label="Panel cost" value={labCost} onChange={setLabCost} prefix="$" hint="androgen panel ~$75–$250" />
             <NumField id="labsPerYear" label="Panels per year" value={labsPerYear} onChange={setLabsPerYear} step="1" />
           </div>
@@ -363,7 +364,7 @@ export function TreatmentCostCalc() {
               <NumField id="telemedMonthly" label="Subscription" value={telemedMonthly} onChange={setTelemedMonthly} prefix="$" suffix="/ month" hint="$20–$133" />
             </div>
           ) : (
-            <div style={{ ...grid2, marginTop: "14px" }}>
+            <div className="calculator-fields" style={{ marginTop: "14px" }}>
               <NumField
                 id="consultCost"
                 label={consult === "insurance" ? "Copay per visit" : "Cost per visit"}
@@ -409,7 +410,7 @@ export function TreatmentCostCalc() {
                 ]}
               />
             </div>
-            <div style={{ ...grid2, marginTop: "14px" }}>
+            <div className="calculator-fields" style={{ marginTop: "14px" }}>
               <NumField
                 id="tab"
                 label="Price per tablet"
@@ -425,7 +426,7 @@ export function TreatmentCostCalc() {
           <>
             <fieldset className="sos-fieldset">
               <legend className="sos-kicker">Testosterone cypionate</legend>
-              <div style={grid2}>
+              <div className="calculator-fields">
                 <NumField id="weeklyMg" label="Weekly dose" value={weeklyMg} onChange={setWeeklyMg} suffix="mg" hint="typical 100–200" />
                 <NumField id="vialRetail" label="Retail cash, 10 mL vial" value={vialRetail} onChange={setVialRetail} prefix="$" hint="200 mg/mL · $38–$90" />
               </div>
@@ -510,13 +511,12 @@ export function TreatmentCostCalc() {
             role="status"
             aria-live="polite"
             className="sos-readout"
-            style={{ marginTop: "34px", outline: "none" }}
           >
             <p className="sos-kicker" style={{ marginBottom: "18px" }}>
               Your estimate
             </p>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "28px", marginBottom: "20px" }}>
+            <div className="calculator-totals">
               <div>
                 <p className="sos-q-num" style={{ marginBottom: "6px" }}>
                   Per month
