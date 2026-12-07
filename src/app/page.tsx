@@ -1,5 +1,6 @@
 import { MaterialSection } from "@/components/graphics/MaterialSection";
 import { SituationMark, StageMark } from "@/components/graphics/Signals";
+import Image from "next/image";
 import Link from "next/link";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -147,16 +148,7 @@ export default function Home() {
                 <li key={a.slug} className={hasArtwork ? "sos-home__list-lead" : undefined}>
                   <Link href={`/learn/${a.slug}`} className="sos-home__entry">
                     {hasArtwork && (
-                      <svg className="sos-home__entry-image" viewBox="0 0 380 152" width="380" height="152" aria-hidden="true" fill="none" strokeWidth="1.6" strokeLinecap="round">
-                        <path d="M16 76h348" stroke="var(--journal-control)" strokeDasharray="2 5" />
-                        {[12, 28, 48].map((radius, index) => (
-                          <g key={radius} transform={`translate(${64 + index * 120} 76)`} stroke="var(--journal-body)">
-                            <circle r={radius} />
-                            <circle r={radius - 7.2} />
-                            <path d={`M${-radius} 58h${radius * 2}m0 -3v6m${-radius * 2} -6v6`} />
-                          </g>
-                        ))}
-                      </svg>
+                      <Image className="sos-home__entry-image" src="/editorial/vessel-engraving.svg" width={340} height={238} alt="" unoptimized />
                     )}
                     <span className="sos-home__entry-body">
                       <span className="sos-home__tile-meta">
@@ -226,7 +218,7 @@ export default function Home() {
             Never by who pays.
           </StepHeader>
           <div className="sos-home__care">
-            <Link href="/map" className="sos-home__map" aria-label="Open the US map">
+            <Link href="/map" className="sos-home__map">
               {/* A static render of the national hex map (scripts/build-map-preview.mjs):
                   no shard, no h3 library and no map JavaScript on the front door.
                   A plain <img> for a hand-built SVG keeps the front door JS-free;

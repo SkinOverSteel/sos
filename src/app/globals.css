@@ -1085,7 +1085,7 @@ a.sos-card:hover {
 }
 .sos-home__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sos-home__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-/* situation routes: five tiles, the fifth (crisis) always visible, never last-and-lost */
+/* Situation routes use a single reading order at every breakpoint. */
 .sos-home__routes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1614,36 +1614,22 @@ a.sos-card:hover {
 .sos-home__spine-n {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-family: var(--sos-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--sos-copper-on-steel);
-  margin-bottom: 12px;
+  justify-content: space-between;
+  font: 500 clamp(24px, 3vw, 36px)/1 var(--sos-serif);
+  color: var(--journal-muted-dark);
+  margin-bottom: var(--sos-space-3);
 }
-.sos-home__spine-n::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--sos-steel-line);
-}
+.sos-home__spine-n .stage-mark { margin: 0; }
 .sos-home__spine-v {
   display: block;
-  font-family: var(--sos-sans);
-  font-weight: 750;
-  font-stretch: 88%;
-  font-size: 19px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--sos-on-steel-hi);
-  margin-bottom: 5px;
+  font: 500 clamp(21px, 2.5vw, 30px)/1.1 var(--sos-serif);
+  color: var(--journal-bone);
+  margin-bottom: 6px;
 }
 .sos-home__spine-d {
   display: block;
-  font-family: var(--sos-mono);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--sos-on-steel);
+  font: 400 13px/1.45 var(--sos-sans);
+  color: var(--journal-body-dark);
 }
 
 /* the instrument panel, re-skinned as a machined steel module (homepage only,
@@ -1828,13 +1814,7 @@ a.sos-card:hover {
   flex: none;
 }
 @media (max-width: 560px) {
-  .sos-home__tool {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 16px;
-  }
-  .sos-home__tool-arrow {
-    display: none;
-  }
+  .sos-home__tool { gap: var(--sos-space-3); }
 }
 
 /* ---- the footer as the steel base: the whole site rests on it ----
@@ -2944,4 +2924,62 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
 :is(.sos-journal, .sos-journal-care) .sos-kicker {
   font-family: var(--sos-sans);
   letter-spacing: var(--journal-eyebrow-tracking);
+}
+
+/* Journal front page: numbered lanes, situation cards, reading list and tools. */
+.sos-journal .sos-home__spine-n { letter-spacing: -.03em; font-weight: 500; }
+.sos-home .sos-home__step b {
+  font: 500 22px/1 var(--sos-serif);
+  letter-spacing: -.03em;
+  vertical-align: -.08em;
+}
+.sos-home__routes { gap: var(--sos-space-3); }
+.sos-home__routes .sos-home__tile {
+  gap: var(--sos-space-2);
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: var(--journal-radius);
+  background: var(--journal-panel);
+  box-shadow: var(--journal-shadow);
+}
+.sos-home__routes .sos-home__tile--alert {
+  border-inline-start: 3px solid var(--journal-ink);
+}
+.sos-home__routes .sos-home__tile:hover { transform: none; border-color: var(--journal-accent); }
+.sos-home__routes .situation-mark { color: var(--journal-muted); margin: 0 0 4px; }
+.sos-home__routes .sos-home__tile-title { font: 500 clamp(21px, 2vw, 26px)/1.12 var(--sos-serif); }
+.sos-home__routes .sos-home__tile-foot { padding-top: var(--sos-space-3); font-weight: 600; }
+.sos-home__sub-head { margin-top: var(--journal-section-gap); }
+.sos-home__list .sos-home__tile-meta { justify-content: flex-start; gap: var(--sos-space-3); }
+.sos-home__list .sos-home__entry-title { font: 500 clamp(22px, 2vw, 28px)/1.13 var(--sos-serif); }
+.sos-home__list-lead .sos-home__entry-image {
+  width: 100%;
+  height: clamp(128px, 16vw, 208px);
+  padding: var(--sos-space-3);
+  object-fit: contain;
+  background: var(--journal-panel);
+  border-block: var(--journal-hairline) solid var(--journal-rule);
+  border-radius: 0;
+}
+.sos-home__list .sos-home__list-lead .sos-home__entry-title { font-size: clamp(29px, 3vw, 40px); }
+.sos-home__tool { padding: var(--sos-space-4) 4px; }
+.sos-home__tool-ic {
+  width: 32px; height: 32px;
+  background: transparent; border: 0; color: var(--journal-muted);
+}
+.sos-home__tool:hover .sos-home__tool-ic { color: var(--journal-accent); background: transparent; }
+.sos-home__tool-name { font: 500 clamp(21px, 2vw, 26px)/1.15 var(--sos-serif); }
+.sos-home__tool-pay { font-family: var(--sos-sans); }
+.sos-home :is(.sos-home__tile, .sos-home__tool, .sos-home__entry):focus-visible {
+  outline: var(--journal-focus-width) solid var(--journal-accent);
+  outline-offset: var(--journal-focus-offset);
+  box-shadow: none;
+}
+@media (min-width: 721px) {
+  .sos-home__tool-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px var(--sos-space-6);
+  }
+  .sos-home__tool-name { grid-column: 1; }
+  .sos-home__tool-pay { grid-area: 1 / 2 / 3 / 3; align-self: center; }
 }
