@@ -140,11 +140,9 @@ export default function RootLayout({
               ))}
             </nav>
             <p className="sos-foot__copy">
-              © Skin Over Steel. Education, not medical advice, written to get
-              you to a clinician and never around one. We are not a pharmacy and
-              we sell nothing. Where we list licensed providers we may earn a
-              referral fee, disclosed at the link. A paid relationship never
-              changes an evidence grade or a ranking.
+              © Skin Over Steel. Education only. We sell nothing. Provider
+              referral fees are disclosed at the link and never affect evidence
+              grades or rankings.
             </p>
             <div className="sos-foot__sig">
               <div className="sos-foot__rule"><MorseSOS /></div>
