@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
+import { EvidenceMark } from "@/components/graphics/Signals";
 import { evidence } from "@/assets/brand/signals";
 import type { Article } from "@/lib/articles";
 
@@ -45,6 +46,8 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
   const [section, setSection] = useState<string>("all");
   const [grade, setGrade] = useState<Grade | "all">("all");
   const [q, setQ] = useState("");
+  const library = useRef<HTMLDivElement>(null);
+  const search = useRef<HTMLInputElement>(null);
   const searchId = useId();
   const countId = useId();
 
@@ -90,26 +93,35 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
 
   const isFiltered = section !== "all" || grade !== "all" || needle !== "";
 
+  // On wide screens the controls remain in reach while the list scrolls.
+  function showFirstResult() {
+    const list = library.current;
+    if (list && window.matchMedia("(min-width: 936px)").matches && list.getBoundingClientRect().top < 0) list.scrollIntoView();
+  }
+
   function reset() {
+    showFirstResult();
     setSection("all");
     setGrade("all");
     setQ("");
+    search.current?.focus();
   }
 
   return (
-    <div className="sos-lib">
+    <div className="sos-lib" ref={library}>
       <div className="sos-lib__controls">
         <div className="sos-lib__search">
           <label htmlFor={searchId} className="sos-label">
             Find an article
           </label>
           <input
+            ref={search}
             id={searchId}
             className="sos-field"
             type="search"
             placeholder="trimix, Peyronie's, hematocrit…"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => { showFirstResult(); setQ(e.target.value); }}
             autoComplete="off"
             aria-describedby={countId}
           />
@@ -120,7 +132,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
             type="button"
             className="sos-chip"
             aria-pressed={section === "all"}
-            onClick={() => setSection("all")}
+            onClick={() => { showFirstResult(); setSection("all"); }}
           >
             All sections <b>{articles.length}</b>
           </button>
@@ -130,7 +142,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
               type="button"
               className="sos-chip"
               aria-pressed={section === s.name}
-              onClick={() => setSection(section === s.name ? "all" : s.name)}
+              onClick={() => { showFirstResult(); setSection(section === s.name ? "all" : s.name); }}
             >
               {s.name} <b>{s.count}</b>
             </button>
@@ -144,8 +156,9 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
                 key={g.value}
                 type="button"
                 aria-pressed={grade === g.value}
-                onClick={() => setGrade(g.value)}
+                onClick={() => { showFirstResult(); setGrade(g.value); }}
               >
+                {g.value !== "all" && <EvidenceMark grade={g.value} />}
                 {g.label}
               </button>
             ))}
@@ -166,48 +179,50 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         </div>
       </div>
 
-      {groups.length === 0 ? (
-        <div className="sos-card sos-card--deep sos-lib__empty">
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "10px" }}>
-            Nothing in the library matches that yet.
-          </p>
-          <p className="sos-note">
-            Try a broader word, or{" "}
-            <button type="button" className="sos-lib__reset" onClick={reset}>
-              clear the filters
-            </button>
-            . If the question is urgent, <Link href="/support">Support</Link> is one tap away.
-          </p>
-        </div>
-      ) : (
-        groups.map(([name, list]) => (
-          <section key={name} className="sos-lib__group" aria-labelledby={`lib-${slugify(name)}`}>
-            <div className="sos-lib__head">
-              <h3 id={`lib-${slugify(name)}`} className="sos-h2">
-                {name}
-              </h3>
-              <span className="sos-note">
-                {list.length} {list.length === 1 ? "article" : "articles"}
-              </span>
-            </div>
-            <ul className="sos-lib__list">
-              {list.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/learn/${a.slug}`} className="sos-lib__item" prefetch={false}>
-                    <div className="sos-lib__meta">
-                      <EvidenceBadge grade={a.grade} />
-                      <span className="sos-note">Reviewed {monthYear(a.reviewed)}</span>
-                      {a.reviewer && <span className="sos-note">· {a.reviewer.credentials}</span>}
-                    </div>
-                    <span className="sos-lib__title">{a.title}</span>
-                    <span className="sos-lib__deck">{a.deck}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
+      <div className="sos-lib__results">
+        {groups.length === 0 ? (
+          <div className="sos-card sos-card--deep sos-lib__empty">
+            <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "10px" }}>
+              Nothing in the library matches that yet.
+            </p>
+            <p className="sos-note">
+              Try a broader word, or{" "}
+              <button type="button" className="sos-lib__reset" onClick={reset}>
+                clear the filters
+              </button>
+              . If the question is urgent, <Link href="/support">Support</Link> is one tap away.
+            </p>
+          </div>
+        ) : (
+          groups.map(([name, list]) => (
+            <section key={name} className="sos-lib__group" aria-labelledby={`lib-${slugify(name)}`}>
+              <div className="sos-lib__head">
+                <h3 id={`lib-${slugify(name)}`} className="sos-h2">
+                  {name}
+                </h3>
+                <span className="sos-note">
+                  {list.length} {list.length === 1 ? "article" : "articles"}
+                </span>
+              </div>
+              <ul className="sos-lib__list">
+                {list.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`/learn/${a.slug}`} className="sos-lib__item" prefetch={false}>
+                      <div className="sos-lib__meta">
+                        <EvidenceBadge grade={a.grade} />
+                        <span className="sos-note">Reviewed {monthYear(a.reviewed)}</span>
+                        {a.reviewer && <span className="sos-note">· {a.reviewer.credentials}</span>}
+                      </div>
+                      <span className="sos-lib__title">{a.title}</span>
+                      <span className="sos-lib__deck">{a.deck}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        )}
+      </div>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ToolsHub() {
   return (
-    <div className="sos-container">
+    <div className="sos-container tools-index">
       <JsonLd data={toolsHubJsonLd()} />
       <StepHeader as="h1" step="measure" title="Turn the worry into a number" className="sos-page-head">
         Screen, calculate, estimate costs, or prepare for an appointment. The
@@ -24,31 +24,20 @@ export default function ToolsHub() {
         visit prep.
       </StepHeader>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+      <div className="tool-grid">
         {tools.map((t) => {
           const inner = (
             <>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  flexWrap: "wrap",
-                  marginBottom: "10px",
-                }}
-              >
+              <div className="tool-grid__head">
                 <ToolIcon slug={t.slug} className="instrument-mark" />
                 <span className="sos-kicker">
                   {t.status === "live" ? t.kind : `${t.kind} · In development`}
                 </span>
               </div>
-              <h2
-                className="sos-h2"
-                style={{ fontSize: "19px", textTransform: "none", marginBottom: "8px" }}
-              >
+              <h2 className="sos-h2">
                 {t.title}
               </h2>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <p className="sos-prose">
                 {t.blurb}
               </p>
             </>
@@ -59,7 +48,6 @@ export default function ToolsHub() {
               key={t.slug}
               href={`/tools/${t.slug}`}
               className="sos-card"
-              style={{ display: "block", textDecoration: "none" }}
             >
               {inner}
             </Link>

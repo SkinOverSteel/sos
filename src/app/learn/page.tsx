@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function LearnHub() {
   const established = articles.filter((a) => a.grade === "established").length;
   return (
-    <div className="sos-container">
+    <div className="sos-container journal-index">
       <JsonLd data={learnHubJsonLd()} />
       <StepHeader as="h1" step="understand" title="The library, graded" className="sos-page-head">
         Erectile function, testosterone, and treatment, in plain language.

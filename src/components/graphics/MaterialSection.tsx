@@ -1,26 +1,52 @@
-import { useId } from "react";
-
-/** Oblique projection of one contour sampled across a ruled plane. */
+/** Decorative signal plate. Cubic contours keep the mesh small and static. */
 export function MaterialSection() {
-  const contour = useId();
   return (
-    <svg className="material-section" viewBox="0 0 440 170" width="440" height="170" aria-hidden="true" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <svg className="material-section" viewBox="0 0 640 460" aria-hidden="true" fill="none">
       <defs>
-        <path id={contour} d="M27 107C58 107 70 121 95 103S135 26 163 42s32 71 65 71h46" />
+        <pattern id="scope-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M32 0H0V32" stroke="#63d9ff" opacity=".19" />
+        </pattern>
+        <pattern id="scope-cross" width="128" height="128" patternUnits="userSpaceOnUse">
+          <path d="M59 64h10m-5-5v10" stroke="#7ac9ed" opacity=".55" />
+        </pattern>
+        <linearGradient id="trace">
+          <stop stopColor="#008cff" stopOpacity="0"/>
+          <stop offset=".22" stopColor="#1ba8ff"/>
+          <stop offset=".54" stopColor="#62faff"/>
+          <stop offset=".8" stopColor="#0bcced"/>
+          <stop offset="1" stopColor="#0bc9ff" stopOpacity="0"/>
+        </linearGradient>
+        <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+        <path id="pulse" d="M0 232H117l6-4 5 7 6-3h45q8 0 15-10t17 0q7 10 15 10h34l12 23 18-62 13 41 19-154 18 239 19-105 10 18h30q8 0 17-17t21 1q9 16 20 16h53l7-6 6 10 6-4h111"/>
       </defs>
-      <g stroke="var(--sos-line-control)">
-        <path d="m27 123 247 6 136-51-247-6zM27 127l247 6 136-51M27 131l247 6 136-51" />
-        {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${30+i*20} ${123+i*.5}l136-51`} />)}
+      <rect width="640" height="460" fill="url(#scope-grid)"/>
+      <rect width="640" height="460" fill="url(#scope-cross)"/>
+      <g stroke="url(#trace)" strokeWidth=".85">
+        {Array.from({ length: 68 }, (_, i) => {
+          const t = i / 67;
+          const y = Math.round(250 + 75 * Math.sin(t * Math.PI));
+          return (
+            <path key={i} opacity={0.3 + t * .52}
+              strokeDasharray={i % 4 ? "1 3" : undefined}
+              d={`M0 ${200+i} C130 ${330-i*4} 170 ${65+i*6} 280 ${y} S430 ${45+3*i} 530 ${170+i*2} S620 ${290-i} 660 220`}/>
+          );
+        })}
       </g>
-      <g stroke="var(--sos-text-md)">
-        {Array.from({ length: 18 }, (_, i) => (
-          <use key={i} href={`#${contour}`} transform={`translate(${i*8} ${-i*2.7+12})`} />
-        ))}
+      <g stroke="url(#trace)">
+        <use href="#pulse" filter="url(#bloom)" strokeWidth="7"/>
+        <use href="#pulse" strokeWidth="2.5" strokeLinejoin="round"/>
       </g>
-      <g stroke="var(--sos-line-control)">
-        <path d="M12 20V8h12m392 0h12v12M12 143v12h12m392 0h12v-12M36 151h113" />
-        {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${38+i*10} 151v-${i%5===0?7:3}`} />)}
-      </g>
+      <path stroke="#81f7ff" opacity=".48" strokeDasharray="3 5" d="M322 80V32m18 287v65M64 64h144m208 320h160"/>
+      {[ [322,80], [340,319], [195,221], [425,207] ].map(([cx,cy]) =>
+        <g key={cx}>
+          <circle cx={cx} cy={cy} r="11" stroke="#6effff" opacity=".55"/>
+          <circle cx={cx} cy={cy} r="4" fill="#cfffff"/>
+        </g>
+      )}
+      <path d="M64 380v8m512-328v8" stroke="#48ddff"/>
+      <path d="M64 384h110M466 64h110" stroke="#64dfed" strokeWidth="7" strokeDasharray="1 6"/>
     </svg>
   );
 }

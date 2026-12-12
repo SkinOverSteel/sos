@@ -1,3 +1,4 @@
+import { MorseSOS } from "@/components/MorseSOS";
 import { MaterialSection } from "@/components/graphics/MaterialSection";
 import { SituationMark, StageMark } from "@/components/graphics/Signals";
 import Image from "next/image";
@@ -63,7 +64,7 @@ export default function Home() {
               </p>
               <div className="sos-home__cta">
                 <Link href="/learn" className="sos-btn sos-btn--primary">
-                  Start where you are
+                  Start where you are <span aria-hidden="true">→</span>
                 </Link>
                 <Link href="/support" className="sos-btn sos-btn--ghost">
                   Get support now
@@ -71,17 +72,12 @@ export default function Home() {
               </div>
             </div>
 
-            {/* The instrument panel: zip finder, self-check, the Log —
-                rendered as the machined steel instrument module. */}
-            <div>
-              <MaterialSection />
-              <UtilityPanel idPrefix="home" headingHidden steel />
-            </div>
+            <MaterialSection />
           </div>
 
-          <div className="sos-ruler" aria-hidden="true" />
+          <div className="signal-rule"><MorseSOS /></div>
           <nav className="sos-home__journey" aria-label="On this page">
-            <ol className="sos-home__spine sos-steel sos-steel--reg">
+            <ol className="sos-home__spine sos-steel">
               {SPINE.map(({ key, target, note }) => {
                 const { step, verb } = STEPS[key];
                 return (
@@ -100,6 +96,7 @@ export default function Home() {
           {/* The signal rail: what this is, in instrument voice. The editorial
               standard lives here as one link, not as a section. */}
           <SignalRail />
+          <UtilityPanel idPrefix="home" headingHidden steel />
         </div>
       </section>
 

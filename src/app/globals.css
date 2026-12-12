@@ -1908,7 +1908,6 @@ a.sos-card:hover {
   letter-spacing: -.028em;
   text-decoration: none;
 }
-.sos-foot__brand svg { width: .92em; height: .92em; transform: translateY(-1px); }
 .sos-foot__brand:focus-visible { outline: 2px solid var(--journal-accent-dark); outline-offset: 4px; }
 
 @media (max-width: 600px) {

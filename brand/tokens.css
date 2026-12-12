@@ -331,3 +331,52 @@
   --journal-eyebrow-tracking: .1em;
   --journal-section-gap: clamp(40px, 6vw, 72px);
 }
+
+/* Clinical instrument palette. Paper colors remain available for print. */
+@media screen {
+  :root[data-theme="field"] {
+    --bg-canvas: #070D14;
+    --bg-panel: #0D1722;
+    --bg-panel-elevated: #122030;
+    --border-instrument: rgba(110, 231, 249, 0.22);
+    --border-subtle: rgba(148, 175, 200, 0.16);
+    --ink-primary: #EAF4FC;
+    --ink-secondary: #8FA6BC;
+    --accent-cyan: #22D3EE;
+    --accent-teal: #14B8A6;
+    --accent-amber: #F59E0B;
+    --accent-coral: #F97316;
+    --journal-paper: var(--bg-canvas);
+    --journal-panel: var(--bg-panel);
+    --journal-graphite: var(--bg-panel);
+    --journal-steel: var(--bg-panel-elevated);
+    --journal-ink: var(--ink-primary);
+    --journal-bone: var(--ink-primary);
+    --journal-body: #b3c6d8;
+    --journal-body-dark: var(--journal-body);
+    --journal-muted: var(--ink-secondary);
+    --journal-muted-dark: var(--ink-secondary);
+    --journal-accent: var(--accent-cyan);
+    --journal-accent-dark: var(--accent-cyan);
+    --journal-control: #55738a;
+    --journal-control-dark: #66869e;
+    --journal-rule: var(--border-subtle);
+    --journal-rule-dark: var(--border-instrument);
+    --journal-radius: 9px;
+    --sos-e0: var(--bg-canvas);
+    --sos-e1: var(--bg-panel);
+    --sos-e2: var(--bg-panel-elevated);
+    --sos-e3: #182b3e;
+    --sos-line: var(--border-instrument);
+    --sos-line-soft: var(--border-subtle);
+    --sos-line-control: var(--journal-control);
+    --sos-text-hi: var(--ink-primary);
+    --sos-text-md: var(--journal-body);
+    --sos-text-lo: var(--ink-secondary);
+    --sos-signal: var(--accent-cyan);
+    --sos-copper: var(--accent-cyan);
+    --sos-skin: var(--accent-cyan);
+    --sos-grain: 0;
+    --sos-mono: ui-monospace, "Liberation Mono", monospace;
+  }
+}
