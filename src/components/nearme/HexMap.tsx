@@ -305,7 +305,7 @@ export function HexMap({
         key={p.f.properties.h3}
         data-cell={interactive ? p.f.properties.h3 : undefined}
         d={p.d}
-        fill={on ? "var(--sos-copper)" : "var(--sos-text-hi)"}
+        fill={on ? "var(--sos-text-hi)" : "var(--map-cell, var(--sos-text-hi))"}
         fillOpacity={on ? 1 : miiOpacity(m)}
         stroke={on ? "var(--sos-e0)" : "none"}
         strokeWidth={on ? 1.4 / z : 0}
@@ -488,7 +488,7 @@ export function HexMap({
           <div style={{ color: "var(--sos-text-lo)", textTransform: "uppercase", marginBottom: 2 }}>Density index</div>
           {[80, 60, 35, 10].map((v) => (
             <div key={v} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span aria-hidden="true" style={{ width: 14, height: 14, clipPath: "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)", background: "var(--sos-text-hi)", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
+              <span aria-hidden="true" style={{ width: 14, height: 14, clipPath: "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)", background: "var(--map-cell, var(--sos-text-hi))", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
               {miiBand(v)}
             </div>
           ))}

@@ -4,10 +4,12 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { TrackClicks } from "@/components/TrackClicks";
 import { siteJsonLd } from "@/lib/jsonld";
+import { StageMark } from "@/components/graphics/Signals";
 import { Wordmark } from "@/components/Wordmark";
 import { MorseSOS } from "@/components/MorseSOS";
 import "./globals.css";
 import "@/assets/brand/graphics.css";
+import "./instrument.css";
 
 const newsreader = localFont({
   variable: "--font-newsreader",
@@ -32,7 +34,7 @@ const plexSans = localFont({
 // manifest loads. Matches manifest theme_color/background_color (the field
 // theme's E0 obsidian floor).
 export const viewport: Viewport = {
-  themeColor: "#20282b",
+  themeColor: "#070D14",
 };
 
 export const metadata: Metadata = {
@@ -87,19 +89,17 @@ export default function RootLayout({
         />
         <header className="sos-header">
           <Link href="/" className="sos-header__brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.svg" width="28" height="28" alt="" />
             <Wordmark />
           </Link>
           <nav className="sos-header__nav" aria-label="Primary">
             {[
-              { href: "/learn", label: "Learn" },
-              { href: "/tools", label: "Tools" },
-              { href: "/near-me", label: "Near me", prefetch: false },
-              { href: "/log", label: "The Log" },
+              { href: "/learn", label: "Learn", stage: "understand" as const },
+              { href: "/tools", label: "Tools", stage: "measure" as const },
+              { href: "/near-me", label: "Near me", stage: "care" as const, prefetch: false },
+              { href: "/log", label: "The Log", stage: "track" as const },
             ].map((l) => (
               <Link key={l.href} href={l.href} prefetch={l.prefetch} className="sos-header__link">
-                {l.label}
+                <StageMark stage={l.stage} />{l.label}
               </Link>
             ))}
           </nav>
@@ -149,10 +149,7 @@ export default function RootLayout({
               <p className="sos-foot__tag">The signal, answered.</p>
               <p className="sos-foot__note">What the evidence says. What to ask next.</p>
               <Link className="sos-foot__brand" href="/" aria-label="Skin Over Steel home">
-                <svg viewBox="4 4 24 24" aria-hidden="true">
-                  <path fill="var(--sos-skin)" d="M12 6h14l-4 4H12v4h8l4 4v4l-4 4H6l4-4h10v-4h-8l-4-4v-4z" />
-                </svg>
-                Skin Over Steel
+                <Wordmark />
               </Link>
             </div>
           </div>

@@ -5,6 +5,7 @@ import "./journal-worksheets.css";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { Wordmark } from "@/components/Wordmark";
 import {
   type AssayInput,
   type AssayResult,
@@ -190,8 +191,12 @@ export function AssayGrader() {
           tabIndex={-1}
           role="status"
           aria-live="polite"
-          className="sos-readout"
+          className="sos-readout sos-clinician-print"
         >
+          <div className="assay-print-head">
+            <Wordmark />
+            <h1>Blood panel assay grader</h1>
+          </div>
           <p className="sos-kicker" style={{ marginBottom: "12px" }}>
             Panel grade
           </p>
@@ -243,7 +248,10 @@ export function AssayGrader() {
             </div>
           ) : null}
 
-          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "18px" }}>
+          <div className="assay-actions" style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "18px" }}>
+            <button type="button" className="sos-btn sos-btn--ghost" onClick={() => window.print()}>
+              Print / save as PDF
+            </button>
             <Link
               href="/tools/free-testosterone"
               className="sos-btn sos-btn--primary"
