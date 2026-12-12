@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Skin Over Steel">
-  <rect width="32" height="32" rx="5" fill="#070D14"/>
-  <path fill="#22D3EE" d="M12 6h14l-4 4H12v4h8l4 4v4l-4 4H6l4-4h10v-4h-8l-4-4v-4z"/>
+  <rect width="32" height="32" rx="6" fill="#070D14"/>
+  <path fill="#22D3EE" d="M11 5H26L22 10H11V13H21L25 17V23L21 27H6L10 22H20V19H10L6 15V10Z"/>
+  <path fill="#077CAA" d="M6 15L11 13L20 19H10Z"/>
 </svg>

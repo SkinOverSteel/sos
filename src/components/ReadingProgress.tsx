@@ -2,34 +2,33 @@
 
 import { useEffect, useRef } from "react";
 
-/**
- * A thin copper line at the top of the viewport that tracks how far down the
- * page the reader has scrolled. Writes the 0–1 fraction to a CSS custom
- * property (--p) that globals.css turns into a scaleX, so the paint stays off
- * the main thread. The global prefers-reduced-motion rule drops the easing;
- * the bar itself is a quiet progress cue, not motion for its own sake.
- */
+/** Measure the article through its sources, excluding related links and the footer. */
 export function ReadingProgress() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    const article = el?.closest("article");
+    if (!el || !article) return;
+    const end = article.querySelector(".journal-sources") ?? article;
     let raf = 0;
     const update = () => {
       raf = 0;
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+      const top = article.getBoundingClientRect().top;
+      const distance = end.getBoundingClientRect().bottom - top - window.innerHeight;
+      const p = distance > 0 ? Math.min(1, Math.max(0, -top / distance)) : 1;
       el.style.setProperty("--p", String(p));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    const observer = new ResizeObserver(onScroll);
+    observer.observe(article);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      observer.disconnect();
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

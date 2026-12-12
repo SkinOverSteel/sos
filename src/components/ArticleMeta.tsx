@@ -1,3 +1,4 @@
+import { ReadingProgress } from "@/components/ReadingProgress";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -36,6 +37,7 @@ export function ArticleMeta({
 
   return (
     <div className="journal-byline">
+      <ReadingProgress />
       <p className="journal-byline__deck">{a.deck}</p>
       <div className="article-review-band">
         <EvidenceBadge grade={a.grade} title={gradeNote} />

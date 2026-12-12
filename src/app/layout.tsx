@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { TrackClicks } from "@/components/TrackClicks";
 import { siteJsonLd } from "@/lib/jsonld";
-import { StageMark } from "@/components/graphics/Signals";
+import { PrimaryNav } from "@/components/PrimaryNav";
 import { Wordmark } from "@/components/Wordmark";
 import { MorseSOS } from "@/components/MorseSOS";
 import "./globals.css";
@@ -91,18 +91,7 @@ export default function RootLayout({
           <Link href="/" className="sos-header__brand">
             <Wordmark />
           </Link>
-          <nav className="sos-header__nav" aria-label="Primary">
-            {[
-              { href: "/learn", label: "Learn", stage: "understand" as const },
-              { href: "/tools", label: "Tools", stage: "measure" as const },
-              { href: "/near-me", label: "Near me", stage: "care" as const, prefetch: false },
-              { href: "/log", label: "The Log", stage: "track" as const },
-            ].map((l) => (
-              <Link key={l.href} href={l.href} prefetch={l.prefetch} className="sos-header__link">
-                <StageMark stage={l.stage} />{l.label}
-              </Link>
-            ))}
-          </nav>
+          <PrimaryNav />
           {/* Hard line 4: the support path is a permanent nav item, never buried. */}
           <a href="/support" className="sos-header__support">
             Get support now

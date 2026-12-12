@@ -1938,7 +1938,7 @@ a.sos-card:hover {
   color: var(--sos-text-hi);
 }
 
-/* ---- reading progress: a thin copper line tracking scroll depth ---- */
+/* Article reading progress through the sources. */
 .sos-progress {
   position: fixed;
   top: 0;
