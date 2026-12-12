@@ -98,21 +98,25 @@ export default function RootLayout({
           </a>
         </header>
         <main id="main" className="flex flex-1 flex-col">{children}</main>
-        {/* The footer as the steel base: the warm skin ends and the whole
-            site rests on the engineered material. Copper is remapped to the
-            copper-on-steel tokens inside .sos-foot (see globals.css). */}
         <footer className="sos-foot">
           <div className="sos-foot__in">
+            <div className="sos-foot__identity">
+              <Link className="sos-foot__brand" href="/" prefetch={false} aria-label="Skin Over Steel home">
+                <Wordmark />
+              </Link>
+              <MorseSOS />
+            </div>
             <nav className="sos-foot__nav" aria-label="Footer">
               {[
-                { href: "/learn", label: "Learn" },
+                { href: "/learn", label: "Journal" },
                 { href: "/tools", label: "Tools" },
                 { href: "/near-me", label: "Near me" },
-                { href: "/directory", label: "Directory" },
                 { href: "/log", label: "The Log" },
+                { href: "/directory", label: "Directory" },
                 { href: "/labs", label: "Lab checklists" },
                 { href: "/methodology", label: "How we grade" },
                 { href: "/about", label: "About" },
+                { href: "/privacy", label: "Privacy" },
                 { href: "/support", label: "Get support now" },
               ].map((l) => (
                 <Link
@@ -128,18 +132,14 @@ export default function RootLayout({
                 </Link>
               ))}
             </nav>
-            <p className="sos-foot__copy">
-              © Skin Over Steel. Education only. We sell nothing. Provider
-              referral fees are disclosed at the link and never affect evidence
-              grades or rankings.
-            </p>
-            <div className="sos-foot__sig">
-              <div className="sos-foot__rule"><MorseSOS /></div>
+            <div className="sos-foot__closing">
+              <p className="sos-foot__copy">
+                <strong>© {new Date().getUTCFullYear()} Skin Over Steel.</strong>{" "}
+                Education only. Not medical advice. We sell nothing. Provider
+                referral fees are disclosed at the link and never influence evidence
+                grades or rankings.
+              </p>
               <p className="sos-foot__tag">The signal, answered.</p>
-              <p className="sos-foot__note">What the evidence says. What to ask next.</p>
-              <Link className="sos-foot__brand" href="/" aria-label="Skin Over Steel home">
-                <Wordmark />
-              </Link>
             </div>
           </div>
         </footer>
