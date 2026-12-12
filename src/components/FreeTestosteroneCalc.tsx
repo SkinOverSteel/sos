@@ -77,8 +77,11 @@ function vermeulen(totalT_nmolL: number, shbg_nmolL: number, albumin_gL: number)
 function freePctNote(pct: number): string {
   if (pct < 1.5)
     return "A relatively small share of your testosterone is free, a pattern often driven by higher SHBG. Total T can read as reassuring while the usable fraction lags, which is exactly why free T is worth calculating.";
-  if (pct <= 3)
-    return "That sits within the broad typical range for the free fraction (roughly 1.5–2.5% of total). Reference ranges still vary by lab and age. The number means the most in context.";
+  const context = "Reference ranges still vary by lab and age. The number means the most in context.";
+  if (pct <= 2.5)
+    return `That sits within the broad typical range for the free fraction (roughly 1.5–2.5% of total). ${context}`;
+  // Outside the descriptive interval, avoid labelling the gap as normal or high.
+  if (pct <= 3) return context;
   return "A relatively large share is free, often seen with lower SHBG. What it means still depends on your total T and your symptoms.";
 }
 

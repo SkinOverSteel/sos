@@ -436,3 +436,21 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
 @media print {
   .sos-progress { display: none; }
 }
+
+/* Keep amounts aligned and unit conversions readable on a phone. */
+@media screen and (max-width: 540px) {
+  .sos-journal .journal-calculator .sos-readout { padding: 16px 12px; }
+  .sos-journal .calculator-totals .sos-readout__v {
+    font-size: clamp(30px, 8.8vw, 40px);
+    line-height: 1.2;
+  }
+  .sos-journal .calculator-totals .sos-unit { margin-inline-start: 4px; }
+  .sos-journal .calculator-totals .sos-note { font-size: 14px; }
+  .sos-journal .calculator-totals .fraction-track { margin: 12px 0 2px; }
+  .sos-readout .sos-ledger :is(th, td) { padding: 10px 6px; }
+  .sos-readout .sos-ledger .n { white-space: nowrap; }
+  .sos-readout .sos-ledger td:first-child { overflow-wrap: anywhere; font: 500 14px/1.4 var(--sos-sans); }
+  .sos-readout .sos-ledger .src { font-size: 13px; }
+  .sos-readout .sos-btn { width: 100%; justify-content: center; min-height: 46px; }
+  .sos-readout .assay-findings li { gap: 8px; }
+}
