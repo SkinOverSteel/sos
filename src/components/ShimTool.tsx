@@ -285,7 +285,7 @@ export function ShimTool() {
             <span className="shim-band">{band.label}</span>
           </div>
 
-          <div className="score-scale" aria-label="SHIM scoring bands">
+          <div className="score-scale" role="group" aria-label="SHIM scoring bands">
             <div className="score-scale__ticks" aria-hidden="true">
               {scaleBands.map(({ label, scores }) => (
                 <div key={label} style={{ flex: scores.length }}>
@@ -294,7 +294,7 @@ export function ShimTool() {
               ))}
             </div>
             <p>{scaleBands.map(({ label, scores }) => (
-              <span key={label} className={label === band.label ? "selected" : undefined}>
+              <span key={label} aria-current={label === band.label ? "true" : undefined} className={label === band.label ? "selected" : undefined}>
                 <b>{scores[0]}–{scores.at(-1)}</b> {label}
               </span>
             ))}</p>

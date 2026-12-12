@@ -355,7 +355,7 @@ export function FreeTestosteroneCalc() {
             </div>
           </div>
 
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+          <p className="sos-prose fraction-context">
             {freePctNote(result.freePct)}
           </p>
 

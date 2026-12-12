@@ -1,4 +1,4 @@
-/** The CSS token follows the active theme. Static share images use the Journal paper swatch. */
+/** The CSS token follows the active theme. Static share images use the corresponding literal inks. */
 export const evidence = {
   established: { label: "Established", token: "--sos-grade-established", path: "M2 8l4 4 8-9" },
   emerging: { label: "Emerging", token: "--sos-grade-emerging", path: "M2 13V9m5 4V6m5 7V2" },

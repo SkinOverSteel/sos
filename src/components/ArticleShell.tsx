@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
-import { ReadingProgress } from "@/components/ReadingProgress";
 import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 
 /**
- * The reading shell for Open Floor article pages: a scroll-progress line, an
+ * The reading shell for Open Floor article pages: an
  * optional sticky table-of-contents rail in the left gutter, and the article
  * column itself. The column carries .sos-article, which turns on the long-form
  * primitives (section marks, callouts, tables, pull-quotes, margin notes).
@@ -20,12 +19,9 @@ export function ArticleShell({
 }) {
   const hasToc = Boolean(toc && toc.length);
   return (
-    <>
-      <ReadingProgress />
-      <div className={`sos-reading${hasToc ? "" : " sos-reading--solo"}`}>
-        {hasToc ? <TableOfContents items={toc!} /> : null}
-        <article className="sos-article sos-reading__body">{children}</article>
-      </div>
-    </>
+    <div className={`sos-reading${hasToc ? "" : " sos-reading--solo"}`}>
+      {hasToc ? <TableOfContents items={toc!} /> : null}
+      <article className="sos-article sos-reading__body">{children}</article>
+    </div>
   );
 }

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { shareInk } from "@/assets/brand/share-palette";
 import { ImageResponse } from "next/og";
 import { evidence, type Grade } from "@/assets/brand/signals";
+import { Emblem } from "@/components/Wordmark";
 import { ShareSignal } from "@/components/graphics/ShareSignal";
 import { EvidenceMark } from "@/components/graphics/Signals";
 import { articles } from "@/lib/articles";
@@ -27,12 +28,9 @@ const fonts = [
   { name: "Journal Serif", data: readFileSync(join(fontsDir, "serif.ttf")), weight: 500 as const },
   { name: "Journal Sans", data: readFileSync(join(fontsDir, "sans.ttf")), weight: 600 as const },
 ];
-const tile = "data:image/png;base64," + readFileSync(join(process.cwd(), "public/icon-192.png")).toString("base64");
-
 function ShareBrand() {
   return <div style={{ display: "flex", alignItems: "center", gap: 16, color: shareInk.title, fontSize: 32 }}>
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={tile} width={56} height={56} alt="" />SKIN OVER STEEL
+    <Emblem color={shareInk.signal} width={112} />SKIN OVER STEEL
   </div>;
 }
 
@@ -55,7 +53,7 @@ function pill(label: string, color: string, grade?: Grade) {
         gap: 12,
         border: `2px solid ${color}`,
         color,
-        borderRadius: 3,
+        borderRadius: 10,
         padding: "10px 22px",
         fontSize: 24,
         fontWeight: 600,
@@ -91,7 +89,7 @@ export function card(kicker: string, title: string, label: string, color: string
 
         {/* middle: section kicker + the page title (hero) */}
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ borderTop: "1px solid #cbc9c0", paddingTop: 20, fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: shareInk.muted, marginBottom: 22 }}>
+          <div style={{ borderTop: `1px solid ${shareInk.rule}`, paddingTop: 20, fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: shareInk.muted, marginBottom: 22 }}>
             {kicker}
           </div>
           <div style={{ fontFamily: "Journal Serif", fontSize: titleSize(title), fontWeight: 500, lineHeight: 1.05, color: shareInk.title, maxWidth: 1010 }}>
@@ -118,12 +116,9 @@ export function articleOg(slug: string) {
     const vessel = readFileSync(join(process.cwd(), "public/editorial/vessel-engraving.svg"));
     return new ImageResponse(
       <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", backgroundColor: shareInk.ground, color: shareInk.title, fontFamily: "Journal Sans" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 60px", backgroundColor: "#20282b" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, color: "#f4efe6", fontFamily: "Journal Serif", fontSize: 40 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={tile} width={56} height={56} alt="" />Skin Over Steel
-          </div>
-          {pill(g.label, "#b4d2ca", a.grade)}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 60px", backgroundColor: shareInk.panel }}>
+          <ShareBrand />
+          {pill(g.label, shareInk.grades[a.grade], a.grade)}
         </div>
         <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "space-between", padding: "0 60px" }}>
           <div style={{ display: "flex", flexDirection: "column", width: 644 }}>
@@ -133,14 +128,14 @@ export function articleOg(slug: string) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`data:image/svg+xml;base64,${vessel.toString("base64")}`} width={430} height={301} alt="" />
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0 60px", padding: "24px 0 40px", borderTop: "1px solid #cbc9c0", color: shareInk.muted, fontSize: 23 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0 60px", padding: "24px 0 40px", borderTop: `1px solid ${shareInk.rule}`, color: shareInk.muted, fontSize: 23 }}>
           <span>skinoversteel.com</span><ShareSignal />
         </div>
       </div>,
       { ...size, fonts },
     );
   }
-  return card(a.section, a.title, g.label, shareInk.signal, a.grade);
+  return card(a.section, a.title, g.label, shareInk.grades[a.grade], a.grade);
 }
 
 export function articleAlt(slug: string) {
@@ -150,7 +145,7 @@ export function articleAlt(slug: string) {
 
 /** A standalone page that is neither an article nor a tool (e.g. /labs). */
 export function pageOg(kicker: string, title: string, label: string, grade?: Grade) {
-  return card(kicker, title, label, shareInk.signal, grade);
+  return card(kicker, title, label, grade ? shareInk.grades[grade] : shareInk.signal, grade);
 }
 
 export function toolOg(slug: string) {
@@ -167,7 +162,7 @@ export function toolAlt(slug: string) {
 /**
  * Leaderboard card for /map/rankings: the top metros by Metabolic
  * Infrastructure Index, so a shared link unfurls as the ranking itself. Each
- * row uses the same copper band opacity the map legend paints, so the card is
+ * row uses the same cyan band opacity the map legend paints, so the card is
  * recognisably the map. Infrastructure, never people — matches the page copy.
  */
 export function rankingsOg() {
@@ -207,7 +202,7 @@ export function rankingsOg() {
                 </span>
                 <span style={{ width: 360, fontSize: 28, color: shareInk.title }}>{m.name}</span>
                 <div style={{ display: "flex", alignItems: "center", width: 320 }}>
-                  <div style={{ display: "flex", width: Math.round((m.mii_us / max) * 260), height: 18, borderRadius: 0, backgroundColor: shareInk.body, opacity: Math.max(miiOpacity(m.mii_us), 0.35) }} />
+                  <div style={{ display: "flex", width: Math.round((m.mii_us / max) * 260), height: 18, borderRadius: 0, backgroundColor: shareInk.signal, opacity: Math.max(miiOpacity(m.mii_us), 0.35) }} />
                   <span style={{ marginLeft: 14, fontSize: 24, fontWeight: 600, color: shareInk.title }}>{m.mii_us}</span>
                 </div>
               </div>

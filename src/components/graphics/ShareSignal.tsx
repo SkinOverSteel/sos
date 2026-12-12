@@ -8,7 +8,7 @@ export function ShareSignal() {
       {morseUnits.map((unit, i) => {
         const offset = morseUnits.slice(0, i).reduce<number>((x, w) => x + w * 9 + 9, 0);
         const groupGap = Math.floor(i / 3) * 12;
-        return <rect key={i} x={offset + groupGap} y="11" width={unit * 9} height="9" fill={shareInk.skin} />;
+        return <rect key={i} x={offset + groupGap} y="11" width={unit * 9} height="9" rx="4.5" fill={shareInk.signal} />;
       })}
     </svg>
   );
