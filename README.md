@@ -37,7 +37,7 @@ npm run dev
 ```
 
 Open <http://localhost:3000>. No environment variables are needed for local
-development — the Near Me data and map geography are staged locally, and the DB
+development (the Vault stays off unless `VAULT_ENABLED=true`) — the Near Me data and map geography are staged locally, and the DB
 and newsletter features degrade gracefully when their variables are unset.
 
 ## Scripts
@@ -48,6 +48,8 @@ and newsletter features degrade gracefully when their variables are unset.
 | `npm run build`              | Production build (`postbuild` runs the JSX-whitespace check)                                     |
 | `npm run start`              | Serve the production build                                                                        |
 | `npm run lint`               | Run ESLint                                                                                        |
+| `npm test`                   | Unit tests: the `node:test` suites in `tests/*.test.*`, then Vitest (`tests/unit/`, in-memory Postgres) |
+| `npm run test:unit`          | Vitest only: The Log's repositories, Save to Vault, member isolation                              |
 | `npm run test:e2e`           | Playwright browser tests against the production build (`e2e/`)                                    |
 | `npm run citations:build`    | Regenerate `src/lib/sources.ts` from each `/learn` article's Sources section (`build-citations.mjs`) |
 | `npm run prices:check`       | Verify published lab prices still appear on the source product pages (`check-lab-prices.mjs`)     |
@@ -67,9 +69,14 @@ All optional; the site builds and runs without any of them.
 | `NEXT_PUBLIC_NEARME_DATA_BASE` | Near Me map/lookup             | Base URL of the Blob store for data shards. Unset → local copies.     |
 | `NEXT_PUBLIC_GEO_BASE`         | Map geography                  | Base URL of the Blob store for outlines. Unset → staged locally.      |
 | `BLOB_READ_WRITE_TOKEN`        | `data:upload`, `geo:upload`    | Vercel Blob write token (scripts only; not needed at runtime).        |
-| `DATABASE_URL`                 | `POST /api/near-me/submit`     | Postgres. Unset → provider-suggestion submissions are accepted no-op. |
+| `DATABASE_URL`                 | Near Me submissions; the Vault | Postgres (Neon, **pooled** URL). Unset → near-me submissions are a no-op; the Vault needs it. |
+| `DATABASE_URL_UNPOOLED`        | `drizzle-kit migrate`          | Neon's direct URL, for migrations only. Falls back to `DATABASE_URL`. |
 | `BUTTONDOWN_API_KEY`           | `POST /api/subscribe`          | Newsletter (Buttondown). Unset → subscribe is a no-op.                |
-| `VAULT_ENABLED` + Vault keys   | The Vault (`/vault/**`)        | Ships dark. See "The Vault" below and `.env.example`.                 |
+| `VAULT_ENABLED`                | The Vault                      | Exactly `true` turns it on. Anything else: every Vault route 404s and the public site is unchanged. |
+| `AUTH_SECRET`                  | Auth.js (Vault sign-in)        | `npx auth secret`. Rotating it signs every member out.                |
+| `RESEND_API_KEY`               | Vault magic-link email         | Resend API key. Falls back to the older `AUTH_RESEND_KEY`.            |
+| `EMAIL_FROM`                   | Vault magic-link email         | Sender on a Resend-verified domain. Falls back to `VAULT_EMAIL_FROM`. |
+| `STRIPE_*`, `DISCOURSE_*`      | Vault billing / forum SSO      | Phase 2; already wired behind the flag. See `.env.example`.           |
 
 `NEXT_PUBLIC_*` values are inlined at build time, so changing them requires a
 redeploy. See the Near Me section below for the Blob setup flow.
@@ -104,13 +111,44 @@ as before.
 - **Access**: `proxy.ts` does an optimistic cookie check only. The real
   session + entitlement check is `requireMember()` (`src/lib/vault/viewer.ts`),
   called by every page and server action.
-- **Writes**: server actions in `src/app/vault/actions.ts`, all scoped to the
-  caller's user id. No dosing field exists: the intervention is free text.
-- **Save to Vault**: `/vault/import` copies `sos.log.v1` from the browser into
-  a new protocol (`planImport` in `src/lib/vault/protocol-model.ts`) and
-  leaves the browser copy in place until the member deletes it.
+- **The Log's storage** (`src/lib/log-repo/`): one `LogRepository` interface,
+  two implementations. `LocalLogRepo` is the free `/log`: localStorage key
+  `sos.log.v1`, format and behaviour unchanged. `DbLogRepo` is the Vault:
+  built from the session's user id (never the client's) and filtering every
+  statement on it, child tables through `protocol_id IN (… WHERE user_id = …)`.
+  Server actions in `src/app/vault/actions.ts` validate form input and call
+  it. No dosing field exists anywhere: the intervention is free text.
+- **Save to Vault**: the dashboard detects a browser log and offers a
+  one-click save (`saveLocalToVault` in `src/lib/log-repo/save-to-vault.ts`).
+  The server validates and writes it in one transaction, idempotently (a
+  retry returns the protocol already made); the browser copy is deleted only
+  after the write succeeds and only if no other tab changed it meanwhile.
+- **Account** (`/vault/account`): change handle, sign out, export everything
+  as JSON (`/vault/account/export`), hard delete confirmed by typing the handle.
+- **Tests**: `npm run test:unit` runs both repositories and the import flow
+  against PGlite (in-memory Postgres) with the committed migrations applied,
+  including a test that one member cannot read or change another's protocol.
 - **Clinician export**: `/vault/protocols/[id]/export`, the appointment-sheet
   letterhead + print rules; "Print / save as PDF" (`?print=1` opens the dialog).
+
+### Turning the Vault on
+
+1. **Neon**: in the project's Neon database (the one near-me already uses, or
+   a new one), copy the pooled and direct connection strings. Run the
+   migrations once from a machine with the repo:
+   `DATABASE_URL_UNPOOLED=<direct url> npx drizzle-kit migrate`. They create
+   the `vault` schema only and touch nothing else.
+2. **Resend**: add and verify the sending domain (DNS: SPF, DKIM, and the
+   return-path record Resend lists), then create an API key with send access.
+   `EMAIL_FROM` must use that domain.
+3. **Vercel** (Production, and Preview if you want to test there): set
+   `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `AUTH_SECRET`, `RESEND_API_KEY`,
+   `EMAIL_FROM`, then `VAULT_ENABLED=true`, and redeploy (`/log` and
+   `/privacy` read the flag at build time).
+4. **Access before billing**: every Vault page past sign-in requires an
+   active entitlement, which Stripe grants (Phase 2). To let a tester in
+   before then, insert one by hand:
+   `INSERT INTO vault.entitlements (user_id, status) SELECT id, 'active' FROM vault.users WHERE handle = '<handle>';`
 
 ## Repository structure
 
