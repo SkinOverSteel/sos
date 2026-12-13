@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DeleteAccountForm } from "@/components/vault/DeleteAccountForm";
+import { HandleForm } from "@/components/vault/HandleForm";
 import { requireViewer } from "@/lib/vault/viewer";
-import { openPortal } from "../actions";
+import { openPortal, signOutAction } from "../actions";
 
 export const metadata: Metadata = { title: "Account" };
 
@@ -49,6 +50,31 @@ export default async function AccountPage() {
         </p>
       </section>
 
+      <section className="sos-card">
+        <p className="sos-kicker">Handle</p>
+        <p className="sos-note">
+          Your public name here. It is the only name the Vault shows; your email never appears.
+        </p>
+        <HandleForm mode="change" suggestion={v.handle} />
+      </section>
+
+      <section className="sos-card">
+        <p className="sos-kicker">Your data</p>
+        <p className="sos-note">
+          One JSON file with your handle, sign-in email, membership status, and
+          every protocol, baseline, check-in and outcome. Keep it somewhere
+          private: it holds your health record.
+        </p>
+        <div className="sos-vault__row">
+          <a href="/vault/account/export" className="sos-btn sos-btn--ghost" download>
+            Export my data (JSON)
+          </a>
+          <form action={signOutAction}>
+            <button type="submit" className="sos-btn sos-btn--ghost">Sign out</button>
+          </form>
+        </div>
+      </section>
+
       <section className="sos-card sos-vault__danger">
         <p className="sos-kicker" style={{ color: "var(--sos-emergency)" }}>Delete account</p>
         <p className="sos-note">
@@ -57,7 +83,7 @@ export default async function AccountPage() {
           immediately. There is no undo and no grace period. Stripe keeps the
           invoice records the law requires; we keep nothing.
         </p>
-        <p className="sos-note">Want a copy first? Open each protocol&apos;s clinician export and save it as a PDF.</p>
+        <p className="sos-note">Want a copy first? Export your data above.</p>
         <DeleteAccountForm handle={v.handle} />
       </section>
     </div>

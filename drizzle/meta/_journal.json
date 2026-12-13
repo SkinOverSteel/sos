@@ -8,6 +8,13 @@
       "when": 1797122403167,
       "tag": "0000_vault_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797205116815,
+      "tag": "0001_protocol_import_key",
+      "breakpoints": true
     }
   ]
 }

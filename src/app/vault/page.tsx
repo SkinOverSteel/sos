@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/db/client";
-import { protocols } from "@/db/schema";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
+import { ImportFromBrowser } from "@/components/vault/ImportFromBrowser";
+import { DbLogRepo } from "@/lib/log-repo/db";
 import { MorseSOS } from "@/components/MorseSOS";
 import { INTERVENTIONS } from "@/lib/log";
 import { getDisplayPrices } from "@/lib/vault/stripe";
@@ -31,11 +31,7 @@ export default async function VaultHome({ searchParams }: { searchParams: Search
 }
 
 async function Dashboard({ userId, welcome }: { userId: string; welcome: boolean }) {
-  const rows = await getDb()
-    .select()
-    .from(protocols)
-    .where(eq(protocols.userId, userId))
-    .orderBy(desc(protocols.updatedAt));
+  const rows = await new DbLogRepo(getDb(), userId).list();
 
   return (
     <div className="sos-vault__stack">
@@ -44,6 +40,9 @@ async function Dashboard({ userId, welcome }: { userId: string; welcome: boolean
         <h1>The Log, kept with your account</h1>
         {welcome && <p className="sos-vault__ok">Membership active. Welcome in.</p>}
       </div>
+
+      {/* Renders only when this browser holds a /log: one click moves it here. */}
+      <ImportFromBrowser compact />
 
       {rows.length ? (
         <ul className="sos-vault__list">
@@ -89,8 +88,8 @@ async function Dashboard({ userId, welcome }: { userId: string; welcome: boolean
         <div className="sos-card">
           <p className="sos-kicker">From this browser</p>
           <p className="sos-note">
-            Kept a log at <Link href="/log">/log</Link> before joining? Copy it into your account.
-            The browser copy stays until you delete it.
+            Kept a log at <Link href="/log">/log</Link> before joining? Move it into your account.
+            The browser copy is deleted only after your account has it.
           </p>
           <Link href="/vault/import" className="sos-btn sos-btn--ghost">Save browser log to Vault</Link>
         </div>

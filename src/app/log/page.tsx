@@ -50,7 +50,8 @@ export default function LogPage() {
         </aside>
       </div>
 
-      <LogTool vault={vaultEnabled()} />
+      {/* Flag off: no prop at all, so the page carries no trace of the Vault. */}
+      {vaultEnabled() ? <LogTool vault /> : <LogTool />}
 
       <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>

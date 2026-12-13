@@ -105,11 +105,18 @@ export const protocols = vault.table(
     interventionCategory: text("intervention_category"),
     /** Free text, the member's own words. No structured dose fields exist. */
     interventionText: text("intervention_text").notNull().default(""),
+    /**
+     * Set only on protocols created by "Save to Vault": an opaque key derived
+     * from the browser log's creation time, so a retried or double-clicked
+     * import returns the protocol it already made instead of a duplicate.
+     */
+    importKey: text("import_key"),
     createdAt: createdAt(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     index("protocols_user_idx").on(t.userId),
+    uniqueIndex("protocols_user_import_key").on(t.userId, t.importKey),
     check("protocols_status", sql`${t.status} IN ('baseline', 'active', 'closed')`),
   ],
 );

@@ -100,8 +100,14 @@ export default function PrivacyPage() {
             States and both processing it only on our behalf.
           </p>
           <p className="sos-prose" style={{ marginTop: "16px" }}>
+            You can download everything your account holds as one JSON file
+            (Account, then Export my data) at any time, before or instead of
+            deleting it.
+          </p>
+          <p className="sos-prose" style={{ marginTop: "16px" }}>
             The free Log at /log is unchanged: it stays in your browser and is
-            only copied into an account if you choose Save to Vault.
+            only moved into an account if you choose Save to Vault. Once your
+            account has it, the browser copy is deleted.
           </p>
         </Section>
       )}
