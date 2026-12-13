@@ -1,13 +1,15 @@
 "use server";
 
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { auth, signIn, signOut, type VaultSession } from "@/auth";
 import { getDb } from "@/db/client";
-import { baselines, checkIns, entitlements, outcomes, protocols, users } from "@/db/schema";
-import { parseImport } from "@/lib/log";
+import { entitlements, users } from "@/db/schema";
+import { DbLogRepo } from "@/lib/log-repo/db";
+import { importRawLog } from "@/lib/log-repo/import-log";
+import type { ImportResult } from "@/lib/log-repo/save-to-vault";
 import { deleteAccount } from "@/lib/vault/account";
 import { checkHandle } from "@/lib/vault/handle";
 import {
@@ -17,9 +19,7 @@ import {
   isIsoDate,
   isResult,
   parseLabs,
-  planImport,
   scoreOrNull,
-  weeksSince,
 } from "@/lib/vault/protocol-model";
 import { getStripe, priceId, type Interval } from "@/lib/vault/stripe";
 import { requireMember, requireViewer } from "@/lib/vault/viewer";
@@ -27,28 +27,19 @@ import { vaultEnabled } from "@/lib/vault/flags";
 
 /**
  * Every Vault write. Each action re-checks the session and entitlement from
- * the database (requireMember/requireViewer) and scopes every query to the
- * caller's user id; a protocol id from the client is never trusted alone.
+ * the database (requireMember/requireViewer). Protocol data goes through a
+ * DbLogRepo built from that session's user id, which filters every query on
+ * it; a protocol id from the client is never trusted alone.
  *
  * Guardrail: no action accepts, stores, or returns a structured dose. The
  * intervention is one free-text field (interventionText).
  */
 
+export type { ImportResult };
 export type FormState = { error?: string; ok?: boolean } | undefined;
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const today = () => new Date().toISOString().slice(0, 10);
 const str = (fd: FormData, k: string) => (typeof fd.get(k) === "string" ? (fd.get(k) as string) : "");
-
-async function ownProtocol(userId: string, id: string) {
-  if (!UUID.test(id)) redirect("/vault");
-  const [p] = await getDb()
-    .select()
-    .from(protocols)
-    .where(and(eq(protocols.id, id), eq(protocols.userId, userId)));
-  if (!p) redirect("/vault");
-  return p;
-}
 
 function labsFrom(fd: FormData, prefix: string) {
   const names = fd.getAll(`${prefix}_name`);
@@ -56,11 +47,6 @@ function labsFrom(fd: FormData, prefix: string) {
   const units = fd.getAll(`${prefix}_unit`);
   const dates = fd.getAll(`${prefix}_date`);
   return parseLabs(names.map((name, i) => ({ name, value: values[i], unit: units[i], date: dates[i] })));
-}
-
-async function touch(id: string) {
-  await getDb().update(protocols).set({ updatedAt: new Date() }).where(eq(protocols.id, id));
-  revalidatePath(`/vault/protocols/${id}`);
 }
 
 /* ---- auth ---- */
@@ -89,8 +75,7 @@ export async function chooseHandle(_: FormState, fd: FormData): Promise<FormStat
   const result = checkHandle(str(fd, "handle"));
   if (!result.ok) return { error: result.reason };
   try {
-    // Set once, at signup. A handle is how other members know you; changing it
-    // later would silently rename your posts, so it isn't offered.
+    // First choice only (the IS NULL guard); later changes go through changeHandle.
     await getDb()
       .update(users)
       .set({ handle: result.handle })
@@ -103,173 +88,132 @@ export async function chooseHandle(_: FormState, fd: FormData): Promise<FormStat
   redirect(next.startsWith("/vault") ? next : "/vault");
 }
 
-/* ---- protocols ---- */
+/** /vault/account: pick a new handle. The community isn't open, so there are no posts to re-attribute. */
+export async function changeHandle(_: FormState, fd: FormData): Promise<FormState> {
+  const v = await requireViewer();
+  const result = checkHandle(str(fd, "handle"));
+  if (!result.ok) return { error: result.reason };
+  if (result.handle === v.handle) return { ok: true };
+  try {
+    await getDb().update(users).set({ handle: result.handle }).where(eq(users.id, v.id));
+  } catch (err) {
+    if ((err as { code?: string }).code === "23505") return { error: "That handle is taken." };
+    throw err;
+  }
+  revalidatePath("/vault", "layout");
+  return { ok: true };
+}
+
+/* ---- protocols: every read and write goes through DbLogRepo ---- */
+
+/** The signed-in member's repository. The user id comes from the session, never the client. */
+async function memberRepo() {
+  const v = await requireMember();
+  return new DbLogRepo(getDb(), v.id);
+}
+
+function done(id: string) {
+  revalidatePath(`/vault/protocols/${id}`);
+  revalidatePath("/vault");
+}
 
 export async function createProtocol(fd: FormData) {
-  const v = await requireMember();
+  const repo = await memberRepo();
   const category = str(fd, "category");
-  const [p] = await getDb()
-    .insert(protocols)
-    .values({
-      userId: v.id,
-      title: clip(fd.get("title"), LIMITS.title) || "Untitled protocol",
-      goal: clip(fd.get("goal"), LIMITS.goal),
-      interventionCategory: isCategory(category) ? category : null,
-    })
-    .returning({ id: protocols.id });
-  await getDb().insert(baselines).values({ protocolId: p.id, date: today() });
-  redirect(`/vault/protocols/${p.id}`);
+  const id = await repo.create({
+    title: clip(fd.get("title"), LIMITS.title),
+    goal: clip(fd.get("goal"), LIMITS.goal),
+    interventionCategory: isCategory(category) ? category : null,
+  });
+  redirect(`/vault/protocols/${id}`);
 }
 
 export async function updateProtocol(id: string, fd: FormData) {
-  const v = await requireMember();
-  const p = await ownProtocol(v.id, id);
+  const repo = await memberRepo();
   const category = str(fd, "category");
   const started = str(fd, "startedAt");
-  const startedAt = isIsoDate(started) ? started : null;
-  const interventionText = clip(fd.get("interventionText"), LIMITS.intervention);
-  await getDb()
-    .update(protocols)
-    .set({
-      title: clip(fd.get("title"), LIMITS.title) || p.title,
-      goal: clip(fd.get("goal"), LIMITS.goal),
-      interventionCategory: isCategory(category) ? category : null,
-      interventionText,
-      startedAt,
-      status: p.status === "closed" ? "closed" : startedAt || interventionText ? "active" : "baseline",
-    })
-    .where(eq(protocols.id, p.id));
-  // Weeks are derived from the start date (same rule as weeksSince); keep them in step when it moves.
-  if (startedAt !== p.startedAt) {
-    await getDb()
-      .update(checkIns)
-      .set({
-        week: startedAt
-          ? sql`CASE WHEN ${checkIns.date} < ${startedAt}::date THEN 0 ELSE (${checkIns.date} - ${startedAt}::date) / 7 + 1 END`
-          : 0,
-      })
-      .where(eq(checkIns.protocolId, p.id));
-  }
-  await touch(p.id);
+  const ok = await repo.update(id, {
+    title: clip(fd.get("title"), LIMITS.title),
+    goal: clip(fd.get("goal"), LIMITS.goal),
+    interventionCategory: isCategory(category) ? category : null,
+    interventionText: clip(fd.get("interventionText"), LIMITS.intervention),
+    startedAt: isIsoDate(started) ? started : null,
+  });
+  if (!ok) redirect("/vault");
+  done(id);
 }
 
 export async function saveBaseline(id: string, fd: FormData) {
-  const v = await requireMember();
-  const p = await ownProtocol(v.id, id);
+  const repo = await memberRepo();
   const d = str(fd, "date");
-  const row = {
+  const ok = await repo.saveBaseline(id, {
     date: isIsoDate(d) ? d : today(),
     iief5: scoreOrNull(str(fd, "iief5"), 5, 25),
     notes: clip(fd.get("notes"), LIMITS.notes),
     labs: labsFrom(fd, "lab"),
-  };
-  await getDb()
-    .insert(baselines)
-    .values({ protocolId: p.id, ...row })
-    .onConflictDoUpdate({ target: baselines.protocolId, set: row });
-  await touch(p.id);
+  });
+  if (!ok) redirect("/vault");
+  done(id);
 }
 
 export async function addCheckIn(id: string, _: FormState, fd: FormData): Promise<FormState> {
-  const v = await requireMember();
-  const p = await ownProtocol(v.id, id);
+  const repo = await memberRepo();
   const firmness = scoreOrNull(str(fd, "firmness"), 1, 5);
   const confidence = scoreOrNull(str(fd, "confidence"), 1, 5);
   if (!firmness || !confidence) return { error: "Rate both items, 1 to 5." };
   const d = str(fd, "date");
-  const date = isIsoDate(d) ? d : today();
-  const [{ n }] = await getDb()
-    .select({ n: sql<number>`count(*)::int` })
-    .from(checkIns)
-    .where(eq(checkIns.protocolId, p.id));
-  if (n >= LIMITS.checkIns) return { error: "This protocol has reached its check-in limit." };
-  await getDb()
-    .insert(checkIns)
-    .values({
-      protocolId: p.id,
-      date,
-      week: weeksSince(p.startedAt, date),
-      metrics: { firmness, confidence, sideEffects: clip(fd.get("sideEffects"), LIMITS.sideEffects) },
-      notes: clip(fd.get("notes"), LIMITS.notes),
-    });
-  await touch(p.id);
+  const added = await repo.addCheckIn(id, {
+    date: isIsoDate(d) ? d : today(),
+    firmness,
+    confidence,
+    sideEffects: clip(fd.get("sideEffects"), LIMITS.sideEffects),
+    notes: clip(fd.get("notes"), LIMITS.notes),
+  });
+  if (!added) return { error: "That check-in wasn't saved: the protocol is missing or has reached its check-in limit." };
+  done(id);
   return { ok: true };
 }
 
 export async function deleteCheckIn(id: string, checkInId: string) {
-  const v = await requireMember();
-  const p = await ownProtocol(v.id, id);
-  if (!UUID.test(checkInId)) return;
-  await getDb()
-    .delete(checkIns)
-    .where(and(eq(checkIns.id, checkInId), eq(checkIns.protocolId, p.id)));
-  await touch(p.id);
+  const repo = await memberRepo();
+  await repo.deleteCheckIn(id, checkInId);
+  done(id);
 }
 
 export async function saveOutcome(id: string, fd: FormData) {
-  const v = await requireMember();
-  const p = await ownProtocol(v.id, id);
+  const repo = await memberRepo();
   const d = str(fd, "date");
   const r = str(fd, "result");
-  const row = {
+  const ok = await repo.saveOutcome(id, {
     date: isIsoDate(d) ? d : today(),
     result: isResult(r) ? r : "unchanged",
     iief5: scoreOrNull(str(fd, "iief5"), 5, 25),
     summary: clip(fd.get("summary"), LIMITS.summary),
     labs: labsFrom(fd, "olab"),
-  };
-  await getDb()
-    .insert(outcomes)
-    .values({ protocolId: p.id, ...row })
-    .onConflictDoUpdate({ target: outcomes.protocolId, set: row });
-  await getDb().update(protocols).set({ status: "closed" }).where(eq(protocols.id, p.id));
-  await touch(p.id);
+  });
+  if (!ok) redirect("/vault");
+  done(id);
 }
 
 export async function reopenProtocol(id: string) {
-  const v = await requireMember();
-  const p = await ownProtocol(v.id, id);
-  await getDb().delete(outcomes).where(eq(outcomes.protocolId, p.id));
-  await getDb()
-    .update(protocols)
-    .set({ status: p.startedAt || p.interventionText ? "active" : "baseline" })
-    .where(eq(protocols.id, p.id));
-  await touch(p.id);
+  const repo = await memberRepo();
+  if (!(await repo.reopen(id))) redirect("/vault");
+  done(id);
 }
 
 export async function deleteProtocol(id: string) {
-  const v = await requireMember();
-  const p = await ownProtocol(v.id, id);
-  await getDb().delete(protocols).where(eq(protocols.id, p.id));
+  const repo = await memberRepo();
+  await repo.remove(id);
   revalidatePath("/vault");
   redirect("/vault");
 }
 
 /* ---- Save to Vault: browser log → account ---- */
 
-export type ImportResult = { ok: true; protocolId: string } | { ok: false; error: string };
-
 export async function importLocalLog(json: string): Promise<ImportResult> {
-  const v = await requireMember();
-  if (typeof json !== "string" || json.length > 2_000_000) return { ok: false, error: "That log is too large to import." };
-  const log = parseImport(json);
-  if (!log) return { ok: false, error: "This browser's log couldn't be read, so nothing was imported." };
-  const plan = planImport(log);
-
-  const protocolId = await getDb().transaction(async (tx) => {
-    const [p] = await tx
-      .insert(protocols)
-      .values({ userId: v.id, ...plan.protocol })
-      .returning({ id: protocols.id });
-    await tx.insert(baselines).values({ protocolId: p.id, ...plan.baseline });
-    if (plan.checkIns.length) {
-      await tx.insert(checkIns).values(plan.checkIns.map((c) => ({ protocolId: p.id, ...c })));
-    }
-    if (plan.outcome) await tx.insert(outcomes).values({ protocolId: p.id, ...plan.outcome });
-    return p.id;
-  });
-  revalidatePath("/vault");
-  return { ok: true, protocolId };
+  const result = await importRawLog(await memberRepo(), json);
+  if (result.ok) revalidatePath("/vault");
+  return result;
 }
 
 /* ---- billing ---- */

@@ -10,8 +10,10 @@ import { magicLinkEmail } from "@/lib/vault/email";
  * real-name field. The session exposes the user id and the pseudonymous
  * handle; the email address never leaves the server.
  *
- * Env: AUTH_SECRET, AUTH_RESEND_KEY, VAULT_EMAIL_FROM. AUTH_URL is only
- * needed off Vercel (Auth.js infers it from the request there).
+ * Env: AUTH_SECRET, RESEND_API_KEY, EMAIL_FROM. The earlier names
+ * AUTH_RESEND_KEY and VAULT_EMAIL_FROM are still read as fallbacks so an
+ * existing Vercel project keeps working. AUTH_URL is only needed off Vercel
+ * (Auth.js infers it from the request there).
  */
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: vaultAdapter(getDb),
@@ -19,8 +21,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
   providers: [
     Resend({
-      apiKey: process.env.AUTH_RESEND_KEY,
-      from: process.env.VAULT_EMAIL_FROM ?? "Skin Over Steel <signin@skinoversteel.com>",
+      apiKey: process.env.RESEND_API_KEY || process.env.AUTH_RESEND_KEY,
+      from: process.env.EMAIL_FROM || process.env.VAULT_EMAIL_FROM || "Skin Over Steel <signin@skinoversteel.com>",
       maxAge: 15 * 60,
       async sendVerificationRequest({ identifier, url, provider }) {
         const msg = magicLinkEmail(url);

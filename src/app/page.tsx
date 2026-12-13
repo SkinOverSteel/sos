@@ -70,6 +70,11 @@ export default function Home() {
                   Get support now
                 </Link>
               </div>
+              <p className="sos-note sos-home__support-note">
+                Get support now is the urgent page: what to do about an
+                erection lasting over four hours, when to go to the ER, and
+                crisis lines if you&apos;re struggling. Free, no sign-in.
+              </p>
             </div>
 
             <MaterialSection />
@@ -145,7 +150,7 @@ export default function Home() {
                 <li key={a.slug} className={hasArtwork ? "sos-home__list-lead" : undefined}>
                   <Link href={`/learn/${a.slug}`} className="sos-home__entry">
                     {hasArtwork && (
-                      <Image className="sos-home__entry-image" src="/editorial/vessel-engraving.svg" width={340} height={238} alt="" unoptimized />
+                      <Image className="sos-home__entry-image" src="/editorial/vessel-engraving.svg" width={340} height={238} alt="Engraving of a blood vessel segment, its wall drawn in cross-hatched lines and open at both ends" unoptimized />
                     )}
                     <span className="sos-home__entry-body">
                       <span className="sos-home__tile-meta">

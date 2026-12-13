@@ -10,13 +10,10 @@ import {
   FIRMNESS_ANCHORS,
   INTERVENTIONS,
   OUTCOME_LABELS,
-  clearLog,
   formatDate,
-  loadLog,
   newId,
   newLog,
   parseImport,
-  saveLog,
   todayIso,
   weekOf,
   type CheckIn,
@@ -26,10 +23,12 @@ import {
   type OutcomeResult,
 } from "@/lib/log";
 import { checkpointsIcs, trtCheckpoints } from "@/lib/labs";
+import { localLogRepo } from "@/lib/log-repo/local";
 
 /**
  * The Log, phase one. Everything here is local: React state mirrored to
- * localStorage, no network. See src/lib/log.ts for the model and the rules.
+ * localStorage through LocalLogRepo (src/lib/log-repo/local.ts), no network.
+ * See src/lib/log.ts for the model and the rules.
  *
  * Instrument voice throughout: terse labels, a factual readout, no confetti
  * and no guilt. The member's own words go in the free-text fields; we never
@@ -170,7 +169,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   // Server render and the hydration pass both show the placeholder; the first
   // client render after hydration reads the browser's copy. No effect needed.
   const ready = useSyncExternalStore(noop, () => true, () => false);
-  const [log, setLog] = useState<Log | null>(() => (isClient() ? loadLog() : null));
+  const [log, setLog] = useState<Log | null>(() => (isClient() ? localLogRepo.load() : null));
   const [stamp] = useState(() =>
     isClient()
       ? new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
@@ -182,7 +181,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   const fileRef = useRef<HTMLInputElement>(null);
 
   function commit(next: Log) {
-    const result = saveLog(next);
+    const result = localLogRepo.save(next);
     setLog(result.log);
     setSaved(result.saved);
   }
@@ -377,7 +376,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
                 className="sos-btn sos-btn--ghost"
                 style={{ ...ghostBtn, color: "var(--sos-emergency)" }}
                 onClick={() => {
-                  clearLog();
+                  localLogRepo.clear();
                   setLog(null);
                   setConfirmDelete(false);
                 }}

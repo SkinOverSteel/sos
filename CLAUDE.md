@@ -146,9 +146,15 @@ One repo, one stack: **Next.js 16** (App Router) on Vercel. The Open Floor is
 statically generated; The Log and community features ship in the same app so
 they share tokens, components, and the article data. See AGENTS.md.
 
-Shipped: Open Floor library, tools, /support, /methodology, provider directory.
-Next: The Log (private, browser-first tracker with clinician export), then a
-named clinician reviewer on every article, then the Vault membership.
+Shipped: Open Floor library, tools, /support, /methodology, provider directory,
+The Log (`/log`, browser-only, clinician export).
+Built, dark behind `VAULT_ENABLED` (Phase 1 foundation): the Vault: Neon
+Postgres + Drizzle (`vault` schema, committed migrations in /drizzle,
+cascade deletes from users), Auth.js v5 email magic link via Resend,
+pseudonymous handles, The Log persisted per member, Save to Vault import,
+account page (handle, export, hard delete).
+Next: Phase 2: Stripe billing + gating live, clinician PDF; then a named
+clinician reviewer on every article.
 
 ## Repo conventions
 
@@ -156,6 +162,16 @@ named clinician reviewer on every article, then the Vault membership.
   brand guides in /brand/ are reference renderings of the same tokens.
   The Next app imports these tokens; new UI derives colors/type from tokens,
   never hardcoded hex.
+- The Log has ONE storage contract, `LogRepository` (src/lib/log-repo/types.ts):
+  `LocalLogRepo` (localStorage `sos.log.v1`, the free /log; never change its
+  format) and `DbLogRepo` (Postgres). `DbLogRepo` is constructed with the
+  session's user id and EVERY statement filters on it; keep it that way, and
+  never accept a user id from the client. No dose/unit/frequency field may be
+  added to either (hard line #1); a unit test checks the schema.
+- The Vault is flag-gated: with `VAULT_ENABLED` unset, no Vault route answers
+  and public pages carry no Vault markup. New Vault UI must keep that true.
+- Tests: `npm test` (node:test suites + Vitest with PGlite, in-memory
+  Postgres running the real migrations); `npm run test:e2e` (Playwright).
 - Accessibility floor: body text ≥7:1 contrast on E0–E2, visible focus states,
   prefers-reduced-motion respected (Morse loading animation must degrade to
   static).

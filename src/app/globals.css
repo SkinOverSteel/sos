@@ -938,16 +938,17 @@ a.sos-card:hover {
 .sos-home__rail-note {
   align-self: center;
 }
+/* The figure reads inline with its label ("49 articles with evidence
+   labels"), so it never stands alone on a line as an orphaned number. */
 .sos-home__rail b {
-  display: block;
+  display: inline;
   font-family: var(--sos-sans);
   font-weight: 800;
   font-stretch: 86%;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1;
   letter-spacing: 0;
   color: var(--sos-text-hi);
-  margin-bottom: 4px;
 }
 .sos-home__section {
   padding: var(--sos-space-10) 0 0;
@@ -957,6 +958,11 @@ a.sos-card:hover {
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 32px;
+}
+.sos-home__support-note {
+  max-width: 52ch;
+  margin: 12px 0 0;
+  font-size: 14px;
 }
 .sos-home__section-head {
   display: flex;

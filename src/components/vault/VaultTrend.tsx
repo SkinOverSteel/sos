@@ -1,6 +1,6 @@
 import { LogTrend } from "@/components/LogTrend";
 import { CONFIDENCE_ANCHORS, FIRMNESS_ANCHORS, formatDate } from "@/lib/log";
-import type { CheckInRow } from "@/db/schema";
+import type { CheckInRecord as CheckInRow } from "@/lib/log-repo/types";
 
 /** The Log's two small-multiple trend lines, fed from Vault check-in rows. */
 export function VaultTrend({ checkIns }: { checkIns: CheckInRow[] }) {

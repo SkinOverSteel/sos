@@ -2,55 +2,50 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { importLocalLog, type ImportResult } from "@/app/vault/actions";
-import { LOG_STORAGE_KEY, clearLog, loadLog } from "@/lib/log";
+import { importLocalLog } from "@/app/vault/actions";
+import { localLogRepo } from "@/lib/log-repo/local";
+import { saveLocalToVault, type SaveToVaultResult } from "@/lib/log-repo/save-to-vault";
 
 const noop = () => () => {};
 
 /**
- * "Save to Vault": copies this browser's anonymous log (sos.log.v1) into the
- * member's account as a new protocol. The browser copy is left untouched
- * until the member chooses to delete it, so the free Log keeps working
- * exactly as before and nothing is lost if the import fails.
+ * "Save to Vault": moves this browser's anonymous log (sos.log.v1) into the
+ * member's account as a new protocol, then deletes the browser copy, but
+ * only once the server has confirmed the write (see saveLocalToVault). A
+ * failed save leaves the browser copy exactly as it was.
+ *
+ * `compact`: the dashboard's detection prompt. Renders nothing unless this
+ * browser actually holds a log.
  */
-export function ImportFromBrowser() {
+export function ImportFromBrowser({ compact = false }: { compact?: boolean }) {
   const ready = useSyncExternalStore(noop, () => true, () => false);
-  const [result, setResult] = useState<ImportResult | null>(null);
+  const [result, setResult] = useState<SaveToVaultResult | null>(null);
   const [pending, setPending] = useState(false);
-  const [cleared, setCleared] = useState(false);
 
-  if (!ready) return <p className="sos-q-num">Reading this browser&apos;s log…</p>;
-  const log = loadLog();
+  if (!ready) return compact ? null : <p className="sos-q-num">Reading this browser&apos;s log…</p>;
 
   if (result?.ok) {
     return (
       <div className="sos-card">
-        <p className="sos-vault__ok" role="status">Saved to your Vault.</p>
+        <p className="sos-vault__ok" role="status">
+          {result.created ? "Saved to your Vault." : "Already in your Vault."}
+        </p>
+        <p className="sos-note sos-vault__hint">
+          {result.cleared
+            ? "The copy in this browser has been deleted; your account holds it now."
+            : "The browser copy changed while saving, so it was kept. Save again to bring over the latest."}
+        </p>
         <div className="sos-vault__row" style={{ marginTop: "12px" }}>
           <Link href={`/vault/protocols/${result.protocolId}`} className="sos-btn sos-btn--primary">Open the protocol</Link>
-          {cleared ? (
-            <span className="sos-vault__meta">Browser copy deleted</span>
-          ) : (
-            <button
-              type="button"
-              className="sos-btn sos-btn--ghost"
-              onClick={() => {
-                clearLog();
-                setCleared(true);
-              }}
-            >
-              Delete the copy in this browser
-            </button>
-          )}
         </div>
-        <p className="sos-note sos-vault__hint">
-          Keeping both is fine; they won&apos;t sync. On a shared device, delete the browser copy.
-        </p>
       </div>
     );
   }
 
+  const log = localLogRepo.load();
+
   if (!log) {
+    if (compact) return null;
     return (
       <div className="sos-card">
         <p className="sos-note">
@@ -63,14 +58,16 @@ export function ImportFromBrowser() {
 
   return (
     <div className="sos-card">
+      {compact && <p className="sos-kicker">Found in this browser</p>}
       <p className="sos-vault__meta">
-        Found · started {log.baseline.date} · {log.checkins.length} check-in{log.checkins.length === 1 ? "" : "s"}
+        1 log · started {log.baseline.date} · {log.checkins.length} check-in{log.checkins.length === 1 ? "" : "s"}
         {log.outcome ? " · closed" : ""}
       </p>
       <p className="sos-note">
-        This copies the log into your account as a new protocol. Your
-        intervention name, the regimen you recorded, and the prescriber are
-        combined into one free-text field, exactly as you typed them.
+        Save it to your account as a new protocol. Your intervention name, the
+        regimen you recorded, and the prescriber are combined into one
+        free-text field, exactly as you typed them. Once your account has it,
+        the copy in this browser is deleted.
       </p>
       <button
         type="button"
@@ -79,10 +76,7 @@ export function ImportFromBrowser() {
         onClick={async () => {
           setPending(true);
           try {
-            const raw = window.localStorage.getItem(LOG_STORAGE_KEY) ?? "";
-            setResult(await importLocalLog(raw));
-          } catch {
-            setResult({ ok: false, error: "The import didn't go through. Nothing changed; try again." });
+            setResult(await saveLocalToVault(localLogRepo, importLocalLog));
           } finally {
             setPending(false);
           }
