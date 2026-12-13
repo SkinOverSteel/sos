@@ -69,6 +69,7 @@ All optional; the site builds and runs without any of them.
 | `BLOB_READ_WRITE_TOKEN`        | `data:upload`, `geo:upload`    | Vercel Blob write token (scripts only; not needed at runtime).        |
 | `DATABASE_URL`                 | `POST /api/near-me/submit`     | Postgres. Unset → provider-suggestion submissions are accepted no-op. |
 | `BUTTONDOWN_API_KEY`           | `POST /api/subscribe`          | Newsletter (Buttondown). Unset → subscribe is a no-op.                |
+| `VAULT_ENABLED` + Vault keys   | The Vault (`/vault/**`)        | Ships dark. See "The Vault" below and `.env.example`.                 |
 
 `NEXT_PUBLIC_*` values are inlined at build time, so changing them requires a
 redeploy. See the Near Me section below for the Blob setup flow.
@@ -80,6 +81,36 @@ redeploy. See the Near Me section below for the Blob setup flow.
 | `GET  /api/health`      | Liveness endpoint for uptime monitors (dynamic, never cached).        |
 | `POST /api/subscribe`   | Newsletter sign-up via Buttondown.                                    |
 | `POST /api/near-me/submit` | Pending provider suggestions → Postgres (`etl/schema.sql`); no email field. |
+| `GET/POST /api/auth/*`  | Auth.js (Vault magic-link sign-in). 404 unless `VAULT_ENABLED`.       |
+| `POST /api/stripe/webhook` | Stripe → `vault.entitlements`. Signature-verified, idempotent.     |
+| `GET  /api/discourse/sso` | DiscourseConnect provider stub; returns handle + opaque id only.     |
+| `DELETE /api/account`   | Hard-deletes the signed-in member (header `X-Confirm-Delete: <handle>`). |
+
+## The Vault (membership, behind `VAULT_ENABLED`)
+
+The Log with a pseudonymous account: Auth.js v5 email magic link (Resend),
+Neon Postgres + Drizzle, Stripe Checkout subscriptions. With the flag off,
+`src/proxy.ts` 404s every Vault surface and the anonymous `/log` is exactly
+as before.
+
+- **Schema**: `src/db/schema.ts`, Postgres schema `vault`. Migrations are
+  generated into `drizzle/` and committed: `npx drizzle-kit generate`, then
+  `npx drizzle-kit migrate` against Neon's direct URL. Every member-owned row
+  cascades from `vault.users`, so account deletion is a single DELETE.
+- **Auth**: `src/auth.ts` + `src/lib/vault/adapter.ts` (a minimal email-only
+  adapter; the stock Drizzle adapter requires name/image columns, and the
+  Vault has no real-name field). Database sessions; the session exposes id +
+  handle, never the email.
+- **Access**: `proxy.ts` does an optimistic cookie check only. The real
+  session + entitlement check is `requireMember()` (`src/lib/vault/viewer.ts`),
+  called by every page and server action.
+- **Writes**: server actions in `src/app/vault/actions.ts`, all scoped to the
+  caller's user id. No dosing field exists: the intervention is free text.
+- **Save to Vault**: `/vault/import` copies `sos.log.v1` from the browser into
+  a new protocol (`planImport` in `src/lib/vault/protocol-model.ts`) and
+  leaves the browser copy in place until the member deletes it.
+- **Clinician export**: `/vault/protocols/[id]/export`, the appointment-sheet
+  letterhead + print rules; "Print / save as PDF" (`?print=1` opens the dialog).
 
 ## Repository structure
 

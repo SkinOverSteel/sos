@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LogTool } from "@/components/LogToolLazy";
 import { SITE } from "@/lib/site";
 import { SignalRail } from "@/components/SignalRail";
+import { vaultEnabled } from "@/lib/vault/flags";
 
 const URL = `${SITE.url}/log`;
 
@@ -49,7 +50,7 @@ export default function LogPage() {
         </aside>
       </div>
 
-      <LogTool />
+      <LogTool vault={vaultEnabled()} />
 
       <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>

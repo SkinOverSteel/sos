@@ -166,7 +166,7 @@ function shimOrNull(s: string): number | null {
 const noop = () => () => {};
 const isClient = () => typeof window !== "undefined";
 
-export function LogTool() {
+export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   // Server render and the hydration pass both show the placeholder; the first
   // client render after hydration reads the browser's copy. No effect needed.
   const ready = useSyncExternalStore(noop, () => true, () => false);
@@ -365,6 +365,11 @@ export function LogTool() {
           <button type="button" className="sos-btn sos-btn--ghost" style={ghostBtn} onClick={download}>
             Download backup
           </button>
+          {vault && (
+            <Link href="/vault/import" className="sos-btn sos-btn--ghost" style={ghostBtn}>
+              Save to Vault
+            </Link>
+          )}
           {confirmDelete ? (
             <>
               <button

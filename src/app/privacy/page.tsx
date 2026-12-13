@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { vaultEnabled } from "@/lib/vault/flags";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -11,6 +12,7 @@ const UPDATED = "November 27, 2026";
 const CONTACT = "privacy@skinoversteel.com";
 
 export default function PrivacyPage() {
+  const vault = vaultEnabled();
   return (
     <div className="sos-container">
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -77,6 +79,33 @@ export default function PrivacyPage() {
         </p>
       </Section>
 
+      {vault && (
+        <Section title="Vault accounts">
+          <p className="sos-prose">
+            A Vault account holds a handle you choose, the email you sign in
+            with, and the protocols you record: baselines, lab results you type
+            in, weekly check-ins, and outcomes. There is no real-name field. Your
+            email is used to send sign-in links and billing receipts and is never
+            shown to other members. Signing in sets one strictly necessary
+            session cookie; it is not used for tracking.
+          </p>
+          <p className="sos-prose" style={{ marginTop: "16px" }}>
+            Deleting your account (Account, then Delete account) immediately and
+            permanently removes your handle, email, every protocol and every
+            entry in it, and cancels any subscription. There is no grace period
+            and no backup we restore from on request. Payments are handled by
+            Stripe, which keeps the invoice records tax law requires; we never
+            see or store your card. Sign-in emails are sent through Resend, and
+            account data is stored with Neon (Postgres), both in the United
+            States and both processing it only on our behalf.
+          </p>
+          <p className="sos-prose" style={{ marginTop: "16px" }}>
+            The free Log at /log is unchanged: it stays in your browser and is
+            only copied into an account if you choose Save to Vault.
+          </p>
+        </Section>
+      )}
+
       <Section title="Analytics and server logs">
         <p className="sos-prose">
           We use privacy-friendly, aggregate analytics (Vercel Analytics) to see
@@ -113,10 +142,14 @@ export default function PrivacyPage() {
           <li>We do not sell, rent, or trade your personal information. Ever.</li>
           <li>We set no advertising or cross-site tracking cookies.</li>
           <li>We do not buy email lists, or add anyone who did not opt in.</li>
-          <li>
-            We do not run accounts or a community yet. If that changes, this
-            policy will be updated first.
-          </li>
+          {vault ? (
+            <li>We do not ask for, or store, your real name. Vault members are known only by handle.</li>
+          ) : (
+            <li>
+              We do not run accounts or a community yet. If that changes, this
+              policy will be updated first.
+            </li>
+          )}
         </ul>
       </Section>
 
