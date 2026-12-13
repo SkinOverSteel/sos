@@ -3,6 +3,8 @@
 import "./journal-calculator.css";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FreeTInterval } from "./FreeTInterval";
+import { compareFreeT, emptyInterval } from "@/lib/free-t-reference";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -17,7 +19,7 @@ import { updatePacket } from "@/lib/prep-packet";
  * as a quadratic in free T. Estimates only (labs and calculators vary slightly
  * in their constants), so the readout routes toward a clinician, never a verdict.
  *
- * Everything runs client-side; nothing entered is stored or transmitted.
+ * Everything runs client-side; only a standard calculation updates the local packet.
  */
 
 // Association constants (L/mol) and molecular weights.
@@ -77,9 +79,9 @@ function vermeulen(totalT_nmolL: number, shbg_nmolL: number, albumin_gL: number)
 function freePctNote(pct: number): string {
   if (pct < 1.5)
     return "A relatively small share of your testosterone is free, a pattern often driven by higher SHBG. Total T can read as reassuring while the usable fraction lags, which is exactly why free T is worth calculating.";
-  const context = "Reference ranges still vary by lab and age. The number means the most in context.";
+  const context = "Reference ranges still vary by lab and age. The percentage alone cannot tell you whether free T is low or high.";
   if (pct <= 2.5)
-    return `That sits within the broad typical range for the free fraction (roughly 1.5–2.5% of total). ${context}`;
+    return `The percentage sits within the broad typical range shown here (roughly 1.5–2.5% of total). This is a descriptive guide only. ${context}`;
   // Outside the descriptive interval, avoid labelling the gap as normal or high.
   if (pct <= 3) return context;
   return "A relatively large share is free, often seen with lower SHBG. What it means still depends on your total T and your symptoms.";
@@ -100,6 +102,8 @@ function ExportRow({ k, v }: { k: string; v: string }) {
 }
 
 export function FreeTestosteroneCalc() {
+  const [research, setResearch] = useState(false);
+  const [interval, setInterval] = useState(emptyInterval);
   const [totalT, setTotalT] = useState("");
   const [tUnit, setTUnit] = useState<TUnit>("ng/dL");
   const [shbg, setShbg] = useState("");
@@ -121,7 +125,10 @@ export function FreeTestosteroneCalc() {
     setSaved(false);
   });
 
+  const launched = useRef(false);
   useEffect(() => {
+    if (launched.current) return;
+    launched.current = true;
     trackSafeEvent("tool_launched", {
       tool: "free-testosterone",
       ...(scenario.active ? { scenario: scenario.active.id } : {}),
@@ -135,11 +142,22 @@ export function FreeTestosteroneCalc() {
 
   const result = useMemo<Result | null>(() => {
     if (!valid) return null;
-    return vermeulen(toNmolL(tt, tUnit), sh, albToGL(albRaw, aUnit));
+    const estimate = vermeulen(toNmolL(tt, tUnit), sh, albToGL(albRaw, aUnit));
+    return Object.values(estimate).every(n => Number.isFinite(n) && n > 0)
+      && estimate.freePct <= estimate.bioPct && estimate.bioPct <= 100 ? estimate : null;
   }, [valid, tt, tUnit, sh, albRaw, aUnit]);
+
+  const comparison = result && compareFreeT(result.freeNmolL, interval);
+  const totalNg = tUnit === "ng/dL" ? tt : Number((tt * NGDL_PER_NMOLL).toPrecision(14));
+  const cohort = totalNg < 264 ? "Below" : totalNg > 916 ? "Above" : "Within";
 
   function calculate() {
     if (!valid || !result) return;
+    if (research) {
+      setShown(true);
+      requestAnimationFrame(() => resultRef.current?.focus());
+      return;
+    }
     const dateStr = new Date().toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
@@ -167,6 +185,8 @@ export function FreeTestosteroneCalc() {
     requestAnimationFrame(() => resultRef.current?.focus());
   }
   function clear() {
+    setInterval(emptyInterval);
+    setStamp("");
     setTotalT("");
     setTUnit("ng/dL");
     setShbg("");
@@ -184,8 +204,33 @@ export function FreeTestosteroneCalc() {
         <strong style={{ color: "var(--sos-text-md)" }}>total testosterone</strong>,{" "}
         <strong style={{ color: "var(--sos-text-md)" }}>SHBG</strong>, and (optionally){" "}
         <strong style={{ color: "var(--sos-text-md)" }}>albumin</strong>. Everything runs in
-        your browser; nothing you enter is saved or sent.
+        your browser. Lab entries stay on this device.
       </p>
+
+      <div className="ft-mode sos-seg" role="group" aria-label="Calculator mode">
+        {[false, true].map(beta => (
+          <button key={String(beta)} type="button" aria-pressed={beta === research}
+            onClick={() => { if (research !== beta) { clear(); setResearch(beta); } }}>
+            {beta ? "Research · Beta" : "My labs"}
+          </button>
+        ))}
+      </div>
+      <p className="calculator-hint" style={{ marginBottom: 16 }}>Switching modes clears the form. Saved packet values stay on this device.</p>
+      {research && (
+        <section className="ft-panel">
+          <p className="sos-kicker">Lab rat · hypothetical only</p>
+          <p>You’re the researcher. The model is the lab rat. Change one input at a time and watch the estimates update. Nothing here goes into your packet.</p>
+          <p className="sos-note">Compare two fictional samples with identical SHBG and albumin. The higher example explores levels above the study interval. Neither is a treatment target.</p>
+          <div className="ft-examples">
+            {[531, 2000].map(value => (
+              <button type="button" key={value} className="sos-btn sos-btn--ghost" onClick={() => {
+                setTotalT(String(value)); setTUnit("ng/dL"); setShbg("30");
+                setAlbumin("4.3"); setAUnit("g/dL"); setShown(true);
+              }}>{value} ng/dL</button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <ScenarioBanner preset={scenario.active} onReset={clear} />
 
@@ -196,6 +241,8 @@ export function FreeTestosteroneCalc() {
       </div>
       <form
         className="sos-frame__body"
+        autoComplete="off"
+        onChange={() => setSaved(false)}
         onSubmit={(e) => {
           e.preventDefault();
           calculate();
@@ -224,7 +271,7 @@ export function FreeTestosteroneCalc() {
                   key={u}
                   type="button"
                   aria-pressed={tUnit === u}
-                  onClick={() => setTUnit(u)}
+                  onClick={() => { setTUnit(u); setSaved(false); }}
                 >
                   {u}
                 </button>
@@ -282,7 +329,7 @@ export function FreeTestosteroneCalc() {
                   key={u}
                   type="button"
                   aria-pressed={aUnit === u}
-                  onClick={() => setAUnit(u)}
+                  onClick={() => { setAUnit(u); setSaved(false); }}
                 >
                   {u}
                 </button>
@@ -291,20 +338,24 @@ export function FreeTestosteroneCalc() {
           </div>
         </div>
 
-        <p className="sos-note">
-          Calculating saves the lab values, estimates, and date in this
-          browser’s <a href="/prep-packet">Clinician Prep Packet</a>. You can clear
-          the saved values there. An example scenario is not saved unless you
-          press Calculate.
-        </p>
+        <FreeTInterval interval={interval} change={setInterval} />
+        {!research && (
+          <p className="sos-note">
+            Calculating saves the lab values, estimates, and date in this
+            browser’s <a href="/prep-packet">Clinician Prep Packet</a>. You can clear
+            the saved values there. An example scenario is only saved when you
+            press Calculate. Reference limits are never saved.
+          </p>
+        )}
         <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
           <button
             type="submit"
             className="sos-btn sos-btn--primary"
-            disabled={!valid}
+            disabled={!result}
           >
-            Calculate free T
+            {research ? "View model result" : "Calculate free T"}
           </button>
+          {valid && !result && <span role="alert">Cannot estimate these values. Check the numbers and units.</span>}
           {!valid && (
             <span className="sos-q-num">Enter total testosterone and SHBG</span>
           )}
@@ -312,7 +363,7 @@ export function FreeTestosteroneCalc() {
       </form>
       </div>
 
-      {shown && result && (
+      {(shown || research) && result && (
         <>
         <div
           ref={resultRef}
@@ -322,10 +373,10 @@ export function FreeTestosteroneCalc() {
           className="sos-readout"
         >
           <p className="sos-kicker" style={{ marginBottom: "18px" }}>
-            Your result
+            {research ? "Hypothetical result · Research beta" : "Your result"}
           </p>
 
-          <div className="calculator-totals">
+          <div className="calculator-totals ft-totals">
             <div>
               <p className="sos-q-num" style={{ marginBottom: "6px" }}>
                 Free testosterone
@@ -335,12 +386,11 @@ export function FreeTestosteroneCalc() {
                 <span className="sos-unit"> ng/dL</span>
               </p>
               <p className="sos-note" style={{ marginTop: "4px" }}>
-                {fmt(result.freeNmolL, 2)} nmol/L · {fmt(result.freePgml, 0)} pg/mL ·{" "}
+                {fmt(result.freeNmolL, 2)} nmol/L · {fmt(result.freePgml, 0)} pg/mL · {fmt(result.freeNmolL * 1000, 0)} pmol/L ·{" "}
                 <strong style={{ color: "var(--sos-copper)" }}>
                   {fmt(result.freePct, 1)}% of total
                 </strong>
               </p>
-              <div className="fraction-track" aria-hidden="true"><i style={{ width: Math.min(100, Math.max(0, result.freePct)) + "%" }} /></div>
             </div>
 
             <div>
@@ -354,22 +404,42 @@ export function FreeTestosteroneCalc() {
               <p className="sos-note" style={{ marginTop: "4px" }}>
                 {fmt(result.bioNmolL, 1)} nmol/L · {fmt(result.bioPct, 0)}% of total
               </p>
-              <div className="fraction-track" aria-hidden="true"><i style={{ width: Math.min(100, Math.max(0, result.bioPct)) + "%" }} /></div>
             </div>
           </div>
 
+          <div className="ft-comparison" data-status={comparison?.status}>
+            <p className="sos-kicker">Calculated free T</p>
+            {comparison ? (
+              <>
+                <strong>{comparison.text}</strong>
+                <div className="ft-scale" aria-hidden="true"><i style={{ left: comparison.position + "%" }} /></div>
+                <small>The shaded band shows the entered limits. The marker stops at the ends. Comparison uses the estimate before display rounding.</small>
+              </>
+            ) : <p>Unclassified. Add a matching free T interval above to compare.</p>}
+          </div>
           <p className="sos-prose fraction-context">
-            {freePctNote(result.freePct)}
+            {research || cohort !== "Within"
+              ? "The free percentage describes the share unbound. Two samples with the same percentage can have very different free concentrations."
+              : freePctNote(Number(fmt(result.freePct, 1)))}
           </p>
+          <p className="sos-note">
+            Higher SHBG generally lowers the free fraction. Albumin binds testosterone more loosely. This estimate uses {albumin ? "the entered albumin" : "assumed albumin of 4.3 g/dL"}.
+          </p>
+          <div className="ft-panel">
+            <p className="sos-kicker">Total T · population context</p>
+            <strong>{cohort} the study interval for total T</strong>
+            <p className="sos-note">The middle 95% of healthy, nonobese men aged 19–39 in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5460736/" rel="noreferrer" target="_blank">Travison et al.</a> had total T of 264–916 ng/dL. This describes that group only. It cannot define a personal target or establish safety.</p>
+            {(research || totalNg > 916) && <p className="sos-note">Replacement therapy and anabolic steroid use can produce values above this interval. Extreme values make this estimate less certain. The model cannot predict other steroids’ effects, anabolic response or safe doses. Review unexpected results, units and blood draw timing relative to treatment with your clinician before changing therapy.</p>}
+          </div>
 
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "22px" }}>
-            <Link href="/learn/read-your-labs" className="sos-btn sos-btn--primary">
+            <Link prefetch={false} href="/learn/read-your-labs" className="sos-btn sos-btn--primary">
               Read your labs →
             </Link>
-            <Link href="/learn/testosterone-therapy" className="sos-btn sos-btn--ghost">
+            <Link prefetch={false} href="/learn/testosterone-therapy" className="sos-btn sos-btn--ghost">
               Testosterone therapy
             </Link>
-            <Link href="/directory" className="sos-btn sos-btn--ghost">
+            <Link prefetch={false} href="/directory" className="sos-btn sos-btn--ghost">
               Find a provider
             </Link>
           </div>
@@ -397,7 +467,7 @@ export function FreeTestosteroneCalc() {
           </button>
         </div>
 
-        <div className="sos-clinician" style={{ marginTop: "30px" }}>
+        {!research && <div className="sos-clinician" style={{ marginTop: "30px" }}>
           <div
             style={{
               display: "flex",
@@ -467,6 +537,7 @@ export function FreeTestosteroneCalc() {
                   </table>
                 </div>
               </div>
+              {comparison && <p>Free T · {comparison.text} · user-supplied Vermeulen interval</p>}
               <p style={{ display: "flex", alignItems: "center", gap: "10px", margin: 0 }}>
                 <EvidenceBadge grade="established" />
                 <span>
@@ -476,7 +547,7 @@ export function FreeTestosteroneCalc() {
               </p>
             </ClinicianLetterhead>
           </div>
-        </div>
+        </div>}
         </>
       )}
     </div>
