@@ -99,3 +99,42 @@
   .calculator-totals:has(.fraction-track) { grid-template-columns: 1fr; }
   .calculator-totals:has(.fraction-track) > div + div { border-top: 1px solid var(--journal-rule); padding-top: 14px; }
 }
+
+.ft-panel, .ft-comparison {
+  min-width: 0;
+  border: 1px solid var(--border-instrument);
+  border-radius: var(--journal-radius);
+  padding: clamp(12px, 3vw, 22px);
+  background: var(--bg-panel);
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+.ft-panel > * + *, .ft-comparison > * + * { margin-top: 12px; }
+.ft-panel summary { cursor: pointer; font-weight: 600; }
+.ft-panel select.sos-field { background: var(--bg-panel-elevated); color: var(--ink-primary); min-height: 44px; }
+.ft-panel label { display: block; }
+.ft-panel input[type="checkbox"] { accent-color: var(--accent-cyan); }
+.ft-examples, .journal-calculator .ft-mode { display: flex; gap: 10px; flex-wrap: wrap; }
+section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
+.ft-comparison strong { color: var(--accent-cyan); }
+.ft-comparison:is([data-status="Below"], [data-status="Above"]) strong { color: var(--accent-amber); }
+.ft-scale {
+  position: relative;
+  height: 6px;
+  margin: 20px 8px 12px;
+  background: linear-gradient(to right, var(--border-instrument) 20%, var(--accent-teal) 20% 80%, var(--border-instrument) 80%);
+}
+.ft-scale i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  background: var(--ink-primary);
+  border: 2px solid var(--bg-canvas);
+  border-radius: 50%;
+}
+@media (max-width: 640px) {
+  .calculator-totals.ft-totals { grid-template-columns: 1fr; }
+  .ft-totals > div + div { border-top: 1px solid var(--journal-rule); padding-top: 14px; }
+}
