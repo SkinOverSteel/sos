@@ -7,7 +7,7 @@ test("footer keeps support, privacy, referral disclosure and one closing signatu
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
   await expect(footer.getByRole("link", { name: "Get support now" })).toHaveAttribute("href", "/support");
-  await expect(footer.getByRole("link", { name: "Journal" })).toHaveAttribute("href", "/learn");
+  await expect(footer.getByRole("link", { name: "Learn" })).toHaveAttribute("href", "/learn");
   await expect(footer.locator(".sos-foot__copy")).toHaveText(
     `© ${new Date().getUTCFullYear()} Skin Over Steel. Education only. Not medical advice. We sell nothing. Provider referral fees are disclosed at the link and never influence evidence grades or rankings.`,
   );
