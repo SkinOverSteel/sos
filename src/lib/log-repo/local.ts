@@ -76,11 +76,11 @@ export class LocalLogRepo implements LogRepository {
   }
 
   /** The stored JSON as-is, for "Save to Vault" (the server re-validates it). */
-  readRaw(): string | null {
+  readRaw(): string | null | undefined {
     try {
       return window.localStorage.getItem(LOG_STORAGE_KEY);
     } catch {
-      return null;
+      return undefined; // Inaccessible storage is distinct from confirmed absence.
     }
   }
 

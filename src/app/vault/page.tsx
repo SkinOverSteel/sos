@@ -1,3 +1,4 @@
+import { accountScope } from "@/lib/vault/session-control";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
@@ -8,6 +9,9 @@ import { MorseSOS } from "@/components/MorseSOS";
 import { INTERVENTIONS } from "@/lib/log";
 import { getDisplayPrices } from "@/lib/vault/stripe";
 import { getViewer } from "@/lib/vault/viewer";
+import { billingEnabled } from "@/lib/vault/flags";
+import { ReadOnlyBanner } from "@/components/vault/ReadOnlyBanner";
+import type { ProtocolSummary } from "@/lib/log-repo/types";
 import { CATEGORIES } from "@/lib/vault/protocol-model";
 import { createProtocol, startCheckout } from "./actions";
 
@@ -19,19 +23,25 @@ export default async function VaultHome({ searchParams }: { searchParams: Search
   const sp = await searchParams;
   const viewer = await getViewer();
   if (viewer && !viewer.handle) redirect("/vault/welcome");
-  if (viewer?.member && viewer.handle) return <Dashboard userId={viewer.id} welcome={sp.welcome === "1"} />;
+  if (viewer?.handle) {
+    // Members get the full dashboard; a lapsed member with records keeps a read-only one.
+    const rows = await new DbLogRepo(getDb(), viewer.id).list();
+    if (viewer.member || rows.length) {
+      return <Dashboard scope={accountScope(viewer.id)} rows={rows} readOnly={!viewer.member} welcome={sp.welcome === "1"} />;
+    }
+  }
   return (
     <Marketing
       signedIn={Boolean(viewer)}
       from={typeof sp.from === "string" && sp.from.startsWith("/vault") ? sp.from : undefined}
       deleted={sp.deleted === "1"}
       billingUnavailable={sp.billing === "unavailable"}
+      billingPending={sp.billing === "pending"}
     />
   );
 }
 
-async function Dashboard({ userId, welcome }: { userId: string; welcome: boolean }) {
-  const rows = await new DbLogRepo(getDb(), userId).list();
+function Dashboard({ scope, rows, readOnly, welcome }: { scope: string; rows: ProtocolSummary[]; readOnly: boolean; welcome: boolean }) {
 
   return (
     <div className="sos-vault__stack">
@@ -41,8 +51,10 @@ async function Dashboard({ userId, welcome }: { userId: string; welcome: boolean
         {welcome && <p className="sos-vault__ok">Membership active. Welcome in.</p>}
       </div>
 
+      {readOnly && <ReadOnlyBanner />}
+
       {/* Renders only when this browser holds a /log: one click moves it here. */}
-      <ImportFromBrowser compact />
+      {!readOnly && <ImportFromBrowser scope={scope} compact />}
 
       {rows.length ? (
         <ul className="sos-vault__list">
@@ -62,7 +74,7 @@ async function Dashboard({ userId, welcome }: { userId: string; welcome: boolean
         <p className="sos-note">No protocols yet. Start one below, or bring over the log from this browser.</p>
       )}
 
-      <div className="sos-vault__grid">
+      {!readOnly && <div className="sos-vault__grid">
         <form action={createProtocol} className="sos-card">
           <p className="sos-kicker">Start a protocol</p>
           <div className="sos-vault__field">
@@ -93,7 +105,7 @@ async function Dashboard({ userId, welcome }: { userId: string; welcome: boolean
           </p>
           <Link href="/vault/import" className="sos-btn sos-btn--ghost">Save browser log to Vault</Link>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }
@@ -103,13 +115,16 @@ async function Marketing({
   from,
   deleted,
   billingUnavailable,
+  billingPending,
 }: {
   signedIn: boolean;
   from?: string;
   deleted: boolean;
   billingUnavailable: boolean;
+  billingPending: boolean;
 }) {
-  const prices = await getDisplayPrices();
+  const billing = billingEnabled();
+  const prices = billing ? await getDisplayPrices() : [];
   const signInHref = `/vault/sign-in${from ? `?callbackUrl=${encodeURIComponent(from)}` : ""}`;
 
   return (
@@ -125,8 +140,10 @@ async function Marketing({
         <p className="sos-note" style={{ maxWidth: "60ch" }}>
           The Log, kept with a pseudonymous account instead of one browser. Track
           more than one protocol, pick up on any device, and hand your clinician
-          a one-page summary. Members fund the free library; nothing here is
-          sold to anyone else.
+          a one-page summary.{" "}
+          {billing
+            ? "Members fund the free library; nothing here is sold to anyone else."
+            : "Free while we build it: everyone who joins now is a founding member. Nothing here is sold to anyone else."}
         </p>
       </div>
 
@@ -170,7 +187,12 @@ async function Marketing({
       </section>
 
       <section>
-        <p className="sos-kicker">Pricing</p>
+        <p className="sos-kicker">{billing ? "Pricing" : "Cost"}</p>
+        {billingPending && (
+          <p className="sos-vault__ok" role="status">
+            Payment received. Stripe is still confirming it; refresh in a minute.
+          </p>
+        )}
         {billingUnavailable && <p className="sos-vault__error">Checkout isn&apos;t available right now. Nothing was charged.</p>}
         {prices.length ? (
           <div className="sos-vault__grid">
@@ -191,7 +213,11 @@ async function Marketing({
             ))}
           </div>
         ) : (
-          <p className="sos-note">Pricing will be posted here when membership opens.</p>
+          <p className="sos-note">
+            {billing
+              ? "Pricing will be posted here when membership opens."
+              : "None. Sign in with your email, pick a handle, and you're a founding member."}
+          </p>
         )}
         <div className="sos-vault__row" style={{ marginTop: "16px" }}>
           {!signedIn && <Link href={signInHref} className="sos-btn sos-btn--primary">Sign in or create an account</Link>}

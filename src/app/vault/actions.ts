@@ -10,8 +10,10 @@ import { entitlements, users } from "@/db/schema";
 import { DbLogRepo } from "@/lib/log-repo/db";
 import { importRawLog } from "@/lib/log-repo/import-log";
 import type { ImportResult } from "@/lib/log-repo/save-to-vault";
+import { accountScope, revokeAccess } from "@/lib/vault/session-control";
 import { deleteAccount } from "@/lib/vault/account";
 import { checkHandle } from "@/lib/vault/handle";
+import { allowSignIn, clientIp, pruneThrottle } from "@/lib/vault/throttle";
 import {
   LIMITS,
   clip,
@@ -23,7 +25,7 @@ import {
 } from "@/lib/vault/protocol-model";
 import { getStripe, priceId, type Interval } from "@/lib/vault/stripe";
 import { requireMember, requireViewer } from "@/lib/vault/viewer";
-import { vaultEnabled } from "@/lib/vault/flags";
+import { billingEnabled, vaultEnabled } from "@/lib/vault/flags";
 
 /**
  * Every Vault write. Each action re-checks the session and entitlement from
@@ -57,9 +59,23 @@ export async function requestSignIn(_: FormState, fd: FormData): Promise<FormSta
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter a valid email address." };
   const cb = str(fd, "callbackUrl");
   const redirectTo = cb.startsWith("/vault") || cb.startsWith("/api/discourse/") ? cb : "/vault";
+  // Throttle before any email goes out. Over the limit, answer exactly as if
+  // the link were sent, so the form can't be used to probe or flood an inbox.
+  const db = getDb();
+  if (!(await allowSignIn(db, process.env.AUTH_SECRET ?? "", email, clientIp(await headers())))) {
+    redirect("/vault/sign-in?sent=1");
+  }
+  if (Math.random() < 0.02) await pruneThrottle(db).catch(() => {});
   // signIn throws a redirect to the "check your email" page on success.
   await signIn("resend", { email, redirectTo });
   return { ok: true };
+}
+
+export async function signOutEverywhere(scope: string) {
+  const viewer = await requireViewer();
+  if (scope !== accountScope(viewer.id)) redirect("/vault/account");
+  await revokeAccess(getDb(), viewer.id);
+  await signOut({ redirectTo: "/vault/sign-in" });
 }
 
 export async function signOutAction() {
@@ -202,7 +218,9 @@ export async function reopenProtocol(id: string) {
 }
 
 export async function deleteProtocol(id: string) {
-  const repo = await memberRepo();
+  // Deleting your own record never needs a membership.
+  const v = await requireViewer();
+  const repo = new DbLogRepo(getDb(), v.id);
   await repo.remove(id);
   revalidatePath("/vault");
   redirect("/vault");
@@ -210,8 +228,12 @@ export async function deleteProtocol(id: string) {
 
 /* ---- Save to Vault: browser log → account ---- */
 
-export async function importLocalLog(json: string): Promise<ImportResult> {
-  const result = await importRawLog(await memberRepo(), json);
+export async function importLocalLog(scope: string, json: string): Promise<ImportResult> {
+  const viewer = await requireMember();
+  if (scope !== accountScope(viewer.id)) {
+    return { ok: false, error: "The signed-in account changed. Reload and check the account before saving." };
+  }
+  const result = await importRawLog(new DbLogRepo(getDb(), viewer.id), json);
   if (result.ok) revalidatePath("/vault");
   return result;
 }
@@ -226,6 +248,7 @@ async function origin(): Promise<string> {
 }
 
 export async function startCheckout(interval: Interval) {
+  if (!billingEnabled()) redirect("/vault");
   const v = await requireViewer();
   if (v.member) redirect("/vault");
   const price = priceId(interval);
@@ -253,7 +276,7 @@ export async function startCheckout(interval: Interval) {
     line_items: [{ price, quantity: 1 }],
     subscription_data: { metadata: { user_id: v.id } },
     allow_promotion_codes: true,
-    success_url: `${base}/vault?welcome=1`,
+    success_url: `${base}/vault/welcome/billing?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${base}/vault`,
   });
   if (!session.url) redirect("/vault?billing=unavailable");

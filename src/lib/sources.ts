@@ -2,7 +2,7 @@
 // section. The article page stays the one source of truth; this feeds the
 // MedicalWebPage `citation` JSON-LD (withReview in src/lib/jsonld.ts), and
 // e2e/citations.spec.ts guards against drift. Regenerate with
-// scripts/build-citations.mjs. product-forms has no sources section.
+// scripts/build-citations.mjs.
 
 export type Citation = { url: string; title: string };
 
@@ -629,6 +629,28 @@ export const SOURCES: Record<string, Citation[]> = {
     {
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK542217/",
       "title": "StatPearls: Alprostadil"
+    }
+  ],
+  "product-forms": [
+    {
+      "url": "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers",
+      "title": "FDA guidance on compounded drugs"
+    },
+    {
+      "url": "https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/besaferx-resources-consumers",
+      "title": "FDA pharmacy license lookup resources"
+    },
+    {
+      "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
+      "title": "FDA update on unapproved GLP-1 drugs and retatrutide"
+    },
+    {
+      "url": "https://www.mskcc.org/cancer-care/patient-education/penile-injection-therapy",
+      "title": "Memorial Sloan Kettering guidance on Trimix storage"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9",
+      "title": "Vyleesi prescribing information on DailyMed"
     }
   ],
   "proviron-underground": [

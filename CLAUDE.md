@@ -145,8 +145,12 @@ Postgres + Drizzle (`vault` schema, committed migrations in /drizzle,
 cascade deletes from users), Auth.js v5 email magic link via Resend,
 pseudonymous handles, The Log persisted per member, Save to Vault import,
 account page (handle, export, hard delete).
-Next: Phase 2: Stripe billing + gating live, clinician PDF; then a named
-clinician reviewer on every article.
+Phase 2 (built): the Vault launches FREE (`VAULT_BILLING_ENABLED` off);
+joiners get a permanent "founding" entitlement. Stripe is wired and tested
+but dormant. Lapsed members keep read-only access to their own records.
+Server-rendered clinician PDF. Magic-link throttle.
+Next: a named clinician reviewer on every article; turn billing on when the
+community earns it.
 
 ## Repo conventions
 
@@ -158,6 +162,9 @@ clinician reviewer on every article.
   session's user id and EVERY statement filters on it; keep it that way, and
   never accept a user id from the client. No dose/unit/frequency field may be
   added to either (hard line #1); a unit test checks the schema.
+- Access rule: WRITES require `requireMember()`; READING your own records
+  requires only `requireViewer()`. Never lock a member out of their own record
+  for a lapsed payment. Never downgrade a `founding` entitlement.
 - The Vault is flag-gated: with `VAULT_ENABLED` unset, no Vault route answers
   and public pages carry no Vault markup. New Vault UI must keep that true.
 - Tests: `npm test` (node:test suites + Vitest with PGlite, in-memory

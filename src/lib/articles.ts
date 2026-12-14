@@ -485,9 +485,9 @@ export const articles: Article[] = [
     slug: "product-forms",
     title: "What you're actually buying",
     deck:
-      "How to tell a licensed-pharmacy vial from a gray-market premix by the form the product arrives in.",
+      "What to check before using an injectable medication.",
     summary:
-      "Lyophilized vial, pre-mixed solution, or a ziplock of premix? How the form of an injectable peptide or ED medication reveals where it came from, and whether anyone licensed stood behind its quality.",
+      "How to check a pharmacy license, read an injectable medication label and recognize warning signs before using a vial.",
     grade: "established",
     section: "Quality & safety",
     published: "2026-07-20",

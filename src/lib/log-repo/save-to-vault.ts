@@ -1,5 +1,3 @@
-import type { Log } from "@/lib/log";
-
 /**
  * "Save to Vault": move this browser's log into the member's account.
  *
@@ -19,33 +17,29 @@ import type { Log } from "@/lib/log";
 export type ImportResult = { ok: true; protocolId: string; created: boolean } | { ok: false; error: string };
 export type SaveToVaultResult = ImportResult & { cleared: boolean };
 
-export type LocalSource = { readRaw(): string | null; clear(): void };
+export type LocalSource = { readRaw(): string | null | undefined; clear(): void };
 
 export async function saveLocalToVault(
   local: LocalSource,
   send: (raw: string) => Promise<ImportResult>,
 ): Promise<SaveToVaultResult> {
   const raw = local.readRaw();
+  if (raw === undefined) return { ok: false, error: "Browser storage is unavailable. Check your privacy settings.", cleared: false };
   if (!raw) return { ok: false, error: "No log found in this browser.", cleared: false };
 
   let result: ImportResult;
   try {
     result = await send(raw);
   } catch {
-    return { ok: false, error: "The save didn't go through. Your browser copy is untouched; try again.", cleared: false };
+    return { ok: false, error: "We could not confirm the save. Your browser copy is untouched. Check your Vault before retrying.", cleared: false };
   }
   if (!result.ok) return { ...result, cleared: false };
 
-  if (local.readRaw() !== raw) return { ...result, cleared: false };
-  local.clear();
-  return { ...result, cleared: true };
-}
-
-/**
- * Idempotency key for one browser log at one point in time. A retry of the
- * same log maps to the same key (the server returns the protocol it already
- * made); a log edited since then gets a new one.
- */
-export function importKeyFor(log: Pick<Log, "createdAt" | "updatedAt">): string {
-  return `local:${log.createdAt}:${log.updatedAt}`.slice(0, 200);
+  try {
+    if (local.readRaw() !== raw) return { ...result, cleared: false };
+    local.clear();
+    return { ...result, cleared: local.readRaw() === null };
+  } catch {
+    return { ...result, cleared: false };
+  }
 }

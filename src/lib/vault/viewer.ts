@@ -6,7 +6,8 @@ import { auth, type VaultSession } from "@/auth";
 import { getDb } from "@/db/client";
 import { entitlements, type Entitlement } from "@/db/schema";
 import { hasVaultAccess } from "./entitlement";
-import { vaultEnabled } from "./flags";
+import { billingEnabled, vaultEnabled } from "./flags";
+import { grantFounding } from "./founding";
 
 /**
  * The authoritative access checks. proxy.ts only does an optimistic cookie
@@ -24,7 +25,13 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   if (!vaultEnabled()) return null;
   const session = (await auth()) as VaultSession | null;
   if (!session?.user?.id) return null;
-  const [ent] = await getDb().select().from(entitlements).where(eq(entitlements.userId, session.user.id));
+  const db = getDb();
+  let [ent] = await db.select().from(entitlements).where(eq(entitlements.userId, session.user.id));
+  // Free Vault: a member with a handle becomes a founding member on first visit.
+  if (!billingEnabled() && session.user.handle && !hasVaultAccess(ent ?? null)) {
+    await grantFounding(db, session.user.id);
+    [ent] = await db.select().from(entitlements).where(eq(entitlements.userId, session.user.id));
+  }
   return {
     id: session.user.id,
     handle: session.user.handle,
@@ -42,7 +49,12 @@ export async function requireViewer(): Promise<Viewer & { handle: string }> {
   return v as Viewer & { handle: string };
 }
 
-/** Signed in, handle chosen, and an active Vault entitlement. Otherwise the marketing page. */
+/**
+ * Signed in, handle chosen, and an active Vault entitlement. Otherwise the
+ * marketing page. Required for every WRITE. Reading your own protocols needs
+ * only requireViewer: a lapsed member keeps read-only access to their record
+ * (DbLogRepo scopes every read to their user id).
+ */
 export async function requireMember(): Promise<Viewer & { handle: string }> {
   const v = await requireViewer();
   if (!v.member) redirect("/vault");

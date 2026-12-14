@@ -53,7 +53,7 @@ const ts = `// Per-article source citations, mirrored from each article's visibl
 // section. The article page stays the one source of truth; this feeds the
 // MedicalWebPage \`citation\` JSON-LD (withReview in src/lib/jsonld.ts), and
 // e2e/citations.spec.ts guards against drift. Regenerate with
-// scripts/build-citations.mjs. product-forms has no sources section.
+// scripts/build-citations.mjs.
 
 export type Citation = { url: string; title: string };
 

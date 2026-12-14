@@ -184,6 +184,18 @@ export const outcomes = vault.table(
   ],
 );
 
+/**
+ * Sign-in throttle: fixed-window counters for magic-link requests. `key` is an
+ * HMAC of "email:<address>" or "ip:<address>" under AUTH_SECRET, never the
+ * raw value, so the table holds no email or IP. Rows older than a day are
+ * pruned. Not owned by any member, so not part of account deletion.
+ */
+export const authThrottle = vault.table("auth_throttle", {
+  key: text("key").primaryKey(),
+  windowStart: timestamp("window_start", { withTimezone: true }).notNull().defaultNow(),
+  count: integer("count").notNull().default(0),
+});
+
 /** Stripe event ids already applied, so webhook retries are no-ops. Holds no member data. */
 export const stripeEvents = vault.table("stripe_events", {
   id: text("id").primaryKey(),

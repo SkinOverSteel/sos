@@ -1,5 +1,6 @@
 import "server-only";
-import { and, eq, sql } from "drizzle-orm";
+import { pruneExpiredAccess } from "./session-control";
+import { and, eq, gt, sql } from "drizzle-orm";
 import type { Adapter, AdapterSession, AdapterUser } from "next-auth/adapters";
 import type { Db } from "@/db/client";
 import { sessions, users, verificationTokens } from "@/db/schema";
@@ -69,14 +70,15 @@ export function vaultAdapter(db: () => Db): Adapter {
         .select({ session: sessions, user: users })
         .from(sessions)
         .innerJoin(users, eq(users.id, sessions.userId))
-        .where(eq(sessions.sessionToken, sessionToken));
+        .where(and(eq(sessions.sessionToken, sessionToken), gt(sessions.expires, sql`now()`)));
       return row ? { session: row.session as AdapterSession, user: toAdapterUser(row.user) } : null;
     },
     async updateSession(s) {
+      if (!s.expires) return null;
       const [row] = await db()
         .update(sessions)
-        .set(s)
-        .where(eq(sessions.sessionToken, s.sessionToken))
+        .set({ expires: s.expires })
+        .where(and(eq(sessions.sessionToken, s.sessionToken), gt(sessions.expires, sql`now()`)))
         .returning();
       return (row as AdapterSession) ?? null;
     },
@@ -84,6 +86,7 @@ export function vaultAdapter(db: () => Db): Adapter {
       await db().delete(sessions).where(eq(sessions.sessionToken, sessionToken));
     },
     async createVerificationToken(t) {
+      await pruneExpiredAccess(db());
       const [row] = await db().insert(verificationTokens).values(t).returning();
       return row;
     },
@@ -92,7 +95,7 @@ export function vaultAdapter(db: () => Db): Adapter {
         .delete(verificationTokens)
         .where(and(eq(verificationTokens.identifier, identifier), eq(verificationTokens.token, token)))
         .returning();
-      return row ?? null;
+      return row && row.expires.getTime() > Date.now() ? row : null;
     },
   };
 }

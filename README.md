@@ -76,7 +76,9 @@ All optional; the site builds and runs without any of them.
 | `AUTH_SECRET`                  | Auth.js (Vault sign-in)        | `npx auth secret`. Rotating it signs every member out.                |
 | `RESEND_API_KEY`               | Vault magic-link email         | Resend API key. Falls back to the older `AUTH_RESEND_KEY`.            |
 | `EMAIL_FROM`                   | Vault magic-link email         | Sender on a Resend-verified domain. Falls back to `VAULT_EMAIL_FROM`. |
-| `STRIPE_*`, `DISCOURSE_*`      | Vault billing / forum SSO      | Phase 2; already wired behind the flag. See `.env.example`.           |
+| `VAULT_BILLING_ENABLED`        | Vault billing                  | Exactly `true` turns on Stripe. Off: the Vault is free and joiners become founding members. |
+| `STRIPE_*`                     | Vault billing                  | Read only when billing is on. See "Turning billing on" below.        |
+| `DISCOURSE_*`                  | Forum SSO stub                 | Not wired to a forum yet.                                             |
 
 `NEXT_PUBLIC_*` values are inlined at build time, so changing them requires a
 redeploy. See the Near Me section below for the Blob setup flow.
@@ -125,6 +127,21 @@ as before.
   after the write succeeds and only if no other tab changed it meanwhile.
 - **Account** (`/vault/account`): change handle, sign out, export everything
   as JSON (`/vault/account/export`), hard delete confirmed by typing the handle.
+- **Access**: writing needs an active entitlement (`requireMember`); reading
+  your own records needs only a session (`requireViewer`), so a lapsed member
+  keeps read-only access, the clinician export and PDF, JSON export, and
+  delete. While billing is off, `getViewer` grants a permanent `founding`
+  entitlement (`lib/vault/founding.ts`); `hasVaultAccess` honours it forever.
+- **Clinician PDF**: `/vault/protocols/[id]/pdf`, rendered on the server with
+  `@react-pdf/renderer` (`lib/vault/clinician-pdf.tsx`). Same content and
+  grades as the HTML export. Standard PDF fonts only draw Windows-1252, so
+  other characters print as "?" and the page says so.
+- **Sign-in throttle**: 3 magic links per email per 15 min, 10 per IP per hour,
+  in `vault.auth_throttle` (HMAC keys only, no emails or IPs stored). Over the
+  limit looks identical to success. Vercel firewall rate rules can sit in front.
+- **Stripe** (when on): the webhook and the Checkout return page
+  (`/vault/welcome/billing`) both go through `lib/vault/stripe-sync.ts`, which
+  re-reads the live subscription and never downgrades a founding member.
 - **Tests**: `npm run test:unit` runs both repositories and the import flow
   against PGlite (in-memory Postgres) with the committed migrations applied,
   including a test that one member cannot read or change another's protocol.
@@ -145,10 +162,29 @@ as before.
    `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `AUTH_SECRET`, `RESEND_API_KEY`,
    `EMAIL_FROM`, then `VAULT_ENABLED=true`, and redeploy (`/log` and
    `/privacy` read the flag at build time).
-4. **Access before billing**: every Vault page past sign-in requires an
-   active entitlement, which Stripe grants (Phase 2). To let a tester in
-   before then, insert one by hand:
-   `INSERT INTO vault.entitlements (user_id, status) SELECT id, 'active' FROM vault.users WHERE handle = '<handle>';`
+4. That's it: with `VAULT_BILLING_ENABLED` unset the Vault is free, and each
+   member becomes a founding member on their first visit.
+
+### Turning billing on (later)
+
+Do it all in Stripe **test mode** first, on a Preview deployment.
+
+1. **Product and prices**: one product ("The Vault"), two recurring prices
+   (monthly, yearly). Copy the `price_…` ids into `STRIPE_PRICE_MONTHLY` and
+   `STRIPE_PRICE_ANNUAL`. The page reads amounts from Stripe; nothing to edit.
+2. **Customer portal** (Settings → Billing → Customer portal): allow cancel,
+   update payment method, switch between the two prices, invoice history.
+3. **Webhook endpoint**: `https://<host>/api/stripe/webhook`, API version
+   `2026-11-18.endive` (matches `STRIPE_API_VERSION`), events
+   `checkout.session.completed`, `customer.subscription.created`,
+   `customer.subscription.updated`, `customer.subscription.deleted`. Copy the
+   signing secret into `STRIPE_WEBHOOK_SECRET`.
+4. Set `STRIPE_SECRET_KEY`, then `VAULT_BILLING_ENABLED=true`, and redeploy.
+5. Locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook`
+   prints a test signing secret; `stripe trigger customer.subscription.updated`
+   exercises the path.
+6. Test card 4242 4242 4242 4242 → land on `/vault?welcome=1`; cancel in the
+   portal → the member keeps read-only access; founding members are unaffected.
 
 ## Repository structure
 

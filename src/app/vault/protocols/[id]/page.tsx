@@ -8,7 +8,8 @@ import { VaultTrend } from "@/components/vault/VaultTrend";
 import { INTERVENTIONS, OUTCOME_LABELS } from "@/lib/log";
 import { loadProtocol } from "@/lib/vault/load";
 import { CATEGORIES, RESULTS, isCategory } from "@/lib/vault/protocol-model";
-import { requireMember } from "@/lib/vault/viewer";
+import { requireViewer } from "@/lib/vault/viewer";
+import { ReadOnlyBanner } from "@/components/vault/ReadOnlyBanner";
 import {
   addCheckIn,
   deleteCheckIn,
@@ -39,8 +40,9 @@ function Section({ num, title, children }: { num: string; title: string; childre
 
 export default async function ProtocolPage({ params }: { params: Params }) {
   const { id } = await params;
-  const v = await requireMember();
+  const v = await requireViewer();
   const data = await loadProtocol(v.id, id);
+  const readOnly = !v.member;
   if (!data) notFound();
   const { protocol: p, baseline, checkIns, outcome } = data;
   const info = isCategory(p.interventionCategory) ? INTERVENTIONS[p.interventionCategory] : null;
@@ -58,6 +60,11 @@ export default async function ProtocolPage({ params }: { params: Params }) {
           Clinician export
         </Link>
       </div>
+
+      {readOnly && <ReadOnlyBanner />}
+
+      {/* A lapsed member reads; every write action re-checks membership server-side anyway. */}
+      <fieldset disabled={readOnly} className="sos-vault__fieldset">
 
       <Section num="1" title="Protocol">
         <form action={updateProtocol.bind(null, p.id)}>
@@ -222,6 +229,8 @@ export default async function ProtocolPage({ params }: { params: Params }) {
           </form>
         )}
       </Section>
+
+      </fieldset>
 
       <details className="sos-card sos-vault__danger">
         <summary className="sos-vault__meta" style={{ cursor: "pointer" }}>Delete this protocol</summary>

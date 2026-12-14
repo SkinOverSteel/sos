@@ -11,7 +11,7 @@ import type { LabEntry } from "@/db/schema";
 import { INTERVENTIONS, OUTCOME_LABELS, formatDate, type OutcomeResult } from "@/lib/log";
 import { loadProtocol } from "@/lib/vault/load";
 import { isCategory } from "@/lib/vault/protocol-model";
-import { requireMember } from "@/lib/vault/viewer";
+import { requireViewer } from "@/lib/vault/viewer";
 
 /**
  * Clinician export: one print-ready page on the appointment-sheet letterhead
@@ -73,7 +73,7 @@ function Labs({ labs }: { labs: LabEntry[] }) {
 
 export default async function ExportPage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const v = await requireMember();
+  const v = await requireViewer();
   const data = await loadProtocol(v.id, id);
   if (!data) notFound();
   const { protocol: p, baseline, checkIns, outcome } = data;
@@ -84,7 +84,10 @@ export default async function ExportPage({ params, searchParams }: { params: Par
     <div>
       <div className="sos-vault__export-bar">
         <Link href={`/vault/protocols/${p.id}`} className="sos-vault__meta">← Back to protocol</Link>
-        <PrintButton autoPrint={sp.print === "1"} />
+        <div className="sos-vault__row">
+          <a href={`/vault/protocols/${p.id}/pdf`} className="sos-btn sos-btn--ghost" download>Download PDF</a>
+          <PrintButton autoPrint={sp.print === "1"} />
+        </div>
       </div>
 
       <div className="sos-clinician-print">

@@ -1,3 +1,6 @@
+/** Tier for members who joined while the Vault was free. */
+export const FOUNDING = "founding";
+
 /**
  * Entitlement rules, kept pure so they can be unit-tested without Stripe.
  *
@@ -7,14 +10,20 @@
  * on day one). Everything else (canceled, unpaid, incomplete, none) is no
  * access. Their data is never deleted by a lapse; only account deletion does
  * that.
+ *
+ * Founding members (tier "founding": everyone who joined while the Vault was
+ * free) have access regardless of status, so turning billing on later never
+ * takes the Vault away from them.
  */
 export type EntitlementState = {
+  tier?: string;
   status: string;
   currentPeriodEnd: Date | null;
 };
 
 export function hasVaultAccess(e: EntitlementState | null | undefined, now: Date = new Date()): boolean {
   if (!e) return false;
+  if (e.tier === FOUNDING) return true;
   if (e.status === "active" || e.status === "trialing") return true;
   if (e.status === "past_due") {
     return Boolean(e.currentPeriodEnd && e.currentPeriodEnd.getTime() > now.getTime());

@@ -53,3 +53,11 @@ button.sos-btn--primary { border: none; }
   .sos-vault__bar, .sos-vault__export-bar { display: none !important; }
   .sos-vault { padding: 0; }
 }
+
+/* Protocol sections live in one fieldset so a lapsed member's view is read-only. */
+.sos-vault__fieldset { border: 0; margin-inline: 0; margin-bottom: 0; padding: 0; min-width: 0; }
+.sos-vault__fieldset > * + * { margin-top: var(--sos-space-5); }
+.sos-vault__fieldset:disabled .sos-btn { opacity: 0.55; cursor: not-allowed; }
+/* Read-only fields: dashed border and the panel background, text contrast unchanged. */
+.sos-vault__fieldset:disabled .sos-field { border-style: dashed; background: var(--sos-e1); cursor: default; }
+.sos-vault__readonly { border-left: 2px solid var(--sos-grade-anecdote); }
