@@ -51,3 +51,19 @@ test("11px grade labels clear WCAG AA on steel", async () => {
     assert.ok((luminance(color) + 0.05) / (luminance("#15181e") + 0.05) >= 4.5, grade);
   }
 });
+
+test("the copper O and wordmark use the same warm ink as share covers", async () => {
+  for (const path of ["src/app/icon.svg", "public/icon-maskable.svg", "public/wordmark.svg"]) {
+    const svg = await readFile(path, "utf8");
+    assert.ok(svg.includes(shareInk.skin), path);
+    assert.ok(!svg.includes(shareInk.signal), path);
+  }
+  const icon = await readFile("src/app/icon.svg", "utf8");
+  assert.match(icon, /prefers-color-scheme: light/);
+  const raster = await sharp(Buffer.from(icon), { density: 36 }).ensureAlpha().raw().toBuffer();
+  const pixel = (x, y) => raster.readUInt32BE((16 * y + x) * 4);
+  assert.equal(pixel(8, 4), 0xd98a52ff);
+  for (let y = 6; y < 10; y++) {
+    for (let x = 4; x < 12; x++) assert.equal(pixel(x, y), 0);
+  }
+});

@@ -12,7 +12,7 @@ export function WordmarkSvg({ className, style, height = 31 }: Props) {
       role="img"
       aria-label="Skin Over Steel"
       className={className}
-      style={{ height, width: "auto", display: "block", color: "var(--sos-text-hi, #edf0f3)", ...style }}
+      style={{ height, width: "auto", display: "block", color: "var(--sos-text-hi, #f5f1e8)", ...style }}
     >
       <title>Skin Over Steel</title>
       <Emblem width={69} />

@@ -9,7 +9,19 @@ import { shareInk } from "../src/assets/brand/share-palette";
 const dir = "public/brand";
 mkdirSync(dir, { recursive: true });
 const xml = "http://www.w3.org/2000/svg";
-writeFileSync("public/wordmark.svg", renderToStaticMarkup(<WordmarkSvg />) + "\n");
+const lockup = renderToStaticMarkup(<WordmarkSvg />) + "\n";
+writeFileSync("public/wordmark.svg", lockup);
+// Fixed inks also work in print and design tools without CSS variables.
+for (const [surface, ink, accent] of [
+  ["paper", "#261e19", "#91441d"],
+  ["dark", shareInk.title, shareInk.skin],
+]) {
+  const svg = lockup.replace(/var\(--sos-text-hi, [^)]+\)/g, ink)
+    .replace(/var\(--sos-copper, [^)]+\)/g, accent)
+    .replaceAll("currentColor", ink)
+    .replace('viewBox="0 0 300 31"', 'width="300" height="31" viewBox="0 0 300 31"');
+  writeFileSync(`${dir}/wordmark-${surface}.svg`, svg);
+}
 
 const icons = { learn: "understand", tools: "measure", "near-me": "care", log: "track", urgent: "urgent" } as const;
 for (const [name, stage] of Object.entries(icons)) {
