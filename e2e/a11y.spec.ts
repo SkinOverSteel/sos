@@ -31,6 +31,7 @@ const PAGES = [
   "/tools/appointment-sheet",
   "/tools/treatment-cost?scenario=ed-bundled-clinic",
   "/prep-packet",
+  "/learn/is-it-helping",
 ];
 
 type AxeResult = { violations: { id: string; impact: string; help: string; nodes: { target: string[]; failureSummary?: string }[] }[] };

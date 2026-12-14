@@ -378,6 +378,8 @@ export type LogSummary = {
   baselineDate?: string;
   baselineShim?: number | null;
   interventionName?: string;
+  started?: string;
+  observations?: Array<{ date?: string; firmness?: number; confidence?: number; sideEffects?: string }>;
   latestDate?: string;
   checkInCount: number;
   latestFirmness?: number;
@@ -410,7 +412,7 @@ export function compareLogScores(log: LogSummary | null) {
 const logScore = z.number().int().min(5).max(25).nullish();
 const summaryInput = z.object({
   baseline: z.object({ date: text.optional(), shim: logScore }).nullish(),
-  intervention: z.object({ name: text.optional() }).nullish(),
+  intervention: z.object({ name: text.optional(), started: text.optional() }).nullish(),
   checkins: z.array(z.object({
     date: text.optional(), notes: text.optional(), sideEffects: text.optional(),
     firmness: value, confidence: value,
@@ -426,10 +428,12 @@ export function summarizeLog(raw: unknown): LogSummary | null {
   const checkins = parsed.checkins ?? [];
   const sorted = [...checkins].sort((a, b) => String(a.date ?? "").localeCompare(String(b.date ?? "")));
   const latest = sorted[sorted.length - 1];
-  if (!parsed.baseline?.date && !parsed.intervention && checkins.length === 0) return null;
+  if (!parsed.baseline?.date && !parsed.intervention && !parsed.outcome && checkins.length === 0) return null;
   return {
     baselineDate: parsed.baseline?.date,
     baselineShim: parsed.baseline?.shim ?? null,
+    started: parsed.intervention?.started,
+    observations: sorted.map(({ date, firmness, confidence, sideEffects }) => ({ date, firmness, confidence, sideEffects })),
     interventionName: parsed.intervention?.name || undefined,
     latestDate: latest?.date,
     checkInCount: checkins.length,

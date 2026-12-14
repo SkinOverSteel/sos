@@ -7,6 +7,11 @@
 export type Citation = { url: string; title: string };
 
 export const SOURCES: Record<string, Citation[]> = {
+  "is-it-helping": [
+    { "url": "https://doi.org/10.1093/ije/dyh299", "title": "Barnett et al. on regression to the mean" },
+    { "url": "https://pubmed.ncbi.nlm.nih.gov/10637462/", "title": "Rosen et al. on the IIEF-5" },
+    { "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline", "title": "AUA Erectile Dysfunction Guideline" }
+  ],
   "apomorphine-troches": [
     {
       "url": "https://pubmed.ncbi.nlm.nih.gov/11741126/",

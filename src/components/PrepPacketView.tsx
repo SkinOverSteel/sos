@@ -2,6 +2,7 @@
 
 import { useId, useRef, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { VisitTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import {
   AppointmentNotes,
@@ -104,7 +105,7 @@ export function PrepPacketView() {
   function setLab(patch: Partial<LabSnapshot>) {
     updatePacket((prev) => ({
       ...prev,
-      labSnapshot: { ...prev.labSnapshot, date: prev.labSnapshot?.date ?? today(), ...patch },
+      labSnapshot: { ...prev.labSnapshot, date: today(), ...patch },
     }));
   }
 
@@ -366,6 +367,7 @@ export function PrepPacketView() {
           </figure>
         )}
       </section>
+      <VisitTimeline packet={packet} log={logSummary} />
       <dialog ref={dialog} className="visit-review no-print" aria-labelledby={uid + "-review"} onClose={() => setReview(null)}>
         <h2 className="sos-h2" id={uid + "-review"}>Review before sharing</h2>
         <p className="sos-note">Questions can contain personal details. {active?.format === "json"

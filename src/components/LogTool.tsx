@@ -2,6 +2,7 @@
 
 import { cloneElement, isValidElement, useId, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { LogTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { LogTrend, type TrendPoint } from "@/components/LogTrend";
@@ -792,6 +793,8 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           </>
         )}
       </Section>
+
+      <LogTimeline log={log} />
 
       {/* clinician export */}
       <div className="sos-clinician" style={{ marginTop: "30px" }}>

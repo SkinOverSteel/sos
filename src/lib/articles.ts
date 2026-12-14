@@ -638,4 +638,15 @@ export const articles: Article[] = [
     published: "2026-09-14",
     reviewed: "2026-09-14",
   },
+  {
+    slug: "is-it-helping",
+    title: "How to tell whether something is actually helping",
+    deck: "A better week is worth recording. Here’s what it can tell you and what to ask at follow-up.",
+    summary: "How to compare erectile function over time, separate weekly ratings from SHIM scores, and bring a clearer account of benefits and side effects to your clinician.",
+    grade: "established",
+    section: "The workup",
+    published: "2026-12-14",
+    reviewed: "2026-12-14",
+    reviewer: null,
+  },
 ];

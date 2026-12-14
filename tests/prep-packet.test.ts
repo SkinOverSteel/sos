@@ -150,3 +150,19 @@ test("plain text requires explicit permission for each copy of the latest note",
   assert.doesNotMatch(ordinary, /personal note/);
   assert.match(ordinary, /headache/);
 });
+
+test("timeline history does not expand the clipboard summary or carry check-in notes", () => {
+  const log = summarizeLog({
+    intervention: { name: "Example", started: "2026-10-01" },
+    checkins: [
+      { date: "2026-10-15", notes: "personal", sideEffects: "latest observation" },
+      { date: "2026-10-08", notes: "private", sideEffects: "earlier observation" },
+    ],
+  });
+  assert.equal(log?.started, "2026-10-01");
+  assert.deepEqual(log?.observations?.map(item => item.date), ["2026-10-08", "2026-10-15"]);
+  assert.doesNotMatch(JSON.stringify(log?.observations), /personal|private/);
+  const text = packetToPlainText(base(), log);
+  assert.match(text, /latest observation/);
+  assert.doesNotMatch(text, /earlier observation|personal|private/);
+});
