@@ -1,15 +1,8 @@
-import Image from "next/image";
-import { EditorialFrame } from "@/components/EditorialFrame";
+import { ArticleArt } from "@/components/EditorialFrame";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
-
-const plates: Record<string, [string, number]> = {
-  "training-for-erections": ["flow", 335],
-  "ed-workup": ["walls", 388],
-  "read-your-labs": ["blood", 287],
-};
 
 const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -39,7 +32,6 @@ export function ArticleMeta({
   const a = articles.find((x) => x.slug === slug);
   if (!a) return null;
 
-  const plate = plates[slug];
   const reviewLabel = a.reviewer
     ? `Medically reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
     : "Editorial review";
@@ -61,16 +53,7 @@ export function ArticleMeta({
           How we review &rarr;
         </Link>
       </p>
-      {plate ? (
-        <Image className="engraved-plate" src={`/editorial/${plate[0]}.webp`} width={1536} height={plate[1]} unoptimized alt="" />
-      ) : (
-        <EditorialFrame frame={
-          a.grade === "high-risk" ? "skin" :
-          a.section === "Treatment & pharmacology" ? "hands" :
-          a.section === "Why it matters" ? "profile" :
-          a.section === "Choosing care" ? "linen" : "neck"
-        } />
-      )}
+      <ArticleArt slug={slug} />
     </div>
   );
 }

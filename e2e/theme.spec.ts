@@ -70,3 +70,24 @@ test("headings outside the Journal use the same editorial face", async ({ page }
     await expect(heading).toHaveCSS("text-transform", "none");
   }
 });
+
+test("editorial artwork follows an article through search and related reading", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/learn");
+  await page.getByRole("searchbox", { name: "Find an article" }).fill("sleep");
+  const result = page.locator(".sos-lib__list li:first-child a").first();
+  await expect(result.locator("img")).toBeVisible();
+  const src = await result.locator("img").getAttribute("src");
+  await result.click();
+  const lead = page.locator(".journal-byline img");
+  await expect(lead).toHaveAttribute("src", src!);
+  await lead.evaluate((img: HTMLImageElement) => img.decode());
+  const next = page.getByRole("navigation", { name: "Related reading" }).getByRole("link").first();
+  await next.scrollIntoViewIfNeeded();
+  const image = next.locator("img");
+  await image.evaluate((img: HTMLImageElement) => img.decode());
+  const nextSrc = await image.getAttribute("src");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await next.click();
+  await expect(lead).toHaveAttribute("src", nextSrc!);
+});

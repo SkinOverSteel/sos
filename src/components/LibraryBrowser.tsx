@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
+import { ArticleArt } from "@/components/EditorialFrame";
 import Link from "next/link";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
 import { EvidenceMark } from "@/components/graphics/Signals";
@@ -205,9 +206,10 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
                 </span>
               </div>
               <ul className="sos-lib__list">
-                {list.map((a) => (
+                {list.map((a, index) => (
                   <li key={a.slug}>
                     <Link href={`/learn/${a.slug}`} className="sos-lib__item" prefetch={false}>
+                      {index === 0 && <ArticleArt slug={a.slug} />}
                       <div className="sos-lib__meta">
                         <EvidenceBadge grade={a.grade} />
                         <span className="sos-note">Reviewed {monthYear(a.reviewed)}</span>

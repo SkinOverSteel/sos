@@ -81,3 +81,45 @@
   .editorial-frame img[src*="profile"] { object-position: 50% 31%; }
   .reading-paper .engraved-plate { width: 100%; height: auto; margin: 24px auto; mix-blend-mode: multiply; }
 }
+
+@media screen {
+  .editorial-frame[data-frame="sleep"] img { object-position: 72% center; }
+  .editorial-frame[data-frame="rain"] img { object-position: 69% center; }
+  .editorial-frame[data-frame="running"] img { object-position: 32% center; }
+  .editorial-frame[data-frame="conversation"] img { object-position: 59% center; }
+  .reading-paper .journal-byline .editorial-frame { height: clamp(170px, 30vw, 295px); }
+  .reading-paper .sos-lib__list > li:first-child .sos-lib__item,
+  .reading-paper .reading-next {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 27%;
+    column-gap: clamp(16px,3vw,32px);
+    align-content: center;
+    border-radius: var(--journal-radius);
+  }
+  .reading-paper :is(.reading-next,.sos-lib__item) :is(.editorial-frame,.engraved-plate) {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+    height: auto;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+  }
+  .reading-paper .reading-next > :is(.editorial-frame,.engraved-plate) { grid-row: 1 / span 2; }
+  .reading-paper .reading-next > div:not(.editorial-frame) { align-self: end; }
+  .reading-paper :is(.reading-next,.sos-lib__item) .engraved-plate { object-fit: contain; aspect-ratio: auto; }
+  .reading-paper .reading-next h3.sos-h2, .reading-paper .sos-lib__title {
+    font: 520 clamp(21px,2vw,26px)/1.14 var(--sos-serif);
+    letter-spacing: -.02em;
+  }
+  @media (max-width: 620px) {
+    .reading-paper .sos-lib__list > li:first-child .sos-lib__item,
+    .reading-paper .reading-next { display: block; }
+    .reading-paper :is(.reading-next,.sos-lib__item) :is(.editorial-frame,.engraved-plate) {
+      aspect-ratio: 3/1;
+      margin-bottom: 16px;
+    }
+  }
+}
+@media print { .engraved-plate { display: none; } }

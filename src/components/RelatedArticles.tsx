@@ -1,3 +1,4 @@
+import { ArticleArt } from "@/components/EditorialFrame";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -39,9 +40,10 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
           <Link
             key={a.slug}
             href={`/learn/${a.slug}`}
-            className="sos-card"
-            style={{ display: "block", textDecoration: "none" }}
+            className="sos-card reading-next"
+            style={{ textDecoration: "none" }}
           >
+            <ArticleArt slug={a.slug} />
             <div
               style={{
                 display: "flex",
@@ -56,9 +58,9 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
             </div>
             <h3
               className="sos-h2"
-              style={{ fontSize: "16px", textTransform: "none", margin: 0 }}
+              style={{ textTransform: "none", margin: 0 }}
             >
-              {a.title} &rarr;
+              {a.title}&nbsp;&rarr;
             </h3>
           </Link>
         ))}
