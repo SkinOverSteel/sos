@@ -49,6 +49,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // @react-pdf/renderer (Vault clinician PDF) loads fonts and yoga at runtime;
+  // keep it out of the server bundle and require it from node_modules.
+  serverExternalPackages: ["@react-pdf/renderer"],
   poweredByHeader: false,
   turbopack: {
     // Pin the workspace root to this project so Next doesn't pick up the

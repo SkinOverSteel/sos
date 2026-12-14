@@ -1,26 +1,25 @@
 import type Stripe from "stripe";
 import { getDb } from "@/db/client";
-import { stripeEvents } from "@/db/schema";
-import { applySubscription, getStripe } from "@/lib/vault/stripe";
+import { billingEnabled } from "@/lib/vault/flags";
+import { getStripe } from "@/lib/vault/stripe";
+import { handleStripeEvent, type StripeLike } from "@/lib/vault/stripe-sync";
 
 /**
- * Stripe → entitlements. Verifies the signature against the raw body, records
- * the event id and applies it in one transaction (a failure rolls both back
- * and Stripe retries; a duplicate delivery is a no-op).
+ * Stripe → entitlements. Verifies the signature against the raw body, then
+ * hands the event to handleStripeEvent (lib/vault/stripe-sync.ts): re-read the
+ * live subscription, record the event id and apply it in one transaction, so
+ * a failure rolls both back and Stripe retries, and a redelivery is a no-op.
  *
  * Handled: checkout.session.completed, customer.subscription.created /
  * updated / deleted. Payment failures arrive as subscription.updated with
  * status past_due, so no invoice handler is needed.
+ *
+ * 404 unless VAULT_BILLING_ENABLED (and VAULT_ENABLED, via proxy.ts).
  */
 export const dynamic = "force-dynamic";
 
-const SUBSCRIPTION_EVENTS = new Set([
-  "customer.subscription.created",
-  "customer.subscription.updated",
-  "customer.subscription.deleted",
-]);
-
 export async function POST(request: Request) {
+  if (!billingEnabled()) return Response.json({ error: "Not found." }, { status: 404 });
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   const sig = request.headers.get("stripe-signature");
   if (!secret || !sig) return Response.json({ error: "Not configured." }, { status: 400 });
@@ -33,25 +32,6 @@ export async function POST(request: Request) {
     return Response.json({ error: "Bad signature." }, { status: 400 });
   }
 
-  let subscriptionId: string | null = null;
-  if (event.type === "checkout.session.completed") {
-    const s = event.data.object as Stripe.Checkout.Session;
-    if (s.mode === "subscription" && s.subscription) {
-      subscriptionId = typeof s.subscription === "string" ? s.subscription : s.subscription.id;
-    }
-  } else if (SUBSCRIPTION_EVENTS.has(event.type)) {
-    subscriptionId = (event.data.object as Stripe.Subscription).id;
-  }
-  if (!subscriptionId) return Response.json({ received: true, ignored: event.type });
-
-  // Re-read the live subscription: never trust payload order.
-  const sub = await stripe.subscriptions.retrieve(subscriptionId);
-
-  await getDb().transaction(async (tx) => {
-    const fresh = await tx.insert(stripeEvents).values({ id: event.id }).onConflictDoNothing().returning();
-    if (!fresh.length) return;
-    await applySubscription(tx, sub);
-  });
-
-  return Response.json({ received: true });
+  const result = await handleStripeEvent(getDb(), stripe as unknown as StripeLike, event);
+  return Response.json({ received: true, ...result });
 }
