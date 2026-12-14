@@ -34,37 +34,29 @@ cost-effective web application. Live at skinoversteel.com.
 
 ## Evidence grading system (brand component, render as outline badges)
 
-- ESTABLISHED  #5FA983 (dark) / #37704F (light) — guideline-level evidence
-- EMERGING     #CFA145 (dark) / #83600F (light) — early/mixed research
-- ANECDOTE     #8B95A0 (dark) / #5C6873 (light) — member n=1, fenced off
-- HIGH RISK    red-family, same outline style — practices where evidence
-  points to injury. Implemented: EvidenceBadge grade "high-risk" →
-  --sos-emergency token, defined + rendered live on /methodology.
-Badges are outline-only on dark (instrumentation, not mood). Never fill.
+| Grade | Shape | Field | Light |
+| --- | --- | --- | --- |
+| Established | Check | #5FB58A | #37704F |
+| Emerging | Bars | #D9A84E | #83600F |
+| Anecdote | Dot | #949FAB | #5C6873 |
+| High risk | Triangle | #FF4A3D | #9E3220 |
 
-## Brand system (see /brand/*.html — v4 field is canonical for the app)
+Use EvidenceBadge for an outlined label with a distinct shape. Established
+indicates guideline-level evidence, Emerging covers early or mixed research,
+Anecdote marks individual reports, and High risk flags evidence of injury.
 
-Concept: "skin over steel" — warm/organic always layered OVER rigid/engineered.
-SOS = Morse distress signal, claimed deliberately: "The signal, answered."
-Signature device: Morse SOS pattern (··· ––– ···) as divider/loading state.
+## Brand system
 
-Fonts (all Google Fonts, free):
-- Display/headings: Archivo variable — weight 700–850. On the warm
-  theme the display relaxes to sentence case at natural width (the human,
-  welcoming voice); the dark theme keeps the condensed uppercase instrument cut.
-- Body: Source Serif 4 — the warm human voice; italic + accent = vulnerable copy.
-- Utility/data: IBM Plex Mono — logs, metadata, badges, UI instrument voice.
+Human Signal is the live field theme. See docs/design/field-theme.md and
+brand/tokens.css. Earlier HTML guides in brand/ document previous directions.
 
-Field palette (CANONICAL — the app's live theme, `[data-theme="field"]`;
-spec: docs/design/field-theme.md, components: /brand/field.css):
-- E0 #090A0C obsidian · E1 #0E1014 gunmetal · E2 #15181E steel · E3 #1C2028 well
-- rules #2C323C / #1E222A · control border #66707E · text #ECEEF1 / #B9C1CB / #8E98A4
-- Signal cyan #5CC8E0 fills the accent role (`--sos-copper`) for links/active
-  data. Copper #D98A52 survives as `--sos-skin`, the only warm voice (Morse,
-  vulnerable italics). Grades: established #5FB58A, emerging #D9A84E, anecdote
-  #949FAB. Emergency crimson #FF4A3D (small text #FF6B5E): safety only.
-- Display is condensed uppercase; depth from 1px rules, not shadow; radii 2–6px.
-- Print: field pages render ink-on-white; the clinician letterhead stays light.
+- Newsreader for editorial headings and long-form reading, IBM Plex Sans
+  for UI and summaries, system monospace for labels and instrument data.
+- Use copper (#E7A37A, --sos-skin) for human emphasis, static Morse
+  (··· ––– ···) and the decorative wave. Signal cyan (#5CC8E0,
+  --sos-signal) identifies actions, active states and data.
+- Keep clinician letterheads light and print pages on white.
+
 Warm palette (alternate, `[data-theme="warm"]`):
 - E0 #FAF5EE cream page · E1 #F4ECE1 panel · E2 #FFFFFF card · E3 #EFE4D5 raised
 - lines #E4D7C6 / #EFE6D9 · ink #2A2320 / #4C433B / #6B5F53
@@ -162,10 +154,8 @@ community earns it.
 
 ## Repo conventions
 
-- Design tokens live in /brand/tokens.css — single source of truth; both HTML
-  brand guides in /brand/ are reference renderings of the same tokens.
-  The Next app imports these tokens; new UI derives colors/type from tokens,
-  never hardcoded hex.
+- The Next app imports /brand/tokens.css. Use its tokens for new UI
+  colors and typography. Keep the server-side share palette in sync.
 - The Log has ONE storage contract, `LogRepository` (src/lib/log-repo/types.ts):
   `LocalLogRepo` (localStorage `sos.log.v1`, the free /log; never change its
   format) and `DbLogRepo` (Postgres). `DbLogRepo` is constructed with the

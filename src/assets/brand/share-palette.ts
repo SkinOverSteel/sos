@@ -1,15 +1,16 @@
 /** ImageResponse needs literal equivalents of the clinical CSS tokens. */
 export const shareInk = {
-  ground: "#070D14",
-  panel: "#0D1722",
-  rule: "#254656",
-  signal: "#22D3EE",
-  title: "#EAF4FC",
-  muted: "#A6BDD1",
+  ground: "#161616",
+  panel: "#15181e",
+  rule: "#383532",
+  skin: "#e7a37a",
+  signal: "#5cc8e0",
+  title: "#f2e9de",
+  muted: "#c9bfba",
   grades: {
-    established: "#14B8A6",
-    emerging: "#F59E0B",
-    anecdote: "#BDADFA",
-    "high-risk": "#F97316",
+    established: "#5fb58a",
+    emerging: "#d9a84e",
+    anecdote: "#949fab",
+    "high-risk": "#ff4a3d",
   },
 } as const;

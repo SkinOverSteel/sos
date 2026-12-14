@@ -10,14 +10,15 @@ type WordmarkProps = {
 };
 
 /** Angular cutouts form the SOS monogram. The text supplies its accessible name. */
-export function Emblem({ color = "currentColor", width = 60 } = {}) {
+export function Emblem({ color = "currentColor", width = 60, accent = "var(--sos-copper, #5cc8e0)" } = {}) {
   const letter = "M5 1H21L17 6H6V10H17L21 14V22L17 26H0L4 21H15V17H4L0 13V6Z";
   return (
-    <svg className="sos-emblem" width={width} height={Math.round(width * 27 / 69)} viewBox="0 0 69 27" fill={color} aria-hidden="true">
+    <svg className="sos-emblem" width={width} height={Math.round(width * 31 / 69)} viewBox="0 0 69 31" fill={color} aria-hidden="true">
       <path d={letter} />
       <path fillRule="evenodd" d="M28 1H41L45 5V21L40 26H27L23 22V6ZM31 6L29 8V21H37L39 19V6Z" />
       <path d={letter} transform="translate(47)" />
-      <path fill="#077caa" d="M0 13L6 10L15 17H4ZM47 13L53 10L62 17H51ZM23 22L29 21H37L27 26Z"/>
+      <path fill={accent} d="M0 13L6 10L15 17H4ZM47 13L53 10L62 17H51ZM23 22L29 21H37L27 26Z"/>
+      <path fill={accent} opacity=".4" d="M0 30h2v1H0zm4 0h2v1H4zm4 0h2v1H8zm12 0h6v1h-6zm11 0h6v1h-6zm11 0h6v1h-6zm16 0h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2z" />
     </svg>
   );
 }

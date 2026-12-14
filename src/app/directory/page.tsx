@@ -31,7 +31,7 @@ export default function DirectoryPage() {
   return (
     <div className="sos-container">
       <JsonLd data={directoryHubJsonLd()} />
-      <StepHeader as="h1" step="care" title="Find a provider" className="sos-page-head" more={{ href: "/near-me", label: "Who treats this near you →" }}>
+      <StepHeader as="h1" step="care" title={<>Find a <em>provider</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Who treats this near you →" }}>
         Licensed labs, telemedicine, and compounding pharmacies, ranked only on
         published trust criteria. Never on who pays.
       </StepHeader>

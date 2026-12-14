@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 /**
  * The workflow header: a mono step kicker ("01 · Understand") over a large
- * condensed display title, with an optional lede and a right-hand link. The
+ * editorial title, with an optional lede and a right-hand link. The
  * homepage uses it for each section; the hub pages use it as their H1 so a
  * reader arriving from search gets the same orientation the front door gives.
  *
@@ -26,7 +26,7 @@ export function StepHeader({
 }: {
   id?: string;
   step: StepKey;
-  title: string;
+  title: ReactNode;
   /** Heading level: the hub pages pass "h1". */
   as?: "h1" | "h2";
   /** Lede paragraph under the title. */

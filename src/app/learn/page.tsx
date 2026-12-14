@@ -22,7 +22,7 @@ export default function LearnHub() {
   return (
     <div className="sos-container journal-index">
       <JsonLd data={learnHubJsonLd()} />
-      <StepHeader as="h1" step="understand" title="The library, graded" className="sos-page-head">
+      <StepHeader as="h1" step="understand" title={<>The library, <em>graded</em></>} className="sos-page-head">
         Erectile function, testosterone, and treatment, in plain language.
         An evidence label summarizes each article’s main takeaway. All of it is written to get you to a clinician, never around
         one.

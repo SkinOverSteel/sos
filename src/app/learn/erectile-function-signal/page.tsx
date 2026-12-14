@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
-import Image from "next/image";
+import { MaterialSection } from "@/components/graphics/MaterialSection";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
@@ -32,17 +32,18 @@ const jsonLd = {
 
 export default function SignalPage() {
   return (
-    <article className="sos-container">
+    <article className="sos-container signal-article">
       <JsonLd data={withReview(jsonLd, "erectile-function-signal")} />
-      <Breadcrumbs slug="erectile-function-signal" />
-      <header className="vessel-opening">
-        <p className="sos-kicker"><b>Why it matters</b></p>
-        <h1 className="sos-h1">Erectile function is a signal</h1>
-        <Image src="/editorial/vessel-engraving.svg" alt="" width={340} height={238} unoptimized />
+      <header className="signal-opening">
+        <div className="signal-opening__title">
+          <Breadcrumbs slug="erectile-function-signal" />
+          <p className="sos-kicker"><b>Why it matters</b></p>
+          <h1 className="sos-h1">Erectile function <br />is a <em>signal</em></h1>
+        </div>
+        <MaterialSection />
+        <ArticleMeta slug="erectile-function-signal" />
+        <MorseSOS />
       </header>
-      <ArticleMeta slug="erectile-function-signal" />
-
-      <MorseSOS style={{ margin: "34px 0" }} />
 
       <p className="sos-prose" style={{ marginBottom: "40px" }}>
         An erection is a vascular event. It depends on healthy blood vessels and

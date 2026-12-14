@@ -1,8 +1,7 @@
 /* Skin Over Steel — design tokens
    Single source of truth; the brand guides in /brand/ render these values.
-   WARM is the canonical app theme (set on <html data-theme="warm"> in the app;
-   see brand-guide-v3-warm.html). The dark and light scales are retained as
-   alternates — light still backs the clinician print export. */
+   Human Signal uses data-theme="field" with the screen palette below.
+   Clinician letterheads use the light scale. */
 
 :root {
   /* type */
@@ -58,6 +57,7 @@
   --sos-grade-established: #5FA983;
   --sos-grade-emerging: #CFA145;
   --sos-grade-anecdote: #8B95A0;
+  --sos-grade-high-risk: var(--sos-emergency-hot);
 
   /* ---- steel: the engineered material the warm skin rests on ----
      "Skin over steel" made literal. A fixed graphite substrate, identical in
@@ -136,6 +136,7 @@
   --sos-grade-established: #37704F;  /* deepened: 4.79:1 on letterhead #E6E9EB */
   --sos-grade-emerging: #83600F;     /* deepened: 4.72:1 on letterhead #E6E9EB */
   --sos-grade-anecdote: #5C6873;
+  --sos-grade-high-risk: var(--sos-emergency-hot);
   --sos-emergency: #B23A22;   /* semantic: medical emergency / HIGH RISK (light) */
   --sos-emergency-glow: rgba(178, 58, 34, 0.10);
   --sos-emergency-hot: #9E3220;  /* light: darker, same role */
@@ -182,6 +183,7 @@
   --sos-grade-established: #37704F;  /* 4.99:1 on E1 */
   --sos-grade-emerging: #83600F;     /* 4.91:1 on E1 */
   --sos-grade-anecdote: #5C6873;
+  --sos-grade-high-risk: var(--sos-emergency-hot);
   --sos-emergency: #B81E12;   /* true-crimson, kept distinct from the accent; 6.0:1 on E0 */
   --sos-emergency-glow: rgba(184, 30, 18, 0.10);
   --sos-emergency-hot: #981A0F;  /* small emergency text on cards */
@@ -242,7 +244,8 @@
   --sos-text-hi: #ECEEF1;
   --sos-text-md: #B9C1CB;
   --sos-text-lo: #8E98A4;
-  --sos-copper: #5CC8E0;      /* role: accent → SIGNAL cyan */
+  --sos-brand-signal: #5CC8E0;
+  --sos-copper: var(--sos-brand-signal);
   --sos-copper-hot: #8ADCEE;
   --sos-copper-deep: #1F6F82;
   --sos-copper-glow: rgba(92, 200, 224, 0.10);
@@ -252,6 +255,7 @@
   --sos-grade-emerging: #D9A84E;
   --sos-grade-anecdote: #949FAB;
   --sos-emergency: #FF4A3D;
+  --sos-grade-high-risk: #FF4A3D;
   --sos-emergency-glow: rgba(255, 74, 61, 0.10);
   --sos-emergency-hot: #FF6B5E;
 
@@ -332,17 +336,17 @@
   --journal-section-gap: clamp(40px, 6vw, 72px);
 }
 
-/* Clinical instrument palette. Paper colors remain available for print. */
+/* Human Signal. Copper for editorial details, cyan for interaction and data. Paper colors remain available for print. */
 @media screen {
   :root[data-theme="field"] {
-    --bg-canvas: #070D14;
-    --bg-panel: #0D1722;
-    --bg-panel-elevated: #122030;
-    --border-instrument: rgba(110, 231, 249, 0.22);
-    --border-subtle: rgba(148, 175, 200, 0.16);
-    --ink-primary: #EAF4FC;
-    --ink-secondary: #8FA6BC;
-    --accent-cyan: #22D3EE;
+    --bg-canvas: #161616;
+    --bg-panel: #201f1e;
+    --bg-panel-elevated: #2a2826;
+    --border-instrument: #49433e;
+    --border-subtle: #383532;
+    --ink-primary: #f2e9de;
+    --ink-secondary: #b4aba2;
+    --accent-cyan: var(--sos-brand-signal);
     --accent-teal: #14B8A6;
     --accent-amber: #F59E0B;
     --accent-coral: #F97316;
@@ -352,21 +356,21 @@
     --journal-steel: var(--bg-panel-elevated);
     --journal-ink: var(--ink-primary);
     --journal-bone: var(--ink-primary);
-    --journal-body: #b3c6d8;
+    --journal-body: #d1c9c1;
     --journal-body-dark: var(--journal-body);
     --journal-muted: var(--ink-secondary);
     --journal-muted-dark: var(--ink-secondary);
     --journal-accent: var(--accent-cyan);
     --journal-accent-dark: var(--accent-cyan);
-    --journal-control: #55738a;
-    --journal-control-dark: #66869e;
+    --journal-control: #857a71;
+    --journal-control-dark: #94877d;
     --journal-rule: var(--border-subtle);
     --journal-rule-dark: var(--border-instrument);
-    --journal-radius: 9px;
+    --journal-radius: 3px;
     --sos-e0: var(--bg-canvas);
     --sos-e1: var(--bg-panel);
     --sos-e2: var(--bg-panel-elevated);
-    --sos-e3: #182b3e;
+    --sos-e3: #35312c;
     --sos-line: var(--border-instrument);
     --sos-line-soft: var(--border-subtle);
     --sos-line-control: var(--journal-control);
@@ -374,8 +378,7 @@
     --sos-text-md: var(--journal-body);
     --sos-text-lo: var(--ink-secondary);
     --sos-signal: var(--accent-cyan);
-    --sos-copper: var(--accent-cyan);
-    --sos-skin: var(--accent-cyan);
+    --sos-skin: #e7a37a;
     --sos-grain: 0;
     --sos-mono: ui-monospace, "Liberation Mono", monospace;
   }

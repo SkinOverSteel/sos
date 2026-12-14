@@ -16,3 +16,56 @@ test("the canonical field theme declares a dark color-scheme", async ({ page }) 
   expect(theme).toBe("field");
   expect(colorScheme).toBe("dark");
 });
+
+test("Human Signal keeps editorial copper separate from functional cyan", async ({ page }) => {
+  const copper = "rgb(231, 163, 122)";
+  const cyan = "rgb(92, 200, 224)";
+  await page.goto("/");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(22, 22, 22)");
+  await expect(page.locator("h1 em")).toHaveCSS("color", copper);
+  await expect(page.locator(".material-section")).toHaveCSS("stroke", copper);
+  await expect(page.locator(".sos-home__hero .sos-btn--primary")).toHaveCSS("background-color", cyan);
+  await page.goto("/learn/erectile-function-signal");
+  await expect(page.locator(".signal-opening em")).toHaveCSS("color", copper);
+  await expect(page.locator(".signal-article > .sos-prose").first()).toHaveCSS("font-family", /newsreader/i);
+  await expect(page.locator(".journal-byline__dates a")).toHaveCSS("color", cyan);
+  await expect(page.locator(".article-review-band .evidence-badge")).toHaveCSS("color", "rgb(95, 181, 138)");
+});
+
+test("lab and cost guides keep one reading column and share their own card", async ({ page, request }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  const examples = [
+    ["normal-total-t-low-free-t", "high-shbg-low-free-t"],
+    ["core-lab-panel-context", "core-lab-panel"],
+    ["ed-medication-pricing", "ed-cash-vs-subscription"],
+  ];
+  for (const [slug, example] of examples) {
+    const path = `/guides/labs-and-cost/${slug}`;
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await expect(page.locator("article h1")).toHaveCSS("font-family", /newsreader/i);
+    await expect(page.locator("article .evidence-badge")).toBeVisible();
+    const launch = page.locator(".lab-guide__example a");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const url = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const image = new URL(url!);
+    expect(image.pathname).toBe(`${path}/opengraph-image`);
+    const response = await request.get(image.pathname + image.search);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/png");
+    await launch.click();
+    await expect(page.locator(".sos-scenario")).toContainText("Hypothetical");
+    expect(new URL(page.url()).searchParams.get("scenario")).toBe(example);
+  }
+});
+
+test("headings outside the Journal use the same editorial face", async ({ page }) => {
+  for (const path of ["/about", "/map", "/missing-signal-test"]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(path === "/missing-signal-test" ? 404 : 200);
+    const heading = page.getByRole("main").getByRole("heading", { level: 1 }).first();
+    await expect(heading).toHaveCSS("font-family", /newsreader/i);
+    await expect(heading).toHaveCSS("text-transform", "none");
+  }
+});

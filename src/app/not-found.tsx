@@ -23,19 +23,8 @@ export default function NotFound() {
         404 · <b>signal lost</b>
       </p>
 
-      <h1
-        style={{
-          fontFamily: "var(--sos-sans)",
-          fontWeight: 850,
-          fontStretch: "80%",
-          fontSize: "clamp(40px, 7vw, 68px)",
-          lineHeight: 1,
-          letterSpacing: "-0.01em",
-          textTransform: "uppercase",
-          color: "var(--sos-text-hi)",
-        }}
-      >
-        No signal here
+      <h1 className="sos-h1" style={{ fontSize: "clamp(40px, 7vw, 68px)" }}>
+        No <em>signal</em> here
       </h1>
 
       <p

@@ -1,5 +1,5 @@
 /* Skin Over Steel — FIELD theme component layer.
-   Everything is scoped to [data-theme="field"], so warm (canonical) and the
+   Everything is scoped to [data-theme="field"], so the warm alternate and the
    clinician print path (data-theme="light") are untouched. Colors come only
    from tokens.css. Principles: 1px rules over shadow, mono + tabular-nums for
    every number, outline-only grades, crimson only for safety. */

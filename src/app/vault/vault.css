@@ -13,7 +13,7 @@
 .sos-vault__bar a:hover, .sos-vault__bar a[aria-current="page"] { color: var(--sos-copper); }
 .sos-vault__handle { color: var(--sos-text-hi); }
 
-.sos-vault h1 { margin-top: 0; }
+.sos-vault h1 { margin-top: 0; font-size: clamp(36px, 5vw, 54px); overflow-wrap: anywhere; }
 .sos-vault__grid { display: grid; gap: var(--sos-space-5); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .sos-vault__stack > * + * { margin-top: var(--sos-space-5); }
 

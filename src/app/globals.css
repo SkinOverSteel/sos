@@ -2740,7 +2740,7 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   --sos-copper: var(--journal-accent);
   --sos-copper-hot: var(--journal-accent);
   --sos-signal: var(--journal-accent);
-  --sos-skin: var(--journal-muted);
+  --sos-skin: inherit;
   --sos-copper-deep: var(--journal-accent);
   --sos-copper-glow: rgb(51 95 91 / 9%);
   --sos-grade-established: var(--journal-accent);

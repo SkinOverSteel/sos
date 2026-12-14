@@ -1,20 +1,21 @@
 import { evidence, situationPaths, stages, type Grade } from "@/assets/brand/signals";
 
-export function EvidenceMark({ grade, color = "currentColor", size = 14 }: {
+export function EvidenceMark({ grade, color = "currentColor", size = 11 }: {
   grade: Grade; color?: string; size?: number;
 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
-      <path d={evidence[grade].path} fill="none" stroke={color} strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={evidence[grade].path} fill={grade === "anecdote" ? color : "none"} stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function StageMark({ stage }: { stage: keyof typeof stages }) {
+export function StageMark({ stage }: { stage: keyof typeof stages | "urgent" }) {
   const paths = {
     understand: "M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14",
     measure: "M6 3h12M8 3v7L3 19q-1 2 2 2h14q3 0 2-2l-5-9V3M6 14h12",
     care: "M18.5 9c0 5-6.5 12-6.5 12S5.5 14 5.5 9a6.5 6.5 0 1 1 13 0zM14.5 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z",
+    urgent: "M12 3 22 21H2zM12 9v5m0 3v.25",
     track: "M3 4v16h18M6 15l4-5 4 2 6-7",
   };
   return <svg className="stage-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[stage]} /></svg>;

@@ -1,17 +1,52 @@
-.sos-emblem { margin-right: 12px; color: var(--accent-cyan, currentColor); }
+.sos-emblem { margin-right: 12px; color: var(--sos-text-hi); height: auto; }
 body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-nums; }
 
 @media screen {
+  .sos-emblem { --sos-copper: var(--sos-skin); }
+  [data-theme="light"] .sos-emblem { --sos-copper: inherit; }
+  [data-theme="field"] main h1:is(.sos-h1, .sos-home__title),
+  [data-theme="field"] main .sos-vault h1,
+  .sos-journal article h2:not([class]) {
+    font-family: var(--sos-serif);
+    font-weight: 460;
+    text-transform: none;
+    line-height: 1.05;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .sos-journal article:is(.sos-container, .sos-article) :is(.sos-prose, .sos-lead) {
+    font: 400 clamp(20px, 1.75vw, 23px)/1.52 var(--sos-serif);
+    color: var(--ink-primary);
+  }
+  .sos-journal .lab-guide__example { border-inline-start: 3px solid var(--sos-signal); }
+  .lab-guide__example .sos-btn {
+    max-width: 100%;
+    font: 600 16px/1.35 var(--sos-sans);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .sos-journal article .journal-byline__deck {
+    font: 400 clamp(18px, 1.65vw, 22px)/1.5 var(--sos-sans);
+    color: var(--journal-body);
+  }
+  main .sos-kicker b, main .sos-home__step,
+  main .sos-home__step :is(.stage-mark, b) { color: var(--sos-skin); }
+  .sos-journal .sos-kicker, .sos-journal-care .sos-kicker,
+  main .sos-home__step { font-family: var(--sos-mono); }
+
   html :is(.sos-journal, .sos-journal-care), :root[data-theme="field"] {
     color-scheme: dark;
-    --sos-grade-established: var(--accent-teal);
-    --sos-grade-emerging: var(--accent-amber);
-    --sos-grade-anecdote: #bdadfa;
     --sos-emergency-hot: var(--accent-coral);
     --sos-emergency: var(--accent-coral);
     --sos-copper-deep: #075574;
-    --sos-copper-glow: rgb(34 211 238 / 10%);
+    --sos-copper-glow: rgb(92 200 224 / 10%);
     --sos-mono: ui-monospace, "Liberation Mono", monospace;
+  }
+  /* Use the field grades on screen and keep the journal's print inks. */
+  html :is(.sos-journal, .sos-journal-care) {
+    --sos-grade-established: inherit;
+    --sos-grade-emerging: inherit;
+    --sos-grade-anecdote: inherit;
   }
   .sos-header {
     background: var(--bg-canvas);
@@ -25,12 +60,12 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     font: 500 15px var(--sos-sans);
     letter-spacing: 0;
     text-transform: none;
-    border-radius: 6px;
+    border-radius: 3px;
   }
-  .sos-header .stage-mark { width: 19px; height: 19px; color: var(--accent-cyan); }
+  .sos-header .stage-mark { width: 19px; height: 19px; color: var(--sos-skin); }
   .sos-header .sos-header__support {
-    color: var(--accent-cyan);
-    border-color: #237284;
+    color: var(--ink-primary);
+    border-color: var(--journal-control);
     padding: 9px 16px;
     font-size: 14px;
   }
@@ -38,7 +73,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .sos-home { max-width: 1240px; }
   .sos-journal .sos-home__masthead {
     overflow: clip;
-    background: radial-gradient(ellipse 45% 36% at 73% 24%, #0b2a40, transparent);
+    background: var(--bg-canvas);
   }
   .sos-home .sos-home__hero {
     grid-template-columns: 53% 47%;
@@ -48,12 +83,10 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   }
   .sos-home__hero > div { z-index: 1; }
   .sos-home__hero .material-section {
-    background: none;
-    width: 125%;
+    width: 116%;
+    height: auto;
     max-width: none;
-    margin: 0 0 0 -12%;
-    aspect-ratio: 640/460;
-    mask-image: radial-gradient(ellipse, black 57%, transparent 74%);
+    margin: 0;
   }
   .sos-journal .sos-home__hero .sos-kicker {
     display: flex;
@@ -61,30 +94,27 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     gap: 8px;
     font: 600 12px var(--sos-mono);
     letter-spacing: .1em;
-    color: var(--accent-cyan);
-  }
-  .sos-home__hero .sos-kicker::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    background: var(--accent-teal);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--accent-teal);
+    color: var(--sos-skin);
   }
   .sos-journal .sos-home__hero h1.sos-home__h1 {
-    font: 600 clamp(40px, 4.65vw, 60px)/1.08 var(--sos-sans);
-    letter-spacing: -.05em;
+    font: 460 clamp(43px, 5.6vw, 74px)/1.01 var(--sos-serif);
+    letter-spacing: -.038em;
     text-wrap: balance;
   }
-  .sos-journal .sos-home__h1 em { display: block; color: var(--accent-cyan); }
+  .sos-journal .sos-home__h1 em {
+    color: var(--sos-skin);
+    font-style: italic;
+  }
   .sos-home__hero .sos-prose { line-height: 1.55; }
+  .sos-home__hero .sos-home__support-note { font: 400 14px/1.5 var(--sos-sans); max-width: 62ch; }
+
   .sos-home__hero .sos-home__cta { gap: 14px; margin-top: 28px; }
   .sos-home__cta .sos-btn {
     font: 600 16px var(--sos-sans);
     letter-spacing: 0;
     text-transform: none;
     padding: 13px 21px;
-    border-radius: 7px;
+    border-radius: 3px;
   }
   .sos-home__cta span { font-size: 20px; line-height: 1; }
   html body .sos-btn.sos-btn--primary {
@@ -95,7 +125,8 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   html body .sos-btn.sos-btn--primary:hover { background: #81f3ff; }
   .signal-rule { display: flex; gap: 18px; align-items: center; }
   .signal-rule::before, .signal-rule::after { content: ""; height: 1px; background: var(--border-instrument); flex: 1; }
-  html[data-theme] .sos-morse i { background: var(--accent-cyan); border-radius: 4px; height: 4px; }
+  html[data-theme] .sos-morse i { background: var(--sos-skin); border-radius: 0; height: 4px; }
+  html[data-theme] .sos-morse--loading i { background: var(--sos-signal); }
   html[data-theme] .sos-morse .dot { width: 4px; }
   html[data-theme] .sos-morse .dash { width: 14px; }
   .sos-home__journey { margin-top: 26px; }
@@ -105,9 +136,9 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     gap: 16px;
   }
   .sos-home__journey .sos-home__spine-step {
-    background: linear-gradient(115deg, var(--bg-panel-elevated), var(--bg-panel) 76%);
+    background: var(--bg-panel);
     border: 1px solid var(--border-instrument);
-    border-radius: 10px;
+    border-radius: 3px;
   }
   .sos-home__spine-step:hover { border-color: var(--accent-cyan); }
   .sos-journal .sos-home__spine .sos-home__spine-n {
@@ -115,7 +146,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     font: 500 13px var(--sos-mono);
     letter-spacing: .1em;
   }
-  .sos-journal .sos-home__spine .stage-mark, .sos-journal .sos-home__step .stage-mark { color: var(--accent-cyan); }
+  .sos-journal .sos-home__spine .stage-mark, .sos-journal .sos-home__step .stage-mark { color: var(--sos-skin); }
   .sos-home__spine-v { font: 600 23px/1.2 var(--sos-sans); letter-spacing: -.025em; }
   .sos-home__spine-d { font-size: 15px; color: var(--ink-secondary); }
   .sos-home__spine-v::after { content: "";
@@ -137,11 +168,11 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     .sos-home__masthead .sos-home__panel-row { border: 0; padding-bottom: 0; }
   }
   [data-theme] .sos-badge.evidence-badge {
-    font: 600 11px/1.35 var(--sos-sans);
+    font: 600 11px/1.35 var(--sos-mono);
     letter-spacing: .07em;
-    border: 1px solid color-mix(in srgb, currentColor 44%, transparent);
-    background: color-mix(in srgb, currentColor 7%, transparent);
-    border-radius: 5px;
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 2px;
   }
   .sos-journal :is(.sos-lib__controls, .sos-takeaways, .sos-card, .sos-log-section, .sos-readout, .sos-frame),
   .sos-journal-care :is(.sos-card, .sos-map-frame), .sos-journal article .journal-sources {
@@ -162,11 +193,9 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .sos-lib__legend dd { font: 400 14px/1.5 var(--sos-sans); }
   .sos-journal a.sos-card:hover { border-color: var(--accent-cyan); background: var(--bg-panel-elevated); }
   .sos-journal a.sos-card .instrument-mark { color: var(--accent-cyan); margin: 0; }
-  .sos-journal a.sos-card h2.sos-h2,
-  .sos-journal .sos-page-head h1.sos-home__title,
-  .sos-journal-care .sos-page-head h1.sos-home__title {
-    font-family: var(--sos-sans);
-    font-weight: 600;
+  .sos-journal a.sos-card h2.sos-h2 {
+    font-family: var(--sos-serif);
+    font-weight: 520;
     letter-spacing: -.035em;
   }
   .sos-journal .sos-letterhead[data-theme="light"] {
@@ -182,7 +211,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     .sos-header .sos-header__link { padding-inline: 2px; font-size: 14px; }
     .sos-header .stage-mark { margin-right: 5px; }
     .sos-home .sos-home__hero { grid-template-columns: 1fr; padding-bottom: 12px; }
-    .sos-home__hero .material-section { margin: 0 auto; width: min(100%, 510px); }
+    .sos-home__hero .material-section { margin: 18px auto 0; width: 100%; height: min(40vw, 270px); }
     .sos-home__hero .sos-prose { max-width: none !important; }
     .sos-home__journey .sos-home__spine { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
@@ -239,7 +268,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .tool-grid .tool-grid__head .instrument-mark {
     box-sizing: content-box;
     padding: 10px;
-    border-radius: 8px;
+    border-radius: var(--journal-radius);
     border: 1px solid var(--border-instrument);
     background: var(--sos-copper-glow);
   }
@@ -268,7 +297,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     padding: 6px 9px;
     font: 500 14px/1.2 var(--sos-sans);
     letter-spacing: 0;
-    border-radius: 6px;
+    border-radius: 3px;
     background: var(--bg-canvas);
     border: 1px solid var(--border-instrument);
     color: var(--ink-primary);
@@ -344,7 +373,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   }
   .sos-journal .calculator-totals .fraction-track i { background: var(--accent-teal); }
   .sos-map-frame, .sos-journal-care { --map-cell: #62dcf4; }
-  .sos-map-frame :is(.density-legend, .map-readout) { border-radius: 6px; }
+  .sos-map-frame :is(.density-legend, .map-readout) { border-radius: 3px; }
 }
 
 /* Current section and touch navigation */
@@ -386,7 +415,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     padding: clamp(12px, 2vw, 20px);
     background: var(--bg-canvas);
     border: 1px solid var(--border-instrument);
-    border-radius: 8px;
+    border-radius: var(--journal-radius);
     overflow-wrap: anywhere;
   }
   .calculator-totals .sos-readout__v { margin: 0; }

@@ -17,12 +17,12 @@ export function PrepPacketBanner({
     <div
       role="status"
       aria-live="polite"
-      className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-current/20 bg-black/[0.03] px-4 py-3 text-sm"
+      className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[var(--journal-radius)] border border-[var(--sos-line)] bg-e1 px-4 py-3 text-sm"
     >
       <div className="flex items-center gap-2">
         <span
           aria-hidden="true"
-          className="inline-block h-2 w-2 rounded-full bg-emerald-600"
+          className="sos-packet__dot"
         />
         <span>
           <strong>{label}</strong> — saved locally on this device.
@@ -30,7 +30,7 @@ export function PrepPacketBanner({
       </div>
       <Link
         href="/prep-packet"
-        className="font-semibold underline underline-offset-4 hover:opacity-80"
+        className="text-copper font-semibold underline underline-offset-4"
       >
         Review or add more items →
       </Link>
