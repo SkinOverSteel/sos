@@ -17,7 +17,7 @@ const noop = () => () => {};
  * `compact`: the dashboard's detection prompt. Renders nothing unless this
  * browser actually holds a log.
  */
-export function ImportFromBrowser({ compact = false }: { compact?: boolean }) {
+export function ImportFromBrowser({ scope, compact = false }: { scope: string; compact?: boolean }) {
   const ready = useSyncExternalStore(noop, () => true, () => false);
   const [result, setResult] = useState<SaveToVaultResult | null>(null);
   const [pending, setPending] = useState(false);
@@ -33,7 +33,7 @@ export function ImportFromBrowser({ compact = false }: { compact?: boolean }) {
         <p className="sos-note sos-vault__hint">
           {result.cleared
             ? "The copy in this browser has been deleted; your account holds it now."
-            : "The browser copy changed while saving, so it was kept. Save again to bring over the latest."}
+            : "The browser copy may still be here. Check the saved protocol and the local Log before clearing anything."}
         </p>
         <div className="sos-vault__row" style={{ marginTop: "12px" }}>
           <Link href={`/vault/protocols/${result.protocolId}`} className="sos-btn sos-btn--primary">Open the protocol</Link>
@@ -46,6 +46,16 @@ export function ImportFromBrowser({ compact = false }: { compact?: boolean }) {
 
   if (!log) {
     if (compact) return null;
+    const raw = localLogRepo.readRaw();
+    if (raw !== null) {
+      return (
+        <p className="sos-vault__error" role="alert">
+          {raw === undefined
+            ? "Browser storage is unavailable. Check your privacy settings and reload."
+            : "The saved log could not be read. Keep the browser data intact while you check your backup."}
+        </p>
+      );
+    }
     return (
       <div className="sos-card">
         <p className="sos-note">
@@ -67,7 +77,7 @@ export function ImportFromBrowser({ compact = false }: { compact?: boolean }) {
         Save it to your account as a new protocol. Your intervention name, the
         regimen you recorded, and the prescriber are combined into one
         free-text field, exactly as you typed them. Once your account has it,
-        the copy in this browser is deleted.
+        we try to remove the unchanged browser copy.
       </p>
       <button
         type="button"
@@ -76,7 +86,7 @@ export function ImportFromBrowser({ compact = false }: { compact?: boolean }) {
         onClick={async () => {
           setPending(true);
           try {
-            setResult(await saveLocalToVault(localLogRepo, importLocalLog));
+            setResult(await saveLocalToVault(localLogRepo, importLocalLog.bind(null, scope)));
           } finally {
             setPending(false);
           }

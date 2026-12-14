@@ -1,4 +1,4 @@
-import { track } from "@vercel/analytics";
+import { track, type BeforeSend } from "@vercel/analytics";
 import { isKnownScenarioId } from "@/lib/scenarios";
 
 export type SafeAnalyticsEvent =
@@ -16,35 +16,34 @@ const ALLOWED_EVENTS = new Set<SafeAnalyticsEvent>([
   "partner_link_clicked",
 ]);
 
-/**
- * Strict allowlist of non-PII, non-clinical property keys.
- * Lab values, IIEF-5 scores, zip codes, and free-text entries are never permitted.
- */
-const ALLOWED_PROP_KEYS = new Set([
-  "tool",
-  "scenario",
-  "track",
-  "channel",
-  "category",
-  "provider",
-  "isReferral",
-  "filter",
-]);
+// Exclude sensitive surfaces even when a shared navigation link is clicked.
+export function canTrackPath(path: string): boolean {
+  if (path.includes("%") || path.includes("//")) return false;
+  return !/^\/(log|vault|prep-packet|support|near-me|map|tools\/(appointment-sheet|erectile-function-score))(\/|$)/i.test(path);
+}
+
+export const filterAnalytics: BeforeSend = (event) => {
+  try {
+    const url = new URL(event.url, window.location.origin);
+    if (url.origin !== window.location.origin || !canTrackPath(url.pathname)
+      || !canTrackPath(window.location.pathname)) return null;
+    return { ...event, url: url.origin + url.pathname };
+  } catch {
+    return null;
+  }
+};
 
 export type SafeAnalyticsProps = Record<string, string | boolean>;
 
 export function sanitizeAnalyticsProps(
   raw?: Record<string, unknown>
 ): SafeAnalyticsProps {
-  if (!raw) return {};
   const clean: SafeAnalyticsProps = {};
-  for (const [key, val] of Object.entries(raw)) {
-    if (!ALLOWED_PROP_KEYS.has(key)) continue;
-    // A scenario is only ever an editorial preset id, never free text from a URL.
-    if (key === "scenario" && !isKnownScenarioId(val)) continue;
-    if (typeof val === "string" || typeof val === "boolean") {
-      clean[key] = val;
-    }
+  if (raw?.tool === "free-testosterone" || raw?.tool === "treatment-cost") {
+    clean.tool = raw.tool;
+  }
+  if (typeof raw?.scenario === "string" && isKnownScenarioId(raw.scenario)) {
+    clean.scenario = raw.scenario.trim().toLowerCase();
   }
   return clean;
 }
@@ -55,7 +54,7 @@ export function trackSafeEvent(
 ): void {
   if (!ALLOWED_EVENTS.has(event)) return;
   const safeProps = sanitizeAnalyticsProps(props);
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || !canTrackPath(window.location.pathname)) return;
   try {
     track(event, safeProps);
   } catch {

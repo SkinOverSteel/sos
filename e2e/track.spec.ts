@@ -54,3 +54,20 @@ test("the Log and the appointment sheet carry no tracked elements", async ({ pag
   await page.goto("/tools/appointment-sheet");
   expect(await page.locator("main [data-track]").count()).toBe(0);
 });
+
+test("analytics filters private pages and removes URL details before sending", async ({ page }) => {
+  // Keep the SDK offline so its registered beforeSend callback stays in the queue.
+  await page.route(/(vercel-scripts\.com|\/_vercel\/insights\/)/, route => route.abort());
+  for (const path of ["/log", "/learn"]) {
+    const response = await page.goto(path + "?note=private#result");
+    expect(response?.headers()["referrer-policy"]).toBe("no-referrer");
+    await expect.poll(() => page.evaluate(() => {
+      type Filter = (event: { type: string; url: string }) => { url: string } | null;
+      const queue = (window as unknown as { vaq?: [string, Filter][] }).vaq;
+      const filter = queue?.find(([key]) => key === "beforeSend")?.[1];
+      if (!filter) return "waiting";
+      const event = filter({ type: "pageview", url: location.href });
+      return event && event.url;
+    })).toBe(path === "/log" ? null : new URL("/learn", page.url()).href);
+  }
+});

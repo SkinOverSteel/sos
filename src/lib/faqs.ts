@@ -310,11 +310,11 @@ export const faqs: Record<string, Faq[]> = {
   "product-forms": [
     {
       q: "How can I tell if a peptide or ED drug is legitimate?",
-      a: "The form is a tell. A licensed-pharmacy lyophilized vial, or a properly reconstituted product, says something very different from a pre-mixed baggie about whether anyone licensed stood behind its quality.",
+      a: "Verify the pharmacy license through the state board and confirm the label with the dispensing pharmacist. Appearance alone cannot establish identity, strength or sterility.",
     },
     {
       q: "Is gray-market pre-mixed product safe?",
-      a: "A pre-mixed baggie means no verifiable source, purity, or dose: the opposite of what a licensed pharmacy provides. The form itself reveals the risk.",
+      a: "Do not inject an unidentified product. If you cannot verify the source or storage history, speak with a pharmacist.",
     },
   ],
   "nocturnal-tumescence-testing": [
