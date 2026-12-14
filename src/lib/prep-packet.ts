@@ -14,6 +14,7 @@ export type LabSnapshot = {
   totalTUnit?: "ng/dL" | "nmol/L";
   shbg?: number;
   albumin?: number;
+  albuminAssumed?: boolean;
   freeT?: number;
   bioavailableT?: number;
   freeTPct?: number;
@@ -91,7 +92,7 @@ const packetSchema = z.object({
   symptomBaseline: z.object({ score: z.number().int().min(5).max(25), severity: text, date: text }).optional(),
   labSnapshot: z.object({
     date: text, totalT: value, totalTUnit: z.enum(["ng/dL", "nmol/L"]).optional(),
-    shbg: value, albumin: value, freeT: value, bioavailableT: value, freeTPct: value, bioavailableTPct: value,
+    shbg: value, albumin: value, albuminAssumed: z.boolean().optional(), freeT: value, bioavailableT: value, freeTPct: value, bioavailableTPct: value,
     lh: text.optional(), fsh: text.optional(), hba1c: text.optional(), hsCrp: text.optional(), fastingInsulin: text.optional(),
   }).optional(),
   costEstimate: z.object({ mode: text, channel: text, annualTotal: z.number(), monthlyTotal: z.number(), date: text }).optional(),
@@ -355,7 +356,9 @@ export function getSeededQuestions(
       text: `I estimated about $${packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/month for ${packet.costEstimate.mode} (${packet.costEstimate.channel}). Are there lower-cost legitimate options you would consider equivalent?`,
     });
   }
-  if (log && log.checkInCount > 0) {
+  if (compareLogScores(log)) {
+    qs.push({ id: "q-scores", text: "How should we interpret my two SHIM scores alongside what I noticed day to day?" });
+  } else if (log && log.checkInCount > 0) {
     qs.push({
       id: "q-log",
       text: `I have ${log.checkInCount} weekly check-in${log.checkInCount === 1 ? "" : "s"} logged${
@@ -382,24 +385,45 @@ export type LogSummary = {
   latestNotes?: string;
   latestSideEffects?: string;
   outcome?: string;
+  outcomeShim?: number | null;
+  outcomeDate?: string;
 };
 
-/** Summarise a raw stored Log (sos.log.v1). Pure and tolerant of partial data. */
-export function summarizeLog(raw: unknown): LogSummary | null {
-  if (!raw || typeof raw !== "object") return null;
-  const parsed = raw as {
-    baseline?: { date?: string; shim?: number | null };
-    intervention?: { name?: string } | null;
-    checkins?: Array<{
-      date?: string;
-      notes?: string;
-      sideEffects?: string;
-      firmness?: number;
-      confidence?: number;
-    }>;
-    outcome?: { result?: string } | null;
+// Only pair two full scores from the same Log, never weekly ratings or the standalone screen.
+export function compareLogScores(log: LogSummary | null) {
+  if (!log) return null;
+  const { baselineShim: start, outcomeShim: end, baselineDate: from, outcomeDate: to } = log;
+  const validDate = (day?: string): day is string =>
+    typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+    Number.isFinite(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
+  const score = (n?: number | null): n is number =>
+    typeof n === "number" && Number.isInteger(n) && n >= 5 && n <= 25;
+  if (!validDate(from) || !validDate(to) || from >= to || !score(start) || !score(end)) return null;
+  const delta = end - start;
+  const change = delta === 0 ? "no change" : `${delta > 0 ? "+" : ""}${delta} point${Math.abs(delta) === 1 ? "" : "s"}`;
+  return {
+    points: [{ date: from, score: start }, { date: to, score: end }],
+    description: `Self-scored SHIM ${start}/25 (${from}) → ${end}/25 (${to}), ${change}. Scores alone cannot establish a cause.`,
   };
-  const checkins = Array.isArray(parsed.checkins) ? parsed.checkins : [];
+}
+
+const logScore = z.number().int().min(5).max(25).nullish();
+const summaryInput = z.object({
+  baseline: z.object({ date: text.optional(), shim: logScore }).nullish(),
+  intervention: z.object({ name: text.optional() }).nullish(),
+  checkins: z.array(z.object({
+    date: text.optional(), notes: text.optional(), sideEffects: text.optional(),
+    firmness: value, confidence: value,
+  })).optional(),
+  outcome: z.object({ result: text.optional(), date: text.optional(), shim: logScore }).nullish(),
+});
+
+/** Read only the fields needed for the packet, without trusting browser storage. */
+export function summarizeLog(raw: unknown): LogSummary | null {
+  const result = summaryInput.safeParse(raw);
+  if (!result.success) return null;
+  const parsed = result.data;
+  const checkins = parsed.checkins ?? [];
   const sorted = [...checkins].sort((a, b) => String(a.date ?? "").localeCompare(String(b.date ?? "")));
   const latest = sorted[sorted.length - 1];
   if (!parsed.baseline?.date && !parsed.intervention && checkins.length === 0) return null;
@@ -413,6 +437,8 @@ export function summarizeLog(raw: unknown): LogSummary | null {
     latestConfidence: latest?.confidence,
     latestNotes: latest?.notes || undefined,
     latestSideEffects: latest?.sideEffects || undefined,
+    outcomeDate: parsed.outcome?.date,
+    outcomeShim: parsed.outcome?.shim,
     outcome: parsed.outcome?.result,
   };
 }
@@ -425,6 +451,12 @@ export function readLogSummary(): LogSummary | null {
   } catch {
     return null;
   }
+}
+
+// These inputs also accept notes and results that already specify a unit.
+export function formatLabEntry(raw: string, unit: string) {
+  const value = raw.trim();
+  return /^[<>≤≥]?\s*\d+(?:[.,]\d+)?$/.test(value) ? value + unit : value;
 }
 
 export function packetToPlainText(
@@ -456,10 +488,11 @@ export function packetToPlainText(
   lines.push("2. LAB SNAPSHOT");
   if (packet.labSnapshot) {
     const l = packet.labSnapshot;
+    lines.push(`   Saved ${l.date} · Patient-reported inputs, calculated values are estimates.`);
     if (l.totalT !== undefined)
       lines.push(`   Total T: ${l.totalT} ${l.totalTUnit ?? "ng/dL"}`);
     if (l.shbg !== undefined) lines.push(`   SHBG: ${l.shbg} nmol/L`);
-    if (l.albumin !== undefined) lines.push(`   Albumin: ${l.albumin} g/dL`);
+    if (l.albumin !== undefined) lines.push(`   Albumin: ${l.albumin} g/dL${l.albuminAssumed ? " (assumed)" : ""}`);
     if (l.freeT !== undefined)
       lines.push(
         `   Calculated Free T: ${l.freeT.toFixed(2)} ng/dL (${l.freeTPct?.toFixed(2) ?? "—"}%)`
@@ -468,11 +501,11 @@ export function packetToPlainText(
       lines.push(
         `   Bioavailable T: ${l.bioavailableT.toFixed(1)} ng/dL (${l.bioavailableTPct?.toFixed(1) ?? "—"}%)`
       );
-    if (l.lh) lines.push(`   LH: ${l.lh}`);
-    if (l.fsh) lines.push(`   FSH: ${l.fsh}`);
-    if (l.hba1c) lines.push(`   HbA1c: ${l.hba1c}`);
-    if (l.hsCrp) lines.push(`   hs-CRP: ${l.hsCrp}`);
-    if (l.fastingInsulin) lines.push(`   Fasting Insulin: ${l.fastingInsulin}`);
+    if (l.lh) lines.push(`   LH: ${formatLabEntry(l.lh, " mIU/mL")}`);
+    if (l.fsh) lines.push(`   FSH: ${formatLabEntry(l.fsh, " mIU/mL")}`);
+    if (l.hba1c) lines.push(`   HbA1c: ${formatLabEntry(l.hba1c, "%")}`);
+    if (l.hsCrp) lines.push(`   hs-CRP: ${formatLabEntry(l.hsCrp, " mg/L")}`);
+    if (l.fastingInsulin) lines.push(`   Fasting Insulin: ${formatLabEntry(l.fastingInsulin, " µIU/mL")}`);
   } else {
     lines.push("   Not recorded yet.");
   }
@@ -512,7 +545,9 @@ export function packetToPlainText(
   if (logSummary) {
     lines.push("6. THE LOG (N=1 TRACKER) SUMMARY");
     if (logSummary.interventionName) lines.push(`   Intervention: ${logSummary.interventionName}`);
-    if (logSummary.baselineDate)
+    const comparison = compareLogScores(logSummary);
+    if (comparison) lines.push(`   ${comparison.description}`);
+    else if (logSummary.baselineDate)
       lines.push(
         `   Baseline: ${logSummary.baselineDate}${
           logSummary.baselineShim != null ? ` · IIEF-5 ${logSummary.baselineShim}/25` : ""

@@ -177,6 +177,7 @@ export function FreeTestosteroneCalc() {
         totalT: tt,
         totalTUnit: tUnit,
         shbg: sh,
+        albuminAssumed: albumin.trim() === "",
         albumin: aUnit === "g/dL" ? albRaw : Number((albRaw / 10).toFixed(2)),
         freeT: result.freeNgdl,
         bioavailableT: result.bioNgdl,

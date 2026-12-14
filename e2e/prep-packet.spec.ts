@@ -130,3 +130,47 @@ test("a malformed packet survives edits and calculator submissions", async ({ pa
   await expect(page.getByText(/browser couldn’t save/)).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), PACKET)).toBe("{broken");
 });
+
+test("reviews the exact clipboard and JSON payloads and isolates Log notes from print", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.addInitScript(() => localStorage.setItem("sos.log.v1", JSON.stringify({
+    baseline: { date: "2026-01-10", shim: 15 },
+    checkins: [{ date: "2026-01-18", notes: "private observation" }],
+    outcome: { date: "2026-02-10", shim: 19, result: "improved" },
+  })));
+  await page.goto("/prep-packet");
+  await expect(page.locator(".visit-overview")).toContainText("+4 points");
+  const dialog = page.getByRole("dialog");
+  await page.getByText("Print / save as PDF", { exact: true }).first().click();
+  await expect(dialog).toContainText("+4 points");
+  await expect(dialog).not.toContainText("private observation");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Copy as plain text" }).click();
+  const text = await dialog.locator("pre").textContent();
+  expect(text).toContain("private observation");
+  await dialog.getByText("Copy text").click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+  await page.getByRole("button", { name: "Export JSON" }).click();
+  const json = await dialog.locator("pre").textContent();
+  expect(json).not.toContain("private observation");
+  const downloaded = page.waitForEvent("download");
+  await dialog.getByText("Download JSON").click();
+  const { readFile } = await import("node:fs/promises");
+  expect(await readFile(await (await downloaded).path(), "utf8")).toEqual(json);
+});
+
+test("the assumed albumin label follows the calculation until manually replaced", async ({ page }) => {
+  await page.goto("/tools/free-testosterone");
+  await page.locator("#totalT").fill("500");
+  await page.locator("#shbg").fill("35");
+  await page.getByRole("button", { name: "Calculate free T" }).click();
+  await expect(page.getByText("Lab snapshot added")).toBeVisible();
+  await page.goto("/prep-packet");
+  const sheet = page.locator(".sos-packet__print");
+  await expect(sheet).toContainText("4.3 g/dL (assumed)");
+  await page.getByLabel("Albumin (g/dL)").fill("4.1");
+  await expect(sheet).toContainText("4.1 g/dL");
+  await expect(sheet).not.toContainText("(assumed)");
+  await expect(sheet).not.toContainText("Calc. free T");
+});
