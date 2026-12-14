@@ -12,13 +12,13 @@ import {
   getSeededQuestions,
   getSmartPrompts,
   LabSnapshot,
-  loadPacket,
+  parsePacket,
+  packetRaw,
+  savePacket,
   LogSummary,
   packetToPlainText,
-  PREP_PACKET_STORAGE_KEY,
   readLogSummary,
   subscribePacket,
-  updatePacket,
 } from "@/lib/prep-packet";
 import { OUTCOME_LABELS, type OutcomeResult } from "@/lib/log";
 
@@ -54,23 +54,6 @@ function logSnapshot(): LogSummary | null {
   return logCache.summary;
 }
 
-// The packet as an external store, cached by its raw string so the snapshot is
-// referentially stable between renders (a useSyncExternalStore requirement).
-const SERVER_PACKET = createEmptyPacket();
-const serverPacket = () => SERVER_PACKET;
-const subscribePacketStore = (cb: () => void) => subscribePacket(() => cb());
-let packetCache: { raw: string | null; packet: ClinicianPrepPacket } = { raw: null, packet: SERVER_PACKET };
-function packetSnapshot(): ClinicianPrepPacket {
-  let raw: string | null = null;
-  try {
-    raw = window.localStorage.getItem(PREP_PACKET_STORAGE_KEY);
-  } catch {
-    raw = null;
-  }
-  if (raw !== packetCache.raw) packetCache = { raw, packet: raw ? loadPacket() : SERVER_PACKET };
-  return packetCache.packet;
-}
-
 const LAB_TEXT_FIELDS = [
   ["lh", "LH (mIU/mL)"],
   ["fsh", "FSH (mIU/mL)"],
@@ -88,42 +71,6 @@ const LAB_NUM_FIELDS = [
 const today = () =>
   new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
-function setLab(patch: Partial<LabSnapshot>) {
-  updatePacket((prev) => ({
-    ...prev,
-    labSnapshot: { ...prev.labSnapshot, date: prev.labSnapshot?.date ?? today(), ...patch },
-  }));
-}
-
-function setAppointment(patch: Partial<AppointmentNotes>) {
-  updatePacket((prev) => ({
-    ...prev,
-    appointment: {
-      situation: "",
-      started: "",
-      onset: "",
-      morning: "",
-      labsBringing: [],
-      ...prev.appointment,
-      ...patch,
-      updatedAt: new Date().toISOString(),
-    },
-  }));
-}
-
-function setMeds(field: "whatChanged" | "currentMeds" | "duration", val: string) {
-  updatePacket((prev) => ({
-    ...prev,
-    medicationsHistory: {
-      whatChanged: prev.medicationsHistory?.whatChanged ?? "",
-      currentMeds: prev.medicationsHistory?.currentMeds ?? "",
-      duration: prev.medicationsHistory?.duration ?? "",
-      [field]: val,
-      updatedAt: new Date().toISOString(),
-    },
-  }));
-}
-
 function fmt(n: number | undefined, digits: number): string {
   return typeof n === "number" && Number.isFinite(n) ? n.toFixed(digits) : "—";
 }
@@ -131,12 +78,59 @@ function fmt(n: number | undefined, digits: number): string {
 export function PrepPacketView() {
   const uid = useId();
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
-  const packet = useSyncExternalStore(subscribePacketStore, packetSnapshot, serverPacket);
+  const raw = useSyncExternalStore(subscribePacket, packetRaw, () => null);
+  const stored = useMemo(() => parsePacket(raw), [raw]);
+  const [draft, setDraft] = useState<{ base: typeof raw; packet: ClinicianPrepPacket } | null>(null);
+  const conflict = draft !== null && draft.base !== raw;
+  const packet = useMemo(() => draft?.packet ?? stored ?? createEmptyPacket(), [draft, stored]);
   const logSummary = useSyncExternalStore(subscribeLog, logSnapshot, () => null);
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
   const [newQuestion, setNewQuestion] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
-  const [cleared, setCleared] = useState(false);
+  const [cleared, setCleared] = useState<boolean | null>(null);
+
+  function updatePacket(edit: (previous: ClinicianPrepPacket) => ClinicianPrepPacket) {
+    const next = edit(packet);
+    setCleared(null);
+    if (!conflict && stored && packetRaw() === raw && savePacket(next)) setDraft(null);
+    else setDraft({ base: draft ? draft.base : raw, packet: next });
+  }
+
+  function setLab(patch: Partial<LabSnapshot>) {
+    updatePacket((prev) => ({
+      ...prev,
+      labSnapshot: { ...prev.labSnapshot, date: prev.labSnapshot?.date ?? today(), ...patch },
+    }));
+  }
+
+  function setAppointment(patch: Partial<AppointmentNotes>) {
+    updatePacket((prev) => ({
+      ...prev,
+      appointment: {
+        situation: "",
+        started: "",
+        onset: "",
+        morning: "",
+        labsBringing: [],
+        ...prev.appointment,
+        ...patch,
+        updatedAt: new Date().toISOString(),
+      },
+    }));
+  }
+
+  function setMeds(field: "whatChanged" | "currentMeds" | "duration", val: string) {
+    updatePacket((prev) => ({
+      ...prev,
+      medicationsHistory: {
+        whatChanged: prev.medicationsHistory?.whatChanged ?? "",
+        currentMeds: prev.medicationsHistory?.currentMeds ?? "",
+        duration: prev.medicationsHistory?.duration ?? "",
+        [field]: val,
+        updatedAt: new Date().toISOString(),
+      },
+    }));
+  }
 
   const prompts = useMemo(() => getSmartPrompts(packet), [packet]);
   // Until the member edits the list, show the generated questions. The first
@@ -164,10 +158,12 @@ export function PrepPacketView() {
   }
 
   function handleClearAll() {
-    clearAllLocalData();
-    logCache = { raw: null, summary: null };
+    const complete = clearAllLocalData();
+    setDraft(null);
+    setNewQuestion("");
+    setCopied("");
     setConfirmClear(false);
-    setCleared(true);
+    setCleared(complete);
   }
 
   async function handleCopyPlainText() {
@@ -202,6 +198,22 @@ export function PrepPacketView() {
 
   return (
     <div className="sos-packet">
+      {!stored && (
+        <p role="alert" className="sos-log-storage-warning no-print">
+          This browser couldn’t read your packet. Saved information may be missing here.
+          To protect any existing copy, saving is paused. Check browser storage access before clearing data.
+        </p>
+      )}
+      {draft && (
+        <div className="sos-log-storage-warning packet-draft no-print" role="alert">
+          <span>
+            {conflict && "The stored packet changed in another tab or became unavailable. "}
+            Your latest edits are only on this page. Print or export before leaving.
+          </span>
+          {conflict && <button type="button" className="sos-btn sos-btn--ghost" onClick={() => setDraft(null)}>Discard my draft</button>}
+          {!conflict && stored && <button type="button" className="sos-btn sos-btn--ghost" onClick={() => updatePacket(prev => prev)}>Retry save</button>}
+        </div>
+      )}
       {/* ---------- privacy + actions ---------- */}
       <div className="sos-packet__bar no-print">
         <p className="sos-packet__privacy">
@@ -247,7 +259,7 @@ export function PrepPacketView() {
           </button>
         )}
         <p role="status" className="sos-note" style={{ margin: 0 }}>
-          {cleared && !hasAnything ? "All local data cleared from this browser." : ""}
+          {cleared === false ? "Some browser data may remain. Check your browser’s site data and try again." : cleared && !hasAnything ? "All local data cleared from this browser." : ""}
         </p>
       </section>
 

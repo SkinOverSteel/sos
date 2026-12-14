@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 export const PREP_PACKET_STORAGE_KEY = "sos_clinician_packet_v1";
 const PACKET_EVENT = "sos:prep-packet-updated";
 
@@ -79,28 +81,44 @@ export function createEmptyPacket(): ClinicianPrepPacket {
   };
 }
 
-export function loadPacket(): ClinicianPrepPacket {
-  if (typeof window === "undefined") return createEmptyPacket();
+// Never replace an unreadable or newer packet with a blank one on the next edit.
+const text = z.string();
+const value = z.number().optional();
+const packetSchema = z.object({
+  version: z.literal(1),
+  updatedAt: text,
+  questions: z.array(z.object({ id: text, text })),
+  symptomBaseline: z.object({ score: z.number().int().min(5).max(25), severity: text, date: text }).optional(),
+  labSnapshot: z.object({
+    date: text, totalT: value, totalTUnit: z.enum(["ng/dL", "nmol/L"]).optional(),
+    shbg: value, albumin: value, freeT: value, bioavailableT: value, freeTPct: value, bioavailableTPct: value,
+    lh: text.optional(), fsh: text.optional(), hba1c: text.optional(), hsCrp: text.optional(), fastingInsulin: text.optional(),
+  }).optional(),
+  costEstimate: z.object({ mode: text, channel: text, annualTotal: z.number(), monthlyTotal: z.number(), date: text }).optional(),
+  medicationsHistory: z.object({ whatChanged: text, currentMeds: text, duration: text, updatedAt: text.optional() }).optional(),
+  appointment: z.object({
+    situation: text, started: text, onset: text, morning: text, labsBringing: z.array(text), updatedAt: text.optional(),
+  }).optional(),
+});
+
+// null means absent. undefined means storage could not be read.
+export function packetRaw(): string | null | undefined {
   try {
-    const raw = window.localStorage.getItem(PREP_PACKET_STORAGE_KEY);
-    if (!raw) return createEmptyPacket();
-    const parsed = JSON.parse(raw) as Partial<ClinicianPrepPacket>;
-    if (parsed && parsed.version === 1) {
-      return {
-        version: 1,
-        updatedAt: parsed.updatedAt || new Date().toISOString(),
-        symptomBaseline: parsed.symptomBaseline,
-        labSnapshot: parsed.labSnapshot,
-        costEstimate: parsed.costEstimate,
-        medicationsHistory: parsed.medicationsHistory,
-        appointment: parsed.appointment,
-        questions: Array.isArray(parsed.questions) ? parsed.questions : [],
-      };
-    }
+    return window.localStorage.getItem(PREP_PACKET_STORAGE_KEY);
   } catch {
-    // Ignore malformed storage
+    return undefined;
   }
-  return createEmptyPacket();
+}
+
+export function parsePacket(raw: string | null | undefined): ClinicianPrepPacket | null {
+  if (raw === null) return createEmptyPacket();
+  if (raw === undefined) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    return packetSchema.safeParse(parsed).success ? parsed : null;
+  } catch {
+    return null;
+  }
 }
 
 export function savePacket(packet: ClinicianPrepPacket): boolean {
@@ -122,7 +140,8 @@ export function savePacket(packet: ClinicianPrepPacket): boolean {
 export function updatePacket(
   updater: (prev: ClinicianPrepPacket) => ClinicianPrepPacket
 ): ClinicianPrepPacket | null {
-  const current = loadPacket();
+  const current = parsePacket(packetRaw());
+  if (!current) return null;
   const next = updater(current);
   return savePacket(next) ? next : null;
 }
@@ -154,39 +173,38 @@ export function isSiteStorageKey(key: string): boolean {
   return key.startsWith("sos.") || key.startsWith("sos_");
 }
 
-export function clearAllLocalData(): void {
-  if (typeof window === "undefined") return;
-  for (const store of [window.localStorage, window.sessionStorage]) {
+export function clearAllLocalData(): boolean {
+  if (typeof window === "undefined") return false;
+  let complete = true;
+  for (const name of ["localStorage", "sessionStorage"] as const) {
     try {
+      const store = window[name];
       const keys = new Set<string>(LOCAL_DATA_KEYS);
       for (let i = 0; i < store.length; i++) {
-        const k = store.key(i);
-        if (k && isSiteStorageKey(k)) keys.add(k);
+        const key = store.key(i);
+        if (key && isSiteStorageKey(key)) keys.add(key);
       }
-      keys.forEach((k) => store.removeItem(k));
+      for (const key of keys) {
+        try {
+          store.removeItem(key);
+          if (store.getItem(key) !== null) complete = false;
+        } catch {
+          complete = false;
+        }
+      }
     } catch {
-      // Storage blocked: nothing to clear.
+      complete = false;
     }
   }
-  window.dispatchEvent(new CustomEvent(PACKET_EVENT, { detail: createEmptyPacket() }));
+  window.dispatchEvent(new Event(PACKET_EVENT));
+  return complete;
 }
 
-export function subscribePacket(
-  listener: (packet: ClinicianPrepPacket) => void
-): () => void {
+export function subscribePacket(handleCustom: () => void): () => void {
   if (typeof window === "undefined") return () => {};
-
-  const handleCustom = (e: Event) => {
-    const detail = (e as CustomEvent<ClinicianPrepPacket>).detail;
-    listener(detail ?? loadPacket());
-  };
-
   const handleStorage = (e: StorageEvent) => {
-    if (e.key === PREP_PACKET_STORAGE_KEY) {
-      listener(loadPacket());
-    }
+    if (e.key === null || e.key === PREP_PACKET_STORAGE_KEY) handleCustom();
   };
-
   window.addEventListener(PACKET_EVENT, handleCustom);
   window.addEventListener("storage", handleStorage);
   return () => {
