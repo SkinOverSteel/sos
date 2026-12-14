@@ -1,10 +1,11 @@
+import { accountScope } from "@/lib/vault/session-control";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DeleteAccountForm } from "@/components/vault/DeleteAccountForm";
 import { HandleForm } from "@/components/vault/HandleForm";
 import { requireViewer } from "@/lib/vault/viewer";
 import { FOUNDING } from "@/lib/vault/entitlement";
-import { openPortal, signOutAction } from "../actions";
+import { openPortal, signOutAction, signOutEverywhere } from "../actions";
 
 export const metadata: Metadata = { title: "Account" };
 
@@ -69,10 +70,17 @@ export default async function AccountPage() {
           every protocol, baseline, check-in and outcome. Keep it somewhere
           private: it holds your health record.
         </p>
+        <p className="sos-note">
+          Signing out everywhere ends all sessions and cancels pending sign-in links.
+          Request a fresh link by email to return. Local logs and downloads stay on each device.
+        </p>
         <div className="sos-vault__row">
           <a href="/vault/account/export" className="sos-btn sos-btn--ghost" download>
             Export my data (JSON)
           </a>
+          <form action={signOutEverywhere.bind(null, accountScope(v.id))}>
+            <button type="submit" className="sos-btn sos-btn--ghost">Sign out everywhere</button>
+          </form>
           <form action={signOutAction}>
             <button type="submit" className="sos-btn sos-btn--ghost">Sign out</button>
           </form>

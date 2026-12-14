@@ -1,7 +1,8 @@
+import { createHash } from "node:crypto";
 import { parseImport } from "@/lib/log";
 import { planImport } from "@/lib/vault/protocol-model";
 import type { DbLogRepo } from "./db";
-import { importKeyFor, type ImportResult } from "./save-to-vault";
+import type { ImportResult } from "./save-to-vault";
 
 /**
  * Server half of "Save to Vault": validate the browser's raw sos.log.v1 JSON
@@ -12,6 +13,8 @@ export async function importRawLog(repo: DbLogRepo, json: unknown): Promise<Impo
   if (typeof json !== "string" || json.length > 2_000_000) return { ok: false, error: "That log is too large to import." };
   const log = parseImport(json);
   if (!log) return { ok: false, error: "This browser's log couldn't be read, so nothing was imported." };
-  const { id, created } = await repo.importPlan(planImport(log), importKeyFor(log));
+  // Timestamps alone cannot distinguish edits made from the same snapshot.
+  const key = "local:v2:" + createHash("sha256").update(JSON.stringify(log)).digest("hex");
+  const { id, created } = await repo.importPlan(planImport(log), key);
   return { ok: true, protocolId: id, created };
 }

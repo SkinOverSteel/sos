@@ -10,6 +10,7 @@ import { entitlements, users } from "@/db/schema";
 import { DbLogRepo } from "@/lib/log-repo/db";
 import { importRawLog } from "@/lib/log-repo/import-log";
 import type { ImportResult } from "@/lib/log-repo/save-to-vault";
+import { accountScope, revokeAccess } from "@/lib/vault/session-control";
 import { deleteAccount } from "@/lib/vault/account";
 import { checkHandle } from "@/lib/vault/handle";
 import { allowSignIn, clientIp, pruneThrottle } from "@/lib/vault/throttle";
@@ -68,6 +69,13 @@ export async function requestSignIn(_: FormState, fd: FormData): Promise<FormSta
   // signIn throws a redirect to the "check your email" page on success.
   await signIn("resend", { email, redirectTo });
   return { ok: true };
+}
+
+export async function signOutEverywhere(scope: string) {
+  const viewer = await requireViewer();
+  if (scope !== accountScope(viewer.id)) redirect("/vault/account");
+  await revokeAccess(getDb(), viewer.id);
+  await signOut({ redirectTo: "/vault/sign-in" });
 }
 
 export async function signOutAction() {
@@ -220,8 +228,12 @@ export async function deleteProtocol(id: string) {
 
 /* ---- Save to Vault: browser log → account ---- */
 
-export async function importLocalLog(json: string): Promise<ImportResult> {
-  const result = await importRawLog(await memberRepo(), json);
+export async function importLocalLog(scope: string, json: string): Promise<ImportResult> {
+  const viewer = await requireMember();
+  if (scope !== accountScope(viewer.id)) {
+    return { ok: false, error: "The signed-in account changed. Reload and check the account before saving." };
+  }
+  const result = await importRawLog(new DbLogRepo(getDb(), viewer.id), json);
   if (result.ok) revalidatePath("/vault");
   return result;
 }

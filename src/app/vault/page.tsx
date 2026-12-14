@@ -1,3 +1,4 @@
+import { accountScope } from "@/lib/vault/session-control";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
@@ -26,7 +27,7 @@ export default async function VaultHome({ searchParams }: { searchParams: Search
     // Members get the full dashboard; a lapsed member with records keeps a read-only one.
     const rows = await new DbLogRepo(getDb(), viewer.id).list();
     if (viewer.member || rows.length) {
-      return <Dashboard rows={rows} readOnly={!viewer.member} welcome={sp.welcome === "1"} />;
+      return <Dashboard scope={accountScope(viewer.id)} rows={rows} readOnly={!viewer.member} welcome={sp.welcome === "1"} />;
     }
   }
   return (
@@ -40,7 +41,7 @@ export default async function VaultHome({ searchParams }: { searchParams: Search
   );
 }
 
-function Dashboard({ rows, readOnly, welcome }: { rows: ProtocolSummary[]; readOnly: boolean; welcome: boolean }) {
+function Dashboard({ scope, rows, readOnly, welcome }: { scope: string; rows: ProtocolSummary[]; readOnly: boolean; welcome: boolean }) {
 
   return (
     <div className="sos-vault__stack">
@@ -53,7 +54,7 @@ function Dashboard({ rows, readOnly, welcome }: { rows: ProtocolSummary[]; readO
       {readOnly && <ReadOnlyBanner />}
 
       {/* Renders only when this browser holds a /log: one click moves it here. */}
-      {!readOnly && <ImportFromBrowser compact />}
+      {!readOnly && <ImportFromBrowser scope={scope} compact />}
 
       {rows.length ? (
         <ul className="sos-vault__list">

@@ -3,7 +3,7 @@ import { LOG_STORAGE_KEY, newLog, type Log } from "@/lib/log";
 import { DbLogRepo, type VaultDb } from "@/lib/log-repo/db";
 import { importRawLog } from "@/lib/log-repo/import-log";
 import { LocalLogRepo } from "@/lib/log-repo/local";
-import { importKeyFor, saveLocalToVault, type ImportResult } from "@/lib/log-repo/save-to-vault";
+import { saveLocalToVault, type ImportResult } from "@/lib/log-repo/save-to-vault";
 import { makeUser, testDb } from "./helpers/db";
 import { installLocalStorage } from "./helpers/storage";
 
@@ -39,6 +39,14 @@ describe("saveLocalToVault: clear the browser copy only after the write succeeds
     const r = await saveLocalToVault(local, send);
     expect(r).toMatchObject({ ok: false, cleared: false });
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it("never reports cleanup when removal fails or storage becomes inaccessible", async () => {
+    seed();
+    vi.spyOn(local, "clear").mockImplementation(() => {});
+    expect(await saveLocalToVault(local, async () => ok)).toEqual({ ...ok, cleared: false });
+    vi.spyOn(local, "readRaw").mockReturnValueOnce("raw").mockReturnValueOnce("raw").mockReturnValue(undefined);
+    expect(await saveLocalToVault(local, async () => ok)).toEqual({ ...ok, cleared: false });
   });
 
   it("sends the stored JSON verbatim, then clears it on success", async () => {
@@ -92,7 +100,7 @@ describe("Save to Vault end to end: browser log → Postgres", () => {
   });
 
   it("moves the log into the member's account, then empties the browser", async () => {
-    const log = seed();
+    seed();
     const vault = new DbLogRepo(db, await makeUser(db, "e2e-import"));
 
     const r = await saveLocalToVault(local, (raw) => importRawLog(vault, raw));
@@ -112,7 +120,6 @@ describe("Save to Vault end to end: browser log → Postgres", () => {
       [2, 2, ""],
       [3, 3, "better sleep"],
     ]);
-    expect(importKeyFor(log)).toBe("local:2026-05-01T08:00:00.000Z:2026-05-15T08:00:00.000Z");
   });
 
   it("a retried import of the same log writes nothing new", async () => {
@@ -125,6 +132,9 @@ describe("Save to Vault end to end: browser log → Postgres", () => {
     expect(second).toMatchObject({ ok: true, created: false });
     expect(second.ok && first.ok && second.protocolId === first.protocolId).toBe(true);
     expect(await vault.list()).toHaveLength(1);
+    const changed = raw.replace("better sleep", "new notes");
+    expect(await importRawLog(vault, changed)).toMatchObject({ ok: true, created: true });
+    expect(await vault.list()).toHaveLength(2);
   });
 
   it("rejects malformed or oversized input and leaves the browser copy", async () => {

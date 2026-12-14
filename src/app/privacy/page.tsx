@@ -87,7 +87,10 @@ export default function PrivacyPage() {
             in, weekly check-ins, and outcomes. There is no real-name field. Your
             email is used to send sign-in links and billing receipts and is never
             shown to other members. Signing in sets one strictly necessary
-            session cookie; it is not used for tracking.
+            session cookie. Sign-in links expire after 15 minutes. Sessions last
+            up to 30 days between renewals. Expired records are removed when
+            another sign-in link is issued. Sign out everywhere in Account
+            to revoke existing sessions and pending links.
           </p>
           <p className="sos-prose" style={{ marginTop: "16px" }}>
             Deleting your account (Account, then Delete account) immediately and
@@ -107,7 +110,9 @@ export default function PrivacyPage() {
           <p className="sos-prose" style={{ marginTop: "16px" }}>
             The free Log at /log is unchanged: it stays in your browser and is
             only moved into an account if you choose Save to Vault. Once your
-            account has it, the browser copy is deleted.
+            account has it, we try to delete the unchanged browser copy.
+            If storage is blocked or the copy changed, check the Log on that
+            device. Signing out does not erase local logs or downloads.
           </p>
         </Section>
       )}
