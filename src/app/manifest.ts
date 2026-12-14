@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Evidence-graded men's health education and a pseudonymous community.",
     start_url: "/",
     display: "standalone",
-    background_color: "#161616",
-    theme_color: "#161616",
+    background_color: "#12100f",
+    theme_color: "#12100f",
     icons: [
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any", purpose: "any" },
       { src: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48", purpose: "any" },

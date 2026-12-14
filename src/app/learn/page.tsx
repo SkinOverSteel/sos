@@ -1,3 +1,4 @@
+import { EditorialFrame } from "@/components/EditorialFrame";
 import { SituationMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
@@ -27,6 +28,7 @@ export default function LearnHub() {
         An evidence label summarizes each article’s main takeaway. All of it is written to get you to a clinician, never around
         one.
       </StepHeader>
+      <EditorialFrame frame="profile" />
 
       <dl className="sos-lib__legend" aria-label="How the library is graded">
         <div>

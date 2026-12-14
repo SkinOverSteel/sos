@@ -1,3 +1,4 @@
+import { EditorialFrame } from "@/components/EditorialFrame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
@@ -52,6 +53,7 @@ export default function MethodologyPage() {
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
         How we review
       </h1>
+      <EditorialFrame frame="hands" />
 
       <p className="sos-prose" style={{ marginBottom: "28px", maxWidth: "64ch" }}>
         Most information in men&apos;s sexual health is a funnel dressed up as

@@ -10,6 +10,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import "./globals.css";
 import "@/assets/brand/graphics.css";
 import "./instrument.css";
+import "./editorial.css";
 
 const newsreader = localFont({
   variable: "--font-newsreader",
@@ -34,7 +35,7 @@ const plexSans = localFont({
 // manifest loads. Matches manifest theme_color/background_color (the field
 // theme's Human Signal canvas).
 export const viewport: Viewport = {
-  themeColor: "#161616",
+  themeColor: "#12100f",
 };
 
 export const metadata: Metadata = {

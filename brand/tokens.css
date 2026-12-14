@@ -339,7 +339,7 @@
 /* Human Signal. Copper for editorial details, cyan for interaction and data. Paper colors remain available for print. */
 @media screen {
   :root[data-theme="field"] {
-    --bg-canvas: #161616;
+    --bg-canvas: #12100f;
     --bg-panel: #201f1e;
     --bg-panel-elevated: #2a2826;
     --border-instrument: #49433e;
@@ -378,8 +378,8 @@
     --sos-text-md: var(--journal-body);
     --sos-text-lo: var(--ink-secondary);
     --sos-signal: var(--accent-cyan);
-    --sos-skin: #e7a37a;
-    --sos-grain: 0;
+    --sos-skin: #d98a52;
+    --sos-grain: .025;
     --sos-mono: ui-monospace, "Liberation Mono", monospace;
   }
 }
