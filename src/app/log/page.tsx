@@ -36,7 +36,7 @@ export default function LogPage() {
       <JsonLd data={jsonLd} />
 
       <div className="sos-log-intro">
-        <StepHeader className="sos-page-head" as="h1" step="track" title="One protocol, start to finish">
+        <StepHeader className="sos-page-head" as="h1" step="track" title={<>One protocol, <em>start to finish</em></>}>
           Record a baseline, an intervention, and weekly check-ins. Print a
           one-page summary to bring to your clinician.
         </StepHeader>

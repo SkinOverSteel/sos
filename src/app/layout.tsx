@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { TrackClicks } from "@/components/TrackClicks";
 import { siteJsonLd } from "@/lib/jsonld";
+import { StageMark } from "@/components/graphics/Signals";
 import { PrimaryNav } from "@/components/PrimaryNav";
 import { Wordmark } from "@/components/Wordmark";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -32,9 +33,9 @@ const plexSans = localFont({
 
 // Field page token: colors the mobile browser chrome (address bar) before the
 // manifest loads. Matches manifest theme_color/background_color (the field
-// theme's E0 obsidian floor).
+// theme's Human Signal canvas).
 export const viewport: Viewport = {
-  themeColor: "#070D14",
+  themeColor: "#161616",
 };
 
 export const metadata: Metadata = {
@@ -94,6 +95,7 @@ export default function RootLayout({
           <PrimaryNav />
           {/* Hard line 4: the support path is a permanent nav item, never buried. */}
           <a href="/support" className="sos-header__support">
+            <StageMark stage="urgent" />
             Get support now
           </a>
         </header>

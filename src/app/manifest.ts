@@ -1,11 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
-/**
- * PWA / Android web app manifest. Icons point at the file-based metadata
- * routes Next generates from src/app/icon.svg and the PNG icons in /public
- * (icon-192.png / icon-512.png). Theme color matches the clinical canvas.
- */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
@@ -14,17 +9,15 @@ export default function manifest(): MetadataRoute.Manifest {
       "Evidence-graded men's health education and a pseudonymous community.",
     start_url: "/",
     display: "standalone",
-    background_color: "#070D14",
-    theme_color: "#070D14",
+    background_color: "#161616",
+    theme_color: "#161616",
     icons: [
-      { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
-      { src: "/icon-192.png", type: "image/png", sizes: "192x192" },
-      {
-        src: "/icon-512.png",
-        type: "image/png",
-        sizes: "512x512",
-        purpose: "maskable",
-      },
+      { src: "/icon.svg", type: "image/svg+xml", sizes: "any", purpose: "any" },
+      { src: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48", purpose: "any" },
+      { src: "/apple-icon.png", type: "image/png", sizes: "180x180", purpose: "any" },
+      { src: "/icon-192.png", type: "image/png", sizes: "192x192", purpose: "any" },
+      { src: "/icon-512.png", type: "image/png", sizes: "512x512", purpose: "maskable" },
+      { src: "/icon-maskable.svg", type: "image/svg+xml", sizes: "any", purpose: "maskable" },
     ],
   };
 }

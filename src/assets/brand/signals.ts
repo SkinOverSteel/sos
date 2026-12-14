@@ -1,9 +1,9 @@
 /** The CSS token follows the active theme. Static share images use the corresponding literal inks. */
 export const evidence = {
   established: { label: "Established", token: "--sos-grade-established", path: "M2 8l4 4 8-9" },
-  emerging: { label: "Emerging", token: "--sos-grade-emerging", path: "M2 13V9m5 4V6m5 7V2" },
-  anecdote: { label: "Anecdote", token: "--sos-grade-anecdote", path: "M2 3h12v8H7l-4 3v-3H2z" },
-  "high-risk": { label: "High risk", token: "--sos-emergency-hot", path: "M8 1.5 15 14H1zM8 6v3m0 2v.3" },
+  emerging: { label: "Emerging", token: "--sos-grade-emerging", path: "M3 13V9m5 4V6m5 7V2" },
+  anecdote: { label: "Anecdote", token: "--sos-grade-anecdote", path: "M8 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8" },
+  "high-risk": { label: "High risk", token: "--sos-grade-high-risk", path: "M8 2 15 14H1z" },
 } as const;
 export type Grade = keyof typeof evidence;
 

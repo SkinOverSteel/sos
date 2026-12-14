@@ -12,7 +12,7 @@
   .binding-diagram, .evidence-badge { color: #222 !important; break-inside: avoid; }
 }
 .cost-shares { width: min(100%, 32rem); color: var(--sos-text-md); font: 12px var(--sos-mono); }
-.material-section { display: block; width: 100%; height: auto; aspect-ratio: 440 / 170; margin-bottom: 20px; }
+.material-section { display: block; width: 100%; height: auto; aspect-ratio: 620 / 530; color: var(--sos-skin); }
 .sos-lib__row .sos-seg { max-width: 100%; flex-wrap: wrap; }
 .sos-header__support { border-color: var(--sos-emergency-hot); }
 @media print {
@@ -149,26 +149,36 @@
   .sos-figure:has(.clinical-plate) { break-inside: avoid; }
 }
 
-.vessel-opening {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(160px, 30%);
-  grid-template-areas: "kicker plate" "title plate";
-  align-content: center;
-  column-gap: clamp(20px, 4vw, 56px);
-  padding-block: 12px 24px;
-}
-.vessel-opening .sos-kicker { grid-area: kicker; align-self: end; margin-bottom: 12px; }
-.vessel-opening h1 { grid-area: title; align-self: start; }
-@media (min-width: 601px) {
-  .sos-journal .vessel-opening h1.sos-h1 { font-size: clamp(38px, 4.2vw, 52px); }
-}
-.vessel-opening img { grid-area: plate; align-self: center; width: 100%; height: auto; }
-@media (max-width: 600px) {
-  .vessel-opening {
-    grid-template-columns: 1fr 112px;
-    grid-template-areas: "kicker plate" "title title";
-    row-gap: 8px;
-    padding-block: 0 18px;
+/* The reading measure stays narrow below the full-width signal plate. */
+@media screen {
+  .sos-container.signal-article { max-width: 1240px; padding-top: 0; overflow: clip; }
+  .sos-journal article.signal-article > :not(.signal-opening) { max-width: 712px; margin-inline: auto; }
+  .signal-opening {
+    display: grid;
+    grid-template-columns: 53% 47%;
+    grid-template-rows: 1.35fr 1fr auto auto;
+    margin-bottom: 40px;
   }
-  .vessel-opening .sos-kicker { align-self: center; margin: 0; }
+  .signal-opening__title { align-self: end; padding-top: 32px; }
+  .signal-opening .journal-byline { display: contents; }
+  .signal-opening .material-section { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 110%; max-height: 500px; }
+  .sos-journal .signal-opening h1.sos-h1 {
+    margin: 28px 0 18px;
+    font: 460 clamp(48px, 7vw, 86px)/.98 var(--sos-serif);
+    letter-spacing: -.036em;
+    text-wrap: wrap;
+  }
+  .signal-opening .journal-byline__deck { grid-area: 2 / 1; max-width: 45ch; padding-bottom: 32px; }
+  .signal-opening .article-review-band { grid-area: 3 / 1 / 4 / -1; padding-top: 18px; }
+  .signal-opening .journal-byline__dates { grid-area: 4 / 1 / 5 / -1; padding-block: 8px 16px; border-bottom: 1px solid var(--sos-line); }
+  .signal-opening .sos-morse { grid-area: 3 / 2; justify-self: end; align-self: center; padding-top: 18px; }
+  @media (max-width: 760px) {
+    .signal-opening { grid-template-columns: 1fr; grid-template-rows: auto; margin-bottom: 28px; }
+    .signal-opening .material-section { grid-area: 3 / 1; width: calc(100% + 48px); margin: 0 -24px 20px; height: 42vw; }
+    .signal-opening .article-review-band { grid-area: 4 / 1; }
+    .signal-opening .journal-byline__dates { grid-area: 5 / 1; }
+    .signal-opening .sos-morse { grid-area: 6 / 1; justify-self: start; }
+    .signal-opening .journal-byline__deck { padding-bottom: 8px; }
+    .sos-journal .signal-opening h1.sos-h1 { font-size: 11.5vw; }
+  }
 }

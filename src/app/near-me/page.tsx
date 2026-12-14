@@ -31,7 +31,7 @@ export default function NearMePage() {
   return (
     <div className="sos-container sos-journal-care" style={{ maxWidth: 880 }}>
       <JsonLd data={jsonLd} />
-      <StepHeader as="h1" step="care" title="Who treats this near you" className="sos-page-head" more={{ href: "/map/rankings", label: "Metros ranked →" }}>
+      <StepHeader as="h1" step="care" title={<>Who treats this <em>near you</em></>} className="sos-page-head" more={{ href: "/map/rankings", label: "Metros ranked →" }}>
         Enter a zip and get the nearest testosterone clinics, GLP-1 prescribers, licensed
         compounding pharmacies, and serious strength gyms. Distances are measured from the
         center of your zip. Prices are what members report paying; until three members have

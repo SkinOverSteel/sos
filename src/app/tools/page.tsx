@@ -18,7 +18,7 @@ export default function ToolsHub() {
   return (
     <div className="sos-container tools-index">
       <JsonLd data={toolsHubJsonLd()} />
-      <StepHeader as="h1" step="measure" title="Turn the worry into a number" className="sos-page-head">
+      <StepHeader as="h1" step="measure" title={<>Turn the worry into <em>a number</em></>} className="sos-page-head">
         Screen, calculate, estimate costs, or prepare for an appointment. The
         self-check and testosterone calculator save results in this browser for
         visit prep.

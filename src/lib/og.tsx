@@ -18,19 +18,18 @@ import { METROS, miiOpacity } from "@/lib/nearme";
  *
  * The hero is the page's own title with its evidence grade rendered as the
  * brand's outline badge, so a shared link carries the trust signal (the grade)
- * before anyone clicks. Literal Journal inks and local fonts render on the server.
+ * before anyone clicks. Literal field inks and local fonts render on the server.
  */
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const fontsDir = join(process.cwd(), "src/assets/brand/share-fonts");
 const fonts = [
-  { name: "Journal Serif", data: readFileSync(join(fontsDir, "serif.ttf")), weight: 500 as const },
   { name: "Journal Sans", data: readFileSync(join(fontsDir, "sans.ttf")), weight: 600 as const },
 ];
 function ShareBrand() {
   return <div style={{ display: "flex", alignItems: "center", gap: 16, color: shareInk.title, fontSize: 32 }}>
-    <Emblem color={shareInk.signal} width={112} />SKIN OVER STEEL
+    <Emblem color={shareInk.title} accent={shareInk.skin} width={112} />SKIN OVER STEEL
   </div>;
 }
 
@@ -53,7 +52,7 @@ function pill(label: string, color: string, grade?: Grade) {
         gap: 12,
         border: `2px solid ${color}`,
         color,
-        borderRadius: 10,
+        borderRadius: 2,
         padding: "10px 22px",
         fontSize: 24,
         fontWeight: 600,
@@ -66,76 +65,54 @@ function pill(label: string, color: string, grade?: Grade) {
   );
 }
 
-export function card(kicker: string, title: string, label: string, color: string, grade?: Grade) {
+function RecorderGrid() {
+  const vertical = Array.from({ length: 37 }, (_, i) => `M${24 + i * 32} 0v630`);
+  const horizontal = Array.from({ length: 20 }, (_, i) => `M0 ${11 + i * 32}h1200`);
+  return (
+    <div style={{ display: "flex", position: "absolute", left: 0, top: 0 }}>
+      <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+        <path d={[...vertical, ...horizontal].join("")} stroke={shareInk.rule} opacity=".55" />
+        <path d="M24 63V43h20M1156 43h20v20M24 567v20h20M1156 587h20v-20" stroke={shareInk.skin} strokeWidth="2" />
+      </svg>
+    </div>
+  );
+}
+
+type CardProps = { section: string; title: string; grade?: Grade; label?: string };
+
+export function card({ section, title, grade, label = "Guide" }: CardProps) {
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 76,
-          backgroundColor: shareInk.ground,
-          fontFamily: "Journal Sans",
-        }}
-      >
-        {/* header: wordmark + grade/tool pill */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <ShareBrand />
-          {pill(label, color, grade)}
+    <div style={{
+      display: "flex", flexDirection: "column", justifyContent: "space-between",
+      width: "100%", height: "100%", padding: "74px 88px",
+      backgroundColor: shareInk.ground, fontFamily: "Journal Sans",
+    }}>
+      <RecorderGrid />
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <ShareBrand />
+        {grade ? pill(evidence[grade].label, shareInk.grades[grade], grade) : pill(label, shareInk.skin)}
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", width: 984 }}>
+        <div style={{ fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: shareInk.skin, marginBottom: 18 }}>
+          {section}
         </div>
-
-        {/* middle: section kicker + the page title (hero) */}
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ borderTop: `1px solid ${shareInk.rule}`, paddingTop: 20, fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: shareInk.muted, marginBottom: 22 }}>
-            {kicker}
-          </div>
-          <div style={{ fontFamily: "Journal Serif", fontSize: titleSize(title), fontWeight: 500, lineHeight: 1.05, color: shareInk.title, maxWidth: 1010 }}>
-            {title}
-          </div>
-        </div>
-
-        {/* footer: domain + Morse SOS ( ··· ––– ··· ) signature */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span style={{ fontSize: 22, letterSpacing: 2, color: shareInk.muted }}>skinoversteel.com</span>
-          <ShareSignal />
+        <div style={{ fontSize: titleSize(title), fontWeight: 600, lineHeight: 1.08, color: shareInk.title }}>
+          {title}
         </div>
       </div>
-    ),
+      <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
+        <span style={{ fontSize: 22, letterSpacing: 2, color: shareInk.muted }}>skinoversteel.com</span>
+        <div style={{ flex: 1, height: 1, backgroundColor: shareInk.skin, opacity: 0.4 }} />
+        <ShareSignal />
+      </div>
+    </div>,
     { ...size, fonts },
   );
 }
 
 export function articleOg(slug: string) {
   const a = articles.find((x) => x.slug === slug);
-  if (!a) return card("Skin Over Steel", "Men's health, evidence-graded", "Guide", shareInk.signal);
-  const g = evidence[a.grade];
-  if (slug === "erectile-function-signal") {
-    const vessel = readFileSync(join(process.cwd(), "public/editorial/vessel-engraving.svg"));
-    return new ImageResponse(
-      <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", backgroundColor: shareInk.ground, color: shareInk.title, fontFamily: "Journal Sans" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 60px", backgroundColor: shareInk.panel }}>
-          <ShareBrand />
-          {pill(g.label, shareInk.grades[a.grade], a.grade)}
-        </div>
-        <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "space-between", padding: "0 60px" }}>
-          <div style={{ display: "flex", flexDirection: "column", width: 644 }}>
-            <span style={{ color: shareInk.muted, textTransform: "uppercase", fontSize: 23, letterSpacing: 3 }}>{a.section}</span>
-            <span style={{ marginTop: 22, fontFamily: "Journal Serif", fontSize: 66, lineHeight: 1.04 }}>{a.title}</span>
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`data:image/svg+xml;base64,${vessel.toString("base64")}`} width={430} height={301} alt="" />
-        </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0 60px", padding: "24px 0 40px", borderTop: `1px solid ${shareInk.rule}`, color: shareInk.muted, fontSize: 23 }}>
-          <span>skinoversteel.com</span><ShareSignal />
-        </div>
-      </div>,
-      { ...size, fonts },
-    );
-  }
-  return card(a.section, a.title, g.label, shareInk.grades[a.grade], a.grade);
+  return card(a ?? { section: "Skin Over Steel", title: "Men's health, evidence-graded" });
 }
 
 export function articleAlt(slug: string) {
@@ -143,15 +120,9 @@ export function articleAlt(slug: string) {
   return a ? `${a.title} · Skin Over Steel` : "Skin Over Steel";
 }
 
-/** A standalone page that is neither an article nor a tool (e.g. /labs). */
-export function pageOg(kicker: string, title: string, label: string, grade?: Grade) {
-  return card(kicker, title, label, grade ? shareInk.grades[grade] : shareInk.signal, grade);
-}
-
 export function toolOg(slug: string) {
   const t = tools.find((x) => x.slug === slug);
-  if (!t) return card("Skin Over Steel", "Men's health, evidence-graded", "Tool", shareInk.signal);
-  return card(t.kind, t.title, "Tool", shareInk.signal);
+  return card({ section: t?.kind ?? "Skin Over Steel", title: t?.title ?? "Men's health, evidence-graded", label: "Tool" });
 }
 
 export function toolAlt(slug: string) {
@@ -182,6 +153,7 @@ export function rankingsOg() {
           fontFamily: "Journal Sans",
         }}
       >
+        <RecorderGrid />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <ShareBrand />
           {pill("Metros ranked", shareInk.signal)}
@@ -191,7 +163,7 @@ export function rankingsOg() {
           <div style={{ fontSize: 20, letterSpacing: 6, textTransform: "uppercase", color: shareInk.muted, marginBottom: 14 }}>
             Metabolic Infrastructure Index
           </div>
-          <div style={{ fontFamily: "Journal Serif", fontSize: 48, fontWeight: 500, lineHeight: 1.05, color: shareInk.title, marginBottom: 26 }}>
+          <div style={{ fontFamily: "Journal Sans", fontSize: 48, fontWeight: 600, lineHeight: 1.05, color: shareInk.title, marginBottom: 26 }}>
             Where the access actually is
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
