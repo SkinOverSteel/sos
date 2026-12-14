@@ -461,7 +461,8 @@ export function formatLabEntry(raw: string, unit: string) {
 
 export function packetToPlainText(
   packet: ClinicianPrepPacket,
-  logSummary: LogSummary | null
+  logSummary: LogSummary | null,
+  { includeLatestNote = false } = {}
 ): string {
   const lines: string[] = [
     "SKIN OVER STEEL — PATIENT VISIT SUMMARY",
@@ -560,7 +561,7 @@ export function packetToPlainText(
         logSummary.latestDate ? ` (latest: ${logSummary.latestDate})` : ""
       }`
     );
-    if (logSummary.latestNotes) lines.push(`   Latest note: ${logSummary.latestNotes}`);
+    if (includeLatestNote && logSummary.latestNotes) lines.push(`   Latest note: ${logSummary.latestNotes}`);
     lines.push("");
   }
 

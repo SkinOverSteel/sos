@@ -81,7 +81,7 @@ export function PrepPacketView() {
   const uid = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   type Format = "print" | "text" | "json";
-  const [review, setReview] = useState<{ format: Format; content: string } | null>(null);
+
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const raw = useSyncExternalStore(subscribePacket, packetRaw, () => null);
   const stored = useMemo(() => parsePacket(raw), [raw]);
@@ -171,13 +171,27 @@ export function PrepPacketView() {
     setCleared(complete);
   }
 
+  const [review, setReview] = useState<{
+    format: Format;
+    raw: typeof raw;
+    log: LogSummary | null;
+    includeLatestNote: boolean;
+  } | null>(null);
+
   function preview(format: Format) {
-    const data = { ...packet, questions };
-    const content = format === "text" ? packetToPlainText(data, logSummary)
-      : format === "json" ? JSON.stringify(data, null, 2) : "";
-    setReview({ format, content });
+    setReview({ format, raw, log: logSummary, includeLatestNote: false });
     dialog.current?.showModal();
   }
+
+  const changed = review && (review.raw !== raw || review.log !== logSummary);
+  const active = changed ? null : review;
+  const content = useMemo(() => {
+    if (!active || active.format === "print") return "";
+    const data = { ...packet, questions };
+    return active.format === "text"
+      ? packetToPlainText(data, active.log, { includeLatestNote: active.includeLatestNote })
+      : JSON.stringify(data, null, 2);
+  }, [active, packet, questions]);
 
   async function handleCopyPlainText(content: string) {
     try {
@@ -354,20 +368,29 @@ export function PrepPacketView() {
       </section>
       <dialog ref={dialog} className="visit-review no-print" aria-labelledby={uid + "-review"} onClose={() => setReview(null)}>
         <h2 className="sos-h2" id={uid + "-review"}>Review before sharing</h2>
-        <p className="sos-note">Questions can contain personal details. {review?.format === "json"
+        <p className="sos-note">Questions can contain personal details. {active?.format === "json"
           ? "JSON includes packet fields and questions, without the separate Log."
-          : review?.format === "text" ? "Text includes the latest Log notes when available." : "Print includes a Log summary without free-text check-in notes."}</p>
-        {review && <div className="visit-preview" tabIndex={0}>
-          {review.format === "print" ? sheet : <pre>{review.content}</pre>}
+          : active?.format === "text" ? "Check the text below before copying." : "Print includes a Log summary without free-text check-in notes."}</p>
+        {changed && <p role="alert">Your packet or Log changed. Close this preview and review the updated details before sharing.</p>}
+        {active?.format === "text" && active.log?.latestNotes && (
+          <label>
+            <input type="checkbox" checked={active.includeLatestNote}
+              onChange={event => setReview({ ...active, includeLatestNote: event.target.checked })} />
+            {" "}Include my latest Log note in this copy
+          </label>
+        )}
+        {active && <div className="visit-preview" tabIndex={0}>
+          {active.format === "print" ? sheet : <pre>{content}</pre>}
         </div>}
         <div className="sos-packet__actions">
           <button type="button" className="sos-btn sos-btn--ghost" onClick={() => dialog.current?.close()}>Cancel</button>
-          {review && <button type="button" className="sos-btn sos-btn--primary" onClick={() => {
+          {active && <button type="button" className="sos-btn sos-btn--primary" onClick={() => {
             dialog.current?.close();
-            if (review.format === "print") window.print();
-            else if (review.format === "text") void handleCopyPlainText(review.content);
-            else handleExportJson(review.content);
-          }}>{review.format === "print" ? "Continue to print" : review.format === "text" ? "Copy text" : "Download JSON"}</button>}
+            if (packetRaw() !== active.raw || logSnapshot() !== active.log) return;
+            if (active.format === "print") window.print();
+            else if (active.format === "text") void handleCopyPlainText(content);
+            else handleExportJson(content);
+          }}>{active.format === "print" ? "Continue to print" : active.format === "text" ? "Copy text" : "Download JSON"}</button>}
         </div>
       </dialog>
       {/* ---------- privacy + actions ---------- */}

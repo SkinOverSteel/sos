@@ -142,3 +142,11 @@ test("the visit text distinguishes assumed inputs, units and pending labs", () =
   assert.match(text, /HbA1c: pending\n/);
   assert.match(text, /hs-CRP: 2 mg\/L\n/);
 });
+
+test("plain text requires explicit permission for each copy of the latest note", () => {
+  const log = { checkInCount: 1, latestNotes: "personal note", latestSideEffects: "headache" };
+  assert.match(packetToPlainText(base(), log, { includeLatestNote: true }), /personal note/);
+  const ordinary = packetToPlainText(base(), log);
+  assert.doesNotMatch(ordinary, /personal note/);
+  assert.match(ordinary, /headache/);
+});

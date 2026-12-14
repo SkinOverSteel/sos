@@ -147,6 +147,8 @@ test("reviews the exact clipboard and JSON payloads and isolates Log notes from 
   await expect(dialog).not.toContainText("private observation");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Copy as plain text" }).click();
+  await expect(dialog.locator("pre")).not.toContainText("private observation");
+  await dialog.getByRole("checkbox").check();
   const text = await dialog.locator("pre").textContent();
   expect(text).toContain("private observation");
   await dialog.getByText("Copy text").click();
@@ -173,4 +175,31 @@ test("the assumed albumin label follows the calculation until manually replaced"
   await expect(sheet).toContainText("4.1 g/dL");
   await expect(sheet).not.toContainText("(assumed)");
   await expect(sheet).not.toContainText("Calc. free T");
+});
+
+test("note consent resets and clearing another tab invalidates every open review", async ({ page, context }) => {
+  await page.goto("/prep-packet");
+  const other = await context.newPage();
+  await other.goto("/prep-packet");
+  const dialog = page.getByRole("dialog");
+  for (const button of ["Copy as plain text", "Export JSON", "Print / save as PDF"]) {
+    await other.evaluate(() => localStorage.setItem("sos.log.v1", JSON.stringify({
+      checkins: [{ date: "2026-01-18", notes: "private observation" }],
+    })));
+    await expect(page.locator(".visit-overview li").filter({ hasText: "Log" })).toContainText("Included");
+    const trigger = page.getByRole("button", { name: button });
+    await trigger.click();
+    if (button === "Copy as plain text") {
+      await dialog.getByRole("checkbox").check();
+      await page.keyboard.press("Escape");
+      await trigger.click();
+      await expect(dialog.getByRole("checkbox")).not.toBeChecked();
+      await dialog.getByRole("checkbox").check();
+    }
+    await other.evaluate(() => localStorage.removeItem("sos.log.v1"));
+    await expect(dialog.getByRole("alert")).toContainText("changed");
+    await expect(dialog.locator(".visit-preview")).toHaveCount(0);
+    await expect(dialog.getByRole("button")).toHaveCount(1);
+    await dialog.getByText("Cancel").click();
+  }
 });
