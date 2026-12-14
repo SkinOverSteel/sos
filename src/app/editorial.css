@@ -155,3 +155,38 @@
   .lost-signal { grid-template-columns: 1fr; max-width: 520px; }
   .lost-signal__number { font-size: min(40vw, 210px); }
 }
+
+.grade-context { flex: 1 0 100%; min-width: 0; }
+.grade-context summary {
+  cursor: pointer;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.grade-context p {
+  max-width: 65ch;
+  border-left: 2px solid var(--sos-skin);
+  padding: 4px 14px 10px;
+  font: 400 16px/1.55 var(--sos-sans);
+}
+.rating-trend { margin: 0; min-width: 0; }
+.rating-trend svg { display: block; font: 11px var(--sos-mono); fill: var(--sos-text-md); }
+.rating-trend p { margin: 0; font: 12px/1.5 var(--sos-sans); }
+@media screen {
+  .rating-trend { border-top: 1px solid var(--sos-line); padding-top: 14px; }
+  .rating-trend__readout { color: var(--sos-signal); font: 13px/1.6 var(--sos-mono); margin-block: 8px; }
+  .rating-trend input { display: block; width: 100%; height: 44px; accent-color: var(--sos-signal); }
+}
+@media print {
+  .rating-trend input, .rating-trend__readout, .rating-trend__cursor { display: none; }
+  .rating-trend svg { max-width: 300px; }
+}
+
+/* The clinician copy stays static even in the on-screen print preview. */
+.sos-letterhead .rating-trend input,
+.sos-letterhead .rating-trend__readout,
+.sos-letterhead .rating-trend__cursor { display: none; }
+.sos-letterhead .rating-trend svg { pointer-events: none; max-width: 300px; }
+@media screen {
+  .sos-letterhead .rating-trend { --sos-signal: #006682; }
+}

@@ -292,3 +292,23 @@ test.describe("The Log", () => {
     expect(requests.filter((u) => !/fonts\.(googleapis|gstatic)\.com/.test(u))).toEqual([]);
   });
 });
+
+test("same-day check-ins stay individually selectable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/log");
+  await page.getByRole("button", { name: "Start a log" }).click();
+  await page.getByLabel("Category").selectOption("pde5");
+  for (const value of ["2", "4"]) {
+    await page.getByLabel("Date").nth(1).fill("2026-08-05");
+    for (const name of ["Hard enough for penetration", "Confidence"]) {
+      await page.getByRole("group", { name }).getByRole("button", { name: value, exact: true }).click();
+    }
+    await page.getByRole("button", { name: "Add check-in" }).click();
+  }
+  const slider = page.getByRole("slider", { name: "Confidence by check-in" });
+  await expect(slider).toHaveAttribute("aria-valuetext", /4 of 5/);
+  await slider.press("ArrowLeft");
+  await expect(slider).toHaveAttribute("aria-valuetext", /2 of 5/);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("slider")).toHaveCount(0);
+});

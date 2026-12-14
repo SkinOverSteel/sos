@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   createEmptyPacket,
+  compareLogScores,
   getSeededQuestions,
   getSmartPrompts,
   isSiteStorageKey,
@@ -98,6 +99,8 @@ test("summarizeLog fallbacks", () => {
   assert.equal(summarizeLog("x"), null);
   assert.equal(summarizeLog({}), null);
   assert.equal(summarizeLog({ checkins: "nope" }), null);
+  assert.equal(summarizeLog({ checkins: [null] }), null);
+  assert.equal(summarizeLog({ intervention: { name: {} } }), null);
 });
 
 test("clear-all key matcher covers the site's prefixes only", () => {
@@ -117,4 +120,49 @@ test("plain-text export includes every section that has data", () => {
   for (const s of ["18/25", "Harder to keep", "Gradual onset", "SHBG", "~$100/mo", "Tadalafil", "1. What next?"]) {
     assert.ok(txt.includes(s), s);
   }
+});
+
+test("only chronological paired Log scores can show change", () => {
+  const pair = { baselineShim: 15, baselineDate: "2026-01-02", outcomeShim: 19, outcomeDate: "2026-03-02", checkInCount: 1 };
+  assert.match(compareLogScores(pair)!.description, /\+4 points/);
+  assert.match(compareLogScores({ ...pair, outcomeShim: 14 })!.description, /-1 point\./);
+  for (const patch of [
+    { outcomeShim: null, latestFirmness: 5 }, { baselineShim: 4 }, { outcomeShim: 26 },
+    { outcomeShim: 18.5 }, { baselineDate: pair.outcomeDate }, { outcomeDate: "2026-02-30" },
+    { outcomeDate: "2025-12-01" },
+  ]) assert.equal(compareLogScores({ ...pair, ...patch }), null);
+});
+
+test("the visit text distinguishes assumed inputs, units and pending labs", () => {
+  const text = packetToPlainText({ ...base(), labSnapshot: {
+    date: "2026-03-01", albumin: 4.3, albuminAssumed: true, lh: "5", hba1c: "pending", hsCrp: "2 mg/L",
+  } }, null);
+  assert.match(text, /4\.3 g\/dL \(assumed\)/);
+  assert.match(text, /LH: 5 mIU\/mL/);
+  assert.match(text, /HbA1c: pending\n/);
+  assert.match(text, /hs-CRP: 2 mg\/L\n/);
+});
+
+test("plain text requires explicit permission for each copy of the latest note", () => {
+  const log = { checkInCount: 1, latestNotes: "personal note", latestSideEffects: "headache" };
+  assert.match(packetToPlainText(base(), log, { includeLatestNote: true }), /personal note/);
+  const ordinary = packetToPlainText(base(), log);
+  assert.doesNotMatch(ordinary, /personal note/);
+  assert.match(ordinary, /headache/);
+});
+
+test("timeline history does not expand the clipboard summary or carry check-in notes", () => {
+  const log = summarizeLog({
+    intervention: { name: "Example", started: "2026-10-01" },
+    checkins: [
+      { date: "2026-10-15", notes: "personal", sideEffects: "latest observation" },
+      { date: "2026-10-08", notes: "private", sideEffects: "earlier observation" },
+    ],
+  });
+  assert.equal(log?.started, "2026-10-01");
+  assert.deepEqual(log?.observations?.map(item => item.date), ["2026-10-08", "2026-10-15"]);
+  assert.doesNotMatch(JSON.stringify(log?.observations), /personal|private/);
+  const text = packetToPlainText(base(), log);
+  assert.match(text, /latest observation/);
+  assert.doesNotMatch(text, /earlier observation|personal|private/);
 });

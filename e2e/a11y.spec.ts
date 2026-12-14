@@ -31,6 +31,7 @@ const PAGES = [
   "/tools/appointment-sheet",
   "/tools/treatment-cost?scenario=ed-bundled-clinic",
   "/prep-packet",
+  "/learn/is-it-helping",
 ];
 
 type AxeResult = { violations: { id: string; impact: string; help: string; nodes: { target: string[]; failureSummary?: string }[] }[] };
@@ -49,3 +50,20 @@ for (const path of PAGES) {
     expect(result.violations, report).toEqual([]);
   });
 }
+
+test("the visit print review is accessible on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/prep-packet");
+  const trigger = page.getByRole("button", { name: "Print / save as PDF" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await page.addScriptTag({ content: axeSource });
+  const result = await page.evaluate(async () => {
+    // @ts-expect-error axe is injected above
+    return await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] });
+  }) as AxeResult;
+  expect(result.violations).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});

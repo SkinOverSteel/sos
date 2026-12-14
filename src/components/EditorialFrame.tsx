@@ -6,7 +6,7 @@ export function EditorialFrame({ frame, hero = false }: { frame: Frame; hero?: b
   const wide = panoramas.some(name => name === frame);
   return (
     <div className={hero ? "editorial-frame portrait" : "editorial-frame"} data-frame={frame} aria-hidden="true">
-      <Image src={`/editorial/${frame}.webp`} alt="" width={wide ? 760 : 506} height={wide ? 246 : 506} unoptimized loading={hero ? "eager" : "lazy"} />
+      <Image src={`/editorial/${frame}.webp`} alt="" width={wide ? 760 : 506} height={wide ? 246 : 506} unoptimized fetchPriority={hero ? "high" : undefined} loading={hero ? "eager" : "lazy"} />
     </div>
   );
 }

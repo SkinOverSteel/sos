@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 export const PREP_PACKET_STORAGE_KEY = "sos_clinician_packet_v1";
 const PACKET_EVENT = "sos:prep-packet-updated";
 
@@ -12,6 +14,7 @@ export type LabSnapshot = {
   totalTUnit?: "ng/dL" | "nmol/L";
   shbg?: number;
   albumin?: number;
+  albuminAssumed?: boolean;
   freeT?: number;
   bioavailableT?: number;
   freeTPct?: number;
@@ -79,32 +82,48 @@ export function createEmptyPacket(): ClinicianPrepPacket {
   };
 }
 
-export function loadPacket(): ClinicianPrepPacket {
-  if (typeof window === "undefined") return createEmptyPacket();
+// Never replace an unreadable or newer packet with a blank one on the next edit.
+const text = z.string();
+const value = z.number().optional();
+const packetSchema = z.object({
+  version: z.literal(1),
+  updatedAt: text,
+  questions: z.array(z.object({ id: text, text })),
+  symptomBaseline: z.object({ score: z.number().int().min(5).max(25), severity: text, date: text }).optional(),
+  labSnapshot: z.object({
+    date: text, totalT: value, totalTUnit: z.enum(["ng/dL", "nmol/L"]).optional(),
+    shbg: value, albumin: value, albuminAssumed: z.boolean().optional(), freeT: value, bioavailableT: value, freeTPct: value, bioavailableTPct: value,
+    lh: text.optional(), fsh: text.optional(), hba1c: text.optional(), hsCrp: text.optional(), fastingInsulin: text.optional(),
+  }).optional(),
+  costEstimate: z.object({ mode: text, channel: text, annualTotal: z.number(), monthlyTotal: z.number(), date: text }).optional(),
+  medicationsHistory: z.object({ whatChanged: text, currentMeds: text, duration: text, updatedAt: text.optional() }).optional(),
+  appointment: z.object({
+    situation: text, started: text, onset: text, morning: text, labsBringing: z.array(text), updatedAt: text.optional(),
+  }).optional(),
+});
+
+// null means absent. undefined means storage could not be read.
+export function packetRaw(): string | null | undefined {
   try {
-    const raw = window.localStorage.getItem(PREP_PACKET_STORAGE_KEY);
-    if (!raw) return createEmptyPacket();
-    const parsed = JSON.parse(raw) as Partial<ClinicianPrepPacket>;
-    if (parsed && parsed.version === 1) {
-      return {
-        version: 1,
-        updatedAt: parsed.updatedAt || new Date().toISOString(),
-        symptomBaseline: parsed.symptomBaseline,
-        labSnapshot: parsed.labSnapshot,
-        costEstimate: parsed.costEstimate,
-        medicationsHistory: parsed.medicationsHistory,
-        appointment: parsed.appointment,
-        questions: Array.isArray(parsed.questions) ? parsed.questions : [],
-      };
-    }
+    return window.localStorage.getItem(PREP_PACKET_STORAGE_KEY);
   } catch {
-    // Ignore malformed storage
+    return undefined;
   }
-  return createEmptyPacket();
 }
 
-export function savePacket(packet: ClinicianPrepPacket): void {
-  if (typeof window === "undefined") return;
+export function parsePacket(raw: string | null | undefined): ClinicianPrepPacket | null {
+  if (raw === null) return createEmptyPacket();
+  if (raw === undefined) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    return packetSchema.safeParse(parsed).success ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function savePacket(packet: ClinicianPrepPacket): boolean {
+  if (typeof window === "undefined") return false;
   try {
     const next: ClinicianPrepPacket = {
       ...packet,
@@ -113,18 +132,19 @@ export function savePacket(packet: ClinicianPrepPacket): void {
     };
     window.localStorage.setItem(PREP_PACKET_STORAGE_KEY, JSON.stringify(next));
     window.dispatchEvent(new CustomEvent(PACKET_EVENT, { detail: next }));
+    return true;
   } catch {
-    // Ignore storage quota / privacy mode errors
+    return false;
   }
 }
 
 export function updatePacket(
   updater: (prev: ClinicianPrepPacket) => ClinicianPrepPacket
-): ClinicianPrepPacket {
-  const current = loadPacket();
+): ClinicianPrepPacket | null {
+  const current = parsePacket(packetRaw());
+  if (!current) return null;
   const next = updater(current);
-  savePacket(next);
-  return next;
+  return savePacket(next) ? next : null;
 }
 
 export function clearPacket(): void {
@@ -154,39 +174,38 @@ export function isSiteStorageKey(key: string): boolean {
   return key.startsWith("sos.") || key.startsWith("sos_");
 }
 
-export function clearAllLocalData(): void {
-  if (typeof window === "undefined") return;
-  for (const store of [window.localStorage, window.sessionStorage]) {
+export function clearAllLocalData(): boolean {
+  if (typeof window === "undefined") return false;
+  let complete = true;
+  for (const name of ["localStorage", "sessionStorage"] as const) {
     try {
+      const store = window[name];
       const keys = new Set<string>(LOCAL_DATA_KEYS);
       for (let i = 0; i < store.length; i++) {
-        const k = store.key(i);
-        if (k && isSiteStorageKey(k)) keys.add(k);
+        const key = store.key(i);
+        if (key && isSiteStorageKey(key)) keys.add(key);
       }
-      keys.forEach((k) => store.removeItem(k));
+      for (const key of keys) {
+        try {
+          store.removeItem(key);
+          if (store.getItem(key) !== null) complete = false;
+        } catch {
+          complete = false;
+        }
+      }
     } catch {
-      // Storage blocked: nothing to clear.
+      complete = false;
     }
   }
-  window.dispatchEvent(new CustomEvent(PACKET_EVENT, { detail: createEmptyPacket() }));
+  window.dispatchEvent(new Event(PACKET_EVENT));
+  return complete;
 }
 
-export function subscribePacket(
-  listener: (packet: ClinicianPrepPacket) => void
-): () => void {
+export function subscribePacket(handleCustom: () => void): () => void {
   if (typeof window === "undefined") return () => {};
-
-  const handleCustom = (e: Event) => {
-    const detail = (e as CustomEvent<ClinicianPrepPacket>).detail;
-    listener(detail ?? loadPacket());
-  };
-
   const handleStorage = (e: StorageEvent) => {
-    if (e.key === PREP_PACKET_STORAGE_KEY) {
-      listener(loadPacket());
-    }
+    if (e.key === null || e.key === PREP_PACKET_STORAGE_KEY) handleCustom();
   };
-
   window.addEventListener(PACKET_EVENT, handleCustom);
   window.addEventListener("storage", handleStorage);
   return () => {
@@ -337,7 +356,9 @@ export function getSeededQuestions(
       text: `I estimated about $${packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/month for ${packet.costEstimate.mode} (${packet.costEstimate.channel}). Are there lower-cost legitimate options you would consider equivalent?`,
     });
   }
-  if (log && log.checkInCount > 0) {
+  if (compareLogScores(log)) {
+    qs.push({ id: "q-scores", text: "How should we interpret my two SHIM scores alongside what I noticed day to day?" });
+  } else if (log && log.checkInCount > 0) {
     qs.push({
       id: "q-log",
       text: `I have ${log.checkInCount} weekly check-in${log.checkInCount === 1 ? "" : "s"} logged${
@@ -357,6 +378,8 @@ export type LogSummary = {
   baselineDate?: string;
   baselineShim?: number | null;
   interventionName?: string;
+  started?: string;
+  observations?: Array<{ date?: string; firmness?: number; confidence?: number; sideEffects?: string }>;
   latestDate?: string;
   checkInCount: number;
   latestFirmness?: number;
@@ -364,30 +387,53 @@ export type LogSummary = {
   latestNotes?: string;
   latestSideEffects?: string;
   outcome?: string;
+  outcomeShim?: number | null;
+  outcomeDate?: string;
 };
 
-/** Summarise a raw stored Log (sos.log.v1). Pure and tolerant of partial data. */
-export function summarizeLog(raw: unknown): LogSummary | null {
-  if (!raw || typeof raw !== "object") return null;
-  const parsed = raw as {
-    baseline?: { date?: string; shim?: number | null };
-    intervention?: { name?: string } | null;
-    checkins?: Array<{
-      date?: string;
-      notes?: string;
-      sideEffects?: string;
-      firmness?: number;
-      confidence?: number;
-    }>;
-    outcome?: { result?: string } | null;
+// Only pair two full scores from the same Log, never weekly ratings or the standalone screen.
+export function compareLogScores(log: LogSummary | null) {
+  if (!log) return null;
+  const { baselineShim: start, outcomeShim: end, baselineDate: from, outcomeDate: to } = log;
+  const validDate = (day?: string): day is string =>
+    typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+    Number.isFinite(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
+  const score = (n?: number | null): n is number =>
+    typeof n === "number" && Number.isInteger(n) && n >= 5 && n <= 25;
+  if (!validDate(from) || !validDate(to) || from >= to || !score(start) || !score(end)) return null;
+  const delta = end - start;
+  const change = delta === 0 ? "no change" : `${delta > 0 ? "+" : ""}${delta} point${Math.abs(delta) === 1 ? "" : "s"}`;
+  return {
+    points: [{ date: from, score: start }, { date: to, score: end }],
+    description: `Self-scored SHIM ${start}/25 (${from}) → ${end}/25 (${to}), ${change}. Scores alone cannot establish a cause.`,
   };
-  const checkins = Array.isArray(parsed.checkins) ? parsed.checkins : [];
+}
+
+const logScore = z.number().int().min(5).max(25).nullish();
+const summaryInput = z.object({
+  baseline: z.object({ date: text.optional(), shim: logScore }).nullish(),
+  intervention: z.object({ name: text.optional(), started: text.optional() }).nullish(),
+  checkins: z.array(z.object({
+    date: text.optional(), notes: text.optional(), sideEffects: text.optional(),
+    firmness: value, confidence: value,
+  })).optional(),
+  outcome: z.object({ result: text.optional(), date: text.optional(), shim: logScore }).nullish(),
+});
+
+/** Read only the fields needed for the packet, without trusting browser storage. */
+export function summarizeLog(raw: unknown): LogSummary | null {
+  const result = summaryInput.safeParse(raw);
+  if (!result.success) return null;
+  const parsed = result.data;
+  const checkins = parsed.checkins ?? [];
   const sorted = [...checkins].sort((a, b) => String(a.date ?? "").localeCompare(String(b.date ?? "")));
   const latest = sorted[sorted.length - 1];
-  if (!parsed.baseline?.date && !parsed.intervention && checkins.length === 0) return null;
+  if (!parsed.baseline?.date && !parsed.intervention && !parsed.outcome && checkins.length === 0) return null;
   return {
     baselineDate: parsed.baseline?.date,
     baselineShim: parsed.baseline?.shim ?? null,
+    started: parsed.intervention?.started,
+    observations: sorted.map(({ date, firmness, confidence, sideEffects }) => ({ date, firmness, confidence, sideEffects })),
     interventionName: parsed.intervention?.name || undefined,
     latestDate: latest?.date,
     checkInCount: checkins.length,
@@ -395,6 +441,8 @@ export function summarizeLog(raw: unknown): LogSummary | null {
     latestConfidence: latest?.confidence,
     latestNotes: latest?.notes || undefined,
     latestSideEffects: latest?.sideEffects || undefined,
+    outcomeDate: parsed.outcome?.date,
+    outcomeShim: parsed.outcome?.shim,
     outcome: parsed.outcome?.result,
   };
 }
@@ -409,9 +457,16 @@ export function readLogSummary(): LogSummary | null {
   }
 }
 
+// These inputs also accept notes and results that already specify a unit.
+export function formatLabEntry(raw: string, unit: string) {
+  const value = raw.trim();
+  return /^[<>≤≥]?\s*\d+(?:[.,]\d+)?$/.test(value) ? value + unit : value;
+}
+
 export function packetToPlainText(
   packet: ClinicianPrepPacket,
-  logSummary: LogSummary | null
+  logSummary: LogSummary | null,
+  { includeLatestNote = false } = {}
 ): string {
   const lines: string[] = [
     "SKIN OVER STEEL — PATIENT VISIT SUMMARY",
@@ -438,10 +493,11 @@ export function packetToPlainText(
   lines.push("2. LAB SNAPSHOT");
   if (packet.labSnapshot) {
     const l = packet.labSnapshot;
+    lines.push(`   Saved ${l.date} · Patient-reported inputs, calculated values are estimates.`);
     if (l.totalT !== undefined)
       lines.push(`   Total T: ${l.totalT} ${l.totalTUnit ?? "ng/dL"}`);
     if (l.shbg !== undefined) lines.push(`   SHBG: ${l.shbg} nmol/L`);
-    if (l.albumin !== undefined) lines.push(`   Albumin: ${l.albumin} g/dL`);
+    if (l.albumin !== undefined) lines.push(`   Albumin: ${l.albumin} g/dL${l.albuminAssumed ? " (assumed)" : ""}`);
     if (l.freeT !== undefined)
       lines.push(
         `   Calculated Free T: ${l.freeT.toFixed(2)} ng/dL (${l.freeTPct?.toFixed(2) ?? "—"}%)`
@@ -450,11 +506,11 @@ export function packetToPlainText(
       lines.push(
         `   Bioavailable T: ${l.bioavailableT.toFixed(1)} ng/dL (${l.bioavailableTPct?.toFixed(1) ?? "—"}%)`
       );
-    if (l.lh) lines.push(`   LH: ${l.lh}`);
-    if (l.fsh) lines.push(`   FSH: ${l.fsh}`);
-    if (l.hba1c) lines.push(`   HbA1c: ${l.hba1c}`);
-    if (l.hsCrp) lines.push(`   hs-CRP: ${l.hsCrp}`);
-    if (l.fastingInsulin) lines.push(`   Fasting Insulin: ${l.fastingInsulin}`);
+    if (l.lh) lines.push(`   LH: ${formatLabEntry(l.lh, " mIU/mL")}`);
+    if (l.fsh) lines.push(`   FSH: ${formatLabEntry(l.fsh, " mIU/mL")}`);
+    if (l.hba1c) lines.push(`   HbA1c: ${formatLabEntry(l.hba1c, "%")}`);
+    if (l.hsCrp) lines.push(`   hs-CRP: ${formatLabEntry(l.hsCrp, " mg/L")}`);
+    if (l.fastingInsulin) lines.push(`   Fasting Insulin: ${formatLabEntry(l.fastingInsulin, " µIU/mL")}`);
   } else {
     lines.push("   Not recorded yet.");
   }
@@ -494,7 +550,9 @@ export function packetToPlainText(
   if (logSummary) {
     lines.push("6. THE LOG (N=1 TRACKER) SUMMARY");
     if (logSummary.interventionName) lines.push(`   Intervention: ${logSummary.interventionName}`);
-    if (logSummary.baselineDate)
+    const comparison = compareLogScores(logSummary);
+    if (comparison) lines.push(`   ${comparison.description}`);
+    else if (logSummary.baselineDate)
       lines.push(
         `   Baseline: ${logSummary.baselineDate}${
           logSummary.baselineShim != null ? ` · IIEF-5 ${logSummary.baselineShim}/25` : ""
@@ -507,7 +565,7 @@ export function packetToPlainText(
         logSummary.latestDate ? ` (latest: ${logSummary.latestDate})` : ""
       }`
     );
-    if (logSummary.latestNotes) lines.push(`   Latest note: ${logSummary.latestNotes}`);
+    if (includeLatestNote && logSummary.latestNotes) lines.push(`   Latest note: ${logSummary.latestNotes}`);
     lines.push("");
   }
 

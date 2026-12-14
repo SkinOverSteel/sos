@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
-import { PrepPacketBanner } from "@/components/PrepPacketBanner";
+import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
 import { updatePacket } from "@/lib/prep-packet";
 
 /**
@@ -149,6 +149,7 @@ export function ShimTool() {
   const [answers, setAnswers] = useState<(number | null)[]>(
     Array(QUESTIONS.length).fill(null),
   );
+  const [saved, setSaved] = useState<SaveStatus>("idle");
   const [shown, setShown] = useState(false);
   const [stamp, setStamp] = useState("");
   const resultRef = useRef<HTMLDivElement>(null);
@@ -161,6 +162,7 @@ export function ShimTool() {
   );
 
   function choose(qi: number, value: number) {
+    setShown(false);
     setAnswers((prev) => {
       const next = [...prev];
       next[qi] = value;
@@ -176,7 +178,7 @@ export function ShimTool() {
       day: "numeric",
     });
     const computedBand = bandFor(total);
-    updatePacket((prev) => ({
+    const written = updatePacket((prev) => ({
       ...prev,
       symptomBaseline: {
         score: total,
@@ -184,6 +186,7 @@ export function ShimTool() {
         date: dateStr,
       },
     }));
+    setSaved(written ? "saved" : "failed");
     setShown(true);
     setStamp(dateStr);
     // Move focus to the readout so screen readers announce it and keyboard
@@ -192,6 +195,7 @@ export function ShimTool() {
   }
 
   function reset() {
+    setSaved("idle");
     setAnswers(Array(QUESTIONS.length).fill(null));
     setShown(false);
   }
@@ -204,7 +208,9 @@ export function ShimTool() {
         Answer for the <strong style={{ color: "var(--sos-text-md)" }}>past six months</strong>.
         Showing your result saves the score, severity band, and date in this
         browser’s <a href="/prep-packet">Clinician Prep Packet</a>. You can clear
-        the saved result there.
+        the saved result there. Starting over here leaves that copy in place.
+        If an item doesn’t apply, leave it unanswered and discuss it with a clinician
+        instead of guessing.
       </p>
 
       <div className="sos-frame">
@@ -219,6 +225,9 @@ export function ShimTool() {
           reveal();
         }}
       >
+        {!shown && saved === "saved" && (
+          <p className="sos-note" role="status">Your answers changed. Select “Read my score” again to update the saved result.</p>
+        )}
         {QUESTIONS.map((q, qi) => (
           <fieldset key={q.id} className="sos-fieldset">
             <legend className="sos-q">
@@ -300,6 +309,26 @@ export function ShimTool() {
             ))}</p>
           </div>
 
+          <details className="shim-breakdown">
+            <summary>How your answers add up</summary>
+            <p>Each answer contributes 1 to 5 points. The sum describes the past six months. A single answer cannot identify a cause.</p>
+            <ol>
+              {ITEM_SHORT.map((label, i) => (
+                <li key={label}>
+                  <span>{label}</span>
+                  <span className="shim-points" aria-hidden="true">
+                    {QUESTIONS[i].options.map((option, j) => (
+                      <i key={option} data-filled={j < (answers[i] ?? 0)} />
+                    ))}
+                  </span>
+                  <b>{answers[i]} / 5</b>
+                </li>
+              ))}
+            </ol>
+            <p>{answers.join(" + ")} = <strong>{total} / 25</strong></p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/10637462/">IIEF-5 validation study · Rosen et al., 1999</a>
+          </details>
+
           <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
             {band.lead}
           </p>
@@ -353,7 +382,7 @@ export function ShimTool() {
         </div>
 
         <PrepPacketBanner
-          visible={Boolean(band)}
+          status={saved}
           label="SHIM score added to your Clinician Prep Packet"
         />
 

@@ -1,24 +1,27 @@
 "use client";
 
-import { useId, useMemo, useState, useSyncExternalStore } from "react";
+import { useId, useRef, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { VisitTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import {
   AppointmentNotes,
   clearAllLocalData,
+  compareLogScores,
   ClinicianPrepPacket,
   ClinicianQuestion,
   createEmptyPacket,
+  formatLabEntry,
   getSeededQuestions,
   getSmartPrompts,
   LabSnapshot,
-  loadPacket,
+  parsePacket,
+  packetRaw,
+  savePacket,
   LogSummary,
   packetToPlainText,
-  PREP_PACKET_STORAGE_KEY,
   readLogSummary,
   subscribePacket,
-  updatePacket,
 } from "@/lib/prep-packet";
 import { OUTCOME_LABELS, type OutcomeResult } from "@/lib/log";
 
@@ -54,23 +57,6 @@ function logSnapshot(): LogSummary | null {
   return logCache.summary;
 }
 
-// The packet as an external store, cached by its raw string so the snapshot is
-// referentially stable between renders (a useSyncExternalStore requirement).
-const SERVER_PACKET = createEmptyPacket();
-const serverPacket = () => SERVER_PACKET;
-const subscribePacketStore = (cb: () => void) => subscribePacket(() => cb());
-let packetCache: { raw: string | null; packet: ClinicianPrepPacket } = { raw: null, packet: SERVER_PACKET };
-function packetSnapshot(): ClinicianPrepPacket {
-  let raw: string | null = null;
-  try {
-    raw = window.localStorage.getItem(PREP_PACKET_STORAGE_KEY);
-  } catch {
-    raw = null;
-  }
-  if (raw !== packetCache.raw) packetCache = { raw, packet: raw ? loadPacket() : SERVER_PACKET };
-  return packetCache.packet;
-}
-
 const LAB_TEXT_FIELDS = [
   ["lh", "LH (mIU/mL)"],
   ["fsh", "FSH (mIU/mL)"],
@@ -88,55 +74,69 @@ const LAB_NUM_FIELDS = [
 const today = () =>
   new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
-function setLab(patch: Partial<LabSnapshot>) {
-  updatePacket((prev) => ({
-    ...prev,
-    labSnapshot: { ...prev.labSnapshot, date: prev.labSnapshot?.date ?? today(), ...patch },
-  }));
-}
-
-function setAppointment(patch: Partial<AppointmentNotes>) {
-  updatePacket((prev) => ({
-    ...prev,
-    appointment: {
-      situation: "",
-      started: "",
-      onset: "",
-      morning: "",
-      labsBringing: [],
-      ...prev.appointment,
-      ...patch,
-      updatedAt: new Date().toISOString(),
-    },
-  }));
-}
-
-function setMeds(field: "whatChanged" | "currentMeds" | "duration", val: string) {
-  updatePacket((prev) => ({
-    ...prev,
-    medicationsHistory: {
-      whatChanged: prev.medicationsHistory?.whatChanged ?? "",
-      currentMeds: prev.medicationsHistory?.currentMeds ?? "",
-      duration: prev.medicationsHistory?.duration ?? "",
-      [field]: val,
-      updatedAt: new Date().toISOString(),
-    },
-  }));
-}
-
 function fmt(n: number | undefined, digits: number): string {
   return typeof n === "number" && Number.isFinite(n) ? n.toFixed(digits) : "—";
 }
 
 export function PrepPacketView() {
   const uid = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
+  type Format = "print" | "text" | "json";
+
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
-  const packet = useSyncExternalStore(subscribePacketStore, packetSnapshot, serverPacket);
+  const raw = useSyncExternalStore(subscribePacket, packetRaw, () => null);
+  const stored = useMemo(() => parsePacket(raw), [raw]);
+  const [draft, setDraft] = useState<{ base: typeof raw; packet: ClinicianPrepPacket } | null>(null);
+  const conflict = draft !== null && draft.base !== raw;
+  const packet = useMemo(() => draft?.packet ?? stored ?? createEmptyPacket(), [draft, stored]);
   const logSummary = useSyncExternalStore(subscribeLog, logSnapshot, () => null);
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
   const [newQuestion, setNewQuestion] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
-  const [cleared, setCleared] = useState(false);
+  const [cleared, setCleared] = useState<boolean | null>(null);
+
+  function updatePacket(edit: (previous: ClinicianPrepPacket) => ClinicianPrepPacket) {
+    const next = edit(packet);
+    setCleared(null);
+    if (!conflict && stored && packetRaw() === raw && savePacket(next)) setDraft(null);
+    else setDraft({ base: draft ? draft.base : raw, packet: next });
+  }
+
+  function setLab(patch: Partial<LabSnapshot>) {
+    updatePacket((prev) => ({
+      ...prev,
+      labSnapshot: { ...prev.labSnapshot, date: today(), ...patch },
+    }));
+  }
+
+  function setAppointment(patch: Partial<AppointmentNotes>) {
+    updatePacket((prev) => ({
+      ...prev,
+      appointment: {
+        situation: "",
+        started: "",
+        onset: "",
+        morning: "",
+        labsBringing: [],
+        ...prev.appointment,
+        ...patch,
+        updatedAt: new Date().toISOString(),
+      },
+    }));
+  }
+
+  function setMeds(field: "whatChanged" | "currentMeds" | "duration", val: string) {
+    updatePacket((prev) => ({
+      ...prev,
+      medicationsHistory: {
+        whatChanged: prev.medicationsHistory?.whatChanged ?? "",
+        currentMeds: prev.medicationsHistory?.currentMeds ?? "",
+        duration: prev.medicationsHistory?.duration ?? "",
+        [field]: val,
+        updatedAt: new Date().toISOString(),
+      },
+    }));
+  }
 
   const prompts = useMemo(() => getSmartPrompts(packet), [packet]);
   // Until the member edits the list, show the generated questions. The first
@@ -164,15 +164,39 @@ export function PrepPacketView() {
   }
 
   function handleClearAll() {
-    clearAllLocalData();
-    logCache = { raw: null, summary: null };
+    const complete = clearAllLocalData();
+    setDraft(null);
+    setNewQuestion("");
+    setCopied("");
     setConfirmClear(false);
-    setCleared(true);
+    setCleared(complete);
   }
 
-  async function handleCopyPlainText() {
+  const [review, setReview] = useState<{
+    format: Format;
+    raw: typeof raw;
+    log: LogSummary | null;
+    includeLatestNote: boolean;
+  } | null>(null);
+
+  function preview(format: Format) {
+    setReview({ format, raw, log: logSummary, includeLatestNote: false });
+    dialog.current?.showModal();
+  }
+
+  const changed = review && (review.raw !== raw || review.log !== logSummary);
+  const active = changed ? null : review;
+  const content = useMemo(() => {
+    if (!active || active.format === "print") return "";
+    const data = { ...packet, questions };
+    return active.format === "text"
+      ? packetToPlainText(data, active.log, { includeLatestNote: active.includeLatestNote })
+      : JSON.stringify(data, null, 2);
+  }, [active, packet, questions]);
+
+  async function handleCopyPlainText(content: string) {
     try {
-      await navigator.clipboard.writeText(packetToPlainText({ ...packet, questions }, logSummary));
+      await navigator.clipboard.writeText(content);
       setCopied("ok");
     } catch {
       setCopied("fail");
@@ -180,8 +204,8 @@ export function PrepPacketView() {
     setTimeout(() => setCopied(""), 2500);
   }
 
-  function handleExportJson() {
-    const blob = new Blob([JSON.stringify({ ...packet, questions }, null, 2)], {
+  function handleExportJson(content: string) {
+    const blob = new Blob([content], {
       type: "application/json",
     });
     const url = URL.createObjectURL(blob);
@@ -199,9 +223,178 @@ export function PrepPacketView() {
   const labs = packet.labSnapshot;
   const ap = packet.appointment;
   const meds = packet.medicationsHistory;
+  const comparison = compareLogScores(logSummary);
+  const sections = [
+    ["Symptoms", packet.symptomBaseline || ap?.situation.trim() || ap?.started.trim() || ap?.onset || ap?.morning],
+    ["Medications", meds?.currentMeds.trim() || meds?.whatChanged.trim() || meds?.duration.trim()],
+    ["Labs", ap?.labsBringing.length || LAB_NUM_FIELDS.some(([key]) => labs?.[key] != null) || LAB_TEXT_FIELDS.some(([key]) => labs?.[key]?.trim())],
+    ["Costs", packet.costEstimate],
+    ["Log", logSummary],
+    [isGenerated ? "Suggested questions" : "Your questions", questions.some(q => q.text.trim())],
+  ] as const;
+  const sheet = (
+    <ClinicianLetterhead title="Pre-visit summary" date={stamp} legend={false}>
+      <p style={{ marginTop: 0 }}>
+        Patient-reported history for discussion. Calculated values are estimates.
+      </p>
+      <dl className="sos-sheet__out">
+        <div>
+          <dt>IIEF-5 (SHIM)</dt>
+          <dd>
+            {packet.symptomBaseline
+              ? `${packet.symptomBaseline.score} of 25, self-scored (${packet.symptomBaseline.severity}) · ${packet.symptomBaseline.date}`
+              : "—"}
+          </dd>
+        </div>
+        <div>
+          <dt>What is happening</dt>
+          <dd>{ap?.situation || "—"}</dd>
+        </div>
+        <div>
+          <dt>Onset · morning</dt>
+          <dd>
+            {[ap?.started, ap?.onset && `${ap.onset} onset`, ap?.morning && `morning erections: ${ap.morning.toLowerCase()}`]
+              .filter(Boolean)
+              .join(" · ") || "—"}
+          </dd>
+        </div>
+        <div>
+          <dt>Labs{labs && <><br />Saved {labs.date}</>}</dt>
+          <dd>
+            {labs
+              ? [
+                  labs.totalT !== undefined && `Total T ${labs.totalT} ${labs.totalTUnit ?? "ng/dL"}`,
+                  labs.shbg !== undefined && `SHBG ${labs.shbg} nmol/L`,
+                  labs.albumin !== undefined && `Albumin ${labs.albumin} g/dL${labs.albuminAssumed ? " (assumed)" : ""}`,
+                  labs.freeT !== undefined && `Calc. free T ${fmt(labs.freeT, 2)} ng/dL`,
+                  labs.bioavailableT !== undefined && `Bioavailable T ${fmt(labs.bioavailableT, 0)} ng/dL`,
+                  labs.lh && `LH ${formatLabEntry(labs.lh, " mIU/mL")}`,
+                  labs.fsh && `FSH ${formatLabEntry(labs.fsh, " mIU/mL")}`,
+                  labs.hba1c && `HbA1c ${formatLabEntry(labs.hba1c, "%")}`,
+                  labs.hsCrp && `hs-CRP ${formatLabEntry(labs.hsCrp, " mg/L")}`,
+                  labs.fastingInsulin && `Fasting insulin ${formatLabEntry(labs.fastingInsulin, " µIU/mL")}`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ") || "—"
+              : "—"}
+            {ap?.labsBringing.length ? `\nReports brought: ${ap.labsBringing.join(", ")}` : ""}
+          </dd>
+        </div>
+        <div>
+          <dt>Currently taking</dt>
+          <dd>{meds?.currentMeds || "—"}</dd>
+        </div>
+        {(meds?.whatChanged || meds?.duration) && (
+          <div>
+            <dt>What changed</dt>
+            <dd>{[meds.whatChanged, meds.duration].filter(Boolean).join(" · ")}</dd>
+          </div>
+        )}
+        {logSummary && (
+          <div>
+            <dt>Tracker (n=1)</dt>
+            <dd>
+              {[
+                comparison?.description,
+                logSummary.interventionName,
+                `${logSummary.checkInCount} weekly check-in${logSummary.checkInCount === 1 ? "" : "s"}`,
+                logSummary.latestDate && `latest ${logSummary.latestDate}`,
+                logSummary.latestSideEffects && `side effects: ${logSummary.latestSideEffects}`,
+                logSummary.outcome && `outcome: ${OUTCOME_LABELS[logSummary.outcome as OutcomeResult] ?? logSummary.outcome}`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </dd>
+          </div>
+        )}
+        {packet.costEstimate && (
+          <div>
+            <dt>Cost estimate<br />{packet.costEstimate.date}</dt>
+            <dd>
+              {packet.costEstimate.mode} · {packet.costEstimate.channel} · ~$
+              {packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/mo
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>Questions</dt>
+          <dd>
+            {questions.some((q) => q.text.trim()) ? (
+              <ol>
+                {questions.filter((q) => q.text.trim()).map((q) => <li key={q.id}>{q.text}</li>)}
+              </ol>
+            ) : (
+              "—"
+            )}
+          </dd>
+        </div>
+      </dl>
+    </ClinicianLetterhead>
+  );
 
   return (
     <div className="sos-packet">
+      {!stored && (
+        <p role="alert" className="sos-log-storage-warning no-print">
+          This browser couldn’t read your packet. Saved information may be missing here.
+          To protect any existing copy, saving is paused. Check browser storage access before clearing data.
+        </p>
+      )}
+      {draft && (
+        <div className="sos-log-storage-warning packet-draft no-print" role="alert">
+          <span>
+            {conflict && "The stored packet changed in another tab or became unavailable. "}
+            Your latest edits are only on this page. Print or export before leaving.
+          </span>
+          {conflict && <button type="button" className="sos-btn sos-btn--ghost" onClick={() => setDraft(null)}>Discard my draft</button>}
+          {!conflict && stored && <button type="button" className="sos-btn sos-btn--ghost" onClick={() => updatePacket(prev => prev)}>Retry save</button>}
+        </div>
+      )}
+      <section className="sos-card visit-overview no-print">
+        <h2 className="sos-h2">At a glance</h2>
+        <p className="sos-note">Bring what matters to you. Every section is optional.</p>
+        <ul>{sections.map(([name, present]) => (
+          <li key={name}>{name}<span data-present={Boolean(present)}>{present ? "Included" : "Empty"}</span></li>
+        ))}</ul>
+        {comparison && (
+          <figure>
+            <figcaption>{comparison.description}</figcaption>
+            {comparison.points.map(point => (
+              <div key={point.date} aria-hidden="true">
+                {point.date}<span><i style={{ width: point.score * 4 + "%" }} /></span>{point.score}/25
+              </div>
+            ))}
+          </figure>
+        )}
+      </section>
+      <VisitTimeline packet={packet} log={logSummary} />
+      <dialog ref={dialog} className="visit-review no-print" aria-labelledby={uid + "-review"} onClose={() => setReview(null)}>
+        <h2 className="sos-h2" id={uid + "-review"}>Review before sharing</h2>
+        <p className="sos-note">Questions can contain personal details. {active?.format === "json"
+          ? "JSON includes packet fields and questions, without the separate Log."
+          : active?.format === "text" ? "Check the text below before copying." : "Print includes a Log summary without free-text check-in notes."}</p>
+        {changed && <p role="alert">Your packet or Log changed. Close this preview and review the updated details before sharing.</p>}
+        {active?.format === "text" && active.log?.latestNotes && (
+          <label>
+            <input type="checkbox" checked={active.includeLatestNote}
+              onChange={event => setReview({ ...active, includeLatestNote: event.target.checked })} />
+            {" "}Include my latest Log note in this copy
+          </label>
+        )}
+        {active && <div className="visit-preview" tabIndex={0}>
+          {active.format === "print" ? sheet : <pre>{content}</pre>}
+        </div>}
+        <div className="sos-packet__actions">
+          <button type="button" className="sos-btn sos-btn--ghost" onClick={() => dialog.current?.close()}>Cancel</button>
+          {active && <button type="button" className="sos-btn sos-btn--primary" onClick={() => {
+            dialog.current?.close();
+            if (packetRaw() !== active.raw || logSnapshot() !== active.log) return;
+            if (active.format === "print") window.print();
+            else if (active.format === "text") void handleCopyPlainText(content);
+            else handleExportJson(content);
+          }}>{active.format === "print" ? "Continue to print" : active.format === "text" ? "Copy text" : "Download JSON"}</button>}
+        </div>
+      </dialog>
       {/* ---------- privacy + actions ---------- */}
       <div className="sos-packet__bar no-print">
         <p className="sos-packet__privacy">
@@ -212,13 +405,13 @@ export function PrepPacketView() {
           </span>
         </p>
         <div className="sos-packet__actions">
-          <button type="button" className="sos-btn sos-btn--primary" onClick={() => window.print()}>
+          <button type="button" className="sos-btn sos-btn--primary" onClick={() => preview("print")}>
             Print / save as PDF
           </button>
-          <button type="button" className="sos-btn sos-btn--ghost" onClick={handleCopyPlainText}>
+          <button type="button" className="sos-btn sos-btn--ghost" onClick={() => preview("text")}>
             {copied === "ok" ? "Copied ✓" : copied === "fail" ? "Copy failed" : "Copy as plain text"}
           </button>
-          <button type="button" className="sos-btn sos-btn--ghost" onClick={handleExportJson}>
+          <button type="button" className="sos-btn sos-btn--ghost" onClick={() => preview("json")}>
             Export JSON
           </button>
         </div>
@@ -247,7 +440,7 @@ export function PrepPacketView() {
           </button>
         )}
         <p role="status" className="sos-note" style={{ margin: 0 }}>
-          {cleared && !hasAnything ? "All local data cleared from this browser." : ""}
+          {cleared === false ? "Some browser data may remain. Check your browser’s site data and try again." : cleared && !hasAnything ? "All local data cleared from this browser." : ""}
         </p>
       </section>
 
@@ -310,6 +503,7 @@ export function PrepPacketView() {
               {labs?.freeT !== undefined ? "Recalculate free T" : "Calculate free T →"}
             </Link>
           </header>
+          {labs?.albuminAssumed && <p className="sos-note">Albumin was assumed by the calculator. Replace it if you have a measured result.</p>}
           <div className="sos-packet__grid">
             {LAB_NUM_FIELDS.map(([field, label]) => (
               <div key={field}>
@@ -330,6 +524,7 @@ export function PrepPacketView() {
                     // Editing an input invalidates the stored calculated values.
                     setLab({
                       [field]: raw === "" || !Number.isFinite(n) ? undefined : n,
+                      ...(field === "albumin" && { albuminAssumed: false }),
                       freeT: undefined,
                       bioavailableT: undefined,
                       freeTPct: undefined,
@@ -598,103 +793,7 @@ export function PrepPacketView() {
 
       {/* ---------- one-page print summary (read-only render of the same data) ---------- */}
       <div className="sos-clinician-print sos-packet__print">
-        <ClinicianLetterhead title="Pre-visit summary" date={stamp} legend={false}>
-          <p style={{ marginTop: 0 }}>
-            Written by the patient from self-entered values, to make the visit quicker. Not a
-            diagnosis. Calculated values are estimates.
-          </p>
-          <dl className="sos-sheet__out">
-            <div>
-              <dt>IIEF-5 (SHIM)</dt>
-              <dd>
-                {packet.symptomBaseline
-                  ? `${packet.symptomBaseline.score} of 25, self-scored (${packet.symptomBaseline.severity}) · ${packet.symptomBaseline.date}`
-                  : "—"}
-              </dd>
-            </div>
-            <div>
-              <dt>What is happening</dt>
-              <dd>{ap?.situation || "—"}</dd>
-            </div>
-            <div>
-              <dt>Onset · morning</dt>
-              <dd>
-                {[ap?.started, ap?.onset && `${ap.onset} onset`, ap?.morning && `morning erections: ${ap.morning.toLowerCase()}`]
-                  .filter(Boolean)
-                  .join(" · ") || "—"}
-              </dd>
-            </div>
-            <div>
-              <dt>Labs</dt>
-              <dd>
-                {labs
-                  ? [
-                      labs.totalT !== undefined && `Total T ${labs.totalT} ${labs.totalTUnit ?? "ng/dL"}`,
-                      labs.shbg !== undefined && `SHBG ${labs.shbg} nmol/L`,
-                      labs.albumin !== undefined && `Albumin ${labs.albumin} g/dL`,
-                      labs.freeT !== undefined && `Calc. free T ${fmt(labs.freeT, 2)} ng/dL`,
-                      labs.bioavailableT !== undefined && `Bioavailable T ${fmt(labs.bioavailableT, 0)} ng/dL`,
-                      labs.lh && `LH ${labs.lh}`,
-                      labs.fsh && `FSH ${labs.fsh}`,
-                      labs.hba1c && `HbA1c ${labs.hba1c}`,
-                      labs.hsCrp && `hs-CRP ${labs.hsCrp}`,
-                      labs.fastingInsulin && `Fasting insulin ${labs.fastingInsulin}`,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ") || "—"
-                  : "—"}
-                {ap?.labsBringing.length ? `\nReports brought: ${ap.labsBringing.join(", ")}` : ""}
-              </dd>
-            </div>
-            <div>
-              <dt>Currently taking</dt>
-              <dd>{meds?.currentMeds || "—"}</dd>
-            </div>
-            {(meds?.whatChanged || meds?.duration) && (
-              <div>
-                <dt>What changed</dt>
-                <dd>{[meds.whatChanged, meds.duration].filter(Boolean).join(" · ")}</dd>
-              </div>
-            )}
-            {logSummary && (
-              <div>
-                <dt>Tracker (n=1)</dt>
-                <dd>
-                  {[
-                    logSummary.interventionName,
-                    `${logSummary.checkInCount} weekly check-in${logSummary.checkInCount === 1 ? "" : "s"}`,
-                    logSummary.latestDate && `latest ${logSummary.latestDate}`,
-                    logSummary.latestSideEffects && `side effects: ${logSummary.latestSideEffects}`,
-                    logSummary.outcome && `outcome: ${OUTCOME_LABELS[logSummary.outcome as OutcomeResult] ?? logSummary.outcome}`,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </dd>
-              </div>
-            )}
-            {packet.costEstimate && (
-              <div>
-                <dt>Cost estimate</dt>
-                <dd>
-                  {packet.costEstimate.mode} · {packet.costEstimate.channel} · ~$
-                  {packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/mo
-                </dd>
-              </div>
-            )}
-            <div>
-              <dt>Questions</dt>
-              <dd>
-                {questions.some((q) => q.text.trim()) ? (
-                  <ol>
-                    {questions.filter((q) => q.text.trim()).map((q) => <li key={q.id}>{q.text}</li>)}
-                  </ol>
-                ) : (
-                  "—"
-                )}
-              </dd>
-            </div>
-          </dl>
-        </ClinicianLetterhead>
+        {sheet}
       </div>
     </div>
   );

@@ -22,3 +22,11 @@ test("missing, reversed or unconfirmed limits never classify", () => {
     assert.equal(compareFreeT(1, { ...limits, low, confirmed: true }), null);
   }
 });
+
+test("only finite positive values get a marker and off-scale values are flagged", () => {
+  const limits = { ...emptyInterval, low: "5", high: "10", confirmed: true };
+  for (const n of [NaN, Infinity, -1, 0]) assert.equal(compareFreeT(n, limits), null);
+  assert.equal(compareFreeT(0.01, limits)?.clipped, true);
+  assert.equal(compareFreeT(0.3, limits)?.clipped, false);
+  assert.equal(compareFreeT(1, limits)?.clipped, true);
+});

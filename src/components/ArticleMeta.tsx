@@ -1,3 +1,4 @@
+import { GRADES } from "@/lib/grade-definitions";
 import { ArticleArt } from "@/components/EditorialFrame";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export function ArticleMeta({
   gradeNote,
 }: {
   slug: string;
-  /** Optional nuance shown on hover over the grade badge (e.g. "the BP effect is Established, the combination is Emerging"). */
+  /** Optional article-specific evidence context (e.g. "the BP effect is Established, the combination is Emerging"). */
   gradeNote?: string;
 }) {
   const a = articles.find((x) => x.slug === slug);
@@ -34,15 +35,21 @@ export function ArticleMeta({
 
   const reviewLabel = a.reviewer
     ? `Medically reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
-    : "Editorial review";
+    : "Editorial review only";
 
   return (
     <div className="journal-byline">
       <ReadingProgress />
       <p className="journal-byline__deck">{a.deck}</p>
       <div className="article-review-band">
-        <EvidenceBadge grade={a.grade} title={gradeNote} />
-        <span>{reviewLabel}</span>
+        <EvidenceBadge grade={a.grade} />
+        <span>{a.reviewer?.url ? <a href={a.reviewer.url}>{reviewLabel}</a> : reviewLabel}</span>
+        <details className="grade-context">
+          <summary>What this grade means</summary>
+          <p>{GRADES.find(({ grade }) => grade === a.grade)?.def}</p>
+          {gradeNote && <p>{gradeNote}</p>}
+          {!a.reviewer && <p>No clinician is credited with medical review of this article.</p>}
+        </details>
       </div>
       <p className="journal-byline__dates">
         <span>Published <time dateTime={a.published}>{fmt(a.published)}</time></span>

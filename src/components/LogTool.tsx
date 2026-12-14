@@ -2,6 +2,7 @@
 
 import { cloneElement, isValidElement, useId, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { LogTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { LogTrend, type TrendPoint } from "@/components/LogTrend";
@@ -259,7 +260,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   const stage = log.outcome ? "Closed" : iv ? "Active" : "Baseline";
   const sorted = [...log.checkins].sort((a, b) => a.date.localeCompare(b.date));
   const trend = (pick: (c: CheckIn) => number): TrendPoint[] =>
-    sorted.map((c) => ({ week: weekOf(log, c.date), value: pick(c), date: formatDate(c.date) }));
+    sorted.map((c) => ({ id: c.id, week: weekOf(log, c.date), value: pick(c), date: c.date }));
   const trendBlock =
     sorted.length >= 2 ? (
       <div
@@ -662,6 +663,9 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               Add check-in
             </button>
 
+            {sorted.length >= 2 && (
+              <p className="sos-note">Each point is one check-in. Spacing follows entry order, regardless of time between visits. These two ratings are not a full SHIM score.</p>
+            )}
             {trendBlock}
             {sorted.length > 0 && (
               <div className="sos-log-table" role="region" aria-label="Recorded check-ins" tabIndex={0}>
@@ -789,6 +793,8 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           </>
         )}
       </Section>
+
+      <LogTimeline log={log} />
 
       {/* clinician export */}
       <div className="sos-clinician" style={{ marginTop: "30px" }}>
