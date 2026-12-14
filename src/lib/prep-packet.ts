@@ -103,8 +103,8 @@ export function loadPacket(): ClinicianPrepPacket {
   return createEmptyPacket();
 }
 
-export function savePacket(packet: ClinicianPrepPacket): void {
-  if (typeof window === "undefined") return;
+export function savePacket(packet: ClinicianPrepPacket): boolean {
+  if (typeof window === "undefined") return false;
   try {
     const next: ClinicianPrepPacket = {
       ...packet,
@@ -113,18 +113,18 @@ export function savePacket(packet: ClinicianPrepPacket): void {
     };
     window.localStorage.setItem(PREP_PACKET_STORAGE_KEY, JSON.stringify(next));
     window.dispatchEvent(new CustomEvent(PACKET_EVENT, { detail: next }));
+    return true;
   } catch {
-    // Ignore storage quota / privacy mode errors
+    return false;
   }
 }
 
 export function updatePacket(
   updater: (prev: ClinicianPrepPacket) => ClinicianPrepPacket
-): ClinicianPrepPacket {
+): ClinicianPrepPacket | null {
   const current = loadPacket();
   const next = updater(current);
-  savePacket(next);
-  return next;
+  return savePacket(next) ? next : null;
 }
 
 export function clearPacket(): void {

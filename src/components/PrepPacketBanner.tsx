@@ -2,16 +2,26 @@
 
 import Link from "next/link";
 
+export type SaveStatus = "idle" | "saved" | "failed";
+
 type Props = {
-  visible: boolean;
+  status: SaveStatus;
   label?: string;
 };
 
 export function PrepPacketBanner({
-  visible,
+  status,
   label = "Added to your Clinician Prep Packet",
 }: Props) {
-  if (!visible) return null;
+  if (status === "idle") return null;
+  if (status === "failed") {
+    return (
+      <p role="alert" className="no-print sos-log-storage-warning">
+        This browser couldn’t save the update to your Prep Packet. Any earlier
+        copy may be out of date. Print the current summary before leaving.
+      </p>
+    );
+  }
 
   return (
     <div

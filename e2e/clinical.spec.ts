@@ -71,3 +71,37 @@ test("the evidence note is readable by keyboard on a phone", async ({ page }) =>
   await expect(context.getByText(/No clinician is credited/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("editing a SHIM answer requires a fresh score before replacing the packet", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto("/tools/erectile-function-score");
+  const groups = page.locator(".shim-options");
+  await expect(groups).toHaveCount(5);
+  const score = page.getByRole("button", { name: "Read my score" });
+  const packet = () => page.evaluate(() => JSON.parse(localStorage.getItem("sos_clinician_packet_v1")!).symptomBaseline);
+  for (let i = 0; i < 5; i++) await groups.nth(i).locator("label").nth(i).click();
+  await score.click();
+  await page.locator(".shim-breakdown summary").press("Enter");
+  await expect(page.locator(".shim-breakdown")).toContainText("1 + 2 + 3 + 4 + 5 = 15 / 25");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await groups.first().locator("label").last().click();
+  await expect(page.locator(".shim-score")).toHaveCount(0);
+  expect((await packet()).score).toBe(15);
+  await score.click();
+  await expect(page.locator(".shim-score")).toContainText("19");
+  expect((await packet()).score).toBe(19);
+});
+
+test("a blocked packet write keeps the SHIM result printable without claiming a save", async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new DOMException("Storage full", "QuotaExceededError"); };
+  });
+  await page.goto("/tools/erectile-function-score");
+  const groups = page.locator(".shim-options");
+  await expect(groups).toHaveCount(5);
+  for (const group of await groups.all()) await group.locator("label").nth(2).click();
+  await page.getByRole("button", { name: "Read my score" }).click();
+  await expect(page.getByText(/browser couldn’t save/)).toBeVisible();
+  await expect(page.getByText(/SHIM score added/)).toHaveCount(0);
+  await expect(page.locator(".sos-letterhead")).toContainText("15");
+});

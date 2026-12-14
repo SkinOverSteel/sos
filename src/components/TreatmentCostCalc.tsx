@@ -10,7 +10,7 @@ import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { trackSafeEvent } from "@/lib/analytics";
 import { ScenarioBanner, useScenarioPreset } from "@/components/ScenarioBanner";
 import { updatePacket } from "@/lib/prep-packet";
-import { PrepPacketBanner } from "@/components/PrepPacketBanner";
+import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
 
 /**
  * ED / TRT treatment-cost estimator. Adds up the real stack (labs, consult,
@@ -203,7 +203,7 @@ export function TreatmentCostCalc() {
   const [pinned, setPinned] = useState<Line[] | null>(null);
   const [shown, setShown] = useState(false);
   const [stamp, setStamp] = useState("");
-  const [savedToPacket, setSavedToPacket] = useState(false);
+  const [savedToPacket, setSavedToPacket] = useState<SaveStatus>("idle");
 
   /** Every input back to the tool's documented defaults. */
   function resetInputs() {
@@ -217,7 +217,7 @@ export function TreatmentCostCalc() {
     setClinicMonthly(String(CLINIC_BUNDLE_MONTHLY));
     setHcg(false); setHcgMonthly("120"); setAi(false); setAiMonthly("12");
     setSupplies(true); setSuppliesMonthly("10");
-    setShown(false); setSavedToPacket(false);
+    setShown(false); setSavedToPacket("idle");
   }
 
   const scenario = useScenarioPreset("cost", (p) => {
@@ -296,7 +296,7 @@ export function TreatmentCostCalc() {
 
   function estimate() {
     setShown(true);
-    setSavedToPacket(false);
+    setSavedToPacket("idle");
     setStamp(new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }));
     requestAnimationFrame(() => resultRef.current?.focus());
   }
@@ -331,6 +331,10 @@ export function TreatmentCostCalc() {
       </div>
       <form
         className="sos-frame__body"
+        onChange={() => setSavedToPacket("idle")}
+        onClick={event => {
+          if (event.target instanceof Element && event.target.closest(".sos-seg button")) setSavedToPacket("idle");
+        }}
         onSubmit={(e) => {
           e.preventDefault();
           estimate();
@@ -576,7 +580,7 @@ export function TreatmentCostCalc() {
                 className="sos-btn sos-btn--ghost"
                 onClick={() => {
                   const date = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-                  updatePacket((prev) => ({
+                  const written = updatePacket((prev) => ({
                     ...prev,
                     costEstimate: {
                       mode: track === "ed" ? `ED · ${ED_DRUG_LABEL[drug]}` : "Testosterone therapy",
@@ -586,7 +590,7 @@ export function TreatmentCostCalc() {
                       date,
                     },
                   }));
-                  setSavedToPacket(true);
+                  setSavedToPacket(written ? "saved" : "failed");
                 }}
               >
                 Save to Prep Packet
@@ -595,7 +599,7 @@ export function TreatmentCostCalc() {
                 Reset to defaults
               </button>
             </div>
-            <PrepPacketBanner visible={savedToPacket} label="Cost estimate added to your Clinician Prep Packet" />
+            <PrepPacketBanner status={savedToPacket} label="Cost estimate added to your Clinician Prep Packet" />
 
             {track === "trt" && trtChannel === "compounding" && savings > 0 && (
               <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "14px" }}>

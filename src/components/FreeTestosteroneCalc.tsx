@@ -10,7 +10,7 @@ import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { trackSafeEvent } from "@/lib/analytics";
 import { ScenarioBanner, useScenarioPreset } from "@/components/ScenarioBanner";
-import { PrepPacketBanner } from "@/components/PrepPacketBanner";
+import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
 import { updatePacket } from "@/lib/prep-packet";
 
 /**
@@ -114,7 +114,7 @@ export function FreeTestosteroneCalc() {
   const [aUnit, setAUnit] = useState<AUnit>("g/dL");
   const [shown, setShown] = useState(false);
   // True only after the member presses Calculate: a preset is shown but never saved.
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<SaveStatus>("idle");
   const [stamp, setStamp] = useState("");
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -125,7 +125,7 @@ export function FreeTestosteroneCalc() {
     setAlbumin(p.albumin);
     setAUnit("g/dL"); setShowAlbumin("g/dL");
     setShown(true);
-    setSaved(false);
+    setSaved("idle");
   });
 
   const launched = useRef(false);
@@ -170,7 +170,7 @@ export function FreeTestosteroneCalc() {
       month: "short",
       day: "numeric",
     });
-    updatePacket((prev) => ({
+    const written = updatePacket((prev) => ({
       ...prev,
       labSnapshot: {
         ...prev.labSnapshot,
@@ -186,7 +186,7 @@ export function FreeTestosteroneCalc() {
       },
     }));
     setShown(true);
-    setSaved(true);
+    setSaved(written ? "saved" : "failed");
     trackSafeEvent("calculator_calculated", { tool: "free-testosterone" });
     setStamp(dateStr);
     requestAnimationFrame(() => resultRef.current?.focus());
@@ -200,7 +200,7 @@ export function FreeTestosteroneCalc() {
     setAlbumin("");
     setAUnit("g/dL"); setShowAlbumin("g/dL");
     setShown(false);
-    setSaved(false);
+    setSaved("idle");
     scenario.dismiss();
   }
 
@@ -249,7 +249,7 @@ export function FreeTestosteroneCalc() {
       <form
         className="sos-frame__body"
         autoComplete="off"
-        onChange={() => setSaved(false)}
+        onChange={() => setSaved("idle")}
         onSubmit={(e) => {
           e.preventDefault();
           calculate();
@@ -472,7 +472,7 @@ export function FreeTestosteroneCalc() {
           </div>
 
           <PrepPacketBanner
-            visible={saved && shown && Boolean(result)}
+            status={saved}
             label="Lab snapshot added to your Clinician Prep Packet"
           />
 

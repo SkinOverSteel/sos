@@ -6,7 +6,7 @@ import "./journal-worksheets.css";
 import { useId, useState } from "react";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
-import { PrepPacketBanner } from "@/components/PrepPacketBanner";
+import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
 import { updatePacket } from "@/lib/prep-packet";
 
 /**
@@ -60,7 +60,7 @@ export function AppointmentSheet() {
   const [labs, setLabs] = useState<string[]>([]);
   const [questions, setQuestions] = useState<string[]>([]);
   const [ownQuestions, setOwnQuestions] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<SaveStatus>("idle");
 
   const shimNum = Number(shim);
   const shimValid = shim !== "" && Number.isInteger(shimNum) && shimNum >= 5 && shimNum <= 25;
@@ -71,7 +71,7 @@ export function AppointmentSheet() {
     !situation && !started && !onset && !morning && !shimValid && !taking && labs.length === 0 && allQuestions.length === 0;
 
   return (
-    <div className="journal-calculator appointment-sheet">
+    <div className="journal-calculator appointment-sheet" onChange={() => setSaved("idle")}>
       <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}><span className="sos-index-n">01</span> What is happening</h2>
         <label className="sos-label" htmlFor={`${uid}-sit`}>In your words</label>
@@ -211,7 +211,7 @@ export function AppointmentSheet() {
           Print / save as PDF
         </button>
         <span className="sos-note">
-          {empty ? "Fill in at least one section first." : "Nothing is saved. Print it before you close this tab."}
+          {empty ? "Fill in at least one section first." : "Print a copy or save these details to your packet."}
         </span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap", margin: "0 0 14px" }}>
@@ -220,7 +220,7 @@ export function AppointmentSheet() {
           className="sos-btn sos-btn--ghost"
           disabled={empty}
           onClick={() => {
-            updatePacket((prev) => {
+            const written = updatePacket((prev) => {
               const existing = prev.questions;
               const add = allQuestions
                 .filter((q) => !existing.some((e) => e.text === q))
@@ -238,7 +238,7 @@ export function AppointmentSheet() {
                 questions: [...existing, ...add],
               };
             });
-            setSaved(true);
+            setSaved(written ? "saved" : "failed");
           }}
         >
           Save to Prep Packet on this device
@@ -247,7 +247,7 @@ export function AppointmentSheet() {
           Optional. Stores this sheet in this browser only. Skip it on a shared computer.
         </span>
       </div>
-      <PrepPacketBanner visible={saved} label="Appointment sheet added to your Clinician Prep Packet" />
+      <PrepPacketBanner status={saved} label="Appointment sheet added to your Clinician Prep Packet" />
 
       <div className="sos-clinician-print">
         <ClinicianLetterhead title="Appointment sheet" date={stamp} legend={false}>
