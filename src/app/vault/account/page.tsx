@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DeleteAccountForm } from "@/components/vault/DeleteAccountForm";
 import { HandleForm } from "@/components/vault/HandleForm";
 import { requireViewer } from "@/lib/vault/viewer";
+import { FOUNDING } from "@/lib/vault/entitlement";
 import { openPortal, signOutAction } from "../actions";
 
 export const metadata: Metadata = { title: "Account" };
@@ -20,7 +21,8 @@ const STATUS: Record<string, string> = {
 export default async function AccountPage() {
   const v = await requireViewer();
   const e = v.entitlement;
-  const status = e ? STATUS[e.status] ?? e.status : STATUS.none;
+  const founding = e?.tier === FOUNDING;
+  const status = founding ? "Founding member · no charge" : e ? STATUS[e.status] ?? e.status : STATUS.none;
   const ends = e?.currentPeriodEnd
     ? e.currentPeriodEnd.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
     : null;
@@ -36,18 +38,20 @@ export default async function AccountPage() {
         <p className="sos-kicker">Membership</p>
         <p className="sos-vault__meta" style={{ marginBottom: "14px" }}>
           {status}
-          {ends && v.member ? ` · current period ends ${ends}` : ""}
+          {ends && v.member && !founding ? ` · current period ends ${ends}` : ""}
         </p>
         {e?.stripeCustomerId ? (
-          <form action={openPortal}>
-            <button type="submit" className="sos-btn sos-btn--ghost">Manage billing</button>
-          </form>
-        ) : (
+          <>
+            <form action={openPortal}>
+              <button type="submit" className="sos-btn sos-btn--ghost">Manage billing</button>
+            </form>
+            <p className="sos-note sos-vault__hint">
+              Billing is handled by Stripe: change card, switch plan, cancel, or download receipts.
+            </p>
+          </>
+        ) : founding ? null : (
           <Link href="/vault" className="sos-btn sos-btn--ghost">See membership</Link>
         )}
-        <p className="sos-note sos-vault__hint">
-          Billing is handled by Stripe: change card, switch plan, cancel, or download receipts.
-        </p>
       </section>
 
       <section className="sos-card">

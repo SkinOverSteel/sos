@@ -7,3 +7,13 @@
 export function vaultEnabled(): boolean {
   return process.env.VAULT_ENABLED === "true";
 }
+
+/**
+ * Billing ships dark too, separately from the Vault. With VAULT_BILLING_ENABLED
+ * not exactly "true", the Vault is free: every member who picks a handle gets
+ * a "founding" entitlement (kept for good, see hasVaultAccess), Checkout and
+ * the Stripe webhook answer 404, and no price is shown anywhere.
+ */
+export function billingEnabled(): boolean {
+  return process.env.VAULT_BILLING_ENABLED === "true";
+}

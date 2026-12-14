@@ -15,6 +15,13 @@
       "when": 1797205116815,
       "tag": "0001_protocol_import_key",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797214140372,
+      "tag": "0002_auth_throttle",
+      "breakpoints": true
     }
   ]
 }

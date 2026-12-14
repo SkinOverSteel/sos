@@ -1,9 +1,5 @@
 import "server-only";
 import Stripe from "stripe";
-import { eq } from "drizzle-orm";
-import type { Tx } from "@/db/client";
-import { entitlements, users } from "@/db/schema";
-import { entitlementFromSubscription } from "./entitlement";
 
 /**
  * Stripe for Vault billing. Env: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
@@ -12,12 +8,16 @@ import { entitlementFromSubscription } from "./entitlement";
  * Billing never touches an evidence grade, a ranking, or member content; it
  * only flips the entitlements row.
  */
+export const STRIPE_API_VERSION = "2026-11-18.endive" as const;
+
 let client: Stripe | null = null;
 
 export function getStripe(): Stripe {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error("STRIPE_SECRET_KEY is not set.");
-  client ??= new Stripe(key, { appInfo: { name: "skinoversteel-vault" } });
+  // Pinned: we read current_period_end from subscription items, which needs
+  // this API generation. Create the webhook endpoint on the same version.
+  client ??= new Stripe(key, { apiVersion: STRIPE_API_VERSION, appInfo: { name: "skinoversteel-vault" } });
   return client;
 }
 
@@ -60,30 +60,4 @@ export async function getDisplayPrices(): Promise<DisplayPrice[]> {
   return out;
 }
 
-/**
- * Apply a subscription's current state to the entitlements row. Always called
- * with a subscription freshly retrieved from Stripe, never the webhook
- * payload, so out-of-order event delivery can't regress the state.
- */
-export async function applySubscription(tx: Tx, sub: Stripe.Subscription): Promise<void> {
-  const e = entitlementFromSubscription(sub);
-  let userId = sub.metadata?.user_id ?? null;
-  if (!userId) {
-    const [row] = await tx
-      .select({ userId: entitlements.userId })
-      .from(entitlements)
-      .where(eq(entitlements.stripeCustomerId, e.stripeCustomerId));
-    userId = row?.userId ?? null;
-  }
-  if (!userId) return; // account deleted, or not ours
-  const [exists] = await tx.select({ id: users.id }).from(users).where(eq(users.id, userId));
-  if (!exists) return;
-
-  await tx
-    .insert(entitlements)
-    .values({ userId, tier: "vault", ...e, updatedAt: new Date() })
-    .onConflictDoUpdate({
-      target: entitlements.userId,
-      set: { ...e, updatedAt: new Date() },
-    });
-}
+export { applySubscription } from "./stripe-sync";
