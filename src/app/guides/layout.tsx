@@ -1,1 +1,1 @@
-export { default } from "@/components/JournalSurface";
+export { default } from "@/components/ReadingLayout";

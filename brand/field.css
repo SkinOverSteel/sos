@@ -155,8 +155,7 @@
   margin: 0 calc(-1 * var(--sos-space-5)) var(--sos-space-5) !important;
   padding: var(--sos-space-3) var(--sos-space-5); border-bottom: 1px solid var(--sos-line);
 }
-.sos-frame--pad > h2:first-child,
-.sos-frame--pad > .sos-log-section-head:first-child h2 {
+.sos-frame--pad > h2:first-child {
   font: 600 12px/1.3 var(--sos-mono) !important; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--sos-text-hi); display: flex; gap: 12px; align-items: baseline;
 }

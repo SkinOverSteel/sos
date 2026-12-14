@@ -10,19 +10,19 @@ for (const size of [192, 512]) {
 function artwork(size, path, ground = false) {
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
     ${ground ? '<rect width="100%" height="100%" fill="#090a0c"/>' : ""}
-    <path fill="#5cc8e0" fill-rule="evenodd" d="${path}"/>
+    <path fill="#d98a52" fill-rule="evenodd" d="${path}"/>
   </svg>`);
 }
 
 // Increase the mark to 130px on Apple's 180px canvas.
-const apple = artwork(180, "M43 25H155V137L137 155H25V43ZM48 76H132V104H48Z", true);
+const apple = artwork(180, "M61 25H155V119L119 155H25V61ZM52 72H137L128 108H43Z", true);
 await sharp(apple).png().toFile("src/app/apple-icon.png");
 
 const svg = await readFile("src/app/icon.svg");
 const frames = [
-  [16, "M3 1H15V13L13 15H1V3ZM4 7H12V9H4Z"],
+  [16, "M5 1H15V11L11 15H1V5ZM4 6H13L12 10H3Z"],
   [32, null],
-  [48, "M8 3H45V40L40 45H3V8ZM9 19H39V29H9Z"],
+  [48, "M15 3H45V33L33 45H3V15ZM12 18H39L36 30H9Z"],
 ];
 // ICO directory followed by three independent RGBA PNGs.
 const directory = Buffer.alloc(6 + 16 * frames.length);

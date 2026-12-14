@@ -1,3 +1,4 @@
+import { EditorialFrame } from "@/components/EditorialFrame";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -31,6 +32,7 @@ export default function AboutPage() {
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
         What this is
       </h1>
+      <EditorialFrame frame="neck" />
 
       <MorseSOS style={{ margin: "30px 0 40px" }} />
 

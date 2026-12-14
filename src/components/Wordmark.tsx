@@ -10,7 +10,7 @@ type WordmarkProps = {
 };
 
 /** Angular cutouts form the SOS monogram. The text supplies its accessible name. */
-export function Emblem({ color = "currentColor", width = 60, accent = "var(--sos-copper, #5cc8e0)" } = {}) {
+export function Emblem({ color = "currentColor", width = 60, accent = "var(--sos-copper, #d98a52)" } = {}) {
   const letter = "M5 1H21L17 6H6V10H17L21 14V22L17 26H0L4 21H15V17H4L0 13V6Z";
   return (
     <svg className="sos-emblem" width={width} height={Math.round(width * 31 / 69)} viewBox="0 0 69 31" fill={color} aria-hidden="true">

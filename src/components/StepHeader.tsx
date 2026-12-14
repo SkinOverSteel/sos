@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { StageMark } from "@/components/graphics/Signals";
 import { stages as STEPS } from "@/assets/brand/signals";
 import Link from "next/link";
@@ -51,6 +52,28 @@ export function StepHeader({
           {more.label}
         </Link>
       ) : null}
+    </div>
+  );
+}
+
+const leadImages = {
+  measure: ["clinical-signal", 304],
+  care: ["chairs", 246],
+  track: ["rain", 246],
+} as const;
+
+export function HubLead({ step, title, children }: {
+  step: keyof typeof leadImages;
+  title: ReactNode;
+  children: ReactNode;
+}) {
+  const [frame, height] = leadImages[step];
+  return (
+    <div className="hub-lead">
+      <StepHeader as="h1" step={step} title={title} className="sos-page-head">
+        {children}
+      </StepHeader>
+      <Image src={`/editorial/${frame}.webp`} alt="" width={760} height={height} unoptimized loading="eager" />
     </div>
   );
 }

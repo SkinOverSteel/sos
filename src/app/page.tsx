@@ -1,5 +1,5 @@
 import { MorseSOS } from "@/components/MorseSOS";
-import { MaterialSection } from "@/components/graphics/MaterialSection";
+import { EditorialFrame } from "@/components/EditorialFrame";
 import { SituationMark, StageMark } from "@/components/graphics/Signals";
 import Image from "next/image";
 import Link from "next/link";
@@ -77,7 +77,7 @@ export default function Home() {
               </p>
             </div>
 
-            <MaterialSection />
+            <EditorialFrame frame="window" hero />
           </div>
 
           <div className="signal-rule"><MorseSOS /></div>

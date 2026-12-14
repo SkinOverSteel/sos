@@ -67,5 +67,56 @@ test("the Journal and tools directory fit a narrow phone", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.goto("/tools");
   await expect(page.locator(".tool-grid a .instrument-mark")).toHaveCount(5);
+  await expect(page.locator(".tool-grid h2").first()).toHaveCSS("font-family", /newsreader/i);
+  await expect(page.locator(".hub-lead img")).toHaveJSProperty("naturalWidth", 760);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("the compact Morse O keeps the support link beside the brand", async ({ page }) => {
+  await page.goto("/missing-signal-test");
+  const banner = page.getByRole("banner");
+  const home = banner.getByRole("link", { name: "Skin Over Steel" });
+  const support = banner.getByRole("link", { name: "Get support now" });
+  await expect(home.locator(".sos-emblem")).toBeVisible();
+  await expect(home.locator(".morse-o")).toBeHidden();
+  for (const width of [320, 390, 600]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(home.locator(".morse-o")).toBeVisible();
+    await expect(home.locator(".sos-emblem")).toBeHidden();
+    await expect(support).toBeVisible();
+    const brandBox = await home.boundingBox();
+    const supportBox = await support.boundingBox();
+    expect(brandBox!.y).toBeCloseTo(supportBox!.y, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test("Near me keeps ZIP search usable on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.route("**/zips/752.json", route => route.fulfill({
+    json: { "75201": [32.79, -96.8, "Dallas", "TX"] },
+  }));
+  await page.route("**/pois/*.json", route => route.fulfill({ json: [] }));
+  await page.goto("/near-me");
+  const zip = page.getByLabel("US ZIP code");
+  await expect(zip).toBeInViewport();
+  await zip.fill("75201");
+  await page.getByRole("button", { name: "Find", exact: true }).click();
+  await expect(page.getByText(/Near 75201/).first()).toContainText("Dallas, TX");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("the active Log keeps its privacy notice and makes room for entries", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/log");
+  await expect(page.getByRole("button", { name: "Start a log" })).toBeInViewport();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const image = page.locator(".hub-lead img");
+  await expect(image).toBeVisible();
+  await page.getByRole("button", { name: "Start a log" }).click();
+  await expect(image).toBeHidden();
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expect(page.getByLabel("Log privacy")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download backup" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

@@ -1,3 +1,4 @@
+import { EditorialFrame } from "@/components/EditorialFrame";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
@@ -116,6 +117,7 @@ export default function DirectoryPage() {
         if (list.length === 0) return null;
         return (
           <section key={cat} id={cat} style={{ marginBottom: "40px", scrollMarginTop: "24px" }}>
+            <EditorialFrame frame={cat === "lab" ? "hands" : cat === "pharmacy" ? "linen" : "neck"} />
             <h2 className="sos-h2" style={{ marginBottom: "8px" }}>
               {CATEGORY_LABELS[cat]}
             </h2>

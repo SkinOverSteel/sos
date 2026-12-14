@@ -1,3 +1,4 @@
+import { ArticleArt } from "@/components/EditorialFrame";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
@@ -52,6 +53,7 @@ export function ArticleMeta({
           How we review &rarr;
         </Link>
       </p>
+      <ArticleArt slug={slug} />
     </div>
   );
 }

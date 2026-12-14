@@ -95,7 +95,17 @@ body::after {
   padding: 14px 24px;
   border-bottom: 1px solid var(--sos-line-soft);
 }
+.morse-o {
+  aspect-ratio: 1;
+  background: var(--sos-skin);
+  mask: url("/icon.svg") center / contain no-repeat;
+}
+.sos-header__brand .morse-o { display: none; }
 .sos-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
   text-decoration: none;
   margin-right: auto;
 }
@@ -1845,7 +1855,7 @@ a.sos-card:hover {
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--border-subtle), var(--border-instrument));
+  background: var(--border-instrument);
 }
 .sos-foot__brand { order: -1; display: inline-flex; text-decoration: none; }
 .sos-foot .sos-morse { gap: 5px; }
@@ -1872,12 +1882,17 @@ a.sos-card:hover {
 }
 .sos-foot__link[href="/support"] { color: var(--accent-cyan); margin-left: auto; }
 .sos-foot__closing { border-top: 1px solid var(--border-instrument); padding-top: 22px; }
-.sos-foot__copy { font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0; }
+.sos-foot__copy { font-size: 14px; line-height: 1.6; max-width: 100ch; margin: 0; }
 .sos-foot__copy strong { color: var(--ink-primary); font-weight: 600; }
+.sos-foot__tag em { color: var(--sos-skin); }
+@media (max-width: 800px) {
+  .sos-foot__identity { flex-wrap: wrap; }
+  .sos-foot__identity .sos-foot__tag { flex-basis: 100%; margin-top: 12px; }
+}
 .sos-foot__tag {
   flex: none;
   color: var(--ink-primary);
-  font: 500 clamp(23px, 2.2vw, 30px)/1.15 var(--sos-serif);
+  font: 460 clamp(32px, 4vw, 58px)/1 var(--sos-serif);
   letter-spacing: -.025em;
   margin: 0;
 }
@@ -2614,46 +2629,7 @@ a.sos-card:hover {
 /* The Log */
 .sos-log-page { width: 100%; min-width: 0; max-width: 960px; }
 
-.sos-log-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.4fr);
-  gap: clamp(20px, 5vw, 64px);
-  align-items: end;
-  margin: clamp(24px, 6vw, 76px) 0 clamp(24px, 4vw, 44px);
-}
-
-.sos-log-intro .sos-home__section-head { margin: 0; }
-
-.sos-log-privacy {
-  padding: 16px 18px;
-  border-inline-start: 2px solid var(--sos-copper);
-  background: var(--sos-e1);
-}
-
-.sos-log-privacy h2,
-.sos-log-empty h2,
-.sos-log-section-head h2 {
-  color: var(--sos-text-hi);
-  font-family: var(--sos-sans);
-  font-weight: 700;
-}
-
-.sos-log-privacy p {
-  margin-top: 8px;
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-.sos-log-empty {
-  display: grid;
-  gap: 12px;
-  padding: clamp(20px, 5vw, 48px);
-  background: linear-gradient(120deg, var(--sos-e2), var(--sos-e1));
-}
-
-.sos-log-empty h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
 .sos-log-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.sos-log-empty .sos-log-actions { margin-top: 4px; }
 
 .sos-log-status,
 .sos-log-section-head {
@@ -2712,7 +2688,6 @@ a.sos-card:hover {
 .sos-log-table table { min-width: 28rem; overflow-wrap: anywhere; }
 
 @media (max-width: 640px) {
-  .sos-log-intro { grid-template-columns: 1fr; }
   .sos-log-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
