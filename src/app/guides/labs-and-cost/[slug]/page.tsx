@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MorseSOS } from "@/components/MorseSOS";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { getLabCostGuide, labCostGuides } from "@/lib/lab-cost-guides";
@@ -62,30 +63,30 @@ export default async function LabCostGuidePage({
   };
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <article className="sos-container lab-guide">
       <JsonLd data={jsonLd} />
 
       <header className="mb-8">
-        <div className="flex flex-wrap items-center gap-3 mb-2">
-          <p className="sos-kicker m-0">{guide.kicker}</p>
+        <div className="flex flex-wrap items-center gap-3 mb-5">
+          <p className="sos-kicker m-0"><b>{guide.kicker}</b></p>
           <EvidenceBadge grade={guide.evidenceGrade} />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight">{guide.title}</h1>
-        <p className="mt-3 text-base opacity-85">{guide.description}</p>
+        <h1 className="sos-h1">{guide.title}</h1>
+        <p className="journal-byline__deck mt-4">{guide.description}</p>
+        <MorseSOS className="mt-6" />
       </header>
 
       {/* Interactive Handoff CTA */}
-      <div className="mb-8 rounded-lg border border-current/20 bg-black/[0.03] p-5">
-        <p className="text-sm font-semibold mb-2">Interactive Tool Handoff</p>
-        <p className="text-sm opacity-80 mb-4">
-          Launch the calculator pre-loaded with this scenario—everything runs
-          privately in your browser.
+      <div className="sos-card lab-guide__example mb-8">
+        <p className="sos-kicker mb-2">Try an example</p>
+        <p className="mb-4">
+          Open the calculator with example values. It runs privately in your browser.
         </p>
         <Link
           href={guide.handoff.href}
           data-track="tool_launched"
           data-track-scenario={guide.handoff.scenario}
-          className="sos-btn sos-btn--primary inline-block"
+          className="sos-btn sos-btn--primary"
         >
           {guide.handoff.label}
         </Link>
@@ -95,8 +96,8 @@ export default async function LabCostGuidePage({
       <div className="space-y-8">
         {guide.sections.map((sec) => (
           <section key={sec.heading}>
-            <h2 className="text-xl font-semibold mb-2">{sec.heading}</h2>
-            <p className="sos-prose text-base leading-relaxed">{sec.body}</p>
+            <h2 className="sos-h2 mb-3">{sec.heading}</h2>
+            <p className="sos-prose">{sec.body}</p>
             {sec.bullets && (
               <ul className="list-disc pl-6 mt-3 space-y-1.5 text-base">
                 {sec.bullets.map((b) => (
@@ -111,12 +112,12 @@ export default async function LabCostGuidePage({
       {/* FAQs */}
       {guide.faqs.length > 0 && (
         <section className="mt-10 pt-8 border-t border-current/15">
-          <h2 className="text-xl font-semibold mb-4">Common Questions</h2>
+          <h2 className="sos-h2 mb-4">Common questions</h2>
           <dl className="space-y-4">
             {guide.faqs.map((f) => (
               <div key={f.q}>
                 <dt className="font-semibold text-base">{f.q}</dt>
-                <dd className="mt-1 text-sm opacity-85">{f.a}</dd>
+                <dd className="mt-1">{f.a}</dd>
               </div>
             ))}
           </dl>
@@ -125,8 +126,8 @@ export default async function LabCostGuidePage({
 
       {/* Sources */}
       <section className="mt-10 pt-6 border-t border-current/15 text-sm">
-        <h2 className="font-semibold mb-2">Named Sources</h2>
-        <ul className="space-y-1 opacity-80">
+        <h2 className="sos-kicker mb-2">Named sources</h2>
+        <ul className="space-y-2">
           {guide.sources.map((s) => (
             <li key={s.label}>
               <strong>{s.label}:</strong> {s.citation}
@@ -136,9 +137,9 @@ export default async function LabCostGuidePage({
       </section>
 
       {/* Educational Disclaimer */}
-      <footer className="mt-8 rounded-lg border border-current/15 p-4 text-xs opacity-80">
+      <footer className="sos-note mt-8 border-t border-current/15 pt-4">
         {guide.disclaimer}
       </footer>
-    </main>
+    </article>
   );
 }

@@ -4,7 +4,8 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
 @media screen {
   .sos-emblem { --sos-copper: var(--sos-skin); }
   [data-theme="light"] .sos-emblem { --sos-copper: inherit; }
-  main h1:is(.sos-h1, .sos-home__title),
+  [data-theme="field"] main h1:is(.sos-h1, .sos-home__title),
+  [data-theme="field"] main .sos-vault h1,
   .sos-journal article h2:not([class]) {
     font-family: var(--sos-serif);
     font-weight: 460;
@@ -16,6 +17,13 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .sos-journal article:is(.sos-container, .sos-article) :is(.sos-prose, .sos-lead) {
     font: 400 clamp(20px, 1.75vw, 23px)/1.52 var(--sos-serif);
     color: var(--ink-primary);
+  }
+  .sos-journal .lab-guide__example { border-inline-start: 3px solid var(--sos-signal); }
+  .lab-guide__example .sos-btn {
+    max-width: 100%;
+    font: 600 16px/1.35 var(--sos-sans);
+    letter-spacing: normal;
+    text-transform: none;
   }
   .sos-journal article .journal-byline__deck {
     font: 400 clamp(18px, 1.65vw, 22px)/1.5 var(--sos-sans);
@@ -260,7 +268,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .tool-grid .tool-grid__head .instrument-mark {
     box-sizing: content-box;
     padding: 10px;
-    border-radius: 8px;
+    border-radius: var(--journal-radius);
     border: 1px solid var(--border-instrument);
     background: var(--sos-copper-glow);
   }
@@ -407,7 +415,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     padding: clamp(12px, 2vw, 20px);
     background: var(--bg-canvas);
     border: 1px solid var(--border-instrument);
-    border-radius: 8px;
+    border-radius: var(--journal-radius);
     overflow-wrap: anywhere;
   }
   .calculator-totals .sos-readout__v { margin: 0; }

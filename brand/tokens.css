@@ -1,8 +1,7 @@
 /* Skin Over Steel — design tokens
    Single source of truth; the brand guides in /brand/ render these values.
-   WARM is the canonical app theme (set on <html data-theme="warm"> in the app;
-   see brand-guide-v3-warm.html). The dark and light scales are retained as
-   alternates — light still backs the clinician print export. */
+   Human Signal uses data-theme="field" with the screen palette below.
+   Clinician letterheads use the light scale. */
 
 :root {
   /* type */
