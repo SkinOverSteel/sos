@@ -61,3 +61,13 @@ for (const [device, width] of [["phone", 375], ["desktop", 1280]] as const) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
+
+test("the evidence note is readable by keyboard on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/learn/pde5-long-term");
+  const context = page.locator(".grade-context");
+  await context.locator("summary").press("Enter");
+  await expect(context.getByText(/nitrate contraindication/)).toBeVisible();
+  await expect(context.getByText(/No clinician is credited/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
