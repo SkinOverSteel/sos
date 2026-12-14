@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { StepHeader } from "@/components/StepHeader";
+import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
 import { NearMeTool } from "@/components/nearme/NearMeTool";
 import { JsonLd } from "@/components/JsonLd";
 import { SignalRail } from "@/components/SignalRail";
 import { SITE } from "@/lib/site";
-import { KINDS, KIND_LABELS, META, METROS } from "@/lib/nearme";
+import { KINDS, KIND_LABELS, META, METROS, STATES } from "@/lib/nearme";
 
 export const metadata: Metadata = {
   title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
@@ -13,6 +13,8 @@ export const metadata: Metadata = {
     "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
   alternates: { canonical: "/near-me" },
 };
+
+const includesDC = STATES.some(({ state }) => state === "DC");
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -29,27 +31,26 @@ const jsonLd = {
 
 export default function NearMePage() {
   return (
-    <div className="sos-container sos-journal-care" style={{ maxWidth: 880 }}>
+    <div className="sos-container sos-journal-care care-index">
       <JsonLd data={jsonLd} />
-      <StepHeader as="h1" step="care" title={<>Who treats this <em>near you</em></>} className="sos-page-head" more={{ href: "/map/rankings", label: "Metros ranked →" }}>
-        Enter a zip and get the nearest testosterone clinics, GLP-1 prescribers, licensed
-        compounding pharmacies, and serious strength gyms. Distances are measured from the
-        center of your zip. Prices are what members report paying; until three members have
-        reported, you see the published range instead.
-      </StepHeader>
-      <p className="sos-kicker" style={{ margin: "-10px 0 24px" }}>
-        <b>{META.states} states</b> · {META.metros} metros at street scale · dataset {META.built}
-      </p>
+      <HubLead step="care" title={<>Find care <em>near you</em></>}>
+        Search by US ZIP code for testosterone clinics, GLP-1 prescribers,
+        licensed compounding pharmacies and strength gyms.
+      </HubLead>
 
       <NearMeTool />
 
-      <div className="sos-card sos-card--deep" style={{ marginTop: 40 }}>
-        <h2 className="sos-h2" style={{ marginBottom: 12 }}>What is in the dataset</h2>
-        <ul className="sos-note" style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 6 }}>
+      <section className="care-data">
+        <div className="care-data__head">
+          <h2 className="sos-h2">Map coverage</h2>
+          <Link href="/map/rankings">Metros ranked →</Link>
+        </div>
+        <p className="sos-kicker">{includesDC ? `${META.states - 1} states + DC` : `${META.states} states`} · {META.metros} metros at street scale · Updated {META.built}</p>
+        <ul>
           {KINDS.map((k) => (
-            <li key={k} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-              <span>{KIND_LABELS[k]}{k === "gym" ? " (mapped metros only)" : ""}</span>
-              <span style={{ color: "var(--sos-text-hi)" }}>{META.counts[k].toLocaleString("en-US")}</span>
+            <li key={k}>
+              <strong>{META.counts[k].toLocaleString("en-US")}</strong>{" "}
+              {KIND_LABELS[k]}{k === "gym" ? " (mapped metros only)" : ""}
             </li>
           ))}
         </ul>
@@ -60,7 +61,7 @@ export default function NearMePage() {
           residents, ever. <Link href="/near-me/methodology">How the map is built</Link> ·{" "}
           <Link href="/map">The map</Link>
         </p>
-      </div>
+      </section>
 
       <section style={{ marginTop: 36 }}>
         <h2 className="sos-h2" style={{ marginBottom: 12 }}>Metros at street scale</h2>

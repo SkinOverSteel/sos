@@ -1,7 +1,6 @@
-import Image from "next/image";
 import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
-import { StepHeader } from "@/components/StepHeader";
+import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
 import { tools } from "@/lib/tools";
 import { JsonLd } from "@/components/JsonLd";
@@ -19,13 +18,10 @@ export default function ToolsHub() {
   return (
     <div className="sos-container tools-index">
       <JsonLd data={toolsHubJsonLd()} />
-      <div className="tools-lead">
-        <StepHeader as="h1" step="measure" title={<>Tools for your <em>next visit</em></>} className="sos-page-head">
-          These tools run in your browser. The SHIM score and testosterone
-          calculator save results here so you can bring them to your appointment.
-        </StepHeader>
-        <Image src="/editorial/clinical-signal.webp" alt="" width={760} height={304} unoptimized loading="eager" />
-      </div>
+      <HubLead step="measure" title={<>Tools for your <em>next visit</em></>}>
+        These tools run in your browser. The SHIM score and testosterone
+        calculator save results here so you can bring them to your appointment.
+      </HubLead>
 
       <div className="tool-grid">
         {tools.map((t) => {

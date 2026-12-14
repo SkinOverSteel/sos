@@ -53,7 +53,7 @@ export function NearMeTool() {
     try {
       const h = await fetchZip(z);
       if (!h) {
-        setErr("That zip isn't in the table.");
+        setErr("We couldn’t look up that ZIP code. Check the number or try again later.");
         setHit(null);
         return;
       }
@@ -92,10 +92,10 @@ export function NearMeTool() {
           e.preventDefault();
           run(zip.trim());
         }}
-        style={{ display: "flex", gap: 10, alignItems: "flex-end", flexWrap: "wrap", marginBottom: 18 }}
+        className="care-lookup"
       >
-        <div style={{ flex: "1 1 180px", maxWidth: 240 }}>
-          <label className="sos-label" htmlFor="nm-zip">Zip code · US</label>
+        <div>
+          <label className="sos-label" htmlFor="nm-zip">US ZIP code</label>
           <input
             id="nm-zip"
             className="sos-field"
@@ -111,6 +111,7 @@ export function NearMeTool() {
         <button type="submit" className="sos-btn sos-btn--primary" disabled={busy} style={{ border: 0, cursor: "pointer" }}>
           {busy ? "Loading" : "Find"}
         </button>
+        <p className="sos-note">Distances start at the center of your ZIP code. Prices use published ranges until three members report what they paid.</p>
         {err && (
           <p role="alert" className="sos-note" style={{ flexBasis: "100%", color: "var(--sos-copper)", margin: 0 }}>{err}</p>
         )}

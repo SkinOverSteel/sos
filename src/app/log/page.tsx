@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { StepHeader } from "@/components/StepHeader";
+import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { LogTool } from "@/components/LogToolLazy";
@@ -35,28 +35,23 @@ export default function LogPage() {
     <div className="sos-container sos-log-page">
       <JsonLd data={jsonLd} />
 
-      <div className="sos-log-intro">
-        <StepHeader className="sos-page-head" as="h1" step="track" title={<>One protocol, <em>start to finish</em></>}>
-          Record a baseline, an intervention, and weekly check-ins. Print a
-          one-page summary to bring to your clinician.
-        </StepHeader>
-        <aside className="sos-log-privacy" aria-label="Log privacy">
-          <h2>Private to this browser</h2>
-          <p>
-            No account or sync. Download a backup before clearing browser data
-            and avoid keeping a log on a shared device.
-          </p>
-          <p>Dosing is your prescriber&apos;s call. The Log records what you enter.</p>
-        </aside>
-      </div>
+      <HubLead step="track" title={<>One protocol, <em>start to finish</em></>}>
+        Record your baseline, treatment and weekly check-ins. Print a one-page
+        summary for your clinician.
+      </HubLead>
+      <aside className="sos-log-privacy" aria-label="Log privacy">
+        <h2>Private to this browser</h2>
+        <p>
+          No account or automatic sync. Avoid shared devices and download a backup
+          before clearing browser data. Your prescriber decides the dose.
+        </p>
+      </aside>
 
       {/* Flag off: no prop at all, so the page carries no trace of the Vault. */}
       {vaultEnabled() ? <LogTool vault /> : <LogTool />}
 
-      <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          What the ratings are
-        </p>
+      <section className="log-ratings">
+        <h2 className="sos-h2">How to read your ratings</h2>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           The two weekly items are questions 1 and 2 of the IIEF-5 / SHIM (
           <a href="https://pubmed.ncbi.nlm.nih.gov/10637462/" target="_blank" rel="noopener noreferrer">
@@ -71,7 +66,7 @@ export default function LogPage() {
           It is a conversation aid, not medical advice; if something feels wrong
           during a protocol, <Link href="/support">get support now</Link>.
         </p>
-      </div>
+      </section>
       <SignalRail className="sos-rail--close" />
     </div>
   );

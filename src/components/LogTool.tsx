@@ -204,8 +204,10 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   if (!log) {
     return (
       <div className="sos-card sos-log-empty">
-        <h2>Start your log</h2>
-        <p className="sos-note">Start with your baseline or pick up from a backup.</p>
+        <div>
+          <h2>Start your log</h2>
+          <p className="sos-note">Record your baseline or restore a saved log.</p>
+        </div>
         <div className="sos-log-actions">
           <button
             type="button"
@@ -243,7 +245,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           />
         </div>
         {importError && (
-          <p className="sos-note" style={{ marginTop: "12px", color: "var(--sos-copper)" }}>
+          <p className="sos-note" role="alert">
             {importError}
           </p>
         )}
