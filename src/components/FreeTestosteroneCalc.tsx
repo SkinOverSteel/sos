@@ -104,6 +104,9 @@ function ExportRow({ k, v }: { k: string; v: string }) {
 export function FreeTestosteroneCalc() {
   const [research, setResearch] = useState(false);
   const [interval, setInterval] = useState(emptyInterval);
+  // Preserve the original lab entry for calculations and the clinician copy.
+  const [showTotal, setShowTotal] = useState<TUnit>("ng/dL");
+  const [showAlbumin, setShowAlbumin] = useState<AUnit>("g/dL");
   const [totalT, setTotalT] = useState("");
   const [tUnit, setTUnit] = useState<TUnit>("ng/dL");
   const [shbg, setShbg] = useState("");
@@ -117,10 +120,10 @@ export function FreeTestosteroneCalc() {
 
   const scenario = useScenarioPreset("free-t", (p) => {
     setTotalT(p.totalT);
-    setTUnit(p.tUnit);
+    setTUnit(p.tUnit); setShowTotal(p.tUnit);
     setShbg(p.shbg);
     setAlbumin(p.albumin);
-    setAUnit("g/dL");
+    setAUnit("g/dL"); setShowAlbumin("g/dL");
     setShown(true);
     setSaved(false);
   });
@@ -149,6 +152,10 @@ export function FreeTestosteroneCalc() {
 
   const comparison = result && compareFreeT(result.freeNmolL, interval);
   const totalNg = tUnit === "ng/dL" ? tt : Number((tt * NGDL_PER_NMOLL).toPrecision(14));
+  const displayedTotal = !totalT || showTotal === tUnit ? totalT
+    : String(Number((showTotal === "ng/dL" ? totalNg : toNmolL(tt, tUnit)).toPrecision(7)));
+  const displayedAlbumin = !albumin || showAlbumin === aUnit ? albumin
+    : String(Number((showAlbumin === "g/L" ? albRaw * 10 : albRaw / 10).toPrecision(7)));
   const cohort = totalNg < 264 ? "Below" : totalNg > 916 ? "Above" : "Within";
 
   function calculate() {
@@ -188,10 +195,10 @@ export function FreeTestosteroneCalc() {
     setInterval(emptyInterval);
     setStamp("");
     setTotalT("");
-    setTUnit("ng/dL");
+    setTUnit("ng/dL"); setShowTotal("ng/dL");
     setShbg("");
     setAlbumin("");
-    setAUnit("g/dL");
+    setAUnit("g/dL"); setShowAlbumin("g/dL");
     setShown(false);
     setSaved(false);
     scenario.dismiss();
@@ -224,8 +231,8 @@ export function FreeTestosteroneCalc() {
           <div className="ft-examples">
             {[531, 2000].map(value => (
               <button type="button" key={value} className="sos-btn sos-btn--ghost" onClick={() => {
-                setTotalT(String(value)); setTUnit("ng/dL"); setShbg("30");
-                setAlbumin("4.3"); setAUnit("g/dL"); setShown(true);
+                setTotalT(String(value)); setTUnit("ng/dL"); setShowTotal("ng/dL"); setShbg("30");
+                setAlbumin("4.3"); setAUnit("g/dL"); setShowAlbumin("g/dL"); setShown(true);
               }}>{value} ng/dL</button>
             ))}
           </div>
@@ -261,17 +268,17 @@ export function FreeTestosteroneCalc() {
               inputMode="decimal"
               min="0"
               step="any"
-              placeholder={tUnit === "ng/dL" ? "e.g. 600" : "e.g. 20.8"}
-              value={totalT}
-              onChange={(e) => setTotalT(e.target.value)}
+              placeholder={showTotal === "ng/dL" ? "e.g. 600" : "e.g. 20.8"}
+              value={displayedTotal}
+              onChange={(e) => { setTUnit(showTotal); setTotalT(e.target.value); }}
             />
             <div className="sos-seg" role="group" aria-label="Total testosterone units">
               {(["ng/dL", "nmol/L"] as TUnit[]).map((u) => (
                 <button
                   key={u}
                   type="button"
-                  aria-pressed={tUnit === u}
-                  onClick={() => { setTUnit(u); setSaved(false); }}
+                  aria-pressed={showTotal === u}
+                  onClick={() => setShowTotal(u)}
                 >
                   {u}
                 </button>
@@ -319,17 +326,17 @@ export function FreeTestosteroneCalc() {
               inputMode="decimal"
               min="0"
               step="any"
-              placeholder={aUnit === "g/dL" ? "default 4.3" : "default 43"}
-              value={albumin}
-              onChange={(e) => setAlbumin(e.target.value)}
+              placeholder={showAlbumin === "g/dL" ? "default 4.3" : "default 43"}
+              value={displayedAlbumin}
+              onChange={(e) => { setAUnit(showAlbumin); setAlbumin(e.target.value); }}
             />
             <div className="sos-seg" role="group" aria-label="Albumin units">
               {(["g/dL", "g/L"] as AUnit[]).map((u) => (
                 <button
                   key={u}
                   type="button"
-                  aria-pressed={aUnit === u}
-                  onClick={() => { setAUnit(u); setSaved(false); }}
+                  aria-pressed={showAlbumin === u}
+                  onClick={() => setShowAlbumin(u)}
                 >
                   {u}
                 </button>
@@ -338,6 +345,7 @@ export function FreeTestosteroneCalc() {
           </div>
         </div>
 
+        <p className="calculator-hint">Switching units converts the displayed values. Calculations and the clinician sheet use your original entries.</p>
         <FreeTInterval interval={interval} change={setInterval} />
         {!research && (
           <p className="sos-note">
@@ -407,13 +415,32 @@ export function FreeTestosteroneCalc() {
             </div>
           </div>
 
+          <figure className="ft-panel ft-binding">
+            <figcaption>Estimated shares of total testosterone</figcaption>
+            {[
+              ["Free", result.freePct],
+              ["Albumin-bound", result.bioPct - result.freePct],
+              ["SHBG-bound", 100 - result.bioPct],
+            ].map(([label, pct]) => (
+              <div key={label}>
+                <span>{label}</span>
+                <strong>{Number(pct) > 0 && Number(pct) < 0.05 ? "<0.1" : fmt(Number(pct), 1)}%</strong>
+                <div aria-hidden="true"><i style={{ width: pct + "%" }} /></div>
+              </div>
+            ))}
+            <p className="sos-note">The Vermeulen model estimates these shares from your inputs. Free and albumin-bound testosterone together make up the bioavailable estimate. Rounding may affect the sum.</p>
+          </figure>
+
           <div className="ft-comparison" data-status={comparison?.status}>
             <p className="sos-kicker">Calculated free T</p>
             {comparison ? (
               <>
                 <strong>{comparison.text}</strong>
                 <div className="ft-scale" aria-hidden="true"><i style={{ left: comparison.position + "%" }} /></div>
-                <small>The shaded band shows the entered limits. The marker stops at the ends. Comparison uses the estimate before display rounding.</small>
+                <div className="ft-limits" aria-hidden="true">
+                  <span>{interval.low}</span><span>{interval.high}</span>
+                </div>
+                <small>The band shows your entered limits in {interval.unit}. {comparison.clipped && "The result is beyond the scale, so the marker stops at the edge. "}Comparison uses the estimate before display rounding.</small>
               </>
             ) : <p>Unclassified. Add a matching free T interval above to compare.</p>}
           </div>

@@ -161,3 +161,12 @@ section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
 .cost-bar i { display: block; height: 8px; background: var(--sos-text-md); }
 .cost-bar + .cost-bar i { background: var(--sos-signal); }
 .cost-caution { border-left: 2px solid var(--sos-skin); padding-left: 14px; }
+
+.ft-binding figcaption { font: 480 24px/1.15 var(--sos-serif); color: var(--ink-primary); }
+.ft-binding > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 15px; }
+.ft-binding strong, .ft-limits { font: 14px var(--sos-mono); color: var(--ink-primary); }
+.ft-binding > div > div { width: 100%; background: var(--border-instrument); }
+.ft-binding i { display: block; height: 7px; background: var(--sos-signal); }
+.ft-comparison .ft-limits { display: flex; justify-content: space-between; margin: 0 8px 12px; }
+.ft-limits span { width: 40%; text-align: center; overflow-wrap: anywhere; }
+.ft-comparison { overflow-wrap: anywhere; }

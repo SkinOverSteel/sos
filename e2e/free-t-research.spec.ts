@@ -39,3 +39,22 @@ test("comparison requires confirmation and stays on the clinician sheet only for
   await expect(page.getByLabel("Lower limit")).toHaveValue("");
   await expect(comparison).toContainText("Unclassified");
 });
+
+test("unit switches preserve the calculation and original clinician values", async ({ page }) => {
+  await page.goto("/tools/free-testosterone?scenario=high-shbg-low-free-t");
+  const shares = page.locator(".ft-binding");
+  await expect(shares).toContainText("SHBG-bound");
+  const original = await shares.innerText();
+  await page.getByRole("button", { name: "nmol/L", exact: true }).click();
+  await page.getByRole("button", { name: "g/L", exact: true }).click();
+  expect(Number(await page.locator("#totalT").inputValue())).toBeCloseTo(520 / 28.84, 4);
+  await expect(page.locator("#albumin")).toHaveValue("43");
+  expect(await shares.innerText()).toBe(original);
+  await expect(page.locator(".sos-clinician-print")).toContainText("520 ng/dL");
+  await page.getByRole("button", { name: "ng/dL", exact: true }).click();
+  await expect(page.locator("#totalT")).toHaveValue("520");
+  await page.locator("#albumin").fill("40");
+  await page.getByRole("button", { name: "g/dL", exact: true }).click();
+  await expect(page.locator("#albumin")).toHaveValue("4");
+  await expect(page.locator(".sos-clinician-print")).toContainText("40 g/L");
+});
