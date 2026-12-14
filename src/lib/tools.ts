@@ -19,7 +19,7 @@ export const tools: Tool[] = [
     slug: "erectile-function-score",
     title: "SHIM score (IIEF-5)",
     blurb:
-      "The SHIM score: the validated IIEF-5 screen, scored privately in your browser. Five questions, two minutes, and a score a clinician will recognize.",
+      "Answer five questions about erectile function. In about two minutes, you’ll have a score to discuss with your clinician.",
     brief: "Five questions, two minutes. The validated IIEF-5 screen, scored on your device.",
     kind: "Self-assessment",
     status: "live",
@@ -28,7 +28,7 @@ export const tools: Tool[] = [
     slug: "free-testosterone",
     title: "Bioavailable testosterone calculator",
     blurb:
-      "Estimate free and bioavailable testosterone from total T, SHBG, and albumin (Vermeulen method): the number your total-T result doesn't show.",
+      "Enter total testosterone, SHBG and albumin to estimate free and bioavailable testosterone using the Vermeulen method.",
     brief:
       "Free and bioavailable testosterone from total T, SHBG, and albumin: the number a total-T result doesn't show.",
     kind: "Calculator",
@@ -38,7 +38,7 @@ export const tools: Tool[] = [
     slug: "assay-grader",
     title: "Blood panel assay grader",
     blurb:
-      "Grade a testosterone panel on the thing that decides whether the number is worth anything — the assay method — not the price. LC-MS/MS vs. immunoassay, calculated vs. direct free T.",
+      "Check which lab methods a panel uses to measure total and free testosterone before you pay for it.",
     brief:
       "Is that panel's assay any good? Grade it on method, not price, before you buy.",
     kind: "Grader",
@@ -48,7 +48,7 @@ export const tools: Tool[] = [
     slug: "treatment-cost",
     title: "ED-treatment cost estimator",
     blurb:
-      "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) and see where the markup hides across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles.",
+      "Compare the cost of ED medication or testosterone therapy across pharmacies and clinics. Include lab work, visits and supplies.",
     brief:
       "Labs, consult, medication, ancillaries: the whole bill, compared across the ways to buy it.",
     kind: "Calculator",
@@ -58,7 +58,7 @@ export const tools: Tool[] = [
     slug: "appointment-sheet",
     title: "Appointment sheet",
     blurb:
-      "Put what changed, your SHIM score, everything you take, the labs you have and your questions on one printed page before a urology or men's-health visit. Nothing is saved or sent.",
+      "Print your symptoms, medications, lab results and questions on one page. The worksheet saves and sends nothing.",
     brief: "What changed, what you take, your labs and your questions, on one page to hand over.",
     kind: "Worksheet",
     status: "live",

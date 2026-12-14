@@ -56,3 +56,13 @@ export const plates: Record<string, [string, number]> = {
   "read-your-labs": ["blood", 287],
   "trt-high-hematocrit": ["blood", 287],
 };
+
+// Tool covers use the same palette of photographs and engraved plates.
+export type CoverArt = Frame | "clinical-signal" | "blood" | "flow";
+export const toolCovers: Record<string, CoverArt> = {
+  "erectile-function-score": "flow",
+  "free-testosterone": "blood",
+  "assay-grader": "amber",
+  "treatment-cost": "bill",
+  "appointment-sheet": "conversation",
+};

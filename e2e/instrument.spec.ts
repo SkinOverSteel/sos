@@ -67,6 +67,8 @@ test("the Journal and tools directory fit a narrow phone", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.goto("/tools");
   await expect(page.locator(".tool-grid a .instrument-mark")).toHaveCount(5);
+  await expect(page.locator(".tool-grid h2").first()).toHaveCSS("font-family", /newsreader/i);
+  await expect(page.locator(".tools-lead img")).toHaveJSProperty("naturalWidth", 760);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 

@@ -7,8 +7,8 @@ import { test, expect } from "@playwright/test";
  * article that forgets the wrapper falls back to /opengraph-image and fails
  * here before it ships.
  *
- * Hubs (/learn, /tools) legitimately use the site-wide card, so only the
- * <slug> detail pages are checked.
+ * The Tools hub also has its own cover. Learn still uses the site-wide
+ * card.
  */
 
 function isDetailPage(path: string): boolean {
@@ -20,7 +20,7 @@ test("every article and tool ships its own Open Graph card", async ({ page, requ
 
   const xml = await (await request.get("/sitemap.xml")).text();
   const all = [...xml.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)?<\/loc>/g)].map((m) => m[1] || "/");
-  const paths = all.filter(isDetailPage);
+  const paths = ["/tools", ...all.filter(isDetailPage)];
   expect(paths.length, "sitemap should list learn/tools detail pages").toBeGreaterThan(40);
 
   const failures: string[] = [];

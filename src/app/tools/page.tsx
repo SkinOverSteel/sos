@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
@@ -18,11 +19,13 @@ export default function ToolsHub() {
   return (
     <div className="sos-container tools-index">
       <JsonLd data={toolsHubJsonLd()} />
-      <StepHeader as="h1" step="measure" title={<>Turn the worry into <em>a number</em></>} className="sos-page-head">
-        Screen, calculate, estimate costs, or prepare for an appointment. The
-        self-check and testosterone calculator save results in this browser for
-        visit prep.
-      </StepHeader>
+      <div className="tools-lead">
+        <StepHeader as="h1" step="measure" title={<>Tools for your <em>next visit</em></>} className="sos-page-head">
+          These tools run in your browser. The SHIM score and testosterone
+          calculator save results here so you can bring them to your appointment.
+        </StepHeader>
+        <Image src="/editorial/clinical-signal.webp" alt="" width={760} height={304} unoptimized loading="eager" />
+      </div>
 
       <div className="tool-grid">
         {tools.map((t) => {
@@ -34,12 +37,9 @@ export default function ToolsHub() {
                   {t.status === "live" ? t.kind : `${t.kind} · In development`}
                 </span>
               </div>
-              <h2 className="sos-h2">
-                {t.title}
-              </h2>
-              <p className="sos-prose">
-                {t.blurb}
-              </p>
+              <h2>{t.title}</h2>
+              <p>{t.blurb}</p>
+              {t.status === "live" && <span className="tool-row__arrow" aria-hidden="true">→</span>}
             </>
           );
 
@@ -47,14 +47,14 @@ export default function ToolsHub() {
             <Link
               key={t.slug}
               href={`/tools/${t.slug}`}
-              className="sos-card"
+              className="tool-row"
             >
               {inner}
             </Link>
           ) : (
             <div
               key={t.slug}
-              className="sos-card"
+              className="tool-row"
               style={{ opacity: 0.55 }}
               aria-disabled="true"
             >

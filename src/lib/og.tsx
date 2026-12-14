@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { shareInk } from "@/assets/brand/share-palette";
 import sharp from "sharp";
-import { frames, plates, type Frame } from "@/assets/brand/editorial";
+import { frames, plates, toolCovers, type CoverArt } from "@/assets/brand/editorial";
 import { ImageResponse } from "next/og";
 import { evidence, type Grade } from "@/assets/brand/signals";
 import { Emblem } from "@/components/Wordmark";
@@ -126,7 +126,7 @@ export function card({ section, title, grade, art, label = "Guide" }: CardProps)
 
 // Only local, curated assets reach the renderer. Crop panoramic photographs
 // before embedding so the social card never needs to load a remote image.
-export async function coverCard(props: CardProps, frame: Frame, plate?: string) {
+export async function coverCard(props: CardProps, frame: CoverArt, plate?: string) {
   const file = join(process.cwd(), "public/editorial", (plate ?? frame) + ".webp");
   const source = sharp(file);
   const { width, height } = await source.metadata();
@@ -155,7 +155,9 @@ export function articleAlt(slug: string) {
 
 export function toolOg(slug: string) {
   const t = tools.find((x) => x.slug === slug);
-  return card({ section: t?.kind ?? "Skin Over Steel", title: t?.title ?? "Men's health, evidence-graded", label: "Tool" });
+  if (!t) return card({ section: "Skin Over Steel", title: "Men's health, evidence-graded", label: "Tool" });
+  const art = toolCovers[slug] ?? "clinical-signal";
+  return coverCard({ section: t.kind, title: t.title, label: "Tool" }, art);
 }
 
 export function toolAlt(slug: string) {
