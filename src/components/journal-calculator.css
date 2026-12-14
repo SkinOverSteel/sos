@@ -138,3 +138,26 @@ section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
   .calculator-totals.ft-totals { grid-template-columns: 1fr; }
   .ft-totals > div + div { border-top: 1px solid var(--journal-rule); padding-top: 14px; }
 }
+
+.cost-compare {
+  margin-block: 24px;
+  padding-block: 20px;
+  border-block: 1px solid var(--border-instrument);
+  font: 400 15px/1.5 var(--sos-sans);
+  overflow-wrap: anywhere;
+}
+.journal-calculator .cost-compare h3 {
+  font: 480 26px/1.15 var(--sos-serif);
+  letter-spacing: -.02em;
+  text-transform: none;
+  margin-bottom: 12px;
+}
+.cost-compare p { margin-block: 10px; }
+.cost-compare summary { cursor: pointer; padding-block: 12px; text-decoration: underline; }
+.cost-delta { color: var(--sos-signal); font-weight: 600; }
+.cost-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 16px; }
+.cost-bar strong { font-family: var(--sos-mono); }
+.cost-bar div { width: 100%; background: var(--border-instrument); }
+.cost-bar i { display: block; height: 8px; background: var(--sos-text-md); }
+.cost-bar + .cost-bar i { background: var(--sos-signal); }
+.cost-caution { border-left: 2px solid var(--sos-skin); padding-left: 14px; }

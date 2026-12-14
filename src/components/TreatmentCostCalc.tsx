@@ -69,6 +69,10 @@ const CONSULT_LABEL: Record<ConsultChannel, string> = {
   telemed: "Telemedicine subscription",
 };
 
+const price = (n: number) => n.toLocaleString("en-US", {
+  style: "currency", currency: "USD", maximumFractionDigits: 4,
+});
+
 type Line = { k: string; annual: number; note?: string };
 
 function NumField({
@@ -78,6 +82,7 @@ function NumField({
   onChange,
   prefix,
   suffix,
+  max,
   step = "any",
   hint,
 }: {
@@ -87,6 +92,7 @@ function NumField({
   onChange: (v: string) => void;
   prefix?: string;
   suffix?: string;
+  max?: number;
   step?: string;
   hint?: string;
 }) {
@@ -108,6 +114,7 @@ function NumField({
           type="number"
           inputMode="decimal"
           min="0"
+          max={max}
           step={step}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -193,12 +200,14 @@ export function TreatmentCostCalc() {
   const [supplies, setSupplies] = useState(true);
   const [suppliesMonthly, setSuppliesMonthly] = useState("10");
 
+  const [pinned, setPinned] = useState<Line[] | null>(null);
   const [shown, setShown] = useState(false);
   const [stamp, setStamp] = useState("");
   const [savedToPacket, setSavedToPacket] = useState(false);
 
   /** Every input back to the tool's documented defaults. */
   function resetInputs() {
+    setPinned(null);
     setTrack("ed");
     setLabCost("150"); setLabsPerYear("2");
     setConsult("selfpay"); setConsultCost("200"); setConsultsPerYear("2"); setTelemedMonthly("30");
@@ -233,13 +242,14 @@ export function TreatmentCostCalc() {
   }
   const resultRef = useRef<HTMLDivElement>(null);
 
+  const invalidDiscount = track === "trt" && trtChannel === "compounding" && num(compDiscount) > 100;
   const calc = useMemo(() => {
     const lines: Line[] = [];
-    lines.push({ k: "Labs", annual: num(labCost) * num(labsPerYear) });
+    lines.push({ k: "Labs", annual: num(labCost) * num(labsPerYear), note: `${num(labsPerYear)} × ${price(num(labCost))}` });
 
     const consultAnnual =
       consult === "telemed" ? num(telemedMonthly) * 12 : num(consultCost) * num(consultsPerYear);
-    lines.push({ k: "Consult", annual: consultAnnual, note: CONSULT_LABEL[consult] });
+    lines.push({ k: "Consult", annual: consultAnnual, note: `${CONSULT_LABEL[consult]} · ${consult === "telemed" ? `12 × ${price(num(telemedMonthly))}` : `${num(consultsPerYear)} × ${price(num(consultCost))}`}` });
 
     let retailComparison: number | null = null;
 
@@ -248,7 +258,7 @@ export function TreatmentCostCalc() {
       lines.push({
         k: "Medication",
         annual: perTab * num(dosesPerMonth) * 12,
-        note: `${ED_DRUG_LABEL[drug]} · ${ED_CHANNEL_LABEL[edChannel]} · ${money(perTab)}/tab`,
+        note: `${ED_DRUG_LABEL[drug]} · ${ED_CHANNEL_LABEL[edChannel]} · ${num(dosesPerMonth)} per month × ${price(perTab)}/tab`,
       });
     } else {
       const vialsPerYear = (num(weeklyMg) * 52) / VIAL_MG;
@@ -267,7 +277,7 @@ export function TreatmentCostCalc() {
         lines.push({
           k: "Testosterone",
           annual: vialsPerYear * vialPrice,
-          note: `${TRT_CHANNEL_LABEL[trtChannel]} · ${vialsPerYear.toFixed(1)} vials/yr at ${money(vialPrice)}`,
+          note: `${TRT_CHANNEL_LABEL[trtChannel]} · ${Number(vialsPerYear.toFixed(3))} vials/yr at ${price(vialPrice)}`,
         });
       }
       const anc =
@@ -330,6 +340,7 @@ export function TreatmentCostCalc() {
           label="What are you costing out?"
           value={track}
           onChange={(v) => {
+            setPinned(null);
             setTrack(v);
             setShown(false);
           }}
@@ -447,12 +458,13 @@ export function TreatmentCostCalc() {
                 <div style={{ marginTop: "14px" }}>
                   <NumField
                     id="compDiscount"
+                    max={100}
                     label="Discount vs retail cash"
                     value={compDiscount}
                     onChange={setCompDiscount}
                     suffix="%"
                     step="1"
-                    hint="prescriber-routed compounding typically lands 10–20% under cash pay"
+                    hint="Enter a discount between 0 and 100% from your quote."
                   />
                 </div>
               )}
@@ -503,7 +515,7 @@ export function TreatmentCostCalc() {
       </form>
       </div>
 
-      {shown && (
+      {shown && !invalidDiscount && (
         <>
           <div
             ref={resultRef}
@@ -535,7 +547,10 @@ export function TreatmentCostCalc() {
               </div>
             </div>
 
-            <CostShares lines={calc.lines} total={calc.total} />
+            {track === "trt" && trtChannel === "clinic" && (calc.lines[0].annual > 0 || calc.lines[1].annual > 0) && (
+              <p className="cost-caution">Check your membership. This total includes separate lab and visit charges. Set any fees covered by the bundle to zero above.</p>
+            )}
+            <CostComparison lines={calc.lines} pinned={pinned} onPin={setPinned} />
 
             <table className="sos-ledger" style={{ margin: "14px 0 18px" }}>
               <caption>Annual cost stack</caption>
@@ -584,19 +599,8 @@ export function TreatmentCostCalc() {
 
             {track === "trt" && trtChannel === "compounding" && savings > 0 && (
               <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "14px" }}>
-                <strong style={{ color: "var(--sos-copper)" }}>{money(savings)}/yr</strong>{" "}under
-                retail cash for the same molecule. That is the usual size of the saving when a
-                prescriber routes the script to a compounding pharmacy they work with: 10–20% off
-                cash pay for testosterone cypionate, with the ancillaries and any other oil-based
-                ester or blend the prescriber writes filled under the same prescription instead
-                of a second pharmacy run.
-              </p>
-            )}
-            {track === "trt" && trtChannel === "clinic" && (
-              <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "14px" }}>
-                The bundle usually folds labs and consults in. If yours does, zero those lines
-                above to compare like with like. The convenience is real; so is the markup on
-                a vial that costs the pharmacy a fraction of the membership.
+                <strong style={{ color: "var(--sos-copper)" }}>{money(savings)}/yr</strong>{" "}below
+                the retail medication cost using your entered discount. Confirm the price and any additional fees with the dispensing pharmacy.
               </p>
             )}
             {track === "ed" && edChannel === "bundled" && (
@@ -671,5 +675,49 @@ export function TreatmentCostCalc() {
         </>
       )}
     </div>
+  );
+}
+
+function CostComparison({ lines, pinned, onPin }: {
+  lines: Line[];
+  pinned: Line[] | null;
+  onPin: (value: Line[] | null) => void;
+}) {
+  const sum = (items: Line[]) => items.reduce((total, item) => total + item.annual, 0);
+  const current = sum(lines);
+  const previous = pinned ? sum(pinned) : 0;
+  const difference = Math.round(current * 100) - Math.round(previous * 100);
+  const scale = Math.max(previous, current, 1);
+
+  return (
+    <section className="cost-compare" aria-label="Compare annual estimates">
+      <h3>{pinned ? "Annual comparison" : "Share of annual cost"}</h3>
+      {pinned ? (
+        <>
+          <p className="cost-delta">
+            {difference === 0 ? "Same yearly total" : `${price(Math.abs(difference) / 100)} ${difference > 0 ? "more" : "less"} per year`}
+          </p>
+          {[previous, current].map((total, index) => (
+            <div className="cost-bar" key={index}>
+              <span>{index ? "Current" : "Pinned"}</span>
+              <strong>{price(Math.round(total * 100) / 100)}</strong>
+              <div aria-hidden="true"><i style={{ width: `${100 * total / scale}%` }} /></div>
+            </div>
+          ))}
+          <details>
+            <summary>Review pinned costs</summary>
+            {pinned.map(line => (
+              <p key={line.k}><strong>{line.k} · {money(line.annual)}/yr</strong> {line.note}</p>
+            ))}
+          </details>
+        </>
+      ) : current > 0 ? <CostShares lines={lines} total={current} /> : <p>No costs entered.</p>}
+      <p>{pinned
+        ? "Edit the amounts above to compare. Only the current estimate goes into your Prep Packet."
+        : "Pin this estimate, then change a price or channel above. The comparison stays on this page only."}</p>
+      <button className="sos-btn sos-btn--ghost" type="button" onClick={() => onPin(pinned ? null : lines)}>
+        {pinned ? "Clear comparison" : "Pin estimate"}
+      </button>
+    </section>
   );
 }
