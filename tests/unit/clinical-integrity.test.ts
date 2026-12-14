@@ -19,9 +19,8 @@ test.each(articles)("$slug has valid editorial metadata and sources", article =>
     expect(article.reviewer.name.trim()).toBeTruthy();
     expect(article.reviewer.credentials.trim()).toBeTruthy();
   }
-  // Existing unsourced product guide is documented in src/lib/sources.ts.
   const sources = SOURCES[article.slug] ?? [];
-  if (article.slug !== "product-forms") expect(sources.length).toBeGreaterThan(0);
+  expect(sources.length).toBeGreaterThan(0);
   for (const source of sources) {
     expect(source.title.trim()).toBeTruthy();
     expect(new URL(source.url).protocol).toMatch(/^https?:$/);

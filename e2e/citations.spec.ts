@@ -54,6 +54,7 @@ test("every article's sources appear in its citation schema", async ({ page, req
       return [];
     });
 
+    if (!visible.length) failures.push(`${slug}: no visible sources`);
     const v = new Set(visible.map(norm));
     const s = new Set(schema.map(norm));
     const missing = [...v].filter((u) => !s.has(u)); // visible but not in schema
