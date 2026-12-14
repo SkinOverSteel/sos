@@ -8,61 +8,23 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div
-      style={{
-        flex: 1,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        textAlign: "center",
-        padding: "80px 24px",
-      }}
-    >
-      <p className="sos-kicker" style={{ marginBottom: "20px" }}>
-        404 · <b>signal lost</b>
-      </p>
-
-      <h1 className="sos-h1" style={{ fontSize: "clamp(40px, 7vw, 68px)" }}>
-        No <em>signal</em> here
-      </h1>
-
-      <p
-        style={{
-          fontFamily: "var(--sos-serif)",
-          fontSize: "18px",
-          lineHeight: 1.6,
-          color: "var(--sos-text-md)",
-          maxWidth: "44ch",
-          margin: "22px auto 0",
-        }}
-      >
-        We couldn&apos;t find that page. Everything else is where you left
-        it; pick up from one of these.
-      </p>
-
-      {/* Dimmed Morse SOS: the signal, gone quiet */}
-      <MorseSOS dim style={{ margin: "40px auto 0", width: "fit-content" }} />
-
-      <div
-        style={{
-          display: "flex",
-          gap: "14px",
-          justifyContent: "center",
-          flexWrap: "wrap",
-          marginTop: "44px",
-        }}
-      >
-        <Link href="/" className="sos-btn sos-btn--primary">
-          Home
-        </Link>
-        <Link href="/learn" className="sos-btn sos-btn--ghost">
-          The library
-        </Link>
-        <Link href="/support" className="sos-btn sos-btn--ghost">
-          Get support now
-        </Link>
+    <section className="lost-signal">
+      <div className="lost-signal__number" aria-hidden="true">
+        4<span className="morse-o" />4
       </div>
-    </div>
+      <div className="lost-signal__message">
+        <p className="sos-kicker">404 · Page not found</p>
+        <h1 className="sos-h1">No <em>signal</em> here</h1>
+        <p className="lost-signal__copy">
+          This link may be out of date. Try the library or start again from home.
+        </p>
+        <div className="lost-signal__links">
+          <Link href="/learn" className="sos-btn sos-btn--primary">The library</Link>
+          <Link href="/" className="sos-btn sos-btn--ghost">Home</Link>
+          <Link href="/support" className="sos-btn sos-btn--ghost">Get support now</Link>
+        </div>
+        <MorseSOS dim />
+      </div>
+    </section>
   );
 }

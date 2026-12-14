@@ -95,7 +95,17 @@ body::after {
   padding: 14px 24px;
   border-bottom: 1px solid var(--sos-line-soft);
 }
+.morse-o {
+  aspect-ratio: 1;
+  background: var(--sos-skin);
+  mask: url("/icon.svg") center / contain no-repeat;
+}
+.sos-header__brand .morse-o { display: none; }
 .sos-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
   text-decoration: none;
   margin-right: auto;
 }
@@ -1845,7 +1855,7 @@ a.sos-card:hover {
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--border-subtle), var(--border-instrument));
+  background: var(--border-instrument);
 }
 .sos-foot__brand { order: -1; display: inline-flex; text-decoration: none; }
 .sos-foot .sos-morse { gap: 5px; }
@@ -1872,12 +1882,17 @@ a.sos-card:hover {
 }
 .sos-foot__link[href="/support"] { color: var(--accent-cyan); margin-left: auto; }
 .sos-foot__closing { border-top: 1px solid var(--border-instrument); padding-top: 22px; }
-.sos-foot__copy { font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0; }
+.sos-foot__copy { font-size: 14px; line-height: 1.6; max-width: 100ch; margin: 0; }
 .sos-foot__copy strong { color: var(--ink-primary); font-weight: 600; }
+.sos-foot__tag em { color: var(--sos-skin); }
+@media (max-width: 800px) {
+  .sos-foot__identity { flex-wrap: wrap; }
+  .sos-foot__identity .sos-foot__tag { flex-basis: 100%; margin-top: 12px; }
+}
 .sos-foot__tag {
   flex: none;
   color: var(--ink-primary);
-  font: 500 clamp(23px, 2.2vw, 30px)/1.15 var(--sos-serif);
+  font: 460 clamp(32px, 4vw, 58px)/1 var(--sos-serif);
   letter-spacing: -.025em;
   margin: 0;
 }

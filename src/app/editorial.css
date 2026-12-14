@@ -123,3 +123,35 @@
   }
 }
 @media print { .engraved-plate { display: none; } }
+
+.lost-signal {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+  width: min(100% - 36px, 1192px);
+  margin: auto;
+  padding-block: clamp(48px, 9vw, 136px);
+}
+.lost-signal__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 450 min(19vw, 266px)/1 var(--sos-serif);
+  color: var(--ink-primary);
+  border-block: 1px solid var(--border-instrument);
+  padding-top: .2em;
+}
+.lost-signal__number .morse-o {
+  width: .72em;
+  margin: 0 .035em .18em;
+}
+.lost-signal .sos-h1 { font-size: clamp(42px, 5vw, 76px); margin: 20px 0 12px; }
+.lost-signal .sos-h1 em { color: var(--sos-skin); }
+.lost-signal__copy { max-width: 38ch; font: 400 21px/1.45 var(--sos-serif); }
+.lost-signal__links { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 28px; }
+@media (max-width: 820px) {
+  .lost-signal { grid-template-columns: 1fr; max-width: 520px; }
+  .lost-signal__number { font-size: min(40vw, 210px); }
+}

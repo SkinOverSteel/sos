@@ -69,3 +69,22 @@ test("the Journal and tools directory fit a narrow phone", async ({ page }) => {
   await expect(page.locator(".tool-grid a .instrument-mark")).toHaveCount(5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("the compact Morse O keeps the support link beside the brand", async ({ page }) => {
+  await page.goto("/missing-signal-test");
+  const banner = page.getByRole("banner");
+  const home = banner.getByRole("link", { name: "Skin Over Steel" });
+  const support = banner.getByRole("link", { name: "Get support now" });
+  await expect(home.locator(".sos-emblem")).toBeVisible();
+  await expect(home.locator(".morse-o")).toBeHidden();
+  for (const width of [320, 390, 600]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(home.locator(".morse-o")).toBeVisible();
+    await expect(home.locator(".sos-emblem")).toBeHidden();
+    await expect(support).toBeVisible();
+    const brandBox = await home.boundingBox();
+    const supportBox = await support.boundingBox();
+    expect(brandBox!.y).toBeCloseTo(supportBox!.y, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});

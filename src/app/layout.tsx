@@ -90,6 +90,7 @@ export default function RootLayout({
         />
         <header className="sos-header">
           <Link href="/" className="sos-header__brand">
+            <span className="morse-o" aria-hidden="true" />
             <Wordmark />
           </Link>
           <PrimaryNav />
@@ -107,6 +108,7 @@ export default function RootLayout({
                 <Wordmark />
               </Link>
               <MorseSOS />
+              <p className="sos-foot__tag">The signal, <em>answered.</em></p>
             </div>
             <nav className="sos-foot__nav" aria-label="Footer">
               {[
@@ -141,7 +143,6 @@ export default function RootLayout({
                 referral fees are disclosed at the link and never influence evidence
                 grades or rankings.
               </p>
-              <p className="sos-foot__tag">The signal, answered.</p>
             </div>
           </div>
         </footer>

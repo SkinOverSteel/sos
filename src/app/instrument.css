@@ -224,7 +224,8 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     .sos-letterhead__legend { padding: 12px; }
     .sos-header { padding: 14px 16px 6px; }
     .sos-header .sos-header__support { padding: 7px 8px; font-size: 12px; margin: 0; }
-    .sos-header .sos-emblem { width: 42px; margin-right: 6px; }
+    .sos-header .sos-emblem { display: none; }
+    .sos-header__brand .morse-o { display: block; width: 28px; }
     .sos-header__brand span span { font-size: 12px; }
     .sos-home { padding-inline: 18px; }
     .sos-journal .sos-home__hero .sos-kicker { font-size: 10px; letter-spacing: .04em; gap: 5px; }
