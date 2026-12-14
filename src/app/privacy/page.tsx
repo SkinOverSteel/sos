@@ -121,9 +121,11 @@ export default function PrivacyPage() {
           test-cost article. Those counts record
           which link was used and on which page. We also count actions such as
           running the testosterone calculator. Its calculation event includes
-          the tool name, without lab values or results. Activity inside the
-          Log and appointment sheet is excluded from custom event tracking. It is
-          cookieless, it does not follow you across other sites, and it does
+          the tool name, without lab values or results. We exclude the Log, Vault, appointment sheet,
+          prep packet, support, location tools and erectile function score
+          from page and event tracking. We strip query strings and fragments
+          from analytics page URLs. Vercel Analytics is
+          cookieless. It does not follow you across other sites, and it does
           not build a profile of you. Like any website,
           our host also keeps standard server logs, including IP addresses, to run
           and protect the site; those are kept briefly and are not used to

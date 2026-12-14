@@ -175,8 +175,6 @@ export function AssayGrader() {
             type="submit"
             className="sos-btn sos-btn--primary"
             data-track="assay_grader_run"
-            data-track-total={totalT}
-            data-track-free={freeT}
             style={{ border: "none", cursor: "pointer" }}
           >
             Grade this panel

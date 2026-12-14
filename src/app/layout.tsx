@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next";
 import { TrackClicks } from "@/components/TrackClicks";
 import { siteJsonLd } from "@/lib/jsonld";
 import { PrimaryNav } from "@/components/PrimaryNav";
@@ -143,7 +142,6 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
-        <Analytics />
         <TrackClicks />
       </body>
     </html>
