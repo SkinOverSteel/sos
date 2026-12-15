@@ -1,24 +1,25 @@
 import { StageMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HexMap } from "@/components/nearme/HexMapLazy";
-import { US_VIEW } from "@/components/nearme/view";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_SHORT, META, METROS, STATES, miiBand, miiOpacity } from "@/lib/nearme";
 import { dataDownloadUrl, dataUrl } from "@/lib/nearme-data";
 import { Prose } from "@/components/Prose";
 
+// /near-me is the single interactive HexMap surface (zip lookup + national
+// view). This page keeps the dataset index, rankings, and state/metro
+// directory, and points its canonical at that render path.
 export const metadata: Metadata = {
   title: "US metabolic infrastructure map",
   description:
     "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
-  alternates: { canonical: "/map" },
+  alternates: { canonical: "/near-me" },
   openGraph: {
     title: "US metabolic infrastructure map",
     description:
       "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
-    url: `${SITE.url}/map`,
+    url: `${SITE.url}/near-me`,
     siteName: SITE.name,
     type: "website",
   },
@@ -49,7 +50,6 @@ const jsonLd = {
 };
 
 export default function MapPage() {
-  const metroLabels = METROS.map((m) => ({ name: m.name.split("–")[0].split(",")[0].replace(/ Bay Area$| Bay$/, ""), lat: (m.bbox.south + m.bbox.north) / 2, lon: (m.bbox.west + m.bbox.east) / 2 }));
   const topMetros = [...METROS].sort((a, b) => b.mii_us - a.mii_us);
   const topStates = [...STATES].sort((a, b) => b.total - a.total);
   return (
@@ -66,7 +66,22 @@ export default function MapPage() {
         are. It says nothing about who lives there.
       </Prose>
 
-      <HexMap region="us" resolutions={[4, 5]} bbox={US_VIEW} labels={metroLabels} height={620} initialZoom={1} showLegend national />
+      <Link href="/near-me" className="sos-home__map" style={{ display: "block", marginBottom: 8 }}>
+        {/* Static national preview (scripts/build-map-preview.mjs): interactive
+            HexMap mounts only on /near-me so the care surface has one render path. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/map/us-preview.svg"
+          width={900}
+          height={468}
+          loading="eager"
+          decoding="async"
+          alt="Map of the United States, hex by hex, shaded by the density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies and strength gyms"
+        />
+      </Link>
+      <p className="sos-note" style={{ marginBottom: 22 }}>
+        <Link href="/near-me">Open the interactive map and look up a zip →</Link>
+      </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginTop: 22 }}>
         <div className="sos-frame sos-frame--pad">

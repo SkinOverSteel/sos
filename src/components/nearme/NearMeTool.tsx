@@ -10,6 +10,7 @@ import { SubmitReport } from "@/components/nearme/SubmitReport";
 import {
   KINDS,
   KIND_LABELS,
+  METROS,
   PUBLISHED_PRICE,
   confidenceLabel,
   fetchPoolFor,
@@ -25,6 +26,13 @@ import {
   type Ranked,
   type ZipHit,
 } from "@/lib/nearme";
+
+/** Short metro names for the national HexMap (same set /map used to pass). */
+const METRO_LABELS = METROS.map((m) => ({
+  name: m.name.split("–")[0].split(",")[0].replace(/ Bay Area$| Bay$/, ""),
+  lat: (m.bbox.south + m.bbox.north) / 2,
+  lon: (m.bbox.west + m.bbox.east) / 2,
+}));
 
 /**
  * /near-me: any US zip -> the four listing types nearest to it, ranked by
@@ -126,6 +134,7 @@ export function NearMeTool() {
         region={region}
         resolutions={resolutions}
         bbox={bbox}
+        labels={hit ? undefined : METRO_LABELS}
         focus={hit ? { lat: hit.lat, lon: hit.lon } : null}
         height={360}
         initialZoom={hit ? (metro ? 3 : 2) : 1}

@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/labs", priority: 0.7 },
     { path: "/directory", priority: 0.7 },
     { path: "/near-me", priority: 0.8 },
-    { path: "/map", priority: 0.7 },
+    // /map soft-canonicals to /near-me; keep rankings and region pages.
     { path: "/map/rankings", priority: 0.7 },
     { path: "/near-me/methodology", priority: 0.5 },
     { path: "/methodology", priority: 0.6 },
