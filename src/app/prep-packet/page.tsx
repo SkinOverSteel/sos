@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PrepPacketView } from "@/components/PrepPacketView";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Clinician Prep Packet — Patient Visit Summary",
@@ -31,10 +32,10 @@ export default function PrepPacketPage() {
         <h1 className="sos-h1 mt-2">
           Patient Visit Summary
         </h1>
-        <p className="sos-prose mt-3">
+        <Prose className="mt-3">
           Your browser-private tools combined into one printable, 1-page
           clinical summary. Nothing is uploaded or stored on any server.
-        </p>
+        </Prose>
       </header>
 
       <PrepPacketView />

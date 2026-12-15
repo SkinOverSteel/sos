@@ -46,6 +46,12 @@
   --sos-text-lg: 18px;     /* lede / standfirst prose */
   --sos-text-xl: 21px;
 
+  /* ---- prose sizes ---- extracted from former inline fontSize on .sos-prose.
+     <Prose size> is the only API; do not reintroduce inline font-size. */
+  --sos-prose-sm: 15.5px;  /* dense / secondary prose */
+  --sos-prose-base: 16px;   /* article body (was the dominant inline override) */
+  --sos-prose-lg: 18px;     /* default .sos-prose / standfirst-adjacent */
+
   /* ---- motion ---- one easing + two durations, so transitions feel authored
      rather than defaulted. The global prefers-reduced-motion rule still wins. */
   --sos-ease: cubic-bezier(0.2, 0.7, 0.2, 1);

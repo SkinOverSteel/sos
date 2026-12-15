@@ -10,6 +10,7 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Callout } from "@/components/Callout";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Venous leak: when the problem is holding, not getting",
@@ -84,7 +85,7 @@ export default function VenousLeakPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           How a normal erection holds
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           An erection is two jobs, not one. First, arteries open and blood rushes
           into the spongy chambers of the penis (the corpora cavernosa). Second,
           as those chambers swell, they press the small draining veins flat
@@ -93,20 +94,20 @@ export default function VenousLeakPage() {
           second job &mdash; the squeeze that seals the veins &mdash; is the
           veno-occlusive mechanism, and it&apos;s what turns inflow into rigidity
           you can keep.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           Venous leak is what it&apos;s called when that seal doesn&apos;t hold.
           The inflow can be perfectly normal, but the veins never fully close, so
           blood drains back out as fast as it arrives. You get an erection; you
           just can&apos;t bank it.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why the trap fails
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           The seal depends on healthy smooth muscle inside the chambers: it has
           to relax and expand enough to compress the veins. When that tissue is
           replaced by stiffer connective tissue &mdash; the gradual fibrosis that
@@ -120,15 +121,15 @@ export default function VenousLeakPage() {
           tissue-based leak. The point for a reader is simple: venous leak is
           usually a <strong>symptom of the tissue</strong>, not a loose valve
           somewhere that can be tied off and forgotten.
-        </p>
+        </Prose>
         <Callout label="Why this matters for treatment">
-          <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+          <Prose size="base" style={{ margin: 0 }}>
             If the leak is really the chamber wall failing to seal everywhere at
             once, then cutting or blocking one vein rarely fixes the whole system
             &mdash; new drainage opens up, and the erection goes soft again. That
             single fact explains most of the disappointing long-term surgical
             numbers below.
-          </p>
+          </Prose>
         </Callout>
       </section>
 
@@ -136,7 +137,7 @@ export default function VenousLeakPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why the pills disappoint
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           <Link href="/learn/pde5-lineup">PDE5 inhibitors</Link>{" "}like sildenafil
           and tadalafil are mostly an <em>inflow</em> drug: they help the arteries
           open and the smooth muscle relax. They do far less for the holding
@@ -147,14 +148,14 @@ export default function VenousLeakPage() {
           reasons a clinician starts asking the vascular question in the first
           place. It is a reason to get evaluated, not a reason to keep climbing
           the dose on your own.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           How it&apos;s actually diagnosed
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           Venous leak is a diagnosis, not a self-assessment, and the path to it
           starts the same way everything does: the full{" "}
           <Link href="/learn/ed-workup">ED workup</Link> &mdash; the history, the
@@ -166,8 +167,8 @@ export default function VenousLeakPage() {
           side. On that study, leak shows up as a telltale signature: good arrival
           of blood, but drainage that never settles (a high end-diastolic
           velocity that won&apos;t come down).
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           When the Doppler is unclear, or a leak needs to be mapped precisely
           before anyone considers an intervention, the next step is dynamic
           infusion cavernosometry and{" "}
@@ -176,14 +177,14 @@ export default function VenousLeakPage() {
           plus imaging shows where blood is escaping. It&apos;s more invasive, and
           it&apos;s reserved for the specific situations where the answer will
           actually change the plan.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The honest part: can it be fixed?
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           This is where a trustworthy page has to slow down. The <em>condition</em>{" "}
           is well established and well understood. The <em>cures</em> are not.
           Surgical venous ligation and, more recently, venous embolization (blocking
@@ -194,8 +195,8 @@ export default function VenousLeakPage() {
           selected younger men &mdash; and the long-term success numbers are far
           less impressive than the short-term ones. There is no guideline that
           endorses venous surgery as a routine fix for leak.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           What that leaves is usually <strong>managing erectile function</strong>{" "}
           rather than chasing the leak. A vacuum erection device plus a
           constriction ring (used{" "}
@@ -208,15 +209,15 @@ export default function VenousLeakPage() {
           Which of these fits is a conversation with a urologist who has examined
           you, read your own numbers, and knows your history &mdash; not a
           decision an article can make.
-        </p>
+        </Prose>
         <Callout label="The through-line">
-          <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+          <Prose size="base" style={{ margin: 0 }}>
             A venous leak is a reason to get a real vascular workup and a candid
             talk about trade-offs, not a reason to spend money chasing a surgical
             headline. The grade on this page is Established for what the condition
             is and how it&apos;s found; the treatments earn no such badge, and we
             won&apos;t pretend otherwise.
-          </p>
+          </Prose>
         </Callout>
       </section>
 

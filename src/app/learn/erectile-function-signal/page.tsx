@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Figure } from "@/components/Figure";
 import { VesselCaliber } from "@/components/figures/VesselCaliber";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Erectile function is a signal",
@@ -59,7 +60,7 @@ export default function SignalPage() {
         <MorseSOS />
       </header>
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         An erection is a vascular event. It depends on healthy blood vessels and
         the nitric-oxide signaling that opens them. So when it starts to fail,
         the body is often reporting a problem that reaches far beyond the bedroom.
@@ -69,21 +70,21 @@ export default function SignalPage() {
         treat it as a signal, one worth answering. If you&apos;re not sure how
         loud the signal is, you can{" "}
         <Link href="/tools/erectile-function-score">score it in two minutes</Link>.
-      </p>
+      </Prose>
 
       <Section title="Why the signal shows up here first">
-        <p className="sos-prose" style={{ marginBottom: "12px" }}>
+        <Prose style={{ marginBottom: "12px" }}>
           The same lining that runs through your heart&apos;s arteries (the
           endothelium) runs through the arteries of the penis. When that lining
           starts to stiffen or fur with plaque, blood flow suffers everywhere.
           But the penile arteries are <strong>smaller</strong>, so they choke
           first. The result can precede chest symptoms by years.
-        </p>
-        <p className="sos-prose">
+        </Prose>
+        <Prose>
           In other words, ED and cardiovascular disease are often two faces of{" "}
           <em>the same underlying disorder</em> (systemic endothelial
           dysfunction) showing up in the most sensitive place first.
-        </p>
+        </Prose>
         <Figure
           num={1}
           caption={
@@ -109,31 +110,31 @@ export default function SignalPage() {
             <h3>
               Cardiovascular disease
             </h3>
-            <p className="sos-prose">
+            <Prose>
               Research consistently finds ED often precedes cardiovascular
               disease by roughly <strong>2–5 years</strong>, a window in which
               risk can actually be measured and lowered. Guidelines increasingly
               treat new ED as a prompt to screen for cardiovascular risk factors,
               especially in a younger or otherwise healthy man.
-            </p>
+            </Prose>
           </div>
           <div className="journal-claim">
             <h3>
               Metabolic disease: insulin resistance &amp; diabetes
             </h3>
-            <p className="sos-prose">
+            <Prose>
               Insulin resistance impairs the same nitric-oxide signaling, and it
               tracks with low testosterone and low SHBG, a relationship that runs
               both directions. ED can be the first clinical sign of insulin
               resistance and metabolic syndrome, sometimes well before a diabetes
               diagnosis.
-            </p>
+            </Prose>
           </div>
         </div>
       </Section>
 
       <Section title="This is the smart-move part">
-        <p className="sos-prose">
+        <Prose>
           The point isn&apos;t alarm. It&apos;s leverage. A symptom that shows up
           early is a <strong>gift of time</strong>{" "}if you act on it. Treating the
           erection in isolation with a pill, a peptide, or an injection, without asking
@@ -141,7 +142,7 @@ export default function SignalPage() {
           The strong move is to bring it to a clinician and get screened. No
           shame in it; it&apos;s exactly the conversation your urologist
           doesn&apos;t always have time for.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="What a workup usually looks at">
@@ -166,12 +167,12 @@ export default function SignalPage() {
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           Erectile function is one of the most honest readouts of vascular and
           metabolic health a man gets, and it often speaks first. Answer the
           signal: get the workup, treat the cause, and let the symptom improve
           because the system underneath it did.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

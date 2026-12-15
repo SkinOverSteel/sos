@@ -10,6 +10,7 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Callout } from "@/components/Callout";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Sleep and erections: the overnight connection",
@@ -80,7 +81,7 @@ export default function SleepAndErectionsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Sleep and testosterone
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Testosterone is produced on a daily rhythm that leans heavily on sleep,
           and the clearest demonstration is a small, tightly controlled study: ten
           healthy young men restricted to about five hours of sleep for a week saw
@@ -93,14 +94,14 @@ export default function SleepAndErectionsPage() {
           <Link href="/learn/low-desire-vs-ed">desire</Link> and tissue health.
           That makes sleep a real, and fixable, contributor rather than a vague
           wellness slogan.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bigger lead: sleep apnea
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           Obstructive sleep apnea &mdash; where the airway repeatedly collapses in
           sleep, dropping blood oxygen dozens or hundreds of times a night &mdash;
           is strongly associated with erectile dysfunction. The leading mechanism
@@ -110,15 +111,15 @@ export default function SleepAndErectionsPage() {
           <Link href="/learn/erectile-function-signal">heart health</Link>) depend
           on. Apnea also fragments the deep sleep that supports testosterone. So it
           hits erectile function from two directions at once.
-        </p>
+        </Prose>
         <Callout label="Signs worth acting on">
-          <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+          <Prose size="base" style={{ margin: 0 }}>
             Loud habitual snoring, a partner noticing you stop breathing,
             morning headaches, waking unrefreshed, daytime sleepiness, or
             high blood pressure. Any of these plus erectile trouble is a
             reasonable prompt to get screened for apnea &mdash; a test that can
             change far more than your sex life.
-          </p>
+          </Prose>
         </Callout>
       </section>
 
@@ -126,7 +127,7 @@ export default function SleepAndErectionsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Does treating the sleep problem fix the erection?
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Honestly: sometimes, partly. Reviews suggest that treating apnea (most
           often with CPAP) can improve erectile-function scores for some men, but
           the high-quality evidence is limited and the effect is modest &mdash;
@@ -138,7 +139,7 @@ export default function SleepAndErectionsPage() {
           better erections a plausible bonus rather than a promise. As everywhere
           in this library, the move is to find and treat the real cause, not to
           treat the symptom in isolation.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

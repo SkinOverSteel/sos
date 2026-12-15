@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Generic PDE5, filled for less",
@@ -55,26 +56,26 @@ export default function GenericPde5ValuePage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         If you&apos;re a long-term PDE5 user, you&apos;re probably overpaying. Both
         sildenafil (generic Viagra) and tadalafil (generic Cialis) went generic
         years ago. The difference between <strong>$3 and $400</strong>{" "}a fill is
         markup, not medicine. Here&apos;s the honest value play, entirely inside
         the licensed channel.
-      </p>
+      </Prose>
 
       <Section title="The generic reality">
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Generic tadalafil runs roughly <strong>$9–$45 for 30 tablets</strong>{" "}
           against $350–$450 for brand Cialis, and generic sildenafil can drop to
           around <strong>$3</strong>{" "}a tablet. Paying brand-name money for a PDE5
           inhibitor today is a choice the pricing lets you avoid. You just have to
           shop the cash price instead of accepting the default.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Transparent-pricing pharmacies (the Cost Plus model)">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The clearest example is <strong>Mark Cuban&apos;s Cost Plus Drugs</strong>,
           which prices by a simple formula (wholesale cost plus a flat 15% margin
           plus a pharmacy/shipping fee) instead of the usual insurance markup
@@ -83,39 +84,39 @@ export default function GenericPde5ValuePage() {
           and tadalafil, undercutting telehealth bundlers by hundreds of dollars
           (over $300 on sildenafil and $900 on tadalafil versus one popular
           platform).
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The principle generalizes: it&apos;s a licensed mail-order pharmacy, and
           any transparent cash-price pharmacy or price-comparison tool tends to
           beat the brand-and-insurance default for a cheap generic. This is the
           same legitimate-channel logic as{" "}
           <Link href="/learn/telemedicine-visit">choosing a real prescriber</Link>,{" "}
           just applied to where you fill.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The 90-day lever">
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           For a steady long-term user, a <strong>90-day supply</strong>{" "}of a
           generic almost always beats three separate 30-day fills on a per-dose
           basis, and it&apos;s where the transparent pharmacies price most
           aggressively. If you take it routinely, ask your prescriber to write the
           script for 90 days.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Why a higher strength can cost less per dose">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Here&apos;s the part people mean by &quot;the alpha,&quot; and it&apos;s
           real. But read the whole thing. Generic ED tablets are often priced{" "}
           <strong>similarly across strengths</strong>: a higher-strength tablet
           can cost about the same as a lower one, so per dose it can be far
           cheaper. Splitting a scored tablet is a well-known cost tactic that can
           cut a monthly bill by up to half.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Two honest caveats keep this from being a free-for-all:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>It&apos;s drug- and strength-specific.</strong>{" "}The flat-price
@@ -134,7 +135,7 @@ export default function GenericPde5ValuePage() {
       </Section>
 
       <Section title="Only if you're already prescribed it">
-        <p className="sos-prose">
+        <Prose>
           This is about paying less for a <em>legitimate prescription</em>, not a
           reason to self-source from a{" "}
           <Link href="/learn/product-forms">gray-market vial</Link>{" "}or to
@@ -143,16 +144,16 @@ export default function GenericPde5ValuePage() {
           <Link href="/learn/pde5-long-term">PDE5 inhibitors, long term</Link>, and
           the emerging vascular upside there isn&apos;t a DIY reason to take more.
           Fill it smart; let your clinician set the dose.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           The free alpha isn&apos;t a trick: it&apos;s that the medicine is cheap
           and honest pharmacies exist to prove it. Shop the cash price, buy the
           90-day generic, and let your prescriber decide the strength. The value is
           real and fully legitimate.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

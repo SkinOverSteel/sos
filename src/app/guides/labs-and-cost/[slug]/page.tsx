@@ -6,6 +6,7 @@ import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { getLabCostGuide, labCostGuides } from "@/lib/lab-cost-guides";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 type Params = Promise<{ slug: string }>;
 
@@ -110,7 +111,7 @@ export default async function LabCostGuidePage({
         {guide.sections.map((sec) => (
           <section key={sec.heading}>
             <h2 className="sos-h2 mb-3">{sec.heading}</h2>
-            <p className="sos-prose">{sec.body}</p>
+            <Prose>{sec.body}</Prose>
             {sec.bullets && (
               <ul className="list-disc pl-6 mt-3 space-y-1.5 text-base">
                 {sec.bullets.map((b) => (

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_SHORT, META, METROS, STATES, miiBand, miiOpacity } from "@/lib/nearme";
 import { dataDownloadUrl, dataUrl } from "@/lib/nearme-data";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "US metabolic infrastructure map",
@@ -58,12 +59,12 @@ export default function MapPage() {
         <StageMark stage="care" />Map · <b>Metabolic Infrastructure Index</b> · {META.region} · {META.built}
       </p>
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>Where the infrastructure is</h1>
-      <p className="sos-prose" style={{ marginBottom: 22, maxWidth: "64ch" }}>
+      <Prose style={{ marginBottom: 22, maxWidth: "64ch" }}>
         Every hex is scored 0–100 on the clinics, prescribers, pharmacies, and gyms inside it and
         next to it. Brighter cells are denser. The national view is county-scale; each state and
         each of the {META.metros} mapped metros has its own finer grid. It says where the businesses
         are. It says nothing about who lives there.
-      </p>
+      </Prose>
 
       <HexMap region="us" resolutions={[4, 5]} bbox={US_VIEW} labels={metroLabels} height={620} initialZoom={1} showLegend national />
 

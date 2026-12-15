@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "The ER visit nobody talks about: the stuck cock ring",
@@ -79,7 +80,7 @@ export default function StuckCockRingPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "24px" }}>
+      <Prose style={{ marginBottom: "24px" }}>
         It happens more than anyone admits, because the men it happens to are
         busy deciding that losing a penis is preferable to explaining one to a
         triage nurse. It isn&apos;t, and the nurses have seen it. The
@@ -92,13 +93,13 @@ export default function StuckCockRingPage() {
         long the man waits, and the waiting is shame, not medicine. Here is
         what the ring does hour by hour, the signs that say go now, and what
         actually happens once you&apos;re in the room.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The 30-minute rule, and why it exists
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           Constriction devices work by trapping blood: the ring compresses the
           veins so the erection can&apos;t drain. That is exactly the problem
           with the arrangement. With outflow blocked, the blood inside stops
@@ -109,8 +110,8 @@ export default function StuckCockRingPage() {
           the trapped blood is starving the tissue, the same ischemia that
           drives <Link href="/learn/priapism-clock">the priapism clock</Link>,
           only delivered from the outside instead of the inside.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           A stretchy novelty ring that slips off when the erection does is a
           different object from a rigid metal one. The rigid ring doesn&apos;t
           care whether you&apos;re still erect. It holds its diameter while
@@ -121,7 +122,7 @@ export default function StuckCockRingPage() {
           hour two, four, or eight, whether from sleep, alcohol, or a design
           flaw, is no longer a device. It&apos;s a strangulation injury in
           progress.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -156,13 +157,13 @@ export default function StuckCockRingPage() {
               >
                 {g.grade}
               </p>
-              <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+              <Prose size="sm">
                 {g.what}
-              </p>
+              </Prose>
             </div>
           ))}
         </div>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "16px" }}>
+        <Prose size="base" style={{ marginTop: "16px" }}>
           The case literature is consistent about the order: reversible
           obstruction, lymphedema, loss of sensation, ischemic skin necrosis
           and ulceration, urethral injury and fistula, gangrene,
@@ -173,20 +174,20 @@ export default function StuckCockRingPage() {
           dominated by late presentations saw serious complications, fistula
           and amputation included, in up to 30%. Same injury, same
           treatments. The difference is the clock.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The signs that say go now
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           A ring that&apos;s snug but removable with the erection down is a
           sizing problem for another day. These are the findings that mean the
           tissue is already losing the fight, from the case canon, and that
           the right destination is an emergency department, not another hour
           of home attempts:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Color or temperature change distal to the ring:</strong>{" "}
@@ -213,21 +214,21 @@ export default function StuckCockRingPage() {
             converts Grade I into Grade IV.
           </li>
         </ul>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "16px" }}>
+        <Prose size="base" style={{ marginTop: "16px" }}>
           And one thing not to do: don&apos;t attack a rigid metal ring with
           improvised cutting tools at home. The case literature documents
           iatrogenic injuries from exactly that, and the tools it takes to
           cut hardened steel without cooking the tissue underneath, ring
           cutters, orthopedic equipment, even dental drills under irrigation,
           are the ones the hospital has and your garage doesn&apos;t.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What actually happens in the room
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           Men delay because they imagine the visit is worse than the problem.
           The visit is usually the opposite: local anesthetic or sedation,
           then one of a small set of standard techniques matched to the
@@ -240,20 +241,20 @@ export default function StuckCockRingPage() {
           loss. Nobody is calling anyone. The standard of care is removal,
           quickly, and the case series are unambiguous that early arrival is
           what buys the uncomplicated version of this story.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           If you&apos;re reading this with a ring that won&apos;t come off,{" "}
           <Link href="/support">the support page</Link>{" "}is the fastest route
           to the right frame of mind: act on the clock, not on the
           embarrassment.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Thirty minutes is the rule when the device is doing its job, and a
           ring that stays on past its welcome is the same ischemic clock as
           priapism, wound around the outside. The injuries are graded, the
@@ -261,7 +262,7 @@ export default function StuckCockRingPage() {
           since before most hospitals had names. The only variable the
           literature can&apos;t fix for you is the one it keeps naming: the
           delay. Skip it.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

@@ -12,6 +12,7 @@ import { trackSafeEvent } from "@/lib/analytics";
 import { ScenarioBanner, useScenarioPreset } from "@/components/ScenarioBanner";
 import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
 import { updatePacket } from "@/lib/prep-packet";
+import { Prose } from "@/components/Prose";
 
 /**
  * Free & bioavailable testosterone by the Vermeulen method (Vermeulen A, et al.
@@ -445,11 +446,11 @@ export function FreeTestosteroneCalc() {
               </>
             ) : <p>Unclassified. Add a matching free T interval above to compare.</p>}
           </div>
-          <p className="sos-prose fraction-context">
+          <Prose className="fraction-context">
             {research || cohort !== "Within"
               ? "The free percentage describes the share unbound. Two samples with the same percentage can have very different free concentrations."
               : freePctNote(Number(fmt(result.freePct, 1)))}
-          </p>
+          </Prose>
           <p className="sos-note">
             Higher SHBG generally lowers the free fraction. Albumin binds testosterone more loosely. This estimate uses {albumin ? "the entered albumin" : "assumed albumin of 4.3 g/dL"}.
           </p>

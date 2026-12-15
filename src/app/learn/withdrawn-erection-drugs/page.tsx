@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Every erection drug that got pulled, ranked by how bad the idea was",
@@ -72,7 +73,7 @@ export default function WithdrawnErectionDrugsPage() {
         <p className="sos-kicker" style={{ color: "var(--sos-emergency)", marginBottom: "8px" }}>
           Read this first
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The last entry on this list is still on shelves. &quot;Natural&quot;
           gas-station capsules with undeclared sildenafil or tadalafil analogs are
           the one category here that is actively hurting people right now, mostly
@@ -82,10 +83,10 @@ export default function WithdrawnErectionDrugsPage() {
           Our{" "}
           <Link href="/learn/priapism-clock">priapism clock</Link>{" "}explains
           why the four-hour line matters.
-        </p>
+        </Prose>
       </aside>
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         Every drug that survives has a graveyard behind it. For erectile
         function the graveyard is unusually well stocked, because the problem
         is common, the customers are motivated, and for most of the twentieth
@@ -96,20 +97,20 @@ export default function WithdrawnErectionDrugsPage() {
         went away in handcuffs taught us more. So here they are, ranked. Not by
         how badly they failed, but by how bad the idea was when someone decided
         to sell it.
-      </p>
+      </Prose>
 
       <Section title="The rubric, so you can argue with it">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Three questions per entry, scored zero to three, worst score wins:
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           <strong>Evidence at launch.</strong>{" "}Was there a controlled trial
           before the first customer paid?{" "}
           <strong>Harm.</strong>{" "}What actually happened to the people who used
           it?{" "}
           <strong>Honesty of marketing.</strong>{" "}Did the seller describe the
           product as it was?
-        </p>
+        </Prose>
         <p className="sos-note">
           A drug can fail with a perfect score on all three. Several on this
           list did, and they are near the bottom, which is where the good ideas
@@ -123,7 +124,7 @@ export default function WithdrawnErectionDrugsPage() {
           <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
             MUSE (alprostadil urethral pellet), approved 1996, still here
           </h3>
-          <p className="sos-prose" style={{ fontSize: "16px" }}>
+          <Prose size="base">
             Before the countdown, a reference point. MUSE is an alprostadil pellet
             placed in the urethra with an applicator, approved by the FDA in 1996
             and still carrying a current label. It is not popular, it is not
@@ -131,7 +132,7 @@ export default function WithdrawnErectionDrugsPage() {
             blood-pressure drops. But it went through trials, it told the truth
             about itself, and the regulator kept it. Every product below fell
             short of that bar somewhere. Keep MUSE in mind as the floor.
-          </p>
+          </Prose>
         </div>
       </Section>
 
@@ -235,7 +236,7 @@ export default function WithdrawnErectionDrugsPage() {
       </Section>
 
       <Section title="What the survivors have in common">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Look at what is left standing. The PDE5 inhibitors, four of them now,
           each with published trials, a label that names the nitrate
           interaction, and two decades of post-market safety data. Alprostadil,
@@ -245,8 +246,8 @@ export default function WithdrawnErectionDrugsPage() {
           exciting. All of them survived for the same reason: someone ran the
           trial, someone published the harm, and a regulator was allowed to say
           no.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           That is the thing the graveyard actually teaches. Uprima and Topiglan
           did not fail because the system was hostile; they failed because the
           system worked, and their numbers were not good enough. Papaverine was
@@ -256,8 +257,8 @@ export default function WithdrawnErectionDrugsPage() {
           supplements, and the Rhino capsules by simply lying. The evidence
           machine is not the obstacle between you and a working treatment. It is
           the reason the working treatments exist.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           So the practical lesson is dull and we will say it anyway. If a product
           for erectile function has not been through the machine, you are the
           trial. The clinician-and-pharmacy channel is not a hoop; it is the
@@ -268,7 +269,7 @@ export default function WithdrawnErectionDrugsPage() {
           offered, and if something is not working, get the{" "}
           <Link href="/learn/ed-workup">workup</Link>{" "}rather than the next
           capsule off the counter.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">
@@ -349,7 +350,7 @@ function Entry({
       {rows.map(([label, text], i) => (
         <div key={label} style={{ marginBottom: i === rows.length - 1 ? 0 : "14px" }}>
           <p className="sos-kicker" style={{ marginBottom: "4px" }}>{label}</p>
-          <p className="sos-prose" style={{ fontSize: "16px" }}>{text}</p>
+          <Prose size="base">{text}</Prose>
         </div>
       ))}
     </div>

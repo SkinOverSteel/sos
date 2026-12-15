@@ -10,6 +10,7 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Callout } from "@/components/Callout";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Delayed ejaculation: when the finish line keeps moving",
@@ -84,7 +85,7 @@ export default function DelayedEjaculationPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What it actually is
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           The AUA/SMSNA guideline describes acquired delayed ejaculation as a
           consistent, bothersome inability to ejaculate, or a markedly longer
           time to get there, despite adequate stimulation and the desire to
@@ -95,13 +96,13 @@ export default function DelayedEjaculationPage() {
           <Link href="/learn/ed-workup">ED</Link>). The arousal and the erection
           are working; the reflex at the end isn&apos;t firing. In its fullest
           form, anejaculation, it doesn&apos;t happen at all.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           It can be lifelong or acquired, and it can be global (every situation)
           or situational (fine solo, stuck with a partner, or the reverse). That
           pattern is diagnostic gold for a clinician, so it&apos;s worth noticing
           before the appointment.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -136,13 +137,13 @@ export default function DelayedEjaculationPage() {
           </li>
         </ul>
         <Callout label="The medication conversation is a prescriber conversation">
-          <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+          <Prose size="base" style={{ margin: 0 }}>
             The guideline&apos;s advice when a drug is the likely culprit is to
             discuss a dose adjustment, a switch, or a staged change with the
             prescriber. The emphasis is deliberate: stopping an antidepressant
             abruptly on your own can be genuinely harmful. Bring it up, don&apos;t
             self-adjust.
-          </p>
+          </Prose>
         </Callout>
       </section>
 
@@ -150,7 +151,7 @@ export default function DelayedEjaculationPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The honest part: treatment
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           Here&apos;s why this page carries the <strong>Emerging</strong> grade.
           The condition is well recognized, but <em>no medication is FDA-approved
           to treat it.</em> The drugs that get tried &mdash; bupropion,
@@ -159,14 +160,14 @@ export default function DelayedEjaculationPage() {
           reason to despair; it&apos;s a reason to go after the <em>reversible</em>{" "}
           causes first. For a great many men, the fix is a medication change or
           treating a hormonal issue, not adding another drug on top.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           When testosterone is genuinely low, normalizing it is a reasonable,
           guideline-mentioned step. Beyond that, a clinician may trial an
           off-label agent, and a sex therapist can help with the psychogenic and
           situational threads. The through-line is the same as the rest of this
           library: test and understand before you treat.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

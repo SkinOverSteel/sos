@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "The Wolverine Blend: how two peptides became a meme",
@@ -72,7 +73,7 @@ export default function WolverineBlendPage() {
         <p className="sos-kicker" style={{ color: "var(--sos-emergency)", marginBottom: "8px" }}>
           Read this first
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Neither BPC-157 nor TB-500 is approved for human use by the FDA or any
           other regulator, and neither has a clinically established dose because
           no trial ever set one. What is sold as the &quot;Wolverine stack&quot; is
@@ -81,10 +82,10 @@ export default function WolverineBlendPage() {
           vial, how pure it is, or whether it is sterile. This page is a history
           and an evidence audit. It contains no dosing, no reconstitution, no
           sourcing, and it is not a recommendation.
-        </p>
+        </Prose>
       </aside>
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         Every subculture eventually names a thing after a superhero, and the
         healing-peptide corner of the internet picked the obvious one. Wolverine
         heals from anything; therefore two molecules that heal rats from a lot of
@@ -97,10 +98,10 @@ export default function WolverineBlendPage() {
         where each peptide came from, how the pair got famous, what the
         regulators did about it, and what the evidence actually holds when you
         stop counting rats.
-      </p>
+      </Prose>
 
       <Section title="Peptide one: a Croatian gastric-juice research program">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           BPC-157 is not a gym invention. It is a fifteen-amino-acid fragment
           first described in 1993 by Predrag Sikiric and colleagues at the
           Department of Pharmacology, University of Zagreb, isolated from a
@@ -110,8 +111,8 @@ export default function WolverineBlendPage() {
           in acid and not digest itself. The peptide is stable in gastric juice,
           which is unusual, and that stability became the thread the whole
           program pulled on for the next three decades.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           What followed is genuinely one of the strangest bodies of work in
           pharmacology. The Zagreb group has published dozens upon dozens of
           papers, most of them in rats, showing that BPC-157 speeds healing of
@@ -124,7 +125,7 @@ export default function WolverineBlendPage() {
           review out of Poland, written by authors with no stake in the peptide,
           catalogs this breadth and calls it multifunctional, which is a polite
           way of saying it does something in nearly every model anyone has tried.
-        </p>
+        </Prose>
         <p className="sos-note">
           The catch, and the thing the forum threads always skipped: nearly all
           of that work comes from{" "}
@@ -141,7 +142,7 @@ export default function WolverineBlendPage() {
       </Section>
 
       <Section title="Peptide two: a fragment built for racehorses">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           TB-500 has a completely different origin story, and it is the one the
           marketing tends to blur. Thymosin beta-4 is a real human protein, 43
           amino acids long, involved in actin binding, cell migration, and wound
@@ -150,8 +151,8 @@ export default function WolverineBlendPage() {
           thymosin beta-4. It is a synthetic seven-amino-acid piece of it
           (residues 17 to 23, the actin-binding region, with an acetyl cap on
           the end), sold as a veterinary preparation.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Its first documented market was the racetrack. By 2012, the Hong Kong
           Jockey Club&apos;s racing laboratory had published a method in the{" "}
           <em>Journal of Chromatography A</em>{" "}for detecting TB-500 and its
@@ -162,11 +163,11 @@ export default function WolverineBlendPage() {
           of the Wolverine stack: a horse-doping compound with an equine
           anti-doping assay, before anyone had a human study to point to. As of
           today there still isn&apos;t one.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="How the pair became a stack, and the stack became a meme">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The bodybuilding boards of the early-to-mid 2010s were already fluent
           in gray-market peptides (the growth-hormone secretagogues came first),
           and injury was the community&apos;s permanent problem. Heavy training
@@ -177,8 +178,8 @@ export default function WolverineBlendPage() {
           both being logged for tendons, reasoned that two mechanisms beat one,
           and the stack was born. The name arrived later, once it needed a
           shorthand, and Wolverine was sitting right there.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           From the boards it migrated the way everything does: to Reddit, where
           the peptide subreddits repackaged the forum logs as consensus; then to
           podcasts, where a famous host&apos;s description of BPC-157 as
@@ -189,7 +190,7 @@ export default function WolverineBlendPage() {
           understood they were running an n=1 on a rat compound. The TikTok
           audience heard &quot;healing peptides&quot; and reasonably assumed
           someone had checked.
-        </p>
+        </Prose>
         <p className="sos-note">
           The tell is in the vocabulary. Board-era posts said &quot;log&quot; and
           &quot;n=1&quot; and argued about whether the effect was placebo. The
@@ -200,7 +201,7 @@ export default function WolverineBlendPage() {
       </Section>
 
       <Section title="The regulators noticed: WADA, USADA, and the FDA">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Anti-doping got there first, because the stack was built by athletes.
           TB-500 sits under <strong>S2</strong>{" "}(peptide hormones, growth
           factors and related substances) on the WADA Prohibited List, where
@@ -214,8 +215,8 @@ export default function WolverineBlendPage() {
           turning up undeclared in wellness products. A therapeutic-use exemption
           is effectively off the table because there is no approved therapeutic
           use to exempt.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The FDA move mattered more to the civilian market. For a few years a
           gray zone existed where telehealth clinics and med spas prescribed
           BPC-157 from 503A compounding pharmacies, which gave the stack a veneer
@@ -230,8 +231,8 @@ export default function WolverineBlendPage() {
           stopped. The telehealth peptide clinics either dropped the product or
           quietly pointed patients toward &quot;research&quot; vendors, which is
           to say back to the gray market the forums had used all along.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The story kept moving. In April 2026 the FDA removed BPC-157 and other
           peptides from Category 2 on procedural grounds (withdrawn and
           resubmitted nominations) and scheduled BPC-157, TB-500, KPV and MOTs-C
@@ -243,22 +244,22 @@ export default function WolverineBlendPage() {
           formal rulemaking follows any recommendation and takes a year or more.
           As of this writing, the legal channel for the Wolverine stack is what
           it has always been: none.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Why it showed up in the ED and enhancement corners">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           This site cares about the stack for a specific reason: it crossed over
           from the training boards into the men&apos;s sexual-health and
           enhancement communities, where it fills two gaps that medicine
           genuinely leaves open.
-        </p>
+        </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               After a &quot;PE injury&quot;
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               The enhancement forums have a euphemism for what happens when a
               stretching or clamping routine goes wrong: a PE injury. Pain,
               bruising, a lost erection quality that does not come back on its
@@ -271,13 +272,13 @@ export default function WolverineBlendPage() {
               loss of rigidity) are the ones with a time-sensitive{" "}
               <Link href="/learn/enhancement">clinical path</Link>, and a
               peptide with no human data is not on it.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Alongside trimix
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Men on{" "}
               <Link href="/learn/penile-injections">intracavernosal injection therapy</Link>{" "}
               live with a real long-term concern: repeated injections can cause
@@ -290,7 +291,7 @@ export default function WolverineBlendPage() {
               The scarring question is real and belongs in the room with the
               clinician who prescribed the trimix, not in a vial from a
               &quot;research&quot; site.
-            </p>
+            </Prose>
           </div>
         </div>
         <p className="sos-note" style={{ marginTop: "16px" }}>
@@ -302,15 +303,15 @@ export default function WolverineBlendPage() {
       </Section>
 
       <Section title="The evidence, stated plainly">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           We want to be bullish where bullishness is earned, so: the rodent data
           is real, broad, mechanistically coherent, and has been replicated
           across many injury models. If you were designing a human trial program
           for a tissue-repair drug, BPC-157 would be a reasonable candidate to
           take into one. That is not a small compliment; most gray-market
           compounds cannot claim it.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           And then the ledger stops. Nobody ran the program. Rat healing does not
           reliably predict human healing, one lab&apos;s results in one species
           need outside replication, and the human evidence for BPC-157 in 2026
@@ -323,8 +324,8 @@ export default function WolverineBlendPage() {
           every protocol post is extrapolated from rat body weight or copied from
           the last protocol post. That is the definition of Anecdote grade, and
           it is why we grade it there rather than Emerging.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           On top of the evidence gap sits the{" "}
           <Link href="/learn/product-forms">product-form problem</Link>. Because
           there is no legal channel, everything sold as BPC-157 or TB-500 comes
@@ -336,11 +337,11 @@ export default function WolverineBlendPage() {
           immunogenicity by injection) is the professional statement of the same
           concern a veteran would put more bluntly: you are injecting a mystery
           into yourself to fix an injury you have not shown a doctor.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           The Wolverine stack is a genuinely interesting story: a Croatian
           stomach peptide with a thirty-year rat literature, a horse-doping
           fragment with a Hong Kong racing assay, married on a bodybuilding forum
@@ -354,7 +355,7 @@ export default function WolverineBlendPage() {
           <Link href="/learn/urologist-visit">urology visit</Link>{" "}where you
           say exactly what happened. Clinicians have seen it before. The peptide
           can wait for its evidence. Your tissue should not have to.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

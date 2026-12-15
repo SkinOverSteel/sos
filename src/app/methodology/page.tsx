@@ -5,6 +5,7 @@ import Link from "next/link";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "How we review",
@@ -51,11 +52,11 @@ export default function MethodologyPage() {
       </h1>
       <EditorialFrame frame="hands" />
 
-      <p className="sos-prose" style={{ marginBottom: "28px", maxWidth: "64ch" }}>
+      <Prose style={{ marginBottom: "28px", maxWidth: "64ch" }}>
         Most information in men&apos;s sexual health is a funnel dressed up as
         advice. Here, the trust is the product, so this is the standard every
         article is held to, stated plainly enough that you can hold us to it.
-      </p>
+      </Prose>
 
       <blockquote
         style={{
@@ -79,11 +80,11 @@ export default function MethodologyPage() {
       </blockquote>
 
       <Section title="How we grade evidence">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "22px" }}>
+        <Prose size="base" style={{ marginBottom: "22px" }}>
           Each article has a label for its main takeaway. Individual findings can
           have different levels of support, which we explain alongside the
           citations. High Risk flags potential harm.
-        </p>
+        </Prose>
         <div className="sos-methodology-grades">
           {GRADES.map(({ grade, def }) => (
             <div
@@ -91,40 +92,40 @@ export default function MethodologyPage() {
               className="sos-card sos-methodology-grade"
             >
               <EvidenceBadge grade={grade} />
-              <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+              <Prose size="sm">
                 {def}
-              </p>
+              </Prose>
             </div>
           ))}
         </div>
       </Section>
 
       <Section title="How we source">
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Claims trace back to <strong>named sources</strong> (clinical practice
           guidelines, peer-reviewed literature, and official prescriber or
           pharmacy documentation) cited on the page so you can check the
           original yourself. When the evidence is thin or contested, we say so
           and grade it down rather than rounding up to certainty.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Who reviews it">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Every article is written and edited against this standard by the{" "}
           <strong>Skin Over Steel editorial desk</strong>, and carries the date
           it was last reviewed. That is what an <em>Editorial review</em>{" "}byline
           means: held to the standard on this page, not signed off by a named
           physician.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           Named clinician review is the next layer of trust we&apos;re building.
           When a credentialed reviewer signs off on a piece, their name and
           credentials will appear on it. And we will never do the reverse:
           invent a reviewer, borrow a credential, or imply a doctor vetted
           something they didn&apos;t. An honest &quot;not yet&quot; beats a
           fabricated byline every time.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The lines we won't cross">
@@ -158,12 +159,12 @@ export default function MethodologyPage() {
       </Section>
 
       <Section title="Where the money is, and isn't">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Skin Over Steel is not a pharmacy and not a seller. Where the{" "}
           <Link href="/directory">directory</Link>{" "}lists a licensed provider we
           have a paid relationship with, we may earn a referral fee, disclosed at
           the link. The guardrail is absolute:
-        </p>
+        </Prose>
         <p className="sos-note">
           A paid relationship <strong style={{ color: "var(--sos-text-hi)" }}>never
           moves an evidence grade or a ranking</strong>. It only adds a
@@ -174,13 +175,13 @@ export default function MethodologyPage() {
       </Section>
 
       <Section title="When we're wrong">
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Evidence moves, and so will these pages. When the research shifts, a
           grade can be <strong>downgraded</strong>{" "}and the review date updated;
           material corrections are made in the open rather than quietly. This
           site&apos;s content and code are public, which is the point: a
           standard you can audit is the only kind worth publishing.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>

@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "TRT and fertility, without the panic",
@@ -56,7 +57,7 @@ export default function TrtFertilityPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         The fear is blunt: testosterone therapy makes you sterile, full stop. The
         reality is calmer. Yes, straight TRT turns sperm production down while
         you&apos;re on it. But for <strong>most men it never becomes a real
@@ -64,7 +65,7 @@ export default function TrtFertilityPage() {
         usually reversible, and when it matters it&apos;s often preventable. Here
         is the honest version: reassuring where it should be, and straight where
         it counts, which is exactly one place.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
@@ -80,10 +81,10 @@ export default function TrtFertilityPage() {
             <div className="sos-step__num">1</div>
             <div>
               <p className="sos-step__title">Testosterone arrives from outside</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Your body reads the level in your blood. Not where it came from.
                 A steady outside supply looks, to the brain, like plenty.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -91,11 +92,11 @@ export default function TrtFertilityPage() {
             <div className="sos-step__num">2</div>
             <div>
               <p className="sos-step__title">The brain powers down its own signal</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Sensing enough, the pituitary stops sending <strong>LH and FSH</strong>,{" "}
                 the messengers that actually run the testicles (the ones you can
                 see on <Link href="/learn/read-your-labs">your labs</Link>).
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -103,11 +104,11 @@ export default function TrtFertilityPage() {
             <div className="sos-step__num">3</div>
             <div>
               <p className="sos-step__title">The testicles go quiet</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Without those signals, the <strong>intratesticular</strong>{" "}
                 testosterone that sperm actually need collapses, far below what
                 the number on your blood test suggests.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -115,11 +116,11 @@ export default function TrtFertilityPage() {
             <div className="sos-step__num">4</div>
             <div>
               <p className="sos-step__title">Sperm production falls</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 For most men, to very low or zero while on therapy. About
                 two-thirds reach that point by four to six months. This is the
                 real part.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -127,11 +128,11 @@ export default function TrtFertilityPage() {
             <div className="sos-step__num">5</div>
             <div>
               <p className="sos-step__title">Take the supply away, and it reboots</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Stop the outside testosterone (or keep the testicles working with
                 hCG) and the loop usually restarts. Sperm return over months for
                 nearly everyone; roughly 90% are back within a year.
-              </p>
+              </Prose>
             </div>
           </div>
         </div>
@@ -141,9 +142,9 @@ export default function TrtFertilityPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           So how much should you actually worry?
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Almost all of the answer is which camp you&apos;re in:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Not trying to conceive</strong>: where most men on TRT are.
@@ -173,9 +174,9 @@ export default function TrtFertilityPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Keeping your testosterone and your fertility at once
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           If you want both, you usually can. The tools are well established:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Enclomiphene or clomiphene.</strong>{" "}A pill that nudges your
@@ -205,7 +206,7 @@ export default function TrtFertilityPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           For most men on TRT, fertility never becomes a real problem: they&apos;re
           not trying to conceive, and the suppression is usually reversible and
           often preventable. The one thing that stays true is that straight
@@ -213,7 +214,7 @@ export default function TrtFertilityPage() {
           children are anywhere on the table, that&apos;s a five-minute
           conversation to have <em>first</em>. It&apos;s a reason to plan, not a
           reason to panic, and almost never a reason to skip treatment you need.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

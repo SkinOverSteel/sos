@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Apomorphine's second act",
@@ -72,17 +73,17 @@ export default function ApomorphineTrochesPage() {
         <p className="sos-kicker" style={{ color: "var(--sos-emergency)", marginBottom: "8px" }}>
           Read this first
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The troches discussed here are <strong>prescription compounds</strong>, and
           the ones that combine sildenafil and tadalafil are stacking{" "}
           <strong>two PDE5 inhibitors in one dose</strong>. Every PDE5 inhibitor, at
           any dose, is dangerous with nitrates, and apomorphine can cause fainting.
           None of this is a stack to assemble or adjust yourself, and this page is
           not a recommendation to. It&apos;s a map of a market.
-        </p>
+        </Prose>
       </aside>
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         If you&apos;ve seen an ad for a &quot;3-in-1&quot; sublingual ED troche that
         melts under your tongue and claims to be several times stronger than the
         pills, you&apos;ve met apomorphine&apos;s second act. The first act ended
@@ -91,18 +92,18 @@ export default function ApomorphineTrochesPage() {
         – it isn&apos;t – but because it&apos;s a clean case study in how compounded
         telehealth builds a product: one cheap generic doing the work, one exotic
         ingredient doing the marketing.
-      </p>
+      </Prose>
 
       <Section title="A different lever: dopamine, not blood flow">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Apomorphine is real pharmacology, and its mechanism is genuinely
           interesting. Despite the name, it&apos;s not an opioid. It&apos;s a{" "}
           <strong>dopamine agonist</strong>{" "}that acts in the brain, mainly on D2
           receptors in the hypothalamus, at one of the switchboards where sexual
           arousal is assembled. Stimulate it and the brain sends a pro-erectile
           signal down the spinal cord.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           That makes it a <strong>central</strong>{" "}lever, upstream of the erection,
           where a PDE5 inhibitor like sildenafil or tadalafil is{" "}
           <strong>peripheral hydraulics</strong>{" "}– it helps penile blood vessels
@@ -111,11 +112,11 @@ export default function ApomorphineTrochesPage() {
           <Link href="/learn/bremelanotide-pde5">bremelanotide + PDE5</Link>, and
           on paper the combination logic is identical: two different levers on two
           different parts of the problem.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Act one: Uprima, tested and retired">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Here&apos;s what makes apomorphine different from most gray-zone
           ingredients: it already had its fair trial. Sublingual apomorphine was
           developed as a real drug (Uprima, also sold as Ixense) and approved in
@@ -124,15 +125,15 @@ export default function ApomorphineTrochesPage() {
           <strong>49% of attempts, against a baseline of about 24%</strong>. Real,
           measurable, and honest. Also clearly weaker than the PDE5 inhibitors it
           had to compete with.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Then came the tolerability bill. The signature side effect was{" "}
           <strong>nausea</strong>, the most common reason men quit the drug, with
           dizziness, yawning, and in rare cases fainting alongside. Public Citizen
           formally urged the FDA to reject it over the syncope cases, the US
           application was withdrawn, and after a few quiet years in Europe the
           product was discontinued there too.
-        </p>
+        </Prose>
         <p className="sos-note">
           The molecule kept its legitimate career where the mechanism fits:
           apomorphine remains an approved rescue therapy in{" "}
@@ -143,7 +144,7 @@ export default function ApomorphineTrochesPage() {
       </Section>
 
       <Section title="Act two: the compounded troche">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Twenty years later apomorphine is back, and what changed isn&apos;t the
           science. It&apos;s the business model. Compounding pharmacies can legally
           combine patent-expired drugs into &quot;personalized&quot; formulations
@@ -157,8 +158,8 @@ export default function ApomorphineTrochesPage() {
           &quot;3x stronger than generics,&quot; by one flagship brand and by
           compounding pharmacies supplying med spas and telehealth clinics with
           essentially the same recipe.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           Two things are true at once. First: this specific three-drug combination
           has <strong>never been through a clinical trial</strong>, and apomorphine
           has never been FDA-approved for erectile dysfunction. Second: the
@@ -166,50 +167,50 @@ export default function ApomorphineTrochesPage() {
           dose of sildenafil stacked with a multiple of the usual tadalafil dose
           is a very large amount of PDE5 inhibition. Which raises the only
           question that matters: <em>which ingredient are you paying for?</em>
-        </p>
+        </Prose>
       </Section>
 
       <Section title="What users actually report">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Read enough user feedback on the troches and a consistent picture forms,
           and it&apos;s the picture the pharmacology predicts:
-        </p>
+        </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               &quot;It works&quot; tracks the PDE5 payload
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               The satisfied reports describe exactly what high-dose, long-acting
               PDE5 inhibition delivers: reliability and a 36-hour window. That&apos;s
               the tadalafil talking. Nothing in the feedback pattern separates the
               triple troche from what the same men would get from the two generics
               alone, and no trial exists to make that separation either.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Nausea is the tell
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               The side effect users most often attribute to the &quot;special&quot;
               ingredient is queasiness, apomorphine&apos;s signature, the same one
               that retired Uprima. When the marginal ingredient&apos;s clearest
               contribution is its side effect, that tells you something about its
               marginal benefit.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               The product friction is its own review
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Independent testing found the troches soften at warm room
               temperature and fully melt near 120°F, a real problem for a product
               that ships through summer mail. Recurring complaints center on
               subscription cancellation and price: the troche costs several times
               what the same generic molecules cost from a transparent pharmacy.
-            </p>
+            </Prose>
           </div>
         </div>
         <p className="sos-note" style={{ marginTop: "16px" }}>
@@ -222,7 +223,7 @@ export default function ApomorphineTrochesPage() {
       </Section>
 
       <Section title="Meanwhile, the conversation moved to androgens">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Here&apos;s the part the ads won&apos;t tell you. In the communities that
           log and compare these things over years, the men chasing better desire
           and erection <em>quality</em>{" "}(as distinct from acute rigidity, which
@@ -231,8 +232,8 @@ export default function ApomorphineTrochesPage() {
           its derivatives, with mesterolone (Proviron) the perennial name, used as
           an add-on by men already on{" "}
           <Link href="/learn/testosterone-therapy">testosterone therapy</Link>.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The mechanistic story is coherent: DHT binds the androgen receptor
           several-fold more strongly than testosterone, genital tissue is
           DHT-dominant, desire itself is androgen-dependent, and mesterolone also
@@ -242,7 +243,7 @@ export default function ApomorphineTrochesPage() {
           has trials proving modest efficacy and a marketing machine behind it;
           mesterolone has no modern trials and no marketing at all, and survives
           purely on decades of repeated first-person reports.
-        </p>
+        </Prose>
         <p className="sos-note">
           Now the fence, stated plainly. Those reports are{" "}
           <strong style={{ color: "var(--sos-text-hi)" }}>Anecdote grade</strong>: consistent, but never run through
@@ -262,7 +263,7 @@ export default function ApomorphineTrochesPage() {
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           Apomorphine is a real molecule with a fair trial on the books, and the
           verdict from that trial hasn&apos;t changed: modest efficacy, nausea as
           the price, retired for cause. The troche revival re-sells that molecule
@@ -275,7 +276,7 @@ export default function ApomorphineTrochesPage() {
           desire-and-quality question where it actually leads: a{" "}
           <Link href="/learn/telemedicine-visit">real evaluation</Link>{" "}and your
           own lab work, not a stronger-sounding lozenge.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

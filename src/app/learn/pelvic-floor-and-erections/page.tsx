@@ -10,6 +10,7 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Callout } from "@/components/Callout";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "The pelvic floor and erections",
@@ -83,7 +84,7 @@ export default function PelvicFloorPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What these muscles do
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           When an erection forms, blood fills the chambers and the penis presses
           the draining veins shut to trap it &mdash; the{" "}
           <Link href="/learn/how-an-erection-works">veno-occlusive step</Link>.
@@ -94,14 +95,14 @@ export default function PelvicFloorPage() {
           it. They also fire rhythmically during ejaculation, which is why
           they&apos;re tied to ejaculatory control as well as rigidity. In short,
           they&apos;re part of the holding job, not the getting job.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What the evidence actually shows
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           This is where honesty matters, because the online claims run ahead of
           the data. The strongest single piece of evidence is a randomized
           controlled trial: men with erectile dysfunction who did pelvic-floor
@@ -114,14 +115,14 @@ export default function PelvicFloorPage() {
           not a mountain of proof. Hence the <strong>Emerging</strong> grade: worth
           trying, not a guaranteed fix, and better for some causes of ED (notably
           when outflow and pelvic-floor weakness are in play) than others.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why &ldquo;just do Kegels&rdquo; is incomplete
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           A pelvic floor can fail in two opposite ways. It can be too{" "}
           <em>weak</em> to assist the trap &mdash; the case the exercises are
           meant for. Or it can be too <em>tense</em>, chronically overactive, which
@@ -131,16 +132,16 @@ export default function PelvicFloorPage() {
           release in the other. Pile strengthening onto an already over-tight
           floor and you can entrench the problem. That&apos;s the whole reason
           assessment should come before a routine.
-        </p>
+        </Prose>
         <Callout label="Get assessed before you train">
-          <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+          <Prose size="base" style={{ margin: 0 }}>
             A <strong>pelvic-floor physical therapist</strong> can tell which
             kind of floor you have and coach the technique so you&apos;re actually
             contracting the right muscles (most people cue it wrong at first).
             That&apos;s the safe, evidence-aligned version. Chasing an aggressive
             self-made protocol from a video is how some men make a minor issue a
             bigger one.
-          </p>
+          </Prose>
         </Callout>
       </section>
 
@@ -148,13 +149,13 @@ export default function PelvicFloorPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           The pelvic floor is a real, trainable part of the erection, and gentle,
           correctly taught exercise is a reasonable, low-risk thing to try &mdash;
           ideally alongside the rest of a workup rather than instead of it. Treat
           it as one useful lever with modest evidence, get it assessed before you
           start, and be skeptical of anyone promising it as a cure.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

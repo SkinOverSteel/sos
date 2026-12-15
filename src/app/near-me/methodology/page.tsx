@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_SHORT, META, METROS } from "@/lib/nearme";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Near me: how the map is built",
@@ -70,12 +71,12 @@ export default function NearMeMethodologyPage() {
       </p>
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>How the map is built</h1>
 
-      <p className="sos-prose" style={{ marginBottom: 28, maxWidth: "64ch" }}>
+      <Prose size="base" style={{ marginBottom: 28, maxWidth: "64ch" }}>
         A map of businesses that treat, supply, or support men&apos;s metabolic and hormonal
         health. Every state is covered by the public registries; {META.metros} metros are also mapped
         at street scale. Each hexagon gets a Metabolic Infrastructure Index from 0 to 100. This page
         is the whole method, stated plainly enough that you can hold us to it.
-      </p>
+      </Prose>
 
       <Section title="What it is not">
         <ul className="sos-prose" style={ul}>
@@ -148,9 +149,9 @@ export default function NearMeMethodologyPage() {
       </Section>
 
       <Section title="The index">
-        <p className="sos-prose" style={{ fontSize: 16, marginBottom: 12 }}>
+        <Prose size="base" style={{ marginBottom: 12 }}>
           For each H3 hexagon and each layer that covers it:
-        </p>
+        </Prose>
         <pre className="sos-note" style={{ background: "var(--sos-e1)", border: "1px solid var(--sos-line)", borderRadius: 8, padding: 14, overflowX: "auto", color: "var(--sos-text-md)" }}>
 {`raw_k  = Σ confidence inside the hex + 0.5 × Σ confidence in the 6 neighbours
 comp_k = min(1, ln(1 + raw_k) / ln(1 + P95_k))     P95 over the scoring region
@@ -166,47 +167,47 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
       </Section>
 
       <Section title="Programmatic pages">
-        <p className="sos-prose" style={{ fontSize: 16 }}>
+        <Prose size="base">
           A city gets a TRT page only with five or more TRT listings and a GLP-1 page only with eight
           or more GLP-1 listings. Below that it is reachable through the lookup and the state map but
           has no page of its own: a page with two rows is noise for readers and search engines alike.
           Current build: {META.cities_with_pages.trt} TRT city pages, {META.cities_with_pages.glp1} GLP-1 city pages.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Prices">
-        <p className="sos-prose" style={{ fontSize: 16 }}>
+        <Prose size="base">
           A listing shows a member price range only once three or more approved reports exist, as
           the interquartile range so one outlier cannot move it. Below three, the published range
           for the category is shown and attributed. Reports never include names, emails, or phone
           numbers; the API rejects them.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Submissions and moderation">
-        <p className="sos-prose" style={{ fontSize: 16 }}>
+        <Prose size="base">
           Members can report a price, a correction, a closure, or a missing business. Every report
           is created as pending and reaches the site only after a moderator approves it and the
           dataset is rebuilt. A report stores an account id and the form fields. IP addresses and
           user agents are never read or stored. Share your experience, don&apos;t prescribe to others.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Snapshots">
-        <p className="sos-prose" style={{ fontSize: 16 }}>
+        <Prose size="base">
           The dataset is rebuilt and frozen once a quarter. Openings, closings, counts per city, and
           median reported prices are appended to a time series. A business id is a hash of its
           name, address, and zip, so a move or rename reads as a closure plus an opening.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Money">
-        <p className="sos-prose" style={{ fontSize: 16 }}>
+        <Prose size="base">
           There is no paid placement on the map. If sponsored pins or verified-pricing badges ever
           ship, they will be labelled, kept out of the ranking and the index, and described here
           first. Any paid relationship follows the directory rule: disclosed at the link, never
           changes a rank, a score, or a grade.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Limits">

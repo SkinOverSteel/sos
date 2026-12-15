@@ -10,6 +10,7 @@ import { Figure } from "@/components/Figure";
 import { TitrationStaircase } from "@/components/figures/TitrationStaircase";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Penile injections, when pills aren't enough",
@@ -58,7 +59,7 @@ export default function PenileInjectionsPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         The pills work for most men, but not all, and not everyone can take them.
         If <Link href="/learn/pde5-lineup">PDE5 inhibitors</Link>{" "}have stopped
         working or were never an option, that is not a dead end: there is a real,
@@ -66,7 +67,7 @@ export default function PenileInjectionsPage() {
         an injection. It is far less daunting than the word sounds, and it works
         precisely where pills can&apos;t. Here is the honest picture: what it is,
         where it sits, and the one rule that is never optional.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
@@ -82,10 +83,10 @@ export default function PenileInjectionsPage() {
             <div className="sos-step__num">1</div>
             <div>
               <p className="sos-step__title">First line: the pills</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 <Link href="/learn/pde5-lineup">PDE5 inhibitors</Link>{" "}work for the
                 majority of men, and they&apos;re where almost everyone starts.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -93,11 +94,11 @@ export default function PenileInjectionsPage() {
             <div className="sos-step__num">2</div>
             <div>
               <p className="sos-step__title">Second line: injections</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 The most effective step when pills aren&apos;t enough, and the
                 focus of this page. It reliably produces an erection even when the
                 pills can&apos;t.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -105,10 +106,10 @@ export default function PenileInjectionsPage() {
             <div className="sos-step__num">3</div>
             <div>
               <p className="sos-step__title">Also second line: a vacuum device</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 A legitimate, drug-free option for men who&apos;d rather not inject,
                 covered in <Link href="/learn/enhancement">the device map</Link>.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -116,11 +117,11 @@ export default function PenileInjectionsPage() {
             <div className="sos-step__num">4</div>
             <div>
               <p className="sos-step__title">The definitive fix: an implant</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 When nothing else works or is wanted, a{" "}
                 <Link href="/learn/enhancement">penile implant</Link>{" "}is the
                 high-satisfaction end of the ladder.
-              </p>
+              </Prose>
             </div>
           </div>
         </div>
@@ -130,7 +131,7 @@ export default function PenileInjectionsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What the injection actually is
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The workhorse is <strong>trimix</strong> (a compounded blend of
           alprostadil, papaverine, and phentolamine) delivered with a very fine
           needle into the side of the shaft. It opens the blood vessels{" "}
@@ -142,14 +143,14 @@ export default function PenileInjectionsPage() {
           pharmacy, with the first dose given in the office. (Alprostadil alone is
           the FDA-approved version; trimix reaches the same effect with a smaller
           dose and less of the ache alprostadil can cause.)
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           How the dose actually gets set
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           This is the part most pages refuse to print, and refusal is how men
           get hurt: a man who has never seen what a normal trimix dose looks
           like cannot tell when his is wrong, when the pharmacy mixed the wrong
@@ -157,57 +158,57 @@ export default function PenileInjectionsPage() {
           way into priapism. So here are the numbers the way a competent
           program prints them on its handout, with what each one is for. They
           are literacy, not a prescription: your prescriber still sets yours.
-        </p>
+        </Prose>
 
         <div className="sos-card" style={{ display: "flex", flexDirection: "column", gap: "14px", marginBottom: "18px" }}>
           <div>
             <p className="sos-note" style={{ marginBottom: "6px" }}>
               <strong>The standard trimix formulation</strong>
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Papaverine 30&nbsp;mg/mL, phentolamine 1&nbsp;mg/mL, alprostadil
               10&nbsp;mcg/mL is the common starting strength; stronger versions
               (20 or 40&nbsp;mcg/mL of alprostadil) exist for men who stop
               responding. What&apos;s on <em>your</em> vial label is the
               difference between a dose and a guess, so read it.
-            </p>
+            </Prose>
           </div>
           <div>
             <p className="sos-note" style={{ marginBottom: "6px" }}>
               <strong>First doses</strong>
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Standard programs start at <strong>0.05&nbsp;mL</strong> (that is
               5 units on the insulin-style syringe, where 1 unit = 0.01&nbsp;mL)
               and climb in <strong>0.05&nbsp;mL steps</strong>, with the first
               injection given in the office. For reference, the FDA-labeled
               single-drug version (alprostadil alone) starts at 2.5&nbsp;mcg and
               titrates in 5 to 10&nbsp;mcg steps at least 24 hours apart.
-            </p>
+            </Prose>
           </div>
           <div>
             <p className="sos-note" style={{ marginBottom: "6px" }}>
               <strong>What &quot;right&quot; looks like</strong>
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Onset in 5 to 20 minutes, an erection firm enough for intercourse
               lasting <strong>under an hour</strong>. That is the official
               titration target from the drug label itself. A dose that keeps you
               hard for two or three hours is not a great dose; it is a warning
               shot, and the answer is a lower one, not toughering it out.
-            </p>
+            </Prose>
           </div>
           <div>
             <p className="sos-note" style={{ marginBottom: "6px" }}>
               <strong>Frequency and ceiling</strong>
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               No more than <strong>3 times per week</strong>{" "}and never twice in
               24 hours. Most protocols also cap the injected volume around
               0.5&nbsp;mL per dose: past that, the fix is a stronger mix, not a
               bigger puddle of the same one. And every few months you go back
               to the prescriber so the dose, and the tissue, get checked.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -228,7 +229,7 @@ export default function PenileInjectionsPage() {
           <TitrationStaircase />
         </Figure>
 
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Why the dose is never self-adjusted: priapism risk is dose-dependent,
           and the curve is not forgiving. The same mechanism that makes trimix
           reliable, that it ignores arousal entirely, means an overshoot has no
@@ -238,7 +239,7 @@ export default function PenileInjectionsPage() {
           belongs in the same drawer as the vial. Knowing the numbers does not
           make you your own prescriber. It makes you impossible to shortchange,
           and faster to recognize an emergency.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -246,7 +247,7 @@ export default function PenileInjectionsPage() {
           The one rule that isn&apos;t optional: the four-hour mark
         </h2>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+          <Prose size="base" style={{ marginBottom: "12px" }}>
             The trade for that reliability is precision. An erection that lasts{" "}
             <strong>more than four hours is priapism. A medical emergency</strong>.
             Trapped blood starves the tissue of oxygen, and left untreated it scars
@@ -256,8 +257,8 @@ export default function PenileInjectionsPage() {
             <strong>0.5–5%</strong>{" "}of injection users, and a supervised program
             exists precisely to keep it near zero, which is why the dose is dialed
             in by a clinician and <strong>never freelanced</strong>.
-          </p>
-          <p className="sos-prose" style={{ fontSize: "16px" }}>
+          </Prose>
+          <Prose size="base">
             If an erection passes the four-hour mark: follow{" "}
             <strong>your prescriber&apos;s own reversal instructions</strong>{" "}and
             get emergency care <em>now</em>. Don&apos;t wait it out.{" "}
@@ -265,7 +266,7 @@ export default function PenileInjectionsPage() {
             and the hour-by-hour damage timeline,{" "}
             <Link href="/learn/priapism-clock">the priapism clock</Link>, is the
             reason why.
-          </p>
+          </Prose>
         </div>
       </section>
 
@@ -273,7 +274,7 @@ export default function PenileInjectionsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Doing it right, and legitimately
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Trimix is a legitimate compounded medicine, not a gray-market product,
           and the difference shows in the vial. A labeled vial from a licensed
           compounding pharmacy is a different thing entirely from a pre-mixed
@@ -286,14 +287,14 @@ export default function PenileInjectionsPage() {
           <Link href="/directory">licensed compounding pharmacy</Link>. The value
           is in doing it inside that channel. Never in a cheaper syringe from a
           stranger.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           If the pills have stopped working, that&apos;s a doorway, not a wall,
           onto a second line that&apos;s effective and legitimate, injections most
           of all. The needle is smaller than the fear, and the one real risk,
@@ -301,7 +302,7 @@ export default function PenileInjectionsPage() {
           never a DIY. The move is a <Link href="/learn/ed-workup">workup</Link>{" "}
           and a urology conversation, where a treatment that reliably works is
           waiting.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

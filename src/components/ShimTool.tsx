@@ -6,6 +6,7 @@ import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
 import { updatePacket } from "@/lib/prep-packet";
+import { Prose } from "@/components/Prose";
 
 /**
  * The SHIM / IIEF-5 self-check: an interactive, client-only scoring of the
@@ -329,19 +330,19 @@ export function ShimTool() {
             <a href="https://pubmed.ncbi.nlm.nih.gov/10637462/">IIEF-5 validation study · Rosen et al., 1999</a>
           </details>
 
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+          <Prose size="base" style={{ marginBottom: "18px" }}>
             {band.lead}
-          </p>
+          </Prose>
 
           {band.tone !== "established" && (
-            <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+            <Prose size="base" style={{ marginBottom: "18px" }}>
               Erectile tissue runs on blood flow, so a lower score can be an early
               signal worth listening to:{" "}
               <Link href="/learn/erectile-function-signal">
                 erectile function is a signal
               </Link>
               , sometimes the first visible sign of a vascular or metabolic problem.
-            </p>
+            </Prose>
           )}
 
           <div

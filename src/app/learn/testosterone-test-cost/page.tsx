@@ -11,6 +11,7 @@ import { withReview } from "@/lib/jsonld";
 import { providerLink, rankedByCategory } from "@/lib/providers";
 import { SITE } from "@/lib/site";
 import labPrices from "@/data/lab-prices.json";
+import { Prose } from "@/components/Prose";
 
 const SLUG = "testosterone-test-cost";
 const TITLE = "What a testosterone blood test costs without insurance";
@@ -85,14 +86,14 @@ export default function TestosteroneTestCostPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "16px" }}>
+      <Prose style={{ marginBottom: "16px" }}>
         At the three accredited labs in our directory, a self-pay test for
         total testosterone listed at <strong>$63 to $75</strong>, and a panel
         that adds SHBG and free testosterone listed at{" "}
         <strong>about $158</strong>. You order online, the lab&apos;s
         clinician signs the order, and you have blood drawn at a local
         collection site.
-      </p>
+      </Prose>
       <p className="sos-note" style={{ marginBottom: "8px" }}>
         Prices are each lab&apos;s published list price, read off its own
         product page on {CHECKED}. They change, and promotions come and go;
@@ -180,12 +181,12 @@ export default function TestosteroneTestCostPage() {
             the method changes how much the number is worth.
           </li>
         </ul>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "14px" }}>
+        <Prose size="base" style={{ marginTop: "14px" }}>
           The full baseline a clinician wants before talking about therapy is
           longer than this. It is on{" "}
           <Link href="/labs#baseline">the lab checklists</Link>, with the
           reason for each line.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -222,7 +223,7 @@ export default function TestosteroneTestCostPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What the result is for
         </h2>
-        <p className="sos-prose">
+        <Prose>
           A number you ordered yourself is a baseline to bring to a clinician,
           not a diagnosis and not a reason to start anything. Reference ranges
           differ by lab and assay, and symptoms and the trend decide what a
@@ -231,7 +232,7 @@ export default function TestosteroneTestCostPage() {
           the markers, and{" "}
           <Link href="/tools/appointment-sheet">the appointment sheet</Link>{" "}
           puts your results and questions on one page for the visit.
-        </p>
+        </Prose>
       </section>
 
       <LabsCallout variant="baseline" />

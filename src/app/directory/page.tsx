@@ -19,6 +19,7 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { directoryHubJsonLd } from "@/lib/jsonld";
 import { SignalRail } from "@/components/SignalRail";
+import { Prose } from "@/components/Prose";
 
 // Indexed only once live; kept out of nav + sitemap while in draft.
 export const metadata: Metadata = {
@@ -93,13 +94,13 @@ export default function DirectoryPage() {
         </div>
       )}
 
-      <p className="sos-prose" style={{ marginBottom: "24px" }}>
+      <Prose style={{ marginBottom: "24px" }}>
         Every provider here clears two hard gates and is then ranked only on the
         trust criteria below. A paid or referral relationship{" "}
         <strong>never</strong>{" "}changes a rank or a score. It only adds a
         disclosure at the link. The ranking is worth trusting only because it
         can&apos;t be bought.
-      </p>
+      </Prose>
 
       <div className="sos-card sos-card--deep" style={{ marginBottom: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "12px" }}>
@@ -216,9 +217,9 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         </span>
       </div>
 
-      <p className="sos-prose" style={{ fontSize: "15.5px", marginBottom: "10px" }}>
+      <Prose size="sm" style={{ marginBottom: "10px" }}>
         {p.blurb}
-      </p>
+      </Prose>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", marginBottom: "12px" }}>
         {TRUST_CRITERIA.map((c) => {

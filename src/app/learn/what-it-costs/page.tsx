@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "What it costs, and how to get real value",
@@ -55,14 +56,14 @@ export default function WhatItCostsPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "16px" }}>
+      <Prose style={{ marginBottom: "16px" }}>
         The number you pay is never one number. It&apos;s a{" "}
         <strong>stack</strong>{" "}of separate costs: bloodwork, a consult, the
         product itself, and a markup layered on top. Learn to see each layer and
         two things happen: you stop overpaying, and you can spot when
         someone&apos;s taking too big a cut. Here&apos;s the journey, roughly in
         the order you&apos;ll walk it.
-      </p>
+      </Prose>
       <p className="sos-note" style={{ marginBottom: "40px" }}>
         Figures below are illustrative U.S. self-pay ranges (2026) to show the
         shape of the stack, not quotes. Always get current prices for your own
@@ -74,13 +75,13 @@ export default function WhatItCostsPage() {
         title="Baseline labs: the workup"
         range="~$75–$250 self-pay"
       >
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Before any prescription, a real clinician wants a baseline: an{" "}
           <strong>androgen panel</strong>{" "}(total and free testosterone, SHBG) and
           a <strong>metabolic / insulin panel</strong>{" "}(fasting glucose, insulin,
           A1c, lipids). It&apos;s how the process bridges toward medicine, and a
           number to measure against later.
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             A single total-testosterone test listed at about $63–$75 at the
@@ -102,12 +103,12 @@ export default function WhatItCostsPage() {
         title="The consult: where the vig begins"
         range="$0–$150 up front, or $20–$133/mo"
       >
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           A licensed prescriber, telemedicine included, reviews your labs and, if
           appropriate, writes the prescription. This is the first place the{" "}
           <strong>&quot;vig&quot;</strong>, the prescriber&apos;s cut, enters
           the stack.
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             Initial consults commonly run $0–$150 (some clinics $100–$500).
@@ -131,13 +132,13 @@ export default function WhatItCostsPage() {
         title="The product: the compounding pharmacy"
         range="Trimix ~$50–$300 / vial"
       >
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Your prescription is filled by a licensed compounding pharmacy. Using
           trimix as the worked example: a vial runs roughly{" "}
           <strong>$50–$300</strong>, and how long it lasts, weeks to months,
           depends on the protocol <em>your prescriber</em>{" "}sets, which is what
           turns a per-vial price into your real monthly cost.
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             The <strong>same vial</strong>{" "}can cost very differently: pharmacy
@@ -161,12 +162,12 @@ export default function WhatItCostsPage() {
           <StackRow layer="Consult or membership" range="$0 – $150  ·  or  $20 – $133/mo" note="The prescriber's vig enters here" />
           <StackRow layer="Product (e.g. trimix)" range="$50 – $300 / vial" note="Lasts weeks–months per protocol" last />
         </div>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "18px" }}>
+        <Prose size="base" style={{ marginTop: "18px" }}>
           The gap between a lean stack and an expensive one is mostly the{" "}
           <strong>vig and the bundling</strong>. Not the medicine. Same molecule,
           very different total, depending on how many markups sit between you and
           the pharmacy.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Getting the greatest value, legitimately">

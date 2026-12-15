@@ -9,6 +9,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title:
@@ -92,7 +93,7 @@ export default function TrtHighHematocritPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "24px" }}>
+      <Prose style={{ marginBottom: "24px" }}>
         Erythrocytosis is the most common adverse effect of testosterone
         therapy: too many red blood cells, a rising hematocrit, blood that
         thickens. It usually shows up on the three-month labs, and from that
@@ -105,13 +106,13 @@ export default function TrtHighHematocritPage() {
         the guidelines do plus what they don&apos;t: the actual mechanism, the
         actual thresholds, the myths with the receipts, what genuinely moves
         the number, and the ferritin crash nobody warns you about.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why testosterone thickens your blood
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           The mechanism is well mapped and it has two engines. Testosterone
           raises erythropoietin (EPO), the kidney hormone that tells the
           marrow to build red cells, and it recalibrates the EPO/hemoglobin
@@ -122,8 +123,8 @@ export default function TrtHighHematocritPage() {
           Hepcidin</em>, measured both effects and found something else that
           matters later on this page: alongside the 7% rise in hemoglobin,
           ferritin and hepcidin fell.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           Hepcidin is the body&apos;s iron gatekeeper. More red-cell
           production means more erythroferrone from the marrow, which
           suppresses hepcidin, which opens the gates: stored iron (ferritin)
@@ -132,14 +133,14 @@ export default function TrtHighHematocritPage() {
           reserves, before you have donated a single unit. That is not a
           side-note; it is why the phlebotomy conversation and the ferritin
           conversation are one conversation.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The numbers the guidelines actually say
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           The Endocrine Society&apos;s 2018 clinical practice guideline is the
           one most US prescribers follow, and its instruction is specific:
           check hematocrit at baseline, three to six months after starting,
@@ -149,8 +150,8 @@ export default function TrtHighHematocritPage() {
           Association of Urology uses the same 54% line and adds that dose
           adjustment and/or venesection (500 mL) should be considered,
           repeating if necessary.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           Two honest caveats about that 54%. First, the EAU traces it to a
           Framingham Heart Study analysis of hematocrit and cardiovascular
           mortality, in a general population with plenty of smokers, not in
@@ -162,8 +163,8 @@ export default function TrtHighHematocritPage() {
           unexplained hematocrit climb deserves a sleep study and an honest
           look at the other drivers before anyone reaches for the blood bag
           or the &quot;you&apos;re off testosterone&quot; stamp.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           One lab-literacy note while you&apos;re here: hematocrit is a
           ratio, red-cell volume over total blood volume, and it moves with
           hydration. A dehydrated draw reads falsely high. If your number
@@ -171,7 +172,7 @@ export default function TrtHighHematocritPage() {
           lab reports a hemoglobin of 18 g/dL or a hematocrit at or above
           54%, that is the guideline threshold to take seriously with your
           prescriber, not something to argue with on a forum.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -188,9 +189,9 @@ export default function TrtHighHematocritPage() {
               <p className="sos-kicker" style={{ marginBottom: "6px" }}>
                 {m.claim}
               </p>
-              <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+              <Prose size="sm">
                 {m.record}
-              </p>
+              </Prose>
             </div>
           ))}
         </div>
@@ -200,9 +201,9 @@ export default function TrtHighHematocritPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What actually moves the number
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           In rough order of evidence strength, the levers that work:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Fix the other drivers first.</strong>{" "}
@@ -269,7 +270,7 @@ export default function TrtHighHematocritPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The ferritin crash nobody warns you about
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           Here is the trap the donation debate misses. TRT already suppresses
           hepcidin and drains ferritin, per the mechanism above. Repeated
           phlebotomy then removes iron directly, because every unit of blood
@@ -280,8 +281,8 @@ export default function TrtHighHematocritPage() {
           reports converge on ferritin below roughly 30 ng/mL as the
           &quot;feel like crap&quot; zone, with 50-70 restoring most men,
           though those thresholds are forum-observed, not guideline-grade.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The literacy move is simple: if you are donating or getting
           phlebotomized on TRT, ask for ferritin alongside the CBC, every
           time. If it is low, iron repletion is a clinician conversation, and
@@ -298,14 +299,14 @@ export default function TrtHighHematocritPage() {
           not been tested the way a treatment should be, and if you pursue
           it, do it with a clinician who knows your ferritin trajectory and
           your hemochromatosis status.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           When it stops being a labs conversation
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           Most elevated hematocrit is asymptomatic and managed on a schedule.
           The symptoms that change the urgency: a flushed, ruddy complexion,
           headaches, blurred vision, itching after hot showers, shortness of
@@ -314,8 +315,8 @@ export default function TrtHighHematocritPage() {
           A hematocrit approaching 60% with symptoms is same-day medical
           territory. That is the one point in this entire debate where both
           crowds agree.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           And the meta-lesson of this page applies to the whole TRT project:
           the difference between safe therapy and drift is monitoring. If
           your program checks hematocrit at baseline, at three to six months,
@@ -323,14 +324,14 @@ export default function TrtHighHematocritPage() {
           climbs, you are in the supervised channel this site keeps pointing
           toward. If your hematocrit has never been mentioned to you, that is
           the finding, and it&apos;s worth more than the number itself.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Testosterone raises red cells through EPO and direct marrow
           stimulation, and suppresses hepcidin while it does it, which is why
           hematocrit climbs and ferritin falls together. The guideline number
@@ -348,7 +349,7 @@ export default function TrtHighHematocritPage() {
           and if your current prescriber has no answer for a climbing
           hematocrit, that is what the{" "}
           <Link href="/directory">clinic directory</Link> is for.
-        </p>
+        </Prose>
       </section>
 
       <LabsCallout variant="monitoring" />

@@ -7,6 +7,7 @@ import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
 import { EvidenceMark } from "@/components/graphics/Signals";
 import { evidence } from "@/assets/brand/signals";
 import type { Article } from "@/lib/articles";
+import { Prose } from "@/components/Prose";
 
 /**
  * The library, browsable. A flat column of identical cards for every article
@@ -183,9 +184,9 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
       <div className="sos-lib__results">
         {groups.length === 0 ? (
           <div className="sos-card sos-card--deep sos-lib__empty">
-            <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "10px" }}>
+            <Prose size="base" style={{ marginBottom: "10px" }}>
               Nothing in the library matches that yet.
-            </p>
+            </Prose>
             <p className="sos-note">
               Try a broader word, or{" "}
               <button type="button" className="sos-lib__reset" onClick={reset}>

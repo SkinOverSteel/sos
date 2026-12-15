@@ -207,7 +207,7 @@ body::after {
 }
 .sos-prose {
   font-family: var(--sos-serif);
-  font-size: 18px;
+  font-size: var(--sos-prose-lg);
   line-height: 1.65;
   color: var(--sos-text-md);
 }
@@ -1922,9 +1922,10 @@ a.sos-card:hover {
    global prefers-reduced-motion rule.
    ====================================================================== */
 
-/* prose size modifiers on the scale — these replace per-page inline fontSize */
-.sos-prose--sm { font-size: var(--sos-text-base); }
-.sos-prose--lg { font-size: var(--sos-text-lg); }
+/* prose size modifiers — values from --sos-prose-*; <Prose size> applies these */
+.sos-prose--sm { font-size: var(--sos-prose-sm); }
+.sos-prose--base { font-size: var(--sos-prose-base); }
+.sos-prose--lg { font-size: var(--sos-prose-lg); }
 
 /* the standfirst: the opening paragraph, set larger and in bone */
 .sos-lead {
@@ -2756,6 +2757,16 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
 }
 :is(.sos-journal, .sos-journal-care) :is(.sos-prose, .sos-page-head p:not(.sos-home__step)) {
   font: 400 17px/1.6 var(--sos-sans);
+}
+/* Size modifiers must beat the journal `font` shorthand the way inline fontSize did. */
+:is(.sos-journal, .sos-journal-care) .sos-prose.sos-prose--sm {
+  font-size: var(--sos-prose-sm);
+}
+:is(.sos-journal, .sos-journal-care) .sos-prose.sos-prose--base {
+  font-size: var(--sos-prose-base);
+}
+:is(.sos-journal, .sos-journal-care) .sos-prose.sos-prose--lg {
+  font-size: var(--sos-prose-lg);
 }
 :is(.sos-journal, .sos-journal-care) .sos-btn--primary {
   background: var(--journal-ink);

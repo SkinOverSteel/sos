@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Ten years of r/PEGym, so you don't have to",
@@ -72,7 +73,7 @@ export default function PegymDecadePage() {
         <p className="sos-kicker" style={{ color: "var(--sos-emergency)", marginBottom: "8px" }}>
           Read this first
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           This is a history and a sociology, not a manual. You will find{" "}
           <strong>no routines, no times, no reps, and no technique</strong>{" "}
           here, on purpose: the manual methods this culture built itself around
@@ -82,10 +83,10 @@ export default function PegymDecadePage() {
           <Link href="/learn/urologist-visit">see a urologist</Link>. A sudden
           pop, pain, and rapid swelling during an erection is a surgical
           emergency: emergency department, today.
-        </p>
+        </Prose>
       </aside>
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         Some of us spent a decade in those forums. Not lurking: posting, logging,
         measuring, arguing in the injury threads at two in the morning. We had
         handles, we had post counts, and we had a private language that would
@@ -94,10 +95,10 @@ export default function PegymDecadePage() {
         world was, how it worked on the men inside it, and what the actual
         literature says about the thing we were all doing. We&apos;re not here
         to mock anyone. We are here to save you the ten years.
-      </p>
+      </Prose>
 
       <Section title="Where it came from">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The male-enhancement exercise subculture (&quot;PE&quot; to its
           members, which stood for penis enlargement long before anyone used
           the same letters for premature ejaculation) predates the web, but the
@@ -111,8 +112,8 @@ export default function PegymDecadePage() {
           a cleaner design and a self-consciously &quot;gym&quot; framing that
           did more than anything else to make the whole enterprise sound like
           fitness.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           Then Reddit ate the forums, the way it ate most of them. The
           subreddits inherited the vocabulary wholesale but lost the archive,
           the moderation depth, and the long-tenured members whose job had been
@@ -121,11 +122,11 @@ export default function PegymDecadePage() {
           gains claim. What didn&apos;t survive was the part that took a decade
           to learn: the injury threads, the men who quietly stopped posting, and
           the long, unresolved argument about whether any of it worked at all.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The vocabulary, and what it was for">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Every subculture builds a language, and the language does work. Ours
           had a canonical &quot;newbie routine&quot; that every forum
           re-published as scripture, a taxonomy of manual and device methods
@@ -135,8 +136,8 @@ export default function PegymDecadePage() {
           load-bearing. It made a practice with no evidence feel like a practice
           with a mechanism, because everyone already believed in progressive
           overload from the weight room.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The most elaborate piece of the folk science was the doctrine of{" "}
           <strong>&quot;PIs&quot;</strong>, physiological indicators. You were
           taught to read your own body for signs that you were doing the right
@@ -148,7 +149,7 @@ export default function PegymDecadePage() {
           which is precisely what keeps people attached to a practice, and it
           let the culture reframe every injury as a failure to read the
           signs rather than a property of the method.
-        </p>
+        </Prose>
         <p className="sos-note">
           The one word we had right was the one we borrowed from medicine:{" "}
           <strong style={{ color: "var(--sos-text-hi)" }}>traction</strong>.
@@ -158,7 +159,7 @@ export default function PegymDecadePage() {
       </Section>
 
       <Section title="The rituals: measuring, logging, and the gains thread">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           If the vocabulary was the theology, measuring was the liturgy. There
           were standardized protocols (bone-pressed versus non-bone-pressed,
           erect versus stretched, which side of the ruler), endless debates
@@ -169,8 +170,8 @@ export default function PegymDecadePage() {
           n=1 protocol logs we care about on this site. The form was actually
           admirable. Structured self-tracking, dated entries, a community that
           expected you to show your work.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The content, though, had two problems the form couldn&apos;t fix.
           First, the instrument. Self-measurement of an organ whose size
           varies with temperature, arousal, time of day, and how hard you
@@ -182,11 +183,11 @@ export default function PegymDecadePage() {
           15,521 men to establish what normal even looks like. No gains thread
           ever came close to that discipline. Second, and bigger: who kept
           posting.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The social physics: reputation, gatekeeping, survivorship">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Forum reputation was earned, not bought, and that is genuinely one of
           the good things the old boards got right. Tenure showed. Post count
           showed. The men who had been there for years and had a long, tidy
@@ -196,8 +197,8 @@ export default function PegymDecadePage() {
           epistemic cost. Doubt was low-status. A member who posted &quot;I did
           this for two years and I&apos;m the same size&quot; got told he&apos;d
           done it wrong, and drifted away.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Now run the selection filter. Who is still posting in year three? Not
           the men who got hurt and left ashamed. Not the men who measured
           honestly, saw nothing, and quit. Not the men who got a bend, or
@@ -208,26 +209,26 @@ export default function PegymDecadePage() {
           <strong>survivorship bias</strong>{" "}in its cleanest possible form,
           and it means the forum&apos;s consensus is not evidence about the
           method. It is evidence about who stayed.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           We say this with affection. The community was often kind, and in the
           injury threads it was sometimes the only place a frightened
           twenty-four-year-old could say what had happened to him. But kindness
           is not a study design, and neither is a post count.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="What the evidence actually says">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           Here is the honest map, method by method, and it is shorter than the
           forums would have you believe.
-        </p>
+        </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Traction devices: real trials, small effects
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               This is the one method with a clinical literature, and it comes
               from urology, not from the forums. Gontero and colleagues ran a
               single-arm phase II pilot in fifteen men complaining of a short
@@ -245,13 +246,13 @@ export default function PegymDecadePage() {
               effect is real enough to be graded Emerging on our{" "}
               <Link href="/learn/enhancement">method map</Link>. It is also
               modest, slow, and nothing like the forum folklore of inches.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Manual methods: no trials, and an injury record
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Jelqing, manual stretching, clamping, hanging: the practices the
               culture was actually built on have{" "}
               <strong>no clinical trials at all</strong>. None. A 2025 review of
@@ -274,13 +275,13 @@ export default function PegymDecadePage() {
               sensory change, pelvic-floor tension, and erectile loss. The
               forums had a name for it years before medicine did. That is not
               a compliment to the method.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               The men doing it: mostly already normal
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               This is the finding that reframes everything. Mondaini and
               colleagues (Int J Impot Res, 2002) evaluated 67 men who came to
               an andrology clinic asking for surgical lengthening. Not one of
@@ -297,13 +298,13 @@ export default function PegymDecadePage() {
               again next to the measuring ritual and the PI doctrine. The
               culture&apos;s daily practice looks, from the outside, a great
               deal like compulsive checking.
-            </p>
+            </Prose>
           </div>
         </div>
       </Section>
 
       <Section title="The honest psychological read">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           None of this means every man in those forums had a disorder. Most
           didn&apos;t. Wylie and Eardley are careful to say size worry is
           within the normal experience of many men, and the fix for ordinary
@@ -314,8 +315,8 @@ export default function PegymDecadePage() {
           concern seriously, and a metaphor (conditioning, gains) that made the
           concern feel like ambition. That is a powerful thing to hand a
           twenty-two-year-old, and it&apos;s why so many of us stayed.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The tell, in retrospect, was that the goalposts moved. Nobody who hit
           his first target stopped. The measurement was never going to satisfy,
           because the measurement was never the problem. If you recognize
@@ -326,7 +327,7 @@ export default function PegymDecadePage() {
           back normal, point you toward the kind of help that actually works
           on the worry itself. That is not a concession. It is the most
           evidence-based thing anyone in that subculture ever did.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="What we would tell our younger selves">
@@ -370,7 +371,7 @@ export default function PegymDecadePage() {
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           The forums were a real community with a real language, some real
           kindness, and a folk science that borrowed the shape of medicine
           without its content. The only method they championed that has
@@ -386,7 +387,7 @@ export default function PegymDecadePage() {
           want to know where you actually stand, ask a clinician to measure you
           once. It takes thirty seconds and it&apos;s the only measurement in
           this whole story that was ever worth taking.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

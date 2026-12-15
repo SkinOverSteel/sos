@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Peyronie's disease: when it curves",
@@ -56,20 +57,20 @@ export default function PeyroniesDiseasePage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         A penis that has developed a curve, a bend, or a palpable lump can be
         alarming. And the internet makes it worse. So, plainly:{" "}
         <strong>Peyronie&apos;s disease is common, it is not cancer, and it is
         treatable</strong>. It&apos;s scar tissue, and the one thing that matters
         most to your outcome is understanding which <em>phase</em>{" "}you&apos;re in,
         because that decides what should happen next, and what shouldn&apos;t.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What it actually is
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Peyronie&apos;s is a <strong>fibrous plaque</strong> (a patch of scar
           tissue) in the sheath that wraps the erectile chambers. It&apos;s
           thought to follow small injuries during sex that, in men who are
@@ -78,17 +79,17 @@ export default function PeyroniesDiseasePage() {
           <strong>Dupuytren&apos;s contracture</strong>{" "}(the same kind of fibrous
           cording in the palm) in roughly a fifth of cases. It is not an
           infection, not contagious, and not a cancer.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The two phases, and why timing is everything
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "20px" }}>
+        <Prose size="base" style={{ marginBottom: "20px" }}>
           Peyronie&apos;s moves through two phases, and nearly every treatment
           decision hinges on telling them apart:
-        </p>
+        </Prose>
         <div
           style={{
             display: "grid",
@@ -100,22 +101,22 @@ export default function PeyroniesDiseasePage() {
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>Acute</b> · active
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Roughly the first year. The plaque is still forming: pain with
               erections, and a curve that&apos;s still <strong>changing</strong>.
               The rule here: don&apos;t operate on a curve that hasn&apos;t
               settled.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>Chronic</b> · stable
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               The curve has held steady for a few months and the pain has usually
               gone. Now the deformity is a <strong>known quantity</strong>, and
               durable treatment decisions finally make sense.
-            </p>
+            </Prose>
           </div>
         </div>
       </section>
@@ -124,16 +125,16 @@ export default function PeyroniesDiseasePage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What can be done
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           <strong>During the active phase</strong>, the first move is often to do
           less: reassurance, letting the plaque stabilize, and resisting the urge
           to fix a curve that&apos;s still moving. Oral pills marketed for
           Peyronie&apos;s have thin evidence behind them.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           <strong>Once it&apos;s stable</strong>, real options open up. All of
           them clinician-delivered:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Injections into the plaque.</strong>{" "}An FDA-approved enzyme
@@ -165,7 +166,7 @@ export default function PeyroniesDiseasePage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           When to see someone
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           A new curve, pain with erections, a lump you can feel, or erections that
           have become unreliable. Those are reasons to see a urologist, not to
           wait it out in silence. Peyronie&apos;s travels with{" "}
@@ -174,21 +175,21 @@ export default function PeyroniesDiseasePage() {
           should look at both at once, and a{" "}
           <Link href="/learn/telemedicine-visit">real evaluation</Link>{" "}is where
           the phase and the plan get sorted.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Peyronie&apos;s disease is common, it is <strong>not cancer</strong>,
           and it is treatable. The single most important thing to know is that{" "}
           <strong>timing rules</strong>: let the active phase settle before making
           any permanent decision, then match a treatment to the curve you&apos;re
           actually left with. Alarming as a new bend is, it runs on a well-worn
           medical path, and it starts with an exam, not a search bar.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

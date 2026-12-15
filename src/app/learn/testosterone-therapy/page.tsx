@@ -9,6 +9,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Testosterone therapy, done right",
@@ -57,27 +58,27 @@ export default function TestosteroneTherapyPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         If you&apos;re on testosterone, or weighing it, almost all of the
         difference between doing it well and drifting into the gray zone comes
         down to two things: a <strong>real diagnosis</strong>{" "}and{" "}
         <strong>real monitoring</strong>. Get those right and TRT is legitimate,
         boring, effective medicine. Skip them and it becomes something else.
-      </p>
+      </Prose>
 
       <Section title="What TRT is, and isn't">
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Testosterone replacement therapy restores a{" "}
           <strong>diagnosed deficiency</strong>{" "}back to a normal range, under
           monitoring. That&apos;s it. It is not a performance stack, and
           &quot;normal&quot; is the target, not &quot;as high as possible.&quot;
           Holding that line is the whole game, and it&apos;s the thread running
           through the rest of this page.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The diagnosis">
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           A proper diagnosis rests on <strong>two low early-morning</strong>{" "}total
           testosterone measurements plus real symptoms. Not a single number, and
           not symptoms alone. Baseline labs before starting typically include free
@@ -86,14 +87,14 @@ export default function TestosteroneTherapyPage() {
           <Link href="/learn/read-your-labs">read your labs</Link>{" "}is for, and{" "}
           <Link href="/learn/erectile-function-signal">why the workup matters</Link>{" "}
           in the first place.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The monitoring that keeps it safe">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           This is the non-negotiable part. TRT without monitoring is where it goes
           wrong. A good program tracks:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Hematocrit</strong>: testosterone can thicken the blood
@@ -115,10 +116,10 @@ export default function TestosteroneTherapyPage() {
             settled.
           </li>
         </ul>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "12px" }}>
+        <Prose size="base" style={{ marginTop: "12px" }}>
           A legitimate prescriber does all of this by default, one of the green
           flags in <Link href="/learn/telemedicine-visit">what a good telemedicine visit looks like</Link>.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Making it affordable: the legitimate levers">
@@ -160,12 +161,12 @@ export default function TestosteroneTherapyPage() {
           className="sos-card"
           style={{ borderLeft: "3px solid var(--sos-emergency)" }}
         >
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+          <Prose size="base" style={{ marginBottom: "12px" }}>
             Some clinics and gray-market sources blur TRT into anabolic stacking,
             adding nandrolone or other anabolic steroids on top. That is{" "}
             <strong>not hormone replacement</strong>. It&apos;s supraphysiological
             anabolic use, and the risk profile is a different animal:
-          </p>
+          </Prose>
           <ul className="sos-prose" style={list}>
             <li>Sharply lowered HDL and raised LDL cholesterol.</li>
             <li>
@@ -175,24 +176,24 @@ export default function TestosteroneTherapyPage() {
             <li>Testicular shrinkage and impaired fertility.</li>
             <li>Controlled-substance territory, not routine care.</li>
           </ul>
-          <p className="sos-prose" style={{ fontSize: "16px", marginTop: "12px" }}>
+          <Prose size="base" style={{ marginTop: "12px" }}>
             Replacement, monitored to a normal range, is legitimate medicine.
             Consolidating anabolics into a &quot;shopping experience&quot; is the
             enhancement path this site doesn&apos;t trade in: different thing,
             different risk, and squarely a conversation to have honestly with a
             clinician, not a cart to fill.
-          </p>
+          </Prose>
         </div>
       </section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           TRT done right is unglamorous: a real diagnosis, a prescription, and
           steady monitoring, made affordable through legitimate coverage and
           honest cash pricing. The moment it turns into &quot;add some nandrolone
           to the order,&quot; it stops being replacement and becomes a different,
           riskier game. Keep it replacement.
-        </p>
+        </Prose>
       </Section>
 
       <LabsCallout variant="monitoring" />

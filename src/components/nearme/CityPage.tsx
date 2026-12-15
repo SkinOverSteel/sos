@@ -21,6 +21,7 @@ import {
 } from "@/lib/nearme";
 import { cityBySlug, citiesToPrerender, citiesWithPages } from "@/lib/nearme-cities";
 import { poisInCity } from "@/lib/nearme-server";
+import { Prose } from "@/components/Prose";
 
 /**
  * Programmatic city pages (/trt/{state}/{city}, /glp1/{state}/{city}).
@@ -140,7 +141,7 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         {c.city}, {st} · <b>MII {c.mii}</b> · {miiBand(c.mii)} · {META.built}
       </p>
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>{KIND_LABELS[kind]} in {c.city}</h1>
-      <p className="sos-prose" style={{ marginBottom: 22, maxWidth: "64ch" }}>{copy.intro(c.city, st)}</p>
+      <Prose size="base" style={{ marginBottom: 22, maxWidth: "64ch" }}>{copy.intro(c.city, st)}</Prose>
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 26 }}>
         <Link href={copy.article.href} className="sos-btn sos-btn--ghost">Read the evidence first</Link>
@@ -209,7 +210,7 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         {copy.faq.map((f) => (
           <details key={f.q} className="sos-card" style={{ padding: "12px 16px", marginBottom: 8 }}>
             <summary style={{ fontFamily: "var(--sos-serif)", fontSize: 16.5, color: "var(--sos-text-hi)", cursor: "pointer" }}>{f.q}</summary>
-            <p className="sos-prose" style={{ fontSize: 16, marginTop: 10 }}>{f.a}</p>
+            <Prose size="base" style={{ marginTop: 10 }}>{f.a}</Prose>
           </details>
         ))}
       </section>

@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "A brief history of men lying to their urologist",
@@ -59,7 +60,7 @@ export default function LyingToYourUrologistPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         Nobody walks into the exam room planning to lie. What happens is
         smaller and more human than that. The intake form asks for
         &quot;current medications&quot; and you write down the blood pressure
@@ -73,21 +74,21 @@ export default function LyingToYourUrologistPage() {
         research says they leave it out, and what each omission actually costs
         the workup. It ends with the part that matters, which is what to say
         instead.
-      </p>
+      </Prose>
 
       <Section title="What gets left out">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Anyone who has spent years on the forums knows the list, because we
           have all written a version of it in a thread and then said something
           very different in a clinic. Roughly in order of how often it is
           omitted:
-        </p>
+        </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               The real drug list
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               The generic sildenafil from a telehealth site that wasn&apos;t this
               doctor. The tadalafil that arrives in a plain envelope. The
               compounded troche. The bremelanotide vial. The peptide that a guy
@@ -96,13 +97,13 @@ export default function LyingToYourUrologistPage() {
               out, on FDA testing, to contain an unlabeled PDE5 inhibitor.
               &quot;Current medications&quot; on the form gets the pharmacy list.
               The rest stays home.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Anabolic steroids, past or present
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               This is the best-measured omission in the whole field. Pope and
               colleagues interviewed weight-lifters in 2004 and found that{" "}
               <strong>56% of steroid users had never told any physician</strong>,
@@ -112,13 +113,13 @@ export default function LyingToYourUrologistPage() {
               number: <strong>56.1% had not disclosed</strong>, and of those who
               had, more than half felt discriminated against for it. The
               non-disclosure rate did not move in a generation.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Recreational drugs, poppers, and the actual drinking
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Cocaine, MDMA, cannabis, and above all alkyl nitrites
               (&quot;poppers&quot;), which a lot of men do not think of as a drug
               at all and so never mention. Alcohol gets the standard social
@@ -126,13 +127,13 @@ export default function LyingToYourUrologistPage() {
               pharmacological information, and one item on this list is
               dangerous in combination with the drug the doctor is about to
               prescribe.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               How often it actually fails, and when
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               &quot;Sometimes&quot; covers everything from one bad night to
               never-firm-in-two-years. Whether morning erections still happen,
               whether it works solo and fails with a partner, whether it works
@@ -140,25 +141,25 @@ export default function LyingToYourUrologistPage() {
               around porn and masturbation: these are the questions that sort
               vascular from nerve from psychological causes, and they are the
               ones men most often answer vaguely.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               The partner situation
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Who the sex is with, whether the relationship is in trouble,
               whether there is a new partner or more than one, whether the
               problem is with men, women, or both. Doctors ask about this
               because context is diagnostic, and it is the question most likely
               to get a tidy, fictional answer.
-            </p>
+            </Prose>
           </div>
         </div>
       </Section>
 
       <Section title="Why: the research on withholding">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The reflex is to call this shame and move on, and shame is in there.
           But the literature is more specific and more forgiving than that,
           because it turns out almost everyone does it. In the largest study of
@@ -171,8 +172,8 @@ export default function LyingToYourUrologistPage() {
           behavior is (76% and 61%), and embarrassment (61% and 50%). Read those
           three again. Two of them are not about shame at all. They are about
           not wanting to be told to stop.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           That maps precisely onto the gray-market piece. Eisenberg&apos;s
           national survey of adults who used both conventional and
           complementary therapies found that <strong>63% to 72% did not
@@ -186,8 +187,8 @@ export default function LyingToYourUrologistPage() {
           vial fails to make it onto the intake form: not hidden so much as
           filed under irrelevant, with a side of &quot;he won&apos;t know what
           it is anyway.&quot;
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The steroid data adds the third motive, and it is the one the forums
           understand best: distrust of competence. In the Pope study, users
           rated physicians highly on general health, smoking, alcohol, and
@@ -198,15 +199,15 @@ export default function LyingToYourUrologistPage() {
           like volunteering for a lecture from someone less informed. Whether
           or not that belief is fair (and in a good sexual-medicine clinic it
           usually isn&apos;t), it drives the silence.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Then there is the chart. Anything you say becomes part of a record
           that insurers, future doctors, and in some jobs an employer can see,
           and men on testosterone or steroids know that a documented history
           can complicate a later prescription, a life-insurance exam, or a
           fertility workup. That fear is not irrational. It is also mostly
           misdirected, and we will come back to it.
-        </p>
+        </Prose>
         <p className="sos-note">
           And finally the seven-minute visit. Under-reporting is not only a
           patient behavior; it is a system behavior. In the Baldwin study of
@@ -225,7 +226,7 @@ export default function LyingToYourUrologistPage() {
       </Section>
 
       <Section title="What each omission costs the workup">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Here is the part that should change your mind, because it changed
           ours. The AUA guideline&apos;s first statement on erectile dysfunction
           is that every man presenting with it should get{" "}
@@ -236,13 +237,13 @@ export default function LyingToYourUrologistPage() {
           five minutes, which means every omission is not a private matter.
           It is a wrong input to a machine that is now going to produce a
           confident wrong output.
-        </p>
+        </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Omit the PDE5 use, mis-steer the Doppler
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               A{" "}
               <Link href="/learn/penile-doppler-ultrasound">penile Doppler ultrasound</Link>{" "}
               works by injecting a vasoactive drug and measuring the blood-flow
@@ -258,13 +259,13 @@ export default function LyingToYourUrologistPage() {
               runs through the whole{" "}
               <Link href="/learn/ed-workup">workup sequence</Link>: the history
               decides which tests are ordered at all.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Omit the poppers, hide the one interaction that can put you on the floor
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               This is the omission with the shortest fuse. The FDA label for
               sildenafil, and the labels for every PDE5 inhibitor after it,
               contraindicate nitrates in any form because the combination can
@@ -277,13 +278,13 @@ export default function LyingToYourUrologistPage() {
               told. Same for a cardiac nitrate you forgot was a nitrate. Our{" "}
               <Link href="/learn/pde5-lineup">PDE5 lineup</Link>{" "}page covers
               the drug-side of this; the history-side is you.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Omit the steroids, hide a secondary hypogonadism
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Anabolic steroid use suppresses the brain&apos;s own signal to the
               testes, and after a cycle ends that signal can stay suppressed
               for months or longer. The result, reviewed by Rahnema and
@@ -299,13 +300,13 @@ export default function LyingToYourUrologistPage() {
               pattern, and manages recovery instead of masking it. Your{" "}
               <Link href="/learn/read-your-labs">labs</Link>{" "}only make sense
               with the history attached.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Omit the pattern, get the wrong &quot;psychogenic&quot; label
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Psychogenic erectile dysfunction is a real diagnosis and a
               treatable one, but it is also where vague histories go to die. A
               young man who says &quot;sometimes&quot; and has a normal exam and
@@ -320,13 +321,13 @@ export default function LyingToYourUrologistPage() {
               picture, and the clinician who hears it can skip an unneeded
               Doppler. Both mistakes come from the same missing sentence. The
               history is the only tool that sorts them cheaply.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Omit the supplement bag, mislead the prescription
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               The FDA has issued hundreds of public notifications for sexual
               enhancement supplements found to contain hidden sildenafil,
               tadalafil, or their analogues. If you are already taking one of
@@ -337,13 +338,13 @@ export default function LyingToYourUrologistPage() {
               <Link href="/learn/product-forms">product-forms</Link>{" "}page is
               about learning what is actually in the thing; this is about
               saying so out loud.
-            </p>
+            </Prose>
           </div>
         </div>
       </Section>
 
       <Section title="On the chart, and on fear">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The chart fear deserves a straight answer rather than reassurance.
           Yes, what you say gets documented. But the thing men are usually
           afraid of, a note that says &quot;patient reports prior anabolic
@@ -356,8 +357,8 @@ export default function LyingToYourUrologistPage() {
           confidentiality rules around your record are strong. The real
           exposure is the other direction: an inaccurate chart produces
           treatment for the wrong condition, and that follows you too.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           As for the lecture: the Levy data says the thing we most want to
           avoid is being told to stop. Here is a reframe that the veterans of
           these forums eventually arrive at. You are not asking permission.
@@ -369,42 +370,42 @@ export default function LyingToYourUrologistPage() {
           walks through how to tell a sexual-medicine practice from a
           general one; disclosure works far better in the former, and finding
           one is the smart move, not the last resort.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="What to actually say">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The trick that works is to stop treating the visit as a
           conversation and treat it as a handoff. Conversations invite
           vagueness. Handoffs invite lists. Write this down before you go,
           hand it over or read it out in the first minute, and let the doctor
           ask the follow-ups.
-        </p>
+        </Prose>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)", marginBottom: "16px" }}>
           <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
             The one-page history
           </h3>
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "10px" }}>
+          <Prose size="base" style={{ marginBottom: "10px" }}>
             <strong>1. Everything you take.</strong>{" "}Prescribed, telehealth,
             compounded, gray-market, supplement. Name, source, how long, how
             much, when you last took it. &quot;I get tadalafil from an online
             pharmacy and I took it two days ago&quot; is a complete sentence.
             &quot;I use a compounded troche with three drugs in it, here is the
             label&quot; is a better one.
-          </p>
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "10px" }}>
+          </Prose>
+          <Prose size="base" style={{ marginBottom: "10px" }}>
             <strong>2. Androgens, ever.</strong>{" "}&quot;I ran anabolic steroids
             for X years, last cycle ended in month/year, I did or did not do a
             recovery protocol, and I want children / don&apos;t.&quot; This one
             sentence changes which labs get ordered.
-          </p>
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "10px" }}>
+          </Prose>
+          <Prose size="base" style={{ marginBottom: "10px" }}>
             <strong>3. Recreational, honestly.</strong>{" "}Alcohol as a weekly
             number, not an adjective. Cannabis, stimulants, MDMA. And poppers
             by name, because the doctor is about to prescribe the one drug
             class they are contraindicated with.
-          </p>
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "10px" }}>
+          </Prose>
+          <Prose size="base" style={{ marginBottom: "10px" }}>
             <strong>4. The pattern, not the adjective.</strong>{" "}Onset (sudden
             or gradual), how many attempts out of ten fail, whether morning
             and nighttime erections still happen, solo versus partnered,
@@ -414,15 +415,15 @@ export default function LyingToYourUrologistPage() {
             <Link href="/tools/erectile-function-score">erectile function questionnaire</Link>;
             the guideline recommends validated questionnaires for exactly
             this reason.
-          </p>
-          <p className="sos-prose" style={{ fontSize: "16px" }}>
+          </Prose>
+          <Prose size="base">
             <strong>5. The context.</strong>{" "}Relationship status and
             stress, new partner, sexual orientation, anything that has changed
             in the last year. Two sentences. The doctor is not grading your
             life; he is looking for the timeline.
-          </p>
+          </Prose>
         </div>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           If the first thing you have to say is the hardest thing, say it
           first. &quot;Before we start, there are two things that aren&apos;t on
           the form&quot; is a sentence that has been said in a thousand exam
@@ -432,15 +433,15 @@ export default function LyingToYourUrologistPage() {
           <Link href="/directory">directory</Link>{" "}and the{" "}
           <Link href="/learn/telemedicine-visit">telemedicine route</Link>{" "}
           exist for a reason.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The forums taught a lot of us to keep careful logs and a wall
           between the log and the clinic. The log was the right instinct. The
           wall was the mistake. The whole point of an honest n=1 record is
           that it becomes the best history any clinician has ever been handed,
           and the man who hands it over gets a workup built on his actual
           life. That is not surrender to medicine. It is using it properly.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

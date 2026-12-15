@@ -10,6 +10,7 @@ import { Figure } from "@/components/Figure";
 import { VenousLeakMap } from "@/components/figures/VenousLeakMap";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Cavernosography: mapping a venous leak",
@@ -58,7 +59,7 @@ export default function CavernosographyPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         The{" "}
         <Link href="/learn/penile-doppler-ultrasound">penile Doppler ultrasound</Link>{" "}
         can tell you that blood isn&apos;t staying in (a venous leak) but it
@@ -68,23 +69,23 @@ export default function CavernosographyPage() {
         <strong>dynamic infusion cavernosometry</strong>. It&apos;s invasive, and
         it&apos;s reserved for a small number of men. Here&apos;s what it is, and
         the honest question of whether it&apos;s worth doing.
-      </p>
+      </Prose>
 
       <div className="sos-card" style={{ marginBottom: "40px" }}>
-        <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+        <Prose size="base" style={{ margin: 0 }}>
           <strong>This is a niche, later-stage test.</strong>{" "}It comes after a{" "}
           <Link href="/learn/ed-workup">workup</Link>{" "}and a{" "}
           <Link href="/learn/penile-doppler-ultrasound">Doppler</Link>, and almost
           only when someone is seriously weighing surgery for venous leak. Most
           men, even most men with confirmed leak, never need it.
-        </p>
+        </Prose>
       </div>
 
       <section style={{ marginTop: "8px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What it actually involves
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The penis is kept erect with a controlled saline infusion, then contrast
           dye is introduced and imaged with X-ray or fluoroscopy. On the images,
           dye escaping through the veins shows the leak directly, not inferred
@@ -94,7 +95,7 @@ export default function CavernosographyPage() {
           the infusion stops. Together they answer two questions, <em>is there a
           leak</em> and <em>where is it</em>, with a precision the Doppler
           can&apos;t reach.
-        </p>
+        </Prose>
         <Figure
           num={1}
           caption={
@@ -118,7 +119,7 @@ export default function CavernosographyPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why the dye, when the Doppler already hinted at it
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           It&apos;s the difference between imaging with contrast and without. The
           Doppler measures{" "}
           <Link href="/learn/penile-doppler-ultrasound">EDV, end-diastolic velocity</Link>,
@@ -126,14 +127,14 @@ export default function CavernosographyPage() {
           is likely. But a surgeon considering repair needs to know <em>where</em>{" "}
           the blood is escaping and how much. Cavernosography maps that. Without a
           map, there&apos;s nothing precise to operate on.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The honest part: does it change anything?
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           This is the question worth asking before you agree to an invasive test.
           Surgery to fix venous leak has a <strong>limited and frequently
           disappointing track record</strong>: results often fade over time, so
@@ -145,21 +146,21 @@ export default function CavernosographyPage() {
           device, or, when nothing else works, a penile implant, which sidesteps
           the leak question entirely. Cavernosography earns its place only when the
           answer would actually change the plan.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Cavernosography is a precise tool for a narrow job: showing a surgeon
           exactly where a venous leak is before an operation that&apos;s already on
           the table. If surgery isn&apos;t genuinely being considered, mapping the
           leak rarely changes what happens next. Ask the direct question:{" "}
           <em>will this test change my treatment?</em> And let the answer decide
           whether an invasive study is worth it.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

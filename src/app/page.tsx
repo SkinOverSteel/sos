@@ -12,6 +12,7 @@ import { SignalRail } from "@/components/SignalRail";
 import { articles } from "@/lib/articles";
 import { ROUTES } from "@/lib/routes";
 import { liveTools } from "@/lib/tools";
+import { Prose } from "@/components/Prose";
 
 // The site-wide WebSite + Organization graph is emitted once in the root
 // layout (see lib/jsonld.ts → siteJsonLd), so the homepage no longer repeats it.
@@ -53,15 +54,12 @@ export default function Home() {
                 The conversation your urologist{" "}
                 <em>doesn&apos;t have time for.</em>
               </h1>
-              <p
-                className="sos-prose"
-                style={{ maxWidth: "50ch", margin: "26px 0 0", fontSize: "18px" }}
-              >
+              <Prose style={{ maxWidth: "50ch", margin: "26px 0 0" }}>
                 Erectile function, testosterone, and the treatments for both,
                 explained plainly, with evidence labels and named sources.
                 Built to get you to a clinician better informed, never around
                 one.
-              </p>
+              </Prose>
               <div className="sos-home__cta">
                 <Link href="/learn" className="sos-btn sos-btn--primary">
                   Start where you are <span aria-hidden="true">→</span>

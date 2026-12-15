@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Death grip and delayed orgasm: what the evidence says",
@@ -56,20 +57,20 @@ export default function DeathGripPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "24px" }}>
+      <Prose style={{ marginBottom: "24px" }}>
         “Death grip” is internet shorthand for one pattern: climax comes easily
         alone, then takes much longer or never comes with a partner. Some men
         with delayed orgasm report relying on a specific grip, pace, or type of
         stimulation. That pattern is worth bringing up at a visit. The research
         can help frame the conversation, and a clinician can check for other
         contributors such as medications, anxiety, or changes after surgery.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What the research actually supports
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           No guideline recognizes &quot;death grip syndrome&quot; as a
           diagnosis, and nobody should pretend otherwise. But the underlying
           claim, that masturbation technique can shape orgasm, is in the
@@ -83,14 +84,14 @@ export default function DeathGripPage() {
           partnered sex tend to keep reinforcing exactly that technique. That
           pattern is one proposed explanation. The available research cannot
           establish what is causing an individual reader’s symptoms.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           What the evidence does <em>not</em>{" "}support, and the shame industry
           loves to blur: there is no credible science that masturbation itself
           causes harm, lowers testosterone, or shrinks anything. The problem
           isn&apos;t the act. It&apos;s the specificity, the grip, the pace,
           the angle, the context, rehearsed until nothing else registers.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -101,7 +102,7 @@ export default function DeathGripPage() {
           Sensory adaptation, not damage. That distinction changes everything
           about the fix.
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Orgasm is a reflex with a threshold: enough of the right stimulation
           crosses it, anything less doesn&apos;t. A tight, fast, dry grip
           delivers friction and pressure that a vagina, a mouth, or a
@@ -112,14 +113,14 @@ export default function DeathGripPage() {
           calibration runs in both directions, which is why this is a
           retraining problem with a genuinely good prognosis rather than a
           damage problem with a permanent bill.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Rule out the other causes first
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           Delayed ejaculation is a symptom with several addresses, and the
           fixable-by-habit version is only one of them. Before concluding
           it&apos;s technique: SSRIs and several other medications delay or
@@ -131,12 +132,12 @@ export default function DeathGripPage() {
           problem appeared suddenly alongside a new medication, that&apos;s{" "}
           <Link href="/learn/ed-workup">a workup</Link>, not a retraining
           project.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The tell-tale pattern for the habit version: fast and easy alone,
           slow or impossible partnered, and a gradual onset over years rather
           than weeks. If that&apos;s you, the rest of this page is.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -179,20 +180,20 @@ export default function DeathGripPage() {
             and where shame loses its grip.
           </li>
         </ul>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "16px" }}>
+        <Prose size="base" style={{ marginTop: "16px" }}>
           Timelines in the literature are measured in weeks to months, not
           sessions, and relapse to the old technique is the normal failure
           mode, not proof of being broken. The habit took years to build. It
           doesn&apos;t take years to bend back, but it doesn&apos;t take a
           weekend either.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           The rudest name in men&apos;s sexual health hides one of its most
           hopeful problems: a learned pattern, not a disease, in a man whose
           hardware demonstrably works. That&apos;s why the prognosis is good
@@ -203,7 +204,7 @@ export default function DeathGripPage() {
           worth having, because delayed ejaculation is one of the few sexual
           complaints where &quot;it&apos;s not in your head and it&apos;s not
           your partner&quot; is often literally true.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

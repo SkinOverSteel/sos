@@ -7,6 +7,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Overnight erection testing (NPT), explained",
@@ -65,7 +66,7 @@ export default function NptTestingPage() {
         <i className="dot" />
       </div>
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         Healthy men have several erections a night, in their sleep, without ever
         knowing it. That quiet fact is the basis of one of the oldest tests in the{" "}
         <Link href="/learn/ed-workup">ED workup</Link>:{" "}
@@ -74,22 +75,22 @@ export default function NptTestingPage() {
         largely intact, which points the search for a cause in a very different
         direction than if they don&apos;t. Here&apos;s what it measures, and the
         honest limits of what it can tell you.
-      </p>
+      </Prose>
 
       <div className="sos-card" style={{ marginBottom: "40px" }}>
-        <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+        <Prose size="base" style={{ margin: 0 }}>
           <strong>The core question it answers:</strong>{" "}is the barrier physical or
           psychological? Erections during sleep bypass anxiety, performance
           pressure, and the situation entirely. So they isolate whether the body
           <em> can</em>{" "}do it, separate from whether it does when you&apos;re awake.
-        </p>
+        </Prose>
       </div>
 
       <section style={{ marginTop: "8px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why sleep erections matter
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The erections that happen during REM sleep run on the same machinery as
           any other: nerves signaling, arteries opening, blood held under
           pressure. But they happen with the conscious mind switched off. So if
@@ -100,17 +101,17 @@ export default function NptTestingPage() {
           which is where tests like the{" "}
           <Link href="/learn/penile-doppler-ultrasound">penile Doppler ultrasound</Link>{" "}
           come in.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The two versions
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "20px" }}>
+        <Prose size="base" style={{ marginBottom: "20px" }}>
           NPT testing runs from a formal lab-grade recording to a simple home
           screen. They answer the question at different resolutions.
-        </p>
+        </Prose>
 
         <div className="sos-steps">
           <div className="sos-steps__rail" aria-hidden="true" />
@@ -119,14 +120,14 @@ export default function NptTestingPage() {
             <div className="sos-step__num">1</div>
             <div>
               <p className="sos-step__title">RigiScan: the detailed record</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 A device worn on the penis overnight, sometimes across two or three
                 nights, occasionally in a sleep lab. It continuously logs the{" "}
                 <strong>number</strong>{" "}of erections, their <strong>rigidity</strong>{" "}
                 at base and tip, and how <strong>long</strong>{" "}each lasts. This is
                 the version that produces a real, gradable answer, not just whether
                 erections happened, but whether they were rigid enough to count.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -134,14 +135,14 @@ export default function NptTestingPage() {
             <div className="sos-step__num">2</div>
             <div>
               <p className="sos-step__title">Snap-gauge / stamp test: the screen</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 A far simpler band worn around the shaft (a plastic snap-gauge, or
                 historically a ring of postage stamps) designed to break if an
                 erection expands the shaft overnight. It&apos;s cheap and doable at
                 home, but it&apos;s a blunt instrument: it tells you{" "}
                 <em>something happened</em>, not how rigid it was or how long it
                 lasted. Useful as a rough screen, not a verdict.
-              </p>
+              </Prose>
             </div>
           </div>
         </div>
@@ -151,7 +152,7 @@ export default function NptTestingPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why the answer is rarely black-and-white
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The physical-versus-psychological split is a useful lens, not a clean
           line. Most ED is a <strong>mix</strong>, a small vascular change that
           seeds doubt, then anxiety that magnifies it. Sleep quality, depression,
@@ -160,14 +161,14 @@ export default function NptTestingPage() {
           strong pointer among several, weighed alongside your{" "}
           <Link href="/learn/ed-workup">history, exam, and labs</Link>, not as a
           standalone diagnosis.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Where it fits now
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           NPT is used far less than it once was. For most men, a careful history
           already answers the physical-versus-psychological question (a sudden
           change with morning erections intact tells much the same story), and
@@ -176,14 +177,14 @@ export default function NptTestingPage() {
           presentations, or medico-legal situations where an objective record
           matters. If it&apos;s offered to you, the fair question is the same one
           that applies to any test: <em>what will this change about the plan?</em>
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           NPT testing asks whether the body can still produce an erection when the
           mind is offline, a genuinely useful question, because a &ldquo;yes&rdquo;
           reframes the whole problem toward the psychological, and a &ldquo;no&rdquo;
@@ -191,7 +192,7 @@ export default function NptTestingPage() {
           narrower role today, but when the physical-versus-psychological question
           is the one that&apos;s stuck, it can still be the one that moves things
           forward.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

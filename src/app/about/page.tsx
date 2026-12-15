@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "About",
@@ -50,22 +51,22 @@ export default function AboutPage() {
 
       <MorseSOS style={{ margin: "30px 0 40px" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         <strong>Skin Over Steel</strong>{" "}is evidence-graded education and a
         transparent provider directory for men&apos;s sexual health, the
         conversation your urologist doesn&apos;t have time for. Most information
         in this space is a funnel built to sell you something. This is the
         opposite: the trust is the product.
-      </p>
+      </Prose>
 
       <Section title="The standard">
-        <p className="sos-prose">
+        <Prose>
           Each article carries a visible <strong>evidence grade</strong>{" "}
           (Established, Emerging, or Anecdote) so you always know how much weight
           it holds. Sources are named. And everything bridges{" "}
           <em>toward</em>{" "}medicine, never around it: the goal is to get you to a
           clinician better informed, not to route you past one.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="What we won't do">
@@ -83,59 +84,59 @@ export default function AboutPage() {
             <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
               The library →
             </h3>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Evidence-graded articles: why erectile function is a signal
               worth answering, how to read your labs, how the treatments work,
               what they should cost, and how to spot legitimate care.
-            </p>
+            </Prose>
           </Link>
           <Link href="/tools" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
             <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
               The tools →
             </h3>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               A validated erectile-function score, a bioavailable testosterone
               calculator, a treatment cost estimator, and a printable
               appointment sheet. They run in your browser. Some results are saved there for visit prep.
-            </p>
+            </Prose>
           </Link>
           <Link href="/near-me" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
             <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
               Near me →
             </h3>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               The nearest clinics, prescribers, and licensed compounding
               pharmacies for any US zip, built from public registries.
-            </p>
+            </Prose>
           </Link>
           <Link href="/log" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
             <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
               The Log →
             </h3>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               A private tracker for one prescribed protocol, from baseline to
               outcome, with a one-page summary for your clinician.
-            </p>
+            </Prose>
           </Link>
           <Link href="/directory" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
             <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
               The directory →
             </h3>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Licensed labs, telemedicine, and compounding pharmacies, ranked
               only on published trust criteria, never on who pays.
-            </p>
+            </Prose>
           </Link>
         </div>
       </Section>
 
       <Section title="The name">
-        <p className="sos-prose">
+        <Prose>
           &quot;Skin over steel&quot;: warm and human, layered over something
           engineered and hard. <strong>SOS</strong>{" "}is the distress signal,
           claimed on purpose: the signal, answered. You&apos;ll see its Morse
           pattern (··· ––– ···) throughout.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>

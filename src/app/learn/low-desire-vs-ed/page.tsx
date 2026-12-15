@@ -10,6 +10,7 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Callout } from "@/components/Callout";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Low desire vs. ED: wanting to, and being able to",
@@ -82,7 +83,7 @@ export default function LowDesirePage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Two different systems
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           Desire is a <em>drive</em> &mdash; the brain&apos;s interest in sex,
           shaped by mood, hormones, context, and the relationship. Erectile
           function is a <em>mechanism</em> &mdash; the vascular and nerve
@@ -90,8 +91,8 @@ export default function LowDesirePage() {
           linked (nothing kills interest like a run of failures, and nothing
           softens an erection like not wanting to be there), but they&apos;re
           not the same thing, and a workup that treats them as one misses.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           A useful way to separate them: think about the situations where the
           machinery usually shows itself &mdash; a firm morning erection, an
           erection with solo stimulation. If those still happen but partnered
@@ -101,14 +102,14 @@ export default function LowDesirePage() {
           <Link href="/learn/ed-workup">the ED workup</Link>. If the interest
           itself has quietly gone missing, that&apos;s low desire, and it leads
           somewhere different.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Where testosterone fits &mdash; and where it doesn&apos;t
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           Low testosterone is a genuine, established cause of low desire, which
           is exactly why the guidelines say to check a morning testosterone
           level when libido is low, especially if it comes with other signs of
@@ -119,9 +120,9 @@ export default function LowDesirePage() {
           that sexual desire doesn&apos;t directly track circulating testosterone
           in everyone. So a low libido is a reason to <strong>test</strong>, not
           a diagnosis on its own, and a normal level doesn&apos;t close the book.
-        </p>
+        </Prose>
         <Callout label="The reflex to resist">
-          <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+          <Prose size="base" style={{ margin: 0 }}>
             &ldquo;Low drive, so take testosterone&rdquo; is the gray-market
             pitch, and it gets the logic backwards. Testosterone helps desire
             when the cause is a real, confirmed deficiency; in men whose levels
@@ -131,7 +132,7 @@ export default function LowDesirePage() {
             and <Link href="/learn/trt-high-hematocrit">the hematocrit issue</Link>).
             That&apos;s why it belongs to a prescriber reading your labs, not a
             vial you start on a hunch.
-          </p>
+          </Prose>
         </Callout>
       </section>
 
@@ -139,11 +140,11 @@ export default function LowDesirePage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The rest of the list
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           Hormones are one lane; they&apos;re far from the only one. Low desire
           is driven at least as often by things that never show up on a
           testosterone panel:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={{ fontSize: "16px", paddingLeft: "22px", marginBottom: "18px", display: "grid", gap: "8px" }}>
           <li><strong>Mood and stress:</strong> depression and anxiety blunt desire directly, and chronic stress and poor sleep do the same.</li>
           <li><strong>Medications:</strong> SSRIs are a leading cause, and some blood-pressure drugs, opioids, and finasteride can lower libido too.</li>
@@ -151,20 +152,20 @@ export default function LowDesirePage() {
           <li><strong>Other endocrine issues:</strong> thyroid problems and high prolactin can both suppress desire, which is why the blood work looks past testosterone alone.</li>
           <li><strong>Alcohol and substances:</strong> common, reversible, and easy to under-report.</li>
         </ul>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Because the list is long and overlapping, the workup for low desire is
           a candid history plus targeted blood work, not a single test &mdash;
           and the history only works if it&apos;s honest, which is the whole
           point of{" "}
           <Link href="/learn/lying-to-your-urologist">not editing the story you tell your clinician</Link>.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Name the problem before you chase a fix. If the interest is there and
           the erection isn&apos;t, start with{" "}
           <Link href="/learn/ed-workup">the ED workup</Link>. If the interest
@@ -173,7 +174,7 @@ export default function LowDesirePage() {
           story that a single hormone is the answer. Both roads lead to the same
           place: a clinician who takes the history seriously and tests before
           treating.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Performance anxiety and psychogenic ED",
@@ -56,7 +57,7 @@ export default function PsychogenicEdPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "24px" }}>
+      <Prose style={{ marginBottom: "24px" }}>
         There&apos;s a version of this where every test comes back clean. Blood
         flow, fine. Labs, fine. You get erections in your sleep, and it still
         fails when it counts. That isn&apos;t a mystery and it isn&apos;t a
@@ -64,19 +65,19 @@ export default function PsychogenicEdPage() {
         it&apos;s built to do at exactly the wrong moment. Psychogenic erectile
         dysfunction is real, it&apos;s common, and it&apos;s one of the most
         treatable things on this site once it&apos;s named.
-      </p>
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      </Prose>
+      <Prose style={{ marginBottom: "40px" }}>
         This piece was shaped with a contributor who spent most of his life
         inside that loop, and years finding his way out. He&apos;s putting what
         he learned into a book. What follows is the part that&apos;s useful to
         you right now.
-      </p>
+      </Prose>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           It&apos;s in your head, and that makes it physical
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The unhelpful thing people say is &ldquo;it&apos;s all in your
           head,&rdquo; as if that means it isn&apos;t real. It&apos;s the
           opposite. An erection is a <strong>parasympathetic</strong>{" "}event: it
@@ -85,8 +86,8 @@ export default function PsychogenicEdPage() {
           fight or flight, which does the vascular opposite: constricts, diverts
           blood, shuts it down. Not weakness. Plumbing driven by wiring. The
           fear itself is the mechanism.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           There&apos;s a signature clinicians look for, and a lot of men
           recognize it the instant they read it: <em>rock solid one moment,
           gone the next, and only ever with a partner.</em>{" "}Fine alone, fails
@@ -94,14 +95,14 @@ export default function PsychogenicEdPage() {
           new. When it&apos;s <strong>situational</strong>{" "}like that, the
           hardware is almost never the problem. The switch is being thrown by
           the moment, not the machine.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The loop
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           One bad night doesn&apos;t stay one bad night. It becomes a{" "}
           <em>memory</em>, the memory becomes an <em>expectation</em>, and next
           time you&apos;re bracing for the failure before anything has happened.
@@ -110,8 +111,8 @@ export default function PsychogenicEdPage() {
           for the failure, which guarantees the sympathetic surge that causes
           it. Anxiety, failure, more anxiety. The loop doesn&apos;t need real
           hardware trouble to keep running. It runs on itself.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           For a lot of men it starts young, with everything to prove and no way
           to know the guy across from you is running the same script. Left
           alone, it can outlast the circumstances that started it by decades.
@@ -119,14 +120,14 @@ export default function PsychogenicEdPage() {
           before he decided to do something about it, and then tried, by his own
           account, nearly everything on the market before he found what actually
           moved the needle. That search is the book he&apos;s writing now.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why it usually isn&apos;t purely one thing
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The honest picture, especially past 40: it&apos;s rarely <em>all</em>{" "}
           mental or <em>all</em>{" "}physical. A psychogenic pattern that started
           young can still be running the show years later, even as real,
@@ -142,17 +143,17 @@ export default function PsychogenicEdPage() {
           <Link href="/learn/penile-doppler-ultrasound">penile Doppler ultrasound</Link>{" "}
           measures blood flow directly. Between them you learn how much is body,
           how much is mind, and where to aim.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What actually breaks the cycle
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The psychogenic piece responds to treatment, often well, and rarely to
           a pill alone. The levers that carry the evidence:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Sex therapy and CBT.</strong>{" "}A licensed sex therapist or
@@ -194,11 +195,11 @@ export default function PsychogenicEdPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The questions to ask, so they don&apos;t just hand you a pill
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           This is the contributor&apos;s central point, and it&apos;s a good one:
           if you don&apos;t ask, many clinicians will reach for the prescription
           pad and stop there. Walk in with these.
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             Does the situational pattern I&apos;m describing point to a{" "}
@@ -239,13 +240,13 @@ export default function PsychogenicEdPage() {
             borderLeft: "2px solid var(--sos-copper)",
           }}
         >
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+          <Prose size="base" style={{ marginBottom: "12px" }}>
             &ldquo;It was mental from the beginning: rock solid one minute, and
             done the moment it mattered. I spent my life letting it beat me up.
             A couple of years ago I decided to actually do something about it,
             and I tried everything. This information is vital, and most men are
             just too afraid to ask.&rdquo;
-          </p>
+          </Prose>
         </blockquote>
         <p className="sos-note" style={{ marginTop: "14px" }}>
           Shared by a contributor to Skin Over Steel, writing a book on what he
@@ -259,7 +260,7 @@ export default function PsychogenicEdPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           If the tests are clean and it still fails, you are not broken and you
           are not alone: you&apos;re caught in a loop that has a name, a
           mechanism, and a way out. The move isn&apos;t to white-knuckle it or
@@ -268,7 +269,7 @@ export default function PsychogenicEdPage() {
           both halves at once. A clinician (or a{" "}
           <Link href="/learn/telemedicine-visit">telemedicine visit that actually evaluates you</Link>){" "}
           can start that today.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">
