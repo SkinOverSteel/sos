@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LogTool } from "@/components/LogToolLazy";
 import { SITE } from "@/lib/site";
 import { SignalRail } from "@/components/SignalRail";
+import { ToolShell } from "@/components/ToolShell";
 import { vaultEnabled } from "@/lib/vault/flags";
 
 const URL = `${SITE.url}/log`;
@@ -46,7 +47,7 @@ const jsonLd = {
 
 export default function LogPage() {
   return (
-    <div className="sos-container sos-log-page">
+    <ToolShell slug="log" chrome={false} className="sos-log-page">
       <JsonLd data={jsonLd} />
 
       <HubLead step="track" title={<>One protocol, <em>start to finish</em></>}>
@@ -82,6 +83,6 @@ export default function LogPage() {
         </p>
       </section>
       <SignalRail className="sos-rail--close" />
-    </div>
+    </ToolShell>
   );
 }
