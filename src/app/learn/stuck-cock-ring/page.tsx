@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Constriction rings are supposed to come off after 30 minutes. When one won't, the clock is the same one as priapism: ischemia, escalating injury grades, and a shame-driven delay that decides the outcome. What the injury ladder looks like, the warning signs, and what the ER actually does.",
   alternates: { canonical: "/learn/stuck-cock-ring" },
+  openGraph: {
+    title: "The ER visit nobody talks about: the stuck cock ring",
+    description:
+      "Constriction rings are supposed to come off after 30 minutes. When one won't, the clock is the same one as priapism: ischemia, escalating injury grades, and a shame-driven delay that decides the outcome. What the injury ladder looks like, the warning signs, and what the ER actually does.",
+    url: `${SITE.url}/learn/stuck-cock-ring`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The ER visit nobody talks about: the stuck cock ring",
+    description:
+      "Constriction rings are supposed to come off after 30 minutes. When one won't, the clock is the same one as priapism: ischemia, escalating injury grades, and a shame-driven delay that decides the outcome. What the injury ladder looks like, the warning signs, and what the ER actually does.",
+  },
 };
 
 const jsonLd = {

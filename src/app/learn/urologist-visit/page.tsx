@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "What to expect at the urologist for an ED workup or penile Doppler ultrasound: how to prepare, what to tell them before any test, the numbers to ask for, what it costs, and how to push back when the visit becomes a prescription conveyor belt.",
   alternates: { canonical: "/learn/urologist-visit" },
+  openGraph: {
+    title: "The urologist visit, on your terms",
+    description:
+      "What to expect at the urologist for an ED workup or penile Doppler ultrasound: how to prepare, what to tell them before any test, the numbers to ask for, what it costs, and how to push back when the visit becomes a prescription conveyor belt.",
+    url: `${SITE.url}/learn/urologist-visit`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The urologist visit, on your terms",
+    description:
+      "What to expect at the urologist for an ED workup or penile Doppler ultrasound: how to prepare, what to tell them before any test, the numbers to ask for, what it costs, and how to push back when the visit becomes a prescription conveyor belt.",
+  },
 };
 
 const jsonLd = {

@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "Hard flaccid syndrome is poorly defined and barely studied. The symptom pattern men report, the leading pelvic-floor and vascular theories, the thin published evidence, when it's a reason to be seen, and why there is no validated self-treatment protocol.",
   alternates: { canonical: "/learn/hard-flaccid" },
+  openGraph: {
+    title: "Hard flaccid syndrome: what's known, what isn't",
+    description:
+      "Hard flaccid syndrome is poorly defined and barely studied. The symptom pattern men report, the leading pelvic-floor and vascular theories, the thin published evidence, when it's a reason to be seen, and why there is no validated self-treatment protocol.",
+    url: `${SITE.url}/learn/hard-flaccid`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hard flaccid syndrome: what's known, what isn't",
+    description:
+      "Hard flaccid syndrome is poorly defined and barely studied. The symptom pattern men report, the leading pelvic-floor and vascular theories, the thin published evidence, when it's a reason to be seen, and why there is no validated self-treatment protocol.",
+  },
 };
 
 const jsonLd = {

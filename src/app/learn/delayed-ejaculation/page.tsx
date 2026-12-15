@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "Delayed ejaculation and anejaculation, the under-served mirror of premature ejaculation: the recognized definition, the common causes (the medication list first), what a workup looks for, and why no treatment is FDA-approved.",
   alternates: { canonical: "/learn/delayed-ejaculation" },
+  openGraph: {
+    title: "Delayed ejaculation: when the finish line keeps moving",
+    description:
+      "Delayed ejaculation and anejaculation, the under-served mirror of premature ejaculation: the recognized definition, the common causes (the medication list first), what a workup looks for, and why no treatment is FDA-approved.",
+    url: `${SITE.url}/learn/delayed-ejaculation`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Delayed ejaculation: when the finish line keeps moving",
+    description:
+      "Delayed ejaculation and anejaculation, the under-served mirror of premature ejaculation: the recognized definition, the common causes (the medication list first), what a workup looks for, and why no treatment is FDA-approved.",
+  },
 };
 
 const jsonLd = {

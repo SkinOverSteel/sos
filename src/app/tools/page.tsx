@@ -1,4 +1,5 @@
 import { ToolIcon } from "@/components/ToolIcon";
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
@@ -12,6 +13,20 @@ export const metadata: Metadata = {
   description:
     "Free, private men's-health instruments: the SHIM (IIEF-5) erectile-function score, a bioavailable testosterone calculator, a treatment cost estimator, and a printable appointment sheet. They run in your browser. Some results are saved there for visit prep.",
   alternates: { canonical: "/tools" },
+  openGraph: {
+    title: "Tools",
+    description:
+      "Free, private men's-health instruments: the SHIM (IIEF-5) erectile-function score, a bioavailable testosterone calculator, a treatment cost estimator, and a printable appointment sheet. They run in your browser. Some results are saved there for visit prep.",
+    url: `${SITE.url}/tools`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tools",
+    description:
+      "Free, private men's-health instruments: the SHIM (IIEF-5) erectile-function score, a bioavailable testosterone calculator, a treatment cost estimator, and a printable appointment sheet. They run in your browser. Some results are saved there for visit prep.",
+  },
 };
 
 export default function ToolsHub() {

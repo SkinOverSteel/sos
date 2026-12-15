@@ -40,10 +40,25 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!r) return {};
   const name = r.metro ? r.metro.name : r.state!.name;
   const total = r.metro ? r.metro.total : r.state!.total;
+  const title = `${name} metabolic infrastructure map`;
+  const description = `${name} on a hex grid: ${total} testosterone clinics, GLP-1 prescribers, compounding pharmacies, and gyms from public registries, scored 0–100 per hex. Businesses only.`;
+  const canonical = `/map/${region}`;
   return {
-    title: `${name} metabolic infrastructure map`,
-    description: `${name} on a hex grid: ${total} testosterone clinics, GLP-1 prescribers, compounding pharmacies, and gyms from public registries, scored 0–100 per hex. Businesses only.`,
-    alternates: { canonical: `/map/${region}` },
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE.url}${canonical}`,
+      siteName: SITE.name,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 

@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "Trapped blood turns acidotic within hours, smooth muscle starts dying by around hour twelve, and by hour thirty-six the odds of recovering an erection are grim. The ischemic priapism damage timeline from the AUA/SMSNA guideline, hour by hour, and what each hour means for the fix.",
   alternates: { canonical: "/learn/priapism-clock" },
+  openGraph: {
+    title: "The priapism clock: what a prolonged erection does, hour by hour",
+    description:
+      "Trapped blood turns acidotic within hours, smooth muscle starts dying by around hour twelve, and by hour thirty-six the odds of recovering an erection are grim. The ischemic priapism damage timeline from the AUA/SMSNA guideline, hour by hour, and what each hour means for the fix.",
+    url: `${SITE.url}/learn/priapism-clock`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The priapism clock: what a prolonged erection does, hour by hour",
+    description:
+      "Trapped blood turns acidotic within hours, smooth muscle starts dying by around hour twelve, and by hour thirty-six the odds of recovering an erection are grim. The ischemic priapism damage timeline from the AUA/SMSNA guideline, hour by hour, and what each hour means for the fix.",
+  },
 };
 
 const jsonLd = {

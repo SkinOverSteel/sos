@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "When ED pills fail or can't be used, penile injection therapy (trimix) is the most effective second line. What it is, how the dose is actually set (with real numbers), where it stays legitimate, and the four-hour priapism rule that isn't optional.",
   alternates: { canonical: "/learn/penile-injections" },
+  openGraph: {
+    title: "Penile injections, when pills aren't enough",
+    description:
+      "When ED pills fail or can't be used, penile injection therapy (trimix) is the most effective second line. What it is, how the dose is actually set (with real numbers), where it stays legitimate, and the four-hour priapism rule that isn't optional.",
+    url: `${SITE.url}/learn/penile-injections`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Penile injections, when pills aren't enough",
+    description:
+      "When ED pills fail or can't be used, penile injection therapy (trimix) is the most effective second line. What it is, how the dose is actually set (with real numbers), where it stays legitimate, and the four-hour priapism rule that isn't optional.",
+  },
 };
 
 const jsonLd = {

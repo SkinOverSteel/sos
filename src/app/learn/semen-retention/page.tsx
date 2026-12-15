@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "The study behind the famous 7-day testosterone spike was retracted in 2021, the spike was never replicated, and even at face value it describes a blip, not a superpower. What the semen-retention evidence actually says, including the prostate-cancer finding that points the other way.",
   alternates: { canonical: "/learn/semen-retention" },
+  openGraph: {
+    title: "Semen retention: where the 7-day testosterone claim came from",
+    description:
+      "The study behind the famous 7-day testosterone spike was retracted in 2021, the spike was never replicated, and even at face value it describes a blip, not a superpower. What the semen-retention evidence actually says, including the prostate-cancer finding that points the other way.",
+    url: `${SITE.url}/learn/semen-retention`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Semen retention: where the 7-day testosterone claim came from",
+    description:
+      "The study behind the famous 7-day testosterone spike was retracted in 2021, the spike was never replicated, and even at face value it describes a blip, not a superpower. What the semen-retention evidence actually says, including the prostate-cancer finding that points the other way.",
+  },
 };
 
 const jsonLd = {

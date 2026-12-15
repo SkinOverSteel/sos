@@ -26,6 +26,20 @@ export const metadata: Metadata = {
   description:
     "Erectile dysfunction is a symptom, not a diagnosis. How ED is actually evaluated (the history, physical exam, and lab tests that find the cause, plus the specialized tests some men need) and why the workup is the part that matters most.",
   alternates: { canonical: "/learn/ed-workup" },
+  openGraph: {
+    title: "The ED workup, start to finish",
+    description:
+      "Erectile dysfunction is a symptom, not a diagnosis. How ED is actually evaluated (the history, physical exam, and lab tests that find the cause, plus the specialized tests some men need) and why the workup is the part that matters most.",
+    url: `${SITE.url}/learn/ed-workup`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The ED workup, start to finish",
+    description:
+      "Erectile dysfunction is a symptom, not a diagnosis. How ED is actually evaluated (the history, physical exam, and lab tests that find the cause, plus the specialized tests some men need) and why the workup is the part that matters most.",
+  },
 };
 
 const jsonLd = {

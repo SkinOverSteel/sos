@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "A ranked countdown of the erectile dysfunction drugs and products that were withdrawn, rejected, banned, or prosecuted: Uprima, yohimbine, Vasomax, papaverine, Topiglan and Vitaros, the nasal apomorphine that never launched, Enzyte, ExtenZe, and the gas-station Rhino wave. What each was, why it sold, why it was pulled, and what the survivors got right.",
   alternates: { canonical: "/learn/withdrawn-erection-drugs" },
+  openGraph: {
+    title: "Every erection drug that got pulled, ranked by how bad the idea was",
+    description:
+      "A ranked countdown of the erectile dysfunction drugs and products that were withdrawn, rejected, banned, or prosecuted: Uprima, yohimbine, Vasomax, papaverine, Topiglan and Vitaros, the nasal apomorphine that never launched, Enzyte, ExtenZe, and the gas-station Rhino wave. What each was, why it sold, why it was pulled, and what the survivors got right.",
+    url: `${SITE.url}/learn/withdrawn-erection-drugs`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Every erection drug that got pulled, ranked by how bad the idea was",
+    description:
+      "A ranked countdown of the erectile dysfunction drugs and products that were withdrawn, rejected, banned, or prosecuted: Uprima, yohimbine, Vasomax, papaverine, Topiglan and Vitaros, the nasal apomorphine that never launched, Enzyte, ExtenZe, and the gas-station Rhino wave. What each was, why it sold, why it was pulled, and what the survivors got right.",
+  },
 };
 
 const jsonLd = {

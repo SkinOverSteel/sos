@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "The pharmacology of combining bremelanotide (PT-141) with PDE5 inhibitors: complementary central-desire and peripheral-erection mechanisms, early evidence in PDE5 non-responders, and the blood-pressure and off-label safety realities.",
   alternates: { canonical: "/learn/bremelanotide-pde5" },
+  openGraph: {
+    title: "Bremelanotide + PDE5: two different levers",
+    description:
+      "The pharmacology of combining bremelanotide (PT-141) with PDE5 inhibitors: complementary central-desire and peripheral-erection mechanisms, early evidence in PDE5 non-responders, and the blood-pressure and off-label safety realities.",
+    url: `${SITE.url}/learn/bremelanotide-pde5`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bremelanotide + PDE5: two different levers",
+    description:
+      "The pharmacology of combining bremelanotide (PT-141) with PDE5 inhibitors: complementary central-desire and peripheral-erection mechanisms, early evidence in PDE5 non-responders, and the blood-pressure and off-label safety realities.",
+  },
 };
 
 const jsonLd = {

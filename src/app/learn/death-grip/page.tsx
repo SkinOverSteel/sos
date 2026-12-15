@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Why climax can be easier alone than with a partner, what research says about masturbation habits, and what else a clinician may check.",
   alternates: { canonical: "/learn/death-grip" },
+  openGraph: {
+    title: "Death grip and delayed orgasm: what the evidence says",
+    description:
+      "Why climax can be easier alone than with a partner, what research says about masturbation habits, and what else a clinician may check.",
+    url: `${SITE.url}/learn/death-grip`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Death grip and delayed orgasm: what the evidence says",
+    description:
+      "Why climax can be easier alone than with a partner, what research says about masturbation habits, and what else a clinician may check.",
+  },
 };
 
 const jsonLd = {

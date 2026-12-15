@@ -18,6 +18,20 @@ export const metadata: Metadata = {
   description:
     "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
   alternates: { canonical: "/learn/read-your-labs" },
+  openGraph: {
+    title: "Read your labs",
+    description:
+      "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
+    url: `${SITE.url}/learn/read-your-labs`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Read your labs",
+    description:
+      "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
+  },
 };
 
 const jsonLd = {

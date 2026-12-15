@@ -17,6 +17,20 @@ export const metadata: Metadata = {
   description:
     "Erectile dysfunction is often the earliest visible sign of cardiovascular or metabolic disease, years before a heart attack or diabetes diagnosis. Why the body flags it here first, and why it's a reason to get a workup.",
   alternates: { canonical: "/learn/erectile-function-signal" },
+  openGraph: {
+    title: "Erectile function is a signal",
+    description:
+      "Erectile dysfunction is often the earliest visible sign of cardiovascular or metabolic disease, years before a heart attack or diabetes diagnosis. Why the body flags it here first, and why it's a reason to get a workup.",
+    url: `${SITE.url}/learn/erectile-function-signal`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Erectile function is a signal",
+    description:
+      "Erectile dysfunction is often the earliest visible sign of cardiovascular or metabolic disease, years before a heart attack or diabetes diagnosis. Why the body flags it here first, and why it's a reason to get a workup.",
+  },
 };
 
 const jsonLd = {

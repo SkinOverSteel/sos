@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Mesterolone (Proviron) for libido and erection quality, explained: the real Schering-era pharmacology, why it became forum folklore, what the old European and WHO trials actually showed, what DHT gel trials say about a DHT-axis androgen, the risks, and its Schedule III status in the US.",
   alternates: { canonical: "/learn/proviron-underground" },
+  openGraph: {
+    title: "The Proviron underground",
+    description:
+      "Mesterolone (Proviron) for libido and erection quality, explained: the real Schering-era pharmacology, why it became forum folklore, what the old European and WHO trials actually showed, what DHT gel trials say about a DHT-axis androgen, the risks, and its Schedule III status in the US.",
+    url: `${SITE.url}/learn/proviron-underground`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Proviron underground",
+    description:
+      "Mesterolone (Proviron) for libido and erection quality, explained: the real Schering-era pharmacology, why it became forum folklore, what the old European and WHO trials actually showed, what DHT gel trials say about a DHT-axis androgen, the risks, and its Schedule III status in the US.",
+  },
 };
 
 const jsonLd = {

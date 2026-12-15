@@ -13,6 +13,20 @@ export const metadata: Metadata = {
   description:
     "Nocturnal penile tumescence testing checks whether you get erections in your sleep: the classic way to separate a physical cause of ED from a psychological one. What RigiScan and snap-gauge tests measure, why the answer is rarely black-and-white, and where the test fits today.",
   alternates: { canonical: "/learn/nocturnal-tumescence-testing" },
+  openGraph: {
+    title: "Overnight erection testing (NPT), explained",
+    description:
+      "Nocturnal penile tumescence testing checks whether you get erections in your sleep: the classic way to separate a physical cause of ED from a psychological one. What RigiScan and snap-gauge tests measure, why the answer is rarely black-and-white, and where the test fits today.",
+    url: `${SITE.url}/learn/nocturnal-tumescence-testing`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Overnight erection testing (NPT), explained",
+    description:
+      "Nocturnal penile tumescence testing checks whether you get erections in your sleep: the classic way to separate a physical cause of ED from a psychological one. What RigiScan and snap-gauge tests measure, why the answer is rarely black-and-white, and where the test fits today.",
+  },
 };
 
 const jsonLd = {

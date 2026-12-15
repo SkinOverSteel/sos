@@ -11,6 +11,20 @@ export const metadata: Metadata = {
   description:
     "The editorial standard every Skin Over Steel article is held to: how we grade evidence, how we source, who reviews it, the lines we won't cross, and how we handle being wrong.",
   alternates: { canonical: "/methodology" },
+  openGraph: {
+    title: "How we review",
+    description:
+      "The editorial standard every Skin Over Steel article is held to: how we grade evidence, how we source, who reviews it, the lines we won't cross, and how we handle being wrong.",
+    url: `${SITE.url}/methodology`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How we review",
+    description:
+      "The editorial standard every Skin Over Steel article is held to: how we grade evidence, how we source, who reviews it, the lines we won't cross, and how we handle being wrong.",
+  },
 };
 
 const jsonLd = {

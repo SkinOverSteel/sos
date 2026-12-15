@@ -15,6 +15,20 @@ export const metadata: Metadata = {
   description:
     "How prostate surgery can affect erections, what rehabilitation studies measured, and which options to discuss with a urologist.",
   alternates: { canonical: "/learn/post-prostatectomy-rehabilitation" },
+  openGraph: {
+    title: "After prostatectomy: erectile recovery and treatment options",
+    description:
+      "How prostate surgery can affect erections, what rehabilitation studies measured, and which options to discuss with a urologist.",
+    url: `${SITE.url}/learn/post-prostatectomy-rehabilitation`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "After prostatectomy: erectile recovery and treatment options",
+    description:
+      "How prostate surgery can affect erections, what rehabilitation studies measured, and which options to discuss with a urologist.",
+  },
 };
 
 const jsonLd = {

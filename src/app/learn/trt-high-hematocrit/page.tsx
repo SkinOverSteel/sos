@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "TRT thickens the blood, and the advice that follows is a mess: the 54% guideline number, the blood-donation debate, the altitude myth, and what actually moves hematocrit.",
   alternates: { canonical: "/learn/trt-high-hematocrit" },
+  openGraph: {
+    title: "High hematocrit on TRT: the number that ends therapy, and the bad advice that follows",
+    description:
+      "TRT thickens the blood, and the advice that follows is a mess: the 54% guideline number, the blood-donation debate, the altitude myth, and what actually moves hematocrit.",
+    url: `${SITE.url}/learn/trt-high-hematocrit`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "High hematocrit on TRT: the number that ends therapy, and the bad advice that follows",
+    description:
+      "TRT thickens the blood, and the advice that follows is a mess: the 54% guideline number, the blood-donation debate, the altitude myth, and what actually moves hematocrit.",
+  },
 };
 
 const jsonLd = {

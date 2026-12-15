@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
   alternates: { canonical: "/learn/pde5-lineup" },
+  openGraph: {
+    title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
+    description:
+      "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
+    url: `${SITE.url}/learn/pde5-lineup`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
+    description:
+      "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
+  },
 };
 
 const jsonLd = {

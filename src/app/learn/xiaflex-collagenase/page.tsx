@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Xiaflex (collagenase clostridium histolyticum) is the only FDA-approved drug for Peyronie's disease. What the IMPRESS trials delivered (about 17 degrees, not a straight line), the eight-injection course and modeling, the 30 to 90 degree window, the corporal-rupture risk, and the weeks of no sex that come with it.",
   alternates: { canonical: "/learn/xiaflex-collagenase" },
+  openGraph: {
+    title: "Xiaflex: the enzyme that eats the plaque",
+    description:
+      "Xiaflex (collagenase clostridium histolyticum) is the only FDA-approved drug for Peyronie's disease. What the IMPRESS trials delivered (about 17 degrees, not a straight line), the eight-injection course and modeling, the 30 to 90 degree window, the corporal-rupture risk, and the weeks of no sex that come with it.",
+    url: `${SITE.url}/learn/xiaflex-collagenase`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Xiaflex: the enzyme that eats the plaque",
+    description:
+      "Xiaflex (collagenase clostridium histolyticum) is the only FDA-approved drug for Peyronie's disease. What the IMPRESS trials delivered (about 17 degrees, not a straight line), the eight-injection course and modeling, the 30 to 90 degree window, the corporal-rupture risk, and the weeks of no sex that come with it.",
+  },
 };
 
 const jsonLd = {

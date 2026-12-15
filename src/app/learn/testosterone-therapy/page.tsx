@@ -15,6 +15,20 @@ export const metadata: Metadata = {
   description:
     "What TRT is and isn't, the diagnosis and monitoring that keep it safe, how to make it affordable through legitimate coverage and cash levers, and the hard line between hormone replacement and anabolic enhancement.",
   alternates: { canonical: "/learn/testosterone-therapy" },
+  openGraph: {
+    title: "Testosterone therapy, done right",
+    description:
+      "What TRT is and isn't, the diagnosis and monitoring that keep it safe, how to make it affordable through legitimate coverage and cash levers, and the hard line between hormone replacement and anabolic enhancement.",
+    url: `${SITE.url}/learn/testosterone-therapy`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Testosterone therapy, done right",
+    description:
+      "What TRT is and isn't, the diagnosis and monitoring that keep it safe, how to make it affordable through legitimate coverage and cash levers, and the hard line between hormone replacement and anabolic enhancement.",
+  },
 };
 
 const jsonLd = {

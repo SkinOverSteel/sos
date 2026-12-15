@@ -21,10 +21,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = getLabCostGuide(slug);
   if (!guide) return {};
+  const canonical = `/guides/labs-and-cost/${guide.slug}`;
   return {
     title: guide.title,
     description: guide.description,
-    alternates: { canonical: `/guides/labs-and-cost/${guide.slug}` },
+    alternates: { canonical },
+    openGraph: {
+      title: guide.title,
+      description: guide.description,
+      url: `${SITE.url}${canonical}`,
+      siteName: SITE.name,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.title,
+      description: guide.description,
+    },
   };
 }
 

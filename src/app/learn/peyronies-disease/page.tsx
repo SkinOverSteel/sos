@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Peyronie's disease (curvature from a fibrous plaque) is more common than men think, and not cancer. The two phases, why treatment timing is everything, and the injection, traction, and surgical options once it stabilizes.",
   alternates: { canonical: "/learn/peyronies-disease" },
+  openGraph: {
+    title: "Peyronie's disease: when it curves",
+    description:
+      "Peyronie's disease (curvature from a fibrous plaque) is more common than men think, and not cancer. The two phases, why treatment timing is everything, and the injection, traction, and surgical options once it stabilizes.",
+    url: `${SITE.url}/learn/peyronies-disease`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Peyronie's disease: when it curves",
+    description:
+      "Peyronie's disease (curvature from a fibrous plaque) is more common than men think, and not cancer. The two phases, why treatment timing is everything, and the injection, traction, and surgical options once it stabilizes.",
+  },
 };
 
 const jsonLd = {

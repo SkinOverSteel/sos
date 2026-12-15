@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Sildenafil and tadalafil are cheap generics: the gap between $3 and $400 is markup. Transparent-pricing pharmacies like Cost Plus Drugs, the 90-day supply lever, and the higher-strength economics to discuss with your prescriber.",
   alternates: { canonical: "/learn/generic-pde5-value" },
+  openGraph: {
+    title: "Generic PDE5, filled for less",
+    description:
+      "Sildenafil and tadalafil are cheap generics: the gap between $3 and $400 is markup. Transparent-pricing pharmacies like Cost Plus Drugs, the 90-day supply lever, and the higher-strength economics to discuss with your prescriber.",
+    url: `${SITE.url}/learn/generic-pde5-value`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Generic PDE5, filled for less",
+    description:
+      "Sildenafil and tadalafil are cheap generics: the gap between $3 and $400 is markup. Transparent-pricing pharmacies like Cost Plus Drugs, the 90-day supply lever, and the higher-strength economics to discuss with your prescriber.",
+  },
 };
 
 const jsonLd = {

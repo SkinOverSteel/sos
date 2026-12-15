@@ -15,6 +15,20 @@ export const metadata: Metadata = {
   description:
     "Bioavailable testosterone calculator: estimate free and bioavailable T from total T, SHBG, and albumin using the Vermeulen equation. Private, in-browser, built to take to your clinician.",
   alternates: { canonical: "/tools/free-testosterone" },
+  openGraph: {
+    title: "Bioavailable testosterone calculator (Vermeulen)",
+    description:
+      "Bioavailable testosterone calculator: estimate free and bioavailable T from total T, SHBG, and albumin using the Vermeulen equation. Private, in-browser, built to take to your clinician.",
+    url: `${SITE.url}/tools/free-testosterone`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bioavailable testosterone calculator (Vermeulen)",
+    description:
+      "Bioavailable testosterone calculator: estimate free and bioavailable T from total T, SHBG, and albumin using the Vermeulen equation. Private, in-browser, built to take to your clinician.",
+  },
 };
 
 const jsonLd = {

@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "Corporal veno-occlusive dysfunction, in plain terms: why some men get hard and lose it in minutes, why ED pills often disappoint them, how a duplex Doppler and cavernosometry diagnose it, and the honest state of the surgical fixes.",
   alternates: { canonical: "/learn/venous-leak" },
+  openGraph: {
+    title: "Venous leak: when the problem is holding, not getting",
+    description:
+      "Corporal veno-occlusive dysfunction, in plain terms: why some men get hard and lose it in minutes, why ED pills often disappoint them, how a duplex Doppler and cavernosometry diagnose it, and the honest state of the surgical fixes.",
+    url: `${SITE.url}/learn/venous-leak`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Venous leak: when the problem is holding, not getting",
+    description:
+      "Corporal veno-occlusive dysfunction, in plain terms: why some men get hard and lose it in minutes, why ED pills often disappoint them, how a duplex Doppler and cavernosometry diagnose it, and the honest state of the surgical fixes.",
+  },
 };
 
 const jsonLd = {

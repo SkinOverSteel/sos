@@ -17,6 +17,20 @@ export const metadata: Metadata = {
   description:
     "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
   alternates: { canonical: "/learn/enhancement" },
+  openGraph: {
+    title: "Enhancement, honestly",
+    description:
+      "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
+    url: `${SITE.url}/learn/enhancement`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Enhancement, honestly",
+    description:
+      "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
+  },
 };
 
 const jsonLd = {

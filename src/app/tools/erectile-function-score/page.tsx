@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
   alternates: { canonical: "/tools/erectile-function-score" },
+  openGraph: {
+    title: "SHIM score (IIEF-5): erectile function self-check",
+    description:
+      "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
+    url: `${SITE.url}/tools/erectile-function-score`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SHIM score (IIEF-5): erectile function self-check",
+    description:
+      "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
+  },
 };
 
 const jsonLd = {

@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Does testosterone therapy make you infertile? Mostly not a real problem: TRT suppresses sperm while you're on it, but the effect is usually reversible and often preventable with hCG or enclomiphene. The honest, non-alarmist picture.",
   alternates: { canonical: "/learn/trt-fertility" },
+  openGraph: {
+    title: "TRT and fertility, without the panic",
+    description:
+      "Does testosterone therapy make you infertile? Mostly not a real problem: TRT suppresses sperm while you're on it, but the effect is usually reversible and often preventable with hCG or enclomiphene. The honest, non-alarmist picture.",
+    url: `${SITE.url}/learn/trt-fertility`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TRT and fertility, without the panic",
+    description:
+      "Does testosterone therapy make you infertile? Mostly not a real problem: TRT suppresses sperm while you're on it, but the effect is usually reversible and often preventable with hCG or enclomiphene. The honest, non-alarmist picture.",
+  },
 };
 
 const jsonLd = {
