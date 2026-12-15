@@ -106,6 +106,12 @@ export function hasReferralListings(): boolean {
   return providers.some((p) => passesGates(p) && providerLink(p).isReferral);
 }
 
+export const STRONG_THRESHOLD = 85;
+
+export function providerGrade(provider: Provider) {
+  return trustScore(provider) >= STRONG_THRESHOLD ? "A · Strong" : "B · Moderate";
+}
+
 export function trustScore(p: Provider): number {
   const total = TRUST_CRITERIA.reduce((s, c) => s + c.weight, 0);
   const got = TRUST_CRITERIA.reduce(
@@ -193,7 +199,7 @@ export const providers: Provider[] = [
     name: "Mark Cuban Cost Plus Drugs",
     category: "pharmacy",
     url: "https://www.costplusdrugs.com/",
-    blurb: "Licensed mail-order pharmacy with radical price transparency, strongest for cheap generic fills.",
+    blurb: "Licensed mail-order pharmacy with published prices, strongest for cheap generic fills.",
     jurisdictions: "US (most states)",
     licensed: true,
     legitimateChannel: true,

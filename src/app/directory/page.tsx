@@ -12,7 +12,8 @@ import {
   type ProviderCategory,
   providerLink,
   rankedByCategory,
-  trustScore,
+  STRONG_THRESHOLD,
+  providerGrade,
 } from "@/lib/providers";
 import { JsonLd } from "@/components/JsonLd";
 import { directoryHubJsonLd } from "@/lib/jsonld";
@@ -83,8 +84,14 @@ export default function DirectoryPage() {
           </li>
         </ul>
         <h2 className="sos-h2" style={{ margin: "22px 0 12px" }}>
-          Scored, and the only thing that sets the rank
+          How we rank providers
         </h2>
+        <p className="sos-note" style={{ marginBottom: "16px" }}>
+          A · Strong means a provider earns at least {STRONG_THRESHOLD}% of the
+          available points. B · Moderate falls below that mark. We rank by
+          percentage within each category and break ties alphabetically.
+          These grades describe provider criteria, not treatment outcomes.
+        </p>
         <ul className="sos-prose" style={listStyle}>
           {TRUST_CRITERIA.map((c) => (
             <li key={c.key}>
@@ -115,7 +122,7 @@ export default function DirectoryPage() {
             <p className="sos-note" style={{ marginBottom: "16px", maxWidth: "64ch" }}>
               {CATEGORY_INTROS[cat]}
             </p>
-            <ol className="sos-entries" aria-label={`${CATEGORY_LABELS[cat]}, ranked by trust score`}>
+            <ol className="sos-entries" aria-label={`${CATEGORY_LABELS[cat]}, ranked by weighted criteria`}>
               {list.map((p, i) => (
                 <ProviderCard key={p.slug} provider={p} rank={i + 1} />
               ))}
@@ -155,10 +162,9 @@ const listStyle: React.CSSProperties = {
 };
 
 function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number }) {
-  const score = trustScore(p);
   const link = providerLink(p);
   return (
-    <li className="sos-entry">
+    <li className="sos-entry" id={p.slug}>
       <span className="sos-entry__rank" aria-hidden="true">{String(rank).padStart(2, "0")}</span>
       <div
         style={{
@@ -171,8 +177,8 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         }}
       >
         <span className="sos-entry__name">{p.name}</span>
-        <span className="sos-entry__score" title="Trust score, from criteria only">
-          Trust {score}
+        <span className="sos-entry__score" title="Provider grade">
+          {providerGrade(p)}
         </span>
       </div>
 
