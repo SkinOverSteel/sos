@@ -74,6 +74,8 @@ export default function LogPage() {
           ), scored on the instrument&apos;s own 1&ndash;5 anchors so a clinician can
           read them without a key. Baseline and outcome take the full score
           from <Link href="/tools/erectile-function-score">the self-check</Link>.
+          Scores and sheets from the tools also collect in your{" "}
+          <Link href="/prep-packet">Clinician Prep Packet</Link>.
         </p>
         <p className="sos-note">
           A log is one person&apos;s experience and carries the Anecdote grade.
