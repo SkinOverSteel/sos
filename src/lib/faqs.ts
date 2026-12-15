@@ -84,7 +84,7 @@ export const faqs: Record<string, Faq[]> = {
     },
     {
       q: "Are my answers saved or sent anywhere?",
-      a: "No. The questionnaire runs entirely in your browser and your answers never leave your device. Nothing is stored or transmitted.",
+      a: "They never leave your device and are not sent anywhere. Showing your result saves the score, severity band, and date in this browser’s Clinician Prep Packet so you can bring them to a visit; you can clear that copy on the packet page. The individual answers are not kept once you leave the tool.",
     },
     {
       q: "I got a reassuring score but something still feels off. What now?",

@@ -55,6 +55,17 @@
   /* ---- reading measure ---- article body line length only.
      Tool / shared shells keep max-width: 760px (.sos-container, letterhead). */
   --sos-measure: 62ch;
+
+  /* ---- tool shell ---- extracted from duplicated tool-page chrome.
+     <ToolShell> owns breadcrumb / kicker / title / peer rail / exit. */
+  --sos-tool-crumb-gap: 8px;
+  --sos-tool-crumb-size: 12px;
+  --sos-tool-crumb-tracking: 0.06em;
+  --sos-tool-chrome-gap: 14px;   /* crumb + kicker margin-bottom */
+  --sos-tool-title-gap: 18px;    /* h1 margin-bottom */
+  --sos-tool-peers-gap: var(--sos-space-2);
+  --sos-tool-peers-margin-top: 44px;
+  --sos-tool-exit-margin-top: var(--sos-space-4);
   /* ---- field stack ---- extracted from LogTool <Field> + .sos-field/.sos-label.
      <Field> is the only API for label+control+hint; do not reintroduce the
      inline marginBottom/fontSize pair on form stacks. */

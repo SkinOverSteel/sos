@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LogTool } from "@/components/LogToolLazy";
 import { SITE } from "@/lib/site";
 import { SignalRail } from "@/components/SignalRail";
+import { ToolShell } from "@/components/ToolShell";
 import { vaultEnabled } from "@/lib/vault/flags";
 
 const URL = `${SITE.url}/log`;
@@ -46,7 +47,7 @@ const jsonLd = {
 
 export default function LogPage() {
   return (
-    <div className="sos-container sos-log-page">
+    <ToolShell slug="log" chrome={false} className="sos-log-page">
       <JsonLd data={jsonLd} />
 
       <HubLead step="track" title={<>One protocol, <em>start to finish</em></>}>
@@ -74,6 +75,8 @@ export default function LogPage() {
           ), scored on the instrument&apos;s own 1&ndash;5 anchors so a clinician can
           read them without a key. Baseline and outcome take the full score
           from <Link href="/tools/erectile-function-score">the self-check</Link>.
+          Scores and sheets from the tools also collect in your{" "}
+          <Link href="/prep-packet">Clinician Prep Packet</Link>.
         </p>
         <p className="sos-note">
           A log is one person&apos;s experience and carries the Anecdote grade.
@@ -82,6 +85,6 @@ export default function LogPage() {
         </p>
       </section>
       <SignalRail className="sos-rail--close" />
-    </div>
+    </ToolShell>
   );
 }

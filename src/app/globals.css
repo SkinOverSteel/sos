@@ -175,6 +175,37 @@ body::after {
   margin: 0 auto;
   padding: 40px 24px 96px;
 }
+
+/* ---- tool shell ---- <ToolShell> breadcrumb, kicker, peer rail, exit */
+.sos-tool-crumb { margin-bottom: var(--sos-tool-chrome-gap); }
+.sos-tool-crumb__list {
+  list-style: none;
+  display: flex;
+  gap: var(--sos-tool-crumb-gap);
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  font-family: var(--sos-mono);
+  font-size: var(--sos-tool-crumb-size);
+  letter-spacing: var(--sos-tool-crumb-tracking);
+  color: var(--sos-text-lo);
+}
+.sos-tool-crumb__link {
+  color: var(--sos-text-md);
+  text-decoration: none;
+}
+.sos-tool-crumb__here { color: var(--sos-text-lo); }
+.sos-tool-kicker { margin-bottom: var(--sos-tool-chrome-gap); }
+.sos-tool-title { margin-bottom: var(--sos-tool-title-gap); }
+.sos-tool-peers { margin-top: var(--sos-tool-peers-margin-top); }
+.sos-tool-peers__label { margin: 0 0 var(--sos-space-3); }
+.sos-tool-peers__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sos-tool-peers-gap);
+}
+.sos-tool-peers__list .sos-chip { text-decoration: none; }
+.sos-tool-exit { margin: var(--sos-tool-exit-margin-top) 0 0; }
 .sos-kicker {
   font-family: var(--sos-mono);
   font-size: 12px;

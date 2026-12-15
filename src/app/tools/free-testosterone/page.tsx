@@ -1,6 +1,6 @@
 import { BindingDiagram } from "@/components/graphics/BindingDiagram";
-import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
+import { ToolShell } from "@/components/ToolShell";
 import { LabsCallout } from "@/components/LabsCallout";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
@@ -59,49 +59,13 @@ const breadcrumbLd = {
 
 export default function FreeTestosteronePage() {
   return (
-    <div className="sos-container">
+    <ToolShell
+      slug="free-testosterone"
+      kind="Calculator"
+      title="Bioavailable testosterone calculator"
+    >
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbLd} />
-
-      <nav aria-label="Breadcrumb" style={{ marginBottom: "14px" }}>
-        <ol
-          style={{
-            listStyle: "none",
-            display: "flex",
-            gap: "8px",
-            flexWrap: "wrap",
-            margin: 0,
-            padding: 0,
-            fontFamily: "var(--sos-mono)",
-            fontSize: "12px",
-            letterSpacing: "0.06em",
-            color: "var(--sos-text-lo)",
-          }}
-        >
-          <li>
-            <Link href="/" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">›</li>
-          <li>
-            <Link href="/tools" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
-              Tools
-            </Link>
-          </li>
-          <li aria-hidden="true">›</li>
-          <li aria-current="page" style={{ color: "var(--sos-text-lo)" }}>
-            Bioavailable testosterone calculator
-          </li>
-        </ol>
-      </nav>
-
-      <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        <ToolIcon slug="free-testosterone" className="instrument-mark" />Tools · <b>Calculator</b>
-      </p>
-      <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Bioavailable testosterone calculator
-      </h1>
 
       <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
         Most of your testosterone is bound up and unavailable: tightly to SHBG,
@@ -145,6 +109,6 @@ export default function FreeTestosteronePage() {
       </div>
 
       <Faq slug="free-testosterone" />
-    </div>
+    </ToolShell>
   );
 }

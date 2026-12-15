@@ -1,5 +1,5 @@
-import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
+import { ToolShell } from "@/components/ToolShell";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { Faq } from "@/components/Faq";
@@ -61,49 +61,14 @@ const breadcrumbLd = {
 
 export default function TreatmentCostPage() {
   return (
-    <div className="sos-container">
+    <ToolShell
+      slug="treatment-cost"
+      kind="Calculator"
+      title="The treatment-cost estimator"
+      crumb="Treatment-cost estimator"
+    >
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbLd} />
-
-      <nav aria-label="Breadcrumb" style={{ marginBottom: "14px" }}>
-        <ol
-          style={{
-            listStyle: "none",
-            display: "flex",
-            gap: "8px",
-            flexWrap: "wrap",
-            margin: 0,
-            padding: 0,
-            fontFamily: "var(--sos-mono)",
-            fontSize: "12px",
-            letterSpacing: "0.06em",
-            color: "var(--sos-text-lo)",
-          }}
-        >
-          <li>
-            <Link href="/" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">›</li>
-          <li>
-            <Link href="/tools" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
-              Tools
-            </Link>
-          </li>
-          <li aria-hidden="true">›</li>
-          <li aria-current="page" style={{ color: "var(--sos-text-lo)" }}>
-            Treatment-cost estimator
-          </li>
-        </ol>
-      </nav>
-
-      <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        <ToolIcon slug="treatment-cost" className="instrument-mark" />Tools · <b>Calculator</b>
-      </p>
-      <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        The treatment-cost estimator
-      </h1>
 
       <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
         The molecule is the cheap part. What you pay for a year of ED medication or
@@ -148,6 +113,6 @@ export default function TreatmentCostPage() {
       </div>
 
       <Faq slug="treatment-cost" />
-    </div>
+    </ToolShell>
   );
 }
