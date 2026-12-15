@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
 import {
-  AFFILIATE_NETWORK_LABELS,
   CATEGORY_LABELS,
   CATEGORY_ORDER,
   TRUST_CRITERIA,
@@ -80,8 +79,7 @@ export default function DirectoryPage() {
         <ul className="sos-prose" style={listStyle}>
           <li>Licensed or accredited in every jurisdiction it serves</li>
           <li>
-            A legitimate channel: prescription-based care (telemedicine,
-            pharmacy) or an accredited lab
+            Prescription-based care through a licensed clinician or pharmacy
           </li>
         </ul>
         <h2 className="sos-h2" style={{ margin: "22px 0 12px" }}>
@@ -99,12 +97,18 @@ export default function DirectoryPage() {
         </ul>
       </div>
 
+      <Prose style={{ marginBottom: "32px" }}>
+        Blood panels are compared on <a href="https://hormonepanel.com">hormonepanel.com</a> — markers, collection
+        method, and listed price including fees, with every listing linking
+        to the seller&apos;s own page.
+      </Prose>
+
       {CATEGORY_ORDER.map((cat) => {
         const list = rankedByCategory(cat);
         if (list.length === 0) return null;
         return (
           <section key={cat} id={cat} style={{ marginBottom: "40px", scrollMarginTop: "24px" }}>
-            <EditorialFrame frame={cat === "lab" ? "hands" : cat === "pharmacy" ? "linen" : "neck"} />
+            <EditorialFrame frame={cat === "pharmacy" ? "linen" : "neck"} />
             <h2 className="sos-h2" style={{ marginBottom: "8px" }}>
               {CATEGORY_LABELS[cat]}
             </h2>
@@ -127,17 +131,6 @@ export default function DirectoryPage() {
 
 /** One line under each category heading: what the category is for. */
 const CATEGORY_INTROS: Record<ProviderCategory, React.ReactNode> = {
-  lab: (
-    <>
-      Androgen and metabolic panels you order online and have drawn at an
-      accredited lab. Useful for a baseline before an appointment and for
-      monitoring between them; the results still belong in front of a
-      clinician. <Link href="/learn/read-your-labs">Read your labs</Link>{" "}
-      explains each marker, and{" "}
-      <Link href="/labs" data-track="labs_entry" data-track-from="directory">the lab checklists</Link> list what belongs on a
-      panel.
-    </>
-  ),
   telemedicine: (
     <>
       Prescription-based care from licensed clinicians, by video. Coverage
@@ -252,16 +245,6 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         </Link>
       </div>
 
-      {link.isReferral && (
-        <p className="sos-disclose" style={{ marginTop: "10px" }}>
-          Referral link
-          {p.affiliateNetwork
-            ? ` (${AFFILIATE_NETWORK_LABELS[p.affiliateNetwork]})`
-            : ""}
-          : we may earn a fee if you use it, at no extra cost to you. It did not
-          affect this listing&apos;s score or position.
-        </p>
-      )}
 
       {!DIRECTORY_LIVE && p.sourceNote && (
         <p

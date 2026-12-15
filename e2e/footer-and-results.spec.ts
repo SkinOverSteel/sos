@@ -9,7 +9,7 @@ test("footer keeps support, privacy, referral disclosure and one closing signatu
   await expect(footer.getByRole("link", { name: "Get support now" })).toHaveAttribute("href", "/support");
   await expect(footer.getByRole("link", { name: "Learn" })).toHaveAttribute("href", "/learn");
   await expect(footer.locator(".sos-foot__copy")).toHaveText(
-    `© ${new Date().getUTCFullYear()} Skin Over Steel. Education only. Not medical advice. We sell nothing. Provider referral fees are disclosed at the link and never influence evidence grades or rankings.`,
+    `© ${new Date().getUTCFullYear()} Skin Over Steel. Education only. Not medical advice. Fees never move a grade or a rank — how this works`,
   );
   await expect(footer.getByText("The signal, answered.")).toHaveCount(1);
   expect(await footer.evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(320);

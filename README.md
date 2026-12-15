@@ -52,7 +52,6 @@ and newsletter features degrade gracefully when their variables are unset.
 | `npm run test:unit`          | Vitest only: The Log's repositories, Save to Vault, member isolation                              |
 | `npm run test:e2e`           | Playwright browser tests against the production build (`e2e/`)                                    |
 | `npm run citations:build`    | Regenerate `src/lib/sources.ts` from each `/learn` article's Sources section (`build-citations.mjs`) |
-| `npm run prices:check`       | Verify published lab prices still appear on the source product pages (`check-lab-prices.mjs`)     |
 | `npm run gsc`                | Google Search Console report (`gsc-report.mjs`)                                                   |
 | `npm run gsc:index`          | Request Google indexing for new/updated sitemap URLs (`gsc-request-indexing.mjs`)                 |
 | `npm run data:upload`        | Push the Near Me data shards to Vercel Blob (`upload-nearme-data.mjs`)                            |
@@ -200,27 +199,9 @@ Do it all in Stripe **test mode** first, on a Preview deployment.
 | `CLAUDE.md` | Project context for Claude Code                         |
 | `AGENTS.md` | Agent instructions, incl. Next.js 16 conventions        |
 
-## Affiliate link mechanism
+## Funding and lab comparisons
 
-Consumer-facing disclosure lives on the site itself (see `src/lib/providers.ts`
-and the directory components). This section documents the invariants for anyone
-editing that code. **Editorial ranking and referral monetization are decoupled
-by design:**
-
-- A listing renders as a paid referral **only** when its tracking URL is
-  present in `src/lib/providers.ts`. The same check drives both the FTC
-  disclosure and `rel="sponsored nofollow"`, so a tracking link can never
-  ship without its disclosure. Without a URL, the listing links direct and
-  shows as editorial.
-- Issued links live in `src/lib/providers.ts` so they are reviewable in the
-  diff. `providerLink()` reads whatever string `affiliateUrl` holds, so a
-  `NEXT_PUBLIC_*` environment variable set in Vercel works for links that
-  shouldn't be committed.
-- Tracking links are used exactly as issued. Their query params carry the
-  attribution — never rewrite them, never route them through an internal
-  redirect.
-- **Ranking never reads affiliate status.** See `trustScore` in
-  `src/lib/providers.ts`.
+The [funding disclosure](https://skinoversteel.com/disclosure) covers referral fees. Hormone Panel handles lab comparisons and seller links. Keep directory entries editorial and link directly to the listed providers.
 
 ## Near Me data (Vercel Blob)
 

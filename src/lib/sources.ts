@@ -992,8 +992,8 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Defy Medical (trimix cost)"
     },
     {
-      "url": "https://www.questhealth.com/product/mens-hormone-test-panel-basic/13073M.html",
-      "title": "Quest Diagnostics (men's hormone panels)"
+      "url": "https://hormonepanel.com/compare",
+      "title": "Hormone Panel (blood panels)"
     },
     {
       "url": "https://vidavitalmedical.com/mens-health-clinic-costs/",

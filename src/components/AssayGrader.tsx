@@ -260,12 +260,12 @@ export function AssayGrader() {
               Calculate free T →
             </Link>
             <Link
-              href="/directory#lab"
+              href="https://hormonepanel.com/compare"
               className="sos-btn sos-btn--ghost"
               data-track="assay_grader_out"
-              data-track-target="directory"
+              data-track-target="hormonepanel"
             >
-              Find a lab
+              Compare blood panels
             </Link>
             <Link
               href="/learn/read-your-labs"

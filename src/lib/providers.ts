@@ -11,16 +11,14 @@
 
 export const DIRECTORY_LIVE = true;
 
-export type ProviderCategory = "lab" | "pharmacy" | "telemedicine";
+export type ProviderCategory = "pharmacy" | "telemedicine";
 
 export const CATEGORY_LABELS: Record<ProviderCategory, string> = {
-  lab: "Blood testing",
   pharmacy: "Compounding pharmacy",
   telemedicine: "Telemedicine",
 };
 
 export const CATEGORY_ORDER: ProviderCategory[] = [
-  "lab",
   "telemedicine",
   "pharmacy",
 ];
@@ -58,7 +56,7 @@ export type Provider = {
   jurisdictions: string;
   /** GATES: both must be true to be listed. */
   licensed: boolean;
-  legitimateChannel: boolean; // Rx-based (pharmacy/telemed) or accredited lab
+  legitimateChannel: boolean; // Rx-based (pharmacy/telemed)
   /** Scored criteria met (keys from TRUST_CRITERIA). */
   criteria: Record<string, boolean>;
   affiliate: boolean; // paid/referral relationship → disclose at the link
@@ -126,72 +124,7 @@ export function rankedByCategory(cat: ProviderCategory): Provider[] {
     );
 }
 
-/**
- * Discounted Labs runs its own referral program (no network in between). The
- * tracking link is used verbatim as issued. Its query params carry the
- * attribution, so never rewrite or "tidy" them.
- */
-const DISCOUNTED_LABS_REFERRAL =
-  "https://www.discountedlabs.com/?refid=1ac8f259&rdvc=d&rpath=patient%2Fresults&rcmp=ic";
-
-const ALL = {
-  thirdPartyVerified: true,
-  credentialVerified: true,
-  priceTransparent: true,
-  privacyRespecting: true,
-  noDarkPatterns: true,
-  fastAccess: true,
-};
-
-/**
- * PROPOSED listings, researched from public info, staged for owner review.
- * All are editorial (affiliate: false) until a paid relationship is set.
- * Trust criteria are drafted from public info and pending owner verification.
- */
 export const providers: Provider[] = [
-  // ---- Blood testing ----
-  {
-    slug: "quest-health",
-    name: "Quest (questhealth.com)",
-    category: "lab",
-    url: "https://www.questhealth.com/",
-    blurb: "Consumer-ordered androgen and metabolic panels at a national accredited lab, prices shown up front.",
-    jurisdictions: "US (most states)",
-    licensed: true,
-    legitimateChannel: true,
-    criteria: { ...ALL },
-    affiliate: false,
-    sourceNote: "CLIA/CAP-accredited national lab; direct-to-consumer testing with published upfront pricing.",
-  },
-  {
-    slug: "labcorp-ondemand",
-    name: "Labcorp OnDemand",
-    category: "lab",
-    url: "https://www.ondemand.labcorp.com/",
-    blurb: "Order hormone and metabolic tests online, draw at a national accredited lab; the clinician order is built in.",
-    jurisdictions: "US (most states)",
-    licensed: true,
-    legitimateChannel: true,
-    criteria: { ...ALL },
-    affiliate: false,
-    sourceNote: "Accredited national lab; transparent published prices; authorized-clinician order handled by the platform. Editorial listing: a 2026-08 referral application was declined on site age, so there is no relationship to disclose. Its rank never depended on one.",
-  },
-  {
-    slug: "discounted-labs",
-    name: "Discounted Labs",
-    category: "lab",
-    url: "https://www.discountedlabs.com/",
-    blurb: "Patient-advocate-founded; low, transparent pricing on TRT-focused panels, drawn at Quest sites with sensitive assays.",
-    jurisdictions: "US (most states)",
-    licensed: true,
-    legitimateChannel: true,
-    criteria: { ...ALL },
-    affiliate: true,
-    affiliateNetwork: "direct",
-    affiliateUrl: DISCOUNTED_LABS_REFERRAL,
-    sourceNote: "Founded by patient advocate Nelson Vergel; draws at Quest locations, sensitive LC/MS assays, very transparent low pricing. Referral relationship direct with the provider; it scored 100 on the criteria and ranked first among labs before the relationship existed, and would still rank first without it.",
-  },
-
   // ---- Telemedicine ----
   {
     slug: "defy-medical",

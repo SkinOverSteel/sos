@@ -139,8 +139,7 @@ export default function PrivacyPage() {
           We use privacy-friendly, aggregate analytics (Vercel Analytics) to see
           which pages get read. It also counts clicks on a small set of links:
           the ones that lead to the lab checklists and the provider directory,
-          and the links out to a lab or provider from the directory and the
-          test-cost article. Those counts record
+          and outbound links to hormonepanel.com and directory providers. Those counts record
           which link was used and on which page. We also count actions such as
           running the testosterone calculator. Its calculation event includes
           the tool name, without lab values or results. We exclude the Log, Vault, appointment sheet,

@@ -144,8 +144,8 @@ export default function EdWorkupPage() {
               calls for it. <Link href="/learn/read-your-labs">Read your labs</Link>{" "}
               decodes what each one means, and this is the step that quietly
               screens for diabetes and heart risk. You can{" "}
-              <Link href="/directory">line up the blood work</Link>{" "}before your
-              visit if you&apos;d rather walk in with numbers.
+              <Link href="/labs#ed-workup">review the blood work checklist</Link>{" "}before your
+              visit.
             </Prose>
           </div>
         </div>
