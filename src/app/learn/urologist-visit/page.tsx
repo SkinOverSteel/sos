@@ -164,7 +164,7 @@ export default function UrologistVisitPage() {
           fully hard. If that answer involves a compounded injectable, a
           telehealth prescription, or something you&apos;d rather not say out
           loud, say it out loud anyway. This is history-taking, not a
-          confession, and the clinician can only dose and interpret the test
+          confession. The clinician can only dose and interpret the test
           against your real physiology if they know it. Vagueness here is the
           most expensive modesty in medicine.
         </Prose>

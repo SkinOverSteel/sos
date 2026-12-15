@@ -73,9 +73,9 @@ export default function PelvicFloorPage() {
 
       <KeyTakeaways
         items={[
-          <>The pelvic-floor muscles help <strong>press the draining veins shut</strong>, supporting rigidity and a firmer, upward angle &mdash; and they&apos;re central to ejaculation control.</>,
+          <>The pelvic-floor muscles help <strong>press the draining veins shut</strong>, supporting rigidity and a firmer, upward angle. They&apos;re central to ejaculation control.</>,
           <>A randomized trial found pelvic-floor exercises <strong>improved erectile function</strong> in a meaningful share of men. The evidence is real but limited.</>,
-          <>The muscles can be <strong>too weak or too tense</strong>, and those need opposite approaches &mdash; which is why assessment comes before exercises.</>,
+          <>The muscles can be <strong>too weak or too tense</strong>, and those need opposite approaches. Assessment comes first.</>,
           <>Aggressive, self-invented routines can make things worse. Supervision by a <strong>pelvic-floor physical therapist</strong> is the safe version.</>,
         ]}
       />
@@ -109,10 +109,9 @@ export default function PelvicFloorPage() {
           muscle exercises with biofeedback and lifestyle advice improved
           significantly more than controls on a standard erectile-function score,
           and after six months a portion had regained normal function while
-          others improved partially and some didn&apos;t respond. That&apos;s a
-          genuinely encouraging result for a zero-drug, low-risk intervention
-          &mdash; and it&apos;s also one modest trial plus some smaller studies,
-          not a mountain of proof. Hence the <strong>Emerging</strong> grade: worth
+          others improved partially and some didn&apos;t respond. Most of the
+          evidence comes from this trial and a few smaller studies.
+          Hence the <strong>Emerging</strong> grade: worth
           trying, not a guaranteed fix, and better for some causes of ED (notably
           when outflow and pelvic-floor weakness are in play) than others.
         </Prose>
@@ -124,7 +123,7 @@ export default function PelvicFloorPage() {
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           A pelvic floor can fail in two opposite ways. It can be too{" "}
-          <em>weak</em> to assist the trap &mdash; the case the exercises are
+          <em>weak</em> to assist the trap, the case the exercises are
           meant for. Or it can be too <em>tense</em>, chronically overactive, which
           is a feature of some pelvic-pain presentations and is thought to play a
           role in <Link href="/learn/hard-flaccid">hard flaccid syndrome</Link>.

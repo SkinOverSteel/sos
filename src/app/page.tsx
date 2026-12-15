@@ -57,8 +57,6 @@ export default function Home() {
               <Prose style={{ maxWidth: "50ch", margin: "26px 0 0" }}>
                 Erectile function, testosterone, and the treatments for both,
                 explained plainly, with evidence labels and named sources.
-                Built to get you to a clinician better informed, never around
-                one.
               </Prose>
               <div className="sos-home__cta">
                 <Link href="/learn" className="sos-btn sos-btn--primary">

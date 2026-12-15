@@ -3,7 +3,7 @@ import type { Grade } from "@/components/EvidenceBadge";
 /**
  * A named clinician who has reviewed a piece for medical accuracy.
  * Left null until a real credentialed reviewer signs on. We never
- * fabricate a byline or a credential (trust is the product).
+ * fabricate a byline or a credential.
  */
 export type Reviewer = {
   name: string;

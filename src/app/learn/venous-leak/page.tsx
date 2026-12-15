@@ -75,7 +75,7 @@ export default function VenousLeakPage() {
       <KeyTakeaways
         items={[
           <>A normal erection works by <strong>trapping</strong> blood, not just pumping it in. Venous leak is a failure of the trap.</>,
-          <>The giveaway pattern is an erection that <strong>comes and goes quickly</strong> &mdash; and ED pills that underwhelm, because pills help inflow more than they help holding.</>,
+          <>The giveaway pattern is an erection that <strong>comes and goes quickly</strong>, and ED pills that underwhelm, because pills help inflow more than they help holding.</>,
           <>It&apos;s a real, recognized vascular cause of ED, diagnosed with a <Link href="/learn/penile-doppler-ultrasound">duplex Doppler</Link> and, when needed, <Link href="/learn/cavernosography">cavernosometry</Link>.</>,
           <>The condition is <strong>well established</strong>. The surgical and embolization <em>fixes</em> are not &mdash; the evidence is thin and results often fade.</>,
         ]}
@@ -91,7 +91,7 @@ export default function VenousLeakPage() {
           as those chambers swell, they press the small draining veins flat
           against the tough outer wall (the tunica albuginea), pinching off the
           exits. Blood comes in, and then it&apos;s <strong>trapped</strong>. That
-          second job &mdash; the squeeze that seals the veins &mdash; is the
+          second job, the squeeze that seals the veins, is the
           veno-occlusive mechanism, and it&apos;s what turns inflow into rigidity
           you can keep.
         </Prose>
@@ -125,8 +125,8 @@ export default function VenousLeakPage() {
         <Callout label="Why this matters for treatment">
           <Prose size="base" style={{ margin: 0 }}>
             If the leak is really the chamber wall failing to seal everywhere at
-            once, then cutting or blocking one vein rarely fixes the whole system
-            &mdash; new drainage opens up, and the erection goes soft again. That
+            once, then cutting or blocking one vein rarely fixes the whole system.
+            New drainage opens up, and the erection goes soft again. That
             single fact explains most of the disappointing long-term surgical
             numbers below.
           </Prose>
@@ -142,7 +142,7 @@ export default function VenousLeakPage() {
           and tadalafil are mostly an <em>inflow</em> drug: they help the arteries
           open and the smooth muscle relax. They do far less for the holding
           problem. So a man whose real issue is outflow often describes the same
-          thing &mdash; the pill gives a partial or short-lived result, and
+          thing. The pill gives a partial or short-lived result, and
           raising the dose doesn&apos;t rescue it. That pattern (good start, poor
           hold, underwhelming response to a correctly taken pill) is one of the
           reasons a clinician starts asking the vascular question in the first
@@ -158,8 +158,8 @@ export default function VenousLeakPage() {
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Venous leak is a diagnosis, not a self-assessment, and the path to it
           starts the same way everything does: the full{" "}
-          <Link href="/learn/ed-workup">ED workup</Link> &mdash; the history, the
-          exam, and blood work &mdash; which rules in or out the common causes
+          <Link href="/learn/ed-workup">ED workup</Link>, the history, the
+          exam, and blood work, which rules in or out the common causes
           first. Most men never need more. When the question is specifically
           vascular, the direct test is the{" "}
           <Link href="/learn/penile-doppler-ultrasound">dynamic penile duplex
@@ -190,9 +190,9 @@ export default function VenousLeakPage() {
           Surgical venous ligation and, more recently, venous embolization (blocking
           the leaking veins through a catheter) have a long track record of the
           same arc: an encouraging early improvement that fades over months to
-          years as new drainage channels open. The published evidence is limited
-          &mdash; small series, mostly low-grade, concentrated in carefully
-          selected younger men &mdash; and the long-term success numbers are far
+          years as new drainage channels open. The published evidence is limited to
+          small series, mostly low-grade, concentrated in carefully
+          selected younger men, and the long-term success numbers are far
           less impressive than the short-term ones. There is no guideline that
           endorses venous surgery as a routine fix for leak.
         </Prose>
@@ -207,7 +207,7 @@ export default function VenousLeakPage() {
           relaxation. And for the right man, a penile implant is the most reliable
           option of all precisely because it sidesteps the plumbing entirely.
           Which of these fits is a conversation with a urologist who has examined
-          you, read your own numbers, and knows your history &mdash; not a
+          you, read your own numbers, and knows your history, not a
           decision an article can make.
         </Prose>
         <Callout label="The through-line">

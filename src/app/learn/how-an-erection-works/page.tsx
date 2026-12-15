@@ -87,7 +87,7 @@ export default function HowAnErectionWorksPage() {
           called the <strong>tunica albuginea</strong>. Those cylinders are full
           of tiny blood spaces lined with smooth muscle. At rest, that muscle is
           contracted, the spaces are squeezed small, and only a little blood
-          passes through &mdash; the penis is soft. An erection is what happens
+          passes through. The penis is soft. An erection is what happens
           when that muscle relaxes and the spaces fill. Everything below is just
           the story of how that relaxation is switched on and how the blood is
           then kept in.
@@ -107,8 +107,8 @@ export default function HowAnErectionWorksPage() {
             <div>
               <p className="sos-step__title">The signal</p>
               <Prose size="base">
-                Arousal &mdash; from touch, sight, thought, or the reflexes of
-                sleep &mdash; sends nerve signals down the spinal cord to the
+                Arousal from touch, sight, thought, or the reflexes of
+                sleep sends nerve signals down the spinal cord to the
                 nerves of the penis. This is the wiring. If the nerves are
                 damaged (by diabetes, or by{" "}
                 <Link href="/learn/post-prostatectomy-rehabilitation">prostate surgery</Link>),
@@ -125,10 +125,9 @@ export default function HowAnErectionWorksPage() {
                 Those nerves (and the vessel lining itself) release{" "}
                 <strong>nitric oxide</strong>. It&apos;s the on-switch: it tells
                 the smooth muscle inside the chambers to relax. This is the exact
-                step <Link href="/learn/pde5-lineup">PDE5 pills</Link> protect
-                &mdash; they don&apos;t create an erection, they keep the
-                nitric-oxide signal working longer, which is why they still need
-                real arousal to do anything.
+                step <Link href="/learn/pde5-lineup">PDE5 pills</Link> protect.
+                They keep the nitric-oxide signal working longer. Arousal
+                still has to start the signal.
               </Prose>
             </div>
           </div>
@@ -143,7 +142,7 @@ export default function HowAnErectionWorksPage() {
                 spongy spaces expand and the penis begins to swell and stiffen.
                 This is the first of the two jobs: <strong>getting blood in</strong>.
                 Narrowed, unhealthy arteries (the same ones heart disease
-                affects) can&apos;t deliver enough &mdash; which is why{" "}
+                affects) can&apos;t deliver enough, which is why{" "}
                 <Link href="/learn/erectile-function-signal">erectile trouble can be an early warning sign</Link>.
               </Prose>
             </div>
@@ -157,8 +156,8 @@ export default function HowAnErectionWorksPage() {
                 As the chambers swell, they press the small draining veins flat
                 against the tunica albuginea, pinching off the exits. Blood is now{" "}
                 <strong>trapped</strong>, pressure climbs, and a full, firm
-                erection you can keep is the result. This second job &mdash;
-                holding the blood &mdash; is the one that fails in{" "}
+                erection you can keep is the result. This second job,
+                holding the blood, is the one that fails in{" "}
                 <Link href="/learn/venous-leak">venous leak</Link>, where the
                 seal never fully closes and the erection drains away.
               </Prose>
@@ -186,9 +185,9 @@ export default function HowAnErectionWorksPage() {
         </h2>
         <Prose size="base">
           Notice what <em>isn&apos;t</em> in the five steps: testosterone. It
-          matters &mdash; it drives <Link href="/learn/low-desire-vs-ed">desire</Link>{" "}
+          matters. It drives <Link href="/learn/low-desire-vs-ed">desire</Link>{" "}
           and helps keep the penile tissue and nitric-oxide system healthy over
-          time &mdash; but the mechanics of a single erection are mostly
+          time, but the mechanics of a single erection are mostly
           arteries, nerves, and smooth muscle. That&apos;s why a man can have
           perfectly normal testosterone and still have{" "}
           <Link href="/learn/ed-workup">ED</Link>, and why testosterone alone
@@ -222,7 +221,7 @@ export default function HowAnErectionWorksPage() {
         <p className="sos-note">
           If your own sequence is failing
           somewhere, the <Link href="/learn/ed-workup">workup</Link> is how a
-          clinician finds the step &mdash; and if something feels acutely wrong,{" "}
+          clinician finds the step, and if something feels acutely wrong,{" "}
           <Link href="/support">get support now</Link>.
         </p>
       </div>

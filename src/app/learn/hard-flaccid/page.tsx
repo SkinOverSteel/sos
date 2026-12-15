@@ -74,7 +74,7 @@ export default function HardFlaccidPage() {
       <Callout label="Read this first">
         <Prose size="base" style={{ margin: 0 }}>
           This page deliberately does <strong>not</strong> give a self-treatment
-          routine &mdash; no exercises, no massage, no techniques. The leading
+          routine. No exercises, no massage, no techniques. The leading
           theory involves the pelvic floor, and unsupervised routines are a
           plausible way to make things worse. The honest, safer path is an
           evaluation with a clinician and a pelvic-floor physical therapist. If
@@ -86,7 +86,7 @@ export default function HardFlaccidPage() {
         items={[
           <>Hard flaccid syndrome is <strong>poorly defined and barely studied</strong>. There is no validated diagnostic standard and no proven cure.</>,
           <>The reported pattern: a firm, shrunken, or semi-rigid flaccid penis, often with reduced sensation and weaker erections, frequently dating to a specific injury.</>,
-          <>The leading theories are <strong>pelvic-floor overactivity</strong> and a vascular/nerve component &mdash; hypotheses from small studies, not settled fact.</>,
+          <>The leading theories are <strong>pelvic-floor overactivity</strong> and a vascular/nerve component, hypotheses from small studies, not settled fact.</>,
           <>No self-applied protocol is validated. The most-supported (still limited) approach is multimodal care led by a clinician and a pelvic-floor PT.</>,
         ]}
       />
@@ -101,7 +101,7 @@ export default function HardFlaccidPage() {
           semi-rigid rather than soft; reduced sensation or a cold feeling;
           weaker or less reliable erections; and often a discomfort or ache in
           the penis or pelvic floor. A great many trace the onset to a specific
-          event &mdash; an injury during sex, or aggressive manual stretching or
+          event, an injury during sex, or aggressive manual stretching or
           clamping techniques. Anxiety is almost always part of the picture by
           the time someone is reading about it, and that&apos;s not a character
           flaw; it&apos;s a predictable response to a scary, poorly explained
@@ -109,10 +109,10 @@ export default function HardFlaccidPage() {
         </Prose>
         <Prose size="base">
           None of that is a diagnosis you can give yourself. Several of these
-          symptoms overlap with conditions that <em>are</em> well understood
-          &mdash; <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>,{" "}
+          symptoms overlap with conditions that <em>are</em> well understood, including{" "}
+          <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>,{" "}
           <Link href="/learn/venous-leak">venous leak</Link>, pelvic-floor pain
-          syndromes, nerve issues &mdash; which is one more reason a real
+          syndromes, nerve issues, which is one more reason a real
           evaluation beats a forum label.
         </Prose>
       </section>
@@ -138,7 +138,7 @@ export default function HardFlaccidPage() {
           The leading theories are reasonable but unproven: an overactive,
           chronically tense pelvic floor, possibly combined with a vascular or
           nerve component, often set off by trauma. Treat those as working
-          hypotheses, not answers &mdash; and treat anyone selling a guaranteed
+          hypotheses, not answers, and treat anyone selling a guaranteed
           cure with deep suspicion.
         </Prose>
       </section>

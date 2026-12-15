@@ -269,7 +269,7 @@ export default function ReadYourLabsPage() {
             <strong>Free testosterone: calculated or equilibrium dialysis, not
             the &ldquo;direct&rdquo; test.</strong>{" "}The reference method is
             equilibrium dialysis. The accessible, validated alternative is a{" "}
-            <em>calculated</em> free T from total T, SHBG and albumin &mdash;
+            <em>calculated</em> free T from total T, SHBG and albumin,
             which you can{" "}
             <Link href="/tools/free-testosterone">run yourself</Link>. The cheap
             &ldquo;direct analog&rdquo; free-T immunoassay is widely considered

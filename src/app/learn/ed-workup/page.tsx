@@ -81,9 +81,9 @@ export default function EdWorkupPage() {
       <KeyTakeaways
         items={[
           <>ED is a <strong>symptom</strong>, not a diagnosis; the workup exists to find <strong>why</strong>.</>,
-          <>Most men need only a <strong>history, exam, and blood work</strong>&mdash;the tier that also screens for diabetes and heart risk.</>,
+          <>Most men need only a <strong>history, exam, and blood work</strong>. These also screen for diabetes and heart risk.</>,
           <>Specialized testing (overnight monitoring, duplex ultrasound, an injection test) is reserved for specific situations.</>,
-          <>Treatment <strong>follows the cause</strong>&mdash;matched to what&apos;s wrong, never picked off a menu.</>,
+          <>Treatment <strong>follows the cause</strong>.</>,
         ]}
       />
 

@@ -145,7 +145,7 @@ async function Marketing({
           a one-page summary.{" "}
           {billing
             ? "Members fund the free library; nothing here is sold to anyone else."
-            : "Free while we build it: everyone who joins now is a founding member. Nothing here is sold to anyone else."}
+            : "Everyone who joins now keeps founding membership."}
         </p>
       </div>
 

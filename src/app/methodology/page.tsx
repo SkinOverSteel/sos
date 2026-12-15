@@ -10,12 +10,12 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "How we review",
   description:
-    "The editorial standard every Skin Over Steel article is held to: how we grade evidence, how we source, who reviews it, the lines we won't cross, and how we handle being wrong.",
+    "How we grade evidence, check sources, credit reviewers, and correct errors.",
   alternates: { canonical: "/methodology" },
   openGraph: {
     title: "How we review",
     description:
-      "The editorial standard every Skin Over Steel article is held to: how we grade evidence, how we source, who reviews it, the lines we won't cross, and how we handle being wrong.",
+      "How we grade evidence, check sources, credit reviewers, and correct errors.",
     url: `${SITE.url}/methodology`,
     siteName: SITE.name,
     type: "website",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "How we review",
     description:
-      "The editorial standard every Skin Over Steel article is held to: how we grade evidence, how we source, who reviews it, the lines we won't cross, and how we handle being wrong.",
+      "How we grade evidence, check sources, credit reviewers, and correct errors.",
   },
 };
 
@@ -36,7 +36,7 @@ const jsonLd = {
   description:
     "How Skin Over Steel grades evidence, sources claims, reviews content, discloses money, and issues corrections.",
   datePublished: "2026-08-04",
-  dateModified: "2026-08-30",
+  dateModified: "2026-12-15",
   publisher: { "@id": `${SITE.url}/#org` },
 };
 
@@ -53,31 +53,10 @@ export default function MethodologyPage() {
       <EditorialFrame frame="hands" />
 
       <Prose style={{ marginBottom: "28px", maxWidth: "64ch" }}>
-        Most information in men&apos;s sexual health is a funnel dressed up as
-        advice. Here, the trust is the product, so this is the standard every
-        article is held to, stated plainly enough that you can hold us to it.
+        Start with the claim you care about. The label tells you how much
+        evidence supports it. The citations let you check what researchers
+        measured and who took part.
       </Prose>
-
-      <blockquote
-        style={{
-          margin: "0 0 40px",
-          paddingLeft: "18px",
-          borderLeft: "2px solid var(--sos-copper)",
-          maxWidth: "58ch",
-        }}
-      >
-        <p
-          className="sos-prose"
-          style={{ fontFamily: "var(--sos-serif)", fontSize: "19px", lineHeight: 1.5, margin: 0 }}
-        >
-          Knowing what a normal dose looks like is what keeps a man safe, not
-          ignorance.
-        </p>
-        <p className="sos-note" style={{ marginTop: "10px" }}>
-          The whole site in one sentence. It is the reason we publish the
-          numbers at all, and the reason we publish them this carefully.
-        </p>
-      </blockquote>
 
       <Section title="How we grade evidence">
         <Prose size="base" style={{ marginBottom: "22px" }}>
@@ -112,52 +91,22 @@ export default function MethodologyPage() {
 
       <Section title="Who reviews it">
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Every article is written and edited against this standard by the{" "}
-          <strong>Skin Over Steel editorial desk</strong>, and carries the date
-          it was last reviewed. That is what an <em>Editorial review</em>{" "}byline
-          means: held to the standard on this page, not signed off by a named
-          physician.
-        </Prose>
-        <Prose size="base">
-          Named clinician review is the next layer of trust we&apos;re building.
-          When a credentialed reviewer signs off on a piece, their name and
-          credentials will appear on it. And we will never do the reverse:
-          invent a reviewer, borrow a credential, or imply a doctor vetted
-          something they didn&apos;t. An honest &quot;not yet&quot; beats a
-          fabricated byline every time.
+          The editorial desk checks claims against the cited sources and
+          dates each review. A medical review carries the clinician’s name
+          and credentials.
         </Prose>
       </Section>
 
-      <Section title="The lines we won't cross">
+      <Section id="ethics" title="Editorial standards">
         <ul className="sos-prose" style={list}>
-          <li>
-            <strong>Published numbers, not DIY protocols.</strong>{" "}For
-            supervised prescription therapies we publish the dosing and reversal
-            numbers a competent program already prints on its handout, framed
-            as literacy: knowing what a normal dose looks like is what keeps a
-            man safe, not ignorance. The prescriber&apos;s call stays the
-            prescriber&apos;s: titration, adjustment, and the first in-office
-            dose. Gray-market and unsupervised compounds get education and
-            warning signs, never a protocol.
-          </li>
-          <li>
-            <strong>No how-to for physically risky procedures.</strong>{" "}We cover
-            the risk landscape, the warning signs, and when to seek care, never
-            the technique.
-          </li>
-          <li>
-            <strong>We bridge toward medicine, not around it.</strong>{" "}The goal
-            is to get you to a clinician better informed, not to route you past
-            one.
-          </li>
-          <li>
-            <strong>Crisis and emergency resources stay one tap away.</strong>{" "}
-            The permanent <Link href="/support">Support</Link>{" "}link, including
-            the prolonged-erection emergency, is never buried behind a paywall.
-          </li>
+          <li><strong>Prescription treatment.</strong> We explain numbers in published patient handouts. Your prescriber handles the first in-office dose and decides how to adjust treatment.</li>
+          <li><strong>Gray-market compounds.</strong> We cover the evidence and warning signs. We exclude suppliers and dosing instructions.</li>
+          <li><strong>Risky procedures.</strong> We explain injuries and when to seek care. We leave technique to clinicians.</li>
+          <li><strong>Language.</strong> We describe symptoms without shame and report the limits of a treatment alongside its benefits.</li>
+          <li><strong>Independence.</strong> See <Link href="/disclosure">how we handle referral fees</Link>.</li>
+          <li><strong>Urgent care.</strong> <Link href="/support">Get support now</Link> stays in the navigation on every page.</li>
         </ul>
       </Section>
-
 
       <Section title="When we're wrong">
         <Prose size="base">
@@ -171,9 +120,7 @@ export default function MethodologyPage() {
 
       <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
         <p className="sos-note">
-          Skin Over Steel is general education, not medical advice, and not a
-          pharmacy or seller. Nothing here replaces evaluation by a licensed
-          clinician who knows your history.
+          Skin Over Steel provides education, not medical advice. A clinician who knows your history can interpret your results.
         </p>
       </div>
     </div>
@@ -188,9 +135,9 @@ const list: React.CSSProperties = {
   fontSize: "16px",
 };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
-    <section style={{ marginTop: "44px" }}>
+    <section id={id} style={{ marginTop: "44px" }}>
       <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
       {children}
     </section>
