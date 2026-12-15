@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Field } from "@/components/Field";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { CheckInForm } from "@/components/vault/CheckInForm";
 import { LabRows } from "@/components/vault/LabRows";
@@ -69,43 +70,39 @@ export default async function ProtocolPage({ params }: { params: Params }) {
       <Section num="1" title="Protocol">
         <form action={updateProtocol.bind(null, p.id)}>
           <div className="sos-vault__fields">
-            <div className="sos-vault__field">
-              <label className="sos-label" htmlFor="p-title">Title</label>
-              <input id="p-title" name="title" defaultValue={p.title} maxLength={120} required className="sos-field" />
-            </div>
-            <div className="sos-vault__field">
-              <label className="sos-label" htmlFor="p-start">Started</label>
-              <input id="p-start" name="startedAt" type="date" defaultValue={p.startedAt ?? ""} className="sos-field" />
-            </div>
+            <Field id="p-title" className="sos-vault__field" label="Title">
+              <input name="title" defaultValue={p.title} maxLength={120} required className="sos-field" />
+            </Field>
+            <Field id="p-start" className="sos-vault__field" label="Started">
+              <input name="startedAt" type="date" defaultValue={p.startedAt ?? ""} className="sos-field" />
+            </Field>
           </div>
-          <div className="sos-vault__field">
-            <label className="sos-label" htmlFor="p-goal">Goal, in your words</label>
-            <textarea id="p-goal" name="goal" defaultValue={p.goal} rows={2} maxLength={500} className="sos-field" />
-          </div>
-          <div className="sos-vault__field">
-            <label className="sos-label" htmlFor="p-cat">Category</label>
-            <select id="p-cat" name="category" defaultValue={p.interventionCategory ?? ""} className="sos-field">
+          <Field id="p-goal" className="sos-vault__field" label="Goal, in your words">
+            <textarea name="goal" defaultValue={p.goal} rows={2} maxLength={500} className="sos-field" />
+          </Field>
+          <Field id="p-cat" className="sos-vault__field" label="Category">
+            <select name="category" defaultValue={p.interventionCategory ?? ""} className="sos-field">
               <option value="">Not decided yet</option>
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>{INTERVENTIONS[c].label}</option>
               ))}
             </select>
-          </div>
-          <div className="sos-vault__field">
-            <label className="sos-label" htmlFor="p-iv">Intervention, in your words</label>
+          </Field>
+          <Field
+            id="p-iv"
+            className="sos-vault__field"
+            hintClassName="sos-vault__hint"
+            label="Intervention, in your words"
+            hint="Free text, kept as you write it. Your prescriber's sheet is the record for the details of your prescription."
+          >
             <textarea
-              id="p-iv"
               name="interventionText"
               defaultValue={p.interventionText}
               rows={4}
               maxLength={2000}
               className="sos-field"
-              aria-describedby="p-iv-hint"
             />
-            <p id="p-iv-hint" className="sos-note sos-vault__hint">
-              Free text, kept as you write it. Your prescriber&apos;s sheet is the record for the details of your prescription.
-            </p>
-          </div>
+          </Field>
           {info && (
             <p className="sos-vault__row" style={{ marginBottom: "16px" }}>
               <EvidenceBadge grade={info.grade} />
@@ -127,25 +124,25 @@ export default async function ProtocolPage({ params }: { params: Params }) {
       <Section num="2" title="Baseline">
         <form action={saveBaseline.bind(null, p.id)}>
           <div className="sos-vault__fields">
-            <div className="sos-vault__field">
-              <label className="sos-label" htmlFor="b-date">Date</label>
-              <input id="b-date" name="date" type="date" defaultValue={baseline?.date ?? today} className="sos-field" />
-            </div>
-            <div className="sos-vault__field">
-              <label className="sos-label" htmlFor="b-iief">IIEF-5 / SHIM total</label>
-              <input id="b-iief" name="iief5" type="number" min={5} max={25} step={1} defaultValue={baseline?.iief5 ?? ""} className="sos-field" aria-describedby="b-iief-hint" />
-              <p id="b-iief-hint" className="sos-note sos-vault__hint">
-                5–25, from <Link href="/tools/erectile-function-score">the self-check</Link>.
-              </p>
-            </div>
+            <Field id="b-date" className="sos-vault__field" label="Date">
+              <input name="date" type="date" defaultValue={baseline?.date ?? today} className="sos-field" />
+            </Field>
+            <Field
+              id="b-iief"
+              className="sos-vault__field"
+              hintClassName="sos-vault__hint"
+              label="IIEF-5 / SHIM total"
+              hint={<>5–25, from <Link href="/tools/erectile-function-score">the self-check</Link>.</>}
+            >
+              <input name="iief5" type="number" min={5} max={25} step={1} defaultValue={baseline?.iief5 ?? ""} className="sos-field" />
+            </Field>
           </div>
           <div className="sos-vault__field">
             <LabRows prefix="lab" labs={baseline?.labs ?? []} />
           </div>
-          <div className="sos-vault__field">
-            <label className="sos-label" htmlFor="b-notes">Notes: history, what&apos;s been tried</label>
-            <textarea id="b-notes" name="notes" defaultValue={baseline?.notes ?? ""} rows={3} maxLength={4000} className="sos-field" />
-          </div>
+          <Field id="b-notes" className="sos-vault__field" label="Notes: history, what's been tried">
+            <textarea name="notes" defaultValue={baseline?.notes ?? ""} rows={3} maxLength={4000} className="sos-field" />
+          </Field>
           <button type="submit" className="sos-btn sos-btn--primary">Save baseline</button>
         </form>
       </Section>
@@ -194,31 +191,32 @@ export default async function ProtocolPage({ params }: { params: Params }) {
       <Section num="4" title="Outcome">
         <form action={saveOutcome.bind(null, p.id)}>
           <div className="sos-vault__fields">
-            <div className="sos-vault__field">
-              <label className="sos-label" htmlFor="o-date">Date</label>
-              <input id="o-date" name="date" type="date" defaultValue={outcome?.date ?? today} className="sos-field" />
-            </div>
-            <div className="sos-vault__field">
-              <label className="sos-label" htmlFor="o-result">Result</label>
-              <select id="o-result" name="result" defaultValue={outcome?.result ?? "unchanged"} className="sos-field">
+            <Field id="o-date" className="sos-vault__field" label="Date">
+              <input name="date" type="date" defaultValue={outcome?.date ?? today} className="sos-field" />
+            </Field>
+            <Field id="o-result" className="sos-vault__field" label="Result">
+              <select name="result" defaultValue={outcome?.result ?? "unchanged"} className="sos-field">
                 {RESULTS.map((r) => (
                   <option key={r} value={r}>{OUTCOME_LABELS[r]}</option>
                 ))}
               </select>
-            </div>
-            <div className="sos-vault__field">
-              <label className="sos-label" htmlFor="o-iief">IIEF-5 / SHIM at the end</label>
-              <input id="o-iief" name="iief5" type="number" min={5} max={25} step={1} defaultValue={outcome?.iief5 ?? ""} className="sos-field" />
-            </div>
+            </Field>
+            <Field id="o-iief" className="sos-vault__field" label="IIEF-5 / SHIM at the end">
+              <input name="iief5" type="number" min={5} max={25} step={1} defaultValue={outcome?.iief5 ?? ""} className="sos-field" />
+            </Field>
           </div>
           <div className="sos-vault__field">
             <LabRows prefix="olab" labs={outcome?.labs ?? []} />
           </div>
-          <div className="sos-vault__field">
-            <label className="sos-label" htmlFor="o-sum">Summary</label>
-            <textarea id="o-sum" name="summary" defaultValue={outcome?.summary ?? ""} rows={3} maxLength={4000} className="sos-field" aria-describedby="o-sum-hint" />
-            <p id="o-sum-hint" className="sos-note sos-vault__hint">What happened, and what you&apos;d want your clinician to know.</p>
-          </div>
+          <Field
+            id="o-sum"
+            className="sos-vault__field"
+            hintClassName="sos-vault__hint"
+            label="Summary"
+            hint="What happened, and what you'd want your clinician to know."
+          >
+            <textarea name="summary" defaultValue={outcome?.summary ?? ""} rows={3} maxLength={4000} className="sos-field" />
+          </Field>
           <div className="sos-vault__row">
             <button type="submit" className="sos-btn sos-btn--primary">{outcome ? "Update outcome" : "Close protocol with this outcome"}</button>
           </div>

@@ -55,6 +55,15 @@
   /* ---- reading measure ---- article body line length only.
      Tool / shared shells keep max-width: 760px (.sos-container, letterhead). */
   --sos-measure: 62ch;
+  /* ---- field stack ---- extracted from LogTool <Field> + .sos-field/.sos-label.
+     <Field> is the only API for label+control+hint; do not reintroduce the
+     inline marginBottom/fontSize pair on form stacks. */
+  --sos-field-stack-gap: var(--sos-space-4); /* wrapper margin-bottom was 16px */
+  --sos-field-hint-gap: 6px;                 /* was inline marginTop on hints */
+  --sos-field-hint-size: 13px;               /* LogTool hint; not --sos-text-sm */
+  --sos-field-font-size: 15px;               /* .sos-field control text */
+  --sos-field-pad-y: 11px;
+  --sos-field-pad-x: 13px;
   /* ---- empty / error ---- extracted from Log empty, library empty, vault
      errors, and storage banners. Prefer <EmptyState> / <ErrorState>. */
   --sos-empty-pad-y: 22px;                   /* .sos-lib__empty */
