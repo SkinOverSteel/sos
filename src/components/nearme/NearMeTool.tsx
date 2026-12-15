@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HexMap } from "@/components/nearme/HexMapLazy";
 import { US_VIEW, type Bbox } from "@/components/nearme/view";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { SubmitReport } from "@/components/nearme/SubmitReport";
 import {
   KINDS,
@@ -113,7 +115,9 @@ export function NearMeTool() {
         </button>
         <p className="sos-note">Distances start at the center of your ZIP code. Prices use published ranges until three members report what they paid.</p>
         {err && (
-          <p role="alert" className="sos-note" style={{ flexBasis: "100%", color: "var(--sos-copper)", margin: 0 }}>{err}</p>
+          <ErrorState tone="signal" className="sos-note" style={{ flexBasis: "100%" }}>
+            {err}
+          </ErrorState>
         )}
       </form>
 
@@ -172,11 +176,13 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
         Published range ${pub.low}–${pub.high}{pub.unit} · <Link href={pub.href}>{pub.source}</Link>
       </p>
       {list.length === 0 ? (
-        <p className="sos-note">
-          {kind === "gym" && !inMetro
-            ? "The gym layer covers the 20 mapped metros only, so far."
-            : "Nothing within 25 miles in the current dataset."}
-        </p>
+        <EmptyState variant="inline">
+          <p className="sos-note">
+            {kind === "gym" && !inMetro
+              ? "The gym layer covers the 20 mapped metros only, so far."
+              : "Nothing within 25 miles in the current dataset."}
+          </p>
+        </EmptyState>
       ) : (
         <ol className="sos-entries">
           {list.map((p, i) => {

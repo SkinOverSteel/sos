@@ -566,6 +566,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .sos-log-privacy p { font-size: 15px; line-height: 1.5; }
   .sos-log-page .sos-log-privacy h2,
   .sos-log-page .sos-log-empty h2,
+  .sos-log-page .sos-log-empty .sos-empty__title,
   .sos-log-page .sos-log-section-head h2 {
     font: 480 26px/1.15 var(--sos-serif);
     color: var(--ink-primary);
@@ -581,7 +582,11 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     padding: clamp(18px, 3vw, 34px);
     border-left: 3px solid var(--sos-skin);
   }
-  .sos-log-page .sos-log-empty h2 { font-size: clamp(32px, 3vw, 40px); margin-bottom: 6px; }
+  .sos-log-page .sos-log-empty h2,
+  .sos-log-page .sos-log-empty .sos-empty__title {
+    font-size: clamp(32px, 3vw, 40px);
+    margin-bottom: var(--sos-empty-title-gap);
+  }
   .sos-log-empty .sos-note { margin: 0; }
   .sos-log-page .sos-log-actions .sos-btn { min-height: 44px; }
   main :is(.care-index, .log-ratings) h2.sos-h2 { font-size: clamp(26px, 3vw, 34px); }

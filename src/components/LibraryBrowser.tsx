@@ -7,6 +7,7 @@ import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
 import { EvidenceMark } from "@/components/graphics/Signals";
 import { evidence } from "@/assets/brand/signals";
 import type { Article } from "@/lib/articles";
+import { EmptyState } from "@/components/EmptyState";
 import { Prose } from "@/components/Prose";
 
 /**
@@ -183,8 +184,8 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
 
       <div className="sos-lib__results">
         {groups.length === 0 ? (
-          <div className="sos-card sos-card--deep sos-lib__empty">
-            <Prose size="base" style={{ marginBottom: "10px" }}>
+          <EmptyState variant="deep" className="sos-lib__empty">
+            <Prose size="base" style={{ marginBottom: "var(--sos-empty-prose-gap)" }}>
               Nothing in the library matches that yet.
             </Prose>
             <p className="sos-note">
@@ -194,7 +195,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
               </button>
               . If the question is urgent, <Link href="/support">Support</Link> is one tap away.
             </p>
-          </div>
+          </EmptyState>
         ) : (
           groups.map(([name, list]) => (
             <section key={name} className="sos-lib__group" aria-labelledby={`lib-${slugify(name)}`}>
