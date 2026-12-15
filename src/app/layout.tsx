@@ -118,6 +118,7 @@ export default function RootLayout({
                 { href: "/labs", label: "Lab checklists" },
                 { href: "/methodology", label: "How we grade" },
                 { href: "/about", label: "About" },
+                { href: "/disclosure", label: "Disclosure" },
                 { href: "/privacy", label: "Privacy" },
                 { href: "/support", label: "Get support now" },
               ].map((l) => (
