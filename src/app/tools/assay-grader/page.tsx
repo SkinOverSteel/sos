@@ -14,12 +14,12 @@ const URL = `${SITE.url}/tools/assay-grader`;
 export const metadata: Metadata = {
   title: "Blood panel assay grader",
   description:
-    "Grade a testosterone blood panel on the thing that actually decides whether the number is worth anything — the assay method. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
+    "Check how a lab measures testosterone. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
   alternates: { canonical: "/tools/assay-grader" },
   openGraph: {
     title: "Blood panel assay grader",
     description:
-      "Grade a testosterone blood panel on the thing that actually decides whether the number is worth anything — the assay method. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
+      "Check how a lab measures testosterone. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
     url: `${SITE.url}/tools/assay-grader`,
     siteName: SITE.name,
     type: "website",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Blood panel assay grader",
     description:
-      "Grade a testosterone blood panel on the thing that actually decides whether the number is worth anything — the assay method. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
+      "Check how a lab measures testosterone. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
   },
 };
 
@@ -38,7 +38,7 @@ const jsonLd = {
   name: "Blood panel assay grader",
   url: URL,
   description:
-    "An interactive tool that grades a testosterone blood panel on assay quality — which test method it uses — rather than on price.",
+    "An interactive tool that grades a testosterone blood panel by the assay method used.",
   audience: { "@type": "Patient" },
   author: { "@id": `${SITE.url}/#org` },
   publisher: { "@id": `${SITE.url}/#org` },
@@ -97,7 +97,7 @@ export default function AssayGraderPage() {
           rather than a direct immunoassay.
         </p>
         <p className="sos-note">
-          General education, not medical advice. This grades a test panel, not
+          This grades a test panel, not
           a person, and never interprets a result.{" "}
           <Link href="/learn/read-your-labs">Read your labs</Link> explains what
           each marker means, and{" "}

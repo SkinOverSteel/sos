@@ -9,7 +9,7 @@ import { STEPS, StepHeader, type StepKey } from "@/components/StepHeader";
 import { UtilityPanel } from "@/components/UtilityPanel";
 import { ToolIcon } from "@/components/ToolIcon";
 import { SignalRail } from "@/components/SignalRail";
-import { articles } from "@/lib/articles";
+import { articleCount, articles } from "@/lib/articles";
 import { ROUTES } from "@/lib/routes";
 import { liveTools } from "@/lib/tools";
 import { Prose } from "@/components/Prose";
@@ -57,22 +57,15 @@ export default function Home() {
               <Prose style={{ maxWidth: "50ch", margin: "26px 0 0" }}>
                 Erectile function, testosterone, and the treatments for both,
                 explained plainly, with evidence labels and named sources.
-                Built to get you to a clinician better informed, never around
-                one.
               </Prose>
               <div className="sos-home__cta">
                 <Link href="/learn" className="sos-btn sos-btn--primary">
                   Start where you are <span aria-hidden="true">→</span>
                 </Link>
-                <Link href="/support" className="sos-btn sos-btn--ghost">
+                <Link href="/support" className="sos-home__more">
                   Get support now
                 </Link>
               </div>
-              <p className="sos-note sos-home__support-note">
-                Get support now is the urgent page: what to do about an
-                erection lasting over four hours, when to go to the ER, and
-                crisis lines if you&apos;re struggling. Free, no sign-in.
-              </p>
             </div>
 
             <EditorialFrame frame="window" hero />
@@ -110,7 +103,7 @@ export default function Home() {
             id="home-routes"
             step="understand"
             title="Where are you stuck?"
-            more={{ href: "/learn", label: `Browse all ${articles.length} in the library →` }}
+            more={{ href: "/learn", label: `Browse all ${articleCount} in the library →` }}
           >
             Pick the situation closest to yours. Each one opens on the page
             to read first.
@@ -197,11 +190,9 @@ export default function Home() {
             ))}
           </ul>
           <p className="sos-note" style={{ marginTop: "18px" }}>
-            Not sure what to have drawn first?{" "}
             <Link href="/labs" data-track="labs_entry" data-track-from="home">
               The lab checklists
             </Link>{" "}
-            list which blood tests belong to which conversation.
           </p>
         </section>
 
@@ -213,9 +204,7 @@ export default function Home() {
             title="Someone licensed, near you"
             more={{ href: "/map", label: "See the whole map →" }}
           >
-            Clinics, prescribers, and licensed pharmacies from public
-            registries, ranked by distance and by published trust criteria.
-            Never by who pays.
+            Find clinics, prescribers, and licensed pharmacies by distance.
           </StepHeader>
           <div className="sos-home__care">
             <Link href="/map" className="sos-home__map">
@@ -276,9 +265,7 @@ export default function Home() {
                 <span className="sos-kicker">Directory · licensed only</span>
                 <h3 className="sos-home__tile-title">Find a provider</h3>
                 <p className="sos-home__tile-body">
-                  Labs, telemedicine, and compounding pharmacies, ranked on
-                  published trust criteria. Any referral fee is disclosed on
-                  the link and never moves a ranking.
+                  Compare telemedicine providers and compounding pharmacies.
                 </p>
                 <p className="sos-home__tile-foot">See the directory →</p>
               </Link>
@@ -297,7 +284,7 @@ export default function Home() {
               this device unless you export it.
             </p>
             <div className="sos-home__cta" style={{ marginTop: "24px" }}>
-              <Link href="/log" className="sos-btn sos-btn--primary">
+              <Link href="/log" className="sos-home__more">
                 Open the Log
               </Link>
             </div>

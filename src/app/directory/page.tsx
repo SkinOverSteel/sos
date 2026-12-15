@@ -4,17 +4,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
 import {
-  AFFILIATE_NETWORK_LABELS,
   CATEGORY_LABELS,
   CATEGORY_ORDER,
   TRUST_CRITERIA,
   DIRECTORY_LIVE,
   type Provider,
   type ProviderCategory,
-  hasReferralListings,
   providerLink,
   rankedByCategory,
-  trustScore,
+  STRONG_THRESHOLD,
+  providerGrade,
 } from "@/lib/providers";
 import { JsonLd } from "@/components/JsonLd";
 import { directoryHubJsonLd } from "@/lib/jsonld";
@@ -25,13 +24,13 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "Find a provider",
   description:
-    "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+    "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
   robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
   alternates: { canonical: "/directory" },
   openGraph: {
     title: "Find a provider",
     description:
-      "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
     url: `${SITE.url}/directory`,
     siteName: SITE.name,
     type: "website",
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Find a provider",
     description:
-      "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
   },
 };
 
@@ -49,8 +48,7 @@ export default function DirectoryPage() {
     <div className="sos-container">
       <JsonLd data={directoryHubJsonLd()} />
       <StepHeader as="h1" step="care" title={<>Find a <em>provider</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Who treats this near you →" }}>
-        Licensed labs, telemedicine, and compounding pharmacies, ranked only on
-        published trust criteria. Never on who pays.
+        Compare telemedicine providers and compounding pharmacies by licensing, pricing, privacy, and access.
       </StepHeader>
 
       {!DIRECTORY_LIVE && (
@@ -74,33 +72,6 @@ export default function DirectoryPage() {
         </div>
       )}
 
-      {hasReferralListings() && (
-        <div
-          role="note"
-          className="sos-card"
-          style={{ borderLeft: "3px solid var(--sos-copper)", marginBottom: "32px" }}
-        >
-          <p className="sos-kicker" style={{ marginBottom: "8px" }}>
-            Disclosure
-          </p>
-          <p className="sos-note">
-            Some links below are referral links: if you use one, we may earn a
-            fee at no extra cost to you. Those listings are marked. The fee is
-            paid on a click or a purchase, never on a rank. Every provider on
-            this page is ordered by the published trust criteria alone, and
-            removing every referral relationship tomorrow would not change a
-            single position.
-          </p>
-        </div>
-      )}
-
-      <Prose style={{ marginBottom: "24px" }}>
-        Every provider here clears two hard gates and is then ranked only on the
-        trust criteria below. A paid or referral relationship{" "}
-        <strong>never</strong>{" "}changes a rank or a score. It only adds a
-        disclosure at the link. The ranking is worth trusting only because it
-        can&apos;t be bought.
-      </Prose>
 
       <div className="sos-card sos-card--deep" style={{ marginBottom: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "12px" }}>
@@ -109,13 +80,18 @@ export default function DirectoryPage() {
         <ul className="sos-prose" style={listStyle}>
           <li>Licensed or accredited in every jurisdiction it serves</li>
           <li>
-            A legitimate channel: prescription-based care (telemedicine,
-            pharmacy) or an accredited lab
+            Prescription-based care through a licensed clinician or pharmacy
           </li>
         </ul>
         <h2 className="sos-h2" style={{ margin: "22px 0 12px" }}>
-          Scored, and the only thing that sets the rank
+          How we rank providers
         </h2>
+        <p className="sos-note" style={{ marginBottom: "16px" }}>
+          A · Strong means a provider earns at least {STRONG_THRESHOLD}% of the
+          available points. B · Moderate falls below that mark. We rank by
+          percentage within each category and break ties alphabetically.
+          These grades describe provider criteria, not treatment outcomes.
+        </p>
         <ul className="sos-prose" style={listStyle}>
           {TRUST_CRITERIA.map((c) => (
             <li key={c.key}>
@@ -128,19 +104,25 @@ export default function DirectoryPage() {
         </ul>
       </div>
 
+      <Prose style={{ marginBottom: "32px" }}>
+        Blood panels are compared on <a href="https://hormonepanel.com">hormonepanel.com</a> — markers, collection
+        method, and listed price including fees, with every listing linking
+        to the seller&apos;s own page.
+      </Prose>
+
       {CATEGORY_ORDER.map((cat) => {
         const list = rankedByCategory(cat);
         if (list.length === 0) return null;
         return (
           <section key={cat} id={cat} style={{ marginBottom: "40px", scrollMarginTop: "24px" }}>
-            <EditorialFrame frame={cat === "lab" ? "hands" : cat === "pharmacy" ? "linen" : "neck"} />
+            <EditorialFrame frame={cat === "pharmacy" ? "linen" : "neck"} />
             <h2 className="sos-h2" style={{ marginBottom: "8px" }}>
               {CATEGORY_LABELS[cat]}
             </h2>
             <p className="sos-note" style={{ marginBottom: "16px", maxWidth: "64ch" }}>
               {CATEGORY_INTROS[cat]}
             </p>
-            <ol className="sos-entries" aria-label={`${CATEGORY_LABELS[cat]}, ranked by trust score`}>
+            <ol className="sos-entries" aria-label={`${CATEGORY_LABELS[cat]}, ranked by weighted criteria`}>
               {list.map((p, i) => (
                 <ProviderCard key={p.slug} provider={p} rank={i + 1} />
               ))}
@@ -149,11 +131,6 @@ export default function DirectoryPage() {
         );
       })}
 
-      <p className="sos-note" style={{ marginTop: "40px" }}>
-        Skin Over Steel is not a pharmacy and sells nothing. Where a listing
-        is a paid or referral relationship, it is disclosed at the link. A paid
-        relationship never changes an evidence grade or a ranking.
-      </p>
       <SignalRail className="sos-rail--close" />
     </div>
   );
@@ -161,17 +138,6 @@ export default function DirectoryPage() {
 
 /** One line under each category heading: what the category is for. */
 const CATEGORY_INTROS: Record<ProviderCategory, React.ReactNode> = {
-  lab: (
-    <>
-      Androgen and metabolic panels you order online and have drawn at an
-      accredited lab. Useful for a baseline before an appointment and for
-      monitoring between them; the results still belong in front of a
-      clinician. <Link href="/learn/read-your-labs">Read your labs</Link>{" "}
-      explains each marker, and{" "}
-      <Link href="/labs" data-track="labs_entry" data-track-from="directory">the lab checklists</Link> list what belongs on a
-      panel.
-    </>
-  ),
   telemedicine: (
     <>
       Prescription-based care from licensed clinicians, by video. Coverage
@@ -196,10 +162,9 @@ const listStyle: React.CSSProperties = {
 };
 
 function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number }) {
-  const score = trustScore(p);
   const link = providerLink(p);
   return (
-    <li className="sos-entry">
+    <li className="sos-entry" id={p.slug}>
       <span className="sos-entry__rank" aria-hidden="true">{String(rank).padStart(2, "0")}</span>
       <div
         style={{
@@ -212,8 +177,8 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         }}
       >
         <span className="sos-entry__name">{p.name}</span>
-        <span className="sos-entry__score" title="Trust score, from criteria only">
-          Trust {score}
+        <span className="sos-entry__score" title="Provider grade">
+          {providerGrade(p)}
         </span>
       </div>
 
@@ -278,10 +243,6 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
           color: "var(--sos-text-lo)",
         }}
       >
-        <span>
-          <strong>Trust criteria:</strong> Licensed &amp; vetted · Paid
-          placements never alter rank
-        </span>
         <Link
           href="/tools/treatment-cost?scenario=ed-cash-vs-subscription"
           style={{ textDecoration: "underline", color: "var(--sos-text-md)" }}
@@ -290,16 +251,6 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         </Link>
       </div>
 
-      {link.isReferral && (
-        <p className="sos-disclose" style={{ marginTop: "10px" }}>
-          Referral link
-          {p.affiliateNetwork
-            ? ` (${AFFILIATE_NETWORK_LABELS[p.affiliateNetwork]})`
-            : ""}
-          : we may earn a fee if you use it, at no extra cost to you. It did not
-          affect this listing&apos;s score or position.
-        </p>
-      )}
 
       {!DIRECTORY_LIVE && p.sourceNote && (
         <p

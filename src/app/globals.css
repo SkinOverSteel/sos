@@ -1047,11 +1047,6 @@ a.sos-card:hover {
   flex-wrap: wrap;
   margin-top: 32px;
 }
-.sos-home__support-note {
-  max-width: 52ch;
-  margin: 12px 0 0;
-  font-size: 14px;
-}
 .sos-home__section-head {
   display: flex;
   align-items: baseline;

@@ -77,7 +77,7 @@ export default function DelayedEjaculationPage() {
           <>Delayed ejaculation is a consistent, bothersome difficulty reaching ejaculation despite enough stimulation and the <em>desire</em> to finish. Its fullest form is anejaculation.</>,
           <><strong>Check the medication list first.</strong> SSRIs are the most common identifiable cause; antipsychotics, opioids and some others contribute.</>,
           <>Other causes: neurologic (diabetes, nerve injury, pelvic surgery), hormonal (low testosterone, thyroid), and psychogenic.</>,
-          <><strong>No drug is FDA-approved for it.</strong> Everything tried is off-label with limited evidence &mdash; which is why the honest first move is finding a reversible cause, not stacking a pill.</>,
+          <><strong>No drug is FDA-approved for it.</strong> Everything tried is off-label with limited evidence, which is why the honest first move is finding a reversible cause, not stacking a pill.</>,
         ]}
       />
 
@@ -111,7 +111,7 @@ export default function DelayedEjaculationPage() {
         </h2>
         <ul className="sos-prose" style={{ fontSize: "16px", paddingLeft: "22px", marginBottom: "18px", display: "grid", gap: "10px" }}>
           <li>
-            <strong>Medications &mdash; start here.</strong> SSRIs are the most
+            <strong>Start with medications.</strong> SSRIs are the most
             common identifiable cause (the effect is common enough that they&apos;re
             used deliberately to slow premature ejaculation). Antipsychotics,
             opioids, and some blood-pressure drugs add to the list.
@@ -154,8 +154,8 @@ export default function DelayedEjaculationPage() {
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Here&apos;s why this page carries the <strong>Emerging</strong> grade.
           The condition is well recognized, but <em>no medication is FDA-approved
-          to treat it.</em> The drugs that get tried &mdash; bupropion,
-          cabergoline, bethanechol, oxytocin, and others &mdash; are all
+          to treat it.</em> The drugs that get tried, including bupropion,
+          cabergoline, bethanechol, oxytocin, and others, are all
           off-label, and the evidence behind them is limited. That&apos;s not a
           reason to despair; it&apos;s a reason to go after the <em>reversible</em>{" "}
           causes first. For a great many men, the fix is a medication change or
@@ -180,9 +180,9 @@ export default function DelayedEjaculationPage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/34961344/" target="_blank" rel="noopener noreferrer">J Urol 2022, PMID 34961344</a>), which defines delayed ejaculation, lists the contributing medications, and states that the pharmacotherapy options are off-label and none are FDA-approved.
         </p>
         <p className="sos-note">
-          General education, not medical advice. What&apos;s causing it, whether a
+          What&apos;s causing it, whether a
           medication is involved, and what to try belong to a licensed clinician
-          who can examine you and knows your history &mdash; and no antidepressant
+          who can examine you and knows your history, and no antidepressant
           should be changed without your prescriber. If something feels wrong,{" "}
           <Link href="/support">get support now</Link>.
         </p>

@@ -4,7 +4,7 @@ import { SituationMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
 import Link from "next/link";
-import { articles } from "@/lib/articles";
+import { articleCount, articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { learnHubJsonLd } from "@/lib/jsonld";
@@ -50,7 +50,7 @@ export default function LearnHub() {
           <dt>
             <EvidenceBadge grade="established" />
           </dt>
-          <dd>Guideline-level evidence. {established} of {articles.length} articles.</dd>
+          <dd>Guideline-level evidence. {established} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt>

@@ -105,7 +105,7 @@ function Dashboard({ scope, rows, readOnly, welcome }: { scope: string; rows: Pr
             Kept a log at <Link href="/log">/log</Link> before joining? Move it into your account.
             The browser copy is deleted only after your account has it.
           </p>
-          <Link href="/vault/import" className="sos-btn sos-btn--ghost">Save browser log to Vault</Link>
+          <Link href="/vault/import" className="sos-home__more">Save browser log to Vault</Link>
         </div>
       </div>}
     </div>
@@ -145,7 +145,7 @@ async function Marketing({
           a one-page summary.{" "}
           {billing
             ? "Members fund the free library; nothing here is sold to anyone else."
-            : "Free while we build it: everyone who joins now is a founding member. Nothing here is sold to anyone else."}
+            : "Everyone who joins now keeps founding membership."}
         </p>
       </div>
 

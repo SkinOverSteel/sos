@@ -86,7 +86,7 @@ export default function AppointmentSheetPage() {
           Important note
         </p>
         <p className="sos-note">
-          A conversation aid, not medical advice. The sheet records your own
+          The sheet records your own
           history and questions; it does not suggest a test, a treatment or a
           dose. If something is wrong right now,{" "}
           <Link href="/support">get support now</Link>.

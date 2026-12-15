@@ -1,3 +1,4 @@
+import { EDITORIAL, editorialPath } from "@/lib/site";
 import { GRADES } from "@/lib/grade-definitions";
 import { ArticleArt } from "@/components/EditorialFrame";
 import { Figure } from "@/components/Figure";
@@ -37,7 +38,7 @@ export function ArticleMeta({
 
   const reviewLabel = a.reviewer
     ? `Medically reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
-    : "Editorial review only";
+    : "Non-clinical editorial review";
 
   const plate = plates[slug];
   const plateFig = plate
@@ -48,6 +49,7 @@ export function ArticleMeta({
     <div className="journal-byline">
       <ReadingProgress />
       <p className="journal-byline__deck">{a.deck}</p>
+      <p className="journal-byline__dates">By <Link href={editorialPath}>{EDITORIAL.name}</Link></p>
       <div className="article-review-band">
         <EvidenceBadge grade={a.grade} />
         <span>{a.reviewer?.url ? <a href={a.reviewer.url}>{reviewLabel}</a> : reviewLabel}</span>

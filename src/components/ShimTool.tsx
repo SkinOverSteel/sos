@@ -357,10 +357,10 @@ export function ShimTool() {
             <Link href="/learn/ed-workup" className="sos-btn sos-btn--primary">
               See the full ED workup →
             </Link>
-            <Link href="/learn/read-your-labs" className="sos-btn sos-btn--ghost">
+            <Link href="/learn/read-your-labs" className="sos-home__more">
               Read your labs
             </Link>
-            <Link href="/directory" className="sos-btn sos-btn--ghost">
+            <Link href="/directory" className="sos-home__more">
               Find a provider
             </Link>
           </div>

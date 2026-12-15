@@ -72,7 +72,7 @@ export default function MorningErectionsPage() {
         items={[
           <>Nighttime erections happen during <strong>REM sleep</strong>, several times a night, largely independent of sexual thoughts.</>,
           <>Because they don&apos;t need desire or a partner, a steady presence is a <strong>reassuring sign</strong> the plumbing and wiring work.</>,
-          <>A consistent <em>loss</em> over weeks can be an early physical clue &mdash; but on its own it <strong>proves nothing</strong>; sleep and stress affect whether you notice one.</>,
+          <>A consistent <em>loss</em> over weeks can be an early physical clue, but on its own it <strong>proves nothing</strong>; sleep and stress affect whether you notice one.</>,
           <>This everyday signal is the informal cousin of the formal <Link href="/learn/nocturnal-tumescence-testing">overnight (NPT) test</Link> a clinician can order.</>,
         ]}
       />
@@ -83,7 +83,7 @@ export default function MorningErectionsPage() {
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Several times a night, during REM sleep, the body cycles through
-          erections automatically &mdash; a phenomenon doctors call nocturnal
+          erections automatically, a phenomenon doctors call nocturnal
           penile tumescence. Most healthy men have several per night, each
           lasting some minutes; you simply sleep through nearly all of them and
           happen to notice the one still present when you wake. They&apos;re
@@ -94,7 +94,7 @@ export default function MorningErectionsPage() {
         </Prose>
         <Prose size="base">
           Testosterone helps set their strength and frequency, and good blood
-          flow and healthy nerves make them possible &mdash; so when they&apos;re
+          flow and healthy nerves make them possible, so when they&apos;re
           regularly firm, it suggests those systems are broadly intact.
         </Prose>
       </section>
@@ -106,8 +106,8 @@ export default function MorningErectionsPage() {
         <Prose size="base" style={{ marginBottom: "18px" }}>
           A clear, sustained decline is the part worth noticing. Because these
           erections bypass desire and circumstance, losing them can be an early
-          flag that something <em>physical</em> has shifted &mdash; blood flow,
-          nerve signaling, or testosterone &mdash; sometimes before daytime
+          flag that something <em>physical</em> has shifted, including blood flow,
+          nerve signaling, or testosterone, sometimes before daytime
           erections obviously falter. That makes it a genuinely useful thing to
           mention to a clinician.
         </Prose>
@@ -131,8 +131,8 @@ export default function MorningErectionsPage() {
         <Prose size="base">
           Your own observation is a rough gauge; it isn&apos;t a diagnosis.
           When the physical-versus-psychological question genuinely needs
-          answering, clinicians don&apos;t rely on what you remember noticing
-          &mdash; they can use a formal{" "}
+          answering, clinicians don&apos;t rely on what you remember noticing.
+          They can use a formal{" "}
           <Link href="/learn/nocturnal-tumescence-testing">nocturnal penile
           tumescence test</Link>, which measures the erections objectively
           overnight. Think of your morning erections as the free, low-resolution
@@ -153,7 +153,7 @@ export default function MorningErectionsPage() {
           <Link href="/learn/nocturnal-tumescence-testing">nocturnal tumescence testing</Link>.
         </p>
         <p className="sos-note">
-          General education, not medical advice. A single observation is not a
+          A single observation is not a
           diagnosis; a consistent change over weeks is worth raising with a
           clinician who can examine you and knows your history.
         </p>

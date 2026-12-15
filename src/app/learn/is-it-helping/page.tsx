@@ -1,3 +1,4 @@
+import { Faq } from "@/components/Faq";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { ArticleShell } from "@/components/ArticleShell";
@@ -76,6 +77,7 @@ export default function IsItHelping() {
         ))}</p>
         <p className="sos-note">General education. A clinician can interpret your record in the context of your health history.</p>
       </div>
+      <Faq slug={slug} />
       <RelatedArticles slug={slug} />
     </ArticleShell>
   );

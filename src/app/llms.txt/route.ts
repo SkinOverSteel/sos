@@ -28,7 +28,7 @@ const CORE_PAGES: { path: string; label: string; note: string }[] = [
   {
     path: "/directory",
     label: "Find a provider",
-    note: "Licensed providers (labs, telemedicine, compounding pharmacies) ranked on trust criteria only, never pay-to-rank, FTC-disclosed.",
+    note: "Telemedicine providers and compounding pharmacies ranked by published criteria.",
   },
   {
     path: "/near-me",
@@ -68,7 +68,7 @@ function buildLlmsTxt(): string {
   );
   lines.push("");
   lines.push(
-    "Skin Over Steel is an independent men's sexual-health education library. Articles carry evidence labels and cite named sources. It is education, not medical advice, and it bridges toward a clinician. It is not a pharmacy and not a seller.",
+    "Skin Over Steel is an independent men's sexual-health education library. Articles carry evidence labels and cite named sources. See our methodology and funding disclosure.",
   );
   lines.push("");
 

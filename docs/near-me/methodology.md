@@ -21,7 +21,7 @@ the price members report paying.
   exists under a relevant category. It is not an endorsement, and a prescriber
   appearing here is not a recommendation to use one. Reviewed providers live in
   the [directory](https://skinoversteel.com/directory), where the trust criteria
-  are published and a paid relationship never moves a rank.
+  are published. See the [funding disclosure](https://skinoversteel.com/disclosure).
 - It is **not a legal opinion.** Compounding, telehealth, and controlled-substance
   rules differ by state. The pharmacy layer asserts licensure or FDA
   registration only, never that a particular prescription is lawful in a

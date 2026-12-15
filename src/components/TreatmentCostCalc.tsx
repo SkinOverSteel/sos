@@ -625,7 +625,7 @@ export function TreatmentCostCalc() {
               >
                 {track === "trt" ? "Testosterone therapy" : "Generic PDE5 value"}
               </Link>
-              <Link href="/directory" className="sos-btn sos-btn--ghost">
+              <Link href="/directory" className="sos-home__more">
                 Find a provider
               </Link>
             </div>

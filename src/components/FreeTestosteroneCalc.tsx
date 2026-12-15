@@ -465,10 +465,10 @@ export function FreeTestosteroneCalc() {
             <Link prefetch={false} href="/learn/read-your-labs" className="sos-btn sos-btn--primary">
               Read your labs →
             </Link>
-            <Link prefetch={false} href="/learn/testosterone-therapy" className="sos-btn sos-btn--ghost">
+            <Link prefetch={false} href="/learn/testosterone-therapy" className="sos-home__more">
               Testosterone therapy
             </Link>
-            <Link prefetch={false} href="/directory" className="sos-btn sos-btn--ghost">
+            <Link prefetch={false} href="/directory" className="sos-home__more">
               Find a provider
             </Link>
           </div>

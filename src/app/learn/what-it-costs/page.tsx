@@ -84,11 +84,8 @@ export default function WhatItCostsPage() {
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>
-            A single total-testosterone test listed at about $63–$75 at the
-            labs in our directory in November 2026 (
-            <Link href="/learn/testosterone-test-cost">the prices we checked</Link>
-            ); a fuller men&apos;s hormone panel is ~$150–$350; a metabolic
-            panel is ~$25–$80.
+            <Link href="/learn/testosterone-test-cost">Budget for repeat testing</Link>{" "}
+            if your first testosterone result is low.
           </li>
           <li>
             <strong>Value lever:</strong>{" "}ordering direct-to-consumer (you book
@@ -224,7 +221,7 @@ export default function WhatItCostsPage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Illustrative ranges drawn from published 2026 self-pay pricing:{" "}
           <a href="https://www.defymedical.com/blog/how-much-does-trimix-cost/" target="_blank" rel="noopener noreferrer">Defy Medical (trimix cost)</a>,{" "}
-          <a href="https://www.questhealth.com/product/mens-hormone-test-panel-basic/13073M.html" target="_blank" rel="noopener noreferrer">Quest Diagnostics (men&apos;s hormone panels)</a>, and{" "}
+          <a href="https://hormonepanel.com/compare" target="_blank" rel="noopener noreferrer">Hormone Panel (blood panels)</a>, and{" "}
           <a href="https://vidavitalmedical.com/mens-health-clinic-costs/" target="_blank" rel="noopener noreferrer">VidaVital MD (clinic cost guide)</a>.
         </p>
         <p className="sos-note">

@@ -81,9 +81,9 @@ export default function EdWorkupPage() {
       <KeyTakeaways
         items={[
           <>ED is a <strong>symptom</strong>, not a diagnosis; the workup exists to find <strong>why</strong>.</>,
-          <>Most men need only a <strong>history, exam, and blood work</strong>&mdash;the tier that also screens for diabetes and heart risk.</>,
+          <>Most men need only a <strong>history, exam, and blood work</strong>. These also screen for diabetes and heart risk.</>,
           <>Specialized testing (overnight monitoring, duplex ultrasound, an injection test) is reserved for specific situations.</>,
-          <>Treatment <strong>follows the cause</strong>&mdash;matched to what&apos;s wrong, never picked off a menu.</>,
+          <>Treatment <strong>follows the cause</strong>.</>,
         ]}
       />
 
@@ -144,8 +144,8 @@ export default function EdWorkupPage() {
               calls for it. <Link href="/learn/read-your-labs">Read your labs</Link>{" "}
               decodes what each one means, and this is the step that quietly
               screens for diabetes and heart risk. You can{" "}
-              <Link href="/directory">line up the blood work</Link>{" "}before your
-              visit if you&apos;d rather walk in with numbers.
+              <Link href="/labs#ed-workup">review the blood work checklist</Link>{" "}before your
+              visit.
             </Prose>
           </div>
         </div>
@@ -237,8 +237,7 @@ export default function EdWorkupPage() {
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK562253/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>. The figure&apos;s tiers and triggers follow the AUA guideline&apos;s indications for specialized testing.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a substitute for your own
-          workup. Diagnosis and any testing or treatment belong to a licensed
+          Diagnosis and any testing or treatment belong to a licensed
           clinician who can examine you and knows your history.
         </p>
       </div>

@@ -176,8 +176,7 @@ export default function ProductFormsPage() {
           Important note
         </p>
         <p className="sos-note">
-          This page is general education, not medical advice, and is not an
-          endorsement of any unapproved or off-label use. Product availability and
+          Product availability and
           approval status change over time. Verify current status, and make
           decisions with a licensed clinician.
         </p>

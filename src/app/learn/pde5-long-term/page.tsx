@@ -237,7 +237,6 @@ export default function Pde5Page() {
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK558978/" target="_blank" rel="noopener noreferrer">StatPearls: sildenafil pharmacology &amp; interactions</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a treatment protocol.
           Every drug and combination here is prescription-only and must be chosen,
           dosed, and monitored by a licensed clinician who knows your full
           history. Do not start, stop, or combine any of these on your own.

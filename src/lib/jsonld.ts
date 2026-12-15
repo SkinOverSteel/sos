@@ -1,5 +1,5 @@
-import { SITE } from "@/lib/site";
-import { articles, type Reviewer } from "@/lib/articles";
+import { SITE, editorialEntity } from "@/lib/site";
+import { articleCount, articles, type Reviewer } from "@/lib/articles";
 import { SOURCES } from "@/lib/sources";
 import { liveTools } from "@/lib/tools";
 import { CATEGORY_LABELS, CATEGORY_ORDER, rankedByCategory } from "@/lib/providers";
@@ -18,8 +18,6 @@ const ORG_REF = { "@id": ORG_ID } as const;
  * canonical entity to attach the whole site to.
  *
  * Deliberately omitted for now:
- *  - `sameAs`: added only when real, owned profiles exist (X, Reddit, YouTube,
- *    Wikidata). A lone code-repo link is a weak signal for a health entity.
  *  - WebSite `potentialAction` SearchAction: no /search results page exists yet;
  *    we don't advertise a sitelinks searchbox we can't serve.
  */
@@ -56,6 +54,11 @@ export function siteJsonLd() {
           "Premature ejaculation",
           "PDE5 inhibitors",
         ],
+        foundingDate: "2008",
+        sameAs: ["https://github.com/SkinOverSteel"],
+        correctionsPolicy: `${SITE.url}/methodology#corrections`,
+        ethicsPolicy: `${SITE.url}/methodology#ethics`,
+        actionableFeedbackPolicy: `${SITE.url}/methodology`,
         publishingPrinciples: `${SITE.url}/methodology`,
       },
       {
@@ -87,11 +90,7 @@ function reviewedBy(reviewer?: Reviewer | null) {
       ...(reviewer.url ? { url: reviewer.url } : {}),
     };
   }
-  return {
-    "@type": "Organization",
-    name: `${SITE.name} editorial desk`,
-    url: `${SITE.url}/methodology`,
-  };
+  return editorialEntity;
 }
 
 /**
@@ -126,7 +125,7 @@ export function withReview<T extends Record<string, unknown>>(base: T, slug: str
     dateModified: a.reviewed,
     lastReviewed: a.reviewed,
     reviewedBy: reviewedBy(a.reviewer),
-    author: ORG_REF,
+    author: editorialEntity,
     publisher: ORG_REF,
     isPartOf: { "@type": "CollectionPage", name: "Learn", url: `${SITE.url}/learn` },
     ...(related.length ? { relatedLink: related } : {}),
@@ -151,7 +150,7 @@ export function learnHubJsonLd() {
     publisher: ORG_REF,
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: articles.length,
+      numberOfItems: articleCount,
       itemListElement: articles.map((a, i) => ({
         "@type": "ListItem",
         position: i + 1,
@@ -213,7 +212,7 @@ export function directoryHubJsonLd() {
     name: "Find a provider",
     url: `${SITE.url}/directory`,
     description:
-      "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: ORG_REF,
     mainEntity: {

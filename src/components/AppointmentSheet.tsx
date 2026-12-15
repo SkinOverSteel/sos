@@ -155,7 +155,7 @@ export function AppointmentSheet() {
         />
         <p id={`${uid}-take-hint`} className="sos-note" style={{ marginTop: "6px", fontSize: "13px" }}>
           What, how much, how often, exactly as it is. Include anything that was not prescribed. This is
-          history-taking, not a confession: your clinician can only work with what they know.
+          history-taking, not a confession.
         </p>
       </section>
 

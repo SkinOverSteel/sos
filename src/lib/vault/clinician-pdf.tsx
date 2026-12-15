@@ -275,7 +275,7 @@ export function ClinicianPdf({ m }: { m: ClinicianModel }) {
           ))}
         </View>
 
-        <Text style={s.foot} fixed render={({ pageNumber, totalPages }) => `A conversation aid, not medical advice · page ${pageNumber} of ${totalPages}`} />
+        <Text style={s.foot} fixed render={({ pageNumber, totalPages }) => `For discussion with your clinician · page ${pageNumber} of ${totalPages}`} />
       </Page>
     </Document>
   );

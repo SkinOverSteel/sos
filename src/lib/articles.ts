@@ -3,7 +3,7 @@ import type { Grade } from "@/components/EvidenceBadge";
 /**
  * A named clinician who has reviewed a piece for medical accuracy.
  * Left null until a real credentialed reviewer signs on. We never
- * fabricate a byline or a credential (trust is the product).
+ * fabricate a byline or a credential.
  */
 export type Reviewer = {
   name: string;
@@ -436,9 +436,9 @@ export const articles: Article[] = [
     slug: "testosterone-test-cost",
     title: "What a testosterone blood test costs without insurance",
     deck:
-      "Self-pay list prices at three accredited labs, what each test measures, and which one you need.",
+      "What each test measures and how to compare quotes.",
     summary:
-      "A total-testosterone test listed at $63 to $75 self-pay, and a panel with SHBG and free testosterone at about $158, at the three accredited labs in our directory in November 2026. Why a diagnosis takes two morning draws, when SHBG is worth adding, and what moves the price.",
+      "Why a diagnosis takes two morning draws, when SHBG is worth adding, and what moves the price.",
     grade: "established",
     section: "Money & value",
     published: "2026-11-15",
@@ -650,3 +650,5 @@ export const articles: Article[] = [
     reviewer: null,
   },
 ];
+
+export const articleCount = articles.length;

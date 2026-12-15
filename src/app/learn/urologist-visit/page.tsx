@@ -164,7 +164,7 @@ export default function UrologistVisitPage() {
           fully hard. If that answer involves a compounded injectable, a
           telehealth prescription, or something you&apos;d rather not say out
           loud, say it out loud anyway. This is history-taking, not a
-          confession, and the clinician can only dose and interpret the test
+          confession. The clinician can only dose and interpret the test
           against your real physiology if they know it. Vagueness here is the
           most expensive modesty in medicine.
         </Prose>
@@ -290,9 +290,7 @@ export default function UrologistVisitPage() {
         </blockquote>
         <p className="sos-note" style={{ marginTop: "14px" }}>
           Shared by a contributor to Skin Over Steel, writing a book on what he
-          found. Fenced as lived experience, one man&apos;s account, not medical
-          advice, and included because the posture it describes, prepared, not
-          combative, is the one this whole page is teaching.
+          found. This is one man&apos;s account of coming prepared and working with his clinician.
         </p>
       </div>
 
@@ -324,7 +322,7 @@ export default function UrologistVisitPage() {
           <a href="https://www.ahrq.gov/questions/index.html" target="_blank" rel="noopener noreferrer">AHRQ: Questions To Ask Your Doctor</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a dosing guide. What
+          What
           you disclose belongs in your clinician&apos;s hands; what they
           prescribe, and at what dose, belongs in theirs. Cost figures are
           typical ranges reported by patients and vary by market and facility.

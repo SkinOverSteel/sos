@@ -192,8 +192,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
             </button>
             <button
               type="button"
-              className="sos-btn sos-btn--ghost"
-              style={ghostBtn}
+              style={{ background: "none", border: 0, color: "inherit", textDecoration: "underline", cursor: "pointer" }}
               onClick={() => fileRef.current?.click()}
             >
               Restore from backup
@@ -225,9 +224,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
             </ErrorState>
           ) : null
         }
-      >
-        <p className="sos-note">Record your baseline or restore a saved log.</p>
-      </EmptyState>
+      />
     );
   }
 

@@ -176,8 +176,7 @@ export default function CavernosographyPage() {
           <a href="https://www.nature.com/articles/3901177" target="_blank" rel="noopener noreferrer">Int J Impot Res (congruence of veno-occlusive parameters during DICC)</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a substitute for your own
-          workup. Whether this test is warranted, and what its findings mean for
+          Whether this test is warranted, and what its findings mean for
           you, belong to a licensed clinician who can examine you and knows your
           history.
         </p>

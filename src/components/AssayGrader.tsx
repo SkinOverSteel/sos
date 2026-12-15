@@ -248,7 +248,7 @@ export function AssayGrader() {
           ) : null}
 
           <div className="assay-actions" style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "18px" }}>
-            <button type="button" className="sos-btn sos-btn--ghost" onClick={() => window.print()}>
+            <button type="button" className="sos-home__more" onClick={() => window.print()}>
               Print / save as PDF
             </button>
             <Link
@@ -260,16 +260,16 @@ export function AssayGrader() {
               Calculate free T →
             </Link>
             <Link
-              href="/directory#lab"
-              className="sos-btn sos-btn--ghost"
+              href="https://hormonepanel.com/compare"
+              className="sos-home__more"
               data-track="assay_grader_out"
-              data-track-target="directory"
+              data-track-target="hormonepanel"
             >
-              Find a lab
+              Compare blood panels
             </Link>
             <Link
               href="/learn/read-your-labs"
-              className="sos-btn sos-btn--ghost"
+              className="sos-home__more"
               data-track="assay_grader_out"
               data-track-target="read-your-labs"
             >

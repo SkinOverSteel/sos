@@ -72,7 +72,7 @@ export default function SleepAndErectionsPage() {
         items={[
           <>In a controlled study, cutting healthy young men to ~5 hours a night for one week lowered daytime <strong>testosterone by about 10&ndash;15%</strong>.</>,
           <><strong>Obstructive sleep apnea</strong> is strongly associated with erectile dysfunction, through repeated overnight oxygen drops that strain blood vessels.</>,
-          <>Treating apnea <em>may</em> help erections, but the evidence is mixed and modest &mdash; the bigger reason to treat it is heart and metabolic health.</>,
+          <>Treating apnea <em>may</em> help erections, but the evidence is mixed and modest. The bigger reason to treat it is heart and metabolic health.</>,
           <>Loud snoring, witnessed breathing pauses, or waking unrefreshed are a <strong>medical lead worth following</strong>, not a lifestyle footnote.</>,
         ]}
       />
@@ -88,7 +88,7 @@ export default function SleepAndErectionsPage() {
           their daytime testosterone fall by roughly 10 to 15 percent, with the
           lowest levels in the afternoon, and they reported feeling worse as it
           dropped. It&apos;s a small study published as a research letter, so treat
-          the exact number as preliminary rather than precise &mdash; but the
+          the exact number as preliminary rather than precise, but the
           direction is consistent with what&apos;s known: chronic short sleep works
           against the hormonal system that supports{" "}
           <Link href="/learn/low-desire-vs-ed">desire</Link> and tissue health.
@@ -117,7 +117,7 @@ export default function SleepAndErectionsPage() {
             Loud habitual snoring, a partner noticing you stop breathing,
             morning headaches, waking unrefreshed, daytime sleepiness, or
             high blood pressure. Any of these plus erectile trouble is a
-            reasonable prompt to get screened for apnea &mdash; a test that can
+            reasonable prompt to get screened for apnea, a test that can
             change far more than your sex life.
           </Prose>
         </Callout>
@@ -130,12 +130,12 @@ export default function SleepAndErectionsPage() {
         <Prose size="base">
           Honestly: sometimes, partly. Reviews suggest that treating apnea (most
           often with CPAP) can improve erectile-function scores for some men, but
-          the high-quality evidence is limited and the effect is modest &mdash;
-          and for the ED itself, <Link href="/learn/pde5-lineup">PDE5 pills</Link>{" "}
+          the high-quality evidence is limited and the effect is modest.
+          For the ED itself, <Link href="/learn/pde5-lineup">PDE5 pills</Link>{" "}
           tend to outperform CPAP, with the two sometimes combined. So the honest
           framing isn&apos;t &ldquo;fix your sleep and the ED disappears.&rdquo;
           It&apos;s that untreated apnea is a drag on the system, a serious health
-          risk in its own right, and worth addressing regardless &mdash; with
+          risk in its own right, and worth addressing regardless, with
           better erections a plausible bonus rather than a promise. As everywhere
           in this library, the move is to find and treat the real cause, not to
           treat the symptom in isolation.
@@ -152,7 +152,7 @@ export default function SleepAndErectionsPage() {
           <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013169.pub2/full" target="_blank" rel="noopener noreferrer">Cochrane review: positive airway pressure therapy for erectile dysfunction in men with obstructive sleep apnoea</a>{" "}(the association is clear; the treatment benefit for ED is uncertain and modest).
         </p>
         <p className="sos-note">
-          General education, not medical advice. Whether sleep apnea or short
+          Whether sleep apnea or short
           sleep is driving your situation, and what to do about it, belong to a
           clinician who can evaluate you. If low mood is part of the picture,{" "}
           <Link href="/support">support is here</Link>.

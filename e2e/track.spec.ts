@@ -27,13 +27,13 @@ test("a directory outbound click names the listing and whether it is a referral"
   // Keep the test offline: the outbound request itself is aborted.
   await context.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
   await page.goto("/directory");
-  const link = page.locator("section#lab a[data-track='directory_outbound']").first();
+  const link = page.locator("section#telemedicine a[data-track='directory_outbound']").first();
   await link.evaluate((a) => a.setAttribute("target", "_self"));
   await link.evaluate((a) => a.addEventListener("click", (e) => e.preventDefault()));
   await link.click();
   const ev = (await events(page)).filter((e) => e.name === "directory_outbound");
   expect(ev).toHaveLength(1);
-  expect(ev[0].data?.category).toBe("lab");
+  expect(ev[0].data?.category).toBe("telemedicine");
   expect(ev[0].data?.referral).toMatch(/^(yes|no)$/);
   expect(ev[0].data?.provider).toBeTruthy();
 });

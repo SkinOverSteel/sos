@@ -21,6 +21,9 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
 
   return (
     <>
+      <footer className="sos-note" style={{ marginTop: "32px" }}>
+        <Link href="/methodology#corrections">Report a correction</Link>
+      </footer>
       <div style={{ marginTop: "48px" }}>
         <UtilityPanel rows={utilitiesForSection(current.section)} idPrefix={`article-${slug}`} steel />
       </div>

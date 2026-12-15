@@ -380,7 +380,7 @@ export default function TrtHighHematocritPage() {
           repletion, is thin-trialed and community-driven, and the page says
           so wherever it leans on that layer. Community-observed thresholds,
           the ferritin symptom numbers and the telmisartan reports, are flagged as
-          anecdote-grade. Not medical advice; the prescriber owns the
+          anecdote-grade. The prescriber owns the
           hematocrit plan, and a hematocrit at or above 54% is a prescriber
           conversation this week.
         </p>

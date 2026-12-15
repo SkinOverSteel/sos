@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
 import { vaultEnabled } from "@/lib/vault/flags";
@@ -138,8 +139,7 @@ export default function PrivacyPage() {
           We use privacy-friendly, aggregate analytics (Vercel Analytics) to see
           which pages get read. It also counts clicks on a small set of links:
           the ones that lead to the lab checklists and the provider directory,
-          and the links out to a lab or provider from the directory and the
-          test-cost article. Those counts record
+          and outbound links to hormonepanel.com and directory providers. Those counts record
           which link was used and on which page. We also count actions such as
           running the testosterone calculator. Its calculation event includes
           the tool name, without lab values or results. We exclude the Log, Vault, appointment sheet,
@@ -156,13 +156,9 @@ export default function PrivacyPage() {
 
       <Section title="Leaving the site: the provider directory">
         <Prose>
-          When you click through to a lab, pharmacy, or telemedicine provider from
-          the directory, you leave Skin Over Steel and land on their site, under
-          their privacy practices rather than ours. Some of those links are
-          affiliate links, disclosed as such, which may carry a referral tag so
-          the provider knows the visit came from us. We send them no information
-          about you; the click is simply you visiting them. A paid relationship
-          never moves a ranking or an evidence grade.
+          When you follow a link to hormonepanel.com or a provider, that
+          site’s privacy policy applies. Lab links on hormonepanel.com may
+          include a referral tag. <Link href="/disclosure">How referrals work</Link>
         </Prose>
       </Section>
 

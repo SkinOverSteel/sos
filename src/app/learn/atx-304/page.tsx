@@ -88,7 +88,7 @@ export default function Atx304Page() {
           AMPK, short for AMP-activated protein kinase, helps cells respond to their energy state. The ATX-304 program aims to influence that signaling network alongside mitochondrial activity, increasing fuel use rather than simply presenting another appetite-suppression pitch. Cambrian describes it as a peripherally restricted, oral small molecule targeting obesity and associated metabolic disease.<Cite ids={[1, 6]} />
         </Prose>
         <Prose>
-          The pharmacology is not just &quot;metformin, but stronger.&quot; Earlier O304 work described preservation of the activating phosphorylation of AMPK. More recent research also describes increased mitochondrial respiration, including uncoupling; the sponsor&apos;s 2026 mechanistic report says AMPK activation was not secondary to falling cellular ATP levels.<Cite ids={[3, 4, 6]} />
+          ATX-304 differs from metformin in how it acts on cells. Earlier O304 work described preservation of the activating phosphorylation of AMPK. More recent research also describes increased mitochondrial respiration, including uncoupling; the sponsor&apos;s 2026 mechanistic report says AMPK activation was not secondary to falling cellular ATP levels.<Cite ids={[3, 4, 6]} />
         </Prose>
         <p className="sos-note">
           Those are mechanistic findings, not proof that the drug reproduces an exercise program. A pathway shared with exercise does not establish equivalent strength, fitness, or health outcomes. &quot;Exercise mimetic&quot; describes the research ambition, not permission to retire your legs.
