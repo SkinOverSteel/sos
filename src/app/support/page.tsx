@@ -32,6 +32,10 @@ const jsonLd = {
   url: `${SITE.url}/support`,
   description:
     "Harm-reduction guidance for a prolonged erection after penile injection therapy: the clock, the rescue doses published in standard patient handouts, and the ER reversal procedure (aspiration, phenylephrine, shunting).",
+  speakable: {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["#four-hour-emergency"],
+  },
   about: { "@type": "MedicalCondition", name: "Priapism" },
   audience: { "@type": "Patient" },
   publisher: { "@id": `${SITE.url}/#org` },
@@ -85,9 +89,9 @@ export default function SupportPage() {
               color: "var(--sos-text-hi)",
             }}
           >
-            An erection lasting 4 hours or longer (or one that is severely
+            <span id="four-hour-emergency">An erection lasting 4 hours or longer (or one that is severely
             painful) is a urological emergency. Go to the nearest emergency room
-            now.
+            now.</span>
           </p>
           <p
             style={{

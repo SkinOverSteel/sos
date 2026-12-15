@@ -18,8 +18,6 @@ const ORG_REF = { "@id": ORG_ID } as const;
  * canonical entity to attach the whole site to.
  *
  * Deliberately omitted for now:
- *  - `sameAs`: added only when real, owned profiles exist (X, Reddit, YouTube,
- *    Wikidata). A lone code-repo link is a weak signal for a health entity.
  *  - WebSite `potentialAction` SearchAction: no /search results page exists yet;
  *    we don't advertise a sitelinks searchbox we can't serve.
  */
@@ -56,6 +54,11 @@ export function siteJsonLd() {
           "Premature ejaculation",
           "PDE5 inhibitors",
         ],
+        foundingDate: "2008",
+        sameAs: ["https://github.com/SkinOverSteel"],
+        correctionsPolicy: `${SITE.url}/methodology#corrections`,
+        ethicsPolicy: `${SITE.url}/methodology#ethics`,
+        actionableFeedbackPolicy: `${SITE.url}/methodology`,
         publishingPrinciples: `${SITE.url}/methodology`,
       },
       {
