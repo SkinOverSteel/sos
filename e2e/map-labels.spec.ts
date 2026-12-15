@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 test("map labels keep their screen size when resized and zoomed", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/map");
+  // National HexMap mounts on /near-me (canonical care surface); /map is static.
+  await page.goto("/near-me");
   const denver = page.locator(".map-plot text").filter({ hasText: /^Denver$/ });
   const screenSize = () => denver.evaluate(node =>
     parseFloat(getComputedStyle(node).fontSize) * (node as SVGTextElement).getScreenCTM()!.a
