@@ -52,6 +52,9 @@
   --sos-prose-base: 16px;   /* article body (was the dominant inline override) */
   --sos-prose-lg: 18px;     /* default .sos-prose / standfirst-adjacent */
 
+  /* ---- reading measure ---- article body line length only.
+     Tool / shared shells keep max-width: 760px (.sos-container, letterhead). */
+  --sos-measure: 62ch;
   /* ---- field stack ---- extracted from LogTool <Field> + .sos-field/.sos-label.
      <Field> is the only API for label+control+hint; do not reintroduce the
      inline marginBottom/fontSize pair on form stacks. */
