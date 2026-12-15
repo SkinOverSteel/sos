@@ -2,6 +2,7 @@
 
 import { Field } from "@/components/Field";
 import { useState } from "react";
+import { ErrorState } from "@/components/ErrorState";
 import type { Poi } from "@/lib/nearme";
 
 /**
@@ -144,7 +145,11 @@ export function SubmitReport({ poi, kind, onClose }: Props) {
             </button>
             <span className="sos-note">Your report and a browser-generated identifier go to our moderation queue. Approved information may be published. Leave out personal details and medical history.</span>
           </div>
-          {state === "error" && <p role="alert" className="sos-note" style={{ color: "var(--sos-copper)" }}>{msg}</p>}
+          {state === "error" && (
+            <ErrorState tone="signal" className="sos-note">
+              {msg}
+            </ErrorState>
+          )}
         </form>
       )}
     </div>

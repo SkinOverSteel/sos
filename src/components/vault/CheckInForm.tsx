@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import type { FormState } from "@/app/vault/actions";
 import { Field } from "@/components/Field";
 import { CONFIDENCE_ANCHORS, FIRMNESS_ANCHORS } from "@/lib/log";
+import { ErrorState } from "@/components/ErrorState";
 
 function Scale({ name, label, anchors }: { name: string; label: string; anchors: string[] }) {
   const [value, setValue] = useState(0);
@@ -58,7 +59,7 @@ export function CheckInForm({
       <button type="submit" className="sos-btn sos-btn--primary" disabled={pending}>
         {pending ? "Saving…" : "Add check-in"}
       </button>
-      {state?.error && <p className="sos-vault__error" role="alert">{state.error}</p>}
+      {state?.error && <ErrorState className="sos-vault__error">{state.error}</ErrorState>}
       {state?.ok && <p className="sos-vault__ok" role="status">Check-in saved.</p>}
     </form>
   );

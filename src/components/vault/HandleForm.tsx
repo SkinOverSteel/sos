@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { changeHandle, chooseHandle, type FormState } from "@/app/vault/actions";
 import { Field } from "@/components/Field";
+import { ErrorState } from "@/components/ErrorState";
 
 /**
  * Handle picker. "choose" is the first-sign-in step (/vault/welcome);
@@ -47,7 +48,7 @@ export function HandleForm({
       <button type="submit" className="sos-btn sos-btn--primary" disabled={pending}>
         {pending ? "Saving…" : mode === "change" ? "Change handle" : "Use this handle"}
       </button>
-      {state?.error && <p className="sos-vault__error" role="alert">{state.error}</p>}
+      {state?.error && <ErrorState className="sos-vault__error">{state.error}</ErrorState>}
       {state?.ok && mode === "change" && <p className="sos-vault__ok" role="status">Handle updated.</p>}
     </form>
   );

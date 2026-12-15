@@ -15,6 +15,8 @@ import type { ProtocolSummary } from "@/lib/log-repo/types";
 import { CATEGORIES } from "@/lib/vault/protocol-model";
 import { Field } from "@/components/Field";
 import { createProtocol, startCheckout } from "./actions";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
@@ -72,7 +74,9 @@ function Dashboard({ scope, rows, readOnly, welcome }: { scope: string; rows: Pr
           ))}
         </ul>
       ) : (
-        <p className="sos-note">No protocols yet. Start one below, or bring over the log from this browser.</p>
+        <EmptyState variant="inline">
+          <p className="sos-note">No protocols yet. Start one below, or bring over the log from this browser.</p>
+        </EmptyState>
       )}
 
       {!readOnly && <div className="sos-vault__grid">
@@ -191,7 +195,7 @@ async function Marketing({
             Payment received. Stripe is still confirming it; refresh in a minute.
           </p>
         )}
-        {billingUnavailable && <p className="sos-vault__error">Checkout isn&apos;t available right now. Nothing was charged.</p>}
+        {billingUnavailable && <ErrorState className="sos-vault__error">Checkout isn&apos;t available right now. Nothing was charged.</ErrorState>}
         {prices.length ? (
           <div className="sos-vault__grid">
             {prices.map((p) => (

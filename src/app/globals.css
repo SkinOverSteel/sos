@@ -723,6 +723,20 @@ a.sos-card:hover {
   margin: 0;
   mix-blend-mode: multiply;
 }
+/* Hub / panorama frames: no plate multiply; image fills via cover crop. */
+.sos-figure--frame {
+  margin: 0;
+}
+.sos-figure--frame .sos-figure__frame {
+  height: 100%;
+  min-height: 0;
+}
+.sos-figure--frame .sos-figure__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+}
 /* ink (fill) and stroke utilities, scoped to figures */
 .sos-figure .f-hi { fill: var(--sos-text-hi); }
 .sos-figure .f-md { fill: var(--sos-text-md); }
@@ -1328,7 +1342,33 @@ a.sos-card:hover {
   text-underline-offset: 3px;
 }
 .sos-lib__empty {
-  padding: 22px 24px;
+  padding: var(--sos-empty-pad-y) var(--sos-empty-pad-x);
+}
+.sos-empty__title {
+  margin-bottom: var(--sos-empty-title-gap);
+}
+
+/* ---- error states ---- <ErrorState> tones; vault keeps .sos-vault__error alias */
+.sos-error {
+  margin: var(--sos-error-margin-top) 0 0;
+  font-family: var(--sos-mono);
+  font-size: var(--sos-text-sm);
+}
+.sos-error--emergency {
+  color: var(--sos-emergency);
+}
+.sos-error--signal {
+  color: var(--sos-copper);
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+.sos-error--storage {
+  /* metrics on .sos-log-storage-warning below for zero-shift with existing sites */
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0;
 }
 
 .sos-lib__group + .sos-lib__group {
@@ -2684,8 +2724,8 @@ a.sos-card:hover {
 .sos-log-status strong { color: var(--sos-text-hi); }
 
 .sos-log-storage-warning {
-  margin: 12px 0 0;
-  padding: 12px 16px;
+  margin: var(--sos-error-banner-margin-top) 0 0;
+  padding: var(--sos-error-banner-pad-y) var(--sos-error-banner-pad-x);
   border-inline-start: 2px solid var(--sos-copper);
   background: var(--sos-e1);
 }
