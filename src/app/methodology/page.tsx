@@ -108,13 +108,16 @@ export default function MethodologyPage() {
         </ul>
       </Section>
 
-      <Section title="When we're wrong">
+      <Section id="corrections" title="Corrections">
         <Prose size="base">
-          Evidence moves, and so will these pages. When the research shifts, a
-          grade can be <strong>downgraded</strong>{" "}and the review date updated;
-          material corrections are made in the open rather than quietly. This
-          site&apos;s content and code are public, which is the point: a
-          standard you can audit is the only kind worth publishing.
+          <a href="https://github.com/SkinOverSteel/sos/issues/new">Report an error on GitHub</a>.
+          Include the page URL, the sentence in question, and a source we can check.
+          Reports are public. Leave out names, lab reports, and personal health details.
+        </Prose>
+        <Prose size="base">
+          We check the original source and publish material corrections on
+          the affected page. When the evidence changes, we revisit the grade
+          and update the review date.
         </Prose>
       </Section>
 
