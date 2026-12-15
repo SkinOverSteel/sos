@@ -57,13 +57,15 @@ export function Figure(props: FigureProps) {
       </div>
       <figcaption className="sos-figure__cap">
         {/*
-          Keep "Fig. N" inside the Prose <p> so it stays inline with the caption
-          (pre-extraction layout). A floated sibling escapes figcaption and can
-          change wrapping in later blocks (e.g. .journal-sources height).
+          Keep "Fig. N" inside the Prose <p> (inline with caption). No size token:
+          captions keep the 14.5px .sos-figure__cap measure via CSS inherit so we
+          do not lose the cascade to .sos-prose--sm modifiers.
         */}
-        <Prose size="sm" className="sos-figure__prose">
+        <Prose className="sos-figure__prose">
           {num !== undefined ? (
-            <span className="sos-figure__num">Fig. {num}</span>
+            <>
+              <span className="sos-figure__num">Fig. {num}</span>{" "}
+            </>
           ) : null}
           {caption}
         </Prose>

@@ -72,7 +72,7 @@
   html main .reading-paper .sos-prose.sos-prose--sm { font-size: var(--sos-prose-sm); }
   html main .reading-paper .sos-prose.sos-prose--base { font-size: var(--sos-prose-base); }
   html main .reading-paper .sos-prose.sos-prose--lg { font-size: var(--sos-prose-lg); }
-  html main .reading-paper .sos-figure__cap .sos-figure__prose {
+  html main .reading-paper .sos-figure__cap .sos-prose.sos-figure__prose {
     font: inherit;
     font-size: inherit;
     line-height: inherit;

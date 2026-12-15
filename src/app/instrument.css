@@ -28,7 +28,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .sos-journal article:is(.sos-container, .sos-article) .sos-prose.sos-prose--lg {
     font-size: var(--sos-prose-lg);
   }
-  .sos-journal article .sos-figure__cap .sos-figure__prose {
+  .sos-journal article:is(.sos-container, .sos-article) .sos-figure__cap .sos-prose.sos-figure__prose {
     font: inherit;
     font-size: inherit;
     line-height: inherit;
