@@ -72,6 +72,13 @@
   html main .reading-paper .sos-prose.sos-prose--sm { font-size: var(--sos-prose-sm); }
   html main .reading-paper .sos-prose.sos-prose--base { font-size: var(--sos-prose-base); }
   html main .reading-paper .sos-prose.sos-prose--lg { font-size: var(--sos-prose-lg); }
+  html main .reading-paper .sos-figure__cap .sos-prose.sos-figure__prose {
+    font: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+  }
   html main .reading-paper .sos-card { border-radius: 5px; }
   html main .reading-paper :focus-visible { outline-color: #006682; }
   html main .reading-paper .journal-byline { min-width: 0; }

@@ -28,6 +28,13 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .sos-journal article:is(.sos-container, .sos-article) .sos-prose.sos-prose--lg {
     font-size: var(--sos-prose-lg);
   }
+  .sos-journal article:is(.sos-container, .sos-article) .sos-figure__cap .sos-prose.sos-figure__prose {
+    font: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+  }
   .sos-journal .lab-guide__example { border-inline-start: 3px solid var(--sos-signal); }
   .lab-guide__example .sos-btn {
     max-width: 100%;
