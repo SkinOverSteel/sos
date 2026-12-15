@@ -1,5 +1,5 @@
-import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
+import { ToolShell } from "@/components/ToolShell";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
@@ -58,49 +58,13 @@ const breadcrumbLd = {
 
 export default function ErectileFunctionScorePage() {
   return (
-    <div className="sos-container">
+    <ToolShell
+      slug="erectile-function-score"
+      kind="Self-assessment"
+      title="SHIM score (IIEF-5)"
+    >
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbLd} />
-
-      <nav aria-label="Breadcrumb" style={{ marginBottom: "14px" }}>
-        <ol
-          style={{
-            listStyle: "none",
-            display: "flex",
-            gap: "8px",
-            flexWrap: "wrap",
-            margin: 0,
-            padding: 0,
-            fontFamily: "var(--sos-mono)",
-            fontSize: "12px",
-            letterSpacing: "0.06em",
-            color: "var(--sos-text-lo)",
-          }}
-        >
-          <li>
-            <Link href="/" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">›</li>
-          <li>
-            <Link href="/tools" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
-              Tools
-            </Link>
-          </li>
-          <li aria-hidden="true">›</li>
-          <li aria-current="page" style={{ color: "var(--sos-text-lo)" }}>
-            SHIM score (IIEF-5)
-          </li>
-        </ol>
-      </nav>
-
-      <p className="sos-kicker" style={{ marginBottom: "14px" }}>
-        <ToolIcon slug="erectile-function-score" className="instrument-mark" />Tools · <b>Self-assessment</b>
-      </p>
-      <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        SHIM score (IIEF-5)
-      </h1>
 
       <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
         This is the <strong>IIEF-5</strong>, also called the SHIM, a five-question
@@ -148,6 +112,6 @@ export default function ErectileFunctionScorePage() {
       </div>
 
       <Faq slug="erectile-function-score" />
-    </div>
+    </ToolShell>
   );
 }
