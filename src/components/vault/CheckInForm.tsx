@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import type { FormState } from "@/app/vault/actions";
+import { Field } from "@/components/Field";
 import { CONFIDENCE_ANCHORS, FIRMNESS_ANCHORS } from "@/lib/log";
 
 function Scale({ name, label, anchors }: { name: string; label: string; anchors: string[] }) {
@@ -40,23 +41,20 @@ export function CheckInForm({
   return (
     <form action={action} key={round}>
       <div className="sos-vault__fields">
-        <div className="sos-vault__field">
-          <label className="sos-label" htmlFor="ci-date">Date</label>
-          <input id="ci-date" name="date" type="date" defaultValue={today} className="sos-field" />
-        </div>
+        <Field id="ci-date" className="sos-vault__field" label="Date">
+          <input name="date" type="date" defaultValue={today} className="sos-field" />
+        </Field>
       </div>
       <div className="sos-vault__fields">
         <Scale name="firmness" label="Hard enough for penetration" anchors={FIRMNESS_ANCHORS} />
         <Scale name="confidence" label="Confidence" anchors={CONFIDENCE_ANCHORS} />
       </div>
-      <div className="sos-vault__field">
-        <label className="sos-label" htmlFor="ci-side">Side effects or warning signs</label>
-        <textarea id="ci-side" name="sideEffects" rows={2} maxLength={1000} className="sos-field" />
-      </div>
-      <div className="sos-vault__field">
-        <label className="sos-label" htmlFor="ci-notes">Notes</label>
-        <textarea id="ci-notes" name="notes" rows={2} maxLength={4000} className="sos-field" />
-      </div>
+      <Field id="ci-side" className="sos-vault__field" label="Side effects or warning signs">
+        <textarea name="sideEffects" rows={2} maxLength={1000} className="sos-field" />
+      </Field>
+      <Field id="ci-notes" className="sos-vault__field" label="Notes">
+        <textarea name="notes" rows={2} maxLength={4000} className="sos-field" />
+      </Field>
       <button type="submit" className="sos-btn sos-btn--primary" disabled={pending}>
         {pending ? "Saving…" : "Add check-in"}
       </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Field } from "@/components/Field";
 import { useState } from "react";
 import type { Poi } from "@/lib/nearme";
 
@@ -133,10 +134,9 @@ export function SubmitReport({ poi, kind, onClose }: Props) {
             </div>
           )}
 
-          <div>
-            <label className="sos-label" htmlFor="nm-note">Note (optional, no names)</label>
-            <textarea id="nm-note" className="sos-field" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
-          </div>
+          <Field id="nm-note" label="Note (optional, no names)" style={{ marginBottom: 0 }}>
+            <textarea className="sos-field" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
+          </Field>
 
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
             <button type="submit" className="sos-btn sos-btn--primary" disabled={state === "sending"} style={{ border: 0, cursor: "pointer" }}>

@@ -13,6 +13,7 @@ import { billingEnabled } from "@/lib/vault/flags";
 import { ReadOnlyBanner } from "@/components/vault/ReadOnlyBanner";
 import type { ProtocolSummary } from "@/lib/log-repo/types";
 import { CATEGORIES } from "@/lib/vault/protocol-model";
+import { Field } from "@/components/Field";
 import { createProtocol, startCheckout } from "./actions";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
@@ -77,23 +78,20 @@ function Dashboard({ scope, rows, readOnly, welcome }: { scope: string; rows: Pr
       {!readOnly && <div className="sos-vault__grid">
         <form action={createProtocol} className="sos-card">
           <p className="sos-kicker">Start a protocol</p>
-          <div className="sos-vault__field">
-            <label className="sos-label" htmlFor="np-title">Title</label>
-            <input id="np-title" name="title" className="sos-field" maxLength={120} required placeholder="e.g. Spring 2027 trial" />
-          </div>
-          <div className="sos-vault__field">
-            <label className="sos-label" htmlFor="np-goal">Goal, in your words</label>
-            <textarea id="np-goal" name="goal" className="sos-field" rows={2} maxLength={500} />
-          </div>
-          <div className="sos-vault__field">
-            <label className="sos-label" htmlFor="np-cat">Category</label>
-            <select id="np-cat" name="category" className="sos-field" defaultValue="">
+          <Field id="np-title" className="sos-vault__field" label="Title">
+            <input name="title" className="sos-field" maxLength={120} required placeholder="e.g. Spring 2027 trial" />
+          </Field>
+          <Field id="np-goal" className="sos-vault__field" label="Goal, in your words">
+            <textarea name="goal" className="sos-field" rows={2} maxLength={500} />
+          </Field>
+          <Field id="np-cat" className="sos-vault__field" label="Category">
+            <select name="category" className="sos-field" defaultValue="">
               <option value="">Not decided yet</option>
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>{INTERVENTIONS[c].label}</option>
               ))}
             </select>
-          </div>
+          </Field>
           <button type="submit" className="sos-btn sos-btn--primary">Start protocol</button>
         </form>
 

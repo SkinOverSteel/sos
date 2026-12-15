@@ -1,10 +1,11 @@
 "use client";
 
-import { cloneElement, isValidElement, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { LogTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
+import { Field } from "@/components/Field";
 import { LogTrend, type TrendPoint } from "@/components/LogTrend";
 import {
   CONFIDENCE_ANCHORS,
@@ -71,36 +72,6 @@ function Section({
       </div>
       {children}
     </section>
-  );
-}
-
-function Field({
-  label,
-  hint,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  /** A single input, textarea, or select; it receives the label's id. */
-  children: React.ReactElement<{ id?: string; "aria-describedby"?: string }>;
-}) {
-  const id = useId();
-  const hintId = hint ? `${id}-hint` : undefined;
-  const control = isValidElement(children)
-    ? cloneElement(children, { id, "aria-describedby": hintId })
-    : children;
-  return (
-    <div style={{ marginBottom: "16px" }}>
-      <label className="sos-label" htmlFor={id}>
-        {label}
-      </label>
-      {control}
-      {hint && (
-        <p id={hintId} className="sos-note" style={{ marginTop: "6px", fontSize: "13px" }}>
-          {hint}
-        </p>
-      )}
-    </div>
   );
 }
 

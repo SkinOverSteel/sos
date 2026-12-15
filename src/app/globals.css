@@ -480,22 +480,30 @@ a.sos-card:hover {
 .sos-label {
   display: block;
   font-family: var(--sos-mono);
-  font-size: 12px;
+  font-size: var(--sos-text-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--sos-text-md);
-  margin-bottom: 8px;
+  margin-bottom: var(--sos-space-2);
+}
+/* Label + control + optional hint. Prefer <Field> over hand-rolled stacks. */
+.sos-field-stack {
+  margin-bottom: var(--sos-field-stack-gap);
+}
+.sos-field-hint {
+  margin-top: var(--sos-field-hint-gap);
+  font-size: var(--sos-field-hint-size);
 }
 .sos-field {
   width: 100%;
   min-width: 0;
   font-family: var(--sos-mono);
-  font-size: 15px;
+  font-size: var(--sos-field-font-size);
   color: var(--sos-text-hi);
   background: var(--sos-e1);
   border: 1px solid var(--sos-line);
-  border-radius: 8px;
-  padding: 11px 13px;
+  border-radius: var(--sos-radius);
+  padding: var(--sos-field-pad-y) var(--sos-field-pad-x);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .sos-field:focus {
