@@ -88,7 +88,7 @@ export default function EdWorkupPage() {
       />
 
       <Callout label="Start with a number">
-        <Prose size="base" style={{ margin: 0 }}>
+        <Prose style={{ margin: 0 }}>
           <strong>Not sure where you land?</strong>{" "}The{" "}
           <Link href="/tools/erectile-function-score">two-minute self-check</Link>{" "}
           scores the same five-question screen clinicians use: a number to bring
@@ -183,7 +183,7 @@ export default function EdWorkupPage() {
 
       <section>
         <h2 id="specialized">When the basics aren&apos;t enough</h2>
-        <Prose size="base">
+        <Prose>
           Most men never need more than a history, an exam, and blood work. And
           it&apos;s worth knowing that up front. A minority need more.{" "}
           <strong>Specialized testing</strong>. Overnight erection monitoring
