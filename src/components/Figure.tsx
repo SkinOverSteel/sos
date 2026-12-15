@@ -1,28 +1,67 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
+import { Prose } from "@/components/Prose";
 
-type FigureProps = {
+type FigureChrome = {
   /** Figure number within the article, rendered as a mono kicker ("FIG. 1"). */
   num?: number;
   /** Plain-prose caption. Say what the picture shows and the one thing to take from it. */
   caption: ReactNode;
-  children: ReactNode;
 };
 
+type FigureSvgProps = FigureChrome & {
+  /** Inline SVG (or other) figure body. */
+  children: ReactNode;
+  src?: undefined;
+  alt?: undefined;
+  width?: undefined;
+  height?: undefined;
+};
+
+type FigureImageProps = FigureChrome & {
+  /** Editorial photograph or engraved plate. */
+  src: string;
+  /** Required for photo figures — build fails without it. */
+  alt: string;
+  width: number;
+  height: number;
+  children?: undefined;
+};
+
+export type FigureProps = FigureSvgProps | FigureImageProps;
+
 /**
- * Frame for an original explanatory figure (an inline SVG built from the
- * design tokens). The frame, caption, and figure kicker are shared chrome so
- * every figure on the site reads as one instrument. Motion inside a figure
- * must be CSS-driven so the global prefers-reduced-motion rule stills it.
+ * Shared figure chrome: frame, optional "Fig. N" kicker, and a Prose caption.
+ * SVG figures pass `children`; editorial images pass `src` / `alt` / `width` /
+ * `height` (alt is required in the image branch).
  */
-export function Figure({ num, caption, children }: FigureProps) {
+export function Figure(props: FigureProps) {
+  const { num, caption } = props;
+  const isPhoto = typeof props.src === "string";
+
   return (
-    <figure className="sos-figure">
-      <div className="sos-figure__frame">{children}</div>
+    <figure className={`sos-figure${isPhoto ? " sos-figure--photo" : ""}`}>
+      <div className="sos-figure__frame">
+        {isPhoto ? (
+          <Image
+            className="engraved-plate"
+            src={props.src}
+            alt={props.alt}
+            width={props.width}
+            height={props.height}
+            unoptimized
+          />
+        ) : (
+          props.children
+        )}
+      </div>
       <figcaption className="sos-figure__cap">
         {num !== undefined ? (
           <span className="sos-figure__num">Fig. {num}</span>
         ) : null}
-        {caption}
+        <Prose size="sm" className="sos-figure__prose">
+          {caption}
+        </Prose>
       </figcaption>
     </figure>
   );

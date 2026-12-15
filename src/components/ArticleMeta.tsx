@@ -1,9 +1,11 @@
 import { GRADES } from "@/lib/grade-definitions";
 import { ArticleArt } from "@/components/EditorialFrame";
+import { Figure } from "@/components/Figure";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
+import { plateFigures, plates } from "@/assets/brand/editorial";
 
 const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -37,6 +39,11 @@ export function ArticleMeta({
     ? `Medically reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
     : "Editorial review only";
 
+  const plate = plates[slug];
+  const plateFig = plate
+    ? plateFigures[slug as keyof typeof plateFigures]
+    : undefined;
+
   return (
     <div className="journal-byline">
       <ReadingProgress />
@@ -60,7 +67,17 @@ export function ArticleMeta({
           How we review &rarr;
         </Link>
       </p>
-      <ArticleArt slug={slug} />
+      {plate && plateFig ? (
+        <Figure
+          src={`/editorial/${plate[0]}.webp`}
+          alt={plateFig.alt}
+          width={1536}
+          height={plate[1]}
+          caption={plateFig.caption}
+        />
+      ) : (
+        <ArticleArt slug={slug} />
+      )}
     </div>
   );
 }

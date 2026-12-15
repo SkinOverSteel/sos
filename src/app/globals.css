@@ -690,6 +690,32 @@ a.sos-card:hover {
   text-transform: uppercase;
   color: var(--sos-copper);
   margin-right: 10px;
+  float: left;
+  margin-top: 0.2em;
+}
+/* Prose caption inherits the figure caption measure — no fourth size token. */
+.sos-figure__cap .sos-figure__prose {
+  display: flow-root;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.sos-figure--photo .sos-figure__frame {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+}
+.sos-figure--photo {
+  margin: 24px 0 10px;
+}
+.sos-figure--photo .engraved-plate {
+  width: 100%;
+  height: auto;
+  margin: 0;
 }
 /* ink (fill) and stroke utilities, scoped to figures */
 .sos-figure .f-hi { fill: var(--sos-text-hi); }
@@ -2767,6 +2793,14 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
 }
 :is(.sos-journal, .sos-journal-care) .sos-prose.sos-prose--lg {
   font-size: var(--sos-prose-lg);
+}
+/* Figure captions keep the 14.5px caption measure, not the journal body clamp. */
+:is(.sos-journal, .sos-journal-care) .sos-figure__cap .sos-figure__prose {
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: 0;
 }
 :is(.sos-journal, .sos-journal-care) .sos-btn--primary {
   background: var(--journal-ink);
