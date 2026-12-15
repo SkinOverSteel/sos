@@ -64,15 +64,10 @@ export default function Home() {
                 <Link href="/learn" className="sos-btn sos-btn--primary">
                   Start where you are <span aria-hidden="true">→</span>
                 </Link>
-                <Link href="/support" className="sos-btn sos-btn--ghost">
+                <Link href="/support" className="sos-home__more">
                   Get support now
                 </Link>
               </div>
-              <p className="sos-note sos-home__support-note">
-                Get support now is the urgent page: what to do about an
-                erection lasting over four hours, when to go to the ER, and
-                crisis lines if you&apos;re struggling. Free, no sign-in.
-              </p>
             </div>
 
             <EditorialFrame frame="window" hero />
@@ -197,11 +192,9 @@ export default function Home() {
             ))}
           </ul>
           <p className="sos-note" style={{ marginTop: "18px" }}>
-            Not sure what to have drawn first?{" "}
             <Link href="/labs" data-track="labs_entry" data-track-from="home">
               The lab checklists
             </Link>{" "}
-            list which blood tests belong to which conversation.
           </p>
         </section>
 
@@ -293,7 +286,7 @@ export default function Home() {
               this device unless you export it.
             </p>
             <div className="sos-home__cta" style={{ marginTop: "24px" }}>
-              <Link href="/log" className="sos-btn sos-btn--primary">
+              <Link href="/log" className="sos-home__more">
                 Open the Log
               </Link>
             </div>

@@ -4,7 +4,7 @@ export type EmptyStateProps = {
   /** Optional title (Log cold start). Omit for note-only / library empties. */
   title?: ReactNode;
   /** Body copy (note, Prose, links). */
-  children: ReactNode;
+  children?: ReactNode;
   /**
    * Optional CTA row. Pass the full actions node (e.g. `.sos-log-actions`) so
    * page CSS keeps targeting the existing class.

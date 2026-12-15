@@ -123,7 +123,6 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     font-style: italic;
   }
   .sos-home__hero .sos-prose { line-height: 1.55; }
-  .sos-home__hero .sos-home__support-note { font: 400 14px/1.5 var(--sos-sans); max-width: 62ch; }
 
   .sos-home__hero .sos-home__cta { gap: 14px; margin-top: 28px; }
   .sos-home__cta .sos-btn {
