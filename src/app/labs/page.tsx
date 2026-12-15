@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArticleShell } from "@/components/ArticleShell";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { LabsCallout } from "@/components/LabsCallout";
@@ -8,6 +9,8 @@ import { SignalRail } from "@/components/SignalRail";
 import { LAB_PANELS, LAB_SOURCES } from "@/lib/labs";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
+
+const TOC = LAB_PANELS.map((p) => ({ id: p.id, label: p.title }));
 
 const TITLE = "Lab checklists: testosterone baseline, on-therapy monitoring, ED workup";
 const DESCRIPTION =
@@ -46,7 +49,7 @@ const jsonLd = {
 
 export default function LabsPage() {
   return (
-    <div className="sos-container">
+    <ArticleShell toc={TOC}>
       <JsonLd data={jsonLd} />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
         The workup · <b>Checklists</b>
@@ -70,6 +73,7 @@ export default function LabsPage() {
         marker.
       </p>
 
+      {/* Chip jump nav below 1080px; desktop uses the sticky Toc rail. */}
       <nav aria-label="Checklists" className="sos-labs__nav">
         {LAB_PANELS.map((p) => (
           <a key={p.id} href={`#${p.id}`} className="sos-chip">
@@ -166,6 +170,6 @@ export default function LabsPage() {
         </p>
       </div>
       <SignalRail className="sos-rail--close" />
-    </div>
+    </ArticleShell>
   );
 }

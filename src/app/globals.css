@@ -2084,6 +2084,9 @@ a.sos-card:hover {
   box-shadow: 0 0 0 3px var(--sos-copper-glow);
   border-radius: 0 6px 6px 0;
 }
+@media print {
+  .sos-toc { display: none !important; }
+}
 
 /* ---- long-form primitives (opt-in under .sos-article) ----
    The bare-element rules are guarded with :not([class]) so they only style the
@@ -2275,6 +2278,10 @@ a.sos-card:hover {
    with an empty outline box so the printed page works as a tick list ---- */
 .sos-labs__nav { display: flex; flex-wrap: wrap; gap: var(--sos-space-2); margin-top: var(--sos-space-6); }
 .sos-labs__nav .sos-chip { text-decoration: none; }
+/* Desktop reading layout owns jump links via sticky Toc; chips stay for <1080. */
+@media (min-width: 1080px) {
+  .sos-reading:not(.sos-reading--solo) .sos-labs__nav { display: none; }
+}
 .sos-labs__panel { margin-top: var(--sos-space-9); scroll-margin-top: var(--sos-space-6); }
 .sos-labs__title { font-size: clamp(22px, 3vw, 28px); }
 .sos-labs__lede { font-size: var(--sos-text-base); margin: var(--sos-space-3) 0 var(--sos-space-5); max-width: 60ch; }
