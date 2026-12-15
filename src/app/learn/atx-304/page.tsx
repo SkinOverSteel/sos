@@ -185,6 +185,11 @@ export default function Atx304Page() {
         </Prose>
       </Section>
 
+      <p className="sos-prose sos-prose--base">
+        For another example of how researchers measure metabolic outcomes, see{" "}
+        <Link href="/learn/retatrutide">what the retatrutide trials tested</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <h2 className="sos-kicker" style={{ marginBottom: "14px" }}>Sources &amp; important note</h2>
         <ul className="sos-note" style={{ listStyle: "none", padding: 0, display: "grid", gap: "14px" }}>

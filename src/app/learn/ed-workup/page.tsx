@@ -87,12 +87,13 @@ export default function EdWorkupPage() {
         ]}
       />
 
-      <Callout label="Start with a number">
+      <Callout label="Before your visit">
         <Prose style={{ margin: 0 }}>
-          <strong>Not sure where you land?</strong>{" "}The{" "}
-          <Link href="/tools/erectile-function-score">two-minute self-check</Link>{" "}
-          scores the same five-question screen clinicians use: a number to bring
-          into the workup below.
+          Use the <Link href="/tools/appointment-sheet">appointment sheet</Link> to
+          note when things changed, list medicines and write down your questions.
+          You can add a <Link href="/tools/erectile-function-score">self-check score</Link> if
+          you have one. Review and print your{" "}
+          <Link href="/prep-packet">visit summary</Link> before you go.
         </Prose>
       </Callout>
 

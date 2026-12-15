@@ -176,6 +176,11 @@ export default function LowDesirePage() {
         </Prose>
       </section>
 
+      <p className="sos-prose sos-prose--base">
+        Before changing your habits to raise testosterone, check{" "}
+        <Link href="/learn/semen-retention">why the day-seven study was retracted</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note

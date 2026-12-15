@@ -223,6 +223,11 @@ export default function Pde5Page() {
         </Prose>
       </Section>
 
+      <p className="sos-prose sos-prose--base">
+        At your next review,{" "}
+        <Link href="/learn/is-it-helping">weigh the benefits against side effects</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note

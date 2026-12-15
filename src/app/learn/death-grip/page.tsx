@@ -207,6 +207,11 @@ export default function DeathGripPage() {
         </Prose>
       </section>
 
+      <p className="sos-prose sos-prose--base">
+        If orgasm takes longer in different situations, consider{" "}
+        <Link href="/learn/delayed-ejaculation">other causes of delayed ejaculation</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note

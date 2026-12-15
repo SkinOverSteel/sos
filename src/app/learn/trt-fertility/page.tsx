@@ -217,6 +217,11 @@ export default function TrtFertilityPage() {
         </Prose>
       </section>
 
+      <p className="sos-prose sos-prose--base">
+        If you’ve heard that mesterolone protects fertility, read{" "}
+        <Link href="/learn/proviron-underground">what the fertility trials found</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note
