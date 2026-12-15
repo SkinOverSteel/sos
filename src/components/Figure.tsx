@@ -56,10 +56,15 @@ export function Figure(props: FigureProps) {
         )}
       </div>
       <figcaption className="sos-figure__cap">
-        {num !== undefined ? (
-          <span className="sos-figure__num">Fig. {num}</span>
-        ) : null}
+        {/*
+          Keep "Fig. N" inside the Prose <p> so it stays inline with the caption
+          (pre-extraction layout). A floated sibling escapes figcaption and can
+          change wrapping in later blocks (e.g. .journal-sources height).
+        */}
         <Prose size="sm" className="sos-figure__prose">
+          {num !== undefined ? (
+            <span className="sos-figure__num">Fig. {num}</span>
+          ) : null}
           {caption}
         </Prose>
       </figcaption>

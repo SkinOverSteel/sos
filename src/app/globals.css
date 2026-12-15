@@ -690,12 +690,9 @@ a.sos-card:hover {
   text-transform: uppercase;
   color: var(--sos-copper);
   margin-right: 10px;
-  float: left;
-  margin-top: 0.2em;
 }
 /* Prose caption inherits the figure caption measure — no fourth size token. */
 .sos-figure__cap .sos-figure__prose {
-  display: flow-root;
   margin: 0;
   font-family: inherit;
   font-size: inherit;
