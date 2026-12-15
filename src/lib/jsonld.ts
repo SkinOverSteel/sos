@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { SITE, editorialEntity } from "@/lib/site";
 import { articles, type Reviewer } from "@/lib/articles";
 import { SOURCES } from "@/lib/sources";
 import { liveTools } from "@/lib/tools";
@@ -87,11 +87,7 @@ function reviewedBy(reviewer?: Reviewer | null) {
       ...(reviewer.url ? { url: reviewer.url } : {}),
     };
   }
-  return {
-    "@type": "Organization",
-    name: `${SITE.name} editorial desk`,
-    url: `${SITE.url}/methodology`,
-  };
+  return editorialEntity;
 }
 
 /**
@@ -126,7 +122,7 @@ export function withReview<T extends Record<string, unknown>>(base: T, slug: str
     dateModified: a.reviewed,
     lastReviewed: a.reviewed,
     reviewedBy: reviewedBy(a.reviewer),
-    author: ORG_REF,
+    author: editorialEntity,
     publisher: ORG_REF,
     isPartOf: { "@type": "CollectionPage", name: "Learn", url: `${SITE.url}/learn` },
     ...(related.length ? { relatedLink: related } : {}),

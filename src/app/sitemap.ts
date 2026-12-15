@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { SITE, editorialPath } from "@/lib/site";
 import { articles } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
 import { METROS, STATES } from "@/lib/nearme";
@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/near-me/methodology", priority: 0.5 },
     { path: "/methodology", priority: 0.6 },
     { path: "/about", priority: 0.5 },
+    { path: editorialPath, priority: 0.5 },
     { path: "/disclosure", priority: 0.5 },
     { path: "/privacy", priority: 0.3 },
   ];
