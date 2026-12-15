@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Wolverine Blend: how two peptides became a meme",
     description:
-      "BPC-157 and TB-500, the \\",
+    "BPC-157 and TB-500, the \"Wolverine stack\": where each peptide actually came from (a Zagreb gastric-peptide lab and a racehorse barn), how a bodybuilding-forum healing thread became a TikTok genre, what WADA, USADA and the FDA have done about it, and why the human evidence is still essentially absent.",
     url: `${SITE.url}/learn/wolverine-blend`,
     siteName: SITE.name,
     type: "article",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "The Wolverine Blend: how two peptides became a meme",
     description:
-      "BPC-157 and TB-500, the \\",
+    "BPC-157 and TB-500, the \"Wolverine stack\": where each peptide actually came from (a Zagreb gastric-peptide lab and a racehorse barn), how a bodybuilding-forum healing thread became a TikTok genre, what WADA, USADA and the FDA have done about it, and why the human evidence is still essentially absent.",
   },
 };
 

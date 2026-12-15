@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "A brief history of men lying to their urologist",
     description:
-      "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \\",
+      "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \"psychogenic\" label. Plus what to actually say.",
     url: `${SITE.url}/learn/lying-to-your-urologist`,
     siteName: SITE.name,
     type: "article",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "A brief history of men lying to their urologist",
     description:
-      "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \\",
+      "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \"psychogenic\" label. Plus what to actually say.",
   },
 };
 
