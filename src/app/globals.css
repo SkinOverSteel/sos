@@ -2864,7 +2864,7 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   letter-spacing: inherit;
   color: inherit;
 }
-.sos-journal article .sos-prose { max-width: 70ch; }
+.sos-journal article .sos-prose { max-width: var(--sos-measure); }
 .sos-journal .sos-opt {
   min-height: 44px;
   color: var(--journal-ink);
