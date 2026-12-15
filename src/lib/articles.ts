@@ -650,3 +650,5 @@ export const articles: Article[] = [
     reviewer: null,
   },
 ];
+
+export const articleCount = articles.length;

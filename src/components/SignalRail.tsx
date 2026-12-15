@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
-import { articles } from "@/lib/articles";
+import { articleCount } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
 
 /**
@@ -14,7 +14,7 @@ export function SignalRail({ className }: { className?: string }) {
     <div className={["sos-home__rail", className].filter(Boolean).join(" ")}>
       <MorseSOS />
       <span>
-        <b>{articles.length}</b>{" "}
+        <b>{articleCount}</b>{" "}
         articles with evidence labels
       </span>
       <span>

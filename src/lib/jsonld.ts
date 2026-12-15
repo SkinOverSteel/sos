@@ -1,5 +1,5 @@
 import { SITE, editorialEntity } from "@/lib/site";
-import { articles, type Reviewer } from "@/lib/articles";
+import { articleCount, articles, type Reviewer } from "@/lib/articles";
 import { SOURCES } from "@/lib/sources";
 import { liveTools } from "@/lib/tools";
 import { CATEGORY_LABELS, CATEGORY_ORDER, rankedByCategory } from "@/lib/providers";
@@ -150,7 +150,7 @@ export function learnHubJsonLd() {
     publisher: ORG_REF,
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: articles.length,
+      numberOfItems: articleCount,
       itemListElement: articles.map((a, i) => ({
         "@type": "ListItem",
         position: i + 1,

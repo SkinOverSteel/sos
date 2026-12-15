@@ -9,7 +9,7 @@ import { STEPS, StepHeader, type StepKey } from "@/components/StepHeader";
 import { UtilityPanel } from "@/components/UtilityPanel";
 import { ToolIcon } from "@/components/ToolIcon";
 import { SignalRail } from "@/components/SignalRail";
-import { articles } from "@/lib/articles";
+import { articleCount, articles } from "@/lib/articles";
 import { ROUTES } from "@/lib/routes";
 import { liveTools } from "@/lib/tools";
 import { Prose } from "@/components/Prose";
@@ -103,7 +103,7 @@ export default function Home() {
             id="home-routes"
             step="understand"
             title="Where are you stuck?"
-            more={{ href: "/learn", label: `Browse all ${articles.length} in the library →` }}
+            more={{ href: "/learn", label: `Browse all ${articleCount} in the library →` }}
           >
             Pick the situation closest to yours. Each one opens on the page
             to read first.
