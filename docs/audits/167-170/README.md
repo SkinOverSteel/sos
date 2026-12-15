@@ -30,3 +30,7 @@ node scripts/audit-library.mjs > /tmp/sos-library.json
 ```
 
 The [script](../../../scripts/audit-library.mjs) uses local HTML and blocks browser requests. It records what is present before interaction. It does not follow external links, submit forms or inspect saved health information. The source ledger reports a separate point-in-time public reference check. Use the build for the revision under review.
+
+## Verification
+
+All 31 targeted Chromium tests passed against the local production build across the home, prep-packet, clinical, citations and labs suites. They cover existing behavior, including the calculator handoff and packet printing. Clinical approval and search performance remain outside these tests.
