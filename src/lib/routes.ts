@@ -64,7 +64,7 @@ export const ROUTES: Route[] = [
     bestFor:
       "An erection that has lasted too long, a reaction that worries you, or a question that needs an answer tonight.",
     leavesWith:
-      "The rescue ladder by the clock, what the ER actually does, and crisis resources one tap away.",
+      "When to go to the ER, what to tell the team and where to find crisis support.",
     href: "/support",
     startWith: "Support",
   },

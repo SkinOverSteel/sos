@@ -78,8 +78,8 @@ export default function WithdrawnErectionDrugsPage() {
           gas-station capsules with undeclared sildenafil or tadalafil analogs are
           the one category here that is actively hurting people right now, mostly
           men on nitrates who did not know they were taking a PDE5 inhibitor.
-          If you have taken one and have chest pain, fainting, or an erection
-          past four hours, that is an emergency room visit, not a forum post.
+          Seek emergency care now for chest pain, fainting, an erection
+          lasting four hours or longer, or severe pain sooner.
           Our{" "}
           <Link href="/learn/priapism-clock">priapism clock</Link>{" "}explains
           why the four-hour line matters.

@@ -235,9 +235,8 @@ export default function VenousLeakPage() {
         <p className="sos-note">
           Whether a venous leak is your problem, which tests you need, and
           what to do about it belong to a licensed clinician who can examine you
-          and knows your history. If something feels acutely wrong &mdash; a
-          painful erection that won&apos;t go down after four hours is an emergency
-          &mdash; <Link href="/support">get support now</Link>.
+          and knows your history. Go to the ER now for an erection
+          lasting four hours or longer or severe pain sooner. For more guidance, <Link href="/support">get support now</Link>.
         </p>
       </div>
 

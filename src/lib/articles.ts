@@ -378,7 +378,7 @@ export const articles: Article[] = [
     deck:
       "What trimix and other penile injections are, where they sit after pills, and how dosing is set by a prescriber.",
     summary:
-      "When PDE5 pills fail or can't be used, there's a real, effective second line, and the most reliable of it is trimix, injected. What it is, where it sits on the treatment ladder, how the dose actually gets set, numbers included, and the one rule that isn't optional: the four-hour priapism emergency.",
+      "How prescribers choose and monitor penile injections for ED. Go to the emergency department now for an erection lasting 4 hours or longer or severe pain sooner.",
     grade: "established",
     section: "Treatment & pharmacology",
     published: "2026-08-04",
@@ -495,11 +495,10 @@ export const articles: Article[] = [
   },
   {
     slug: "priapism-clock",
-    title: "The priapism clock: what a prolonged erection does, hour by hour",
-    deck:
-      "What ischemic priapism does to the penis hour by hour, and why four hours is the emergency line.",
+    title: "The priapism clock: when to go to the ER",
+    deck: "How a prolonged erection can damage tissue and when to get emergency care.",
     summary:
-      "Trapped blood turns acidotic within hours, smooth muscle starts dying by around hour twelve, and by hour thirty-six the odds of recovering an erection are grim. The ischemic priapism damage timeline from the AUA/SMSNA guideline, hour by hour, and what each hour means for the fix.",
+      "Go to the emergency department now for an erection lasting 4 hours or longer or severe pain sooner. Learn why blood flow matters and what the ER team checks.",
     grade: "established",
     section: "Quality & safety",
     published: "2026-08-30",
@@ -531,11 +530,10 @@ export const articles: Article[] = [
   },
   {
     slug: "stuck-cock-ring",
-    title: "The ER visit nobody talks about: the stuck cock ring",
-    deck:
-      "What happens when a constriction ring will not come off, how quickly it becomes an emergency, and what the ER does.",
+    title: "Stuck cock ring? Go to the ER now",
+    deck: "Why a ring that won’t come off needs emergency care even without pain.",
     summary:
-      "Constriction rings are supposed to come off after 30 minutes. When one won't, it's the same ischemic clock as priapism, wound around the outside: swelling tightens the trap, the injury grades climb with the hours, and the only variable that decides the outcome is how long you wait. The warning signs and what the ER actually does.",
+      "If a ring is stuck on your penis, go to the emergency department now. Learn what to say at triage and how the team checks for injury.",
     grade: "established",
     section: "Quality & safety",
     published: "2026-08-30",

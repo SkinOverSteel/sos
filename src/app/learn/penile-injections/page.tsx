@@ -1,3 +1,4 @@
+import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -6,21 +7,19 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { Figure } from "@/components/Figure";
-import { TitrationStaircase } from "@/components/figures/TitrationStaircase";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const summary = "How prescribers choose and monitor penile injections for ED. Go to the emergency department now for an erection lasting 4 hours or longer or severe pain sooner.";
+
 export const metadata: Metadata = {
   title: "Penile injections, when pills aren't enough",
-  description:
-    "When ED pills fail or can't be used, penile injection therapy (trimix) is the most effective second line. What it is, how the dose is actually set (with real numbers), where it stays legitimate, and the four-hour priapism rule that isn't optional.",
+  description: summary,
   alternates: { canonical: "/learn/penile-injections" },
   openGraph: {
     title: "Penile injections, when pills aren't enough",
-    description:
-      "When ED pills fail or can't be used, penile injection therapy (trimix) is the most effective second line. What it is, how the dose is actually set (with real numbers), where it stays legitimate, and the four-hour priapism rule that isn't optional.",
+    description: summary,
     url: `${SITE.url}/learn/penile-injections`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Penile injections, when pills aren't enough",
-    description:
-      "When ED pills fail or can't be used, penile injection therapy (trimix) is the most effective second line. What it is, how the dose is actually set (with real numbers), where it stays legitimate, and the four-hour priapism rule that isn't optional.",
+    description: summary,
   },
 };
 
@@ -38,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Penile injections, when pills aren't enough",
   url: `${SITE.url}/learn/penile-injections`,
-  description:
-    "Intracavernosal injection therapy (trimix/alprostadil) as second-line treatment for erectile dysfunction: how it works, how dosing is titrated, legitimate sourcing, and priapism safety.",
+  description: summary,
   about: { "@type": "MedicalTherapy", name: "Intracavernosal injection therapy" },
   audience: { "@type": "Patient" },
 };
@@ -48,6 +45,7 @@ export default function PenileInjectionsPage() {
   return (
     <article className="sos-container">
       <JsonLd data={withReview(jsonLd, "penile-injections")} />
+      <EmergencyNotice />
       <Breadcrumbs slug="penile-injections" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
         <b>Treatment &amp; pharmacology</b>
@@ -60,13 +58,9 @@ export default function PenileInjectionsPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        The pills work for most men, but not all, and not everyone can take them.
-        If <Link href="/learn/pde5-lineup">PDE5 inhibitors</Link>{" "}have stopped
-        working or were never an option, that is not a dead end: there is a real,
-        effective <strong>second line</strong>, and the most reliable part of it is
-        an injection. It is far less daunting than the word sounds, and it works
-        precisely where pills can&apos;t. Here is the honest picture: what it is,
-        where it sits, and the one rule that is never optional.
+        If pills haven’t helped or you can’t take them, a urologist may
+        offer penile injections. Before deciding, ask what the first office
+        visit involves and what to do if an erection lasts longer than expected.
       </Prose>
 
       <section>
@@ -95,9 +89,8 @@ export default function PenileInjectionsPage() {
             <div>
               <p className="sos-step__title">Second line: injections</p>
               <Prose size="base">
-                The most effective step when pills aren&apos;t enough, and the
-                focus of this page. It reliably produces an erection even when the
-                pills can&apos;t.
+                Injections act directly on erectile tissue and may help when
+                pills haven’t worked. Response varies.
               </Prose>
             </div>
           </div>
@@ -132,176 +125,44 @@ export default function PenileInjectionsPage() {
           What the injection actually is
         </h2>
         <Prose size="base">
-          The workhorse is <strong>trimix</strong> (a compounded blend of
-          alprostadil, papaverine, and phentolamine) delivered with a very fine
-          needle into the side of the shaft. It opens the blood vessels{" "}
-          <em>directly</em>, which is the whole point: it sidesteps the desire and
-          nerve signalling that pills depend on, so it works after prostate
-          surgery, with diabetic nerve damage, and in plenty of men for whom pills
-          simply don&apos;t. It&apos;s highly effective, and it&apos;s a genuine
-          prescription: written by a urologist, mixed by a licensed compounding
-          pharmacy, with the first dose given in the office. (Alprostadil alone is
-          the FDA-approved version; trimix reaches the same effect with a smaller
-          dose and less of the ache alprostadil can cause.)
+          Alprostadil is an FDA-approved injectable medicine for ED.
+          Trimix combines alprostadil, papaverine and phentolamine. A
+          licensed pharmacy compounds it for a prescription. Ask your
+          urologist about <Link href="/learn/product-forms">the formulation</Link>,
+          the pharmacy and what to expect from treatment.
         </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          How the dose actually gets set
-        </h2>
-        <Prose size="base" style={{ marginBottom: "16px" }}>
-          This is the part most pages refuse to print, and refusal is how men
-          get hurt: a man who has never seen what a normal trimix dose looks
-          like cannot tell when his is wrong, when the pharmacy mixed the wrong
-          strength, or when someone on a forum is telling him to freelance his
-          way into priapism. So here are the numbers the way a competent
-          program prints them on its handout, with what each one is for. They
-          are literacy, not a prescription: your prescriber still sets yours.
-        </Prose>
-
-        <div className="sos-card" style={{ display: "flex", flexDirection: "column", gap: "14px", marginBottom: "18px" }}>
-          <div>
-            <p className="sos-note" style={{ marginBottom: "6px" }}>
-              <strong>The standard trimix formulation</strong>
-            </p>
-            <Prose size="sm">
-              Papaverine 30&nbsp;mg/mL, phentolamine 1&nbsp;mg/mL, alprostadil
-              10&nbsp;mcg/mL is the common starting strength; stronger versions
-              (20 or 40&nbsp;mcg/mL of alprostadil) exist for men who stop
-              responding. What&apos;s on <em>your</em> vial label is the
-              difference between a dose and a guess, so read it.
-            </Prose>
-          </div>
-          <div>
-            <p className="sos-note" style={{ marginBottom: "6px" }}>
-              <strong>First doses</strong>
-            </p>
-            <Prose size="sm">
-              Standard programs start at <strong>0.05&nbsp;mL</strong> (that is
-              5 units on the insulin-style syringe, where 1 unit = 0.01&nbsp;mL)
-              and climb in <strong>0.05&nbsp;mL steps</strong>, with the first
-              injection given in the office. For reference, the FDA-labeled
-              single-drug version (alprostadil alone) starts at 2.5&nbsp;mcg and
-              titrates in 5 to 10&nbsp;mcg steps at least 24 hours apart.
-            </Prose>
-          </div>
-          <div>
-            <p className="sos-note" style={{ marginBottom: "6px" }}>
-              <strong>What &quot;right&quot; looks like</strong>
-            </p>
-            <Prose size="sm">
-              Onset in 5 to 20 minutes, an erection firm enough for intercourse
-              lasting <strong>under an hour</strong>. That is the official
-              titration target from the drug label itself. A dose that keeps you
-              hard for two or three hours is not a great dose; it is a warning
-              shot, and the answer is a lower one, not toughering it out.
-            </Prose>
-          </div>
-          <div>
-            <p className="sos-note" style={{ marginBottom: "6px" }}>
-              <strong>Frequency and ceiling</strong>
-            </p>
-            <Prose size="sm">
-              No more than <strong>3 times per week</strong>{" "}and never twice in
-              24 hours. Most protocols also cap the injected volume around
-              0.5&nbsp;mL per dose: past that, the fix is a stronger mix, not a
-              bigger puddle of the same one. And every few months you go back
-              to the prescriber so the dose, and the tissue, get checked.
-            </Prose>
-          </div>
-        </div>
-
-        <Figure
-          num={1}
-          caption={
-            <>
-              The handout, drawn. Left: the dose climbs one supervised step at a
-              time from 0.05 mL, five units on the insulin syringe, and most
-              programs stop adding volume near half a millilitre and change the
-              strength instead. Right: the label&apos;s own target is an erection
-              that lasts under an hour. Two to three hours means the dose is too
-              high, and four hours is the emergency line. Literacy, not a
-              prescription: your prescriber sets yours.
-            </>
-          }
-        >
-          <TitrationStaircase />
-        </Figure>
-
-        <Prose size="base">
-          Why the dose is never self-adjusted: priapism risk is dose-dependent,
-          and the curve is not forgiving. The same mechanism that makes trimix
-          reliable, that it ignores arousal entirely, means an overshoot has no
-          natural brake. That is why titration happens under supervision and
-          why{" "}
-          <Link href="/support">a written rescue plan</Link>{" "}
-          belongs in the same drawer as the vial. Knowing the numbers does not
-          make you your own prescriber. It makes you impossible to shortchange,
-          and faster to recognize an emergency.
-        </Prose>
-      </section>
-
-      <section style={{ marginTop: "44px" }}>
-        <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          The one rule that isn&apos;t optional: the four-hour mark
-        </h2>
-        <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
-          <Prose size="base" style={{ marginBottom: "12px" }}>
-            The trade for that reliability is precision. An erection that lasts{" "}
-            <strong>more than four hours is priapism. A medical emergency</strong>.
-            Trapped blood starves the tissue of oxygen, and left untreated it scars
-            it permanently (the same fibrosis behind{" "}
-            <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>), which can
-            cost you erections for good. It&apos;s uncommon, roughly{" "}
-            <strong>0.5–5%</strong>{" "}of injection users, and a supervised program
-            exists precisely to keep it near zero, which is why the dose is dialed
-            in by a clinician and <strong>never freelanced</strong>.
-          </Prose>
-          <Prose size="base">
-            If an erection passes the four-hour mark: follow{" "}
-            <strong>your prescriber&apos;s own reversal instructions</strong>{" "}and
-            get emergency care <em>now</em>. Don&apos;t wait it out.{" "}
-            <Link href="/support">Get support now</Link>{" "}is the fastest route,
-            and the hour-by-hour damage timeline,{" "}
-            <Link href="/learn/priapism-clock">the priapism clock</Link>, is the
-            reason why.
-          </Prose>
-        </div>
-      </section>
-
-      <section style={{ marginTop: "44px" }}>
-        <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          Doing it right, and legitimately
+          What to check before the first dose
         </h2>
         <Prose size="base">
-          Trimix is a legitimate compounded medicine, not a gray-market product,
-          and the difference shows in the vial. A labeled vial from a licensed
-          compounding pharmacy is a different thing entirely from a pre-mixed
-          baggie of unknown contents, which is exactly what{" "}
-          <Link href="/learn/product-forms">what you&apos;re actually buying</Link>{" "}
-          is about. The dose is titrated to your response, starting in the office,
-          and the whole thing runs through the legitimate channel: a{" "}
-          <Link href="/learn/telemedicine-visit">real evaluation</Link>, a
-          urologist or qualified prescriber, and a{" "}
-          <Link href="/directory">licensed compounding pharmacy</Link>. The value
-          is in doing it inside that channel. Never in a cheaper syringe from a
-          stranger.
+          The first injection belongs in the office. Your prescriber checks
+          your response and sets the dose. The FDA label for alprostadil
+          alone does not give a dose for compounded trimix. Concentrations
+          vary, so the same syringe marking can deliver different amounts
+          from different vials. Ask your pharmacist to check the label with
+          you whenever the prescription changes.
         </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
-        <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          The bottom line
-        </h2>
-        <Prose>
-          If the pills have stopped working, that&apos;s a doorway, not a wall,
-          onto a second line that&apos;s effective and legitimate, injections most
-          of all. The needle is smaller than the fear, and the one real risk,
-          priapism, is exactly why this is a prescribed, monitored therapy and
-          never a DIY. The move is a <Link href="/learn/ed-workup">workup</Link>{" "}
-          and a urology conversation, where a treatment that reliably works is
-          waiting.
+        <h2 className="sos-h2">Get a written plan before going home</h2>
+        <Prose size="base">
+          Ask when to call, who answers after hours and whether you need
+          to change your other ED medicines. If the erection lasts longer
+          than your team expected, call them promptly. Never repeat a dose
+          on your own. At four hours or with severe pain sooner, go straight
+          to the ER without waiting for a reply.
+        </Prose>
+        <Prose size="base">
+          Review <Link href="/support">emergency guidance</Link> and
+          learn <Link href="/learn/priapism-clock">why time matters</Link>.
+          Report pain, new lumps or curvature to your prescriber before
+          another injection. If you’re just getting started, see what an{" "}
+          <Link href="/learn/ed-workup">ED evaluation</Link> covers and
+          what to ask at a <Link href="/learn/telemedicine-visit">telemedicine visit</Link>.
         </Prose>
       </section>
 
@@ -310,6 +171,8 @@ export default function PenileInjectionsPage() {
           Sources &amp; important note
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
+          <a href="https://www.nhs.uk/conditions/priapism-painful-erections/">NHS guidance on priapism and sickle cell disease</a>,{" "}
+          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism">EAU guidance on priapism</a>.{" "}
           Drawn from:{" "}
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK542217/" target="_blank" rel="noopener noreferrer">StatPearls: Alprostadil</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/37078428/" target="_blank" rel="noopener noreferrer">current status of intracavernosal injection therapy in ED</a>; the{" "}
@@ -319,15 +182,13 @@ export default function PenileInjectionsPage() {
           <a href="https://www.auanet.org/guidelines-and-quality/guidelines/diagnosis-and-management-of-priapism-aua/smsna-guideline-(2022)" target="_blank" rel="noopener noreferrer">AUA/SMSNA Priapism Guideline (2022)</a>.
         </p>
         <p className="sos-note">
-          General education on a harm-reduction footing: we print the numbers a
-          competent program prints, because literacy is what keeps a man safe,
-          not ignorance. They explain the therapy; they do not replace your
-          prescriber, who still sets and adjusts your dose, and who runs the
-          first injection in the office. Any erection that runs long is an
-          emergency handled through your rescue plan and emergency care, never
-          more self-dosing.
+          Your prescriber sets and adjusts your dose. Ask for instructions specific to your prescription.
         </p>
       </div>
+
+      <p className="sos-note" style={{ marginTop: "24px" }}>
+        <strong>Safety correction</strong> · We removed example dose steps that could be mistaken for instructions for a different prescription.
+      </p>
 
       <Faq slug="penile-injections" />
       <RelatedArticles slug="penile-injections" />

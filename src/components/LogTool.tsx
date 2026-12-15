@@ -478,7 +478,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
             </p>
             {iv?.category === "injection" && (
               <p className="sos-note" style={{ color: "var(--sos-text-md)" }}>
-                An erection lasting more than four hours is an emergency. Keep{" "}
+                Go to the ER now for an erection lasting four hours or longer or severe pain sooner. Keep{" "}
                 <Link href="/support">the priapism clock</Link> where you can
                 find it.
               </p>

@@ -520,6 +520,14 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "penile-injections": [
     {
+      "url": "https://www.nhs.uk/conditions/priapism-painful-erections/",
+      "title": "NHS guidance on priapism and sickle cell disease"
+    },
+    {
+      "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism",
+      "title": "EAU guidance on priapism"
+    },
+    {
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK542217/",
       "title": "StatPearls: Alprostadil"
     },
@@ -623,6 +631,14 @@ export const SOURCES: Record<string, Citation[]> = {
     }
   ],
   "priapism-clock": [
+    {
+      "url": "https://www.nhs.uk/conditions/priapism-painful-erections/",
+      "title": "NHS guidance on priapism and sickle cell disease"
+    },
+    {
+      "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism",
+      "title": "EAU guidance on priapism"
+    },
     {
       "url": "https://www.auanet.org/guidelines-and-quality/guidelines/diagnosis-and-management-of-priapism-aua/smsna-guideline-(2022)",
       "title": "AUA/SMSNA Priapism Guideline (2022)"
