@@ -143,8 +143,7 @@ export default function NearMeMethodologyPage() {
           <li><b style={{ color: "var(--sos-text-hi)" }}>0.3 to 0.6</b> · keyword match: a generalist whose name says hormones or weight loss, or an unlicensed pharmacy candidate.</li>
         </ul>
         <p className="sos-note" style={{ marginTop: 10 }}>
-          Rows under 0.3 are not published. Confidence weights the index and breaks distance ties. It
-          is never moved by money.
+          Rows under 0.3 are not published. Confidence weights the index and breaks distance ties.
         </p>
       </Section>
 
@@ -198,15 +197,6 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
           The dataset is rebuilt and frozen once a quarter. Openings, closings, counts per city, and
           median reported prices are appended to a time series. A business id is a hash of its
           name, address, and zip, so a move or rename reads as a closure plus an opening.
-        </Prose>
-      </Section>
-
-      <Section title="Money">
-        <Prose size="base">
-          There is no paid placement on the map. If sponsored pins or verified-pricing badges ever
-          ship, they will be labelled, kept out of the ranking and the index, and described here
-          first. Any paid relationship follows the directory rule: disclosed at the link, never
-          changes a rank, a score, or a grade.
         </Prose>
       </Section>
 

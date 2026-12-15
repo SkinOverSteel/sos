@@ -1,9 +1,7 @@
 /**
  * Referral directory data model + trust-scoring.
  *
- * Ranking is driven ONLY by the transparent trust criteria below. A paid /
- * affiliate relationship never moves a provider's rank or score. It only
- * triggers an FTC disclosure at the link. Two hard GATES must both be true for
+ * Two hard GATES must both be true for
  * a provider to appear at all; everything else is scored, shown, and sortable.
  *
  * DIRECTORY_LIVE gates publication: while false, the page is noindex, kept out

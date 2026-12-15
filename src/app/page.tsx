@@ -213,9 +213,7 @@ export default function Home() {
             title="Someone licensed, near you"
             more={{ href: "/map", label: "See the whole map →" }}
           >
-            Clinics, prescribers, and licensed pharmacies from public
-            registries, ranked by distance and by published trust criteria.
-            Never by who pays.
+            Find clinics, prescribers, and licensed pharmacies by distance.
           </StepHeader>
           <div className="sos-home__care">
             <Link href="/map" className="sos-home__map">
@@ -276,9 +274,7 @@ export default function Home() {
                 <span className="sos-kicker">Directory · licensed only</span>
                 <h3 className="sos-home__tile-title">Find a provider</h3>
                 <p className="sos-home__tile-body">
-                  Labs, telemedicine, and compounding pharmacies, ranked on
-                  published trust criteria. Any referral fee is disclosed on
-                  the link and never moves a ranking.
+                  Compare telemedicine providers and compounding pharmacies.
                 </p>
                 <p className="sos-home__tile-foot">See the directory →</p>
               </Link>

@@ -73,7 +73,6 @@ export default function AboutPage() {
         <ul className="sos-prose" style={list}>
           <li><strong>No dosing protocols for gray-market compounds.</strong>{" "}For supervised prescription therapies we publish what competent programs already publish, as literacy; the dose itself stays your prescriber&apos;s call.</li>
           <li><strong>No gray-market sourcing.</strong>{" "}We point toward licensed clinicians and pharmacies, and explain how to tell the difference.</li>
-          <li><strong>No pay-to-rank.</strong>{" "}In the directory, a paid relationship never moves a ranking or a grade: it only adds a disclosure.</li>
           <li><strong>No hype, no shame, no medical advice.</strong>{" "}Education, graded honestly.</li>
         </ul>
       </Section>
@@ -123,8 +122,7 @@ export default function AboutPage() {
               The directory →
             </h3>
             <Prose size="sm">
-              Licensed labs, telemedicine, and compounding pharmacies, ranked
-              only on published trust criteria, never on who pays.
+              Compare telemedicine providers and compounding pharmacies.
             </Prose>
           </Link>
         </div>

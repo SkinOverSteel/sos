@@ -28,7 +28,7 @@ const CORE_PAGES: { path: string; label: string; note: string }[] = [
   {
     path: "/directory",
     label: "Find a provider",
-    note: "Licensed providers (labs, telemedicine, compounding pharmacies) ranked on trust criteria only, never pay-to-rank, FTC-disclosed.",
+    note: "Telemedicine providers and compounding pharmacies ranked by published criteria.",
   },
   {
     path: "/near-me",

@@ -118,7 +118,6 @@ export default function RootLayout({
                 { href: "/labs", label: "Lab checklists" },
                 { href: "/methodology", label: "How we grade" },
                 { href: "/about", label: "About" },
-                { href: "/disclosure", label: "Disclosure" },
                 { href: "/privacy", label: "Privacy" },
                 { href: "/support", label: "Get support now" },
               ].map((l) => (
@@ -138,9 +137,8 @@ export default function RootLayout({
             <div className="sos-foot__closing">
               <p className="sos-foot__copy">
                 <strong>© {new Date().getUTCFullYear()} Skin Over Steel.</strong>{" "}
-                Education only. Not medical advice. We sell nothing. Provider
-                referral fees are disclosed at the link and never influence evidence
-                grades or rankings.
+                Education only. Not medical advice.{" "}
+                <Link href="/disclosure">Fees never move a grade or a rank — how this works</Link>
               </p>
             </div>
           </div>

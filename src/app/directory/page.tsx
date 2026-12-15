@@ -11,7 +11,6 @@ import {
   DIRECTORY_LIVE,
   type Provider,
   type ProviderCategory,
-  hasReferralListings,
   providerLink,
   rankedByCategory,
   trustScore,
@@ -25,13 +24,13 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "Find a provider",
   description:
-    "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+    "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
   robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
   alternates: { canonical: "/directory" },
   openGraph: {
     title: "Find a provider",
     description:
-      "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
     url: `${SITE.url}/directory`,
     siteName: SITE.name,
     type: "website",
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Find a provider",
     description:
-      "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
   },
 };
 
@@ -49,8 +48,7 @@ export default function DirectoryPage() {
     <div className="sos-container">
       <JsonLd data={directoryHubJsonLd()} />
       <StepHeader as="h1" step="care" title={<>Find a <em>provider</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Who treats this near you →" }}>
-        Licensed labs, telemedicine, and compounding pharmacies, ranked only on
-        published trust criteria. Never on who pays.
+        Compare telemedicine providers and compounding pharmacies by licensing, pricing, privacy, and access.
       </StepHeader>
 
       {!DIRECTORY_LIVE && (
@@ -74,33 +72,6 @@ export default function DirectoryPage() {
         </div>
       )}
 
-      {hasReferralListings() && (
-        <div
-          role="note"
-          className="sos-card"
-          style={{ borderLeft: "3px solid var(--sos-copper)", marginBottom: "32px" }}
-        >
-          <p className="sos-kicker" style={{ marginBottom: "8px" }}>
-            Disclosure
-          </p>
-          <p className="sos-note">
-            Some links below are referral links: if you use one, we may earn a
-            fee at no extra cost to you. Those listings are marked. The fee is
-            paid on a click or a purchase, never on a rank. Every provider on
-            this page is ordered by the published trust criteria alone, and
-            removing every referral relationship tomorrow would not change a
-            single position.
-          </p>
-        </div>
-      )}
-
-      <Prose style={{ marginBottom: "24px" }}>
-        Every provider here clears two hard gates and is then ranked only on the
-        trust criteria below. A paid or referral relationship{" "}
-        <strong>never</strong>{" "}changes a rank or a score. It only adds a
-        disclosure at the link. The ranking is worth trusting only because it
-        can&apos;t be bought.
-      </Prose>
 
       <div className="sos-card sos-card--deep" style={{ marginBottom: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "12px" }}>
@@ -149,11 +120,6 @@ export default function DirectoryPage() {
         );
       })}
 
-      <p className="sos-note" style={{ marginTop: "40px" }}>
-        Skin Over Steel is not a pharmacy and sells nothing. Where a listing
-        is a paid or referral relationship, it is disclosed at the link. A paid
-        relationship never changes an evidence grade or a ranking.
-      </p>
       <SignalRail className="sos-rail--close" />
     </div>
   );
@@ -278,10 +244,6 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
           color: "var(--sos-text-lo)",
         }}
       >
-        <span>
-          <strong>Trust criteria:</strong> Licensed &amp; vetted · Paid
-          placements never alter rank
-        </span>
         <Link
           href="/tools/treatment-cost?scenario=ed-cash-vs-subscription"
           style={{ textDecoration: "underline", color: "var(--sos-text-md)" }}

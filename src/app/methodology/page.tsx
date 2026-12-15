@@ -158,21 +158,6 @@ export default function MethodologyPage() {
         </ul>
       </Section>
 
-      <Section title="Where the money is, and isn't">
-        <Prose size="base" style={{ marginBottom: "12px" }}>
-          Skin Over Steel is not a pharmacy and not a seller. Where the{" "}
-          <Link href="/directory">directory</Link>{" "}lists a licensed provider we
-          have a paid relationship with, we may earn a referral fee, disclosed at
-          the link. The guardrail is absolute:
-        </Prose>
-        <p className="sos-note">
-          A paid relationship <strong style={{ color: "var(--sos-text-hi)" }}>never
-          moves an evidence grade or a ranking</strong>. It only adds a
-          disclosure. Rankings follow published trust criteria alone. And a
-          product with no legitimate, licensed channel gets education only, never
-          a buy or referral flow.
-        </p>
-      </Section>
 
       <Section title="When we're wrong">
         <Prose size="base">

@@ -1,19 +1,5 @@
 import Link from "next/link";
 import { Callout } from "@/components/Callout";
-import { providerLink, rankedByCategory } from "@/lib/providers";
-import { Prose } from "@/components/Prose";
-
-/**
- * The hand-off from lab literacy to the directory's blood-testing listings.
- * Lab articles and the free-testosterone calculator show it so a reader who
- * now knows what to order has somewhere licensed to order it.
- *
- * The framing is fixed by the brief: a clinician's order comes first, a
- * self-ordered draw is preparation or monitoring, and the result goes back to
- * a clinician. The link is internal (the directory carries the per-listing
- * disclosure), but when any lab listing is a referral this says so here too,
- * so the reader knows before they click through.
- */
 type Variant = "baseline" | "monitoring" | "inputs";
 
 const COPY: Record<Variant, { label: string; body: string }> = {
@@ -36,7 +22,6 @@ const COPY: Record<Variant, { label: string; body: string }> = {
 
 export function LabsCallout({ variant = "baseline" }: { variant?: Variant }) {
   const { label, body } = COPY[variant];
-  const anyReferral = rankedByCategory("lab").some((p) => providerLink(p).isReferral);
   return (
     <Callout label={label}>
       <Prose className="sos-labs__body">{body}</Prose>
@@ -61,12 +46,6 @@ export function LabsCallout({ variant = "baseline" }: { variant?: Variant }) {
             The lab checklists →
           </Link>
         </span>
-        {anyReferral ? (
-          <span className="sos-note">
-            Some listings there are referral links, marked at the link. A
-            referral never moves a ranking.
-          </span>
-        ) : null}
       </p>
     </Callout>
   );

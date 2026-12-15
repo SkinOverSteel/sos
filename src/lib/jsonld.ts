@@ -213,7 +213,7 @@ export function directoryHubJsonLd() {
     name: "Find a provider",
     url: `${SITE.url}/directory`,
     description:
-      "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: ORG_REF,
     mainEntity: {
