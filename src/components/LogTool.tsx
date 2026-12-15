@@ -4,6 +4,8 @@ import { cloneElement, isValidElement, useId, useRef, useState, useSyncExternalS
 import Link from "next/link";
 import { LogTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { LogTrend, type TrendPoint } from "@/components/LogTrend";
 import {
@@ -204,53 +206,57 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
 
   if (!log) {
     return (
-      <div className="sos-card sos-log-empty">
-        <div>
-          <h2>Start your log</h2>
-          <p className="sos-note">Record your baseline or restore a saved log.</p>
-        </div>
-        <div className="sos-log-actions">
-          <button
-            type="button"
-            className="sos-btn sos-btn--primary"
-            style={{ border: "none", cursor: "pointer" }}
-            onClick={() => commit(newLog())}
-          >
-            Start a log
-          </button>
-          <button
-            type="button"
-            className="sos-btn sos-btn--ghost"
-            style={ghostBtn}
-            onClick={() => fileRef.current?.click()}
-          >
-            Restore from backup
-          </button>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json"
-            hidden
-            onChange={async (e) => {
-              const f = e.target.files?.[0];
-              if (!f) return;
-              const parsed = parseImport(await f.text());
-              if (parsed) {
-                setImportError("");
-                commit(parsed);
-              } else {
-                setImportError("That file isn't a Skin Over Steel log backup.");
-              }
-              e.target.value = "";
-            }}
-          />
-        </div>
-        {importError && (
-          <p className="sos-note" role="alert">
-            {importError}
-          </p>
-        )}
-      </div>
+      <EmptyState
+        className="sos-log-empty"
+        title="Start your log"
+        actions={
+          <div className="sos-log-actions">
+            <button
+              type="button"
+              className="sos-btn sos-btn--primary"
+              style={{ border: "none", cursor: "pointer" }}
+              onClick={() => commit(newLog())}
+            >
+              Start a log
+            </button>
+            <button
+              type="button"
+              className="sos-btn sos-btn--ghost"
+              style={ghostBtn}
+              onClick={() => fileRef.current?.click()}
+            >
+              Restore from backup
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json"
+              hidden
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                const parsed = parseImport(await f.text());
+                if (parsed) {
+                  setImportError("");
+                  commit(parsed);
+                } else {
+                  setImportError("That file isn't a Skin Over Steel log backup.");
+                }
+                e.target.value = "";
+              }}
+            />
+          </div>
+        }
+        alert={
+          importError ? (
+            <ErrorState tone="note" className="sos-note">
+              {importError}
+            </ErrorState>
+          ) : null
+        }
+      >
+        <p className="sos-note">Record your baseline or restore a saved log.</p>
+      </EmptyState>
     );
   }
 
@@ -409,9 +415,9 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
       </div>
 
       {!saved && (
-        <p className="sos-log-storage-warning" role="alert">
+        <ErrorState tone="storage">
           This browser couldn&apos;t save your changes. Download a backup before closing or reloading this page.
-        </p>
+        </ErrorState>
       )}
       <nav className="sos-log-steps" aria-label="Log sections">
         <a href="#log-step-1">Baseline</a>

@@ -5,6 +5,8 @@ import { useState, useSyncExternalStore } from "react";
 import { importLocalLog } from "@/app/vault/actions";
 import { localLogRepo } from "@/lib/log-repo/local";
 import { saveLocalToVault, type SaveToVaultResult } from "@/lib/log-repo/save-to-vault";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 
 const noop = () => () => {};
 
@@ -49,20 +51,20 @@ export function ImportFromBrowser({ scope, compact = false }: { scope: string; c
     const raw = localLogRepo.readRaw();
     if (raw !== null) {
       return (
-        <p className="sos-vault__error" role="alert">
+        <ErrorState className="sos-vault__error">
           {raw === undefined
             ? "Browser storage is unavailable. Check your privacy settings and reload."
             : "The saved log could not be read. Keep the browser data intact while you check your backup."}
-        </p>
+        </ErrorState>
       );
     }
     return (
-      <div className="sos-card">
+      <EmptyState>
         <p className="sos-note">
           No log found in this browser. Logs are saved per browser, so open this
           page in the browser where you kept it, or <Link href="/vault">start a protocol</Link>.
         </p>
-      </div>
+      </EmptyState>
     );
   }
 
@@ -94,7 +96,7 @@ export function ImportFromBrowser({ scope, compact = false }: { scope: string; c
       >
         {pending ? "Saving…" : "Save to Vault"}
       </button>
-      {result && !result.ok && <p className="sos-vault__error" role="alert">{result.error}</p>}
+      {result && !result.ok && <ErrorState className="sos-vault__error">{result.error}</ErrorState>}
     </div>
   );
 }
