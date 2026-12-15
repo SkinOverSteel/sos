@@ -10,6 +10,7 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Callout } from "@/components/Callout";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "How an erection actually works",
@@ -80,7 +81,7 @@ export default function HowAnErectionWorksPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The anatomy, in one paragraph
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The penis has two spongy cylinders running its length, the{" "}
           <strong>corpora cavernosa</strong>, wrapped in a tough fibrous sheath
           called the <strong>tunica albuginea</strong>. Those cylinders are full
@@ -90,7 +91,7 @@ export default function HowAnErectionWorksPage() {
           when that muscle relaxes and the spaces fill. Everything below is just
           the story of how that relaxation is switched on and how the blood is
           then kept in.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -105,14 +106,14 @@ export default function HowAnErectionWorksPage() {
             <div className="sos-step__num">1</div>
             <div>
               <p className="sos-step__title">The signal</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Arousal &mdash; from touch, sight, thought, or the reflexes of
                 sleep &mdash; sends nerve signals down the spinal cord to the
                 nerves of the penis. This is the wiring. If the nerves are
                 damaged (by diabetes, or by{" "}
                 <Link href="/learn/post-prostatectomy-rehabilitation">prostate surgery</Link>),
                 the message never fully arrives, no matter how strong the desire.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -120,7 +121,7 @@ export default function HowAnErectionWorksPage() {
             <div className="sos-step__num">2</div>
             <div>
               <p className="sos-step__title">The chemical switch: nitric oxide</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Those nerves (and the vessel lining itself) release{" "}
                 <strong>nitric oxide</strong>. It&apos;s the on-switch: it tells
                 the smooth muscle inside the chambers to relax. This is the exact
@@ -128,7 +129,7 @@ export default function HowAnErectionWorksPage() {
                 &mdash; they don&apos;t create an erection, they keep the
                 nitric-oxide signal working longer, which is why they still need
                 real arousal to do anything.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -136,7 +137,7 @@ export default function HowAnErectionWorksPage() {
             <div className="sos-step__num">3</div>
             <div>
               <p className="sos-step__title">The inflow</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 With the muscle relaxed, the arteries feeding the chambers open
                 wide and blood rushes in, far faster than it normally would. The
                 spongy spaces expand and the penis begins to swell and stiffen.
@@ -144,7 +145,7 @@ export default function HowAnErectionWorksPage() {
                 Narrowed, unhealthy arteries (the same ones heart disease
                 affects) can&apos;t deliver enough &mdash; which is why{" "}
                 <Link href="/learn/erectile-function-signal">erectile trouble can be an early warning sign</Link>.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -152,7 +153,7 @@ export default function HowAnErectionWorksPage() {
             <div className="sos-step__num">4</div>
             <div>
               <p className="sos-step__title">The trap</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 As the chambers swell, they press the small draining veins flat
                 against the tunica albuginea, pinching off the exits. Blood is now{" "}
                 <strong>trapped</strong>, pressure climbs, and a full, firm
@@ -160,7 +161,7 @@ export default function HowAnErectionWorksPage() {
                 holding the blood &mdash; is the one that fails in{" "}
                 <Link href="/learn/venous-leak">venous leak</Link>, where the
                 seal never fully closes and the erection drains away.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -168,12 +169,12 @@ export default function HowAnErectionWorksPage() {
             <div className="sos-step__num">5</div>
             <div>
               <p className="sos-step__title">The return to soft</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 After orgasm, or when arousal passes, the smooth muscle contracts
                 again, the arteries narrow, the veins reopen, and blood drains
                 back out. The penis returns to its resting state until the next
                 signal starts the sequence over.
-              </p>
+              </Prose>
             </div>
           </div>
         </div>
@@ -183,7 +184,7 @@ export default function HowAnErectionWorksPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Where testosterone and the brain fit
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Notice what <em>isn&apos;t</em> in the five steps: testosterone. It
           matters &mdash; it drives <Link href="/learn/low-desire-vs-ed">desire</Link>{" "}
           and helps keep the penile tissue and nitric-oxide system healthy over
@@ -196,17 +197,17 @@ export default function HowAnErectionWorksPage() {
           that needs to relax, which is how{" "}
           <Link href="/learn/psychogenic-ed">psychogenic ED</Link> works even when
           the plumbing is flawless.
-        </p>
+        </Prose>
       </section>
 
       <Callout label="The map, not the machine">
-        <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+        <Prose size="base" style={{ margin: 0 }}>
           Every treatment in this library targets one of these steps: pills
           protect step 2, injections force steps 2 and 3, a constriction ring
           helps step 4, and the <Link href="/learn/ed-workup">workup</Link>{" "}
           exists to find which step is yours. Knowing the sequence is what turns
           &ldquo;it doesn&apos;t work&rdquo; into a specific, answerable question.
-        </p>
+        </Prose>
       </Callout>
 
       <div className="sos-card sos-card--deep journal-sources">

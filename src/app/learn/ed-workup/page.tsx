@@ -14,6 +14,7 @@ import { Callout } from "@/components/Callout";
 import { WorkupFunnel } from "@/components/figures/WorkupFunnel";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 const TOC = [
   { id: "the-path", label: "The five-step path" },
@@ -87,12 +88,12 @@ export default function EdWorkupPage() {
       />
 
       <Callout label="Start with a number">
-        <p className="sos-prose sos-prose--sm" style={{ margin: 0 }}>
+        <Prose style={{ margin: 0 }}>
           <strong>Not sure where you land?</strong>{" "}The{" "}
           <Link href="/tools/erectile-function-score">two-minute self-check</Link>{" "}
           scores the same five-question screen clinicians use: a number to bring
           into the workup below.
-        </p>
+        </Prose>
       </Callout>
 
       <h2 id="the-path">The five-step path</h2>
@@ -104,7 +105,7 @@ export default function EdWorkupPage() {
           <div className="sos-step__num">1</div>
           <div>
             <p className="sos-step__title">The story</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               The highest-yield part of the workup isn&apos;t a machine. It&apos;s
               the conversation. When did it start, and how? A <strong>sudden</strong>{" "}
               change with morning erections still intact points one way (often
@@ -112,7 +113,7 @@ export default function EdWorkupPage() {
               decline points toward the plumbing. Your clinician also walks your
               medications, sleep, mood, and relationship, because every one of
               them shows up here.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -120,14 +121,14 @@ export default function EdWorkupPage() {
           <div className="sos-step__num">2</div>
           <div>
             <p className="sos-step__title">The body</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               A focused physical and your vitals. Erectile tissue runs on blood
               flow, so this is often where a broader problem first surfaces:{" "}
               <Link href="/learn/erectile-function-signal">erectile function is a signal</Link>,
               sometimes the earliest visible sign of vascular or metabolic
               trouble. Blood pressure, waistline, the genital exam, and signs of
               low testosterone get checked here, not assumed.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -135,7 +136,7 @@ export default function EdWorkupPage() {
           <div className="sos-step__num">3</div>
           <div>
             <p className="sos-step__title">The labs</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Blood work looks for treatable drivers and hidden risk at the same
               time: an early-morning <strong>testosterone</strong>{" "}(repeated if
               it&apos;s low), <strong>blood sugar / HbA1c</strong>{" "}and{" "}
@@ -145,7 +146,7 @@ export default function EdWorkupPage() {
               screens for diabetes and heart risk. You can{" "}
               <Link href="/directory">line up the blood work</Link>{" "}before your
               visit if you&apos;d rather walk in with numbers.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -153,13 +154,13 @@ export default function EdWorkupPage() {
           <div className="sos-step__num">4</div>
           <div>
             <p className="sos-step__title">The picture</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Now it gets named. The clinician sorts the cause into{" "}
               <strong>vascular, hormonal, neurological, medication-related, or
               psychological</strong>, most often a mix of a few. That
               classification isn&apos;t academic: it&apos;s the diagnosis every
               downstream decision rests on.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -167,7 +168,7 @@ export default function EdWorkupPage() {
           <div className="sos-step__num">5</div>
           <div>
             <p className="sos-step__title">The plan</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Only now does treatment make sense, and it follows the cause.
               First-line <Link href="/learn/pde5-long-term">PDE5 inhibitors</Link>,{" "}
               <Link href="/learn/testosterone-therapy">testosterone</Link>{" "}if
@@ -175,14 +176,14 @@ export default function EdWorkupPage() {
               risk the workup surfaced, and the lifestyle levers that actually
               move erectile function. Matched to what&apos;s wrong, not picked
               off a menu.
-            </p>
+            </Prose>
           </div>
         </div>
       </div>
 
       <section>
         <h2 id="specialized">When the basics aren&apos;t enough</h2>
-        <p className="sos-prose sos-prose--sm">
+        <Prose>
           Most men never need more than a history, an exam, and blood work. And
           it&apos;s worth knowing that up front. A minority need more.{" "}
           <strong>Specialized testing</strong>. Overnight erection monitoring
@@ -194,7 +195,7 @@ export default function EdWorkupPage() {
           is genuinely on the table. If a service runs none of this and still
           produces a prescription in ninety seconds, that&apos;s the tell in{" "}
           <Link href="/learn/telemedicine-visit">what a good telemedicine visit looks like</Link>.
-        </p>
+        </Prose>
         <Figure
           num={1}
           caption={
@@ -213,14 +214,14 @@ export default function EdWorkupPage() {
 
       <section>
         <h2 id="bottom-line">The bottom line</h2>
-        <p className="sos-prose">
+        <Prose>
           The workup is the part actually worth paying for. Skipping it to buy
           pills from a checkout screen doesn&apos;t just risk treating the wrong
           thing. It skips the one evaluation that can catch diabetes or heart
           disease years before they announce themselves. Get the workup. If you
           still need the pills afterward, that part is easy, and{" "}
           <Link href="/learn/what-it-costs">cheaper than you&apos;d think</Link>.
-        </p>
+        </Prose>
       </section>
 
       <LabsCallout />

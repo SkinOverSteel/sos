@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Premature ejaculation, honestly",
@@ -56,14 +57,14 @@ export default function PrematureEjaculationPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         It&apos;s the most common sexual concern men actually raise with a
         clinician, and one of the most treatable. Premature ejaculation
         isn&apos;t a character flaw or a verdict on anyone; it&apos;s a medical
         pattern with understood mechanisms and real options. The first useful
         move is figuring out <em>which kind</em>{" "}it is, because that points at
         what to do.
-      </p>
+      </Prose>
 
       <div
         style={{
@@ -77,22 +78,22 @@ export default function PrematureEjaculationPage() {
           <p className="sos-kicker" style={{ marginBottom: "10px" }}>
             <b>Lifelong</b> · primary
           </p>
-          <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+          <Prose size="sm">
             There from the start: since you first became sexually active, almost
             always within about a minute. Usually reflects how the ejaculatory
             reflex is <strong>wired</strong>{" "}(serotonin signaling), not something
             that broke.
-          </p>
+          </Prose>
         </div>
         <div className="sos-card">
           <p className="sos-kicker" style={{ marginBottom: "10px" }}>
             <b>Acquired</b> · secondary
           </p>
-          <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+          <Prose size="sm">
             New, or newly worse. A latency that used to be normal has shortened.
             This kind more often has a specific, <strong>treatable driver</strong>{" "}
             behind it, which is the good news.
-          </p>
+          </Prose>
         </div>
       </div>
 
@@ -100,20 +101,20 @@ export default function PrematureEjaculationPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why the type matters
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Lifelong PE tends to be about the body&apos;s baseline set-point.
           Acquired PE is a <em>change</em>, and changes have causes: thyroid
           problems, prostate inflammation, anxiety, and, very commonly, erectile
           trouble. Sorting the type is the first thing a workup does, because it
           decides what&apos;s worth chasing.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The erection connection
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Here&apos;s the link most men miss: when erections are unreliable, the
           body learns to <strong>rush</strong>, finishing quickly before the
           erection fades. Treat the underlying erectile dysfunction and the
@@ -124,18 +125,18 @@ export default function PrematureEjaculationPage() {
           is where this gets untangled, and why{" "}
           <Link href="/learn/pde5-long-term">PDE5 treatment</Link>{" "}sometimes
           improves the timing too.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What actually helps
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The honest headline: this responds to treatment, often well. Clinical
           guidelines draw from a few levers (used alone, but frequently{" "}
           <strong>combined</strong>, which tends to beat any one of them):
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Behavioral approaches.</strong>{" "}The stop-start and squeeze
@@ -165,7 +166,7 @@ export default function PrematureEjaculationPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Common, treatable, medical: three facts that between them dissolve most
           of the shame around premature ejaculation. The move isn&apos;t a
           lifetime of workarounds or a mystery pill; it&apos;s a conversation that
@@ -176,7 +177,7 @@ export default function PrematureEjaculationPage() {
           finishing too late or not at all with a partner,{" "}
           <Link href="/learn/death-grip">the delayed-ejaculation side</Link>{" "}
           of the same conversation has its own honest write-up.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

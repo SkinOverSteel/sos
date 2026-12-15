@@ -6,6 +6,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { ShimTool } from "@/components/ShimTool";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/erectile-function-score`;
 
@@ -101,13 +102,13 @@ export default function ErectileFunctionScorePage() {
         SHIM score (IIEF-5)
       </h1>
 
-      <p className="sos-prose" style={{ maxWidth: "60ch", marginBottom: "18px" }}>
+      <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
         This is the <strong>IIEF-5</strong>, also called the SHIM, a five-question
         screen that clinicians use to gauge erectile function. It takes about two
         minutes. It won&apos;t diagnose anything; what it does is turn a vague worry
         into a number you can actually bring to a clinician, and point you at the
         right next step.
-      </p>
+      </Prose>
 
       <MorseSOS style={{ margin: "28px 0 34px" }} />
 

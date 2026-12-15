@@ -10,6 +10,7 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Callout } from "@/components/Callout";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Morning erections: the signal you wake up with",
@@ -80,7 +81,7 @@ export default function MorningErectionsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What they actually are
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           Several times a night, during REM sleep, the body cycles through
           erections automatically &mdash; a phenomenon doctors call nocturnal
           penile tumescence. Most healthy men have several per night, each
@@ -90,28 +91,28 @@ export default function MorningErectionsPage() {
           which is the whole reason they&apos;re useful: they test the{" "}
           <Link href="/learn/how-an-erection-works">hardware</Link> with the
           psychology taken out of the equation.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           Testosterone helps set their strength and frequency, and good blood
           flow and healthy nerves make them possible &mdash; so when they&apos;re
           regularly firm, it suggests those systems are broadly intact.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What it means if they stop
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           A clear, sustained decline is the part worth noticing. Because these
           erections bypass desire and circumstance, losing them can be an early
           flag that something <em>physical</em> has shifted &mdash; blood flow,
           nerve signaling, or testosterone &mdash; sometimes before daytime
           erections obviously falter. That makes it a genuinely useful thing to
           mention to a clinician.
-        </p>
+        </Prose>
         <Callout label="What it does not prove">
-          <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+          <Prose size="base" style={{ margin: 0 }}>
             One quiet morning means nothing. Poor sleep, alcohol, stress,
             depression, and simply not waking during a REM cycle all affect
             whether you notice an erection, so the signal is about the{" "}
@@ -119,7 +120,7 @@ export default function MorningErectionsPage() {
             is only a hint, not a verdict: regularly waking firm suggests the
             hardware can work and points attention toward anxiety or context, but
             it&apos;s not reliable enough to settle the question by itself.
-          </p>
+          </Prose>
         </Callout>
       </section>
 
@@ -127,7 +128,7 @@ export default function MorningErectionsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The everyday signal vs. the real test
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Your own observation is a rough gauge; it isn&apos;t a diagnosis.
           When the physical-versus-psychological question genuinely needs
           answering, clinicians don&apos;t rely on what you remember noticing
@@ -138,7 +139,7 @@ export default function MorningErectionsPage() {
           version: good for spotting a trend and starting a conversation, not for
           drawing conclusions. Where that conversation leads is the{" "}
           <Link href="/learn/ed-workup">full workup</Link>.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

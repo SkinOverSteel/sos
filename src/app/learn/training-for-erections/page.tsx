@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Erections are trainable",
@@ -59,7 +60,7 @@ export default function TrainingForErectionsPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         An erection is, mechanically, a <strong>vascular event</strong>: blood in,
         fast, and held, driven by nitric oxide and a healthy artery lining (the
         endothelium). That&apos;s the exact pathway a{" "}
@@ -68,7 +69,7 @@ export default function TrainingForErectionsPage() {
         adapts</strong>. A pill rents the effect for a night; training builds the
         system that produces it. And the training that moves it hardest isn&apos;t
         a gentle stroll. It&apos;s <strong>intensity</strong>.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
@@ -84,10 +85,10 @@ export default function TrainingForErectionsPage() {
             <div className="sos-step__num">1</div>
             <div>
               <p className="sos-step__title">You train with intensity</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Hard aerobic intervals and resistance work send blood surging
                 through the arteries, far more than easy, steady movement does.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -95,11 +96,11 @@ export default function TrainingForErectionsPage() {
             <div className="sos-step__num">2</div>
             <div>
               <p className="sos-step__title">The vessel walls feel the drag</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 That surge pulls on the endothelium: a force called{" "}
                 <strong>shear stress</strong>. It&apos;s not damage; it&apos;s the
                 signal the whole adaptation runs on.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -107,11 +108,11 @@ export default function TrainingForErectionsPage() {
             <div className="sos-step__num">3</div>
             <div>
               <p className="sos-step__title">Nitric oxide rises</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 The endothelium responds by making more nitric oxide, and getting
                 better at it. That&apos;s the same molecule the whole erection
                 mechanism, and every ED pill, depends on.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -119,11 +120,11 @@ export default function TrainingForErectionsPage() {
             <div className="sos-step__num">4</div>
             <div>
               <p className="sos-step__title">Vessels open faster and wider</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Better endothelial function means arteries dilate harder and more
                 reliably on demand, measurable as improved flow-mediated
                 dilation, the lab stand-in for erection-readiness.
-              </p>
+              </Prose>
             </div>
           </div>
 
@@ -131,10 +132,10 @@ export default function TrainingForErectionsPage() {
             <div className="sos-step__num">5</div>
             <div>
               <p className="sos-step__title">Firmer, more reliable erections</p>
-              <p className="sos-prose" style={{ fontSize: "16px" }}>
+              <Prose size="base">
                 Which is, mechanically, the whole thing: the system that produces
                 an erection, tuned up rather than borrowed for an evening.
-              </p>
+              </Prose>
             </div>
           </div>
         </div>
@@ -144,14 +145,14 @@ export default function TrainingForErectionsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why intensity, not just movement
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The exercise trials that actually improve erectile function didn&apos;t
           use gentle walking. They used <strong>moderate-to-vigorous aerobic
           exercise</strong>, several sessions a week, and the payoff is real:
           erectile-function scores climb, most of all for the men who started off
           worst. That much is well established.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           Push to the vasculature itself and intensity earns its keep further:{" "}
           <strong>interval training beats gentle steady-state</strong>{" "}for
           improving flow-mediated dilation and cardiorespiratory fitness: the
@@ -159,14 +160,14 @@ export default function TrainingForErectionsPage() {
           head-to-head <em>erectile</em>-outcome trials are mostly on aerobic
           work, so the sharper intensity edge is the mechanism-driven frontier,
           not yet a settled prescription. It&apos;s a strong bet, graded as one.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Where anaerobic work earns its place
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Lifting doesn&apos;t flush the endothelium the way intervals do, but it
           attacks the <strong>other</strong>{" "}drivers of erectile trouble. Resistance
           training strips visceral fat, sharpens{" "}
@@ -177,7 +178,7 @@ export default function TrainingForErectionsPage() {
           One nuance worth keeping honest: very heavy, breath-holding max efforts
           can stiffen arteries in the moment, so the win is <strong>consistent,
           hard, smart</strong>{" "}resistance work, not ego-max singles.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -185,7 +186,7 @@ export default function TrainingForErectionsPage() {
           The caveat that comes first
         </h2>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
-          <p className="sos-prose" style={{ fontSize: "16px" }}>
+          <Prose size="base">
             Here&apos;s the one that isn&apos;t optional. Erectile trouble is often
             the <strong>first warning of cardiovascular disease</strong>, the whole
             reason <Link href="/learn/erectile-function-signal">it&apos;s a signal</Link>.
@@ -194,7 +195,7 @@ export default function TrainingForErectionsPage() {
             <Link href="/learn/ed-workup">workup</Link>{" "}first, get cleared. Then
             train hard. The evaluation that protects you is the same one that finds
             what&apos;s driving the ED in the first place.
-          </p>
+          </Prose>
         </div>
       </section>
 
@@ -202,21 +203,21 @@ export default function TrainingForErectionsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The rest of the foundation
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Training is the lever, but it works inside a system. Sleep, cutting
           visceral fat, going easy on alcohol, and not smoking all feed the same
           vascular and metabolic machinery. Handle them and every session pays
           back more. None of it replaces a{" "}
           <Link href="/learn/pde5-lineup">pill</Link>{" "}when a pill is warranted; it
           just means fewer men need one, and the ones who do often need less.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           A pill treats the symptom for a night; training upgrades the machine that
           makes an erection in the first place, and pays the same dividend to your
           heart, your metabolism, and your <Link href="/learn/testosterone-therapy">testosterone</Link>.
@@ -224,7 +225,7 @@ export default function TrainingForErectionsPage() {
           resistance work for the metabolic base, built on a heart you&apos;ve
           actually had looked at. It&apos;s the one &quot;treatment&quot; here with
           no downside and interest paid everywhere else.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

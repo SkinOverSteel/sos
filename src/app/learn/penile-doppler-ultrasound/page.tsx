@@ -10,6 +10,7 @@ import { Figure } from "@/components/Figure";
 import { DopplerWaveforms } from "@/components/figures/DopplerWaveforms";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "The penile Doppler ultrasound, explained",
@@ -58,7 +59,7 @@ export default function PenileDopplerPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         Most of the{" "}
         <Link href="/learn/ed-workup">ED workup</Link>{" "}is a conversation, an exam,
         and blood work. And most men never need more than that. But when the
@@ -68,16 +69,16 @@ export default function PenileDopplerPage() {
         reserved for particular situations, and it&apos;s the kind of test where
         walking in prepared genuinely changes what you get out of it. Here&apos;s
         the whole thing.
-      </p>
+      </Prose>
 
       <div className="sos-card" style={{ marginBottom: "40px" }}>
-        <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+        <Prose size="base" style={{ margin: 0 }}>
           <strong>This is a specialized test, not a routine one.</strong>{" "}It&apos;s
           usually considered for younger men, a history of pelvic trauma or
           surgery, suspected venous leak, or cases where first-line treatment
           fails and surgery is on the table. If you haven&apos;t had the basic{" "}
           <Link href="/learn/ed-workup">workup</Link>{" "}yet, that comes first.
-        </p>
+        </Prose>
       </div>
 
       <div className="sos-steps">
@@ -87,7 +88,7 @@ export default function PenileDopplerPage() {
           <div className="sos-step__num">1</div>
           <div>
             <p className="sos-step__title">The injection</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               To measure blood flow, the clinician needs an erection to measure,
               so the test starts with an in-office injection (commonly
               alprostadil). The goal here is different from a treatment like{" "}
@@ -95,7 +96,7 @@ export default function PenileDopplerPage() {
               <strong>produce</strong>{" "}an erection long enough to image, not to
               give you something to use at home. Then the ultrasound probe reads
               the arteries and veins while the erection develops.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -103,14 +104,14 @@ export default function PenileDopplerPage() {
           <div className="sos-step__num">2</div>
           <div>
             <p className="sos-step__title">What they&apos;re looking for</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Two things. First, <strong>arterial inflow</strong>: is enough
               blood arriving to create rigidity? Second, <strong>venous
               leak</strong>: once you&apos;re erect, is blood draining back out
               too quickly to hold it? Pills and history can hint at these, but the
               Doppler is where inflow and outflow are actually seen and measured,
               side by side.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -118,7 +119,7 @@ export default function PenileDopplerPage() {
           <div className="sos-step__num">3</div>
           <div>
             <p className="sos-step__title">Why the dose is worth a conversation</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               This is the part most people don&apos;t know to ask about. The
               measurements are only meaningful if the erection is{" "}
               <strong>fully engaged</strong>. If the in-office dose isn&apos;t
@@ -128,7 +129,7 @@ export default function PenileDopplerPage() {
               specifically, what it actually takes to give you a reliable, full
               erection. That context helps them run and interpret the test against
               your real physiology, not an under-dosed snapshot.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -136,7 +137,7 @@ export default function PenileDopplerPage() {
           <div className="sos-step__num">4</div>
           <div>
             <p className="sos-step__title">If the picture isn&apos;t clear: cavernosography</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Sometimes the Doppler is inconclusive, or a suspected venous leak
               needs to be mapped precisely. The next step can be{" "}
               <strong><Link href="/learn/cavernosography">cavernosography</Link></strong>:{" "}
@@ -145,7 +146,7 @@ export default function PenileDopplerPage() {
               it as the difference between imaging with and without contrast: same
               question, sharper picture. It&apos;s usually reserved for when the
               Doppler alone can&apos;t answer it, often before considering surgery.
-            </p>
+            </Prose>
           </div>
         </div>
 
@@ -153,12 +154,12 @@ export default function PenileDopplerPage() {
           <div className="sos-step__num">5</div>
           <div>
             <p className="sos-step__title">Getting your numbers</p>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Don&apos;t settle for &ldquo;it looks fine.&rdquo; A Doppler produces
               actual measurements. Ask for them, for <strong>both the right and
               left sides</strong>, because one side can be normal while the other
               isn&apos;t. The three that matter are in the table below.
-            </p>
+            </Prose>
           </div>
         </div>
       </div>
@@ -167,12 +168,12 @@ export default function PenileDopplerPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The three numbers to ask for
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "20px" }}>
+        <Prose size="base" style={{ marginBottom: "20px" }}>
           Request these for the right <em>and</em>{" "}left sides. The specific values
           are read by your clinician against the lab&apos;s reference ranges, but
           having them in hand lets you ask real questions instead of accepting a
           verdict.
-        </p>
+        </Prose>
         <Figure
           num={1}
           caption={
@@ -294,7 +295,7 @@ export default function PenileDopplerPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Questions worth asking
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           A good specialist expects questions. Asking them is how you make the
           test count. Reasonable ones: <em>Is the injection dose enough to fully
           engage the erection for me?</em> <em>What are my PSV, EDV, and RI on
@@ -304,14 +305,14 @@ export default function PenileDopplerPage() {
           answer to everything is just a prescription with no explanation,
           that&apos;s the same tell described in{" "}
           <Link href="/learn/telemedicine-visit">what a good telemedicine visit looks like</Link>.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           The Doppler measures your plumbing, and it does that well. What it
           can&apos;t measure is the large role anxiety and context play in
           erectile function, which is why the{" "}
@@ -319,7 +320,7 @@ export default function PenileDopplerPage() {
           not the machine. Used at the right time, with an adequate dose and your
           numbers in hand, it turns &ldquo;something feels wrong&rdquo; into
           something specific you and your clinician can actually act on.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

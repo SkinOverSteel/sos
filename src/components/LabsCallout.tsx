@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Callout } from "@/components/Callout";
 import { providerLink, rankedByCategory } from "@/lib/providers";
+import { Prose } from "@/components/Prose";
 
 /**
  * The hand-off from lab literacy to the directory's blood-testing listings.
@@ -38,7 +39,7 @@ export function LabsCallout({ variant = "baseline" }: { variant?: Variant }) {
   const anyReferral = rankedByCategory("lab").some((p) => providerLink(p).isReferral);
   return (
     <Callout label={label}>
-      <p className="sos-prose sos-labs__body">{body}</p>
+      <Prose className="sos-labs__body">{body}</Prose>
       <p className="sos-labs__foot">
         <span className="sos-labs__links">
           <Link

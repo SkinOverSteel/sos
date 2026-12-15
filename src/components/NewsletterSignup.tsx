@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Prose } from "@/components/Prose";
 
 /**
  * The Vault waitlist capture. Posts to /api/subscribe, which forwards to
@@ -52,16 +53,12 @@ export function NewsletterSignup() {
 
   if (status === "ok" || status === "already") {
     return (
-      <p
-        className="sos-prose"
-        role="status"
-        aria-live="polite"
-        style={{ maxWidth: "52ch", marginTop: "20px", color: "var(--sos-text-md)" }}
-      >
+      <Prose style={{ maxWidth: "52ch", marginTop: "20px", color: "var(--sos-text-md)" }} role="status"
+        aria-live="polite">
         {status === "already"
           ? "You're already on the list. We'll be in touch when The Vault opens."
           : "Check your inbox to confirm. That's the last step, and then you're on the list."}
-      </p>
+      </Prose>
     );
   }
 

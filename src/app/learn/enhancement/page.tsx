@@ -11,6 +11,7 @@ import { Figure } from "@/components/Figure";
 import { EnhancementMap } from "@/components/figures/EnhancementMap";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Enhancement, honestly",
@@ -121,7 +122,7 @@ export default function EnhancementPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         The enhancement market runs on anxiety, and it sells everything from a
         legitimate medical device to injections that have cost men their penises,
         with almost no honest signposting in between. The quality of the research
@@ -129,7 +130,7 @@ export default function EnhancementPage() {
         manual: each method, what it actually is, and an honest grade. So you can
         tell medicine from marketing from the things that maim. We don&apos;t
         publish the how-to for the risky ones, on purpose.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
@@ -152,7 +153,7 @@ export default function EnhancementPage() {
                 </span>
               </div>
               <p className="sos-note" style={{ marginBottom: "8px" }}>{m.what}</p>
-              <p className="sos-prose" style={{ fontSize: "15.5px" }}>{m.verdict}</p>
+              <Prose size="sm">{m.verdict}</Prose>
             </div>
           ))}
         </div>
@@ -178,7 +179,7 @@ export default function EnhancementPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The uncomfortable part: it&apos;s usually not about size
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Most men who go looking for enhancement fall within the normal range to
           begin with. The distress is real, but it&apos;s far more often about{" "}
           <strong>perception</strong>{" "}than anatomy, and no filler fixes that. It&apos;s
@@ -188,7 +189,7 @@ export default function EnhancementPage() {
           that&apos;s not cosmetic at all. That&apos;s an{" "}
           <Link href="/learn/ed-workup">ED workup</Link>, and{" "}
           <Link href="/learn/erectile-function-signal">a signal worth reading</Link>.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -196,7 +197,7 @@ export default function EnhancementPage() {
           If you&apos;ve had an injection, know the emergency
         </h2>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
-          <p className="sos-prose" style={{ fontSize: "16px" }}>
+          <Prose size="base">
             If you&apos;ve ever had material injected for size and you develop{" "}
             <strong>pain, swelling, hardening, a change in skin color, fever, or
             an area that&apos;s breaking down</strong>, treat it as an emergency
@@ -204,7 +205,7 @@ export default function EnhancementPage() {
             that only worsen with time, and the fixes get bigger the longer they
             wait. Our <Link href="/support">Get support now</Link>{" "}page is the
             fastest route.
-          </p>
+          </Prose>
         </div>
       </section>
 
@@ -212,7 +213,7 @@ export default function EnhancementPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           In one breath: pumps legitimately help <em>erections</em>; traction is
           the only non-surgical thing with real, modest length evidence; the
           &quot;exercises&quot; don&apos;t work; and gray-market injections can
@@ -225,7 +226,7 @@ export default function EnhancementPage() {
           actually works. And if a constriction ring is part of the plan, the
           thirty-minute rule is not optional,{" "}
           <Link href="/learn/stuck-cock-ring">for reasons documented in the ER literature</Link>.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

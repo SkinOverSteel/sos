@@ -10,6 +10,7 @@ import { Figure } from "@/components/Figure";
 import { PriapismDial } from "@/components/figures/PriapismDial";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "The priapism clock: what a prolonged erection does, hour by hour",
@@ -102,7 +103,7 @@ export default function PriapismClockPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "24px" }}>
+      <Prose style={{ marginBottom: "24px" }}>
         An erection is a hydraulic event: blood flows in, the outflow valves
         clamp shut, pressure holds. A normal erection ends when the valves
         open again. Priapism is what happens when they don&apos;t: the blood
@@ -113,13 +114,13 @@ export default function PriapismClockPage() {
         that is already running by then. This is that clock, hour by hour,
         drawn from the urology guideline that governs how this emergency is
         treated.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           It&apos;s compartment syndrome, not a long erection
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           The ischemic kind, the kind injection therapy can cause, is a
           venous-occlusive event: inflow continues, outflow is blocked, and the
           corpora cavernosa become a sealed, rigid compartment. The guideline
@@ -128,7 +129,7 @@ export default function PriapismClockPage() {
           carbon dioxide over 60, pH under 7.25. Acidotic. That is not an
           erection that refuses to end. That is tissue suffocating in a closed
           room, and every hour on the clock converts muscle into scar.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -180,9 +181,9 @@ export default function PriapismClockPage() {
               >
                 {row.window}
               </p>
-              <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+              <Prose size="sm">
                 {row.what}
-              </p>
+              </Prose>
             </div>
           ))}
         </div>
@@ -192,7 +193,7 @@ export default function PriapismClockPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why the clock changes the fix, not just the odds
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           The reason the four-hour rule is a rule, and not a suggestion, is
           that time doesn&apos;t just raise the stakes. It changes which tools
           work. Early, a prolonged erection is still a plumbing problem: drain
@@ -205,8 +206,8 @@ export default function PriapismClockPage() {
           erectile dysfunction anyway: in one shunt series, 84% of men came
           out of the procedure with ED, and nearly half with no spontaneous
           erections at all.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           That is the whole of the harm-reduction math on this page. At hour
           two or three, the rescue ladder from{" "}
           <Link href="/support">Get support now</Link>{" "}
@@ -214,14 +215,14 @@ export default function PriapismClockPage() {
           emergency room, where aspiration and phenylephrine still usually
           work. Past 36 hours, even the emergency room is mostly managing the
           aftermath. The clock is the point.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The part shame keeps quiet
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Men wait. The guideline knows it: it notes that patient timelines are
           often unreliable, sometimes with substance use in the mix, and that
           embarrassment is exactly why events arrive late and function arrives
@@ -231,7 +232,7 @@ export default function PriapismClockPage() {
           this with a clock running,{" "}
           <Link href="/support">go to the support page now</Link>. The ladder is already laid
           out, and it runs by the hour.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

@@ -18,6 +18,16 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     font: 400 clamp(20px, 1.75vw, 23px)/1.52 var(--sos-serif);
     color: var(--ink-primary);
   }
+  /* Size modifiers must beat the clamp above the way inline fontSize did. */
+  .sos-journal article:is(.sos-container, .sos-article) .sos-prose.sos-prose--sm {
+    font-size: var(--sos-prose-sm);
+  }
+  .sos-journal article:is(.sos-container, .sos-article) .sos-prose.sos-prose--base {
+    font-size: var(--sos-prose-base);
+  }
+  .sos-journal article:is(.sos-container, .sos-article) .sos-prose.sos-prose--lg {
+    font-size: var(--sos-prose-lg);
+  }
   .sos-journal .lab-guide__example { border-inline-start: 3px solid var(--sos-signal); }
   .lab-guide__example .sos-btn {
     max-width: 100%;

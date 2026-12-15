@@ -7,6 +7,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import { SignalRail } from "@/components/SignalRail";
 import { LAB_PANELS, LAB_SOURCES } from "@/lib/labs";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 const TITLE = "Lab checklists: testosterone baseline, on-therapy monitoring, ED workup";
 const DESCRIPTION =
@@ -56,12 +57,12 @@ export default function LabsPage() {
       <p style={{ margin: "0 0 18px" }}>
         <EvidenceBadge grade="established" />
       </p>
-      <p className="sos-prose" style={{ maxWidth: "60ch", marginBottom: "14px" }}>
+      <Prose style={{ maxWidth: "60ch", marginBottom: "14px" }}>
         Three checklists for three conversations. Each line names a test, says
         in one sentence what it is for, and points to where that comes from.
         Take the list to your clinician, or use it to check that the panel
         you were handed covers what it should.
-      </p>
+      </Prose>
       <p className="sos-note" style={{ maxWidth: "62ch" }}>
         A checklist, not an order set and not a diagnosis. Which tests you
         need, and what the results mean for you, is a clinician&apos;s call.{" "}
@@ -84,7 +85,7 @@ export default function LabsPage() {
           <h2 id={`${panel.id}-h`} className="sos-home__title sos-labs__title">
             {panel.title}
           </h2>
-          <p className="sos-prose sos-labs__lede">{panel.lede}</p>
+          <Prose className="sos-labs__lede">{panel.lede}</Prose>
           <ul className="sos-labs__list">
             {panel.items.map((item) => {
               const src = LAB_SOURCES[item.source];

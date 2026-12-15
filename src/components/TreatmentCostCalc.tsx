@@ -11,6 +11,7 @@ import { trackSafeEvent } from "@/lib/analytics";
 import { ScenarioBanner, useScenarioPreset } from "@/components/ScenarioBanner";
 import { updatePacket } from "@/lib/prep-packet";
 import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
+import { Prose } from "@/components/Prose";
 
 /**
  * ED / TRT treatment-cost estimator. Adds up the real stack (labs, consult,
@@ -602,16 +603,16 @@ export function TreatmentCostCalc() {
             <PrepPacketBanner status={savedToPacket} label="Cost estimate added to your Clinician Prep Packet" />
 
             {track === "trt" && trtChannel === "compounding" && savings > 0 && (
-              <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "14px" }}>
+              <Prose size="base" style={{ marginBottom: "14px" }}>
                 <strong style={{ color: "var(--sos-copper)" }}>{money(savings)}/yr</strong>{" "}below
                 the retail medication cost using your entered discount. Confirm the price and any additional fees with the dispensing pharmacy.
-              </p>
+              </Prose>
             )}
             {track === "ed" && edChannel === "bundled" && (
-              <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "14px" }}>
+              <Prose size="base" style={{ marginBottom: "14px" }}>
                 Same generic, priced per dose. Switch the channel to &quot;pharmacy + discount
                 card&quot; to see what the tablets cost without the subscription on top.
-              </p>
+              </Prose>
             )}
 
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "22px" }}>

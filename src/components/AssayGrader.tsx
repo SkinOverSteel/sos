@@ -15,6 +15,7 @@ import {
   TIER_GRADE,
   TIER_LABEL,
 } from "@/lib/assay";
+import { Prose } from "@/components/Prose";
 
 /**
  * Grades a blood panel on assay quality, not price — the "read what you're
@@ -201,9 +202,9 @@ export function AssayGrader() {
           <p className="assay-grade" style={{ color: `var(--sos-grade-${TIER_GRADE[result.tier]})` }}>
             {TIER_LABEL[result.tier]}
           </p>
-          <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "20px" }}>
+          <Prose size="base" style={{ marginBottom: "20px" }}>
             {result.headline}
-          </p>
+          </Prose>
 
           <ul className="assay-findings">
             {result.findings.map((f) => (

@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Figure } from "@/components/Figure";
 import { LabBands } from "@/components/figures/LabBands";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Read your labs",
@@ -182,13 +183,13 @@ export default function ReadYourLabsPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "16px" }}>
+      <Prose style={{ marginBottom: "16px" }}>
         You did the smart thing and{" "}
         <Link href="/learn/erectile-function-signal">got the workup</Link>. Now
         the results are a wall of numbers with reference ranges. Here&apos;s what
         the ones that matter actually mean: enough to have a real conversation
         with your clinician, not to diagnose yourself.
-      </p>
+      </Prose>
       <p className="sos-note" style={{ marginBottom: "44px" }}>
         Reference ranges vary by lab and assay. A value outside the range
         isn&apos;t automatically a problem, and one inside isn&apos;t automatically
@@ -218,10 +219,10 @@ export default function ReadYourLabsPage() {
       </Figure>
 
       <Section title="Before the draw">
-        <p className="sos-prose" style={{ marginBottom: "14px" }}>
+        <Prose style={{ marginBottom: "14px" }}>
           A few things you control change the number more than most people
           realize. Get these right and the result is worth reading.
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Go in the morning, 8–10 AM.</strong>{" "}Testosterone peaks
@@ -250,12 +251,12 @@ export default function ReadYourLabsPage() {
       </Section>
 
       <Section title="The assay matters as much as the number">
-        <p className="sos-prose" style={{ marginBottom: "14px" }}>
+        <Prose style={{ marginBottom: "14px" }}>
           Two labs can run &ldquo;testosterone&rdquo; and mean different tests.
           At the low end, where a diagnosis is actually made, the method
           decides whether the number can be trusted. This is the part a cheap
           panel quietly cuts.
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Total testosterone: ask for LC-MS/MS.</strong>{" "}Liquid
@@ -303,12 +304,12 @@ export default function ReadYourLabsPage() {
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           Your labs are a map, not a diagnosis. Knowing what each marker measures
           turns a passive handoff into a real conversation. You can ask better
           questions, catch the metabolic story early, and make decisions with your
           clinician instead of around them.
-        </p>
+        </Prose>
       </Section>
 
       <LabsCallout variant="baseline" />
@@ -397,9 +398,9 @@ function MarkerGroup({ title, markers }: { title: string; markers: Marker[] }) {
                 </span>
               )}
             </div>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               {m.body}
-            </p>
+            </Prose>
           </div>
         ))}
       </div>

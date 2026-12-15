@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "What a good telemedicine visit looks like",
@@ -82,13 +83,13 @@ export default function TelemedicineVisitPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         Telemedicine can deliver genuinely good men&apos;s-health care, or it can
         be a checkout form with a doctor&apos;s signature stapled on. The
         difference is simple: <strong>did anyone actually evaluate you?</strong>{" "}
         A real prescriber is the throughline that separates every safe path on
         this site from the gray market, so it&apos;s worth knowing how to spot one.
-      </p>
+      </Prose>
 
       <Section title="Green flags: a real evaluation">
         <div className="sos-card sos-card--deep">
@@ -115,13 +116,13 @@ export default function TelemedicineVisitPage() {
       </Section>
 
       <Section title="The nuance: sometimes in-person still matters">
-        <p className="sos-prose">
+        <Prose>
           Especially for testosterone therapy, guidelines favor an in-person exam
           by the prescriber where possible, or a local primary-care exam
           alongside the telehealth visit. Good platforms acknowledge that and work
           with it. A pill mill just skips it. Telemedicine done right isn&apos;t
           lesser care; it&apos;s the same evaluation, delivered at a distance.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="Questions to bring">
@@ -140,7 +141,7 @@ export default function TelemedicineVisitPage() {
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           Good telemedicine is a real clinician doing real evaluation at a
           distance. A pill mill is a vending machine with a disclaimer. Everything
           this site is about (the{" "}
@@ -148,7 +149,7 @@ export default function TelemedicineVisitPage() {
           <Link href="/learn/read-your-labs">workup</Link>, treatment, and{" "}
           <Link href="/learn/product-forms">where the product comes from</Link>)
           runs through having an actual prescriber. Choose one who acts like it.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

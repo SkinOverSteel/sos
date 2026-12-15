@@ -1,5 +1,6 @@
 import { faqs } from "@/lib/faqs";
 import { JsonLd } from "@/components/JsonLd";
+import { Prose } from "@/components/Prose";
 
 /**
  * Visible "Common questions" section for an article, plus matching FAQPage
@@ -43,9 +44,9 @@ export function Faq({ slug }: { slug: string }) {
             >
               {f.q}
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               {f.a}
-            </p>
+            </Prose>
           </div>
         ))}
       </div>

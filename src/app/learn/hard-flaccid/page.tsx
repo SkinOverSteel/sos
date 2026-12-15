@@ -10,6 +10,7 @@ import { KeyTakeaways } from "@/components/KeyTakeaways";
 import { Callout } from "@/components/Callout";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Hard flaccid syndrome: what's known, what isn't",
@@ -71,14 +72,14 @@ export default function HardFlaccidPage() {
       </p>
 
       <Callout label="Read this first">
-        <p className="sos-prose" style={{ fontSize: "16px", margin: 0 }}>
+        <Prose size="base" style={{ margin: 0 }}>
           This page deliberately does <strong>not</strong> give a self-treatment
           routine &mdash; no exercises, no massage, no techniques. The leading
           theory involves the pelvic floor, and unsupervised routines are a
           plausible way to make things worse. The honest, safer path is an
           evaluation with a clinician and a pelvic-floor physical therapist. If
           pain is significant or getting worse, that&apos;s a reason to be seen.
-        </p>
+        </Prose>
       </Callout>
 
       <KeyTakeaways
@@ -94,7 +95,7 @@ export default function HardFlaccidPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What men describe
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           The reports are reasonably consistent even though the science
           isn&apos;t. Men describe a flaccid penis that feels firmer, shorter, or
           semi-rigid rather than soft; reduced sensation or a cold feeling;
@@ -105,22 +106,22 @@ export default function HardFlaccidPage() {
           the time someone is reading about it, and that&apos;s not a character
           flaw; it&apos;s a predictable response to a scary, poorly explained
           symptom.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           None of that is a diagnosis you can give yourself. Several of these
           symptoms overlap with conditions that <em>are</em> well understood
           &mdash; <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>,{" "}
           <Link href="/learn/venous-leak">venous leak</Link>, pelvic-floor pain
           syndromes, nerve issues &mdash; which is one more reason a real
           evaluation beats a forum label.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           How thin the evidence really is
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           This is the part most pages skip, so we&apos;ll be blunt about it. A
           2020 review that went looking for the literature found only sixteen
           articles and concluded the condition was poorly recognized and
@@ -132,43 +133,43 @@ export default function HardFlaccidPage() {
           <strong>Emerging</strong> grade and sits close to anecdote: not because
           the men reporting it aren&apos;t suffering, but because the science to
           explain and treat it barely exists yet.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The leading theories are reasonable but unproven: an overactive,
           chronically tense pelvic floor, possibly combined with a vascular or
           nerve component, often set off by trauma. Treat those as working
           hypotheses, not answers &mdash; and treat anyone selling a guaranteed
           cure with deep suspicion.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What actually helps, as far as anyone can tell
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "18px" }}>
+        <Prose size="base" style={{ marginBottom: "18px" }}>
           With the honest caveat that the evidence is weak, the approaches with
           the most support are <strong>multimodal and supervised</strong>:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={{ fontSize: "16px", paddingLeft: "22px", marginBottom: "18px", display: "grid", gap: "8px" }}>
           <li>Assessment and treatment with a <strong>pelvic-floor physical therapist</strong>, who can judge whether the muscles are overactive and guide anything targeting them safely.</li>
           <li>A urologist to rule out the well-defined conditions it mimics, and to coordinate care.</li>
           <li><strong>Pain management and anxiety support</strong>, because the stress loop is real and worsens the experience.</li>
         </ul>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           What&apos;s conspicuously <em>not</em> on that list is a do-it-yourself
           exercise routine from a video or a thread. The same pelvic floor that
           may be driving the symptoms is the one those routines act on, and
           getting it wrong can entrench the problem. Supervision is the safeguard,
           not a formality.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           When to be seen
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Sooner rather than later, especially if there&apos;s pain, if it
           started after an injury, or if the anxiety is taking over. A urologist
           plus a pelvic-floor physical therapist is the pairing to ask for. You
@@ -177,7 +178,7 @@ export default function HardFlaccidPage() {
           examined by someone who can tell this apart from the conditions it
           resembles. If the distress is heavy,{" "}
           <Link href="/support">support is here too</Link>.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

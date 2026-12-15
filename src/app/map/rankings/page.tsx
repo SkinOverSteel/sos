@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_SHORT, META, METROS, miiBand, miiOpacity } from "@/lib/nearme";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Best US metros for men's metabolic health access, ranked",
@@ -54,13 +55,13 @@ export default function RankingsPage() {
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>
         Where the access actually is
       </h1>
-      <p className="sos-prose" style={{ marginBottom: 20, maxWidth: "64ch" }}>
+      <Prose style={{ marginBottom: 20, maxWidth: "64ch" }}>
         The {ranked.length} metros we map at street scale, ranked by the{" "}
         <Link href="/near-me/methodology">Metabolic Infrastructure Index</Link>: how much
         testosterone, GLP-1, licensed compounding, and strength-training infrastructure sits inside
         a cell and next to it, scored 0–100 on the national distribution. {leader.name} leads at MII{" "}
         {leader.mii_us}.
-      </p>
+      </Prose>
       <p className="sos-note" style={{ marginBottom: 28, maxWidth: "64ch" }}>
         This ranks <b>infrastructure</b> — the businesses within reach — not the people who live
         there, and not body composition, hormone levels, or anything about residents. It is

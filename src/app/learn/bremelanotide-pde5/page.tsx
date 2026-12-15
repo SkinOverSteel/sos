@@ -8,6 +8,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Bremelanotide + PDE5: two different levers",
@@ -69,24 +70,24 @@ export default function BremelanotidePde5Page() {
         <p className="sos-kicker" style={{ color: "var(--sos-emergency)", marginBottom: "8px" }}>
           Read this first
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Bremelanotide <strong>raises blood pressure</strong>{" "}and is
           contraindicated in uncontrolled hypertension or known cardiovascular
           disease. In men it is <strong>off-label</strong>, and combining it with
           a PDE5 inhibitor is not an approved regimen. This is a decision for a
           clinician who has screened your cardiovascular status. Not a stack to
           assemble yourself.
-        </p>
+        </Prose>
       </aside>
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         The reason combining these two is even interesting is that they don&apos;t
         do the same job. A PDE5 inhibitor is <strong>peripheral hydraulics</strong>:{" "}
         it helps the blood vessels of the penis open once arousal is already
         happening. Bremelanotide works <strong>upstream, in the brain</strong>, on
         desire and arousal itself. Two different levers on two different parts of
         the problem.
-      </p>
+      </Prose>
 
       <Section title="Two mechanisms, not one bigger one">
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -94,37 +95,37 @@ export default function BremelanotidePde5Page() {
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               PDE5 inhibitors: peripheral
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Work through the nitric-oxide / cGMP pathway to relax and open
               penile blood vessels. They enable an erection when arousal is
               present, but they don&apos;t create desire. (More in{" "}
               <Link href="/learn/pde5-long-term">PDE5 inhibitors, long term</Link>.)
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Bremelanotide (PT-141): central
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               A melanocortin-receptor agonist that acts in the central nervous
               system on the pathways of sexual desire and arousal, upstream of
               the erection itself. That&apos;s a fundamentally different target
               from a PDE5 inhibitor, which is exactly why the two could address
               different failure points.
-            </p>
+            </Prose>
           </div>
         </div>
       </Section>
 
       <Section title="What the evidence actually shows">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Early-phase trials found that co-administering PT-141 with sildenafil
           produced a <strong>significantly greater erectile response</strong>{" "}than
           sildenafil alone. In men who didn&apos;t respond adequately to sildenafil,
           PT-141 outperformed placebo (roughly <strong>34% vs 9%</strong>{" "}reporting
           meaningful improvement), pointing to a real add-on role for PDE5
           non-responders.
-        </p>
+        </Prose>
         <p className="sos-note">
           Read that with care. These were <strong style={{ color: "var(--sos-text-hi)" }}>small, early-stage</strong>{" "}
           studies, largely of an intranasal formulation that was later
@@ -136,7 +137,7 @@ export default function BremelanotidePde5Page() {
       </Section>
 
       <Section title="The catch that changes the calculus: it raises blood pressure">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           This is the part that makes &quot;just add it for more effect&quot;
           wrong. Bremelanotide <strong>transiently raises blood pressure</strong>, about 6 mmHg
           systolic, peaking a few hours after a dose, and lowers
@@ -144,8 +145,8 @@ export default function BremelanotidePde5Page() {
           <strong> contraindicates</strong>{" "}it in uncontrolled hypertension or
           known cardiovascular disease, does not recommend it in people at high
           cardiovascular risk, and caps use at no more than a few doses a month.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           So it isn&apos;t &quot;extra vasodilation&quot; layered on a PDE5
           inhibitor. It&apos;s a drug pushing blood pressure the{" "}
           <em>opposite</em>{" "}direction, with its own cardiac profile. That&apos;s
@@ -153,11 +154,11 @@ export default function BremelanotidePde5Page() {
           your heart and blood pressure first, and why the{" "}
           <Link href="/learn/erectile-function-signal">cardiovascular workup</Link>{" "}
           matters here more than ever.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="And most 'PT-141' isn't the approved drug">
-        <p className="sos-prose">
+        <Prose>
           Because it&apos;s off-label in men, much of what&apos;s sold as
           &quot;PT-141&quot; is gray-market research product: the unverified
           identity, purity, and dose problem covered in{" "}
@@ -165,11 +166,11 @@ export default function BremelanotidePde5Page() {
           Stacking an unverified pressor with a vasodilator, off a baggie, with no
           clinician watching your blood pressure, is where the real danger lives.
           The legitimate path is a licensed prescriber.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           The two-lever idea is genuine pharmacology, and there&apos;s early
           evidence it can help men who don&apos;t respond to a PDE5 inhibitor
           alone. But in men it&apos;s off-label, the combination evidence is
@@ -177,7 +178,7 @@ export default function BremelanotidePde5Page() {
           self-combining genuinely risky. The alpha, if there is one, is only
           real inside a supervised, cardiovascularly-screened plan. Never out of
           a baggie.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

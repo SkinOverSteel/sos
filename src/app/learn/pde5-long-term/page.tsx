@@ -9,6 +9,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "PDE5 inhibitors, long term",
@@ -70,33 +71,33 @@ export default function Pde5Page() {
         <p className="sos-kicker" style={{ color: "var(--sos-emergency)", marginBottom: "8px" }}>
           Read this first
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           PDE5 inhibitors are vasodilators. <strong>Never</strong>{" "}combine them
           with nitrates (including heart nitroglycerin and recreational
           &quot;poppers&quot;/amyl nitrite). The combination can cause sudden,
           life-threatening drops in blood pressure. Any combination with
           blood-pressure medication must be set and monitored by your prescriber.
           Nothing below is a protocol to assemble yourself.
-        </p>
+        </Prose>
       </aside>
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         PDE5 inhibitors (sildenafil, tadalafil, and relatives) are usually
         framed as on-demand pills. Two things complicate that picture over the
         long run, and both are worth understanding before you conclude the drug
         &quot;stopped working&quot; or reach for a bigger effect.
-      </p>
+      </Prose>
 
       <Section title="Why they seem to stop working, and usually haven't">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           True tolerance, <em>tachyphylaxis</em>, the drug genuinely wearing out,
           has <strong>not</strong>{" "}been confirmed clinically. Chronic use
           doesn&apos;t appear to breed resistance. So when the response fades, the
           more likely explanation is that the <strong>underlying disease is
           progressing</strong>: worsening endothelial function, atherosclerosis,
           or diabetes.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           That reframes &quot;diminishing returns&quot; entirely. It&apos;s less
           a reason to push the dose and more a reason to look deeper. The fading
           effect is itself a signal. (That&apos;s the whole thesis of{" "}
@@ -104,22 +105,22 @@ export default function Pde5Page() {
           Many apparent &quot;failures&quot; are also fixable inputs (timing and
           food with some agents, insufficient stimulation, or low testosterone),
           not the pill quitting.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The daily-dosing option">
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           For a fading on-demand response, clinicians often consider a{" "}
           <strong>daily regimen</strong>{" "}(tadalafil is used this way) instead of
           episodic dosing: an approach that doesn&apos;t show tachyphylaxis and
           can restore responsiveness even in some on-demand non-responders. Which
           agent, which schedule, and whether it fits your other medications is a
           prescriber&apos;s call, not something to improvise.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The emerging vascular upside">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Beyond erections, PDE5 inhibitors improve{" "}
           <strong>endothelial function</strong> (the same vascular lining
           discussed in the signal article) and tadalafil does so independently
@@ -127,12 +128,12 @@ export default function Pde5Page() {
           inhibitor use with meaningfully lower rates of major cardiovascular
           events and all-cause mortality, mostly in middle-aged men with elevated
           baseline risk, with a possible dose-response.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The plausible mechanisms are real: better endothelial function, mild
           vasodilation, anti-inflammatory and antiplatelet effects, and some
           direct protection of heart muscle.
-        </p>
+        </Prose>
         <p className="sos-note">
           Honest caveat: this evidence is largely <strong style={{ color: "var(--sos-text-hi)" }}>observational</strong>.
           Men who use these drugs and stay sexually active may simply be healthier
@@ -144,46 +145,46 @@ export default function Pde5Page() {
       </Section>
 
       <Section title="Why your blood-pressure drug choice matters: the real lever">
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           Here&apos;s the useful insight for anyone treating <em>both</em>{" "}ED and
           hypertension: the win isn&apos;t stacking drugs for a bigger hit.
           It&apos;s that some blood-pressure medications sabotage erections and
           some protect them. A clinician managing both can choose accordingly.
-        </p>
+        </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Nebivolol (Bystolic)
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               Unusual among beta-blockers: it triggers{" "}
               <strong>nitric-oxide-mediated vasodilation</strong>. In head-to-head
               study, metoprolol worsened erectile-function scores while nebivolol
               did not, and even improved some, at comparable blood-pressure
               control. Among beta-blockers, it&apos;s the erection-friendlier
               choice.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
               Telmisartan
             </h3>
-            <p className="sos-prose" style={{ fontSize: "16px" }}>
+            <Prose size="base">
               An ARB with <strong>PPAR-γ activity</strong>{" "}that improves insulin
               sensitivity and endothelial function beyond other ARBs, while ARBs
               as a class are generally erection-neutral. For a man whose ED sits on
               top of metabolic syndrome, it treats blood pressure{" "}
               <em>and</em>{" "}the metabolic driver underneath.
-            </p>
+            </Prose>
           </div>
         </div>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "16px" }}>
+        <Prose size="base" style={{ marginTop: "16px" }}>
           That&apos;s the legitimate &quot;synergy&quot;: not a bigger vasodilator
           hit, but choosing agents that control blood pressure and metabolism{" "}
           <strong>without wrecking erectile function</strong>, and ideally
           supporting the shared endothelium. It&apos;s individualized, and it&apos;s
           your prescriber&apos;s call.
-        </p>
+        </Prose>
       </Section>
 
       <Section title="The safety reality of combining vasodilators">
@@ -210,7 +211,7 @@ export default function Pde5Page() {
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           PDE5 inhibitors probably don&apos;t wear out: your vasculature changing
           is the likelier story, and that&apos;s a reason to investigate, not just
           escalate. There&apos;s a real, still-emerging case that they support the
@@ -219,7 +220,7 @@ export default function Pde5Page() {
           agents like nebivolol and telmisartan that defend erectile function and
           the metabolism beneath it. Take this to a clinician; the combination has
           to be built for you and watched.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">

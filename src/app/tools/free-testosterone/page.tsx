@@ -7,6 +7,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { FreeTestosteroneCalc } from "@/components/FreeTestosteroneCalc";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/free-testosterone`;
 
@@ -102,14 +103,14 @@ export default function FreeTestosteronePage() {
         Bioavailable testosterone calculator
       </h1>
 
-      <p className="sos-prose" style={{ maxWidth: "60ch", marginBottom: "18px" }}>
+      <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
         Most of your testosterone is bound up and unavailable: tightly to SHBG,
         loosely to albumin. <strong>Free</strong>{" "}and <strong>bioavailable</strong>{" "}
         testosterone are the fractions your body can actually use, and when SHBG runs
         high or low, a normal-looking total can hide the real story. This estimates
         both from your labs using the <strong>Vermeulen equation</strong>, the method
         that tracks closest to the gold standard.
-      </p>
+      </Prose>
 
       <BindingDiagram />
 

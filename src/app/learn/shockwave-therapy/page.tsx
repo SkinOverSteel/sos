@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Shockwave therapy: the regenerative promise, graded",
@@ -64,7 +65,7 @@ export default function ShockwaveTherapyPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         Every other treatment for erectile dysfunction is a workaround. Pills
         amplify a signal, injections replace it, an implant makes it moot.
         Shockwave therapy is the first thing to arrive with a different claim:
@@ -74,13 +75,13 @@ export default function ShockwaveTherapyPage() {
         aggressively marketed procedure in men&apos;s health, sold under brand
         names in strip-mall clinics for thousands of dollars cash. Both things
         are true at once. Here is how to hold them.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What it is, and what it is supposed to do
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           <strong>Low-intensity extracorporeal shockwave therapy</strong>{" "}
           (LiSWT) uses a handheld probe to deliver acoustic pressure pulses
           through the skin into the erectile chambers, at a small fraction of
@@ -89,8 +90,8 @@ export default function ShockwaveTherapyPage() {
           to a few thousand pulses per session, applied along the shaft and at
           the crura where the chambers anchor to the pelvis. It does not hurt
           much; most men describe a tapping sensation.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The proposed mechanism comes from orthopedics and cardiology, where
           shockwave has a longer history. Mechanical stress on tissue triggers
           a repair response: release of growth factors, recruitment of
@@ -100,18 +101,18 @@ export default function ShockwaveTherapyPage() {
           claim, and in rats it is well supported. The question is what
           happens in a fifty-eight-year-old man with twenty years of
           endothelial wear, and that is where the trials come in.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What the trials found
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The modern story starts in Haifa. A 2010 pilot was followed by the
           first randomized, double-blind, sham-controlled trial in 2012, and
           the numbers from it are the ones still quoted:
-        </p>
+        </Prose>
         <div
           style={{
             display: "grid",
@@ -124,31 +125,31 @@ export default function ShockwaveTherapyPage() {
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>Shockwave</b> · 2012 sham-controlled trial
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Erectile function score rose by a mean of <strong>6.7 points</strong>{" "}
               on the 30-point IIEF-EF scale. Nineteen men who could not achieve
               a penetration-hard erection at baseline could afterward. Measured
               penile blood flow improved. No adverse events.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>Sham probe</b> · same trial
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Score rose by a mean of <strong>3.0 points</strong>. Nobody
               crossed the penetration threshold. Blood flow did not change.
               The placebo response in ED trials is large, and this is what
               it looks like.
-            </p>
+            </Prose>
           </div>
         </div>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The difference is real and it is smaller than it first reads. The
           minimum change on that scale that a man can actually feel is about
           four points; the treatment-versus-sham gap here is under that. Later
           trials sharpened the picture:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>PDE5 non-responders</strong>{" "}(2016, 58 men, sham-controlled):
@@ -188,7 +189,7 @@ export default function ShockwaveTherapyPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           How long it lasts
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The best durability data come from the same Haifa group following
           156 treated men for two years. Roughly <strong>two-thirds</strong>{" "}
           responded initially. Of those responders, about{" "}
@@ -199,20 +200,20 @@ export default function ShockwaveTherapyPage() {
           selection rule. Shockwave appears to help tissue that still has
           something to work with, and to wash out where the disease has
           already won.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           Retreatment after the effect fades has been reported, and clinics
           sell &ldquo;maintenance&rdquo; sessions on that basis, but there is
           no controlled evidence yet on whether a second course repeats the
           first.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Why the guidelines still say investigational
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The American Urological Association guideline classifies
           low-intensity shockwave as investigational. The Sexual Medicine
           Society of North America, in a 2021 position statement covering
@@ -225,22 +226,22 @@ export default function ShockwaveTherapyPage() {
           scam. The honest reading is: <strong>a real, small, selective
           effect that has not yet been pinned down well enough to
           standardize</strong>.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The standardization problem is concrete. Trials differ on energy
           density, pulse count, session number, spacing, treatment sites, and
           device type, and nobody knows which of those matter. That makes it
           impossible to say &ldquo;shockwave works&rdquo; the way one can say
           &ldquo;tadalafil works,&rdquo; because there is no single thing
           called shockwave being tested.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The device problem, and the clinic problem
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           This is the part to take into the consultation. The positive trials
           used <strong>focused</strong>{" "}shockwave units: electrohydraulic,
           electromagnetic, or piezoelectric generators that converge a true
@@ -254,8 +255,8 @@ export default function ShockwaveTherapyPage() {
           tested. There are small studies of radial devices for ED, and some
           are positive, but the evidence base above does not transfer to them
           automatically.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Then the money. A course in the US commonly runs{" "}
           <strong>$2,000 to $6,000</strong>, cash, because nothing
           investigational is covered. That price is set by what men will pay
@@ -272,7 +273,7 @@ export default function ShockwaveTherapyPage() {
           the actual problem, and that a{" "}
           <Link href="/learn/generic-pde5-value">ten-dollar generic</Link>{" "}
           would have treated in the meantime.
-        </p>
+        </Prose>
         <p className="sos-note">
           Questions that sort a serious provider from a franchise: Is the
           device focused or radial, and which model? What energy density and
@@ -287,9 +288,9 @@ export default function ShockwaveTherapyPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Who it might genuinely help
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Take the evidence at face value and a candidate emerges:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Mild to moderate vascular ED</strong>, diagnosed as such,
@@ -313,7 +314,7 @@ export default function ShockwaveTherapyPage() {
             free.
           </li>
         </ul>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "16px" }}>
+        <Prose size="base" style={{ marginTop: "16px" }}>
           And where it has been tested and lost: after prostatectomy, where a
           randomized trial adding shockwave to early tadalafil found{" "}
           <Link href="/learn/post-prostatectomy-rehabilitation">no difference</Link>;
@@ -321,14 +322,14 @@ export default function ShockwaveTherapyPage() {
           and for <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>{" "}
           curvature, where a placebo-controlled trial found it relieved pain
           but did nothing to the bend.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Shockwave therapy is the first ED treatment built on the idea of
           repair, and the idea is not wrong: sham-controlled trials show a
           real, modest gain, concentrated in mild vascular disease, that lasts
@@ -341,7 +342,7 @@ export default function ShockwaveTherapyPage() {
           evidence for that does not exist yet. The frontier is real and it is
           worth watching; the trick is to arrive at it as the man the trials
           were about.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

@@ -9,6 +9,7 @@ import { CITIES, citiesWithPages } from "@/lib/nearme-cities";
 import { dataDownloadUrl } from "@/lib/nearme-data";
 import cityCenters from "@/data/nearme/city-centers.json";
 import stateBoxes from "@/data/nearme/state-boxes.json";
+import { Prose } from "@/components/Prose";
 
 const CITY_CENTERS = cityCenters as unknown as Record<string, [number, number]>;
 const STATE_BOXES = stateBoxes as Record<string, { south: number; west: number; north: number; east: number }>;
@@ -108,12 +109,12 @@ export default async function RegionMapPage({ params }: { params: Params }) {
         {r.metro ? "Metro" : "State"} · <b>MII {r.metro ? r.metro.mii_us : r.state!.mii_us}</b> · {miiBand(r.metro ? r.metro.mii_us : r.state!.mii_us)} at its core, scored nationally · {META.built}
       </p>
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>{name}</h1>
-      <p className="sos-prose" style={{ marginBottom: 22, maxWidth: "64ch" }}>
+      <Prose style={{ marginBottom: 22, maxWidth: "64ch" }}>
         {total} listed businesses on a hex grid.{" "}
         {r.metro
           ? "Scored against this metro's own distribution, so the brightest hex is this metro's densest, and the grid refines to street scale as you zoom."
           : "Scored against the national distribution, so a bright hex here is bright anywhere. The gym layer covers the mapped metros only; elsewhere the three registry layers carry the score."}
-      </p>
+      </Prose>
 
       <HexMap
         key={region}

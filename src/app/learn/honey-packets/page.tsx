@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "That $5 'horny honey' packet is unregulated Viagra",
@@ -56,7 +57,7 @@ export default function HoneyPacketsPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "24px" }}>
+      <Prose style={{ marginBottom: "24px" }}>
         It&apos;s trending on TikTok, it&apos;s in the gas-station impulse
         rack, and it costs about as much as a candy bar: a foil packet of
         honey, marketed for sexual performance, with a name like Royal Honey
@@ -69,13 +70,13 @@ export default function HoneyPacketsPage() {
         smuggled into honey, sold to people who think they&apos;re buying
         herbal. Here is what&apos;s documented, what the risk actually is,
         and how to read it if the packet is already in your hand.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What the lab found, by name
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           This is the part where the story stops being folklore: the findings
           are public, named, and reproducible. The FDA maintains a running
           list of honey-based sexual-enhancement products its laboratory has
@@ -88,14 +89,14 @@ export default function HoneyPacketsPage() {
           products from store shelves. When a regulatory body prints product
           names next to lab results, that is about as far from rumor as this
           subject gets.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           And the agency&apos;s own caveat is the one that matters most: the
           published list covers only the products it has happened to test. A
           packet not on the list is not a clean packet; it&apos;s an
           untested one. The entire category is sold outside every system that
           would otherwise check what&apos;s inside it.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -106,7 +107,7 @@ export default function HoneyPacketsPage() {
           Sildenafil and tadalafil are real medicines that work. That&apos;s
           the trap.
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           If you took a Viagra pill from a pharmacy, you&apos;d know the dose,
           the timing, the interactions, and you&apos;d have a prescriber who
           screened you for the conditions that make it dangerous. The packet
@@ -120,20 +121,20 @@ export default function HoneyPacketsPage() {
           And nobody asked you the one question the drugs depend on: are you
           on nitrates, because that combination can drop blood pressure to
           collapse, and the packet gives you no way to know you just made it.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           That is the honest statement of the risk: not &quot;herbal
           supplement,&quot; not &quot;poison,&quot; but an unmeasured dose of
           a real vasodilator with real contraindications, taken by people who
           believe they took neither.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The documented injuries
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           The case literature has started to accumulate, and it reads the way
           the pharmacology predicts. The prehospital literature now carries a
           guide for exactly this presentation: young patients, often after
@@ -148,15 +149,15 @@ export default function HoneyPacketsPage() {
           <Link href="/learn/priapism-clock">the ischemic clock</Link>{" "}on
           the other, and no dose label in between to tell you which side
           you&apos;re on.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           The priapism case deserves one extra sentence, because it&apos;s the
           one the trend keeps rediscovering: an unknown dose of a long-acting
           vasodilator is exactly the setup that produces erections with no
           brakes, and the rescue ladder at{" "}
           <Link href="/support">Get support now</Link>{" "}exists precisely for
           the man who finds out at hour three what he took at hour zero.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -210,7 +211,7 @@ export default function HoneyPacketsPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Five dollars buys you a prescription drug without the prescription,
           the dose, the label, or the prescriber, from a supply chain whose
           quality control is a honey flavoring. Sometimes it&apos;s nothing.
@@ -220,7 +221,7 @@ export default function HoneyPacketsPage() {
           hospitalizations in between. The move isn&apos;t courage. It&apos;s
           the legitimate channel: same molecules, known doses, someone
           licensed standing behind them.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

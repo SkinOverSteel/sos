@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Why bodybuilders take Cialis as a pre-workout",
@@ -56,7 +57,7 @@ export default function CialisPreWorkoutPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "24px" }}>
+      <Prose style={{ marginBottom: "24px" }}>
         It started as gym-bro folklore, then a pro bodybuilder talked about it
         on a podcast, and now &quot;tadalafil pre-workout&quot; is a cottage
         industry of YouTube videos and forum threads. The pitch: an erection
@@ -68,13 +69,13 @@ export default function CialisPreWorkoutPage() {
         stacked on top of nitrate-loaded pre-workouts, is exactly the scenario
         the drug&apos;s blackest warning was written for. Here is the honest
         picture.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The mechanism is real
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           PDE5 inhibitors don&apos;t target the penis. They block one enzyme
           wherever it appears, and that enzyme, PDE5, lives in the smooth
           muscle of blood vessels throughout the body, including the vessels
@@ -88,7 +89,7 @@ export default function CialisPreWorkoutPage() {
           outlast the session. That&apos;s also why it&apos;s the one men on
           it are wearing for two full days, which matters for the safety math
           below.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -104,40 +105,40 @@ export default function CialisPreWorkoutPage() {
             <p className="sos-kicker" style={{ marginBottom: "6px" }}>
               Anaerobic power: nothing there
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               In a randomized, double-blind trial, 12 well-trained athletes
               took 20&nbsp;mg of tadalafil or placebo before a Wingate sprint
               test. Peak power, mean power, fatigue index: no meaningful
               differences. The drug did not make them faster or stronger.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "6px" }}>
               Muscle damage markers: higher, not lower
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               A 2021 study in fit men found a single 20&nbsp;mg dose raised
               creatine kinase and LDH, classic markers of muscle damage, 24
               hours later, with no antioxidant benefit. One dose, no workout
               protocol attached, and the damage signal goes up. Whatever
               recovery story is being sold, this is not it.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "6px" }}>
               Exercise capacity, class-wide: no lift
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               The largest clean test of PDE5 inhibition and exercise capacity
               is the RELAX trial: 216 patients, 24 weeks, randomized, and no
               improvement in peak oxygen consumption. WADA-funded altitude
               research landed the same way for most athletes: no benefit below
               roughly 4,000 meters. At sea level, in a gym, there is no
               performance gap for the drug to close.
-            </p>
+            </Prose>
           </div>
         </div>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "16px" }}>
+        <Prose size="base" style={{ marginTop: "16px" }}>
           Which leaves the actual product being bought: a cosmetic, transient
           fullness of the muscle from extra fluid and blood. Cell swelling
           looks great in a mirror photo and drives a real sensation, which is
@@ -145,14 +146,14 @@ export default function CialisPreWorkoutPage() {
           pump is not a growth stimulus, and no trial shows tadalafil adds
           reps, weight, or tissue. The trend is paying prescription-drug
           prices, and prescription-drug risks, for a feeling.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The stack is where it gets dangerous
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           The hard rule of every drug in this class is{" "}
           <Link href="/learn/pde5-lineup">the one about nitrates</Link>: the
           combination can drop blood pressure to collapse. The pre-workout
@@ -164,8 +165,8 @@ export default function CialisPreWorkoutPage() {
           and a drug that has already lowered your resting pressure. The
           failure mode isn&apos;t exotic. It&apos;s lightheadedness under a
           loaded bar.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "16px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "16px" }}>
           The second trap is the half-life. Tadalafil&apos;s interaction with
           nitrates was measured directly: blood pressure responses were still
           amplified 24 hours after a dose, and only normalized around 48 hours
@@ -175,14 +176,14 @@ export default function CialisPreWorkoutPage() {
           drug label exists precisely for that window, and the gym trend
           routinely walks into it with no prescriber, no plan, and a scooped
           powder of unknown ingredients in the system.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           And the priapism math doesn&apos;t take gym days off: the same long
           half-life that sells the 36-hour pump is what makes{" "}
           <Link href="/learn/priapism-clock">the clock</Link>{" "}unforgiving if
           something overshoots, because the drug is still on board for a long
           ride.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -227,7 +228,7 @@ export default function CialisPreWorkoutPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           The trend isn&apos;t stupid, which is what makes it worth taking
           apart. Real pharmacology, visible effect, sincere testimonials, and
           a trial record that mostly shrugs. The pump is real. The performance
@@ -237,7 +238,7 @@ export default function CialisPreWorkoutPage() {
           until the one time it isn&apos;t. If you&apos;re going to chase
           pumps, chase them with training, not with a prescription that turns
           your next emergency into a harder one.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

@@ -10,6 +10,7 @@ import { Figure } from "@/components/Figure";
 import { Pde5Curves } from "@/components/figures/Pde5Curves";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
@@ -72,7 +73,7 @@ export default function Pde5LineupPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         &quot;Viagra or Cialis?&quot; is the most-asked question in this whole
         category, and the honest answer is that they&apos;re{" "}
         <strong>more alike than different</strong>. All four are the same class of
@@ -80,7 +81,7 @@ export default function Pde5LineupPage() {
         prescription, and all are now generic. What actually separates them comes
         down to four things: how fast, how long, whether food matters, and whether
         you take one when you need it or a small dose every day.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
@@ -166,7 +167,7 @@ export default function Pde5LineupPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The real fork: on-demand vs. daily
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Three of the four are <strong>on-demand</strong>: take one an hour or
           so ahead, get a window of a few hours. Tadalafil can be used that way
           too, but its long half-life means one dose covers most of a weekend,
@@ -177,21 +178,21 @@ export default function Pde5LineupPage() {
           conversation to have, and it&apos;s part of why{" "}
           <Link href="/learn/pde5-long-term">PDE5 inhibitors, long term</Link>{" "}
           are more than a one-off pill.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What they share, including the one hard rule
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Because they&apos;re one class, they share a side-effect profile:
           headache, facial flushing, a stuffy nose, and indigestion are the
           common ones; sildenafil can add a temporary blue tint to vision. Most
           are mild and fade.
-        </p>
+        </Prose>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
-          <p className="sos-prose" style={{ fontSize: "16px" }}>
+          <Prose size="base">
             The rule that isn&apos;t optional: <strong>never combine any of them
             with nitrates</strong> (the heart/chest-pain drugs like
             nitroglycerin, or recreational &quot;poppers&quot;). Together they can
@@ -200,7 +201,7 @@ export default function Pde5LineupPage() {
             and why the <Link href="/learn/telemedicine-visit">visit</Link>{" "}that
             screens your heart history matters, the same ground covered in{" "}
             <Link href="/learn/pde5-long-term">PDE5 inhibitors, long term</Link>.
-          </p>
+          </Prose>
         </div>
       </section>
 
@@ -208,7 +209,7 @@ export default function Pde5LineupPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           Cost: the molecule is cheap now
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        <Prose size="base">
           Sildenafil and tadalafil went generic years ago and cost close to
           nothing at a transparent pharmacy; vardenafil is generic too. Avanafil
           is the newest to go generic and is still the priciest of the four. The
@@ -219,14 +220,14 @@ export default function Pde5LineupPage() {
           prescription in hand, you can{" "}
           <Link href="/directory">fill it through a licensed pharmacy</Link>{" "}for a
           fraction of the branded price.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           The four are close cousins. The choice usually isn&apos;t about which is
           &quot;strongest&quot;: it&apos;s speed vs. a long window, whether food
           gets in the way, and on-demand vs. daily, matched to how you actually
@@ -235,7 +236,7 @@ export default function Pde5LineupPage() {
           there&apos;s no reason to gamble on a{" "}
           <Link href="/learn/product-forms">gas-station or gray-market version</Link>{" "}
           of a pill you can get, real, for pennies.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

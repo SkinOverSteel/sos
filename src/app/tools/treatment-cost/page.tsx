@@ -6,6 +6,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { TreatmentCostCalc } from "@/components/TreatmentCostCalc";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/treatment-cost`;
 
@@ -104,13 +105,13 @@ export default function TreatmentCostPage() {
         The treatment-cost estimator
       </h1>
 
-      <p className="sos-prose" style={{ maxWidth: "60ch", marginBottom: "18px" }}>
+      <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
         The molecule is the cheap part. What you pay for a year of ED medication or
         testosterone therapy is set by <strong>how many markups</strong>{" "}sit between
         you and a licensed pharmacy: the labs, the consult, the channel the script
         goes through, and the ancillaries riding along. This adds the stack up by
         channel so you can see the shape of it before you commit to any of them.
-      </p>
+      </Prose>
 
       <MorseSOS style={{ margin: "28px 0 34px" }} />
 

@@ -9,6 +9,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "What you're actually buying: forms, quality & red flags",
@@ -56,11 +57,11 @@ export default function ProductFormsPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         A sealed vial can contain a powder or a liquid. Neither form proves
         what is inside or whether it is sterile. Check who dispensed it,
         whether the label matches your prescription and how it was stored.
-      </p>
+      </Prose>
 
       <Section title="The three forms you'll encounter">
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -149,7 +150,7 @@ export default function ProductFormsPage() {
       </Section>
 
       <Section title="The bottom line">
-        <p className="sos-prose">
+        <Prose>
           Verify the pharmacy through your state board of pharmacy. A license
           gives you a way to check who dispensed the medicine. Compounded
           drugs do not undergo FDA review for safety, effectiveness or
@@ -157,7 +158,7 @@ export default function ProductFormsPage() {
           questions, contact the pharmacist before using the product.
           For another example of misleading packaging, see{" "}
           <Link href="/learn/honey-packets">honey packets</Link>.
-        </p>
+        </Prose>
       </Section>
 
       <div className="sos-card sos-card--deep journal-sources">
@@ -235,9 +236,9 @@ function FormCard({
       >
         {label}
       </h3>
-      <p className="sos-prose" style={{ fontSize: "16px" }}>
+      <Prose size="base">
         {body}
-      </p>
+      </Prose>
     </div>
   );
 }
@@ -275,9 +276,9 @@ function CompoundRow({
         </span>
         <EvidenceBadge grade={grade} />
       </div>
-      <p className="sos-prose" style={{ fontSize: "16px" }}>
+      <Prose size="base">
         {children}
-      </p>
+      </Prose>
     </div>
   );
 }

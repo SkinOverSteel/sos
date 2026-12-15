@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "After prostatectomy: erectile recovery and treatment options",
@@ -62,7 +63,7 @@ export default function PostProstatectomyRehabilitationPage() {
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
-      <p className="sos-prose" style={{ marginBottom: "40px" }}>
+      <Prose style={{ marginBottom: "40px" }}>
         The surgeon said the nerves were spared. Then the catheter came out,
         and nothing. Weeks of nothing, then months. Nobody warned you that
         &ldquo;nerve-sparing&rdquo; means <em>the nerves are still there</em>,
@@ -73,13 +74,13 @@ export default function PostProstatectomyRehabilitationPage() {
         most underused tool in the whole program, and what the next decade of
         science is bringing. The frontier here is moving, and it is moving in
         your favor.
-      </p>
+      </Prose>
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What the surgery did
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The nerves that trigger an erection run in two bundles pressed
           against the back and sides of the prostate, wrapped in the same
           fascia. Removing the prostate means peeling them off a tumor without
@@ -89,8 +90,8 @@ export default function PostProstatectomyRehabilitationPage() {
           pace nerves regrow, which is why the honest timetable for unassisted
           erections is <strong>twelve to twenty-four months</strong>{" "}and
           why the first three months tell you almost nothing.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The second problem is what happens to the tissue while it waits. A
           healthy penis fills several times a night during sleep, and those
           nocturnal erections are how the erectile chambers get their oxygen.
@@ -101,27 +102,27 @@ export default function PostProstatectomyRehabilitationPage() {
           one to two centimeters in the first six months. This is the part the
           nerves cannot undo when they wake up: a scarred chamber that leaks
           will not hold an erection no matter how good the signal.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           That is the whole logic of <strong>penile rehabilitation</strong>.
           You cannot hurry the nerves. You can keep the tissue alive,
           oxygenated, and stretched so that there is something worth
           reconnecting to when they return. Everything below is a way of doing
           that.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           What the rehabilitation trials actually showed
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The idea was born in a 1997 trial of thirty men: those given
           alprostadil injections three times a week starting a month after
           surgery recovered spontaneous erections far more often than those
           left alone. It was small and it was unblinded, but it launched a
           field. What came after is more sobering and more useful:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Nightly sildenafil</strong>{" "}(2008, 76 men, placebo-controlled):
@@ -149,7 +150,7 @@ export default function PostProstatectomyRehabilitationPage() {
             length and improved erectile scores at every follow-up.
           </li>
         </ul>
-        <p className="sos-prose" style={{ fontSize: "16px", marginTop: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginTop: "16px", marginBottom: "12px" }}>
           Put together, the pattern is consistent. PDE5 inhibitors and vacuum
           devices <strong>protect the tissue</strong>: less shrinkage, better
           assisted erections, a penis that is still structurally sound when
@@ -159,8 +160,8 @@ export default function PostProstatectomyRehabilitationPage() {
           rehabilitation while calling the evidence for any specific protocol
           limited, and why a good program is framed as preservation rather
           than a countdown to a fixed date.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           In practice, most programs combine the tools. A daily low-dose or
           on-demand <Link href="/learn/pde5-lineup">PDE5 inhibitor</Link>{" "}from
           the first weeks, a vacuum device used for a few minutes daily
@@ -172,7 +173,7 @@ export default function PostProstatectomyRehabilitationPage() {
           because they do not need a nerve signal, and the{" "}
           <Link href="/learn/priapism-clock">four-hour rule</Link>{" "}applies to
           them exactly as it does outside of rehabilitation.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -182,7 +183,7 @@ export default function PostProstatectomyRehabilitationPage() {
         <p className="sos-kicker" style={{ marginBottom: "16px" }}>
           Continence, climacturia, and rigidity from one set of muscles
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Most men are handed a pelvic floor leaflet for the leaking and
           never told the same muscles are part of the erection. They are. Two
           striated muscles sit at the root of the penis, under conscious
@@ -198,7 +199,7 @@ export default function PostProstatectomyRehabilitationPage() {
           <strong>venous leak</strong>. After a prostatectomy they have also
           just lost the internal sphincter they used to share the work with,
           which is why they matter twice.
-        </p>
+        </Prose>
 
         <h3 className="sos-h2" style={{ fontSize: "17px", textTransform: "none", margin: "24px 0 12px" }}>
           What the trials found
@@ -243,7 +244,7 @@ export default function PostProstatectomyRehabilitationPage() {
         <h3 className="sos-h2" style={{ fontSize: "17px", textTransform: "none", margin: "24px 0 12px" }}>
           How the training actually works
         </h3>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           The reason leaflets underperform trials is that the trials used a{" "}
           <strong>pelvic floor physiotherapist</strong>, and the difference is
           not motivation, it is targeting. Most men asked to &ldquo;do a
@@ -251,7 +252,7 @@ export default function PostProstatectomyRehabilitationPage() {
           hold their breath, all of which train the wrong thing and can
           worsen leaking. What a good program looks like, as literacy so you
           can recognize one:
-        </p>
+        </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Finding the muscle.</strong>{" "}The cues that work are
@@ -305,11 +306,11 @@ export default function PostProstatectomyRehabilitationPage() {
         <p style={{ marginBottom: "16px" }}>
           <EvidenceBadge grade="emerging" />
         </p>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "20px" }}>
+        <Prose size="base" style={{ marginBottom: "20px" }}>
           This is the section that gets rewritten most often, because the
           science here is arriving fast. Everything below is real research,
           graded honestly:
-        </p>
+        </Prose>
         <div
           style={{
             display: "grid",
@@ -321,7 +322,7 @@ export default function PostProstatectomyRehabilitationPage() {
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>NeuroSAFE</b> · sparing more nerve, safely
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               The biggest lever turns out to be in the operating room. In
               NeuroSAFE, a pathologist examines frozen sections of the
               prostate surface <em>during</em>{" "}the operation, so the surgeon
@@ -332,13 +333,13 @@ export default function PostProstatectomyRehabilitationPage() {
               continence, and no added serious harm. The gain was largest in
               men who would otherwise not have had nerve-sparing at all. Ask
               whether your center offers it.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>Stem cells</b> · phase 1, and a clue
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               A 2016 Danish phase 1 trial injected men&apos;s own
               fat-derived regenerative cells into the penis after failed
               recovery. It was safe, and eight of seventeen men recovered
@@ -347,13 +348,13 @@ export default function PostProstatectomyRehabilitationPage() {
               real and the continence link keeps reappearing. Larger
               placebo-controlled trials are underway; anything sold today as
               a stem cell cure is ahead of its evidence.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>Nerve grafts and wraps</b> · surgical
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               Sural nerve grafts to bridge a resected bundle produced mixed
               results and have mostly faded. The newer idea is a dehydrated
               amniotic membrane laid over the spared bundles as an
@@ -361,42 +362,42 @@ export default function PostProstatectomyRehabilitationPage() {
               return of erections and continence, and randomized trials are
               recruiting. Promising, unproven, and not something you can add
               after the fact.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>Shockwave therapy</b> · tested, and it lost
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               <Link href="/learn/shockwave-therapy">Low-intensity shockwave</Link>{" "}
               is marketed hard for post-surgical recovery. The one randomized trial that tested it in this
               setting, 92 men given early tadalafil with or without eight
               weeks of shockwave, found no difference in recovery. Its
               evidence in mild vascular ED is modest and separate; in the
               post-prostatectomy penis it has not earned a place yet.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>Hyperbaric oxygen</b> · negative so far
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               The hypoxia story makes oxygen chambers sound logical, and
               animal data were encouraging. The small randomized human trial
               did not show benefit. Filed under &ldquo;good idea, did not
               survive contact&rdquo; unless larger studies say otherwise.
-            </p>
+            </Prose>
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "10px" }}>
               <b>One surgical option</b> · the implant
             </p>
-            <p className="sos-prose" style={{ fontSize: "15.5px" }}>
+            <Prose size="sm">
               If erections remain difficult after surgery, an inflatable
               penile implant is one option to discuss with a urologist. Ask what
               it could change for you, what recovery involves, and what
               alternatives still fit your goals.
-            </p>
+            </Prose>
           </div>
         </div>
       </section>
@@ -405,7 +406,7 @@ export default function PostProstatectomyRehabilitationPage() {
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The things nobody mentions
         </h2>
-        <p className="sos-prose" style={{ fontSize: "16px", marginBottom: "12px" }}>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
           Orgasm survives the surgery, and it is dry: no prostate, no seminal
           vesicles, no ejaculate. Some men find it more intense, some less,
           and some notice pain with orgasm in the early months that usually
@@ -416,8 +417,8 @@ export default function PostProstatectomyRehabilitationPage() {
           same way as any other{" "}
           <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>, once
           stable.
-        </p>
-        <p className="sos-prose" style={{ fontSize: "16px" }}>
+        </Prose>
+        <Prose size="base">
           And the relationship. The men who do best in every follow-up study
           are the ones who kept having sex, assisted and imperfect, through
           the recovery, rather than waiting for the erection to come back on
@@ -425,14 +426,14 @@ export default function PostProstatectomyRehabilitationPage() {
           of it. A sexual-medicine clinician or sex therapist attached to the
           cancer center is not a luxury add-on; it is the part of the program
           that keeps the rest of it happening.
-        </p>
+        </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
           The bottom line
         </h2>
-        <p className="sos-prose">
+        <Prose>
           Erections after prostatectomy come back on the nerves&apos;
           schedule, which is slow, and only to tissue that has been kept
           alive in the meantime. Rehabilitation is{" "}
@@ -447,7 +448,7 @@ export default function PostProstatectomyRehabilitationPage() {
           whole program, start it early, and bring your{" "}
           <Link href="/learn/urologist-visit">urologist</Link>{" "}a plan, not a
           hope.
-        </p>
+        </Prose>
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">

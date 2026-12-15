@@ -5,6 +5,7 @@ import { AppointmentSheet } from "@/components/AppointmentSheet";
 import { JsonLd } from "@/components/JsonLd";
 import { MorseSOS } from "@/components/MorseSOS";
 import { SITE } from "@/lib/site";
+import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/appointment-sheet`;
 const TITLE = "Appointment sheet: what to bring to a urology or men's-health visit";
@@ -96,12 +97,12 @@ export default function AppointmentSheetPage() {
         The appointment sheet
       </h1>
 
-      <p className="sos-prose" style={{ maxWidth: "60ch", marginBottom: "14px" }}>
+      <Prose style={{ maxWidth: "60ch", marginBottom: "14px" }}>
         The visit is short, and the most useful part of it is what you tell
         the clinician. Write it down the night before: what changed, what you
         take, what results you have, and what you want answered. Then print
         one page and hand it over.
-      </p>
+      </Prose>
       <p className="sos-note" style={{ maxWidth: "62ch" }}>
         Nothing you type here is sent, and nothing is saved unless you choose
         “Save to Prep Packet”, which keeps it in this browser only. Otherwise it
