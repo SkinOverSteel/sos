@@ -73,10 +73,9 @@ export const articles: Article[] = [
   {
     slug: "training-for-erections",
     title: "Erections are trainable",
-    deck:
-      "How exercise intensity changes blood flow to the penis, and which kind of training the evidence favors.",
+    deck: "How aerobic exercise can help erections and what we know about intensity.",
     summary:
-      "An erection is a vascular event, and the vasculature adapts to training. The mechanism from intensity to blood flow, why vigorous intervals beat a gentle walk, where anaerobic work earns its place, and the heart-safety caveat that has to come first.",
+      "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
     grade: "emerging",
     section: "Foundations",
     published: "2026-08-04",
@@ -460,10 +459,9 @@ export const articles: Article[] = [
   {
     slug: "generic-pde5-value",
     title: "Generic PDE5, filled for less",
-    deck:
-      "How to fill generic sildenafil or tadalafil for a few dollars a dose through transparent-pricing pharmacies.",
+    deck: "How to compare pharmacy quotes for sildenafil and tadalafil.",
     summary:
-      "The molecule went generic years ago. The gap between $3 and $400 is markup, not medicine. Transparent-pricing pharmacies like Cost Plus Drugs, the 90-day lever, and why a higher strength can cost less per dose, which is a prescriber conversation and not a DIY recipe.",
+      "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
     grade: "established",
     section: "Money & value",
     published: "2026-07-20",

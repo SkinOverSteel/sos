@@ -13,12 +13,12 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "Erections are trainable",
   description:
-    "An erection is a vascular event, and the vasculature adapts to training. Why higher-intensity and anaerobic exercise are the lever: the endothelial nitric-oxide mechanism, what the evidence actually supports, and the heart-safety caveat that comes first.",
+    "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
   alternates: { canonical: "/learn/training-for-erections" },
   openGraph: {
     title: "Erections are trainable",
     description:
-      "An erection is a vascular event, and the vasculature adapts to training. Why higher-intensity and anaerobic exercise are the lever: the endothelial nitric-oxide mechanism, what the evidence actually supports, and the heart-safety caveat that comes first.",
+    "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
     url: `${SITE.url}/learn/training-for-erections`,
     siteName: SITE.name,
     type: "article",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Erections are trainable",
     description:
-      "An erection is a vascular event, and the vasculature adapts to training. Why higher-intensity and anaerobic exercise are the lever: the endothelial nitric-oxide mechanism, what the evidence actually supports, and the heart-safety caveat that comes first.",
+    "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
   },
 };
 
@@ -37,7 +37,7 @@ const jsonLd = {
   name: "Erections are trainable",
   url: `${SITE.url}/learn/training-for-erections`,
   description:
-    "How exercise (particularly higher-intensity aerobic intervals and resistance training) improves erectile function through endothelial and metabolic adaptation, what the evidence supports, and cardiovascular safety.",
+    "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };
@@ -61,14 +61,12 @@ export default function TrainingForErectionsPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        An erection is, mechanically, a <strong>vascular event</strong>: blood in,
-        fast, and held, driven by nitric oxide and a healthy artery lining (the
-        endothelium). That&apos;s the exact pathway a{" "}
-        <Link href="/learn/pde5-lineup">PDE5 pill</Link>{" "}amplifies for a few hours.
-        Here&apos;s the part that gets undersold: <strong>that machinery
-        adapts</strong>. A pill rents the effect for a night; training builds the
-        system that produces it. And the training that moves it hardest isn&apos;t
-        a gentle stroll. It&apos;s <strong>intensity</strong>.
+        Regular aerobic exercise can help some men with ED. If you’re
+        choosing between a brisk walk and harder intervals, the evidence
+        gives you more room than you might think. The trials show a benefit
+        from aerobic activity, but they haven’t settled the best intensity.
+        Ask how exercise fits alongside treatments such as a{" "}
+        <Link href="/learn/pde5-lineup">PDE5 inhibitor</Link>.
       </Prose>
 
       <section>
@@ -143,23 +141,14 @@ export default function TrainingForErectionsPage() {
 
       <section style={{ marginTop: "48px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          Why intensity, not just movement
+          What the trials measured
         </h2>
-        <Prose size="base" style={{ marginBottom: "12px" }}>
-          The exercise trials that actually improve erectile function didn&apos;t
-          use gentle walking. They used <strong>moderate-to-vigorous aerobic
-          exercise</strong>, several sessions a week, and the payoff is real:
-          erectile-function scores climb, most of all for the men who started off
-          worst. That much is well established.
-        </Prose>
         <Prose size="base">
-          Push to the vasculature itself and intensity earns its keep further:{" "}
-          <strong>interval training beats gentle steady-state</strong>{" "}for
-          improving flow-mediated dilation and cardiorespiratory fitness: the
-          endothelial and pump upgrades erections ride on. The honest caveat: the
-          head-to-head <em>erectile</em>-outcome trials are mostly on aerobic
-          work, so the sharper intensity edge is the mechanism-driven frontier,
-          not yet a settled prescription. It&apos;s a strong bet, graded as one.
+          Men in aerobic exercise trials reported better erectile function
+          on average, with larger gains among those with worse symptoms at
+          the start. Some studies comparing intervals with steady exercise
+          measured how well arteries dilated. That tells us about blood
+          vessels. It cannot tell us which workout improved erections more.
         </Prose>
       </section>
 
@@ -218,13 +207,10 @@ export default function TrainingForErectionsPage() {
           The bottom line
         </h2>
         <Prose>
-          A pill treats the symptom for a night; training upgrades the machine that
-          makes an erection in the first place, and pays the same dividend to your
-          heart, your metabolism, and your <Link href="/learn/testosterone-therapy">testosterone</Link>.
-          Intensity is the lever: vigorous intervals for the vessels, hard-but-smart
-          resistance work for the metabolic base, built on a heart you&apos;ve
-          actually had looked at. It&apos;s the one &quot;treatment&quot; here with
-          no downside and interest paid everywhere else.
+          Choose an activity you can keep doing safely. If you have heart
+          disease or symptoms during exertion, talk with your clinician
+          before increasing intensity. Persistent erection changes deserve
+          an <Link href="/learn/ed-workup">evaluation</Link> even if you exercise.
         </Prose>
       </section>
 

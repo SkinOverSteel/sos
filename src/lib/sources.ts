@@ -48,8 +48,8 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "atx-304": [
     {
-      "url": "https://www.cambrianbio.com/atx-304",
-      "title": "Cambrian Bio: ATX-304 program"
+      "url": "https://www.cambrianbio.com/pipeline",
+      "title": "Cambrian Bio development pipeline"
     },
     {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11981618",
@@ -712,8 +712,8 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Swerdloff et al. 2017, Endocrine Reviews: DHT biochemistry, physiology, and clinical implications"
     },
     {
-      "url": "https://uscode.house.gov/view.xhtml?req=granuleid%3AUSC-prelim-title21-section802&num=0&edition=prelim",
-      "title": "21 U.S.C. 802(41), the federal anabolic steroid definition listing mesterolone"
+      "url": "https://www.law.cornell.edu/uscode/text/21/802#41_A_xxi",
+      "title": "21 U.S.C. 802(41)(A)(xxi), the federal anabolic steroid definition listing mesterolone"
     }
   ],
   "psychogenic-ed": [

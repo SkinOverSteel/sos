@@ -1,9 +1,9 @@
 export const sources = [
   {
     "id": 1,
-    "url": "https://www.cambrianbio.com/atx-304",
-    "title": "Cambrian Bio: ATX-304 program",
-    "note": "Developer description and development stage; accessed September 16, 2026."
+    "url": "https://www.cambrianbio.com/pipeline",
+    "title": "Cambrian Bio development pipeline",
+    "note": "Sponsor listing of research programs. This describes development status only."
   },
   {
     "id": 3,

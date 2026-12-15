@@ -76,11 +76,9 @@ export default function WhatItCostsPage() {
         range="~$75–$250 self-pay"
       >
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Before any prescription, a real clinician wants a baseline: an{" "}
-          <strong>androgen panel</strong>{" "}(total and free testosterone, SHBG) and
-          a <strong>metabolic / insulin panel</strong>{" "}(fasting glucose, insulin,
-          A1c, lipids). It&apos;s how the process bridges toward medicine, and a
-          number to measure against later.
+          Ask which tests you need and which recent results your clinician
+          can use. Get quotes for the same list and ask whether the blood
+          draw and follow-up visit cost extra.
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>

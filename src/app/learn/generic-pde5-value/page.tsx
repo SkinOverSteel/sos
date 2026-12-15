@@ -13,12 +13,12 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "Generic PDE5, filled for less",
   description:
-    "Sildenafil and tadalafil are cheap generics: the gap between $3 and $400 is markup. Transparent-pricing pharmacies like Cost Plus Drugs, the 90-day supply lever, and the higher-strength economics to discuss with your prescriber.",
+    "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
   alternates: { canonical: "/learn/generic-pde5-value" },
   openGraph: {
     title: "Generic PDE5, filled for less",
     description:
-      "Sildenafil and tadalafil are cheap generics: the gap between $3 and $400 is markup. Transparent-pricing pharmacies like Cost Plus Drugs, the 90-day supply lever, and the higher-strength economics to discuss with your prescriber.",
+    "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
     url: `${SITE.url}/learn/generic-pde5-value`,
     siteName: SITE.name,
     type: "article",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Generic PDE5, filled for less",
     description:
-      "Sildenafil and tadalafil are cheap generics: the gap between $3 and $400 is markup. Transparent-pricing pharmacies like Cost Plus Drugs, the 90-day supply lever, and the higher-strength economics to discuss with your prescriber.",
+    "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
   },
 };
 
@@ -37,7 +37,7 @@ const jsonLd = {
   name: "Generic PDE5, filled for less",
   url: `${SITE.url}/learn/generic-pde5-value`,
   description:
-    "How to fill a PDE5 inhibitor prescription cheaply through the legitimate channel: generics, transparent-pricing pharmacies, 90-day supply, and per-dose strength economics.",
+    "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
   audience: { "@type": "Patient" },
 };
 
@@ -57,41 +57,23 @@ export default function GenericPde5ValuePage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        If you&apos;re a long-term PDE5 user, you&apos;re probably overpaying. Both
-        sildenafil (generic Viagra) and tadalafil (generic Cialis) went generic
-        years ago. The difference between <strong>$3 and $400</strong>{" "}a fill is
-        markup, not medicine. Here&apos;s the honest value play, entirely inside
-        the licensed channel.
+        A price per tablet and a price for a whole refill can sound
+        hundreds of dollars apart. Ask both pharmacies to quote the same
+        drug, strength and number of tablets. Include shipping and any fee
+        you have to pay to get the prescription.
       </Prose>
 
-      <Section title="The generic reality">
+      <Section title="What does each tablet cost?">
         <Prose size="base">
-          Generic tadalafil runs roughly <strong>$9–$45 for 30 tablets</strong>{" "}
-          against $350–$450 for brand Cialis, and generic sildenafil can drop to
-          around <strong>$3</strong>{" "}a tablet. Paying brand-name money for a PDE5
-          inhibitor today is a choice the pricing lets you avoid. You just have to
-          shop the cash price instead of accepting the default.
-        </Prose>
-      </Section>
-
-      <Section title="Transparent-pricing pharmacies (the Cost Plus model)">
-        <Prose size="base" style={{ marginBottom: "12px" }}>
-          The clearest example is <strong>Mark Cuban&apos;s Cost Plus Drugs</strong>,
-          which prices by a simple formula (wholesale cost plus a flat 15% margin
-          plus a pharmacy/shipping fee) instead of the usual insurance markup
-          games. In a published analysis it offered the{" "}
-          <strong>lowest direct-to-consumer price</strong>{" "}on 90-day sildenafil
-          and tadalafil, undercutting telehealth bundlers by hundreds of dollars
-          (over $300 on sildenafil and $900 on tadalafil versus one popular
-          platform).
+          Imagine a $30 fill for ten tablets with free shipping. That’s
+          $3 per tablet. A $24 fill for ten with $8 shipping comes to $3.20
+          per tablet. These are examples. Check current local quotes and
+          compare the cash price with your insurance copay.
         </Prose>
         <Prose size="base">
-          The principle generalizes: it&apos;s a licensed mail-order pharmacy, and
-          any transparent cash-price pharmacy or price-comparison tool tends to
-          beat the brand-and-insurance default for a cheap generic. This is the
-          same legitimate-channel logic as{" "}
-          <Link href="/learn/telemedicine-visit">choosing a real prescriber</Link>,{" "}
-          just applied to where you fill.
+          For a subscription, ask how often you’ll be charged and whether
+          visits are included. Check <Link href="/learn/telemedicine-visit">who
+          writes the prescription</Link> and whether you can fill it elsewhere.
         </Prose>
       </Section>
 
