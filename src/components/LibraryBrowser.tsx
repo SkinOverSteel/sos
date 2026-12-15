@@ -9,7 +9,7 @@ import { evidence } from "@/assets/brand/signals";
 import type { Article } from "@/lib/articles";
 
 /**
- * The library, browsable. Forty articles as a flat column of identical cards
+ * The library, browsable. A flat column of identical cards for every article
  * made the reader scroll blind; this groups them by section in reading order,
  * lets them narrow by section, evidence grade, or a word in the title, and
  * keeps every row compact enough to scan. Everything renders on the server

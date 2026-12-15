@@ -948,8 +948,9 @@ a.sos-card:hover {
 .sos-home__rail-note {
   align-self: center;
 }
-/* The figure reads inline with its label ("49 articles with evidence
-   labels"), so it never stands alone on a line as an orphaned number. */
+/* The figure reads inline with its label ("N articles with evidence
+   labels"), so it never stands alone on a line as an orphaned number.
+   N comes from articles.length in SignalRail — never hardcode it here. */
 .sos-home__rail b {
   display: inline;
   font-family: var(--sos-sans);
