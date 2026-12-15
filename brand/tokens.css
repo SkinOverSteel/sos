@@ -55,6 +55,16 @@
   /* ---- reading measure ---- article body line length only.
      Tool / shared shells keep max-width: 760px (.sos-container, letterhead). */
   --sos-measure: 62ch;
+  /* ---- empty / error ---- extracted from Log empty, library empty, vault
+     errors, and storage banners. Prefer <EmptyState> / <ErrorState>. */
+  --sos-empty-pad-y: 22px;                   /* .sos-lib__empty */
+  --sos-empty-pad-x: 24px;
+  --sos-empty-prose-gap: 10px;               /* library Prose marginBottom */
+  --sos-empty-title-gap: 6px;                /* log empty h2 margin-bottom */
+  --sos-error-margin-top: 8px;               /* .sos-vault__error */
+  --sos-error-banner-pad-y: 12px;
+  --sos-error-banner-pad-x: 16px;
+  --sos-error-banner-margin-top: 12px;
 
   /* ---- motion ---- one easing + two durations, so transitions feel authored
      rather than defaulted. The global prefers-reduced-motion rule still wins. */

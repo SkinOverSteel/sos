@@ -26,6 +26,13 @@ type FigureImageProps = FigureChrome & {
   width: number;
   height: number;
   children?: undefined;
+  /**
+   * `plate` (default): engraved journal plates with multiply blend.
+   * `frame`: hub / panorama photographs — no plate chrome; cover-crop via CSS.
+   */
+  variant?: "plate" | "frame";
+  /** Pass through to next/image; hub leads use eager. */
+  loading?: "eager" | "lazy";
 };
 
 export type FigureProps = FigureSvgProps | FigureImageProps;
@@ -38,18 +45,24 @@ export type FigureProps = FigureSvgProps | FigureImageProps;
 export function Figure(props: FigureProps) {
   const { num, caption } = props;
   const isPhoto = typeof props.src === "string";
+  const variant = isPhoto ? (props.variant ?? "plate") : undefined;
 
   return (
-    <figure className={`sos-figure${isPhoto ? " sos-figure--photo" : ""}`}>
+    <figure
+      className={`sos-figure${isPhoto ? " sos-figure--photo" : ""}${
+        variant === "frame" ? " sos-figure--frame" : ""
+      }`}
+    >
       <div className="sos-figure__frame">
         {isPhoto ? (
           <Image
-            className="engraved-plate"
+            className={variant === "plate" ? "engraved-plate" : undefined}
             src={props.src}
             alt={props.alt}
             width={props.width}
             height={props.height}
             unoptimized
+            loading={props.loading}
           />
         ) : (
           props.children

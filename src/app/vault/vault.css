@@ -39,7 +39,14 @@
 .sos-vault__labs td { padding: 4px 8px 4px 0; }
 .sos-vault__labs .sos-field { padding-block: 6px; }
 
-.sos-vault__error { color: var(--sos-emergency); font-family: var(--sos-mono); font-size: var(--sos-text-sm); margin: 8px 0 0; }
+/* Alias for <ErrorState tone="emergency"> — keep class for existing selectors. */
+.sos-vault__error,
+.sos-error--emergency.sos-vault__error {
+  color: var(--sos-emergency);
+  font-family: var(--sos-mono);
+  font-size: var(--sos-text-sm);
+  margin: var(--sos-error-margin-top) 0 0;
+}
 .sos-vault__ok { color: var(--sos-grade-established); font-family: var(--sos-mono); font-size: var(--sos-text-sm); margin: 8px 0 0; }
 .sos-vault__danger { border: 1px solid var(--sos-emergency); }
 .sos-btn--danger { border: 1px solid var(--sos-emergency); color: var(--sos-emergency); background: transparent; cursor: pointer; }

@@ -84,6 +84,31 @@ export const plateFigures: Record<
   },
 };
 
+/** Hub lead panoramas on /tools, /near-me, /log — keyed by StepHeader step. */
+export const hubFigures = {
+  measure: {
+    src: "clinical-signal",
+    height: 304,
+    alt: "Grid paper with a drawn clinical waveform on a desk, pen and glasses beside it",
+    caption:
+      "A signal worth writing down. These instruments turn a worry into a number or a one-page sheet you can take into the room.",
+  },
+  care: {
+    src: "chairs",
+    height: 246,
+    alt: "Two empty clinic waiting-room chairs in warm afternoon light",
+    caption:
+      "The room before the visit. Enter a ZIP to find testosterone clinics, GLP-1 prescribers, compounding pharmacies, and strength gyms near you — businesses only, from public registries.",
+  },
+  track: {
+    src: "rain",
+    height: 246,
+    alt: "Profile seen through rain-streaked glass",
+    caption:
+      "Protocol over time, not weather. Baseline, weekly check-ins, and outcome stay in this browser so you can hand your clinician one page that shows what changed.",
+  },
+} as const;
+
 // Tool covers use the same palette of photographs and engraved plates.
 export type CoverArt = Frame | "clinical-signal" | "blood" | "flow";
 export const toolCovers: Record<string, CoverArt> = {

@@ -23,6 +23,8 @@ import {
   readLogSummary,
   subscribePacket,
 } from "@/lib/prep-packet";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
 import { OUTCOME_LABELS, type OutcomeResult } from "@/lib/log";
 
 /**
@@ -335,10 +337,10 @@ export function PrepPacketView() {
   return (
     <div className="sos-packet">
       {!stored && (
-        <p role="alert" className="sos-log-storage-warning no-print">
+        <ErrorState tone="storage" className="no-print">
           This browser couldn’t read your packet. Saved information may be missing here.
           To protect any existing copy, saving is paused. Check browser storage access before clearing data.
-        </p>
+        </ErrorState>
       )}
       {draft && (
         <div className="sos-log-storage-warning packet-draft no-print" role="alert">
@@ -491,7 +493,9 @@ export function PrepPacketView() {
               </div>
             </div>
           ) : (
-            <p className="sos-note">No score saved yet. The two-minute self-check adds it here.</p>
+            <EmptyState variant="inline">
+              <p className="sos-note">No score saved yet. The two-minute self-check adds it here.</p>
+            </EmptyState>
           )}
         </section>
 

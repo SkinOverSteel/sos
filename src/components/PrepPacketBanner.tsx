@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ErrorState } from "@/components/ErrorState";
 
 export type SaveStatus = "idle" | "saved" | "failed";
 
@@ -16,10 +17,10 @@ export function PrepPacketBanner({
   if (status === "idle") return null;
   if (status === "failed") {
     return (
-      <p role="alert" className="no-print sos-log-storage-warning">
+      <ErrorState tone="storage" className="no-print">
         This browser couldn’t save the update to your Prep Packet. Any earlier
         copy may be out of date. Print the current summary before leaving.
-      </p>
+      </ErrorState>
     );
   }
 

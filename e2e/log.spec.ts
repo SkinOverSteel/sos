@@ -46,8 +46,9 @@ test.describe("The Log", () => {
 
     await expect(page.getByText(/3 check-ins/)).toBeVisible();
     // Two single-series trend charts appear once there are ≥2 points, on
-    // screen and again on the clinician summary.
-    await expect(page.locator("figure")).toHaveCount(4);
+    // screen and again on the clinician summary. The hub-lead <Figure> stays
+    // in the DOM but is hidden while a log is active — count only visibles.
+    await expect(page.locator("figure:visible")).toHaveCount(4);
 
     // 4 · outcome
     await page.getByRole("button", { name: "Close this log" }).click();

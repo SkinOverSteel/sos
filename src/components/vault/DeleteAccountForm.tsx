@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { deleteAccountAction, type FormState } from "@/app/vault/actions";
+import { ErrorState } from "@/components/ErrorState";
 
 export function DeleteAccountForm({ handle }: { handle: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(deleteAccountAction, undefined);
@@ -16,7 +17,7 @@ export function DeleteAccountForm({ handle }: { handle: string }) {
       <button type="submit" className="sos-btn sos-btn--danger" disabled={pending}>
         {pending ? "Deleting…" : "Delete my account and all records"}
       </button>
-      {state?.error && <p className="sos-vault__error" role="alert">{state.error}</p>}
+      {state?.error && <ErrorState className="sos-vault__error">{state.error}</ErrorState>}
     </form>
   );
 }

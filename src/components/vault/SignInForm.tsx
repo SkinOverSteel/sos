@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { requestSignIn, type FormState } from "@/app/vault/actions";
+import { ErrorState } from "@/components/ErrorState";
 
 export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(requestSignIn, undefined);
@@ -18,7 +19,7 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
       <button type="submit" className="sos-btn sos-btn--primary" disabled={pending}>
         {pending ? "Sending…" : "Email me a sign-in link"}
       </button>
-      {state?.error && <p className="sos-vault__error" role="alert">{state.error}</p>}
+      {state?.error && <ErrorState className="sos-vault__error">{state.error}</ErrorState>}
     </form>
   );
 }

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { MorseSOS } from "@/components/MorseSOS";
 import { SignInForm } from "@/components/vault/SignInForm";
 import { getViewer } from "@/lib/vault/viewer";
+import { ErrorState } from "@/components/ErrorState";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -42,7 +43,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Searc
         <h1>Sign in</h1>
         <p className="sos-note">No password. We email a one-time link. New here? The same link creates your account.</p>
       </div>
-      {error && <p className="sos-vault__error" role="alert">{error}</p>}
+      {error && <ErrorState className="sos-vault__error">{error}</ErrorState>}
       <SignInForm callbackUrl={callbackUrl} />
     </div>
   );
