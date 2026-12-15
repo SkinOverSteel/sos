@@ -31,8 +31,8 @@
 
 .sos-vault__row { display: flex; flex-wrap: wrap; gap: var(--sos-space-3); align-items: center; }
 .sos-vault__fields { display: grid; gap: 0 var(--sos-space-4); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-.sos-vault__field { margin-bottom: var(--sos-space-4); }
-.sos-vault__hint { margin-top: 6px; font-size: var(--sos-text-sm); }
+.sos-vault__field { margin-bottom: var(--sos-field-stack-gap); }
+.sos-vault__hint { margin-top: var(--sos-field-hint-gap); font-size: var(--sos-text-sm); }
 
 .sos-vault__labs { width: 100%; border-collapse: collapse; font-family: var(--sos-mono); font-size: var(--sos-text-sm); }
 .sos-vault__labs th { text-align: left; font-weight: 500; color: var(--sos-text-lo); padding: 4px 8px 4px 0; }

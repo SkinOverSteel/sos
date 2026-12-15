@@ -52,6 +52,15 @@
   --sos-prose-base: 16px;   /* article body (was the dominant inline override) */
   --sos-prose-lg: 18px;     /* default .sos-prose / standfirst-adjacent */
 
+  /* ---- field stack ---- extracted from LogTool <Field> + .sos-field/.sos-label.
+     <Field> is the only API for label+control+hint; do not reintroduce the
+     inline marginBottom/fontSize pair on form stacks. */
+  --sos-field-stack-gap: var(--sos-space-4); /* wrapper margin-bottom was 16px */
+  --sos-field-hint-gap: 6px;                 /* was inline marginTop on hints */
+  --sos-field-hint-size: 13px;               /* LogTool hint; not --sos-text-sm */
+  --sos-field-font-size: 15px;               /* .sos-field control text */
+  --sos-field-pad-y: 11px;
+  --sos-field-pad-x: 13px;
   /* ---- empty / error ---- extracted from Log empty, library empty, vault
      errors, and storage banners. Prefer <EmptyState> / <ErrorState>. */
   --sos-empty-pad-y: 22px;                   /* .sos-lib__empty */
