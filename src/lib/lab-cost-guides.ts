@@ -15,7 +15,7 @@ export type LabCostGuide = {
   description: string;
   kicker: string;
   evidenceGrade: "established" | "emerging" | "anecdote" | "high-risk";
-  sources: Array<{ label: string; citation: string }>;
+  sources: Array<{ label: string; url: string; citation: string }>;
   disclaimer: string;
   handoff: {
     href: string;
@@ -32,18 +32,20 @@ export const EDUCATIONAL_DISCLAIMER =
 export const labCostGuides: LabCostGuide[] = [
   {
     slug: "normal-total-t-low-free-t",
-    title: "Normal Total T + Low Free T / High SHBG: What the Numbers Mean",
+    title: "Why can free testosterone be low when total T is normal?",
     description:
       "Why a normal total testosterone result can still leave bioavailable and free testosterone low when SHBG is elevated, and how to calculate it before your visit.",
     kicker: "Lab Interpretation Guide",
     evidenceGrade: "established",
     sources: [
       {
+        url: "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy",
         label: "Endocrine Society Clinical Practice Guideline (2018)",
         citation:
           "Bhasin S, et al. J Clin Endocrinol Metab. 2018;103(5):1715–1744.",
       },
       {
+        url: "https://pubmed.ncbi.nlm.nih.gov/10523012/",
         label: "Vermeulen Free Testosterone Equation (1999)",
         citation:
           "Vermeulen A, Verdonck L, Kaufman JM. J Clin Endocrinol Metab. 1999;84(10):3666–3672.",
@@ -57,8 +59,8 @@ export const labCostGuides: LabCostGuide[] = [
     },
     sections: [
       {
-        heading: "Why Total Testosterone Alone Can Miss the Picture",
-        body: "Most circulating testosterone is tightly bound to Sex Hormone-Binding Globulin (SHBG) and unavailable to target tissues. Only the unbound (free) fraction and weakly albumin-bound fraction are bioavailable. When SHBG rises, Total T can sit comfortably inside the reference range while Free T drops.",
+        heading: "Try changing just the SHBG value",
+        body: "Start with total testosterone of 520 ng/dL, SHBG of 68 nmol/L and an assumed albumin of 4.3 g/dL. Compare the estimate with SHBG set to 35 nmol/L. With more binding protein, less testosterone is free. The estimate alone cannot diagnose a deficiency.",
       },
       {
         heading: "Common Drivers of Elevated SHBG",
@@ -77,29 +79,31 @@ export const labCostGuides: LabCostGuide[] = [
     faqs: [
       {
         q: "What SHBG level is considered high?",
-        a: "Reference ranges vary by lab, but SHBG above ~55–60 nmol/L in adult men often warrants calculating Free T rather than relying on Total T alone.",
+        a: "Use the reference range on your own report. If SHBG falls outside it, ask how that affects interpretation of your total testosterone.",
       },
       {
         q: "Should I test morning fasting?",
-        a: "Yes. Guidelines recommend two separate morning fasting draws (before 10:00 AM) to confirm any low testosterone finding.",
+        a: "Clinicians generally confirm a low result with a repeat fasting morning sample and consider your symptoms before making a diagnosis.",
       },
     ],
   },
   {
     slug: "core-lab-panel-context",
     title:
-      "Core Lab Panel Context: Total T, SHBG, Albumin, LH, FSH, HbA1c, hs-CRP & Fasting Insulin",
+      "How to read a sample testosterone lab report",
     description:
-      "What each marker in a comprehensive men's sexual-health and hormone panel actually tells your clinician—and which ones are optional.",
+      "Use a sample report to find the three inputs for a free testosterone estimate and decide what questions to bring to your clinician.",
     kicker: "Lab Panel Guide",
     evidenceGrade: "established",
     sources: [
       {
+        url: "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
         label: "AUA Erectile Dysfunction Guideline (2018)",
         citation:
           "Burnett AL, et al. J Urol. 2018;200(3):633–641.",
       },
       {
+        url: "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy",
         label: "Endocrine Society Hypogonadism Guideline",
         citation:
           "Bhasin S, et al. J Clin Endocrinol Metab. 2018;103(5):1715–1744.",
@@ -113,31 +117,32 @@ export const labCostGuides: LabCostGuide[] = [
     },
     sections: [
       {
-        heading: "The Hormone Core (Total T, SHBG, Albumin, LH, FSH)",
-        body: "Total T, SHBG, and Albumin let you calculate Free and Bioavailable T. LH and FSH tell your clinician whether a low T signal originates at the pituitary/hypothalamus (secondary) or the testes (primary)—critical if fertility is a priority.",
+        heading: "Find the three calculator inputs",
+        body: "This example shows total testosterone of 450 ng/dL, SHBG of 35 nmol/L and albumin of 4.3 g/dL. Check each unit before entering values. If albumin is missing, ask how much an assumed value might change the estimate.",
       },
       {
-        heading: "The Vascular & Metabolic Context (HbA1c, Fasting Insulin, hs-CRP)",
-        body: "Erectile tissue is a sensitive vascular barometer. Insulin resistance and systemic inflammation impair nitric-oxide signaling years before cardiac symptoms appear. Including HbA1c, fasting insulin, and hs-CRP gives your clinician the full metabolic picture.",
+        heading: "Decide what to ask next",
+        body: "When was the blood drawn? Were you ill that day? Ask whether to repeat a low result on another morning. If low testosterone is confirmed, LH and FSH can help identify the cause.",
       },
     ],
     faqs: [
       {
-        q: "Do I need all eight markers on day one?",
-        a: "Not always. Morning Total T, SHBG, Albumin, and HbA1c cover most initial workups; LH/FSH are essential if Total T is low or borderline.",
+        q: "Should I order a full panel before my visit?",
+        a: "Bring any recent results. The clinician can decide which additional tests would change your care based on symptoms and history.",
       },
     ],
   },
   {
     slug: "ed-medication-pricing",
     title:
-      "ED Medication & Care Pricing: Cash/Generic vs. Subscription & Clinic Markups",
+      "How to compare an ED prescription with a subscription",
     description:
-      "How generic sildenafil and tadalafil pricing compares across pharmacy cash, discount cards, and bundled telehealth subscriptions.",
+      "Compare the same number of sildenafil tablets over a year, including visits, shipping and recurring fees.",
     kicker: "Cost & Access Guide",
     evidenceGrade: "established",
     sources: [
       {
+        url: "https://www.accessdata.fda.gov/scripts/cder/ob/index.cfm",
         label: "FDA Orange Book Generic Equivalence",
         citation: "U.S. Food and Drug Administration, Approved Drug Products.",
       },
@@ -145,23 +150,23 @@ export const labCostGuides: LabCostGuide[] = [
     disclaimer: EDUCATIONAL_DISCLAIMER,
     handoff: {
       href: "/tools/treatment-cost?scenario=ed-cash-vs-subscription",
-      label: "Compare Real Annual Costs in the ED Cost Estimator →",
+      label: "Try the cost estimator with sample values →",
       scenario: "ed-cash-vs-subscription",
     },
     sections: [
       {
-        heading: "Where the Markup Hides",
-        body: "Generic sildenafil and tadalafil cost pennies per tablet at wholesale. When purchased through a bundled monthly subscription, you are often paying $40–$90/month for convenience and recurring consults rather than the molecule itself.",
+        heading: "Compare eight doses per month",
+        body: "Suppose a pharmacy charges $16 a month for eight tablets plus $4 shipping. Add a $90 annual visit. That comes to $330 for 96 tablets. These figures illustrate the arithmetic and are separate from the estimator’s assumptions.",
       },
       {
-        heading: "Comparing Channels Fairly",
-        body: "Always add up the full annual stack: consults, labs, medication, and shipping. A $15/month pharmacy cash fill plus one annual primary-care or urology visit frequently beats a bundled subscription by hundreds of dollars per year.",
+        heading: "Check what the subscription includes",
+        body: "A $30 monthly subscription for the same drug, strength and quantity costs $360 a year if visits and shipping are included. The difference is $30. Replace both quotes with your own and check for renewal fees.",
       },
     ],
     faqs: [
       {
-        q: "Are generic PDE5 inhibitors chemically identical to brand?",
-        a: "Yes. FDA-approved generics contain the same active ingredient and must meet bioequivalence standards.",
+        q: "What can the FDA Orange Book tell me?",
+        a: "It lists approved products and therapeutic equivalence information. Ask a pharmacy for current prices.",
       },
     ],
   },

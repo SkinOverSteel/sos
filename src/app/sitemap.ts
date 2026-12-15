@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE, editorialPath } from "@/lib/site";
 import { articles } from "@/lib/articles";
+import { labCostGuides } from "@/lib/lab-cost-guides";
 import { liveTools } from "@/lib/tools";
 import { METROS, STATES } from "@/lib/nearme";
 import { citiesWithPages } from "@/lib/nearme-cities";
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/learn", priority: 0.7 },
     { path: "/tools", priority: 0.7 },
     { path: "/log", priority: 0.7 },
+    ...labCostGuides.map(g => ({ path: `/guides/labs-and-cost/${g.slug}`, priority: 0.5 })),
     { path: "/labs", priority: 0.7 },
     { path: "/directory", priority: 0.7 },
     { path: "/near-me", priority: 0.8 },

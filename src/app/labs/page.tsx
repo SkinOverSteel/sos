@@ -70,7 +70,7 @@ export default function LabsPage() {
         A checklist, not an order set and not a diagnosis. Which tests you
         need, and what the results mean for you, is a clinician&apos;s call.{" "}
         <Link href="/learn/read-your-labs">Read your labs</Link> explains each
-        marker.
+        marker. See <Link href="/guides/labs-and-cost/core-lab-panel-context">a sample testosterone report</Link>.
       </p>
 
       {/* Chip jump nav below 1080px; desktop uses the sticky Toc rail. */}

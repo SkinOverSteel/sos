@@ -4,30 +4,26 @@ import { articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { UtilityPanel, utilitiesForSection } from "@/components/UtilityPanel";
 
-/**
- * Internal-link cluster at the foot of an article: same-section pieces first,
- * then others, so the library reads as a connected topic map (better crawl
- * depth + dwell). Data-driven from articles.ts. No per-article wiring.
- */
+import { related } from "@/lib/related";
+
 export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number }) {
   const current = articles.find((a) => a.slug === slug);
   if (!current) return null;
 
-  const pool = articles.filter((a) => a.slug !== slug);
-  const sameSection = pool.filter((a) => a.section === current.section);
-  const others = pool.filter((a) => a.section !== current.section);
-  const picks = [...sameSection, ...others].slice(0, max);
-  if (!picks.length) return null;
+  const picks = (related[slug] ?? []).flatMap(target =>
+    articles.filter(a => a.slug === target && a.slug !== slug)
+  ).slice(0, max);
+  const urgent = ["priapism-clock", "penile-injections", "stuck-cock-ring"].includes(slug);
 
   return (
     <>
       <footer className="sos-note" style={{ marginTop: "32px" }}>
         <Link href="/methodology#corrections">Report a correction</Link>
       </footer>
-      <div style={{ marginTop: "48px" }}>
+      {!urgent && <div style={{ marginTop: "48px" }}>
         <UtilityPanel rows={utilitiesForSection(current.section)} idPrefix={`article-${slug}`} steel />
-      </div>
-    <nav
+      </div>}
+    {picks.length > 0 && <nav
       aria-label="Related reading"
       style={{
         marginTop: "32px",
@@ -68,7 +64,7 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
           </Link>
         ))}
       </div>
-    </nav>
+    </nav>}
     </>
   );
 }

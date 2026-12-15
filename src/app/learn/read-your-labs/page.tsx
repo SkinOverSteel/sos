@@ -70,6 +70,7 @@ const HORMONES: Marker[] = [
         SHBG is off. Not the primary diagnostic on its own. If your panel shows
         total T and SHBG but not free T, you can{" "}
         <Link href="/tools/free-testosterone">estimate free T with the calculator</Link>.
+        See <Link href="/guides/labs-and-cost/normal-total-t-low-free-t">why free T can be low when total T looks normal</Link>.
       </>
     ),
   },

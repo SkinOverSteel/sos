@@ -74,6 +74,7 @@ export default function GenericPde5ValuePage() {
           For a subscription, ask how often you’ll be charged and whether
           visits are included. Check <Link href="/learn/telemedicine-visit">who
           writes the prescription</Link> and whether you can fill it elsewhere.
+          Try <Link href="/guides/labs-and-cost/ed-medication-pricing">a full year of costs side by side</Link>.
         </Prose>
       </Section>
 

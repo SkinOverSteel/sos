@@ -144,7 +144,7 @@ export default async function LabCostGuidePage({
         <ul className="space-y-2">
           {guide.sources.map((s) => (
             <li key={s.label}>
-              <strong>{s.label}:</strong> {s.citation}
+              <a href={s.url}>{s.label}</a> {s.citation}
             </li>
           ))}
         </ul>

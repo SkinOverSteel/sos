@@ -11,12 +11,12 @@ import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
-  title: "What it costs, and how to get real value",
+  title: "What ED and testosterone treatment cost, from tests to refills",
   description:
     "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
   alternates: { canonical: "/learn/what-it-costs" },
   openGraph: {
-    title: "What it costs, and how to get real value",
+    title: "What ED and testosterone treatment cost, from tests to refills",
     description:
       "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
     url: `${SITE.url}/learn/what-it-costs`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "What it costs, and how to get real value",
+    title: "What ED and testosterone treatment cost, from tests to refills",
     description:
       "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "What it costs, and how to get real value",
+  name: "What ED and testosterone treatment cost, from tests to refills",
   url: `${SITE.url}/learn/what-it-costs`,
   description:
     "A layer-by-layer breakdown of what men's-health therapy costs (labs, consult, product, and prescriber markup) and how to get value within the legal channel.",
@@ -50,7 +50,7 @@ export default function WhatItCostsPage() {
         <b>Money &amp; value</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        What it costs
+        What ED and testosterone treatment cost, from tests to refills
       </h1>
       <ArticleMeta slug="what-it-costs" gradeNote="Cost-stack structure is well established; specific figures are illustrative 2026 ranges." />
 

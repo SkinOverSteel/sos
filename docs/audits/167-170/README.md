@@ -34,3 +34,19 @@ The [script](../../../scripts/audit-library.mjs) uses local HTML and blocks brow
 ## Verification
 
 All 31 targeted Chromium tests passed against the local production build across the home, prep-packet, clinical, citations and labs suites. They cover existing behavior, including the calculator handoff and packet printing. Clinical approval and search performance remain outside these tests.
+
+## Implementation follow-up · 171–174
+
+The findings above describe the original revision. After the first editing pass, the same 71-page build audit found the following changes.
+
+| Measure | Before | After |
+|---|---:|---:|
+| Articles missing a contextual link from another article | 9 | 0 |
+| ATX-304 and retatrutide recommendation placements | 38 of 150 | 2 of 143 |
+| Guides absent from the sitemap | 3 | 0 |
+| Social URLs differing from canonical URLs | 3 | 0 |
+| Citation links matching visible article sources | 270 of 270 | 274 of 274 |
+
+All four emergency notices fit before scrolling at widths of 320, 390 and 1280 pixels with JavaScript disabled. Routine tool panels are absent from the three urgent articles. The symptom article links directly to the initial workup, which now offers the appointment sheet and visit summary. Each guide has a contextual entry point, a worked example and a calculator preset.
+
+This pass addressed selected evidence issues and the two confirmed broken citations. The remaining article queue and inconclusive external checks still need review. Clinical review remains outstanding. The prep packet retains its previous indexing settings and stays outside the sitemap.

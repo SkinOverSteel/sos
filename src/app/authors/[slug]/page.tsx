@@ -9,6 +9,14 @@ export function generateStaticParams() {
 
 export const metadata = {
   title: "Editorial desk",
+  description: "How the Skin Over Steel editorial desk checks sources, grades evidence and identifies clinical reviewers.",
+  openGraph: {
+    title: "Editorial desk",
+    description: "How the Skin Over Steel editorial desk checks sources, grades evidence and identifies clinical reviewers.",
+    url: editorialEntity.url,
+    siteName: "Skin Over Steel",
+    type: "website",
+  },
   alternates: { canonical: editorialPath },
 };
 

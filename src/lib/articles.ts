@@ -446,7 +446,7 @@ export const articles: Article[] = [
   },
   {
     slug: "what-it-costs",
-    title: "What it costs, and how to get real value",
+    title: "What ED and testosterone treatment cost, from tests to refills",
     deck:
       "What ED and testosterone treatment really costs, layer by layer, and where the markup sits.",
     summary:
