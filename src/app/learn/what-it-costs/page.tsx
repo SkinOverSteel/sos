@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
   alternates: { canonical: "/learn/what-it-costs" },
+  openGraph: {
+    title: "What it costs, and how to get real value",
+    description:
+      "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
+    url: `${SITE.url}/learn/what-it-costs`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "What it costs, and how to get real value",
+    description:
+      "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
+  },
 };
 
 const jsonLd = {

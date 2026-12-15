@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "Low libido and erectile dysfunction are different problems with different workups. How to tell them apart, why the distinction matters, what testosterone does and doesn't explain, and why guidelines say to screen for low testosterone without reaching for it by reflex.",
   alternates: { canonical: "/learn/low-desire-vs-ed" },
+  openGraph: {
+    title: "Low desire vs. ED: wanting to, and being able to",
+    description:
+      "Low libido and erectile dysfunction are different problems with different workups. How to tell them apart, why the distinction matters, what testosterone does and doesn't explain, and why guidelines say to screen for low testosterone without reaching for it by reflex.",
+    url: `${SITE.url}/learn/low-desire-vs-ed`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Low desire vs. ED: wanting to, and being able to",
+    description:
+      "Low libido and erectile dysfunction are different problems with different workups. How to tell them apart, why the distinction matters, what testosterone does and doesn't explain, and why guidelines say to screen for low testosterone without reaching for it by reflex.",
+  },
 };
 
 const jsonLd = {

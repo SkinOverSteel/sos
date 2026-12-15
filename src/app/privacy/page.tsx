@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "@/lib/site";
 import { vaultEnabled } from "@/lib/vault/flags";
 
 export const metadata: Metadata = {
@@ -6,6 +7,20 @@ export const metadata: Metadata = {
   description:
     "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy",
+    description:
+      "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+    url: `${SITE.url}/privacy`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy",
+    description:
+      "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+  },
 };
 
 const UPDATED = "November 27, 2026";

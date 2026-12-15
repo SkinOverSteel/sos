@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "A veteran's history of the male-enhancement exercise forums: Thunder's Place, MattersOfSize, PEGym, and the Reddit era. The vocabulary, the measuring rituals, the gains logs, the survivorship bias, and what the urology literature actually says about traction, jelqing, injury, and why most men who want to be bigger are already normal.",
   alternates: { canonical: "/learn/pegym-decade" },
+  openGraph: {
+    title: "Ten years of r/PEGym, so you don't have to",
+    description:
+      "A veteran's history of the male-enhancement exercise forums: Thunder's Place, MattersOfSize, PEGym, and the Reddit era. The vocabulary, the measuring rituals, the gains logs, the survivorship bias, and what the urology literature actually says about traction, jelqing, injury, and why most men who want to be bigger are already normal.",
+    url: `${SITE.url}/learn/pegym-decade`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ten years of r/PEGym, so you don't have to",
+    description:
+      "A veteran's history of the male-enhancement exercise forums: Thunder's Place, MattersOfSize, PEGym, and the Reddit era. The vocabulary, the measuring rituals, the gains logs, the survivorship bias, and what the urology literature actually says about traction, jelqing, injury, and why most men who want to be bigger are already normal.",
+  },
 };
 
 const jsonLd = {

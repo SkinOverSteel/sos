@@ -15,6 +15,20 @@ export const metadata: Metadata = {
   description:
     "Why PDE5 inhibitors seem to lose effect, which is usually disease progression rather than tolerance, the emerging case for long-term vascular benefit, and why blood-pressure drug choice (nebivolol, telmisartan) matters when you have both ED and hypertension.",
   alternates: { canonical: "/learn/pde5-long-term" },
+  openGraph: {
+    title: "PDE5 inhibitors, long term",
+    description:
+      "Why PDE5 inhibitors seem to lose effect, which is usually disease progression rather than tolerance, the emerging case for long-term vascular benefit, and why blood-pressure drug choice (nebivolol, telmisartan) matters when you have both ED and hypertension.",
+    url: `${SITE.url}/learn/pde5-long-term`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PDE5 inhibitors, long term",
+    description:
+      "Why PDE5 inhibitors seem to lose effect, which is usually disease progression rather than tolerance, the emerging case for long-term vascular benefit, and why blood-pressure drug choice (nebivolol, telmisartan) matters when you have both ED and hypertension.",
+  },
 };
 
 const jsonLd = {

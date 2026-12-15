@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "An erection is a vascular event, and the vasculature adapts to training. Why higher-intensity and anaerobic exercise are the lever: the endothelial nitric-oxide mechanism, what the evidence actually supports, and the heart-safety caveat that comes first.",
   alternates: { canonical: "/learn/training-for-erections" },
+  openGraph: {
+    title: "Erections are trainable",
+    description:
+      "An erection is a vascular event, and the vasculature adapts to training. Why higher-intensity and anaerobic exercise are the lever: the endothelial nitric-oxide mechanism, what the evidence actually supports, and the heart-safety caveat that comes first.",
+    url: `${SITE.url}/learn/training-for-erections`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Erections are trainable",
+    description:
+      "An erection is a vascular event, and the vasculature adapts to training. Why higher-intensity and anaerobic exercise are the lever: the endothelial nitric-oxide mechanism, what the evidence actually supports, and the heart-safety caveat that comes first.",
+  },
 };
 
 const jsonLd = {

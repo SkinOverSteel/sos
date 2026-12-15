@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Premature ejaculation is the most common male sexual concern, and one of the most treatable. The difference between lifelong and acquired PE, why it so often tracks with erectile function, and the behavioral and medical options that actually work.",
   alternates: { canonical: "/learn/premature-ejaculation" },
+  openGraph: {
+    title: "Premature ejaculation, honestly",
+    description:
+      "Premature ejaculation is the most common male sexual concern, and one of the most treatable. The difference between lifelong and acquired PE, why it so often tracks with erectile function, and the behavioral and medical options that actually work.",
+    url: `${SITE.url}/learn/premature-ejaculation`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Premature ejaculation, honestly",
+    description:
+      "Premature ejaculation is the most common male sexual concern, and one of the most treatable. The difference between lifelong and acquired PE, why it so often tracks with erectile function, and the behavioral and medical options that actually work.",
+  },
 };
 
 const jsonLd = {

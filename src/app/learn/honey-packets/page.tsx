@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "The viral honey-packet trend, sold at gas stations and on TikTok, is honey plus hidden prescription drugs. FDA lab testing found sildenafil and tadalafil in dozens of named products, at unknown doses. What's actually in the packet, the documented injuries, and how to read the risk.",
   alternates: { canonical: "/learn/honey-packets" },
+  openGraph: {
+    title: "That $5 'horny honey' packet is unregulated Viagra",
+    description:
+      "The viral honey-packet trend, sold at gas stations and on TikTok, is honey plus hidden prescription drugs. FDA lab testing found sildenafil and tadalafil in dozens of named products, at unknown doses. What's actually in the packet, the documented injuries, and how to read the risk.",
+    url: `${SITE.url}/learn/honey-packets`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "That $5 'horny honey' packet is unregulated Viagra",
+    description:
+      "The viral honey-packet trend, sold at gas stations and on TikTok, is honey plus hidden prescription drugs. FDA lab testing found sildenafil and tadalafil in dozens of named products, at unknown doses. What's actually in the packet, the documented injuries, and how to read the risk.",
+  },
 };
 
 const jsonLd = {

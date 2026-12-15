@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "How to tell a legitimate men's-health telemedicine visit from a pill mill: the green flags of real evaluation, the red flags of a checkout-form prescription, and the questions to ask.",
   alternates: { canonical: "/learn/telemedicine-visit" },
+  openGraph: {
+    title: "What a good telemedicine visit looks like",
+    description:
+      "How to tell a legitimate men's-health telemedicine visit from a pill mill: the green flags of real evaluation, the red flags of a checkout-form prescription, and the questions to ask.",
+    url: `${SITE.url}/learn/telemedicine-visit`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "What a good telemedicine visit looks like",
+    description:
+      "How to tell a legitimate men's-health telemedicine visit from a pill mill: the green flags of real evaluation, the red flags of a checkout-form prescription, and the questions to ask.",
+  },
 };
 
 const jsonLd = {

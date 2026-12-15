@@ -49,19 +49,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Per-route pages set openGraph.title / url / description themselves.
+  // Keep only site-wide defaults here so child routes are not stuck with the
+  // root title and hardcoded homepage url (og:image:alt already resolves
+  // per-route via opengraph-image.tsx — title must follow the same path).
   openGraph: {
     type: "website",
-    url: "https://skinoversteel.com",
+    url: "/",
     siteName: "Skin Over Steel",
-    title: "Skin Over Steel",
-    description:
-      "Evidence-graded men's sexual-health education, private tools, and a transparent provider directory.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Skin Over Steel",
-    description:
-      "Evidence-graded men's sexual-health education, private tools, and a transparent provider directory.",
   },
 };
 

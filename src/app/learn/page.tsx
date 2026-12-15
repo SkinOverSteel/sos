@@ -1,4 +1,5 @@
 import { EditorialFrame } from "@/components/EditorialFrame";
+import { SITE } from "@/lib/site";
 import { SituationMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
@@ -16,6 +17,20 @@ export const metadata: Metadata = {
   description:
     "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
   alternates: { canonical: "/learn" },
+  openGraph: {
+    title: "Learn",
+    description:
+      "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
+    url: `${SITE.url}/learn`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Learn",
+    description:
+      "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
+  },
 };
 
 export default function LearnHub() {

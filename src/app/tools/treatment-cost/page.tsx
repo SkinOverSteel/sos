@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
   alternates: { canonical: "/tools/treatment-cost" },
+  openGraph: {
+    title: "ED & TRT treatment-cost estimator",
+    description:
+      "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
+    url: `${SITE.url}/tools/treatment-cost`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ED & TRT treatment-cost estimator",
+    description:
+      "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
+  },
 };
 
 const jsonLd = {

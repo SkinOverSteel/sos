@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "BPC-157 and TB-500, the \"Wolverine stack\": where each peptide actually came from (a Zagreb gastric-peptide lab and a racehorse barn), how a bodybuilding-forum healing thread became a TikTok genre, what WADA, USADA and the FDA have done about it, and why the human evidence is still essentially absent.",
   alternates: { canonical: "/learn/wolverine-blend" },
+  openGraph: {
+    title: "The Wolverine Blend: how two peptides became a meme",
+    description:
+      "BPC-157 and TB-500, the \\",
+    url: `${SITE.url}/learn/wolverine-blend`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Wolverine Blend: how two peptides became a meme",
+    description:
+      "BPC-157 and TB-500, the \\",
+  },
 };
 
 const jsonLd = {

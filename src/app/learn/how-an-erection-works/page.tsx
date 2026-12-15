@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "The plumbing and the wiring in plain terms: the nerve signal, nitric oxide relaxing smooth muscle, arterial inflow, and the veno-occlusive trapping that holds an erection. Why it's a vascular event first, and how each step maps to where things go wrong.",
   alternates: { canonical: "/learn/how-an-erection-works" },
+  openGraph: {
+    title: "How an erection actually works",
+    description:
+      "The plumbing and the wiring in plain terms: the nerve signal, nitric oxide relaxing smooth muscle, arterial inflow, and the veno-occlusive trapping that holds an erection. Why it's a vascular event first, and how each step maps to where things go wrong.",
+    url: `${SITE.url}/learn/how-an-erection-works`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How an erection actually works",
+    description:
+      "The plumbing and the wiring in plain terms: the nerve signal, nitric oxide relaxing smooth muscle, arterial inflow, and the veno-occlusive trapping that holds an erection. Why it's a vascular event first, and how each step maps to where things go wrong.",
+  },
 };
 
 const jsonLd = {

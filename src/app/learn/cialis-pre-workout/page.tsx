@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Tadalafil for the gym pump is a real trend with real pharmacology behind it: PDE5 lives in your muscles' blood vessels too. But the performance trials mostly say it does nothing, one shows raised muscle-damage markers, and the blood-pressure math with pre-workout stacks is worse than the pump is worth.",
   alternates: { canonical: "/learn/cialis-pre-workout" },
+  openGraph: {
+    title: "Why bodybuilders take Cialis as a pre-workout",
+    description:
+      "Tadalafil for the gym pump is a real trend with real pharmacology behind it: PDE5 lives in your muscles' blood vessels too. But the performance trials mostly say it does nothing, one shows raised muscle-damage markers, and the blood-pressure math with pre-workout stacks is worse than the pump is worth.",
+    url: `${SITE.url}/learn/cialis-pre-workout`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Why bodybuilders take Cialis as a pre-workout",
+    description:
+      "Tadalafil for the gym pump is a real trend with real pharmacology behind it: PDE5 lives in your muscles' blood vessels too. But the performance trials mostly say it does nothing, one shows raised muscle-damage markers, and the blood-pressure math with pre-workout stacks is worse than the pump is worth.",
+  },
 };
 
 const jsonLd = {

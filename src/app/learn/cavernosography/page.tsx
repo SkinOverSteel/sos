@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "The contrast study used when a penile Doppler suggests blood won't stay in but can't say where it's escaping. What cavernosography and dynamic infusion cavernosometry involve, when they're warranted, and the honest limits of chasing a leak.",
   alternates: { canonical: "/learn/cavernosography" },
+  openGraph: {
+    title: "Cavernosography: mapping a venous leak",
+    description:
+      "The contrast study used when a penile Doppler suggests blood won't stay in but can't say where it's escaping. What cavernosography and dynamic infusion cavernosometry involve, when they're warranted, and the honest limits of chasing a leak.",
+    url: `${SITE.url}/learn/cavernosography`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cavernosography: mapping a venous leak",
+    description:
+      "The contrast study used when a penile Doppler suggests blood won't stay in but can't say where it's escaping. What cavernosography and dynamic infusion cavernosometry involve, when they're warranted, and the honest limits of chasing a leak.",
+  },
 };
 
 const jsonLd = {

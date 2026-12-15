@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "When the tests are clean and it still fails: how psychogenic ED and performance anxiety work, why the loop feeds itself, how it blends with real blood-flow decline as you age, and what actually breaks it.",
   alternates: { canonical: "/learn/psychogenic-ed" },
+  openGraph: {
+    title: "Performance anxiety and psychogenic ED",
+    description:
+      "When the tests are clean and it still fails: how psychogenic ED and performance anxiety work, why the loop feeds itself, how it blends with real blood-flow decline as you age, and what actually breaks it.",
+    url: `${SITE.url}/learn/psychogenic-ed`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Performance anxiety and psychogenic ED",
+    description:
+      "When the tests are clean and it still fails: how psychogenic ED and performance anxiety work, why the loop feeds itself, how it blends with real blood-flow decline as you age, and what actually breaks it.",
+  },
 };
 
 const jsonLd = {

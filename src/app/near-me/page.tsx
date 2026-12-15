@@ -12,6 +12,20 @@ export const metadata: Metadata = {
   description:
     "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
   alternates: { canonical: "/near-me" },
+  openGraph: {
+    title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
+    description:
+      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+    url: `${SITE.url}/near-me`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
+    description:
+      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+  },
 };
 
 const includesDC = STATES.some(({ state }) => state === "DC");

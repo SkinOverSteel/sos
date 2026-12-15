@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "What nighttime and morning erections are, why they happen during REM sleep largely independent of desire, what it means when they stop, what it doesn't prove on its own, and how this everyday signal differs from the formal overnight test.",
   alternates: { canonical: "/learn/morning-erections" },
+  openGraph: {
+    title: "Morning erections: the signal you wake up with",
+    description:
+      "What nighttime and morning erections are, why they happen during REM sleep largely independent of desire, what it means when they stop, what it doesn't prove on its own, and how this everyday signal differs from the formal overnight test.",
+    url: `${SITE.url}/learn/morning-erections`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Morning erections: the signal you wake up with",
+    description:
+      "What nighttime and morning erections are, why they happen during REM sleep largely independent of desire, what it means when they stop, what it doesn't prove on its own, and how this everyday signal differs from the formal overnight test.",
+  },
 };
 
 const jsonLd = {

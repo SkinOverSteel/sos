@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
   alternates: { canonical: "/learn/penile-doppler-ultrasound" },
+  openGraph: {
+    title: "The penile Doppler ultrasound, explained",
+    description:
+      "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
+    url: `${SITE.url}/learn/penile-doppler-ultrasound`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The penile Doppler ultrasound, explained",
+    description:
+      "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
+  },
 };
 
 const jsonLd = {

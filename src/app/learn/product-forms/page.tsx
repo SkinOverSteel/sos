@@ -15,6 +15,20 @@ export const metadata: Metadata = {
   description:
     "How to check a pharmacy license, read an injectable medication label and recognize warning signs before using a vial.",
   alternates: { canonical: "/learn/product-forms" },
+  openGraph: {
+    title: "What you're actually buying",
+    description:
+      "How to check a pharmacy license, read an injectable medication label and recognize warning signs before using a vial.",
+    url: `${SITE.url}/learn/product-forms`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "What you're actually buying",
+    description:
+      "How to check a pharmacy license, read an injectable medication label and recognize warning signs before using a vial.",
+  },
 };
 
 const jsonLd = {

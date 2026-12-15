@@ -10,6 +10,20 @@ export const metadata: Metadata = {
   description:
     "What Skin Over Steel is: evidence-graded men's sexual-health education and a transparent, criteria-ranked provider directory. Trust is the product.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About",
+    description:
+      "What Skin Over Steel is: evidence-graded men's sexual-health education and a transparent, criteria-ranked provider directory. Trust is the product.",
+    url: `${SITE.url}/about`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About",
+    description:
+      "What Skin Over Steel is: evidence-graded men's sexual-health education and a transparent, criteria-ranked provider directory. Trust is the product.",
+  },
 };
 
 const jsonLd = {

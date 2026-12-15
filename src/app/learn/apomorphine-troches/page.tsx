@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Apomorphine troches for ED, explained: what the dopamine-agonist actually does, why sublingual apomorphine (Uprima) was withdrawn, what's really inside the compounded sildenafil-tadalafil-apomorphine \"3-in-1\" troches sold by telehealth, and what user feedback says about them.",
   alternates: { canonical: "/learn/apomorphine-troches" },
+  openGraph: {
+    title: "Apomorphine's second act",
+    description:
+      "Apomorphine troches for ED, explained: what the dopamine-agonist actually does, why sublingual apomorphine (Uprima) was withdrawn, what's really inside the compounded sildenafil-tadalafil-apomorphine \\",
+    url: `${SITE.url}/learn/apomorphine-troches`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Apomorphine's second act",
+    description:
+      "Apomorphine troches for ED, explained: what the dopamine-agonist actually does, why sublingual apomorphine (Uprima) was withdrawn, what's really inside the compounded sildenafil-tadalafil-apomorphine \\",
+  },
 };
 
 const jsonLd = {

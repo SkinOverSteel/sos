@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "How short sleep lowers testosterone, why obstructive sleep apnea is strongly linked to erectile dysfunction through endothelial strain, what treating the sleep problem does and doesn't fix, and why a snoring, unrefreshing night is a medical lead.",
   alternates: { canonical: "/learn/sleep-and-erections" },
+  openGraph: {
+    title: "Sleep and erections: the overnight connection",
+    description:
+      "How short sleep lowers testosterone, why obstructive sleep apnea is strongly linked to erectile dysfunction through endothelial strain, what treating the sleep problem does and doesn't fix, and why a snoring, unrefreshing night is a medical lead.",
+    url: `${SITE.url}/learn/sleep-and-erections`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sleep and erections: the overnight connection",
+    description:
+      "How short sleep lowers testosterone, why obstructive sleep apnea is strongly linked to erectile dysfunction through endothelial strain, what treating the sleep problem does and doesn't fix, and why a snoring, unrefreshing night is a medical lead.",
+  },
 };
 
 const jsonLd = {

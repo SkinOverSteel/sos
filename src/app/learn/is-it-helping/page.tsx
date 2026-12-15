@@ -13,7 +13,23 @@ import { SITE } from "@/lib/site";
 const slug = "is-it-helping";
 const article = articles.find(item => item.slug === slug)!;
 const canonical = "/learn/" + slug;
-export const metadata = { title: article.title, description: article.summary, alternates: { canonical } };
+export const metadata = {
+  title: article.title,
+  description: article.summary,
+  alternates: { canonical },
+  openGraph: {
+    title: article.title,
+    description: article.summary,
+    url: `${SITE.url}${canonical}`,
+    siteName: SITE.name,
+    type: "article" as const,
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: article.title,
+    description: article.summary,
+  },
+};
 const toc = [
   { id: "variation", label: "The first week" },
   { id: "compare", label: "What to compare" },

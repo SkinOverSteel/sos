@@ -15,6 +15,20 @@ export const metadata: Metadata = {
   description:
     "Grade a testosterone blood panel on the thing that actually decides whether the number is worth anything — the assay method. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
   alternates: { canonical: "/tools/assay-grader" },
+  openGraph: {
+    title: "Blood panel assay grader",
+    description:
+      "Grade a testosterone blood panel on the thing that actually decides whether the number is worth anything — the assay method. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
+    url: `${SITE.url}/tools/assay-grader`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blood panel assay grader",
+    description:
+      "Grade a testosterone blood panel on the thing that actually decides whether the number is worth anything — the assay method. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
+  },
 };
 
 const jsonLd = {

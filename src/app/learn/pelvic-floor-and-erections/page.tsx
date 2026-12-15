@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "What the pelvic-floor muscles do for rigidity and ejaculation, what the randomized evidence for pelvic-floor exercises in erectile dysfunction actually shows, why assessment matters before Kegels, and why aggressive DIY routines can backfire.",
   alternates: { canonical: "/learn/pelvic-floor-and-erections" },
+  openGraph: {
+    title: "The pelvic floor and erections",
+    description:
+      "What the pelvic-floor muscles do for rigidity and ejaculation, what the randomized evidence for pelvic-floor exercises in erectile dysfunction actually shows, why assessment matters before Kegels, and why aggressive DIY routines can backfire.",
+    url: `${SITE.url}/learn/pelvic-floor-and-erections`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The pelvic floor and erections",
+    description:
+      "What the pelvic-floor muscles do for rigidity and ejaculation, what the randomized evidence for pelvic-floor exercises in erectile dysfunction actually shows, why assessment matters before Kegels, and why aggressive DIY routines can backfire.",
+  },
 };
 
 const jsonLd = {

@@ -9,6 +9,20 @@ export const metadata: Metadata = {
   description:
     "Prolonged erection (priapism) after a penile injection, act by the clock: the non-drug steps, the rescue doses used in standard programs (pseudoephedrine, terbutaline, phenylephrine), and what the ER actually does to reverse it.",
   alternates: { canonical: "/support" },
+  openGraph: {
+    title: "Get support now",
+    description:
+      "Prolonged erection (priapism) after a penile injection, act by the clock: the non-drug steps, the rescue doses used in standard programs (pseudoephedrine, terbutaline, phenylephrine), and what the ER actually does to reverse it.",
+    url: `${SITE.url}/support`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Get support now",
+    description:
+      "Prolonged erection (priapism) after a penile injection, act by the clock: the non-drug steps, the rescue doses used in standard programs (pseudoephedrine, terbutaline, phenylephrine), and what the ER actually does to reverse it.",
+  },
 };
 
 const jsonLd = {

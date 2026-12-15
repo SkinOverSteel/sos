@@ -7,6 +7,20 @@ export const metadata: Metadata = {
   description:
     "Combine your SHIM score, calculated Free/Bioavailable Testosterone, medications, and clinician questions into a private, printable 1-page summary.",
   alternates: { canonical: `${SITE.url}/prep-packet` },
+  openGraph: {
+    title: "Clinician Prep Packet — Patient Visit Summary",
+    description:
+      "Combine your SHIM score, calculated Free/Bioavailable Testosterone, medications, and clinician questions into a private, printable 1-page summary.",
+    url: `${SITE.url}${SITE.url}/prep-packet`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Clinician Prep Packet — Patient Visit Summary",
+    description:
+      "Combine your SHIM score, calculated Free/Bioavailable Testosterone, medications, and clinician questions into a private, printable 1-page summary.",
+  },
 };
 
 export default function PrepPacketPage() {

@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   description:
     "Low-intensity shockwave therapy (LiSWT) for erectile dysfunction: what it does to the tissue, what the sham-controlled trials and meta-analyses found (a few IIEF points, mostly in mild vascular ED), how long it lasts, why guidelines call it investigational, the focused-versus-radial device problem, and who it might genuinely help.",
   alternates: { canonical: "/learn/shockwave-therapy" },
+  openGraph: {
+    title: "Shockwave therapy: the regenerative promise, graded",
+    description:
+      "Low-intensity shockwave therapy (LiSWT) for erectile dysfunction: what it does to the tissue, what the sham-controlled trials and meta-analyses found (a few IIEF points, mostly in mild vascular ED), how long it lasts, why guidelines call it investigational, the focused-versus-radial device problem, and who it might genuinely help.",
+    url: `${SITE.url}/learn/shockwave-therapy`,
+    siteName: SITE.name,
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shockwave therapy: the regenerative promise, graded",
+    description:
+      "Low-intensity shockwave therapy (LiSWT) for erectile dysfunction: what it does to the tissue, what the sham-controlled trials and meta-analyses found (a few IIEF points, mostly in mild vascular ED), how long it lasts, why guidelines call it investigational, the focused-versus-radial device problem, and who it might genuinely help.",
+  },
 };
 
 const jsonLd = {

@@ -1,4 +1,5 @@
 import { EditorialFrame } from "@/components/EditorialFrame";
+import { SITE } from "@/lib/site";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
@@ -26,6 +27,20 @@ export const metadata: Metadata = {
     "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
   robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
   alternates: { canonical: "/directory" },
+  openGraph: {
+    title: "Find a provider",
+    description:
+      "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+    url: `${SITE.url}/directory`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Find a provider",
+    description:
+      "A transparent directory of licensed labs, telemedicine, and compounding pharmacies, ranked only on trust criteria, never on who pays.",
+  },
 };
 
 export default function DirectoryPage() {
