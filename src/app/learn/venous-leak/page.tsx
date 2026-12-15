@@ -233,8 +233,7 @@ export default function VenousLeakPage() {
           <a href="https://doaj.org/article/477c74fc8c5641a7821883fc0fc7f925" target="_blank" rel="noopener noreferrer">Erectile Dysfunction and Caverno-venous Leak Disease, J Men&apos;s Health 2019</a>{" "}(diagnosis and the limited, mostly low-grade treatment evidence).
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a substitute for your own
-          workup. Whether a venous leak is your problem, which tests you need, and
+          Whether a venous leak is your problem, which tests you need, and
           what to do about it belong to a licensed clinician who can examine you
           and knows your history. If something feels acutely wrong &mdash; a
           painful erection that won&apos;t go down after four hours is an emergency

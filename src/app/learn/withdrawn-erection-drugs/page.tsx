@@ -307,7 +307,7 @@ export default function WithdrawnErectionDrugsPage() {
           <a href="https://www.cbsnews.com/news/fda-warns-consumers-against-using-rhino-male-enhancement-products/" target="_blank" rel="noopener noreferrer">FDA warning on Rhino products, November 2018 (CBS News)</a>.
         </p>
         <p className="sos-note">
-          General education and regulatory history, not medical advice. Nothing
+          Nothing
           here is a recommendation to take, avoid, or source any product;
           treatment decisions belong with a licensed clinician and a licensed
           pharmacy. Rankings are editorial judgement against the printed rubric.

@@ -136,7 +136,7 @@ export default function FreeTestosteronePage() {
           estimate. Default albumin is 4.3 g/dL when left blank.
         </p>
         <p className="sos-note">
-          Not a diagnosis and not medical advice. Whether a value is &quot;low&quot;
+          Not a diagnosis. Whether a value is &quot;low&quot;
           depends on your total testosterone, your symptoms, and your lab&apos;s own
           reference range. Read it with a clinician.{" "}
           <Link href="/learn/read-your-labs">Read your labs</Link>{" "}walks through what

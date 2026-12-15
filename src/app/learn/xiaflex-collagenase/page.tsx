@@ -390,7 +390,7 @@ export default function XiaflexCollagenasePage() {
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK560628/" target="_blank" rel="noopener noreferrer">StatPearls: Peyronie Disease</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice. Trial figures are averages
+          Trial figures are averages
           from the populations studied; your result, candidacy, protocol, and
           risk profile are for a certified urologist who has examined you.
           Xiaflex is administered only in a clinical setting.

@@ -77,7 +77,7 @@ export default function LogPage() {
         </p>
         <p className="sos-note">
           A log is one person&apos;s experience and carries the Anecdote grade.
-          It is a conversation aid, not medical advice; if something feels wrong
+          If something feels wrong
           during a protocol, <Link href="/support">get support now</Link>.
         </p>
       </section>

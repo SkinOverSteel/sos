@@ -339,7 +339,6 @@ export default function ReadYourLabsPage() {
           </a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a diagnostic tool.
           Interpret your results with a licensed clinician who knows your history.
         </p>
       </div>

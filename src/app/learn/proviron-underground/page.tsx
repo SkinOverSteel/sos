@@ -438,7 +438,6 @@ export default function ProvironUndergroundPage() {
           <a href="https://uscode.house.gov/view.xhtml?req=granuleid%3AUSC-prelim-title21-section802&num=0&edition=prelim" target="_blank" rel="noopener noreferrer">21 U.S.C. 802(41), the federal anabolic steroid definition listing mesterolone</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a treatment protocol.
           Mesterolone is not FDA-approved and is a Schedule III controlled
           substance in the United States; this page describes a market and its
           evidence, and deliberately publishes no dose, cycle, or source.

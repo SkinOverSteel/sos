@@ -153,7 +153,7 @@ export default function MorningErectionsPage() {
           <Link href="/learn/nocturnal-tumescence-testing">nocturnal tumescence testing</Link>.
         </p>
         <p className="sos-note">
-          General education, not medical advice. A single observation is not a
+          A single observation is not a
           diagnosis; a consistent change over weeks is worth raising with a
           clinician who can examine you and knows your history.
         </p>

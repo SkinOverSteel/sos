@@ -250,9 +250,7 @@ export default function PsychogenicEdPage() {
         </blockquote>
         <p className="sos-note" style={{ marginTop: "14px" }}>
           Shared by a contributor to Skin Over Steel, writing a book on what he
-          found. Fenced as lived experience, one man&apos;s account, not medical
-          advice, and included here because the questions he learned to ask are
-          the ones worth carrying into a real visit.
+          found. His questions offer a starting point for your own visit.
         </p>
       </div>
 
@@ -284,7 +282,7 @@ export default function PsychogenicEdPage() {
           (mechanism, sympathetic override, and the role of psychological factors).
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a dosing guide. Whether
+          Whether
           a treatment fits, and at what dose if any, is a decision for a
           licensed clinician who knows your history.
         </p>

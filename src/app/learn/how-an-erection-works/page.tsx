@@ -220,7 +220,7 @@ export default function HowAnErectionWorksPage() {
           <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}(how the physiology maps to evaluation and treatment).
         </p>
         <p className="sos-note">
-          General education, not medical advice. If your own sequence is failing
+          If your own sequence is failing
           somewhere, the <Link href="/learn/ed-workup">workup</Link> is how a
           clinician finds the step &mdash; and if something feels acutely wrong,{" "}
           <Link href="/support">get support now</Link>.

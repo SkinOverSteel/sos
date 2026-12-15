@@ -188,7 +188,7 @@ export default function LowDesirePage() {
           <a href="https://www.issm.info/media/attachments/2021/08/17/03-clinical-guidelines---issm-quick-reference-guide-on-td---vsept2015.pdf" target="_blank" rel="noopener noreferrer">ISSM Quick Reference Guide on Testosterone Deficiency</a>{" "}(screen for low testosterone when desire is low).
         </p>
         <p className="sos-note">
-          General education, not medical advice. Which problem you have, which
+          Which problem you have, which
           tests you need, and whether treatment (including testosterone) is right
           for you belong to a licensed clinician who can examine you and knows
           your history. If low mood is part of the picture,{" "}

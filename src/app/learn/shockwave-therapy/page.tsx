@@ -363,7 +363,7 @@ export default function ShockwaveTherapyPage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/19473751/" target="_blank" rel="noopener noreferrer">Palmieri et al., shockwave in Peyronie&apos;s disease, Eur Urol 2009</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice. Whether shockwave is
+          Whether shockwave is
           appropriate for you, and with which device and protocol, is a
           decision for a urologist or sexual-medicine physician after a proper
           evaluation of the cause of your erectile dysfunction. Costs quoted

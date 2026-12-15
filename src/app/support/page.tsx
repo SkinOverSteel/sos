@@ -351,10 +351,8 @@ export default function SupportPage() {
             . This page practices harm reduction on purpose: the numbers are
             published because they already exist in every responsible
             program&apos;s paperwork, and a man who recognizes them acts faster
-            than one who never saw them. They are education, not medical
-            advice, and they do not replace the specific instructions your
-            prescriber gave you. If your paperwork disagrees with this page,
-            follow your prescriber and ask why.
+            than one who never saw them. Follow the specific instructions your
+            prescriber gave you and ask about any differences.
           </p>
         </div>
       </div>

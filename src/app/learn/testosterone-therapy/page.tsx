@@ -210,8 +210,7 @@ export default function TestosteroneTherapyPage() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8987149/" target="_blank" rel="noopener noreferrer">reproductive consequences of anabolic-steroid use</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a coverage-gaming or
-          dosing guide. Diagnosis, prescribing, monitoring, and any insurance
+          Diagnosis, prescribing, monitoring, and any insurance
           claim must go through a licensed clinician and honest documentation.
         </p>
       </div>

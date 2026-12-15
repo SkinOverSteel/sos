@@ -152,7 +152,7 @@ export default function SleepAndErectionsPage() {
           <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013169.pub2/full" target="_blank" rel="noopener noreferrer">Cochrane review: positive airway pressure therapy for erectile dysfunction in men with obstructive sleep apnoea</a>{" "}(the association is clear; the treatment benefit for ED is uncertain and modest).
         </p>
         <p className="sos-note">
-          General education, not medical advice. Whether sleep apnea or short
+          Whether sleep apnea or short
           sleep is driving your situation, and what to do about it, belong to a
           clinician who can evaluate you. If low mood is part of the picture,{" "}
           <Link href="/support">support is here</Link>.

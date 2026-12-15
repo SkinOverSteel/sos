@@ -193,7 +193,6 @@ export default function BremelanotidePde5Page() {
           <a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9" target="_blank" rel="noopener noreferrer">FDA VYLEESI (bremelanotide) prescribing information</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a treatment protocol.
           Bremelanotide is off-label in men and its use with a PDE5 inhibitor is
           not an approved regimen; both are prescription drugs that must be
           chosen, dosed, and monitored by a licensed clinician who knows your

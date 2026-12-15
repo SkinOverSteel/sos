@@ -228,7 +228,7 @@ export default function TrtFertilityPage() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12513088/" target="_blank" rel="noopener noreferrer">strategies for reversing testosterone-induced infertility</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a dosing guide. Fertility
+          Fertility
           planning, TRT, and any preserving medication are decisions for a licensed
           clinician who knows your history and your goals.
         </p>

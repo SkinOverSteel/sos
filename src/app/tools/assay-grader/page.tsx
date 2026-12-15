@@ -133,7 +133,7 @@ export default function AssayGraderPage() {
           rather than a direct immunoassay.
         </p>
         <p className="sos-note">
-          General education, not medical advice. This grades a test panel, not
+          This grades a test panel, not
           a person, and never interprets a result.{" "}
           <Link href="/learn/read-your-labs">Read your labs</Link> explains what
           each marker means, and{" "}

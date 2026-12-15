@@ -253,7 +253,7 @@ export default function Pde5LineupPage() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3776492/" target="_blank" rel="noopener noreferrer">PMC review of PDE5 inhibitors in ED</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a dosing guide. Which
+          Which
           agent fits, and at what dose if any, is a decision for a licensed
           prescriber who knows your heart history and medications.
         </p>

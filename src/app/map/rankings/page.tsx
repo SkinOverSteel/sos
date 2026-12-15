@@ -65,7 +65,7 @@ export default function RankingsPage() {
       <p className="sos-note" style={{ marginBottom: 28, maxWidth: "64ch" }}>
         This ranks <b>infrastructure</b> — the businesses within reach — not the people who live
         there, and not body composition, hormone levels, or anything about residents. It is
-        wayfinding, not a referral and not medical advice. Counts are businesses from public
+        wayfinding, not a referral. Counts are businesses from public
         registries, so a dense metro reflects supply, not quality.
       </p>
 

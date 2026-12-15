@@ -206,8 +206,7 @@ export default function NptTestingPage() {
           <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a substitute for your own
-          workup. Whether this test is warranted, and what its findings mean for
+          Whether this test is warranted, and what its findings mean for
           you, belong to a licensed clinician who can examine you and knows your
           history.
         </p>

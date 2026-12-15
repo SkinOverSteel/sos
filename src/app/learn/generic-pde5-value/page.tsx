@@ -167,8 +167,7 @@ export default function GenericPde5ValuePage() {
           <a href="https://www.goodrx.com/healthcare-access/research/differences-in-erectile-dysfunction-medication-prices" target="_blank" rel="noopener noreferrer">GoodRx: ED medication price differences &amp; pill-splitting</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not an instruction to split
-          tablets or change your dose. Prices vary and change; splitting and dosing
+          Prices vary and change; splitting and dosing
           decisions belong with your prescriber and pharmacist. We have no paid
           relationship with any pharmacy named here.
         </p>

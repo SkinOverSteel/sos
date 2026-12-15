@@ -165,7 +165,7 @@ export default function LabsPage() {
           own sources.
         </p>
         <p className="sos-note">
-          General education, not medical advice. Dose targets and adjustments
+          Dose targets and adjustments
           are left out on purpose: those belong to your prescriber.
         </p>
       </div>

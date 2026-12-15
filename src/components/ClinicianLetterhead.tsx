@@ -74,7 +74,7 @@ export function ClinicianLetterhead({
       ) : null}
 
       <footer className="sos-letterhead__foot">
-        Education, not medical advice. This summary is a conversation aid and
+        This summary is a conversation aid and
         does not replace clinical judgment.
         {legend ? " How the grades are assigned: skinoversteel.com/methodology" : ""}
       </footer>

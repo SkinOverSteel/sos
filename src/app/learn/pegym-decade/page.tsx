@@ -411,8 +411,7 @@ export default function PegymDecadePage() {
           <a href="https://en.wikipedia.org/wiki/Penis_enlargement" target="_blank" rel="noopener noreferrer">Wikipedia, penis enlargement</a>.
         </p>
         <p className="sos-note">
-          General education and cultural history, not medical advice, and
-          deliberately not a set of instructions. The forum history above is
+          The forum history above is
           drawn from years inside those communities and their public archives;
           the clinical claims are cited to the literature. Manual enhancement
           methods carry documented injury risk and no trial evidence of

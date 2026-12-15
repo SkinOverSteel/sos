@@ -244,8 +244,7 @@ export default function EnhancementPage() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3104052/" target="_blank" rel="noopener noreferrer">a review of growth-hormone abuse</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and deliberately not a how-to for
-          any procedure or technique. Anything invasive belongs to a licensed
+          Anything invasive belongs to a licensed
           clinician; anything sold outside that channel is a risk you carry alone.
         </p>
       </div>

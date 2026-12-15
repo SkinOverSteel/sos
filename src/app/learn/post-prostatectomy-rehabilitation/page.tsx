@@ -471,7 +471,7 @@ export default function PostProstatectomyRehabilitationPage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/32007430/" target="_blank" rel="noopener noreferrer">Baccaglini et al., shockwave after prostatectomy, J Sex Med 2020</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice. Rehabilitation protocols,
+          Rehabilitation protocols,
           drug choices, and timing are set by your surgical and sexual-medicine
           team, who know your cancer, your nerve-sparing status, and your
           history. Pelvic floor technique is best learned from a physiotherapist

@@ -296,7 +296,6 @@ export default function ApomorphineTrochesPage() {
           <a href="https://en.wikipedia.org/wiki/Mesterolone" target="_blank" rel="noopener noreferrer">mesterolone pharmacology</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a treatment protocol.
           Every drug named here is prescription-only where lawfully available at
           all; mesterolone and other DHT derivatives are not FDA-approved and are
           controlled substances in the US. Treatment decisions, combinations, and

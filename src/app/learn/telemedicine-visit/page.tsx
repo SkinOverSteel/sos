@@ -163,7 +163,7 @@ export default function TelemedicineVisitPage() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10397420/" target="_blank" rel="noopener noreferrer">Characteristics of direct-to-consumer ED platforms</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice. Telemedicine regulations and what
+          Telemedicine regulations and what
           a clinician can prescribe vary by state and country. Verify licensure
           where you live.
         </p>

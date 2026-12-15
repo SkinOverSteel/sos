@@ -239,7 +239,6 @@ export default function TrainingForErectionsPage() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11502486/" target="_blank" rel="noopener noreferrer">HIIT vs. moderate-intensity training on vascular function</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice or an exercise prescription.
           Because erectile dysfunction can signal heart disease, clear a
           higher-intensity program with a licensed clinician first, especially if
           you have cardiovascular risk factors.

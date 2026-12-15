@@ -237,8 +237,7 @@ export default function EdWorkupPage() {
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK562253/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>. The figure&apos;s tiers and triggers follow the AUA guideline&apos;s indications for specialized testing.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a substitute for your own
-          workup. Diagnosis and any testing or treatment belong to a licensed
+          Diagnosis and any testing or treatment belong to a licensed
           clinician who can examine you and knows your history.
         </p>
       </div>

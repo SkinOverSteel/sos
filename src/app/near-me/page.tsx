@@ -87,7 +87,7 @@ export default function NearMePage() {
       </section>
 
       <p className="sos-note" style={{ marginTop: 36 }}>
-        Education and wayfinding, not medical advice and not a referral. A clinic on this map has
+        Education and wayfinding, not a referral. A clinic on this map has
         not been reviewed by us unless it also appears in the{" "}
         <Link href="/directory">provider directory</Link>, where the trust criteria are published.
         Not for use in housing, lending, or insurance decisions.

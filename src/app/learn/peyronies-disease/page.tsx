@@ -203,8 +203,7 @@ export default function PeyroniesDiseasePage() {
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK560628/" target="_blank" rel="noopener noreferrer">StatPearls: Peyronie Disease</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a substitute for
-          evaluation. Diagnosis, staging, and treatment belong to a licensed
+          Diagnosis, staging, and treatment belong to a licensed
           clinician who can examine you and knows your history.
         </p>
       </div>

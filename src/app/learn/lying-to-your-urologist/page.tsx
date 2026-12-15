@@ -463,7 +463,7 @@ export default function LyingToYourUrologistPage() {
           <a href="https://www.medlineplus.gov/druginfo/meds/a699015.html" target="_blank" rel="noopener noreferrer">MedlinePlus sildenafil information</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice. Nothing here is a protocol
+          Nothing here is a protocol
           for using, combining, or stopping any drug, prescribed or otherwise.
           If you use nitrates or poppers, tell the prescriber before any PDE5
           inhibitor is started. Decisions about testing, testosterone, and

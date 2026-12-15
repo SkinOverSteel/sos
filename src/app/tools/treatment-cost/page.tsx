@@ -140,7 +140,7 @@ export default function TreatmentCostPage() {
           is a legitimate, prescription-only channel, not a sourcing tip.
         </p>
         <p className="sos-note">
-          Not a quote and not medical advice. Which channel, which drug, and which dose
+          Not a quote. Which channel, which drug, and which dose
           are your prescriber&apos;s decisions. Bring the printout to that conversation.{" "}
           <Link href="/learn/product-forms">Product forms</Link>{" "}explains why the
           cheapest vial with no pharmacy behind it is the most expensive one.

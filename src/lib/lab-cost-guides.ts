@@ -27,7 +27,7 @@ export type LabCostGuide = {
 };
 
 export const EDUCATIONAL_DISCLAIMER =
-  "Education, not medical advice—built to get you to a clinician better informed, never around one.";
+  "Bring these questions to your clinician.";
 
 export const labCostGuides: LabCostGuide[] = [
   {

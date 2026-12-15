@@ -191,8 +191,7 @@ export default function HardFlaccidPage() {
           <a href="https://www.mdpi.com/2227-9032/11/20/2793" target="_blank" rel="noopener noreferrer">2023 biopsychosocial case report in Healthcare (MDPI)</a>{" "}describing multimodal, pelvic-floor-informed management. The evidence base is small case series and reports, not controlled trials.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and emphatically not a
-          self-treatment guide. Hard flaccid syndrome is poorly understood;
+          Hard flaccid syndrome is poorly understood;
           whether it&apos;s what you have, and what to do about it, require a
           licensed clinician and ideally a pelvic-floor physical therapist who
           can examine you.

@@ -190,8 +190,7 @@ export default function SignalPage() {
           </ul>
         </div>
         <p className="sos-note">
-          This is general education, not medical advice, and not a substitute for
-          evaluation by a licensed clinician. If you have new or worsening
+          If you have new or worsening
           erectile difficulty, see a clinician. It&apos;s worth a real workup.
         </p>
       </div>

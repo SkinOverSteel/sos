@@ -169,8 +169,7 @@ export default function PelvicFloorPage() {
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK513278/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive role of the pelvic muscles).
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a prescription to
-          self-train. Whether exercises fit your situation, and how to do them
+          Whether exercises fit your situation, and how to do them
           safely, belong to a clinician and ideally a pelvic-floor physical
           therapist who can assess you.
         </p>

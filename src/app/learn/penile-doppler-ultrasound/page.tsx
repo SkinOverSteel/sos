@@ -336,8 +336,7 @@ export default function PenileDopplerPage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/33960127/" target="_blank" rel="noopener noreferrer">Andrology 2021: the penile duplex ultrasound, how and when</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a substitute for your own
-          workup. Which test you need, how it&apos;s dosed, and what your numbers
+          Which test you need, how it&apos;s dosed, and what your numbers
           mean belong to a licensed clinician who can examine you and knows your
           history.
         </p>

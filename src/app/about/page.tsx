@@ -137,13 +137,6 @@ export default function AboutPage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
-        <p className="sos-note">
-          Skin Over Steel is general education, not medical advice, and not a
-          pharmacy or seller. Nothing here replaces evaluation by a licensed
-          clinician who knows your history.
-        </p>
-      </div>
     </div>
   );
 }

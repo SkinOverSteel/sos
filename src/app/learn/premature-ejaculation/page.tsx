@@ -191,7 +191,7 @@ export default function PrematureEjaculationPage() {
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK546701/" target="_blank" rel="noopener noreferrer">StatPearls: Premature Ejaculation</a>.
         </p>
         <p className="sos-note">
-          General education, not medical advice, and not a dosing guide. Which
+          Which
           treatment fits, and at what dose if any, is a decision for a licensed
           clinician who knows your history.
         </p>
