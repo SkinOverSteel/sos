@@ -740,3 +740,31 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
 @media (max-width: 540px) {
   .visit-history li { grid-template-columns: 1fr; gap: .25rem; }
 }
+
+/* The article heading already identifies the current breadcrumb on small screens. */
+@media screen and (max-width: 600px) {
+  .sos-journal article.sos-container:has(.journal-byline) {
+    --sos-prose-sm: 1rem;
+    --sos-prose-base: 1.125rem;
+    overflow-wrap: anywhere;
+  }
+  .sos-journal article nav[aria-label="Breadcrumb"] li:is([aria-current], :has(+ [aria-current])) {
+    display: none;
+  }
+  .sos-journal article.sos-container:not(.signal-article):has(.journal-byline) {
+    padding-block-start: 22px;
+  }
+  .sos-journal article.sos-container:not(.signal-article) h1.sos-h1 {
+    font-size: clamp(2rem, 9vw, 2.375rem);
+    line-height: 1.08;
+    text-wrap: pretty;
+  }
+  .sos-journal article .journal-byline__deck { text-wrap: pretty; }
+  .sos-journal article .article-review-band { gap: 6px 12px; }
+  .sos-journal article .grade-context summary { min-height: 44px; }
+  .sos-journal article .journal-byline__dates { font-size: .875rem; }
+  .sos-journal article section > h2.sos-h2 + .sos-prose { margin-block-start: 12px; }
+  .sos-journal article .sos-prose + .sos-prose { margin-block-start: 1em; }
+  .sos-journal article section + section { margin-block-start: 32px; }
+  .sos-scenario .sos-scenario__teaches { font-size: 1rem; line-height: 1.5; }
+}
