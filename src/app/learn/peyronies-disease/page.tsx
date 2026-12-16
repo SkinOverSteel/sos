@@ -58,12 +58,11 @@ export default function PeyroniesDiseasePage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        A penis that has developed a curve, a bend, or a palpable lump can be
-        alarming. And the internet makes it worse. So, plainly:{" "}
-        <strong>Peyronie&apos;s disease is common, it is not cancer, and it is
-        treatable</strong>. It&apos;s scar tissue, and the one thing that matters
-        most to your outcome is understanding which <em>phase</em>{" "}you&apos;re in,
-        because that decides what should happen next, and what shouldn&apos;t.
+        A sudden pop followed by pain, swelling or a rapid loss of
+        firmness after an injury can mean a penile fracture. Go to the
+        emergency department now. For a curve or firm lump that developed
+        gradually, book a urology visit. Note when you first noticed it,
+        whether it hurts and whether the curve is still changing.
       </Prose>
 
       <section>

@@ -74,13 +74,12 @@ export default function Pde5LineupPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        &quot;Viagra or Cialis?&quot; is the most-asked question in this whole
-        category, and the honest answer is that they&apos;re{" "}
-        <strong>more alike than different</strong>. All four are the same class of
-        drug (PDE5 inhibitors), all need arousal to do anything, all are
-        prescription, and all are now generic. What actually separates them comes
-        down to four things: how fast, how long, whether food matters, and whether
-        you take one when you need it or a small dose every day.
+        If you’re choosing between Viagra and Cialis, start with two
+        questions. How much flexibility do you want around timing, and
+        what other medicines do you take? Both drugs need sexual
+        stimulation to work. Tell your prescriber if you use nitroglycerin
+        for chest pain or recreational poppers. Combining either with an
+        ED pill can cause a dangerous drop in blood pressure.
       </Prose>
 
       <section>

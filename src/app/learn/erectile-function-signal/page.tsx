@@ -57,13 +57,10 @@ export default function SignalPage() {
       </header>
 
       <Prose style={{ marginBottom: "40px" }}>
-        An erection is a vascular event. It depends on healthy blood vessels and
-        the nitric-oxide signaling that opens them. So when it starts to fail,
-        the body is often reporting a problem that reaches far beyond the bedroom.
-        For a lot of men, erectile dysfunction is the{" "}
-        <strong>first visible sign</strong>{" "}of a vascular or metabolic disease
-        that hasn&apos;t announced itself anywhere else yet. That&apos;s why we
-        treat it as a signal, one worth answering. Start with{" "}
+        A change that keeps happening is worth a visit. It can be related
+        to circulation, stress, sleep or a medicine you’ve started. Make
+        a note of when it began and what else changed around then.
+        Start with{" "}
         <Link href="/learn/ed-workup">what an ED evaluation involves</Link>.
         If a score would help you describe the change, try the optional{" "}
         <Link href="/tools/erectile-function-score">two-minute self-check</Link>.

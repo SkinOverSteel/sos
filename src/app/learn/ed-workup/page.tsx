@@ -70,12 +70,10 @@ export default function EdWorkupPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
-        Erectile dysfunction is a <strong>symptom, not a diagnosis</strong>. The
-        whole point of a workup is to answer one question: <em>why</em>. The
-        answer changes everything that comes after it, and occasionally it
-        turns up something that matters more than the ED itself. A good clinician
-        runs a systematic path, not a guess. Here&apos;s the entire thing, so you
-        walk in already holding the map.
+        You can book a visit without knowing the cause. Be ready to
+        describe whether the difficulty is getting an erection, keeping
+        it or both. Bring a list of medicines and any recent lab results.
+        Those details help your clinician decide what to check next.
       </p>
 
       <KeyTakeaways

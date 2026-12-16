@@ -57,12 +57,10 @@ export default function WhatItCostsPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "16px" }}>
-        The number you pay is never one number. It&apos;s a{" "}
-        <strong>stack</strong>{" "}of separate costs: bloodwork, a consult, the
-        product itself, and a markup layered on top. Learn to see each layer and
-        two things happen: you stop overpaying, and you can spot when
-        someone&apos;s taking too big a cut. Here&apos;s the journey, roughly in
-        the order you&apos;ll walk it.
+        Ask for an itemized quote and circle every recurring charge.
+        Is the next visit included? Do you pay separately for blood draws
+        or shipping? Put the same time period on both quotes before
+        comparing a subscription with a pharmacy refill.
       </Prose>
       <p className="sos-note" style={{ marginBottom: "40px" }}>
         Figures below are illustrative U.S. self-pay ranges (2026) to show the
