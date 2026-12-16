@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cityListingCounts, honestListingCount, type Poi } from "@/lib/nearme";
+import { cityListingCounts, densityBandLabel, honestListingCount, type Poi } from "@/lib/nearme";
 
 function poi(partial: Partial<Poi> & Pick<Poi, "id" | "n" | "a" | "z">): Poi {
   return {
@@ -22,6 +22,13 @@ describe("honestListingCount", () => {
     expect(honestListingCount(93, 160)).toBe("93 clinics listed, 160 specialist practices");
     expect(honestListingCount(1, 1)).toBe("1 clinic listed, 1 specialist practice");
     expect(honestListingCount(4, 0)).toBe("4 clinics listed");
+  });
+});
+
+describe("densityBandLabel", () => {
+  it("spells the band and the score out of 100", () => {
+    expect(densityBandLabel(48)).toBe("thin — 48 of 100");
+    expect(densityBandLabel(80)).toBe("dense — 80 of 100");
   });
 });
 
