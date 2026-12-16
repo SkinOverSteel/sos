@@ -173,7 +173,10 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         {all.length} listed ({list.length} named{generic.length ? `, ${generic.length} specialty-only` : ""}) · published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>). Member ranges replace it at three reports.
       </p>
 
-      <ol className="sos-entries">
+      {/* ul, not ol: the mono ordinal span is the only counter. An <ol> still
+          exposes a native list marker (and UA padding) whenever list-style
+          fails to apply — the "001. 01" double counter. */}
+      <ul className="sos-entries">
         {list.map((g, i) => {
           const p = g.primary;
           const price = priceLabel(p);
@@ -206,7 +209,7 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
             </li>
           );
         })}
-      </ol>
+      </ul>
 
       {generic.length > 0 && (
         <details className="sos-frame" style={{ marginTop: 14, padding: "12px 16px" }}>
