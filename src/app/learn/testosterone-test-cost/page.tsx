@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -12,8 +13,7 @@ import { Prose } from "@/components/Prose";
 
 const SLUG = "testosterone-test-cost";
 const TITLE = "What a testosterone blood test costs without insurance";
-const DESCRIPTION =
-  "How to budget for two morning draws, compare assay methods, and check the full self-pay price.";
+const DESCRIPTION = articleSummary("testosterone-test-cost");
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -159,7 +159,7 @@ export default function TestosteroneTestCostPage() {
           The two-draw, early-morning standard and the role of
           free testosterone are from Bhasin S, et al.{" "}
           <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://doi.org/10.1210/jc.2018-00229" target="_blank" rel="noopener noreferrer">
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29562364/" target="_blank" rel="noopener noreferrer">
             Endocrine Society Clinical Practice Guideline, J Clin Endocrinol
             Metab. 2018;103(5):1715&ndash;1744
           </a>

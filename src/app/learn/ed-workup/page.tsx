@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -22,15 +23,15 @@ const TOC = [
   { id: "bottom-line", label: "The bottom line" },
 ];
 
+const articleDescription = articleSummary("ed-workup");
+
 export const metadata: Metadata = {
   title: "The ED workup, start to finish",
-  description:
-    "Erectile dysfunction is a symptom, not a diagnosis. How ED is actually evaluated (the history, physical exam, and lab tests that find the cause, plus the specialized tests some men need) and why the workup is the part that matters most.",
+  description: articleDescription,
   alternates: { canonical: "/learn/ed-workup" },
   openGraph: {
     title: "The ED workup, start to finish",
-    description:
-      "Erectile dysfunction is a symptom, not a diagnosis. How ED is actually evaluated (the history, physical exam, and lab tests that find the cause, plus the specialized tests some men need) and why the workup is the part that matters most.",
+    description: articleDescription,
     url: `${SITE.url}/learn/ed-workup`,
     siteName: SITE.name,
     type: "article",
@@ -38,8 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The ED workup, start to finish",
-    description:
-      "Erectile dysfunction is a symptom, not a diagnosis. How ED is actually evaluated (the history, physical exam, and lab tests that find the cause, plus the specialized tests some men need) and why the workup is the part that matters most.",
+    description: articleDescription,
   },
 };
 
@@ -48,8 +48,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The ED workup, start to finish",
   url: `${SITE.url}/learn/ed-workup`,
-  description:
-    "A step-by-step guide to how erectile dysfunction is diagnosed: history, physical exam, laboratory testing, and specialized studies. And how the workup shapes the treatment plan.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };
@@ -231,9 +230,9 @@ export default function EdWorkupPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
           <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>; and{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK562253/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>. The figure&apos;s tiers and triggers follow the AUA guideline&apos;s indications for specialized testing.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32965924/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>. The figure&apos;s tiers and triggers follow the AUA guideline&apos;s indications for specialized testing.
         </p>
         <p className="sos-note">
           Diagnosis and any testing or treatment belong to a licensed

@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("wolverine-blend");
+
 export const metadata: Metadata = {
   title: "The Wolverine Blend: how two peptides became a meme",
-  description:
-    "BPC-157 and TB-500, the \"Wolverine stack\": where each peptide actually came from (a Zagreb gastric-peptide lab and a racehorse barn), how a bodybuilding-forum healing thread became a TikTok genre, what WADA, USADA and the FDA have done about it, and why the human evidence is still essentially absent.",
+  description: articleDescription,
   alternates: { canonical: "/learn/wolverine-blend" },
   openGraph: {
     title: "The Wolverine Blend: how two peptides became a meme",
-    description:
-    "BPC-157 and TB-500, the \"Wolverine stack\": where each peptide actually came from (a Zagreb gastric-peptide lab and a racehorse barn), how a bodybuilding-forum healing thread became a TikTok genre, what WADA, USADA and the FDA have done about it, and why the human evidence is still essentially absent.",
+    description: articleDescription,
     url: `${SITE.url}/learn/wolverine-blend`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The Wolverine Blend: how two peptides became a meme",
-    description:
-    "BPC-157 and TB-500, the \"Wolverine stack\": where each peptide actually came from (a Zagreb gastric-peptide lab and a racehorse barn), how a bodybuilding-forum healing thread became a TikTok genre, what WADA, USADA and the FDA have done about it, and why the human evidence is still essentially absent.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The Wolverine Blend: how two peptides became a meme",
   url: `${SITE.url}/learn/wolverine-blend`,
-  description:
-    "The internet history and evidence status of the BPC-157 + TB-500 \"Wolverine\" peptide stack: rodent-heavy research base, near-absent human trials, WADA and USADA prohibition, and the FDA compounding saga.",
+  description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "BPC-157" },
   audience: { "@type": "Patient" },
 };
@@ -368,7 +367,7 @@ export default function WolverineBlendPage() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11859134/" target="_blank" rel="noopener noreferrer">Józwiak et al., BPC 157 literature and patent review (Pharmaceuticals, 2025)</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12446177/" target="_blank" rel="noopener noreferrer">McGuire et al., narrative review of BPC-157 for musculoskeletal healing (2025)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/23084823/" target="_blank" rel="noopener noreferrer">Ho et al., doping control analysis of TB-500 in equine urine and plasma (J Chromatogr A, 2012)</a>;{" "}
-          <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" rel="noopener noreferrer">the WADA Prohibited List (S0 and S2)</a>;{" "}
+          <a href="https://www.usada.org/athletes/substances/prohibited-list/" target="_blank" rel="noopener noreferrer">USADA guide to the WADA Prohibited List</a>;{" "}
           <a href="https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/" target="_blank" rel="noopener noreferrer">USADA, BPC-157: experimental peptide creates risk for athletes</a>{" "}and its{" "}
           <a href="https://www.usada.org/athlete-advisory/key-changes-2022-prohibited-list/" target="_blank" rel="noopener noreferrer">2022 Prohibited List advisory</a>;{" "}
           <a href="https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks" target="_blank" rel="noopener noreferrer">FDA, bulk drug substances that may present significant safety risks (503A Category 2)</a>;{" "}

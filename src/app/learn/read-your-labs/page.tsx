@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import { BindingDiagram } from "@/components/graphics/BindingDiagram";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
@@ -14,15 +15,15 @@ import { LabBands } from "@/components/figures/LabBands";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("read-your-labs");
+
 export const metadata: Metadata = {
   title: "Read your labs",
-  description:
-    "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
+  description: articleDescription,
   alternates: { canonical: "/learn/read-your-labs" },
   openGraph: {
     title: "Read your labs",
-    description:
-      "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
+    description: articleDescription,
     url: `${SITE.url}/learn/read-your-labs`,
     siteName: SITE.name,
     type: "article",
@@ -30,8 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Read your labs",
-    description:
-      "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
+    description: articleDescription,
   },
 };
 
@@ -40,8 +40,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Read your labs",
   url: `${SITE.url}/learn/read-your-labs`,
-  description:
-    "A plain-language decoder for the hormone and metabolic markers in a men's health workup.",
+  description: articleDescription,
   audience: { "@type": "Patient" },
 };
 
@@ -324,9 +323,9 @@ export default function ReadYourLabsPage() {
           Thresholds drawn from:{" "}
           <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
           <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/testosterone-deficiency-guideline" target="_blank" rel="noopener noreferrer">AUA Testosterone Deficiency Guideline</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK532933/" target="_blank" rel="noopener noreferrer">StatPearls: Male Hypogonadism</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK278954/" target="_blank" rel="noopener noreferrer">Endotext: Assessing Insulin Sensitivity (HOMA-IR)</a>; and{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29601923/" target="_blank" rel="noopener noreferrer">AUA Testosterone Deficiency Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30422528/" target="_blank" rel="noopener noreferrer">StatPearls: Male Hypogonadism</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/25905189/" target="_blank" rel="noopener noreferrer">Endotext: Assessing Insulin Sensitivity (HOMA-IR)</a>; and{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8280753/" target="_blank" rel="noopener noreferrer">C-reactive protein in risk stratification</a>. Glucose/HbA1c thresholds per the American Diabetes Association.
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
@@ -334,7 +333,7 @@ export default function ReadYourLabsPage() {
           CDC HoSt&ndash;certified assay for total testosterone, and for
           equilibrium dialysis or a calculated free testosterone over the
           direct immunoassay, is from Bhasin S, et al.{" "}
-          <a href="https://doi.org/10.1210/jc.2018-00229" target="_blank" rel="noopener noreferrer">
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29562364/" target="_blank" rel="noopener noreferrer">
             Endocrine Society Clinical Practice Guideline, J Clin Endocrinol
             Metab. 2018;103(5):1715&ndash;1744
           </a>. Biotin interference with hormone immunoassays:{" "}

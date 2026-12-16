@@ -20,51 +20,51 @@ export type Route = {
 export const ROUTES: Route[] = [
   {
     mark: "signal",
-    title: "First sign, no answers",
+    title: "My erections have changed",
     bestFor:
-      "Something has changed and you can't explain it: weaker erections, less interest, a signal you don't know how to read.",
+      "You’ve noticed a change in firmness or how long an erection lasts.",
     leavesWith:
-      "Why the change is worth a workup, and the full map of that workup before you book anything.",
+      "What to track and why your clinician may ask about heart health.",
     href: "/learn/erectile-function-signal",
     startWith: "Erectile function is a signal",
   },
   {
     mark: "labs",
-    title: "Labs in hand, no context",
+    title: "I have my lab results",
     bestFor:
-      "A PDF full of numbers and reference ranges, and nobody has told you what any of them mean.",
+      "You’re looking at total testosterone, free testosterone or SHBG.",
     leavesWith:
-      "Enough fluency in testosterone, SHBG, insulin, and inflammation markers to hold a real conversation with your clinician.",
+      "Which numbers go together and why the time of your blood draw matters.",
     href: "/learn/read-your-labs",
     startWith: "Read your labs",
   },
   {
     mark: "treatment",
-    title: "Weighing treatment",
+    title: "I’m comparing ED pills",
     bestFor:
-      "Which pill, daily or on-demand, whether testosterone belongs in the picture, and what comes next when pills stop working.",
+      "You want to understand the differences between daily and as-needed options.",
     leavesWith:
-      "The honest comparisons, the safety rules, and the dosing literacy to follow a prescription with your eyes open.",
+      "How long each medicine lasts and which interactions to check.",
     href: "/learn/pde5-lineup",
     startWith: "The PDE5 line-up",
   },
   {
     mark: "cost",
-    title: "Quoted a price",
+    title: "I have a treatment quote",
     bestFor:
-      "A pharmacy quote, a monthly subscription or a clinic bill with fees you can’t explain.",
+      "You have a monthly price but can’t tell what’s included.",
     leavesWith:
-      "The cost stack unpacked, layer by layer, and the legal levers that bring the price down.",
+      "How to check for separate visit, lab and refill charges.",
     href: "/learn/what-it-costs",
     startWith: "What it costs",
   },
   {
     mark: "urgent",
-    title: "Something went wrong",
+    title: "I need help now",
     bestFor:
-      "An erection that has lasted too long, a reaction that worries you, or a question that needs an answer tonight.",
+      "A ring is stuck, an erection has lasted 4 hours or you have severe pain sooner. Go to the nearest emergency department now.",
     leavesWith:
-      "When to go to the ER, what to tell the team and where to find crisis support.",
+      "What to tell the emergency team and where to get crisis support.",
     href: "/support",
     startWith: "Support",
   },

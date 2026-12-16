@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("proviron-underground");
+
 export const metadata: Metadata = {
   title: "The Proviron underground",
-  description:
-    "Mesterolone (Proviron) for libido and erection quality, explained: the real Schering-era pharmacology, why it became forum folklore, what the old European and WHO trials actually showed, what DHT gel trials say about a DHT-axis androgen, the risks, and its Schedule III status in the US.",
+  description: articleDescription,
   alternates: { canonical: "/learn/proviron-underground" },
   openGraph: {
     title: "The Proviron underground",
-    description:
-      "Mesterolone (Proviron) for libido and erection quality, explained: the real Schering-era pharmacology, why it became forum folklore, what the old European and WHO trials actually showed, what DHT gel trials say about a DHT-axis androgen, the risks, and its Schedule III status in the US.",
+    description: articleDescription,
     url: `${SITE.url}/learn/proviron-underground`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The Proviron underground",
-    description:
-      "Mesterolone (Proviron) for libido and erection quality, explained: the real Schering-era pharmacology, why it became forum folklore, what the old European and WHO trials actually showed, what DHT gel trials say about a DHT-axis androgen, the risks, and its Schedule III status in the US.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The Proviron underground",
   url: `${SITE.url}/learn/proviron-underground`,
-  description:
-    "Mesterolone (Proviron) and erectile function: approved-era history, pharmacology, the forum folklore around libido and erection quality, the actual trial evidence, DHT gel trials as the closest real comparator, the risks, and US legal status.",
+  description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "Mesterolone" },
   audience: { "@type": "Patient" },
 };

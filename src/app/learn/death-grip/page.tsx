@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("death-grip");
+
 export const metadata: Metadata = {
   title: "Death grip and delayed orgasm: what the evidence says",
-  description:
-    "Why climax can be easier alone than with a partner, what research says about masturbation habits, and what else a clinician may check.",
+  description: articleDescription,
   alternates: { canonical: "/learn/death-grip" },
   openGraph: {
     title: "Death grip and delayed orgasm: what the evidence says",
-    description:
-      "Why climax can be easier alone than with a partner, what research says about masturbation habits, and what else a clinician may check.",
+    description: articleDescription,
     url: `${SITE.url}/learn/death-grip`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Death grip and delayed orgasm: what the evidence says",
-    description:
-      "Why climax can be easier alone than with a partner, what research says about masturbation habits, and what else a clinician may check.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Death grip and delayed orgasm: what the evidence says",
   url: `${SITE.url}/learn/death-grip`,
-  description:
-    "Delayed orgasm and ejaculation: what research suggests about masturbation habits and which other contributors a clinician may consider.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Delayed ejaculation" },
   audience: { "@type": "Patient" },
 };

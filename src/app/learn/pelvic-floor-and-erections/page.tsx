@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("pelvic-floor-and-erections");
+
 export const metadata: Metadata = {
   title: "The pelvic floor and erections",
-  description:
-    "What the pelvic-floor muscles do for rigidity and ejaculation, what the randomized evidence for pelvic-floor exercises in erectile dysfunction actually shows, why assessment matters before Kegels, and why aggressive DIY routines can backfire.",
+  description: articleDescription,
   alternates: { canonical: "/learn/pelvic-floor-and-erections" },
   openGraph: {
     title: "The pelvic floor and erections",
-    description:
-      "What the pelvic-floor muscles do for rigidity and ejaculation, what the randomized evidence for pelvic-floor exercises in erectile dysfunction actually shows, why assessment matters before Kegels, and why aggressive DIY routines can backfire.",
+    description: articleDescription,
     url: `${SITE.url}/learn/pelvic-floor-and-erections`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The pelvic floor and erections",
-    description:
-      "What the pelvic-floor muscles do for rigidity and ejaculation, what the randomized evidence for pelvic-floor exercises in erectile dysfunction actually shows, why assessment matters before Kegels, and why aggressive DIY routines can backfire.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The pelvic floor and erections",
   url: `${SITE.url}/learn/pelvic-floor-and-erections`,
-  description:
-    "A patient's guide to the role of the pelvic-floor muscles in erection and ejaculation, the limited randomized evidence for pelvic-floor muscle exercises in erectile dysfunction, and why supervised assessment beats self-directed routines.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Pelvic floor muscle function" },
   audience: { "@type": "Patient" },
 };
@@ -165,7 +164,7 @@ export default function PelvicFloorPage() {
           Drawn from:{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/15527607/" target="_blank" rel="noopener noreferrer">Dorey G, et al. Randomised controlled trial of pelvic floor muscle exercises and manometric biofeedback for erectile dysfunction, Br J Gen Pract 2004;54(508):819&ndash;825</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/16104916/" target="_blank" rel="noopener noreferrer">Dorey G, et al. Pelvic floor exercises for erectile dysfunction, BJU Int 2005</a>; and{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK513278/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive role of the pelvic muscles).
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive role of the pelvic muscles).
         </p>
         <p className="sos-note">
           Whether exercises fit your situation, and how to do them

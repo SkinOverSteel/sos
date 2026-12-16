@@ -1,3 +1,4 @@
+import { articles } from "../src/lib/articles";
 import { test, expect } from "@playwright/test";
 
 /**
@@ -21,6 +22,21 @@ test("every article's sources appear in its citation schema", async ({ page, req
 
   for (const slug of slugs) {
     await page.goto(`/learn/${slug}`);
+
+    const summary = articles.find((item) => item.slug === slug)?.summary;
+    expect(summary, slug).toBeTruthy();
+    const descriptions = await page.evaluate(() => {
+      const schema = [...document.querySelectorAll('script[type="application/ld+json"]')]
+        .map((node) => JSON.parse(node.textContent || "{}"))
+        .find((item) => item["@type"] === "MedicalWebPage");
+      return [
+        document.querySelector('meta[name="description"]')?.getAttribute("content"),
+        document.querySelector('meta[property="og:description"]')?.getAttribute("content"),
+        document.querySelector('meta[name="twitter:description"]')?.getAttribute("content"),
+        schema?.description,
+      ];
+    });
+    expect.soft(descriptions, slug).toEqual(Array(4).fill(summary));
 
     // Visible citations: external links in the first link-bearing paragraph of
     // the "Sources" card (mirrors how src/lib/sources.ts was built).

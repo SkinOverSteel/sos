@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("bremelanotide-pde5");
+
 export const metadata: Metadata = {
   title: "Bremelanotide + PDE5: two different levers",
-  description:
-    "The pharmacology of combining bremelanotide (PT-141) with PDE5 inhibitors: complementary central-desire and peripheral-erection mechanisms, early evidence in PDE5 non-responders, and the blood-pressure and off-label safety realities.",
+  description: articleDescription,
   alternates: { canonical: "/learn/bremelanotide-pde5" },
   openGraph: {
     title: "Bremelanotide + PDE5: two different levers",
-    description:
-      "The pharmacology of combining bremelanotide (PT-141) with PDE5 inhibitors: complementary central-desire and peripheral-erection mechanisms, early evidence in PDE5 non-responders, and the blood-pressure and off-label safety realities.",
+    description: articleDescription,
     url: `${SITE.url}/learn/bremelanotide-pde5`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Bremelanotide + PDE5: two different levers",
-    description:
-      "The pharmacology of combining bremelanotide (PT-141) with PDE5 inhibitors: complementary central-desire and peripheral-erection mechanisms, early evidence in PDE5 non-responders, and the blood-pressure and off-label safety realities.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Bremelanotide + PDE5: two different levers",
   url: `${SITE.url}/learn/bremelanotide-pde5`,
-  description:
-    "Combining bremelanotide (PT-141) with PDE5 inhibitors: mechanisms, emerging evidence, and cardiovascular/off-label safety.",
+  description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "Bremelanotide" },
   audience: { "@type": "Patient" },
 };

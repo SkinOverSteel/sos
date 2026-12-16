@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("peyronies-disease");
+
 export const metadata: Metadata = {
   title: "Peyronie's disease: when it curves",
-  description:
-    "Peyronie's disease (curvature from a fibrous plaque) is more common than men think, and not cancer. The two phases, why treatment timing is everything, and the injection, traction, and surgical options once it stabilizes.",
+  description: articleDescription,
   alternates: { canonical: "/learn/peyronies-disease" },
   openGraph: {
     title: "Peyronie's disease: when it curves",
-    description:
-      "Peyronie's disease (curvature from a fibrous plaque) is more common than men think, and not cancer. The two phases, why treatment timing is everything, and the injection, traction, and surgical options once it stabilizes.",
+    description: articleDescription,
     url: `${SITE.url}/learn/peyronies-disease`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Peyronie's disease: when it curves",
-    description:
-      "Peyronie's disease (curvature from a fibrous plaque) is more common than men think, and not cancer. The two phases, why treatment timing is everything, and the injection, traction, and surgical options once it stabilizes.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Peyronie's disease: when it curves",
   url: `${SITE.url}/learn/peyronies-disease`,
-  description:
-    "The acute and chronic phases of Peyronie's disease, its link to erectile dysfunction and Dupuytren's contracture, and phase-dependent treatment: intralesional injections, traction therapy, and surgery.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Peyronie's disease" },
   audience: { "@type": "Patient" },
 };
@@ -197,9 +196,9 @@ export default function PeyroniesDiseasePage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/peyronies-disease-guideline" target="_blank" rel="noopener noreferrer">AUA Peyronie&apos;s Disease Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/26066402/" target="_blank" rel="noopener noreferrer">AUA Peyronie&apos;s Disease Guideline</a>;{" "}
           <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/penile-curvature-peyronies-disease" target="_blank" rel="noopener noreferrer">NIDDK: Penile Curvature (Peyronie&apos;s Disease)</a>; and{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK560628/" target="_blank" rel="noopener noreferrer">StatPearls: Peyronie Disease</a>.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32809463/" target="_blank" rel="noopener noreferrer">StatPearls: Peyronie Disease</a>.
         </p>
         <p className="sos-note">
           Diagnosis, staging, and treatment belong to a licensed

@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("semen-retention");
+
 export const metadata: Metadata = {
   title: "Semen retention: where the 7-day testosterone claim came from",
-  description:
-    "The study behind the famous 7-day testosterone spike was retracted in 2021, the spike was never replicated, and even at face value it describes a blip, not a superpower. What the semen-retention evidence actually says, including the prostate-cancer finding that points the other way.",
+  description: articleDescription,
   alternates: { canonical: "/learn/semen-retention" },
   openGraph: {
     title: "Semen retention: where the 7-day testosterone claim came from",
-    description:
-      "The study behind the famous 7-day testosterone spike was retracted in 2021, the spike was never replicated, and even at face value it describes a blip, not a superpower. What the semen-retention evidence actually says, including the prostate-cancer finding that points the other way.",
+    description: articleDescription,
     url: `${SITE.url}/learn/semen-retention`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Semen retention: where the 7-day testosterone claim came from",
-    description:
-      "The study behind the famous 7-day testosterone spike was retracted in 2021, the spike was never replicated, and even at face value it describes a blip, not a superpower. What the semen-retention evidence actually says, including the prostate-cancer finding that points the other way.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Semen retention: where the 7-day testosterone claim came from",
   url: `${SITE.url}/learn/semen-retention`,
-  description:
-    "An evidence check of semen retention claims: the retracted 2003 testosterone-spike study, the unreplicated findings, what ejaculation does and does not do to hormones, and the ejaculation-frequency prostate cancer data.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Ejaculation" },
   audience: { "@type": "Patient" },
 };

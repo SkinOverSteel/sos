@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,13 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("trt-fertility");
+
 export const metadata: Metadata = {
   title: "TRT and fertility: what to discuss before starting",
-  description: "Testosterone therapy can suppress sperm production. If you want to conceive soon, talk with a fertility specialist before starting. Recovery varies.",
+  description: articleDescription,
   alternates: { canonical: "/learn/trt-fertility" },
   openGraph: {
     title: "TRT and fertility: what to discuss before starting",
-    description: "Testosterone therapy can suppress sperm production. If you want to conceive soon, talk with a fertility specialist before starting. Recovery varies.",
+    description: articleDescription,
     url: `${SITE.url}/learn/trt-fertility`,
     siteName: SITE.name,
     type: "article",
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "TRT and fertility: what to discuss before starting",
-    description: "Testosterone therapy can suppress sperm production. If you want to conceive soon, talk with a fertility specialist before starting. Recovery varies.",
+    description: articleDescription,
   },
 };
 
@@ -33,7 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "TRT and fertility: what to discuss before starting",
   url: `${SITE.url}/learn/trt-fertility`,
-  description: "Testosterone therapy can suppress sperm production. If you want to conceive soon, talk with a fertility specialist before starting. Recovery varies.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Male infertility" },
   audience: { "@type": "Patient" },
 };

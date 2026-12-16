@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import { MaterialSection } from "@/components/graphics/MaterialSection";
@@ -13,13 +14,15 @@ import { VesselCaliber } from "@/components/figures/VesselCaliber";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("erectile-function-signal");
+
 export const metadata: Metadata = {
   title: "Erectile function is a signal",
-  description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
+  description: articleDescription,
   alternates: { canonical: "/learn/erectile-function-signal" },
   openGraph: {
     title: "Erectile function is a signal",
-    description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
+    description: articleDescription,
     url: `${SITE.url}/learn/erectile-function-signal`,
     siteName: SITE.name,
     type: "article",
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Erectile function is a signal",
-    description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
+    description: articleDescription,
   },
 };
 
@@ -36,7 +39,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Erectile function is a signal",
   url: `${SITE.url}/learn/erectile-function-signal`,
-  description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };
@@ -176,7 +179,7 @@ export default function SignalPage() {
             <li><a href="https://pubmed.ncbi.nlm.nih.gov/24011423/" target="_blank" rel="noopener noreferrer">systematic review of ED &amp; cardiovascular disease</a>;</li>
             <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9405076/" target="_blank" rel="noopener noreferrer">review of endothelial dysfunction, ED &amp; CVD</a>;</li>
             <li><a href="https://pubmed.ncbi.nlm.nih.gov/16387561/" target="_blank" rel="noopener noreferrer">Montorsi et al., the artery size hypothesis (Am J Cardiol 2005)</a>{" "}with the calibers as summarized in{" "}<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4442980/" target="_blank" rel="noopener noreferrer">ED and cardiovascular disease (PMC)</a>{" "}and{" "}<a href="https://cuaj.ca/index.php/journal/article/view/2311" target="_blank" rel="noopener noreferrer">Brock, CUAJ 2014</a>; and</li>
-            <li><a href="https://diabetesjournals.org/care/article/34/7/1669/38648/Low-Testosterone-Associated-With-Obesity-and-the" target="_blank" rel="noopener noreferrer">Diabetes Care (low testosterone, metabolic syndrome &amp; T2D)</a>.</li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/21709300/" target="_blank" rel="noopener noreferrer">Diabetes Care (low testosterone, metabolic syndrome &amp; T2D)</a>.</li>
           </ul>
         </div>
         <p className="sos-note">

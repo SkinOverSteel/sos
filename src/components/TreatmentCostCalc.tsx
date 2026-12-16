@@ -74,7 +74,15 @@ const price = (n: number) => n.toLocaleString("en-US", {
   style: "currency", currency: "USD", maximumFractionDigits: 4,
 });
 
-type Line = { k: string; annual: number; note?: string };
+const quoteQuestions = {
+  Labs: "Does each draw include all ordered tests and collection fees?",
+  Consult: "How many follow-ups are included in the visit fee or subscription?",
+  Medication: "What would the same strength and tablet count cost with delivery?",
+  Testosterone: "Does the price cover the full year of refills and monitoring?",
+  Ancillaries: "Which supplies and additional medicines are billed separately?",
+};
+
+type Line = { k: keyof typeof quoteQuestions; annual: number; note?: string };
 
 function NumField({
   id,
@@ -302,6 +310,7 @@ export function TreatmentCostCalc() {
     requestAnimationFrame(() => resultRef.current?.focus());
   }
 
+  const largest = calc.lines.reduce((a, b) => a.annual >= b.annual ? a : b);
   const medLine = calc.lines.find((l) => l.k === "Testosterone");
   const savings =
     track === "trt" && calc.retailComparison !== null && medLine ? calc.retailComparison - medLine.annual : 0;
@@ -553,6 +562,15 @@ export function TreatmentCostCalc() {
             {track === "trt" && trtChannel === "clinic" && (calc.lines[0].annual > 0 || calc.lines[1].annual > 0) && (
               <p className="cost-caution">Check your membership. This total includes separate lab and visit charges. Set any fees covered by the bundle to zero above.</p>
             )}
+            <p className="sos-note" data-testid="quote-question">
+              {calc.total > 0 ? (
+                <>
+                  <strong>{largest.k} · {Math.round(100 * largest.annual / calc.total)}% of the annual estimate.</strong>{" "}
+                  Ask about this charge first. {quoteQuestions[largest.k]}
+                </>
+              ) : "The entered costs add up to zero. Check that each charge is covered or waived."}{" "}
+              Default prices are examples. Replace them with your own quotes.
+            </p>
             <CostComparison lines={calc.lines} pinned={pinned} onPin={setPinned} />
 
             <table className="sos-ledger" style={{ margin: "14px 0 18px" }}>

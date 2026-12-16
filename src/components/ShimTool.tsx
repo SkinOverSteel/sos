@@ -334,16 +334,11 @@ export function ShimTool() {
             {band.lead}
           </Prose>
 
-          {band.tone !== "established" && (
-            <Prose size="base" style={{ marginBottom: "18px" }}>
-              Erectile tissue runs on blood flow, so a lower score can be an early
-              signal worth listening to:{" "}
-              <Link href="/learn/erectile-function-signal">
-                erectile function is a signal
-              </Link>
-              , sometimes the first visible sign of a vascular or metabolic problem.
-            </Prose>
-          )}
+          <Prose size="base" style={{ marginBottom: "18px" }}>
+            Which answer best describes what’s bothering you? Note when it
+            changed and whether it happens every time. Even if your score
+            seems reassuring, bring up any change that concerns you.
+          </Prose>
 
           <div
             style={{
@@ -357,8 +352,8 @@ export function ShimTool() {
             <Link href="/learn/ed-workup" className="sos-btn sos-btn--primary">
               See the full ED workup →
             </Link>
-            <Link href="/learn/read-your-labs" className="sos-home__more">
-              Read your labs
+            <Link href="/tools/appointment-sheet" className="sos-home__more">
+              Prepare for a visit
             </Link>
             <Link href="/directory" className="sos-home__more">
               Find a provider

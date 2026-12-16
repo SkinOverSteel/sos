@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("pde5-lineup");
+
 export const metadata: Metadata = {
   title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
-  description:
-    "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
+  description: articleDescription,
   alternates: { canonical: "/learn/pde5-lineup" },
   openGraph: {
     title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
-    description:
-      "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
+    description: articleDescription,
     url: `${SITE.url}/learn/pde5-lineup`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
-    description:
-      "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
   url: `${SITE.url}/learn/pde5-lineup`,
-  description:
-    "A comparison of the four PDE5 inhibitors used for erectile dysfunction (sildenafil, tadalafil, vardenafil, and avanafil) across onset, duration, food effect, dosing pattern, and shared safety.",
+  description: articleDescription,
   about: { "@type": "DrugClass", name: "PDE5 inhibitors" },
   audience: { "@type": "Patient" },
 };
@@ -248,8 +247,8 @@ export default function Pde5LineupPage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
           <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK549843/" target="_blank" rel="noopener noreferrer">StatPearls: PDE5 Inhibitors</a>; and a{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31751033/" target="_blank" rel="noopener noreferrer">StatPearls: PDE5 Inhibitors</a>; and a{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4542406/" target="_blank" rel="noopener noreferrer">comparative review of the available PDE5 inhibitors</a>. The figure&apos;s time-to-peak and half-life values follow the FDA labels for{" "}
           <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/20895s039s042lbl.pdf" target="_blank" rel="noopener noreferrer">Viagra</a>{" "}and{" "}
           <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/021400s011lbl.pdf" target="_blank" rel="noopener noreferrer">Levitra</a>{" "}and the{" "}

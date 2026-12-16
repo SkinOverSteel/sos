@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("hard-flaccid");
+
 export const metadata: Metadata = {
   title: "Hard flaccid syndrome: what's known, what isn't",
-  description:
-    "Hard flaccid syndrome is poorly defined and barely studied. The symptom pattern men report, the leading pelvic-floor and vascular theories, the thin published evidence, when it's a reason to be seen, and why there is no validated self-treatment protocol.",
+  description: articleDescription,
   alternates: { canonical: "/learn/hard-flaccid" },
   openGraph: {
     title: "Hard flaccid syndrome: what's known, what isn't",
-    description:
-      "Hard flaccid syndrome is poorly defined and barely studied. The symptom pattern men report, the leading pelvic-floor and vascular theories, the thin published evidence, when it's a reason to be seen, and why there is no validated self-treatment protocol.",
+    description: articleDescription,
     url: `${SITE.url}/learn/hard-flaccid`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Hard flaccid syndrome: what's known, what isn't",
-    description:
-      "Hard flaccid syndrome is poorly defined and barely studied. The symptom pattern men report, the leading pelvic-floor and vascular theories, the thin published evidence, when it's a reason to be seen, and why there is no validated self-treatment protocol.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Hard flaccid syndrome: what's known, what isn't",
   url: `${SITE.url}/learn/hard-flaccid`,
-  description:
-    "A patient's guide to hard flaccid syndrome: the reported symptoms, the leading pelvic-floor and vascular theories, the limited case-series evidence, when to seek evaluation, and why no validated self-treatment protocol exists.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Hard flaccid syndrome" },
   audience: { "@type": "Patient" },
 };

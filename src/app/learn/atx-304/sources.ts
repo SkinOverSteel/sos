@@ -19,7 +19,7 @@ export const sources = [
   },
   {
     "id": 5,
-    "url": "https://diabetesjournals.org/diabetes/article/75/Supplement_1/1782-P/169109/1782-P-Phase-1b-Study-of-AMPK-Mitochondrial",
+    "url": "https://doi.org/10.2337/db26-1782-P",
     "title": "Thieroff-Ekerdt et al. Phase 1b Study of AMPK/Mitochondrial Activator ATX-304 in Prediabetic Obese Participants",
     "note": "Diabetes, ADA 2026 abstract 1782-P. Conference abstract with disclosed industry relationships, not a full-length trial publication."
   },

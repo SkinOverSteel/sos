@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -13,8 +14,8 @@ import { sources } from "./sources";
 import { Prose } from "@/components/Prose";
 
 const slug = "atx-304";
-const title = "ATX-304: the exercise pill is real. The six-pack is still hypothetical.";
-const description = "ATX-304 (ATX304, formerly O304): human trial results, the 8% vs. 33% metabolism claims, fat loss, side effects, and why it is not an ED drug or a proven gym shortcut.";
+const title = "ATX-304 and metabolism: what the human trials measured";
+const description = articleSummary("atx-304");
 
 export const metadata: Metadata = {
   title: "ATX-304 (ATX304): human trials, fat loss, and safety",

@@ -82,3 +82,14 @@ test("the journey rail links to each homepage section on mobile", async ({ page 
     await expect(page.locator(`h2#${target}`)).toBeInViewport();
   }
 });
+
+test("the primary mobile action jumps to the five starting points", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Find my starting point" }).click();
+  await expect(page.locator("#home-routes")).toBeInViewport();
+  const routes = page.locator('section[aria-labelledby="home-routes"] .sos-home__routes');
+  await expect(routes.locator('a[href^="/learn/"], a[href="/support"]')).toHaveCount(5);
+  await expect(routes.locator('a[href="/support"]')).toContainText("emergency department now");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

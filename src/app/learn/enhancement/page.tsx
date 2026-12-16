@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -13,15 +14,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("enhancement");
+
 export const metadata: Metadata = {
   title: "Enhancement, honestly",
-  description:
-    "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
+  description: articleDescription,
   alternates: { canonical: "/learn/enhancement" },
   openGraph: {
     title: "Enhancement, honestly",
-    description:
-      "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
+    description: articleDescription,
     url: `${SITE.url}/learn/enhancement`,
     siteName: SITE.name,
     type: "article",
@@ -29,8 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Enhancement, honestly",
-    description:
-      "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
+    description: articleDescription,
   },
 };
 
@@ -39,8 +39,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Enhancement, honestly",
   url: `${SITE.url}/learn/enhancement`,
-  description:
-    "An evidence-graded map of penile enhancement methods (vacuum devices, traction, fillers, surgery, manual techniques, and gray-market injections) covering efficacy, what is temporary, and injury risk.",
+  description: articleDescription,
   about: { "@type": "MedicalProcedure", name: "Penile augmentation" },
   audience: { "@type": "Patient" },
 };
@@ -240,12 +239,12 @@ export default function EnhancementPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://bjui-journals.onlinelibrary.wiley.com/doi/10.1111/bju.15145" target="_blank" rel="noopener noreferrer">systematic review of penile enhancement interventions (BJU Int)</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32575166/" target="_blank" rel="noopener noreferrer">systematic review of penile enhancement interventions (BJU Int)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/41344863/" target="_blank" rel="noopener noreferrer">ICSM 2024 penile augmentation recommendations</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4708600/" target="_blank" rel="noopener noreferrer">the science of vacuum devices in penile rehabilitation</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2945848/" target="_blank" rel="noopener noreferrer">mineral-oil sclerosing lipogranuloma of the penis</a>;{" "}
           <a href="https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/" target="_blank" rel="noopener noreferrer">USADA on BPC-157</a>;{" "}
-          <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" rel="noopener noreferrer">the WADA Prohibited List</a>; and{" "}
+          <a href="https://www.usada.org/athletes/substances/prohibited-list/" target="_blank" rel="noopener noreferrer">USADA guide to the WADA Prohibited List</a>; and{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3104052/" target="_blank" rel="noopener noreferrer">a review of growth-hormone abuse</a>.
         </p>
         <p className="sos-note">

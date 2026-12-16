@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -11,13 +12,15 @@ import { Faq } from "@/components/Faq";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("pde5-long-term");
+
 export const metadata: Metadata = {
   title: "PDE5 inhibitors, long term",
-  description: "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
+  description: articleDescription,
   alternates: { canonical: "/learn/pde5-long-term" },
   openGraph: {
     title: "PDE5 inhibitors, long term",
-    description: "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
+    description: articleDescription,
     url: `${SITE.url}/learn/pde5-long-term`,
     siteName: SITE.name,
     type: "article",
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "PDE5 inhibitors, long term",
-    description: "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
+    description: articleDescription,
   },
 };
 
@@ -34,7 +37,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "PDE5 inhibitors, long term",
   url: `${SITE.url}/learn/pde5-long-term`,
-  description: "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
+  description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "PDE5 inhibitor" },
   audience: { "@type": "Patient" },
 };
@@ -225,7 +228,7 @@ export default function Pde5Page() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10878497/" target="_blank" rel="noopener noreferrer">tadalafil &amp; cardiovascular events/mortality</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11323371/" target="_blank" rel="noopener noreferrer">meta-analysis of PDE5i cardiovascular outcomes</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/21848583/" target="_blank" rel="noopener noreferrer">telmisartan &amp; insulin sensitivity (systematic review)</a>; and{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK558978/" target="_blank" rel="noopener noreferrer">StatPearls: sildenafil pharmacology &amp; interactions</a>.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32644404/" target="_blank" rel="noopener noreferrer">StatPearls: sildenafil pharmacology &amp; interactions</a>.
         </p>
         <p className="sos-note">
           Every drug and combination here is prescription-only and must be chosen,

@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("lying-to-your-urologist");
+
 export const metadata: Metadata = {
   title: "A brief history of men lying to their urologist",
-  description:
-    "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \"psychogenic\" label. Plus what to actually say.",
+  description: articleDescription,
   alternates: { canonical: "/learn/lying-to-your-urologist" },
   openGraph: {
     title: "A brief history of men lying to their urologist",
-    description:
-      "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \"psychogenic\" label. Plus what to actually say.",
+    description: articleDescription,
     url: `${SITE.url}/learn/lying-to-your-urologist`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "A brief history of men lying to their urologist",
-    description:
-      "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \"psychogenic\" label. Plus what to actually say.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "A brief history of men lying to their urologist",
   url: `${SITE.url}/learn/lying-to-your-urologist`,
-  description:
-    "Patient nondisclosure in the erectile dysfunction workup: what men under-report, the evidence on why, and the concrete diagnostic cost of each omission, with a practical guide to giving a complete history.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };
@@ -457,7 +456,7 @@ export default function LyingToYourUrologistPage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/15317640/" target="_blank" rel="noopener noreferrer">Pope et al., anabolic steroid users&apos; attitudes towards physicians (Addiction, 2004)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/33307930/" target="_blank" rel="noopener noreferrer">Bonnecaze et al., characteristics and attitudes of 2,385 men using anabolic androgenic steroids (2020)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/24636400/" target="_blank" rel="noopener noreferrer">Rahnema et al., anabolic steroid-induced hypogonadism: diagnosis and treatment (Fertility and Sterility, 2014)</a>;{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline (2018)</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline (2018)</a>;{" "}
           <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020895s048lbl.pdf" target="_blank" rel="noopener noreferrer">FDA prescribing information for sildenafil (Viagra), nitrate contraindication and patient information naming poppers</a>;{" "}
           <a href="https://www.fda.gov/drugs/medication-health-fraud-notifications/sexual-enhancement-and-energy-product-notifications" target="_blank" rel="noopener noreferrer">FDA public notifications on sexual enhancement products with hidden drug ingredients</a>; and{" "}
           <a href="https://www.medlineplus.gov/druginfo/meds/a699015.html" target="_blank" rel="noopener noreferrer">MedlinePlus sildenafil information</a>.

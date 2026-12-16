@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("honey-packets");
+
 export const metadata: Metadata = {
   title: "That $5 'horny honey' packet is unregulated Viagra",
-  description:
-    "The viral honey-packet trend, sold at gas stations and on TikTok, is honey plus hidden prescription drugs. FDA lab testing found sildenafil and tadalafil in dozens of named products, at unknown doses. What's actually in the packet, the documented injuries, and how to read the risk.",
+  description: articleDescription,
   alternates: { canonical: "/learn/honey-packets" },
   openGraph: {
     title: "That $5 'horny honey' packet is unregulated Viagra",
-    description:
-      "The viral honey-packet trend, sold at gas stations and on TikTok, is honey plus hidden prescription drugs. FDA lab testing found sildenafil and tadalafil in dozens of named products, at unknown doses. What's actually in the packet, the documented injuries, and how to read the risk.",
+    description: articleDescription,
     url: `${SITE.url}/learn/honey-packets`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "That $5 'horny honey' packet is unregulated Viagra",
-    description:
-      "The viral honey-packet trend, sold at gas stations and on TikTok, is honey plus hidden prescription drugs. FDA lab testing found sildenafil and tadalafil in dozens of named products, at unknown doses. What's actually in the packet, the documented injuries, and how to read the risk.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "That $5 'horny honey' packet is unregulated Viagra",
   url: `${SITE.url}/learn/honey-packets`,
-  description:
-    "Honey packet sexual-enhancement products and the FDA's tainted-product findings: hidden sildenafil and tadalafil at unknown doses, documented priapism and hypotension events, nitrate interactions, and harm-reduction guidance.",
+  description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "Sexual enhancement products" },
   audience: { "@type": "Patient" },
 };
@@ -229,7 +228,7 @@ export default function HoneyPacketsPage() {
           <a href="https://www.fda.gov/consumers/health-fraud-scams/tainted-honey-based-products-hidden-active-drug-ingredients" target="_blank" rel="noopener noreferrer">FDA: tainted honey-based products with hidden active drug ingredients</a>{" "}
           (named product findings, lab-confirmed); the{" "}
           <a href="https://www.jems.com/patient-care/the-hidden-dangers-of-honey-packets/" target="_blank" rel="noopener noreferrer">JEMS prehospital guide to honey-packet complications</a>;{" "}
-          <a href="https://academic.oup.com/jsm/article/22/Supplement_4/qdaf320.193/8375191" target="_blank" rel="noopener noreferrer">Hasley et al., priapism after viral honey packets (J Sex Med, 2025)</a>;{" "}
+          <a href="https://doi.org/10.1093/jsxmed/qdaf320.193" target="_blank" rel="noopener noreferrer">Hasley et al., priapism after viral honey packets (J Sex Med, 2025)</a>;{" "}
           <a href="https://recalls-rappels.canada.ca/en/alert-recall/unauthorized-sexual-enhancement-products-may-pose-serious-health-risks" target="_blank" rel="noopener noreferrer">Health Canada: unauthorized sexual-enhancement product seizures</a>; and the{" "}
           <a href="https://www.fda.gov/drugs/medication-health-fraud-notifications/sexual-enhancement-and-energy-product-notifications" target="_blank" rel="noopener noreferrer">FDA sexual-enhancement notification database</a>.
         </p>

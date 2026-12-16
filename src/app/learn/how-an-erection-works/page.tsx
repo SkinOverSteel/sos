@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("how-an-erection-works");
+
 export const metadata: Metadata = {
   title: "How an erection actually works",
-  description:
-    "The plumbing and the wiring in plain terms: the nerve signal, nitric oxide relaxing smooth muscle, arterial inflow, and the veno-occlusive trapping that holds an erection. Why it's a vascular event first, and how each step maps to where things go wrong.",
+  description: articleDescription,
   alternates: { canonical: "/learn/how-an-erection-works" },
   openGraph: {
     title: "How an erection actually works",
-    description:
-      "The plumbing and the wiring in plain terms: the nerve signal, nitric oxide relaxing smooth muscle, arterial inflow, and the veno-occlusive trapping that holds an erection. Why it's a vascular event first, and how each step maps to where things go wrong.",
+    description: articleDescription,
     url: `${SITE.url}/learn/how-an-erection-works`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "How an erection actually works",
-    description:
-      "The plumbing and the wiring in plain terms: the nerve signal, nitric oxide relaxing smooth muscle, arterial inflow, and the veno-occlusive trapping that holds an erection. Why it's a vascular event first, and how each step maps to where things go wrong.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "How an erection actually works",
   url: `${SITE.url}/learn/how-an-erection-works`,
-  description:
-    "A patient's primer on the physiology of erection: the neural trigger, nitric-oxide-driven smooth-muscle relaxation, arterial inflow into the corpora cavernosa, and the veno-occlusive mechanism that traps blood, plus where testosterone and the brain fit.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile function" },
   audience: { "@type": "Patient" },
 };
@@ -215,8 +214,8 @@ export default function HowAnErectionWorksPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK513278/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the neural, nitric-oxide, and veno-occlusive mechanism); and the{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}(how the physiology maps to evaluation and treatment).
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the neural, nitric-oxide, and veno-occlusive mechanism); and the{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}(how the physiology maps to evaluation and treatment).
         </p>
         <p className="sos-note">
           If your own sequence is failing

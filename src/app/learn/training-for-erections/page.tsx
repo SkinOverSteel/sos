@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("training-for-erections");
+
 export const metadata: Metadata = {
   title: "Erections are trainable",
-  description:
-    "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
+  description: articleDescription,
   alternates: { canonical: "/learn/training-for-erections" },
   openGraph: {
     title: "Erections are trainable",
-    description:
-    "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
+    description: articleDescription,
     url: `${SITE.url}/learn/training-for-erections`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Erections are trainable",
-    description:
-    "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Erections are trainable",
   url: `${SITE.url}/learn/training-for-erections`,
-  description:
-    "Aerobic exercise can improve erectile function. Researchers are still studying which intensity helps most. Learn when to discuss heart safety before training.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };

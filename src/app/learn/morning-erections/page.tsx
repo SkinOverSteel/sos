@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("morning-erections");
+
 export const metadata: Metadata = {
   title: "Morning erections: the signal you wake up with",
-  description:
-    "What nighttime and morning erections are, why they happen during REM sleep largely independent of desire, what it means when they stop, what it doesn't prove on its own, and how this everyday signal differs from the formal overnight test.",
+  description: articleDescription,
   alternates: { canonical: "/learn/morning-erections" },
   openGraph: {
     title: "Morning erections: the signal you wake up with",
-    description:
-      "What nighttime and morning erections are, why they happen during REM sleep largely independent of desire, what it means when they stop, what it doesn't prove on its own, and how this everyday signal differs from the formal overnight test.",
+    description: articleDescription,
     url: `${SITE.url}/learn/morning-erections`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Morning erections: the signal you wake up with",
-    description:
-      "What nighttime and morning erections are, why they happen during REM sleep largely independent of desire, what it means when they stop, what it doesn't prove on its own, and how this everyday signal differs from the formal overnight test.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Morning erections: the signal you wake up with",
   url: `${SITE.url}/learn/morning-erections`,
-  description:
-    "A patient's guide to nocturnal and morning erections: their REM-sleep origin, why they are largely independent of desire, what losing them can and cannot indicate, and how they relate to formal nocturnal penile tumescence testing.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Nocturnal penile tumescence" },
   audience: { "@type": "Patient" },
 };
@@ -153,8 +152,8 @@ export default function MorningErectionsPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK513278/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(nocturnal erections and their REM-sleep basis); and the{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>. For the formal overnight test, see{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(nocturnal erections and their REM-sleep basis); and the{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>. For the formal overnight test, see{" "}
           <Link href="/learn/nocturnal-tumescence-testing">nocturnal tumescence testing</Link>.
         </p>
         <p className="sos-note">

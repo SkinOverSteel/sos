@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("penile-doppler-ultrasound");
+
 export const metadata: Metadata = {
   title: "The penile Doppler ultrasound, explained",
-  description:
-    "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
+  description: articleDescription,
   alternates: { canonical: "/learn/penile-doppler-ultrasound" },
   openGraph: {
     title: "The penile Doppler ultrasound, explained",
-    description:
-      "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
+    description: articleDescription,
     url: `${SITE.url}/learn/penile-doppler-ultrasound`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The penile Doppler ultrasound, explained",
-    description:
-      "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The penile Doppler ultrasound, explained",
   url: `${SITE.url}/learn/penile-doppler-ultrasound`,
-  description:
-    "A patient's guide to the dynamic penile duplex Doppler ultrasound: what it measures, why the injection dose matters, when cavernosography is used, and how to read the PSV, EDV, and RI values.",
+  description: articleDescription,
   about: { "@type": "MedicalTest", name: "Penile duplex Doppler ultrasound" },
   audience: { "@type": "Patient" },
 };
@@ -336,10 +335,9 @@ export default function PenileDopplerPage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
           <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK537320/" target="_blank" rel="noopener noreferrer">StatPearls: Penile Doppler Ultrasound / Duplex Ultrasonography</a>; and{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
           <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>. The figure&apos;s cutoffs (PSV, EDV, RI) follow{" "}
-          <a href="https://www.ajronline.org/doi/10.2214/AJR.19.22141" target="_blank" rel="noopener noreferrer">AJR 2020: Penile Doppler Ultrasound for ED, technique and interpretation</a>{" "}and{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31990215/" target="_blank" rel="noopener noreferrer">AJR 2020: Penile Doppler Ultrasound for ED, technique and interpretation</a>{" "}and{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/33960127/" target="_blank" rel="noopener noreferrer">Andrology 2021: the penile duplex ultrasound, how and when</a>.
         </p>
         <p className="sos-note">

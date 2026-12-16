@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -9,13 +10,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("nocturnal-tumescence-testing");
+
 export const metadata: Metadata = {
   title: "Overnight erection testing (NPT), explained",
-  description: "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
+  description: articleDescription,
   alternates: { canonical: "/learn/nocturnal-tumescence-testing" },
   openGraph: {
     title: "Overnight erection testing (NPT), explained",
-    description: "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
+    description: articleDescription,
     url: `${SITE.url}/learn/nocturnal-tumescence-testing`,
     siteName: SITE.name,
     type: "article",
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Overnight erection testing (NPT), explained",
-    description: "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
+    description: articleDescription,
   },
 };
 
@@ -32,7 +35,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Overnight erection testing (NPT), explained",
   url: `${SITE.url}/learn/nocturnal-tumescence-testing`,
-  description: "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
+  description: articleDescription,
   about: { "@type": "MedicalTest", name: "Nocturnal penile tumescence testing" },
   audience: { "@type": "Patient" },
 };
@@ -197,8 +200,8 @@ export default function NptTestingPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK562253/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>; and{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32965924/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>; and{" "}
           <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>.
         </p>
         <p className="sos-note">

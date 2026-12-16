@@ -25,7 +25,7 @@ import { Prose } from "@/components/Prose";
  */
 const SPINE: { key: StepKey; target: string; note: string }[] = [
   { key: "understand", target: "home-routes", note: "Read the page that fits where you're stuck." },
-  { key: "measure", target: "home-tools", note: "Turn the worry into a number you can take in." },
+  { key: "measure", target: "home-tools", note: "Check a score, a lab result or a quote." },
   { key: "care", target: "home-care", note: "Someone licensed near you, ranked on trust." },
   { key: "track", target: "home-log", note: "One protocol, baseline to outcome, on a page." },
 ];
@@ -55,15 +55,19 @@ export default function Home() {
                 <em>doesn&apos;t have time for.</em>
               </h1>
               <Prose style={{ maxWidth: "50ch", margin: "26px 0 0" }}>
-                Erectile function, testosterone, and the treatments for both,
-                explained plainly, with evidence labels and named sources.
+                If your erections have changed, your testosterone result is
+                confusing or treatment seems expensive, start with the
+                question you want answered.
               </Prose>
               <div className="sos-home__cta">
-                <Link href="/learn" className="sos-btn sos-btn--primary">
-                  Start where you are <span aria-hidden="true">→</span>
+                <Link href="#home-routes" className="sos-btn sos-btn--primary">
+                  Find my starting point <span aria-hidden="true">→</span>
                 </Link>
                 <Link href="/support" className="sos-home__more">
                   Get support now
+                </Link>
+                <Link href="/tools/appointment-sheet" className="sos-home__more">
+                  Prepare for a visit
                 </Link>
               </div>
             </div>
@@ -163,12 +167,12 @@ export default function Home() {
           <StepHeader
             id="home-tools"
             step="measure"
-            title="Turn the worry into a number"
+            title="What can I bring to my appointment?"
             more={{ href: "/tools", label: "All tools →" }}
           >
-            A validated screen, two calculators and a worksheet that run in
-            your browser and nowhere else. Each ends in something you can take
-            to an appointment.
+            Check your symptoms, estimate free testosterone or compare costs.
+            The tools run in your browser. On a shared device, review what’s
+            saved in your <Link href="/prep-packet">Clinician Prep Packet</Link>.
           </StepHeader>
           {/* The instruments as a table-like rack: icon · name · payoff · arrow,
               aligned on one grid rather than stacked as cards. */}

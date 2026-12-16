@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
-const summary = "If a ring is stuck on your penis, go to the emergency department now. Learn what to say at triage and how the team checks for injury.";
+const summary = articleSummary("stuck-cock-ring");
 
 export const metadata: Metadata = {
   title: "Stuck cock ring? Go to the ER now",
@@ -94,7 +95,7 @@ export default function StuckCockRingPage() {
           Drawn from:{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6362780/" target="_blank" rel="noopener noreferrer">Sarkar et al., penile strangulation and removal by aspiration and string method (Urol Ann, 2019)</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3784970/" target="_blank" rel="noopener noreferrer">vacuum erection device review, 30-minute constriction-ring ischemia (Sex Med Rev)</a>;{" "}
-          <a href="https://academic.oup.com/smr/article/13/2/172/8016502" target="_blank" rel="noopener noreferrer">Wang, vacuum erectile devices (Sex Med Rev, 2025)</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/39957431/" target="_blank" rel="noopener noreferrer">Wang, vacuum erectile devices (Sex Med Rev, 2025)</a>;{" "}
           <a href="https://medlineplus.gov/ency/patientinstructions/000985.htm" target="_blank" rel="noopener noreferrer">MedlinePlus: vacuum erectile devices</a>.
         </p>
         <p className="sos-note">

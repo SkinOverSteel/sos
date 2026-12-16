@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
 import Link from "next/link";
@@ -11,14 +12,16 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("trt-high-hematocrit");
+
 export const metadata: Metadata = {
   title:
     "High hematocrit on TRT: what to ask your prescriber",
-  description: "A rising hematocrit on testosterone therapy needs a prescriber review. Learn what to ask about your blood count, other causes and the limits of blood donation.",
+  description: articleDescription,
   alternates: { canonical: "/learn/trt-high-hematocrit" },
   openGraph: {
     title: "High hematocrit on TRT: what to ask your prescriber",
-    description: "A rising hematocrit on testosterone therapy needs a prescriber review. Learn what to ask about your blood count, other causes and the limits of blood donation.",
+    description: articleDescription,
     url: `${SITE.url}/learn/trt-high-hematocrit`,
     siteName: SITE.name,
     type: "article",
@@ -26,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "High hematocrit on TRT: what to ask your prescriber",
-    description: "A rising hematocrit on testosterone therapy needs a prescriber review. Learn what to ask about your blood count, other causes and the limits of blood donation.",
+    description: articleDescription,
   },
 };
 
@@ -35,7 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "High hematocrit on TRT: what to ask your prescriber",
   url: `${SITE.url}/learn/trt-high-hematocrit`,
-  description: "A rising hematocrit on testosterone therapy needs a prescriber review. Learn what to ask about your blood count, other causes and the limits of blood donation.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Secondary erythrocytosis (testosterone-induced)" },
   audience: { "@type": "Patient" },
 };
@@ -116,7 +119,7 @@ export default function TrtHighHematocritPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://academic.oup.com/jcem/article/103/5/1715/4939465">Bhasin et al., monitoring guidance, Table 9</a>,{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29562364/">Bhasin et al., monitoring guidance, Table 9</a>,{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/24158761/">Bachman et al., testosterone and red cell production</a>,{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/28150363/">Delage et al., blood donation and testosterone replacement therapy</a>.
         </p>
