@@ -242,6 +242,54 @@ export type OrgGroup = {
 };
 
 /**
+ * ETL placeholder when an NPI record has a specialty and an address but no
+ * business name: "Urology practice", "GLP-1 prescribing practice".
+ */
+export function isSpecialtyOnlyName(name: string): boolean {
+  return name.toLowerCase().endsWith(" practice");
+}
+
+/** Specialty-only rows that share a specialty label and a zip. */
+export type SpecialtyZipGroup = {
+  key: string;
+  /** Registry placeholder name, e.g. "Urology practice". */
+  specialty: string;
+  zip: string;
+  rows: Poi[];
+};
+
+/**
+ * Bucket specialty-only POIs by specialty + zip. Callers should already have
+ * filtered to `isSpecialtyOnlyName` rows. Empty zips share one bucket per
+ * specialty so a missing zip does not drop the row.
+ */
+export function groupSpecialtyOnlyByZip(pois: Poi[]): SpecialtyZipGroup[] {
+  const buckets = new Map<string, Poi[]>();
+  for (const p of pois) {
+    const zip = p.z.trim();
+    const key = `${p.n.toLowerCase()}|${zip}`;
+    const list = buckets.get(key);
+    if (list) list.push(p);
+    else buckets.set(key, [p]);
+  }
+
+  const groups: SpecialtyZipGroup[] = [];
+  for (const [key, rows] of buckets) {
+    const sorted = rows.slice().sort((a, b) => b.cf - a.cf || a.a.localeCompare(b.a) || a.id.localeCompare(b.id));
+    groups.push({
+      key,
+      specialty: sorted[0]!.n,
+      zip: sorted[0]!.z.trim(),
+      rows: sorted,
+    });
+  }
+
+  return groups.sort(
+    (a, b) => a.specialty.localeCompare(b.specialty) || a.zip.localeCompare(b.zip),
+  );
+}
+
+/**
  * Collapse POIs that share a normalized org name into one group that lists
  * every address. Specialty-only ("… practice") rows should be filtered out
  * before calling — they are not organizations.
