@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-const UPDATED = "November 27, 2026";
+const UPDATED = "December 16, 2026";
 const CONTACT = "privacy@skinoversteel.com";
 
 export default function PrivacyPage() {
@@ -53,8 +53,10 @@ export default function PrivacyPage() {
       <Section title="What stays in your browser">
         <Prose>
           The self-check saves your erectile-function score, severity band, and
-          date. The testosterone calculator saves entered lab values, estimates,
-          and date. Both save to the Clinician Prep Packet in this browser.
+          date. Calculating your own free testosterone saves the lab values,
+          estimates and date. Free testosterone examples and research results
+          stay out of the packet. The cost tool saves a summary only when you
+          select Save to Prep Packet. All three use this browser’s Clinician Prep Packet.
           Open the packet and choose Clear All Saved Data to remove it.
           The Log stores its entries separately and has its own delete control.
           On a shared device, anyone who can open the same browser profile may

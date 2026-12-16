@@ -161,7 +161,7 @@ export function FreeTestosteroneCalc() {
 
   function calculate() {
     if (!valid || !result) return;
-    if (research) {
+    if (research || scenario.active) {
       setShown(true);
       requestAnimationFrame(() => resultRef.current?.focus());
       return;
@@ -349,12 +349,16 @@ export function FreeTestosteroneCalc() {
 
         <p className="calculator-hint">Switching units converts the displayed values. Calculations and the clinician sheet use your original entries.</p>
         <FreeTInterval interval={interval} change={setInterval} />
-        {!research && (
+        {scenario.active ? (
+          <p className="sos-note">
+            Example values stay out of your Prep Packet, even if you edit them.
+            Clear the example before entering your own labs.
+          </p>
+        ) : !research && (
           <p className="sos-note">
             Calculating saves the lab values, estimates, and date in this
             browser’s <a href="/prep-packet">Clinician Prep Packet</a>. You can clear
-            the saved values there. An example scenario is only saved when you
-            press Calculate. Reference limits are never saved.
+            the saved values there. Reference limits stay on this page.
           </p>
         )}
         <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
@@ -363,7 +367,7 @@ export function FreeTestosteroneCalc() {
             className="sos-btn sos-btn--primary"
             disabled={!result}
           >
-            {research ? "View model result" : "Calculate free T"}
+            {research ? "View model result" : scenario.active ? "View example result" : "Calculate free T"}
           </button>
           {valid && !result && <span role="alert">Cannot estimate these values. Check the numbers and units.</span>}
           {!valid && (
@@ -383,7 +387,7 @@ export function FreeTestosteroneCalc() {
           className="sos-readout"
         >
           <p className="sos-kicker" style={{ marginBottom: "18px" }}>
-            {research ? "Hypothetical result · Research beta" : "Your result"}
+            {research ? "Hypothetical result · Research beta" : scenario.active ? "Example result" : "Your result"}
           </p>
 
           <div className="calculator-totals ft-totals">
@@ -468,8 +472,8 @@ export function FreeTestosteroneCalc() {
             <Link prefetch={false} href="/learn/testosterone-therapy" className="sos-home__more">
               Testosterone therapy
             </Link>
-            <Link prefetch={false} href="/directory" className="sos-home__more">
-              Find a provider
+            <Link prefetch={false} href="/tools/appointment-sheet" className="sos-home__more">
+              Prepare for a visit
             </Link>
           </div>
 
@@ -492,7 +496,7 @@ export function FreeTestosteroneCalc() {
             onClick={clear}
             style={{ border: "1px solid var(--sos-line)", cursor: "pointer" }}
           >
-            Clear
+            {scenario.active ? "Clear example and enter my labs" : "Clear"}
           </button>
         </div>
 
@@ -521,10 +525,11 @@ export function FreeTestosteroneCalc() {
           </div>
 
           <div className="sos-clinician-print">
-            <ClinicianLetterhead title="Free-testosterone estimate" date={stamp}>
+            <ClinicianLetterhead title={scenario.active ? "Example only · Free testosterone" : "Free-testosterone estimate"} date={stamp}>
               <p style={{ marginTop: 0 }}>
-                Estimated from a blood test by the Vermeulen method, shared to
-                support a conversation about androgen status, not as a diagnosis.
+                {scenario.active
+                  ? "Hypothetical values for discussion. These are not patient lab results."
+                  : "Estimated from lab values using the Vermeulen method. Review the result alongside symptoms and the lab’s reference range."}
               </p>
               <div
                 style={{

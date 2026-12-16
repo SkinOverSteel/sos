@@ -66,7 +66,7 @@ export function ScenarioBanner({ preset, onReset }: Props) {
         <p className="sos-scenario__teaches">{preset.teaches}</p>
       </div>
       <button type="button" className="sos-btn sos-btn--ghost" onClick={onReset}>
-        Clear example · start blank
+        {preset.kind === "cost" ? "Clear example · use defaults" : "Clear example · start blank"}
       </button>
     </div>
   );

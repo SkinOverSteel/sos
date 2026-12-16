@@ -316,11 +316,9 @@ export function TreatmentCostCalc() {
   return (
     <div className="journal-calculator">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
-        Every number below is a starting point you can overwrite with your own quote.
-        Defaults come from public 2026 U.S. cash-price listings and the ranges in{" "}
-        <Link href="/learn/what-it-costs">what it costs</Link>. Everything runs in your
-        browser; nothing you enter is sent, and nothing is saved unless you press
-        “Save to Prep Packet” after an estimate.
+        Start with <Link href="/learn/what-it-costs">illustrative US costs</Link> and
+        replace them with quotes. The calculation runs in your browser.
+        Only “Save to Prep Packet” stores a summary here.
       </p>
 
       <ScenarioBanner preset={scenario.active} onReset={resetAll} />
@@ -530,7 +528,7 @@ export function TreatmentCostCalc() {
             className="sos-readout"
           >
             <p className="sos-kicker" style={{ marginBottom: "18px" }}>
-              Your estimate
+              {scenario.active ? "Example estimate" : "Your estimate"}
             </p>
 
             <div className="calculator-totals">
@@ -575,6 +573,11 @@ export function TreatmentCostCalc() {
               </tfoot>
             </table>
 
+            <p className="sos-note">
+              {scenario.active
+                ? "Saving replaces the previous cost estimate with a labeled example. Reset to defaults before entering your own quotes."
+                : "Saving replaces the previous estimate in this browser with these monthly and yearly totals."}
+            </p>
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center", margin: "0 0 18px" }}>
               <button
                 type="button"
@@ -584,6 +587,7 @@ export function TreatmentCostCalc() {
                   const written = updatePacket((prev) => ({
                     ...prev,
                     costEstimate: {
+                      ...(scenario.active ? { example: true } : {}),
                       mode: track === "ed" ? `ED · ${ED_DRUG_LABEL[drug]}` : "Testosterone therapy",
                       channel: track === "ed" ? ED_CHANNEL_LABEL[edChannel] : TRT_CHANNEL_LABEL[trtChannel],
                       annualTotal: Math.round(calc.total),
@@ -600,7 +604,7 @@ export function TreatmentCostCalc() {
                 Reset to defaults
               </button>
             </div>
-            <PrepPacketBanner status={savedToPacket} label="Cost estimate added to your Clinician Prep Packet" />
+            <PrepPacketBanner status={savedToPacket} label={scenario.active ? "Example cost saved to your Prep Packet" : "Cost estimate added to your Clinician Prep Packet"} />
 
             {track === "trt" && trtChannel === "compounding" && savings > 0 && (
               <Prose size="base" style={{ marginBottom: "14px" }}>
@@ -617,7 +621,7 @@ export function TreatmentCostCalc() {
 
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "22px" }}>
               <Link href="/learn/what-it-costs" className="sos-btn sos-btn--primary">
-                Where the markup hides →
+                Check what the quote includes →
               </Link>
               <Link
                 href={track === "trt" ? "/learn/testosterone-therapy" : "/learn/generic-pde5-value"}
@@ -653,11 +657,11 @@ export function TreatmentCostCalc() {
               </button>
             </div>
             <div className="sos-clinician-print">
-              <ClinicianLetterhead title="Treatment cost estimate" date={stamp}>
+              <ClinicianLetterhead title={scenario.active ? "Example only · Treatment costs" : "Treatment cost estimate"} date={stamp}>
                 <p style={{ marginTop: 0 }}>
-                  A patient-prepared cost summary of the{" "}
-                  {track === "trt" ? "testosterone therapy" : "ED medication"}{" "}plan, shared to
-                  support a conversation about the most sustainable legitimate channel.
+                  {scenario.active
+                    ? "Hypothetical costs for discussion. Ask for an itemized quote before deciding."
+                    : "Review these estimated costs and ask which services are included."}
                 </p>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--sos-mono)", fontSize: "13px", margin: "18px 0" }}>
                   <tbody>

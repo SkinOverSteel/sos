@@ -313,7 +313,7 @@ export function PrepPacketView() {
           <div>
             <dt>Cost estimate<br />{packet.costEstimate.date}</dt>
             <dd>
-              {packet.costEstimate.mode} · {packet.costEstimate.channel} · ~$
+              {packet.costEstimate.example && "Example · "}{packet.costEstimate.mode} · {packet.costEstimate.channel} · ~$
               {packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/mo
             </dd>
           </div>
@@ -658,7 +658,7 @@ export function PrepPacketView() {
           {packet.costEstimate ? (
             <div className="sos-packet__grid">
               <p className="sos-packet__value">
-                {packet.costEstimate.mode} · {packet.costEstimate.channel}
+                {packet.costEstimate.example && "Example · "}{packet.costEstimate.mode} · {packet.costEstimate.channel}
                 <br />~${packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/mo · ~$
                 {packet.costEstimate.annualTotal.toLocaleString("en-US")}/yr · {packet.costEstimate.date}
               </p>
