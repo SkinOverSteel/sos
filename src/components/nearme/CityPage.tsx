@@ -10,6 +10,8 @@ import {
   PUBLISHED_PRICE,
   confidenceLabel,
   groupPoisByOrg,
+  groupSpecialtyOnlyByZip,
+  isSpecialtyOnlyName,
   locationLabel,
   metroBySlug,
   metroFor,
@@ -85,10 +87,10 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
   const st = c.state;
   const stateName = stateByCode(st)?.name ?? st;
   const all = await poisInCity(st, c.city, kind);
-  const isGeneric = (n: string) => n.endsWith(" practice");
-  const namedRows = all.filter((p) => !isGeneric(p.n));
+  const namedRows = all.filter((p) => !isSpecialtyOnlyName(p.n));
   const list = groupPoisByOrg(namedRows);
-  const generic = all.filter((p) => isGeneric(p.n));
+  const generic = all.filter((p) => isSpecialtyOnlyName(p.n));
+  const specialtyGroups = groupSpecialtyOnlyByZip(generic);
   const copy = COPY[kind];
   const pub = PUBLISHED_PRICE[kind];
   const anchor = all.find((p) => p.t.includes("geocoded")) ?? all[0];
@@ -218,13 +220,23 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
       {generic.length > 0 && (
         <details className="sos-frame" style={{ marginTop: 14, padding: "12px 16px" }}>
           <summary className="sos-note" style={{ cursor: "pointer", color: "var(--sos-text-md)" }}>
-            {generic.length} specialty-only {generic.length === 1 ? "practice" : "practices"}: individual NPI records with no business name on file, shown by specialty and address only
+            {generic.length} specialty-only {generic.length === 1 ? "practice" : "practices"} in {specialtyGroups.length} specialty + zip {specialtyGroups.length === 1 ? "group" : "groups"}: individual NPI records with no business name on file, shown by specialty and address only
           </summary>
-          <ul className="sos-note" style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "grid", gap: 4 }}>
-            {generic.map((p) => (
-              <li key={p.id}>{titleCase(p.n)} · {[p.a && titleCase(p.a), p.z].filter(Boolean).join(" · ")} · {confidenceLabel(p.cf)}</li>
-            ))}
-          </ul>
+          {specialtyGroups.map((g) => (
+            <div key={g.key} style={{ marginTop: 12 }}>
+              <p className="sos-note" style={{ margin: 0, color: "var(--sos-text-md)" }}>
+                {titleCase(g.specialty)}
+                {g.zip ? ` · ${g.zip}` : ""}
+                {" · "}
+                {g.rows.length}
+              </p>
+              <ul className="sos-note" style={{ listStyle: "none", margin: "6px 0 0", padding: 0, display: "grid", gap: 4 }}>
+                {g.rows.map((p) => (
+                  <li key={p.id}>{titleCase(p.n)} · {[p.a && titleCase(p.a), p.z].filter(Boolean).join(" · ")} · {confidenceLabel(p.cf)}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </details>
       )}
 
