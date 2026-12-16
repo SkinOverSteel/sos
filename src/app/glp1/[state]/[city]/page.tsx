@@ -15,7 +15,7 @@ type Params = Promise<{ state: string; city: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { state, city } = await params;
-  const base = cityMetadata("glp1", state, city);
+  const base = await cityMetadata("glp1", state, city);
   const title = typeof base.title === "string" ? base.title : undefined;
   const description = typeof base.description === "string" ? base.description : undefined;
   const canonical =

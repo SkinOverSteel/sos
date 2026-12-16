@@ -11,8 +11,10 @@ import {
   confidenceLabel,
   displayListingAddress,
   displayListingName,
+  cityListingCounts,
   groupPoisByOrg,
   groupSpecialtyOnlyByZip,
+  honestListingCount,
   isSpecialtyOnlyName,
   locationLabel,
   metroBySlug,
@@ -74,14 +76,16 @@ export function cityStaticParams(kind: PageKind) {
   return citiesToPrerender(kind).map((c) => ({ state: c.state.toLowerCase(), city: c.slug }));
 }
 
-export function cityMetadata(kind: PageKind, state: string, slug: string): Metadata {
+export async function cityMetadata(kind: PageKind, state: string, slug: string): Promise<Metadata> {
   const c = cityBySlug(state, slug);
   if (!c) return {};
-  const n = c.counts[kind] ?? 0;
+  const all = await poisInCity(c.state, c.city, kind);
+  const { clinics, specialists } = cityListingCounts(all);
+  const count = honestListingCount(clinics, specialists);
   const label = kind === "trt" ? "TRT clinics" : "GLP-1 prescribers";
   return {
-    title: `${label} in ${c.city}, ${c.state} (${n} listed)`,
-    description: `${n} ${COPY[kind].noun} ${n === 1 ? "listing" : "listings"} in ${c.city}, ${stateByCode(c.state)?.name ?? c.state} from public registries, with source, confidence tier, and member-reported price ranges. Metabolic Infrastructure Index ${c.mii}/100.`,
+    title: `${label} in ${c.city}, ${c.state} (${count})`,
+    description: `${count} in ${c.city}, ${stateByCode(c.state)?.name ?? c.state} from public registries, with source, confidence tier, and member-reported price ranges. Metabolic Infrastructure Index ${c.mii}/100.`,
     alternates: { canonical: `/${kind}/${state.toLowerCase()}/${slug}` },
   };
 }
@@ -187,7 +191,7 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
       )}
 
       <p className="sos-note" style={{ margin: "22px 0 8px" }}>
-        {all.length} listed ({list.length} named{generic.length ? `, ${generic.length} specialty-only` : ""}) · published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>).
+        {honestListingCount(list.length, generic.length)} · published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>).
       </p>
       <p className="sos-note" style={{ margin: "0 0 12px" }}>
         no member reports yet — the published range above applies until three members report what they paid; rows with reports show that range instead.

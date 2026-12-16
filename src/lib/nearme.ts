@@ -413,6 +413,28 @@ export function groupPoisByOrg(pois: Poi[]): OrgGroup[] {
   );
 }
 
+/**
+ * Named clinic count after org dedupe, plus specialty-only rows. Title and
+ * header copy use these so duplicates and unnamed NPI records are not
+ * counted as clinics.
+ */
+export function cityListingCounts(pois: Poi[]): { clinics: number; specialists: number } {
+  const named = pois.filter((p) => !isSpecialtyOnlyName(p.n));
+  return {
+    clinics: groupPoisByOrg(named).length,
+    specialists: pois.length - named.length,
+  };
+}
+
+/** "93 clinics listed, 160 specialist practices" */
+export function honestListingCount(clinics: number, specialists: number): string {
+  const clinicWord = clinics === 1 ? "clinic" : "clinics";
+  const head = `${clinics} ${clinicWord} listed`;
+  if (specialists <= 0) return head;
+  const specWord = specialists === 1 ? "practice" : "practices";
+  return `${head}, ${specialists} specialist ${specWord}`;
+}
+
 // ---- client-side data access (browser only) --------------------------------
 
 export type ZipHit = { zip: string; lat: number; lon: number; city: string; state: string };
