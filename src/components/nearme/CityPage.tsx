@@ -9,6 +9,7 @@ import {
   META,
   PUBLISHED_PRICE,
   confidenceLabel,
+  groupPoisByOrg,
   locationLabel,
   metroBySlug,
   metroFor,
@@ -85,7 +86,8 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
   const stateName = stateByCode(st)?.name ?? st;
   const all = await poisInCity(st, c.city, kind);
   const isGeneric = (n: string) => n.endsWith(" practice");
-  const list = all.filter((p) => !isGeneric(p.n));
+  const namedRows = all.filter((p) => !isGeneric(p.n));
+  const list = groupPoisByOrg(namedRows);
   const generic = all.filter((p) => isGeneric(p.n));
   const copy = COPY[kind];
   const pub = PUBLISHED_PRICE[kind];
@@ -101,13 +103,19 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
       name: `${KIND_LABELS[kind]} in ${c.city}, ${st}`,
       url: `${SITE.url}${href}`,
       numberOfItems: list.length,
-      itemListElement: list.slice(0, 50).map((p, i) => ({
+      itemListElement: list.slice(0, 50).map((g, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {
           "@type": "MedicalBusiness",
-          name: titleCase(p.n),
-          address: { "@type": "PostalAddress", streetAddress: titleCase(p.a), addressLocality: p.c, addressRegion: p.st, postalCode: p.z },
+          name: titleCase(g.primary.n),
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: titleCase(g.primary.a),
+            addressLocality: g.primary.c,
+            addressRegion: g.primary.st,
+            postalCode: g.primary.z,
+          },
         },
       })),
     },
@@ -166,15 +174,31 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
       </p>
 
       <ol className="sos-entries">
-        {list.map((p, i) => {
+        {list.map((g, i) => {
+          const p = g.primary;
           const price = priceLabel(p);
-          const loc = locationLabel(p);
+          const multi = g.locations.length > 1;
           return (
-            <li key={p.id} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 10 }}>
+            <li key={g.key} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 10 }}>
               <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <p className="sos-entry__name" style={{ margin: 0 }}>{titleCase(p.n)}</p>
-                <p className="sos-note" style={{ margin: "2px 0 0" }}>{[p.a && titleCase(p.a), p.z].filter(Boolean).join(" · ")}{loc ? ` · ${loc}` : ""}</p>
+                <p className="sos-entry__name" style={{ margin: 0 }}>
+                  {titleCase(p.n)}
+                  {multi ? (
+                    <span className="sos-note" style={{ marginLeft: 8, fontWeight: 400 }}>
+                      {g.locations.length} locations
+                    </span>
+                  ) : null}
+                </p>
+                {g.locations.map((loc) => {
+                  const tip = locationLabel(loc);
+                  return (
+                    <p key={loc.id} className="sos-note" style={{ margin: "2px 0 0" }}>
+                      {[loc.a && titleCase(loc.a), loc.z].filter(Boolean).join(" · ")}
+                      {tip ? ` · ${tip}` : ""}
+                    </p>
+                  );
+                })}
                 <p className="sos-note" style={{ margin: "4px 0 0" }}>
                   {sourceLabel(p.s)} · {confidenceLabel(p.cf)} · {price.member ? `members report ${price.text}` : "no member reports yet"}
                 </p>
