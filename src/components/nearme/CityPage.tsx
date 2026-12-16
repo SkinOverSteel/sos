@@ -169,8 +169,11 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         />
       )}
 
-      <p className="sos-note" style={{ margin: "22px 0 12px" }}>
-        {all.length} listed ({list.length} named{generic.length ? `, ${generic.length} specialty-only` : ""}) · published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>). Member ranges replace it at three reports.
+      <p className="sos-note" style={{ margin: "22px 0 8px" }}>
+        {all.length} listed ({list.length} named{generic.length ? `, ${generic.length} specialty-only` : ""}) · published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>).
+      </p>
+      <p className="sos-note" style={{ margin: "0 0 12px" }}>
+        no member reports yet — the published range above applies until three members report what they paid; rows with reports show that range instead.
       </p>
 
       {/* ul, not ol: the mono ordinal span is the only counter. An <ol> still
@@ -203,7 +206,8 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
                   );
                 })}
                 <p className="sos-note" style={{ margin: "4px 0 0" }}>
-                  {sourceLabel(p.s)} · {confidenceLabel(p.cf)} · {price.member ? `members report ${price.text}` : "no member reports yet"}
+                  {sourceLabel(p.s)} · {confidenceLabel(p.cf)}
+                  {price.member ? ` · members report ${price.text}` : null}
                 </p>
               </div>
             </li>
