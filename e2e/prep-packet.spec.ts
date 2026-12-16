@@ -50,6 +50,8 @@ test("tools feed the packet, it prints on one page, and clear-all empties storag
   await page.goto("/prep-packet");
   const qs = page.locator(".sos-packet__qs textarea");
   await expect(qs.filter({ hasText: "/month" })).toHaveCount(1);
+  await expect(qs.filter({ hasText: "hypothetical example" })).toHaveCount(1);
+  await expect(page.locator(".sos-packet__print")).toContainText("Example · ED");
   await expect(qs.filter({ hasText: "1 weekly check-in logged on Tadalafil" })).toHaveCount(1);
 
   await qs.first().fill("My own question");
@@ -202,4 +204,25 @@ test("note consent resets and clearing another tab invalidates every open review
     await expect(dialog.getByRole("button")).toHaveCount(1);
     await dialog.getByText("Cancel").click();
   }
+});
+
+test("editing a free T example cannot replace personal lab results", async ({ page }) => {
+  await page.goto("/tools/free-testosterone");
+  await page.locator("#totalT").fill("460");
+  await page.locator("#shbg").fill("35");
+  await page.getByRole("button", { name: "Calculate free T" }).click();
+  await expect(page.getByText("Lab snapshot added")).toBeVisible();
+  const saved = () => page.evaluate(key => localStorage.getItem(key), PACKET);
+  const original = await saved();
+  await page.goto("/guides/labs-and-cost/normal-total-t-low-free-t");
+  await page.locator(".lab-guide__example a").click();
+  await expect(page.locator("#totalT")).toHaveValue("520");
+  await page.locator("#shbg").fill("42");
+  await page.getByRole("button", { name: "View example result" }).click();
+  await expect(page.locator(".sos-clinician-print")).toContainText("Hypothetical values");
+  expect(await saved()).toEqual(original);
+  await page.getByRole("button", { name: "Clear example and enter my labs" }).click();
+  await expect(page.locator("#totalT")).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Calculate free T" })).toBeDisabled();
+  expect(await saved()).toEqual(original);
 });

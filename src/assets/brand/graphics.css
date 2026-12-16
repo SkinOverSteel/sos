@@ -182,3 +182,14 @@
     .sos-journal .signal-opening h1.sos-h1 { font-size: 11.5vw; }
   }
 }
+
+/* The signal feature uses display: contents. Give the desk and dates
+   separate grid rows so neither covers the other's links. */
+@media screen {
+  .signal-opening .journal-byline__dates:last-of-type { grid-row: 5; }
+  .signal-opening .journal-byline__dates:first-of-type { padding-bottom: 0; border: 0; }
+}
+@media screen and (max-width: 760px) {
+  .signal-opening .journal-byline__dates:last-of-type { grid-row: 6; }
+  .signal-opening .sos-morse { grid-row: 7; }
+}

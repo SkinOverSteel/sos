@@ -110,6 +110,9 @@ export default function XiaflexCollagenasePage() {
           What the trials actually delivered
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
+          The percentages below describe average changes in curvature.
+          They do not tell you how many people became straight. A rare but
+          serious risk is a tear in the erectile tissue (corporal rupture).
           Approval rested on two identical placebo-controlled trials called{" "}
           <strong>IMPRESS I and II</strong>, published in 2013: 832 men with
           stable Peyronie&apos;s disease and a curve of 30° to 90°, randomized

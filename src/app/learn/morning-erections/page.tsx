@@ -142,6 +142,11 @@ export default function MorningErectionsPage() {
         </Prose>
       </section>
 
+      <p className="sos-prose sos-prose--base">
+        If the change coincides with restless nights, see{" "}
+        <Link href="/learn/sleep-and-erections">how disrupted sleep affects erections</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note

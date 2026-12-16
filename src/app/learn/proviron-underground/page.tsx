@@ -435,7 +435,7 @@ export default function ProvironUndergroundPage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/11932266/" target="_blank" rel="noopener noreferrer">Kunelius et al. 2002, transdermal DHT in the aging male (randomized, double-blind)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/24751323/" target="_blank" rel="noopener noreferrer">Sartorius, Ly &amp; Handelsman 2014, 24-month placebo-controlled DHT trial in healthy older men</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6459338/" target="_blank" rel="noopener noreferrer">Swerdloff et al. 2017, Endocrine Reviews: DHT biochemistry, physiology, and clinical implications</a>; and{" "}
-          <a href="https://uscode.house.gov/view.xhtml?req=granuleid%3AUSC-prelim-title21-section802&num=0&edition=prelim" target="_blank" rel="noopener noreferrer">21 U.S.C. 802(41), the federal anabolic steroid definition listing mesterolone</a>.
+          <a href="https://www.law.cornell.edu/uscode/text/21/802#41_A_xxi" target="_blank" rel="noopener noreferrer">21 U.S.C. 802(41)(A)(xxi), the federal anabolic steroid definition listing mesterolone</a>.
         </p>
         <p className="sos-note">
           Mesterolone is not FDA-approved and is a Schedule III controlled

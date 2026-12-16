@@ -11,12 +11,12 @@ import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
-  title: "What it costs, and how to get real value",
+  title: "What ED and testosterone treatment cost, from tests to refills",
   description:
     "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
   alternates: { canonical: "/learn/what-it-costs" },
   openGraph: {
-    title: "What it costs, and how to get real value",
+    title: "What ED and testosterone treatment cost, from tests to refills",
     description:
       "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
     url: `${SITE.url}/learn/what-it-costs`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "What it costs, and how to get real value",
+    title: "What ED and testosterone treatment cost, from tests to refills",
     description:
       "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "What it costs, and how to get real value",
+  name: "What ED and testosterone treatment cost, from tests to refills",
   url: `${SITE.url}/learn/what-it-costs`,
   description:
     "A layer-by-layer breakdown of what men's-health therapy costs (labs, consult, product, and prescriber markup) and how to get value within the legal channel.",
@@ -50,19 +50,17 @@ export default function WhatItCostsPage() {
         <b>Money &amp; value</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        What it costs
+        What ED and testosterone treatment cost, from tests to refills
       </h1>
       <ArticleMeta slug="what-it-costs" gradeNote="Cost-stack structure is well established; specific figures are illustrative 2026 ranges." />
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "16px" }}>
-        The number you pay is never one number. It&apos;s a{" "}
-        <strong>stack</strong>{" "}of separate costs: bloodwork, a consult, the
-        product itself, and a markup layered on top. Learn to see each layer and
-        two things happen: you stop overpaying, and you can spot when
-        someone&apos;s taking too big a cut. Here&apos;s the journey, roughly in
-        the order you&apos;ll walk it.
+        Ask for an itemized quote and circle every recurring charge.
+        Is the next visit included? Do you pay separately for blood draws
+        or shipping? Put the same time period on both quotes before
+        comparing a subscription with a pharmacy refill.
       </Prose>
       <p className="sos-note" style={{ marginBottom: "40px" }}>
         Figures below are illustrative U.S. self-pay ranges (2026) to show the
@@ -76,11 +74,9 @@ export default function WhatItCostsPage() {
         range="~$75–$250 self-pay"
       >
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Before any prescription, a real clinician wants a baseline: an{" "}
-          <strong>androgen panel</strong>{" "}(total and free testosterone, SHBG) and
-          a <strong>metabolic / insulin panel</strong>{" "}(fasting glucose, insulin,
-          A1c, lipids). It&apos;s how the process bridges toward medicine, and a
-          number to measure against later.
+          Ask which tests you need and which recent results your clinician
+          can use. Get quotes for the same list and ask whether the blood
+          draw and follow-up visit cost extra.
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>

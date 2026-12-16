@@ -74,13 +74,12 @@ export default function Pde5LineupPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        &quot;Viagra or Cialis?&quot; is the most-asked question in this whole
-        category, and the honest answer is that they&apos;re{" "}
-        <strong>more alike than different</strong>. All four are the same class of
-        drug (PDE5 inhibitors), all need arousal to do anything, all are
-        prescription, and all are now generic. What actually separates them comes
-        down to four things: how fast, how long, whether food matters, and whether
-        you take one when you need it or a small dose every day.
+        If you’re choosing between Viagra and Cialis, start with two
+        questions. How much flexibility do you want around timing, and
+        what other medicines do you take? Both drugs need sexual
+        stimulation to work. Tell your prescriber if you use nitroglycerin
+        for chest pain or recreational poppers. Combining either with an
+        ED pill can cause a dangerous drop in blood pressure.
       </Prose>
 
       <section>
@@ -196,7 +195,10 @@ export default function Pde5LineupPage() {
             The rule that isn&apos;t optional: <strong>never combine any of them
             with nitrates</strong> (the heart/chest-pain drugs like
             nitroglycerin, or recreational &quot;poppers&quot;). Together they can
-            drop blood pressure to a dangerous level. Alpha-blockers for the
+            drop blood pressure to a dangerous level. If you have chest pain
+            after taking an ED pill, call emergency services now. Tell the
+            team what you took and when. Do not take nitroglycerin yourself.
+            For a prolonged erection, see <Link href="/support">emergency guidance</Link>. Alpha-blockers for the
             prostate need care too. This is exactly why these stay prescription
             and why the <Link href="/learn/telemedicine-visit">visit</Link>{" "}that
             screens your heart history matters, the same ground covered in{" "}
@@ -245,6 +247,7 @@ export default function Pde5LineupPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
+          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
           <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK549843/" target="_blank" rel="noopener noreferrer">StatPearls: PDE5 Inhibitors</a>; and a{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4542406/" target="_blank" rel="noopener noreferrer">comparative review of the available PDE5 inhibitors</a>. The figure&apos;s time-to-peak and half-life values follow the FDA labels for{" "}

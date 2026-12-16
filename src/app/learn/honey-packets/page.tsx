@@ -151,12 +151,9 @@ export default function HoneyPacketsPage() {
           you&apos;re on.
         </Prose>
         <Prose size="base">
-          The priapism case deserves one extra sentence, because it&apos;s the
-          one the trend keeps rediscovering: an unknown dose of a long-acting
-          vasodilator is exactly the setup that produces erections with no
-          brakes, and the rescue ladder at{" "}
-          <Link href="/support">Get support now</Link>{" "}exists precisely for
-          the man who finds out at hour three what he took at hour zero.
+          If you need emergency care, tell the team when you took the packet.
+          Bring the packaging if it’s handy. Don’t delay leaving to look for it.
+          See <Link href="/support">what to tell the ER team</Link>.
         </Prose>
       </section>
 
@@ -184,9 +181,8 @@ export default function HoneyPacketsPage() {
             the factual description. No nitrates, no nitroglycerin if chest
             pain appears, and tell any clinician exactly what you took and
             when, because the interaction window runs long, especially if the
-            packet was tadalafil. Watch the clock: an erection past the usual
-            window is a{" "}
-            <Link href="/support">rescue-ladder</Link> event, not a wait-it-out event.
+            packet was tadalafil. Go to the ER now for an erection lasting
+            four hours or longer or severe pain sooner.
           </li>
           <li>
             <strong>The stack is where it turns lethal.</strong>{" "}Alcohol on

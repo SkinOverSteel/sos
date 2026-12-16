@@ -63,19 +63,17 @@ export default function VenousLeakPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
-        There is a particular story a lot of men tell and few have a name for:
-        the erection <em>arrives</em> just fine, and then it&apos;s gone, often
-        inside a minute or two. Stand up and it fades. Stop the stimulation and
-        it fades. The getting works; the <strong>holding</strong> doesn&apos;t.
-        When that&apos;s the pattern, the plumbing question isn&apos;t whether
-        enough blood is coming in. It&apos;s whether the penis can keep it there.
-        That&apos;s what a <strong>venous leak</strong> is.
+        Losing firmness after a good start can happen for several reasons.
+        One possibility is a <strong>venous leak</strong>, where blood
+        leaves the erectile tissue too quickly. A clinician can help decide
+        whether testing blood flow would change your care. Start with{" "}
+        <Link href="/learn/ed-workup">the initial evaluation</Link>.
       </p>
 
       <KeyTakeaways
         items={[
           <>A normal erection works by <strong>trapping</strong> blood, not just pumping it in. Venous leak is a failure of the trap.</>,
-          <>The giveaway pattern is an erection that <strong>comes and goes quickly</strong>, and ED pills that underwhelm, because pills help inflow more than they help holding.</>,
+          <>Neither a quick loss of firmness nor a poor response to ED pills can diagnose a venous leak on its own.</>,
           <>It&apos;s a real, recognized vascular cause of ED, diagnosed with a <Link href="/learn/penile-doppler-ultrasound">duplex Doppler</Link> and, when needed, <Link href="/learn/cavernosography">cavernosometry</Link>.</>,
           <>The condition is <strong>well established</strong>. The surgical and embolization <em>fixes</em> are not &mdash; the evidence is thin and results often fade.</>,
         ]}
@@ -235,9 +233,8 @@ export default function VenousLeakPage() {
         <p className="sos-note">
           Whether a venous leak is your problem, which tests you need, and
           what to do about it belong to a licensed clinician who can examine you
-          and knows your history. If something feels acutely wrong &mdash; a
-          painful erection that won&apos;t go down after four hours is an emergency
-          &mdash; <Link href="/support">get support now</Link>.
+          and knows your history. Go to the ER now for an erection
+          lasting four hours or longer or severe pain sooner. For more guidance, <Link href="/support">get support now</Link>.
         </p>
       </div>
 

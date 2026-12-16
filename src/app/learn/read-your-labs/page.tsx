@@ -70,6 +70,7 @@ const HORMONES: Marker[] = [
         SHBG is off. Not the primary diagnostic on its own. If your panel shows
         total T and SHBG but not free T, you can{" "}
         <Link href="/tools/free-testosterone">estimate free T with the calculator</Link>.
+        See <Link href="/guides/labs-and-cost/normal-total-t-low-free-t">why free T can be low when total T looks normal</Link>.
       </>
     ),
   },
@@ -184,11 +185,12 @@ export default function ReadYourLabsPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "16px" }}>
-        You did the smart thing and{" "}
-        <Link href="/learn/erectile-function-signal">got the workup</Link>. Now
-        the results are a wall of numbers with reference ranges. Here&apos;s what
-        the ones that matter actually mean: enough to have a real conversation
-        with your clinician, not to diagnose yourself.
+        Start with the units, the lab’s own reference range and when the
+        sample was taken. For an <Link href="/learn/ed-workup">ED evaluation</Link>,
+        clinicians may review morning testosterone, glucose or HbA1c and
+        lipids if you have no recent results. Additional markers below,
+        including fasting insulin and hs-CRP, answer more specific questions.
+        Ask which results would change your care before ordering tests.
       </Prose>
       <p className="sos-note" style={{ marginBottom: "44px" }}>
         Reference ranges vary by lab and assay. A value outside the range
@@ -320,6 +322,8 @@ export default function ReadYourLabsPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Thresholds drawn from:{" "}
+          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
+          <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
           <a href="https://www.auanet.org/guidelines-and-quality/guidelines/testosterone-deficiency-guideline" target="_blank" rel="noopener noreferrer">AUA Testosterone Deficiency Guideline</a>;{" "}
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK532933/" target="_blank" rel="noopener noreferrer">StatPearls: Male Hypogonadism</a>;{" "}
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK278954/" target="_blank" rel="noopener noreferrer">Endotext: Assessing Insulin Sensitivity (HOMA-IR)</a>; and{" "}

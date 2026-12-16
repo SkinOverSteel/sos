@@ -52,7 +52,7 @@ export const ROUTES: Route[] = [
     mark: "cost",
     title: "Quoted a price",
     bestFor:
-      "A $400 quote on a $3 molecule, a subscription you can't unwind, or a stack of charges you can't parse.",
+      "A pharmacy quote, a monthly subscription or a clinic bill with fees you can’t explain.",
     leavesWith:
       "The cost stack unpacked, layer by layer, and the legal levers that bring the price down.",
     href: "/learn/what-it-costs",
@@ -64,7 +64,7 @@ export const ROUTES: Route[] = [
     bestFor:
       "An erection that has lasted too long, a reaction that worries you, or a question that needs an answer tonight.",
     leavesWith:
-      "The rescue ladder by the clock, what the ER actually does, and crisis resources one tap away.",
+      "When to go to the ER, what to tell the team and where to find crisis support.",
     href: "/support",
     startWith: "Support",
   },

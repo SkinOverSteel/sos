@@ -28,6 +28,7 @@ export type LabSnapshot = {
 };
 
 export type CostEstimate = {
+  example?: boolean;
   mode: string;
   channel: string;
   annualTotal: number;
@@ -95,7 +96,7 @@ const packetSchema = z.object({
     shbg: value, albumin: value, albuminAssumed: z.boolean().optional(), freeT: value, bioavailableT: value, freeTPct: value, bioavailableTPct: value,
     lh: text.optional(), fsh: text.optional(), hba1c: text.optional(), hsCrp: text.optional(), fastingInsulin: text.optional(),
   }).optional(),
-  costEstimate: z.object({ mode: text, channel: text, annualTotal: z.number(), monthlyTotal: z.number(), date: text }).optional(),
+  costEstimate: z.object({ example: z.boolean().optional(), mode: text, channel: text, annualTotal: z.number(), monthlyTotal: z.number(), date: text }).optional(),
   medicationsHistory: z.object({ whatChanged: text, currentMeds: text, duration: text, updatedAt: text.optional() }).optional(),
   appointment: z.object({
     situation: text, started: text, onset: text, morning: text, labsBringing: z.array(text), updatedAt: text.optional(),
@@ -353,7 +354,7 @@ export function getSeededQuestions(
   if (packet.costEstimate) {
     qs.push({
       id: "q-cost",
-      text: `I estimated about $${packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/month for ${packet.costEstimate.mode} (${packet.costEstimate.channel}). Are there lower-cost legitimate options you would consider equivalent?`,
+      text: `${packet.costEstimate.example ? "The hypothetical example comes to" : "I estimated about"} $${packet.costEstimate.monthlyTotal.toLocaleString("en-US")}/month for ${packet.costEstimate.mode} (${packet.costEstimate.channel}). Are there lower-cost legitimate options you would consider equivalent?`,
     });
   }
   if (compareLogScores(log)) {
@@ -542,7 +543,7 @@ export function packetToPlainText(
 
   if (packet.costEstimate) {
     const c = packet.costEstimate;
-    lines.push("5. COST ESTIMATE (MEMBER'S OWN ESTIMATE)");
+    lines.push(c.example ? "5. COST ESTIMATE (HYPOTHETICAL EXAMPLE)" : "5. COST ESTIMATE");
     lines.push(`   ${c.mode} · ${c.channel}: ~$${c.monthlyTotal}/mo, ~$${c.annualTotal}/yr (${c.date})`);
     lines.push("");
   }

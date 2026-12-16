@@ -99,7 +99,7 @@ export const LAB_PANELS: LabPanel[] = [
       {
         name: "Hematocrit",
         when: "3 to 6 months after starting, then every year",
-        why: "Testosterone raises red-cell count. Above 54% the guideline says to stop therapy until it comes down.",
+        why: "Testosterone can raise your red-cell count. Contact your prescriber promptly at 54% or higher to review treatment.",
         source: "es2018",
       },
       {

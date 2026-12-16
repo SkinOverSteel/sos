@@ -12,14 +12,13 @@ export const sources = [
     title:
       "AJMC: Retatrutide achieves up to 30.3% average weight loss in Phase 3 TRIUMPH-1 trial",
     note:
-      "Coverage of the pivotal TRIUMPH-1 obesity trial: ~28% mean weight loss at the 12 mg dose over 80 weeks versus placebo, plus the per-protocol 'up to 30.3%' figure and blood-pressure reductions.",
+      "Secondary reporting on the trial and its selected extension group.",
   },
   {
     id: 3,
-    url: "https://www.medscape.com/viewarticle/retatrutide-data-show-dramatic-weight-loss-other-benefits-2026a1000iz0",
-    title: "Medscape: Retatrutide data show dramatic weight loss, other benefits",
-    note:
-      "Reporting on the TRIUMPH-1 results and safety: gastrointestinal adverse events, dose-dependent discontinuation up to 11.3% at 12 mg, low blood pressure (8.8% vs 0.9%), and dysesthesia.",
+    url: "https://www.prnewswire.com/news-releases/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss-in-pivotal-phase-3-obesity-trial-302778859.html",
+    title: "Lilly TRIUMPH-1 results, May 21, 2026",
+    note: "Sponsor report. See the treatment-regimen and efficacy estimates and the extension criteria.",
   },
   {
     id: 4,
@@ -34,5 +33,17 @@ export const sources = [
     title: "Eli Lilly and Company: Q2 2026 earnings release (Form 8-K)",
     note:
       "Company disclosure of additional positive Phase 3 retatrutide results in obesity and the intent to file for regulatory approval; filing is not approval and no FDA decision date exists.",
+  },
+  {
+    id: 6,
+    url: "https://clinicaltrials.gov/study/NCT05929066",
+    title: "ClinicalTrials.gov study NCT05929066",
+    note: "Trial registration and eligibility criteria. Numerical outcomes above come from the sponsor report.",
+  },
+  {
+    id: 7,
+    url: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
+    title: "FDA guidance on unapproved GLP-1 drugs",
+    note: "See the section on retatrutide and compounding in the December 2, 2026 update.",
   },
 ] as const;

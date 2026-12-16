@@ -190,6 +190,12 @@ export default function PenileDopplerPage() {
         >
           <DopplerWaveforms />
         </Figure>
+        <Prose size="base">
+          Anxiety or an inadequate response to the injection can make
+          blood flow look abnormal. Ask whether the erection was firm
+          enough to interpret the measurements before drawing conclusions
+          from any single cutoff.
+        </Prose>
         <div className="sos-card" style={{ padding: 0, overflow: "hidden" }}>
           <table
             style={{
@@ -329,6 +335,7 @@ export default function PenileDopplerPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
+          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
           <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK537320/" target="_blank" rel="noopener noreferrer">StatPearls: Penile Doppler Ultrasound / Duplex Ultrasonography</a>; and{" "}
           <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>. The figure&apos;s cutoffs (PSV, EDV, RI) follow{" "}

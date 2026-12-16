@@ -48,7 +48,7 @@ const CORE_PAGES: { path: string; label: string; note: string }[] = [
   {
     path: "/support",
     label: "Get support",
-    note: "Priapism (>4hr) rescue ladder by the clock, with the published rescue doses and what the ER actually does to reverse it, plus mental-health and crisis resources.",
+    note: "Emergency guidance for prolonged erections, what to tell the ER team and mental health crisis resources.",
   },
   {
     path: "/about",

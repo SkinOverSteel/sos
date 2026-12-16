@@ -279,6 +279,11 @@ export default function ApomorphineTrochesPage() {
         </Prose>
       </Section>
 
+      <p className="sos-prose sos-prose--base">
+        For context on older treatments, see{" "}
+        <Link href="/learn/withdrawn-erection-drugs">why some ED drugs disappeared</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note

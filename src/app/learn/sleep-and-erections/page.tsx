@@ -70,7 +70,7 @@ export default function SleepAndErectionsPage() {
 
       <KeyTakeaways
         items={[
-          <>In a controlled study, cutting healthy young men to ~5 hours a night for one week lowered daytime <strong>testosterone by about 10&ndash;15%</strong>.</>,
+          <>In a controlled study, restricting ten healthy young men to ~5 hours a night for one week lowered daytime <strong>testosterone by about 10&ndash;15%</strong>.</>,
           <><strong>Obstructive sleep apnea</strong> is strongly associated with erectile dysfunction, through repeated overnight oxygen drops that strain blood vessels.</>,
           <>Treating apnea <em>may</em> help erections, but the evidence is mixed and modest. The bigger reason to treat it is heart and metabolic health.</>,
           <>Loud snoring, witnessed breathing pauses, or waking unrefreshed are a <strong>medical lead worth following</strong>, not a lifestyle footnote.</>,

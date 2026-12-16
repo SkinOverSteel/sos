@@ -451,6 +451,11 @@ export default function PostProstatectomyRehabilitationPage() {
         </Prose>
       </section>
 
+      <p className="sos-prose sos-prose--base">
+        Ask your rehabilitation team whether{" "}
+        <Link href="/learn/pelvic-floor-and-erections">pelvic floor therapy fits your recovery</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note

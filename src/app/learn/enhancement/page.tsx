@@ -229,6 +229,11 @@ export default function EnhancementPage() {
         </Prose>
       </section>
 
+      <p className="sos-prose sos-prose--base">
+        Before relying on a success story, see{" "}
+        <Link href="/learn/pegym-decade">what enhancement forums left out</Link>.
+      </p>
+
       <div className="sos-card sos-card--deep journal-sources">
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>
           Sources &amp; important note

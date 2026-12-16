@@ -166,3 +166,11 @@ test("timeline history does not expand the clipboard summary or carry check-in n
   assert.match(text, /latest observation/);
   assert.doesNotMatch(text, /earlier observation|personal|private/);
 });
+
+test("the text export preserves cost example attribution", () => {
+  const packet: ClinicianPrepPacket = {
+    ...base(),
+    costEstimate: { example: true, mode: "ED", channel: "Retail", annualTotal: 240, monthlyTotal: 20, date: "Nov 2" },
+  };
+  assert.match(packetToPlainText(packet, null), /HYPOTHETICAL EXAMPLE/);
+});
