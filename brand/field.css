@@ -162,7 +162,17 @@
 .sos-index-n, .sos-frame--pad .sos-log-section-head h2 span { color: var(--sos-text-lo); font-variant-numeric: tabular-nums; }
 
 /* ranked directory entries: ledger rows, not cards */
-.sos-entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sos-line); counter-reset: none; }
+.sos-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--sos-line);
+  counter-reset: none;
+}
+.sos-entries > li {
+  /* Kill UA markers even if a parent list-style is lost in the cascade. */
+  list-style: none;
+}
 .sos-entry { position: relative; padding: var(--sos-space-5) 0 var(--sos-space-5) 4.5ch; border-bottom: 1px solid var(--sos-line); }
 .sos-entry__rank { position: absolute; left: 0; top: calc(var(--sos-space-5) + 2px); font: 600 12px var(--sos-mono);
   color: var(--sos-text-lo); font-variant-numeric: tabular-nums; }
