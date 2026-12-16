@@ -216,6 +216,64 @@ export function titleCase(s: string): string {
     .replace(/\bCrossfit\b/g, "CrossFit");
 }
 
+/**
+ * Dedupe key for organization names on city listing pages. Case-folds, strips
+ * punctuation (so "PA" / "P.A." collapse), and collapses whitespace. Display
+ * still goes through titleCase — this is matching only.
+ */
+export function normalizeOrgName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    // Drop periods first so "P.A." and "PA" share a key.
+    .replace(/\./g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** One named clinic after collapsing rows that share a normalizeOrgName key. */
+export type OrgGroup = {
+  key: string;
+  /** Highest-confidence row; drives source / confidence / price line. */
+  primary: Poi;
+  /** Distinct locations under this org, primary first, then by zip then address. */
+  locations: Poi[];
+};
+
+/**
+ * Collapse POIs that share a normalized org name into one group that lists
+ * every address. Specialty-only ("… practice") rows should be filtered out
+ * before calling — they are not organizations.
+ */
+export function groupPoisByOrg(pois: Poi[]): OrgGroup[] {
+  const buckets = new Map<string, Poi[]>();
+  for (const p of pois) {
+    const key = normalizeOrgName(p.n);
+    const list = buckets.get(key);
+    if (list) list.push(p);
+    else buckets.set(key, [p]);
+  }
+
+  const groups: OrgGroup[] = [];
+  for (const [key, rows] of buckets) {
+    const sorted = rows.slice().sort((a, b) => b.cf - a.cf || a.z.localeCompare(b.z) || a.a.localeCompare(b.a));
+    const seenAddr = new Set<string>();
+    const locations: Poi[] = [];
+    for (const row of sorted) {
+      const addrKey = `${row.a.toLowerCase()}|${row.z}`;
+      if (seenAddr.has(addrKey)) continue;
+      seenAddr.add(addrKey);
+      locations.push(row);
+    }
+    groups.push({ key, primary: locations[0]!, locations });
+  }
+
+  return groups.sort(
+    (a, b) => b.primary.cf - a.primary.cf || a.primary.n.localeCompare(b.primary.n),
+  );
+}
+
 // ---- client-side data access (browser only) --------------------------------
 
 export type ZipHit = { zip: string; lat: number; lon: number; city: string; state: string };
