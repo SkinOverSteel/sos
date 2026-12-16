@@ -336,10 +336,9 @@ export default function PenileDopplerPage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
           <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK537320/" target="_blank" rel="noopener noreferrer">StatPearls: Penile Doppler Ultrasound / Duplex Ultrasonography</a>; and{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
           <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>. The figure&apos;s cutoffs (PSV, EDV, RI) follow{" "}
-          <a href="https://www.ajronline.org/doi/10.2214/AJR.19.22141" target="_blank" rel="noopener noreferrer">AJR 2020: Penile Doppler Ultrasound for ED, technique and interpretation</a>{" "}and{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31990215/" target="_blank" rel="noopener noreferrer">AJR 2020: Penile Doppler Ultrasound for ED, technique and interpretation</a>{" "}and{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/33960127/" target="_blank" rel="noopener noreferrer">Andrology 2021: the penile duplex ultrasound, how and when</a>.
         </p>
         <p className="sos-note">

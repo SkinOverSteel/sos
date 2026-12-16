@@ -188,7 +188,7 @@ export default function LowDesirePage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
           <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/low-sexual-desire-and-male-hypoactive-sexual-desire-disorder" target="_blank" rel="noopener noreferrer">EAU Guidelines on Sexual and Reproductive Health: Low Sexual Desire and Male Hypoactive Sexual Desire Disorder</a>;{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>; and the{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>; and the{" "}
           <a href="https://www.issm.info/media/attachments/2021/08/17/03-clinical-guidelines---issm-quick-reference-guide-on-td---vsept2015.pdf" target="_blank" rel="noopener noreferrer">ISSM Quick Reference Guide on Testosterone Deficiency</a>{" "}(screen for low testosterone when desire is low).
         </p>
         <p className="sos-note">

@@ -176,7 +176,7 @@ export default function SignalPage() {
             <li><a href="https://pubmed.ncbi.nlm.nih.gov/24011423/" target="_blank" rel="noopener noreferrer">systematic review of ED &amp; cardiovascular disease</a>;</li>
             <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9405076/" target="_blank" rel="noopener noreferrer">review of endothelial dysfunction, ED &amp; CVD</a>;</li>
             <li><a href="https://pubmed.ncbi.nlm.nih.gov/16387561/" target="_blank" rel="noopener noreferrer">Montorsi et al., the artery size hypothesis (Am J Cardiol 2005)</a>{" "}with the calibers as summarized in{" "}<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4442980/" target="_blank" rel="noopener noreferrer">ED and cardiovascular disease (PMC)</a>{" "}and{" "}<a href="https://cuaj.ca/index.php/journal/article/view/2311" target="_blank" rel="noopener noreferrer">Brock, CUAJ 2014</a>; and</li>
-            <li><a href="https://diabetesjournals.org/care/article/34/7/1669/38648/Low-Testosterone-Associated-With-Obesity-and-the" target="_blank" rel="noopener noreferrer">Diabetes Care (low testosterone, metabolic syndrome &amp; T2D)</a>.</li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/21709300/" target="_blank" rel="noopener noreferrer">Diabetes Care (low testosterone, metabolic syndrome &amp; T2D)</a>.</li>
           </ul>
         </div>
         <p className="sos-note">

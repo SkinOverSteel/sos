@@ -204,8 +204,8 @@ export default function TestosteroneTherapyPage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
           <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/testosterone-deficiency-guideline" target="_blank" rel="noopener noreferrer">AUA Testosterone Deficiency Guideline</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK534853/" target="_blank" rel="noopener noreferrer">StatPearls: Androgen Replacement</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29601923/" target="_blank" rel="noopener noreferrer">AUA Testosterone Deficiency Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30521274/" target="_blank" rel="noopener noreferrer">StatPearls: Androgen Replacement</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4111565/" target="_blank" rel="noopener noreferrer">cardiac &amp; metabolic effects of anabolic-steroid abuse</a>; and{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8987149/" target="_blank" rel="noopener noreferrer">reproductive consequences of anabolic-steroid use</a>.
         </p>

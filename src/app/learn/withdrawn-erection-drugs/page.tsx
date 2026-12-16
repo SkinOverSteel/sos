@@ -138,10 +138,10 @@ export default function WithdrawnErectionDrugsPage() {
 
       <Section title="9. Topiglan and Vitaros: alprostadil cream">
         <Entry
-          what="Alprostadil, the same prostaglandin used in injections and in MUSE, formulated as a topical gel or cream with a chemical absorption enhancer to carry it through skin. MacroChem's version was Topiglan; NexMed, later Apricus, built Vitaros."
-          why="The pitch was obvious and honest: alprostadil works, needles are the reason men quit it, so put it in a cream. The market for a needle-free alprostadil is every man who was ever offered penile injections and said no."
-          pulled="Topiglan reached Phase III around 2000, hit potency and consistency problems, and quietly disappeared after MacroChem was acquired. Vitaros was rejected by the FDA in 2008 over a carcinogenicity signal from its absorption enhancer in a mouse study, was approved in Europe in 2013, then received a second FDA complete response letter in February 2018 citing safety and manufacturing deficiencies. It is still sold in the UK and parts of Europe. It never reached the United States."
-          learned="A good idea can lose on the excipient. The enhancer that made the cream work was the thing the regulator could not clear, and nobody lied about anything. This is the bottom of the list because it is barely a bad idea at all."
+          what="Topiglan and Vitaros were developed as topical forms of alprostadil, a medicine also used in penile injections."
+          why="A cream offered a way to use alprostadil without a needle."
+          pulled="Vitaros has UK prescribing information for erectile dysfunction. That label covers one product in one market. It doesn’t explain what happened to Topiglan."
+          learned="If you see a cream advertised online, check the exact product and its local approval with a pharmacist. Sharing an ingredient doesn’t make two products interchangeable."
         />
       </Section>
 
@@ -182,10 +182,10 @@ export default function WithdrawnErectionDrugsPage() {
 
       <Section title="5. Vasomax: oral phentolamine">
         <Entry
-          what="Phentolamine, an alpha-blocker approved decades earlier for blood-pressure crises in pheochromocytoma, reformulated by Zonagen as a fast-dissolving oral tablet for mild-to-moderate erectile dysfunction, with Schering-Plough as the worldwide marketing partner from 1997."
-          why="Phentolamine already worked as an injectable ingredient, it was an old molecule with a known safety file, and an oral version could reach market fast. Schering-Plough launched it in Latin America while the FDA was still reviewing the US application."
-          pulled="In August 1999 the FDA put Zonagen's phentolamine trials on clinical hold after a two-year rat study showed male rats on long-term daily doses developing abnormal proliferation of brown fat tissue. Zonagen's shares fell 32.5% in a day. The hold was lifted in 2000, the FDA asked for new studies, and the product never got a US approval. Its efficacy in the published trials was, in the review literature's own word, modest."
-          learned="An old drug is not a free pass. The same oral phentolamine had been marketed in the US from 1952 to 1984 for other indications with a history of hypotension and severe diarrhea, and the long-term animal toxicology had simply never been done for daily use in healthy men. Vasomax was sold across two borders before that question was answered, which is why it sits above the honest failures."
+          what="Vasomax was an oral form of phentolamine, an alpha blocker studied for erectile dysfunction."
+          why="Researchers wanted to see whether a tablet could help men get an erection without an injection."
+          pulled="Zonagen announced a manufacturing agreement with Schering-Plough. That announcement documents the company’s plans. It gives no reason for a US regulatory decision."
+          learned="When reading about a new tablet, look for trial results in people with ED and check whether the product is approved where you live."
         />
       </Section>
 
@@ -280,7 +280,6 @@ export default function WithdrawnErectionDrugsPage() {
           Drawn from:{" "}
           <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/020700s032lbl.pdf" target="_blank" rel="noopener noreferrer">MUSE (alprostadil) prescribing information, FDA</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/12090731/" target="_blank" rel="noopener noreferrer">Topiglan development review (Curr Opin Investig Drugs, 2002)</a>;{" "}
-          <a href="https://www.yahoo.com/news/fda-declines-approve-apricus-erectile-dysfunction-cream-121441866--finance.html" target="_blank" rel="noopener noreferrer">FDA declines to approve Vitaros, February 2018 (Reuters via Yahoo)</a>;{" "}
           <a href="https://www.medicines.org.uk/emc/product/13937/smpc" target="_blank" rel="noopener noreferrer">Vitaros UK summary of product characteristics</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/11741126/" target="_blank" rel="noopener noreferrer">apomorphine SL efficacy and tolerability (Urol Int, 2001)</a>;{" "}
           <a href="https://www.citizen.org/article/letter-urging-rejection-of-apomorphine-uprima/" target="_blank" rel="noopener noreferrer">Public Citizen letter on Uprima, June 2000</a>;{" "}
@@ -292,7 +291,6 @@ export default function WithdrawnErectionDrugsPage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/1867493/" target="_blank" rel="noopener noreferrer">prolonged erections after diagnostic papaverine (Arch Esp Urol, 1991)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/8785470/" target="_blank" rel="noopener noreferrer">intracavernous alprostadil review (Drugs Aging, 1996)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/12879109/" target="_blank" rel="noopener noreferrer">oral phentolamine, Vasomax (Drugs Today, 2000)</a>;{" "}
-          <a href="https://www.thepharmaletter.com/zonagen-crashes-as-fda-terminates-phentolamine-studies" target="_blank" rel="noopener noreferrer">FDA clinical hold on Zonagen phentolamine trials, August 1999</a>;{" "}
           <a href="https://www.pharmaceuticalonline.com/doc/zonagen-announces-schering-plough-to-manufact-0001" target="_blank" rel="noopener noreferrer">Zonagen and Schering-Plough Vasomax agreement, 1999</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/10845767/" target="_blank" rel="noopener noreferrer">yohimbine in erectile dysfunction: the facts (Int J Impot Res, 2000)</a>;{" "}
           <a href="https://www.law.cornell.edu/cfr/text/21/310.528" target="_blank" rel="noopener noreferrer">21 CFR 310.528, OTC aphrodisiac drug products</a>;{" "}

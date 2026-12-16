@@ -8,9 +8,9 @@ export type Citation = { url: string; title: string };
 
 export const SOURCES: Record<string, Citation[]> = {
   "is-it-helping": [
-    { "url": "https://doi.org/10.1093/ije/dyh299", "title": "Barnett et al. on regression to the mean" },
+    { "url": "https://pubmed.ncbi.nlm.nih.gov/15333621/", "title": "Barnett et al. on regression to the mean" },
     { "url": "https://pubmed.ncbi.nlm.nih.gov/10637462/", "title": "Rosen et al. on the IIEF-5" },
-    { "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline", "title": "AUA Erectile Dysfunction Guideline" }
+    { "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/", "title": "AUA Erectile Dysfunction Guideline" }
   ],
   "apomorphine-troches": [
     {
@@ -60,7 +60,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Steneberg et al. PAN-AMPK activator O304 improves glucose homeostasis and microvascular perfusion in mice and type 2 diabetes patients"
     },
     {
-      "url": "https://diabetesjournals.org/diabetes/article/75/Supplement_1/1782-P/169109/1782-P-Phase-1b-Study-of-AMPK-Mitochondrial",
+      "url": "https://doi.org/10.2337/db26-1782-P",
       "title": "Thieroff-Ekerdt et al. Phase 1b Study of AMPK/Mitochondrial Activator ATX-304 in Prediabetic Obese Participants"
     },
     {
@@ -88,11 +88,11 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "cavernosography": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562253/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32965924/",
       "title": "StatPearls: Erectile Dysfunction"
     },
     {
@@ -100,7 +100,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "NIDDK: Diagnosis of Erectile Dysfunction"
     },
     {
-      "url": "https://journals.lww.com/cmj/fulltext/2019/02200/dynamic_infusion_cavernosometry_and.4.aspx",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30707180/",
       "title": "Chinese Medical Journal 2019 (DICC classification of venous ED)"
     },
     {
@@ -118,7 +118,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "tadalafil, redox homeostasis, and muscle-damage markers (IJERPH, 2021)"
     },
     {
-      "url": "https://jamanetwork.com/journals/jama/fullarticle/1663257",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23478662/",
       "title": "RELAX trial (JAMA, 2013)"
     },
     {
@@ -126,8 +126,8 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "tadalafil-nitrate time-course study (JACC)"
     },
     {
-      "url": "https://www.wada-ama.org/en/resources/scientific-research/can-sildenafil-improve-exercise-performance-moderate-altitude",
-      "title": "WADA-funded altitude research"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30653578/",
+      "title": "Sildenafil and cycling in simulated hypoxia"
     },
     {
       "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895",
@@ -154,7 +154,7 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "delayed-ejaculation": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/disorders-of-ejaculation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34961344/",
       "title": "Disorders of Ejaculation: An AUA/SMSNA Guideline"
     },
     {
@@ -164,7 +164,7 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "ed-workup": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     },
     {
@@ -172,13 +172,13 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "NIDDK: Diagnosis of Erectile Dysfunction"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562253/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32965924/",
       "title": "StatPearls: Erectile Dysfunction"
     }
   ],
   "enhancement": [
     {
-      "url": "https://bjui-journals.onlinelibrary.wiley.com/doi/10.1111/bju.15145",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32575166/",
       "title": "systematic review of penile enhancement interventions (BJU Int)"
     },
     {
@@ -198,8 +198,8 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "USADA on BPC-157"
     },
     {
-      "url": "https://www.wada-ama.org/en/prohibited-list",
-      "title": "the WADA Prohibited List"
+      "url": "https://www.usada.org/athletes/substances/prohibited-list/",
+      "title": "USADA guide to the WADA Prohibited List"
     },
     {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3104052/",
@@ -232,22 +232,22 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Brock, CUAJ 2014"
     },
     {
-      "url": "https://diabetesjournals.org/care/article/34/7/1669/38648/Low-Testosterone-Associated-With-Obesity-and-the",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21709300/",
       "title": "Diabetes Care (low testosterone, metabolic syndrome & T2D)"
     }
   ],
   "generic-pde5-value": [
     {
-      "url": "https://academic.oup.com/jsm/article/21/Supplement_1/qdae001.155/7600827",
-      "title": "J. Sexual Medicine: savings with Cost Plus pharmacy for ED"
+      "url": "https://doi.org/10.1093/jsxmed/qdae001.155",
+      "title": "Cost Plus pharmacy price comparison (conference abstract)"
     },
     {
       "url": "https://www.costplusdrugs.com/",
       "title": "Mark Cuban Cost Plus Drugs"
     },
     {
-      "url": "https://www.goodrx.com/healthcare-access/research/differences-in-erectile-dysfunction-medication-prices",
-      "title": "GoodRx: ED medication price differences & pill-splitting"
+      "url": "https://www.fda.gov/drugs/ensuring-safe-use-medicine/tablet-splitting",
+      "title": "FDA guidance on tablet splitting"
     }
   ],
   "hard-flaccid": [
@@ -270,7 +270,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "JEMS prehospital guide to honey-packet complications"
     },
     {
-      "url": "https://academic.oup.com/jsm/article/22/Supplement_4/qdaf320.193/8375191",
+      "url": "https://doi.org/10.1093/jsxmed/qdaf320.193",
       "title": "Hasley et al., priapism after viral honey packets (J Sex Med, 2025)"
     },
     {
@@ -284,11 +284,11 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "how-an-erection-works": [
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513278/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30020650/",
       "title": "StatPearls: Physiology, Erection"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     }
   ],
@@ -298,7 +298,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "EAU Guidelines on Sexual and Reproductive Health: Low Sexual Desire and Male Hypoactive Sexual Desire Disorder"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     },
     {
@@ -336,7 +336,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Rahnema et al., anabolic steroid-induced hypogonadism: diagnosis and treatment (Fertility and Sterility, 2014)"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline (2018)"
     },
     {
@@ -354,21 +354,21 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "morning-erections": [
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513278/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30020650/",
       "title": "StatPearls: Physiology, Erection"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     }
   ],
   "nocturnal-tumescence-testing": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562253/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32965924/",
       "title": "StatPearls: Erectile Dysfunction"
     },
     {
@@ -382,11 +382,11 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "EAU guidance on erectile dysfunction"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK549843/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31751033/",
       "title": "StatPearls: PDE5 Inhibitors"
     },
     {
@@ -428,7 +428,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "telmisartan & insulin sensitivity (systematic review)"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK558978/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32644404/",
       "title": "StatPearls: sildenafil pharmacology & interactions"
     }
   ],
@@ -454,7 +454,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Penile enhancement: a comprehensive and current perspective (Curr Urol, 2025)"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK551618/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31869082/",
       "title": "StatPearls, Penile Fracture"
     },
     {
@@ -496,7 +496,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Dorey G, et al. Pelvic floor exercises for erectile dysfunction, BJU Int 2005"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513278/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30020650/",
       "title": "StatPearls: Physiology, Erection"
     }
   ],
@@ -506,19 +506,15 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "EAU guidance on erectile dysfunction"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
-    },
-    {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537320/",
-      "title": "StatPearls: Penile Doppler Ultrasound / Duplex Ultrasonography"
     },
     {
       "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis",
       "title": "NIDDK: Diagnosis of Erectile Dysfunction"
     },
     {
-      "url": "https://www.ajronline.org/doi/10.2214/AJR.19.22141",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31990215/",
       "title": "AJR 2020: Penile Doppler Ultrasound for ED, technique and interpretation"
     },
     {
@@ -536,7 +532,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "EAU guidance on priapism"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK542217/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31194374/",
       "title": "StatPearls: Alprostadil"
     },
     {
@@ -556,13 +552,13 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Olympia Pharmacy"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/diagnosis-and-management-of-priapism-aua/smsna-guideline-(2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35536142/",
       "title": "AUA/SMSNA Priapism Guideline (2022)"
     }
   ],
   "peyronies-disease": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/peyronies-disease-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26066402/",
       "title": "AUA Peyronie's Disease Guideline"
     },
     {
@@ -570,13 +566,13 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "NIDDK: Penile Curvature (Peyronie's Disease)"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560628/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32809463/",
       "title": "StatPearls: Peyronie Disease"
     }
   ],
   "post-prostatectomy-rehabilitation": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA/SMSNA Erectile Dysfunction Guideline"
     },
     {
@@ -626,7 +622,7 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "premature-ejaculation": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/disorders-of-ejaculation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34961344/",
       "title": "AUA/SMSNA Disorders of Ejaculation Guideline"
     },
     {
@@ -634,7 +630,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "ISSM Guidelines for the Diagnosis & Treatment of PE"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK546701/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31536307/",
       "title": "StatPearls: Premature Ejaculation"
     }
   ],
@@ -648,7 +644,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "EAU guidance on priapism"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/diagnosis-and-management-of-priapism-aua/smsna-guideline-(2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35536142/",
       "title": "AUA/SMSNA Priapism Guideline (2022)"
     },
     {
@@ -656,7 +652,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "CAVERJECT (alprostadil) FDA label"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK542217/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31194374/",
       "title": "StatPearls: Alprostadil"
     }
   ],
@@ -726,11 +722,11 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "psychogenic-ed": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562253/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32965924/",
       "title": "StatPearls: Erectile Dysfunction"
     }
   ],
@@ -744,15 +740,15 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Endocrine Society guideline on testosterone therapy"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/testosterone-deficiency-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29601923/",
       "title": "AUA Testosterone Deficiency Guideline"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532933/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30422528/",
       "title": "StatPearls: Male Hypogonadism"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK278954/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25905189/",
       "title": "Endotext: Assessing Insulin Sensitivity (HOMA-IR)"
     },
     {
@@ -810,7 +806,7 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "shockwave-therapy": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA/SMSNA Erectile Dysfunction Guideline"
     },
     {
@@ -856,7 +852,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Leproult R, Van Cauter E. Effect of 1 week of sleep restriction on testosterone levels in young healthy men, JAMA 2011;305(21):2173–2174"
     },
     {
-      "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013169.pub2/full",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34555186/",
       "title": "Cochrane review: positive airway pressure therapy for erectile dysfunction in men with obstructive sleep apnoea"
     }
   ],
@@ -870,7 +866,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "vacuum erection device review, 30-minute constriction-ring ischemia (Sex Med Rev)"
     },
     {
-      "url": "https://academic.oup.com/smr/article/13/2/172/8016502",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39957431/",
       "title": "Wang, vacuum erectile devices (Sex Med Rev, 2025)"
     },
     {
@@ -898,7 +894,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Endocrine Society guideline on testosterone therapy"
     },
     {
-      "url": "https://doi.org/10.1210/jc.2018-00229",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29562364/",
       "title": "Endocrine Society Clinical Practice Guideline, J Clin Endocrinol Metab. 2018;103(5):1715–1744"
     }
   ],
@@ -908,11 +904,11 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Endocrine Society guideline on testosterone therapy"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/testosterone-deficiency-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29601923/",
       "title": "AUA Testosterone Deficiency Guideline"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534853/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30521274/",
       "title": "StatPearls: Androgen Replacement"
     },
     {
@@ -962,7 +958,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Endocrine Society guideline on testosterone therapy"
     },
     {
-      "url": "https://academic.oup.com/jcem/article/103/5/1715/4939465",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29562364/",
       "title": "Bhasin et al., monitoring guidance, Table 9"
     },
     {
@@ -976,7 +972,7 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "urologist-visit": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     },
     {
@@ -984,17 +980,17 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "NIDDK: Diagnosis of Erectile Dysfunction"
     },
     {
-      "url": "https://www.ahrq.gov/questions/index.html",
-      "title": "AHRQ: Questions To Ask Your Doctor"
+      "url": "https://medlineplus.gov/talkingwithyourdoctor.html",
+      "title": "MedlinePlus on talking with your doctor"
     }
   ],
   "venous-leak": [
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29746858/",
       "title": "AUA Erectile Dysfunction Guideline"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513278/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30020650/",
       "title": "StatPearls: Physiology, Erection"
     },
     {
@@ -1002,8 +998,8 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Nehra A, et al. Mechanisms of venous leakage: a prospective clinicopathological correlation of corporeal function and structure, J Urol 1996"
     },
     {
-      "url": "https://doaj.org/article/477c74fc8c5641a7821883fc0fc7f925",
-      "title": "Erectile Dysfunction and Caverno-venous Leak Disease, J Men's Health 2019"
+      "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction",
+      "title": "EAU guidance on erectile dysfunction"
     }
   ],
   "what-it-costs": [
@@ -1028,10 +1024,6 @@ export const SOURCES: Record<string, Citation[]> = {
     {
       "url": "https://pubmed.ncbi.nlm.nih.gov/12090731/",
       "title": "Topiglan development review (Curr Opin Investig Drugs, 2002)"
-    },
-    {
-      "url": "https://www.yahoo.com/news/fda-declines-approve-apricus-erectile-dysfunction-cream-121441866--finance.html",
-      "title": "FDA declines to approve Vitaros, February 2018 (Reuters via Yahoo)"
     },
     {
       "url": "https://www.medicines.org.uk/emc/product/13937/smpc",
@@ -1076,10 +1068,6 @@ export const SOURCES: Record<string, Citation[]> = {
     {
       "url": "https://pubmed.ncbi.nlm.nih.gov/12879109/",
       "title": "oral phentolamine, Vasomax (Drugs Today, 2000)"
-    },
-    {
-      "url": "https://www.thepharmaletter.com/zonagen-crashes-as-fda-terminates-phentolamine-studies",
-      "title": "FDA clinical hold on Zonagen phentolamine trials, August 1999"
     },
     {
       "url": "https://www.pharmaceuticalonline.com/doc/zonagen-announces-schering-plough-to-manufact-0001",
@@ -1148,8 +1136,8 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Ho et al., doping control analysis of TB-500 in equine urine and plasma (J Chromatogr A, 2012)"
     },
     {
-      "url": "https://www.wada-ama.org/en/prohibited-list",
-      "title": "the WADA Prohibited List (S0 and S2)"
+      "url": "https://www.usada.org/athletes/substances/prohibited-list/",
+      "title": "USADA guide to the WADA Prohibited List"
     },
     {
       "url": "https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/",
@@ -1182,7 +1170,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Gelbard et al., IMPRESS I and II, J Urol 2013"
     },
     {
-      "url": "https://www.auanet.org/guidelines-and-quality/guidelines/peyronies-disease-guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26066402/",
       "title": "AUA Peyronie's Disease Guideline"
     },
     {
@@ -1194,7 +1182,7 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Hurst et al., CORD I (Dupuytren's), NEJM 2009"
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560628/",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32809463/",
       "title": "StatPearls: Peyronie Disease"
     }
   ]

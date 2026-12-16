@@ -368,7 +368,7 @@ export default function WolverineBlendPage() {
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11859134/" target="_blank" rel="noopener noreferrer">Józwiak et al., BPC 157 literature and patent review (Pharmaceuticals, 2025)</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12446177/" target="_blank" rel="noopener noreferrer">McGuire et al., narrative review of BPC-157 for musculoskeletal healing (2025)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/23084823/" target="_blank" rel="noopener noreferrer">Ho et al., doping control analysis of TB-500 in equine urine and plasma (J Chromatogr A, 2012)</a>;{" "}
-          <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" rel="noopener noreferrer">the WADA Prohibited List (S0 and S2)</a>;{" "}
+          <a href="https://www.usada.org/athletes/substances/prohibited-list/" target="_blank" rel="noopener noreferrer">USADA guide to the WADA Prohibited List</a>;{" "}
           <a href="https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/" target="_blank" rel="noopener noreferrer">USADA, BPC-157: experimental peptide creates risk for athletes</a>{" "}and its{" "}
           <a href="https://www.usada.org/athlete-advisory/key-changes-2022-prohibited-list/" target="_blank" rel="noopener noreferrer">2022 Prohibited List advisory</a>;{" "}
           <a href="https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks" target="_blank" rel="noopener noreferrer">FDA, bulk drug substances that may present significant safety risks (503A Category 2)</a>;{" "}

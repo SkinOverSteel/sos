@@ -186,9 +186,9 @@ export default function PrematureEjaculationPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/disorders-of-ejaculation" target="_blank" rel="noopener noreferrer">AUA/SMSNA Disorders of Ejaculation Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/34961344/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Disorders of Ejaculation Guideline</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4184677/" target="_blank" rel="noopener noreferrer">ISSM Guidelines for the Diagnosis &amp; Treatment of PE</a>; and{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK546701/" target="_blank" rel="noopener noreferrer">StatPearls: Premature Ejaculation</a>.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31536307/" target="_blank" rel="noopener noreferrer">StatPearls: Premature Ejaculation</a>.
         </p>
         <p className="sos-note">
           Which

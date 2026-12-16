@@ -174,12 +174,12 @@ export default function PenileInjectionsPage() {
           <a href="https://www.nhs.uk/conditions/priapism-painful-erections/">NHS guidance on priapism and sickle cell disease</a>,{" "}
           <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism">EAU guidance on priapism</a>.{" "}
           Drawn from:{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK542217/" target="_blank" rel="noopener noreferrer">StatPearls: Alprostadil</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31194374/" target="_blank" rel="noopener noreferrer">StatPearls: Alprostadil</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/37078428/" target="_blank" rel="noopener noreferrer">current status of intracavernosal injection therapy in ED</a>; the{" "}
           <a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a295fc1e-d82c-4f44-bc2d-a552bf594c98" target="_blank" rel="noopener noreferrer">CAVERJECT (alprostadil) FDA label</a>; patient dosing guidance from{" "}
           <a href="https://www.defymedical.com/blog/trimix-patient-info-sheet/" target="_blank" rel="noopener noreferrer">Defy Medical (Trimix patient info)</a> and{" "}
           <a href="https://www.olympiapharmacy.com/blog/trimix-injection-dosage-chart-explained/" target="_blank" rel="noopener noreferrer">Olympia Pharmacy</a>; and the{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/diagnosis-and-management-of-priapism-aua/smsna-guideline-(2022)" target="_blank" rel="noopener noreferrer">AUA/SMSNA Priapism Guideline (2022)</a>.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/35536142/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Priapism Guideline (2022)</a>.
         </p>
         <p className="sos-note">
           Your prescriber sets and adjusts your dose. Ask for instructions specific to your prescription.

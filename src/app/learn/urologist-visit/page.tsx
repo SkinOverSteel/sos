@@ -316,10 +316,10 @@ export default function UrologistVisitPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}
           (shared decision-making and the evaluation sequence);{" "}
           <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>; and{" "}
-          <a href="https://www.ahrq.gov/questions/index.html" target="_blank" rel="noopener noreferrer">AHRQ: Questions To Ask Your Doctor</a>.
+          <a href="https://medlineplus.gov/talkingwithyourdoctor.html" target="_blank" rel="noopener noreferrer">MedlinePlus on talking with your doctor</a>.
         </p>
         <p className="sos-note">
           What

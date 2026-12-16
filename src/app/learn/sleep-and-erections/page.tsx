@@ -149,7 +149,7 @@ export default function SleepAndErectionsPage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/21632481/" target="_blank" rel="noopener noreferrer">Leproult R, Van Cauter E. Effect of 1 week of sleep restriction on testosterone levels in young healthy men, JAMA 2011;305(21):2173&ndash;2174</a>; and the{" "}
-          <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013169.pub2/full" target="_blank" rel="noopener noreferrer">Cochrane review: positive airway pressure therapy for erectile dysfunction in men with obstructive sleep apnoea</a>{" "}(the association is clear; the treatment benefit for ED is uncertain and modest).
+          <a href="https://pubmed.ncbi.nlm.nih.gov/34555186/" target="_blank" rel="noopener noreferrer">Cochrane review: positive airway pressure therapy for erectile dysfunction in men with obstructive sleep apnoea</a>{" "}(the association is clear; the treatment benefit for ED is uncertain and modest).
         </p>
         <p className="sos-note">
           Whether sleep apnea or short

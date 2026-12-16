@@ -401,7 +401,7 @@ export default function PegymDecadePage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/19138361/" target="_blank" rel="noopener noreferrer">Gontero et al., penile extender in Peyronie&apos;s curvature (J Sex Med, 2009)</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3547530/" target="_blank" rel="noopener noreferrer">Chung &amp; Brock, penile traction therapy and Peyronie&apos;s disease review (Ther Adv Urol, 2013)</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12076428/" target="_blank" rel="noopener noreferrer">Penile enhancement: a comprehensive and current perspective (Curr Urol, 2025)</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK551618/" target="_blank" rel="noopener noreferrer">StatPearls, Penile Fracture</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31869082/" target="_blank" rel="noopener noreferrer">StatPearls, Penile Fracture</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/32518654/" target="_blank" rel="noopener noreferrer">Abdessater et al., hard flaccid syndrome: state of current knowledge (Basic Clin Androl, 2020)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/25487360/" target="_blank" rel="noopener noreferrer">Veale et al., &quot;Am I normal?&quot; nomograms for penile length and circumference (BJU Int, 2015)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/12152118/" target="_blank" rel="noopener noreferrer">Mondaini et al., penile length is normal in most men seeking lengthening procedures (Int J Impot Res, 2002)</a>;{" "}

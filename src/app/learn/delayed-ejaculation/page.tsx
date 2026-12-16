@@ -176,7 +176,7 @@ export default function DelayedEjaculationPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/disorders-of-ejaculation" target="_blank" rel="noopener noreferrer">Disorders of Ejaculation: An AUA/SMSNA Guideline</a>{" "}(
+          <a href="https://pubmed.ncbi.nlm.nih.gov/34961344/" target="_blank" rel="noopener noreferrer">Disorders of Ejaculation: An AUA/SMSNA Guideline</a>{" "}(
           <a href="https://pubmed.ncbi.nlm.nih.gov/34961344/" target="_blank" rel="noopener noreferrer">J Urol 2022, PMID 34961344</a>), which defines delayed ejaculation, lists the contributing medications, and states that the pharmacotherapy options are off-label and none are FDA-approved.
         </p>
         <p className="sos-note">

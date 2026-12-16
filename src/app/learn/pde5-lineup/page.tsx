@@ -248,8 +248,8 @@ export default function Pde5LineupPage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
           <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK549843/" target="_blank" rel="noopener noreferrer">StatPearls: PDE5 Inhibitors</a>; and a{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31751033/" target="_blank" rel="noopener noreferrer">StatPearls: PDE5 Inhibitors</a>; and a{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4542406/" target="_blank" rel="noopener noreferrer">comparative review of the available PDE5 inhibitors</a>. The figure&apos;s time-to-peak and half-life values follow the FDA labels for{" "}
           <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/20895s039s042lbl.pdf" target="_blank" rel="noopener noreferrer">Viagra</a>{" "}and{" "}
           <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/021400s011lbl.pdf" target="_blank" rel="noopener noreferrer">Levitra</a>{" "}and the{" "}

@@ -351,7 +351,7 @@ export default function ShockwaveTherapyPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA/SMSNA Erectile Dysfunction Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Erectile Dysfunction Guideline</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/34000480/" target="_blank" rel="noopener noreferrer">SMSNA position statement on restorative therapies, Sex Med 2021</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/22425129/" target="_blank" rel="noopener noreferrer">Vardi et al., sham-controlled trial, J Urol 2012</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/26694904/" target="_blank" rel="noopener noreferrer">Kitrey et al., PDE5 non-responders, J Urol 2016</a>;{" "}

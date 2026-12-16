@@ -153,8 +153,8 @@ export default function MorningErectionsPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK513278/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(nocturnal erections and their REM-sleep basis); and the{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>. For the formal overnight test, see{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(nocturnal erections and their REM-sleep basis); and the{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>. For the formal overnight test, see{" "}
           <Link href="/learn/nocturnal-tumescence-testing">nocturnal tumescence testing</Link>.
         </p>
         <p className="sos-note">

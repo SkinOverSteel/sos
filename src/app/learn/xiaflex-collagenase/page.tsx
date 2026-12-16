@@ -387,10 +387,10 @@ export default function XiaflexCollagenasePage() {
           Drawn from:{" "}
           <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=805cecd0-fd1f-11dd-87af-0800200c9a66" target="_blank" rel="noopener noreferrer">Xiaflex prescribing information (DailyMed)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/23376148/" target="_blank" rel="noopener noreferrer">Gelbard et al., IMPRESS I and II, J Urol 2013</a>;{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/peyronies-disease-guideline" target="_blank" rel="noopener noreferrer">AUA Peyronie&apos;s Disease Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/26066402/" target="_blank" rel="noopener noreferrer">AUA Peyronie&apos;s Disease Guideline</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/28612401/" target="_blank" rel="noopener noreferrer">Abdel Raheem et al., shortened CCH protocol, BJU Int 2017</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/19726771/" target="_blank" rel="noopener noreferrer">Hurst et al., CORD I (Dupuytren&apos;s), NEJM 2009</a>; and{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK560628/" target="_blank" rel="noopener noreferrer">StatPearls: Peyronie Disease</a>.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32809463/" target="_blank" rel="noopener noreferrer">StatPearls: Peyronie Disease</a>.
         </p>
         <p className="sos-note">
           Trial figures are averages

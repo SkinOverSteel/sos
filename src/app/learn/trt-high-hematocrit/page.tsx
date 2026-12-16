@@ -116,7 +116,7 @@ export default function TrtHighHematocritPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://academic.oup.com/jcem/article/103/5/1715/4939465">Bhasin et al., monitoring guidance, Table 9</a>,{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29562364/">Bhasin et al., monitoring guidance, Table 9</a>,{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/24158761/">Bachman et al., testosterone and red cell production</a>,{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/28150363/">Delage et al., blood donation and testosterone replacement therapy</a>.
         </p>

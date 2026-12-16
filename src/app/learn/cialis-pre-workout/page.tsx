@@ -126,15 +126,14 @@ export default function CialisPreWorkoutPage() {
           </div>
           <div className="sos-card">
             <p className="sos-kicker" style={{ marginBottom: "6px" }}>
-              Exercise capacity, class-wide: no lift
+              What did the exercise trials measure?
             </p>
             <Prose size="sm">
-              The largest clean test of PDE5 inhibition and exercise capacity
-              is the RELAX trial: 216 patients, 24 weeks, randomized, and no
-              improvement in peak oxygen consumption. WADA-funded altitude
-              research landed the same way for most athletes: no benefit below
-              roughly 4,000 meters. At sea level, in a gym, there is no
-              performance gap for the drug to close.
+              In RELAX, 216 people with heart failure received sildenafil or
+              placebo. After 24 weeks, sildenafil did no better on peak oxygen
+              uptake. In a separate cycling study at simulated altitude,
+              sildenafil didn’t improve average power. Neither trial tested
+              whether tadalafil helps lifters gain strength.
             </Prose>
           </div>
         </div>
@@ -249,9 +248,9 @@ export default function CialisPreWorkoutPage() {
           Drawn from:{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/17586581/" target="_blank" rel="noopener noreferrer">tadalafil and anaerobic performance (BJSM RCT)</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8508218/" target="_blank" rel="noopener noreferrer">tadalafil, redox homeostasis, and muscle-damage markers (IJERPH, 2021)</a>; the{" "}
-          <a href="https://jamanetwork.com/journals/jama/fullarticle/1663257" target="_blank" rel="noopener noreferrer">RELAX trial (JAMA, 2013)</a>; the{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/23478662/" target="_blank" rel="noopener noreferrer">RELAX trial (JAMA, 2013)</a>; the{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/14642699/" target="_blank" rel="noopener noreferrer">tadalafil-nitrate time-course study (JACC)</a>;{" "}
-          <a href="https://www.wada-ama.org/en/resources/scientific-research/can-sildenafil-improve-exercise-performance-moderate-altitude" target="_blank" rel="noopener noreferrer">WADA-funded altitude research</a>; and the{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30653578/" target="_blank" rel="noopener noreferrer">Sildenafil and cycling in simulated hypoxia</a>; and the{" "}
           <a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895" target="_blank" rel="noopener noreferrer">CIALIS (tadalafil) FDA label</a>.
         </p>
         <p className="sos-note">

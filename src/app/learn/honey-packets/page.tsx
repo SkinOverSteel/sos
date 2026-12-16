@@ -229,7 +229,7 @@ export default function HoneyPacketsPage() {
           <a href="https://www.fda.gov/consumers/health-fraud-scams/tainted-honey-based-products-hidden-active-drug-ingredients" target="_blank" rel="noopener noreferrer">FDA: tainted honey-based products with hidden active drug ingredients</a>{" "}
           (named product findings, lab-confirmed); the{" "}
           <a href="https://www.jems.com/patient-care/the-hidden-dangers-of-honey-packets/" target="_blank" rel="noopener noreferrer">JEMS prehospital guide to honey-packet complications</a>;{" "}
-          <a href="https://academic.oup.com/jsm/article/22/Supplement_4/qdaf320.193/8375191" target="_blank" rel="noopener noreferrer">Hasley et al., priapism after viral honey packets (J Sex Med, 2025)</a>;{" "}
+          <a href="https://doi.org/10.1093/jsxmed/qdaf320.193" target="_blank" rel="noopener noreferrer">Hasley et al., priapism after viral honey packets (J Sex Med, 2025)</a>;{" "}
           <a href="https://recalls-rappels.canada.ca/en/alert-recall/unauthorized-sexual-enhancement-products-may-pose-serious-health-risks" target="_blank" rel="noopener noreferrer">Health Canada: unauthorized sexual-enhancement product seizures</a>; and the{" "}
           <a href="https://www.fda.gov/drugs/medication-health-fraud-notifications/sexual-enhancement-and-energy-product-notifications" target="_blank" rel="noopener noreferrer">FDA sexual-enhancement notification database</a>.
         </p>

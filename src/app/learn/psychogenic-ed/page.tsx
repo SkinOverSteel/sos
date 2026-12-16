@@ -276,9 +276,9 @@ export default function PsychogenicEdPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}
           (evaluation, psychogenic vs. organic); and{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK562253/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32965924/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>{" "}
           (mechanism, sympathetic override, and the role of psychological factors).
         </p>
         <p className="sos-note">

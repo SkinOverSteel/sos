@@ -240,12 +240,12 @@ export default function EnhancementPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://bjui-journals.onlinelibrary.wiley.com/doi/10.1111/bju.15145" target="_blank" rel="noopener noreferrer">systematic review of penile enhancement interventions (BJU Int)</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32575166/" target="_blank" rel="noopener noreferrer">systematic review of penile enhancement interventions (BJU Int)</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/41344863/" target="_blank" rel="noopener noreferrer">ICSM 2024 penile augmentation recommendations</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4708600/" target="_blank" rel="noopener noreferrer">the science of vacuum devices in penile rehabilitation</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2945848/" target="_blank" rel="noopener noreferrer">mineral-oil sclerosing lipogranuloma of the penis</a>;{" "}
           <a href="https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/" target="_blank" rel="noopener noreferrer">USADA on BPC-157</a>;{" "}
-          <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" rel="noopener noreferrer">the WADA Prohibited List</a>; and{" "}
+          <a href="https://www.usada.org/athletes/substances/prohibited-list/" target="_blank" rel="noopener noreferrer">USADA guide to the WADA Prohibited List</a>; and{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3104052/" target="_blank" rel="noopener noreferrer">a review of growth-hormone abuse</a>.
         </p>
         <p className="sos-note">

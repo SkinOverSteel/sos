@@ -165,7 +165,7 @@ export default function PelvicFloorPage() {
           Drawn from:{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/15527607/" target="_blank" rel="noopener noreferrer">Dorey G, et al. Randomised controlled trial of pelvic floor muscle exercises and manometric biofeedback for erectile dysfunction, Br J Gen Pract 2004;54(508):819&ndash;825</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/16104916/" target="_blank" rel="noopener noreferrer">Dorey G, et al. Pelvic floor exercises for erectile dysfunction, BJU Int 2005</a>; and{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK513278/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive role of the pelvic muscles).
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive role of the pelvic muscles).
         </p>
         <p className="sos-note">
           Whether exercises fit your situation, and how to do them

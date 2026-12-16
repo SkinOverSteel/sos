@@ -183,16 +183,11 @@ export default function VenousLeakPage() {
           The honest part: can it be fixed?
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
-          This is where a trustworthy page has to slow down. The <em>condition</em>{" "}
-          is well established and well understood. The <em>cures</em> are not.
-          Surgical venous ligation and, more recently, venous embolization (blocking
-          the leaking veins through a catheter) have a long track record of the
-          same arc: an encouraging early improvement that fades over months to
-          years as new drainage channels open. The published evidence is limited to
-          small series, mostly low-grade, concentrated in carefully
-          selected younger men, and the long-term success numbers are far
-          less impressive than the short-term ones. There is no guideline that
-          endorses venous surgery as a routine fix for leak.
+          The European Association of Urology advises against tying off
+          penile veins because long-term results are poor. Embolization
+          blocks veins through a catheter. If a clinic offers it, ask how
+          it confirmed the diagnosis, how many patients like you it followed
+          for a year and how many still needed other ED treatment.
         </Prose>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           What that leaves is usually <strong>managing erectile function</strong>{" "}
@@ -225,10 +220,10 @@ export default function VenousLeakPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}(vascular evaluation);{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/books/NBK513278/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive mechanism);{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}(vascular evaluation);{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive mechanism);{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/8808863/" target="_blank" rel="noopener noreferrer">Nehra A, et al. Mechanisms of venous leakage: a prospective clinicopathological correlation of corporeal function and structure, J Urol 1996</a>{" "}(smooth muscle and connective-tissue pathophysiology); and{" "}
-          <a href="https://doaj.org/article/477c74fc8c5641a7821883fc0fc7f925" target="_blank" rel="noopener noreferrer">Erectile Dysfunction and Caverno-venous Leak Disease, J Men&apos;s Health 2019</a>{" "}(diagnosis and the limited, mostly low-grade treatment evidence).
+          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction" target="_blank" rel="noopener noreferrer">EAU guidance on erectile dysfunction</a>{" "}(diagnosis and venous ligation).
         </p>
         <p className="sos-note">
           Whether a venous leak is your problem, which tests you need, and

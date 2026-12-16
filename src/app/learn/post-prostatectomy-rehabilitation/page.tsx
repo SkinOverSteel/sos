@@ -462,7 +462,7 @@ export default function PostProstatectomyRehabilitationPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA/SMSNA Erectile Dysfunction Guideline</a>;{" "}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Erectile Dysfunction Guideline</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/9302132/" target="_blank" rel="noopener noreferrer">Montorsi et al., early alprostadil after prostatectomy, J Urol 1997</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/18650827/" target="_blank" rel="noopener noreferrer">Padma-Nathan et al., nightly sildenafil, Int J Impot Res 2008</a>;{" "}
           <a href="https://pubmed.ncbi.nlm.nih.gov/18640769/" target="_blank" rel="noopener noreferrer">Montorsi et al., REINVENT, Eur Urol 2008</a>;{" "}

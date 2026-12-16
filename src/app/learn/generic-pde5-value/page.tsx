@@ -78,64 +78,28 @@ export default function GenericPde5ValuePage() {
         </Prose>
       </Section>
 
-      <Section title="The 90-day lever">
+      <Section title="Would a 90-day fill save you money?">
         <Prose size="base">
-          For a steady long-term user, a <strong>90-day supply</strong>{" "}of a
-          generic almost always beats three separate 30-day fills on a per-dose
-          basis, and it&apos;s where the transparent pharmacies price most
-          aggressively. If you take it routinely, ask your prescriber to write the
-          script for 90 days.
+          A conference abstract comparing pharmacy prices found savings
+          on 90-day fills of sildenafil and tadalafil at Cost Plus Drugs.
+          Those were prices at the time of the study. For your prescription,
+          compare one 90-day quote with three 30-day fills, including each
+          delivery fee. For as-needed use, check the actual tablet count.
+        </Prose>
+        <Prose size="base">
+          If you’re still working out whether the medicine helps, ask about
+          a smaller first fill. If you plan to keep taking it, review
+          <Link href="/learn/pde5-long-term"> long-term use</Link> with your prescriber.
         </Prose>
       </Section>
 
-      <Section title="Why a higher strength can cost less per dose">
-        <Prose size="base" style={{ marginBottom: "12px" }}>
-          Here&apos;s the part people mean by &quot;the alpha,&quot; and it&apos;s
-          real. But read the whole thing. Generic ED tablets are often priced{" "}
-          <strong>similarly across strengths</strong>: a higher-strength tablet
-          can cost about the same as a lower one, so per dose it can be far
-          cheaper. Splitting a scored tablet is a well-known cost tactic that can
-          cut a monthly bill by up to half.
-        </Prose>
-        <Prose size="base" style={{ marginBottom: "12px" }}>
-          Two honest caveats keep this from being a free-for-all:
-        </Prose>
-        <ul className="sos-prose" style={list}>
-          <li>
-            <strong>It&apos;s drug- and strength-specific.</strong>{" "}The flat-price
-            pattern holds for sildenafil, but not always for tadalafil: at some
-            pharmacies the 10&nbsp;mg costs several times the 5&nbsp;mg, so
-            splitting saves nothing. Check before you assume.
-          </li>
-          <li>
-            <strong>The dose stays with your prescriber.</strong>{" "}Only certain
-            scored, immediate-release tablets are appropriate to split, your
-            prescription has to be written for it, and a pharmacist should confirm
-            the tablet is splittable. That&apos;s the conversation to have. Not a
-            recipe to run on your own.
-          </li>
-        </ul>
-      </Section>
-
-      <Section title="Only if you're already prescribed it">
-        <Prose>
-          This is about paying less for a <em>legitimate prescription</em>, not a
-          reason to self-source from a{" "}
-          <Link href="/learn/product-forms">gray-market vial</Link>{" "}or to
-          self-escalate. Long-term use, daily dosing, and any interaction with
-          blood-pressure medication still need the supervision covered in{" "}
-          <Link href="/learn/pde5-long-term">PDE5 inhibitors, long term</Link>, and
-          the emerging vascular upside there isn&apos;t a DIY reason to take more.
-          Fill it smart; let your clinician set the dose.
-        </Prose>
-      </Section>
-
-      <Section title="The bottom line">
-        <Prose>
-          The free alpha isn&apos;t a trick: it&apos;s that the medicine is cheap
-          and honest pharmacies exist to prove it. Shop the cash price, buy the
-          90-day generic, and let your prescriber decide the strength. The value is
-          real and fully legitimate.
+      <Section title="Can I split this exact tablet?">
+        <Prose size="base">
+          Ask your prescriber and pharmacist before splitting tablets.
+          Bring the package so they can check the manufacturer, strength
+          and labeling. Check again if the pharmacy changes brands. A
+          different <Link href="/learn/product-forms">formulation</Link> can
+          change how the medicine is delivered.
         </Prose>
       </Section>
 
@@ -145,9 +109,9 @@ export default function GenericPde5ValuePage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
-          <a href="https://academic.oup.com/jsm/article/21/Supplement_1/qdae001.155/7600827" target="_blank" rel="noopener noreferrer">J. Sexual Medicine: savings with Cost Plus pharmacy for ED</a>;{" "}
+          <a href="https://doi.org/10.1093/jsxmed/qdae001.155" target="_blank" rel="noopener noreferrer">Cost Plus pharmacy price comparison (conference abstract)</a>;{" "}
           <a href="https://www.costplusdrugs.com/" target="_blank" rel="noopener noreferrer">Mark Cuban Cost Plus Drugs</a>; and{" "}
-          <a href="https://www.goodrx.com/healthcare-access/research/differences-in-erectile-dysfunction-medication-prices" target="_blank" rel="noopener noreferrer">GoodRx: ED medication price differences &amp; pill-splitting</a>.
+          <a href="https://www.fda.gov/drugs/ensuring-safe-use-medicine/tablet-splitting" target="_blank" rel="noopener noreferrer">FDA guidance on tablet splitting</a>.
         </p>
         <p className="sos-note">
           Prices vary and change; splitting and dosing
@@ -160,14 +124,6 @@ export default function GenericPde5ValuePage() {
     </article>
   );
 }
-
-const list: React.CSSProperties = {
-  listStyle: "none",
-  display: "flex",
-  flexDirection: "column",
-  gap: "14px",
-  fontSize: "16px",
-};
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
