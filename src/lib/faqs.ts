@@ -9,6 +9,36 @@
 export type Faq = { q: string; a: string };
 
 export const faqs: Record<string, Faq[]> = {
+  "bodybuilders-bedroom-paradox": [
+    {
+      q: "Can I still want sex and have trouble keeping an erection?",
+      a: "Yes. Desire and erections can change independently. Say which changed first and whether it happens alone, with a partner or both.",
+    },
+  ],
+  "cialis-generation": [
+    {
+      q: "Does occasional recreational use prove I’ve become dependent on tadalafil?",
+      a: "No. A survey found lower confidence among recreational users of ED medicines. It could not establish which came first or diagnose dependence.",
+    },
+  ],
+  "sex-on-drugs": [
+    {
+      q: "What if we agreed to sex before we went out?",
+      a: "Either person can change their mind. Stop if someone is too impaired to understand, choose or communicate. If they can’t be awakened, call emergency services immediately.",
+    },
+  ],
+  "original-biohackers": [
+    {
+      q: "Was GHB sold as a replacement for a different supplement?",
+      a: "Yes. The CDC documented sellers pitching GHB as a replacement for L-tryptophan. That sales claim established neither equivalent effects nor safety.",
+    },
+  ],
+  "fertility-bill": [
+    {
+      q: "Can a normal testosterone result confirm my sperm count has recovered?",
+      a: "No. A semen analysis measures sperm count directly. Even that result alone can’t predict whether or when a pregnancy will happen.",
+    },
+  ],
   "ghb-supplement-years": [
     {
       q: "Did the FDA approve GHB as a bodybuilding supplement?",
