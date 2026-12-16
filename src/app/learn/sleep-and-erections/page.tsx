@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("sleep-and-erections");
+
 export const metadata: Metadata = {
   title: "Sleep and erections: the overnight connection",
-  description:
-    "How short sleep lowers testosterone, why obstructive sleep apnea is strongly linked to erectile dysfunction through endothelial strain, what treating the sleep problem does and doesn't fix, and why a snoring, unrefreshing night is a medical lead.",
+  description: articleDescription,
   alternates: { canonical: "/learn/sleep-and-erections" },
   openGraph: {
     title: "Sleep and erections: the overnight connection",
-    description:
-      "How short sleep lowers testosterone, why obstructive sleep apnea is strongly linked to erectile dysfunction through endothelial strain, what treating the sleep problem does and doesn't fix, and why a snoring, unrefreshing night is a medical lead.",
+    description: articleDescription,
     url: `${SITE.url}/learn/sleep-and-erections`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Sleep and erections: the overnight connection",
-    description:
-      "How short sleep lowers testosterone, why obstructive sleep apnea is strongly linked to erectile dysfunction through endothelial strain, what treating the sleep problem does and doesn't fix, and why a snoring, unrefreshing night is a medical lead.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Sleep and erections: the overnight connection",
   url: `${SITE.url}/learn/sleep-and-erections`,
-  description:
-    "A patient's guide to how sleep affects erectile function: the effect of sleep restriction on testosterone, the association between obstructive sleep apnea and erectile dysfunction, the endothelial mechanism, and the mixed evidence on CPAP for ED.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Sleep and erectile function" },
   audience: { "@type": "Patient" },
 };

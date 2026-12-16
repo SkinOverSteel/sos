@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("penile-doppler-ultrasound");
+
 export const metadata: Metadata = {
   title: "The penile Doppler ultrasound, explained",
-  description:
-    "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
+  description: articleDescription,
   alternates: { canonical: "/learn/penile-doppler-ultrasound" },
   openGraph: {
     title: "The penile Doppler ultrasound, explained",
-    description:
-      "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
+    description: articleDescription,
     url: `${SITE.url}/learn/penile-doppler-ultrasound`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The penile Doppler ultrasound, explained",
-    description:
-      "The specialized test that measures penile blood flow directly. What happens in the room, why the injection dose can change the result, when a contrast study (cavernosography) comes next, and the exact numbers (PSV, EDV, RI, both sides) to ask for.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The penile Doppler ultrasound, explained",
   url: `${SITE.url}/learn/penile-doppler-ultrasound`,
-  description:
-    "A patient's guide to the dynamic penile duplex Doppler ultrasound: what it measures, why the injection dose matters, when cavernosography is used, and how to read the PSV, EDV, and RI values.",
+  description: articleDescription,
   about: { "@type": "MedicalTest", name: "Penile duplex Doppler ultrasound" },
   audience: { "@type": "Patient" },
 };

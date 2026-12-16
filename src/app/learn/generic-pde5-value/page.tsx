@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("generic-pde5-value");
+
 export const metadata: Metadata = {
   title: "Generic PDE5, filled for less",
-  description:
-    "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
+  description: articleDescription,
   alternates: { canonical: "/learn/generic-pde5-value" },
   openGraph: {
     title: "Generic PDE5, filled for less",
-    description:
-    "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
+    description: articleDescription,
     url: `${SITE.url}/learn/generic-pde5-value`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Generic PDE5, filled for less",
-    description:
-    "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Generic PDE5, filled for less",
   url: `${SITE.url}/learn/generic-pde5-value`,
-  description:
-    "Compare generic sildenafil or tadalafil prices for the same strength and quantity, including shipping, visits and recurring fees.",
+  description: articleDescription,
   audience: { "@type": "Patient" },
 };
 

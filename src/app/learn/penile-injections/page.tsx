@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -11,7 +12,7 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
-const summary = "How prescribers choose and monitor penile injections for ED. Go to the emergency department now for an erection lasting 4 hours or longer or severe pain sooner.";
+const summary = articleSummary("penile-injections");
 
 export const metadata: Metadata = {
   title: "Penile injections, when pills aren't enough",

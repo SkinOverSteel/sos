@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -9,13 +10,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("nocturnal-tumescence-testing");
+
 export const metadata: Metadata = {
   title: "Overnight erection testing (NPT), explained",
-  description: "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
+  description: articleDescription,
   alternates: { canonical: "/learn/nocturnal-tumescence-testing" },
   openGraph: {
     title: "Overnight erection testing (NPT), explained",
-    description: "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
+    description: articleDescription,
     url: `${SITE.url}/learn/nocturnal-tumescence-testing`,
     siteName: SITE.name,
     type: "article",
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Overnight erection testing (NPT), explained",
-    description: "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
+    description: articleDescription,
   },
 };
 
@@ -32,7 +35,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Overnight erection testing (NPT), explained",
   url: `${SITE.url}/learn/nocturnal-tumescence-testing`,
-  description: "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
+  description: articleDescription,
   about: { "@type": "MedicalTest", name: "Nocturnal penile tumescence testing" },
   audience: { "@type": "Patient" },
 };

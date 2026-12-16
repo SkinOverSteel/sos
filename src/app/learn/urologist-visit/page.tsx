@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("urologist-visit");
+
 export const metadata: Metadata = {
   title: "The urologist visit, on your terms",
-  description:
-    "What to expect at the urologist for an ED workup or penile Doppler ultrasound: how to prepare, what to tell them before any test, the numbers to ask for, what it costs, and how to push back when the visit becomes a prescription conveyor belt.",
+  description: articleDescription,
   alternates: { canonical: "/learn/urologist-visit" },
   openGraph: {
     title: "The urologist visit, on your terms",
-    description:
-      "What to expect at the urologist for an ED workup or penile Doppler ultrasound: how to prepare, what to tell them before any test, the numbers to ask for, what it costs, and how to push back when the visit becomes a prescription conveyor belt.",
+    description: articleDescription,
     url: `${SITE.url}/learn/urologist-visit`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The urologist visit, on your terms",
-    description:
-      "What to expect at the urologist for an ED workup or penile Doppler ultrasound: how to prepare, what to tell them before any test, the numbers to ask for, what it costs, and how to push back when the visit becomes a prescription conveyor belt.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The urologist visit, on your terms",
   url: `${SITE.url}/learn/urologist-visit`,
-  description:
-    "A patient-preparation guide to the urology visit for erectile dysfunction: pre-visit preparation, medication disclosure before diagnostic testing, requesting objective results, cost questions, and self-advocacy.",
+  description: articleDescription,
   about: { "@type": "MedicalProcedure", name: "Urology consultation for erectile dysfunction" },
   audience: { "@type": "Patient" },
 };

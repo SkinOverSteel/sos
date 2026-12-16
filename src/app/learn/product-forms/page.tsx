@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -11,15 +12,15 @@ import { Faq } from "@/components/Faq";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("product-forms");
+
 export const metadata: Metadata = {
   title: "What you're actually buying: forms, quality & red flags",
-  description:
-    "How to check a pharmacy license, read an injectable medication label and recognize warning signs before using a vial.",
+  description: articleDescription,
   alternates: { canonical: "/learn/product-forms" },
   openGraph: {
     title: "What you're actually buying",
-    description:
-      "How to check a pharmacy license, read an injectable medication label and recognize warning signs before using a vial.",
+    description: articleDescription,
     url: `${SITE.url}/learn/product-forms`,
     siteName: SITE.name,
     type: "article",
@@ -27,8 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "What you're actually buying",
-    description:
-      "How to check a pharmacy license, read an injectable medication label and recognize warning signs before using a vial.",
+    description: articleDescription,
   },
 };
 
@@ -37,8 +37,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "What you're actually buying: forms, quality & red flags",
   url: `${SITE.url}/learn/product-forms`,
-  description:
-    "How to check a pharmacy license, read an injectable medication label and recognize warning signs before using a vial.",
+  description: articleDescription,
   audience: { "@type": "Patient" },
 };
 

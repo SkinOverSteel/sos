@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
-const summary = "Go to the emergency department now for an erection lasting 4 hours or longer or severe pain sooner. Learn why blood flow matters and what the ER team checks.";
+const summary = articleSummary("priapism-clock");
 
 export const metadata: Metadata = {
   title: "The priapism clock: when to go to the ER",

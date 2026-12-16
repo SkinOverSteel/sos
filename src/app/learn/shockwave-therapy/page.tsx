@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("shockwave-therapy");
+
 export const metadata: Metadata = {
   title: "Shockwave therapy: the regenerative promise, graded",
-  description:
-    "Low-intensity shockwave therapy (LiSWT) for erectile dysfunction: what it does to the tissue, what the sham-controlled trials and meta-analyses found (a few IIEF points, mostly in mild vascular ED), how long it lasts, why guidelines call it investigational, the focused-versus-radial device problem, and who it might genuinely help.",
+  description: articleDescription,
   alternates: { canonical: "/learn/shockwave-therapy" },
   openGraph: {
     title: "Shockwave therapy: the regenerative promise, graded",
-    description:
-      "Low-intensity shockwave therapy (LiSWT) for erectile dysfunction: what it does to the tissue, what the sham-controlled trials and meta-analyses found (a few IIEF points, mostly in mild vascular ED), how long it lasts, why guidelines call it investigational, the focused-versus-radial device problem, and who it might genuinely help.",
+    description: articleDescription,
     url: `${SITE.url}/learn/shockwave-therapy`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Shockwave therapy: the regenerative promise, graded",
-    description:
-      "Low-intensity shockwave therapy (LiSWT) for erectile dysfunction: what it does to the tissue, what the sham-controlled trials and meta-analyses found (a few IIEF points, mostly in mild vascular ED), how long it lasts, why guidelines call it investigational, the focused-versus-radial device problem, and who it might genuinely help.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Shockwave therapy: the regenerative promise, graded",
   url: `${SITE.url}/learn/shockwave-therapy`,
-  description:
-    "Low-intensity extracorporeal shockwave therapy for vasculogenic erectile dysfunction: proposed mechanism, sham-controlled randomized trial evidence, meta-analysis effect sizes, durability, guideline status, device differences between focused and radial units, cost, and use in Peyronie's disease.",
+  description: articleDescription,
   about: {
     "@type": "MedicalTherapy",
     name: "Low-intensity extracorporeal shockwave therapy",

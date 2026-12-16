@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("delayed-ejaculation");
+
 export const metadata: Metadata = {
   title: "Delayed ejaculation: when the finish line keeps moving",
-  description:
-    "Delayed ejaculation and anejaculation, the under-served mirror of premature ejaculation: the recognized definition, the common causes (the medication list first), what a workup looks for, and why no treatment is FDA-approved.",
+  description: articleDescription,
   alternates: { canonical: "/learn/delayed-ejaculation" },
   openGraph: {
     title: "Delayed ejaculation: when the finish line keeps moving",
-    description:
-      "Delayed ejaculation and anejaculation, the under-served mirror of premature ejaculation: the recognized definition, the common causes (the medication list first), what a workup looks for, and why no treatment is FDA-approved.",
+    description: articleDescription,
     url: `${SITE.url}/learn/delayed-ejaculation`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Delayed ejaculation: when the finish line keeps moving",
-    description:
-      "Delayed ejaculation and anejaculation, the under-served mirror of premature ejaculation: the recognized definition, the common causes (the medication list first), what a workup looks for, and why no treatment is FDA-approved.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Delayed ejaculation: when the finish line keeps moving",
   url: `${SITE.url}/learn/delayed-ejaculation`,
-  description:
-    "A patient's guide to delayed ejaculation and anejaculation: the AUA/SMSNA definition, the leading causes (SSRIs and other medications, neurologic, hormonal, and psychogenic), the workup, and the off-label, limited state of treatment.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Delayed ejaculation" },
   audience: { "@type": "Patient" },
 };

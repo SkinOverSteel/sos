@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("premature-ejaculation");
+
 export const metadata: Metadata = {
   title: "Premature ejaculation, honestly",
-  description:
-    "Premature ejaculation is the most common male sexual concern, and one of the most treatable. The difference between lifelong and acquired PE, why it so often tracks with erectile function, and the behavioral and medical options that actually work.",
+  description: articleDescription,
   alternates: { canonical: "/learn/premature-ejaculation" },
   openGraph: {
     title: "Premature ejaculation, honestly",
-    description:
-      "Premature ejaculation is the most common male sexual concern, and one of the most treatable. The difference between lifelong and acquired PE, why it so often tracks with erectile function, and the behavioral and medical options that actually work.",
+    description: articleDescription,
     url: `${SITE.url}/learn/premature-ejaculation`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Premature ejaculation, honestly",
-    description:
-      "Premature ejaculation is the most common male sexual concern, and one of the most treatable. The difference between lifelong and acquired PE, why it so often tracks with erectile function, and the behavioral and medical options that actually work.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Premature ejaculation, honestly",
   url: `${SITE.url}/learn/premature-ejaculation`,
-  description:
-    "Lifelong vs acquired premature ejaculation, its link to erectile dysfunction, and the behavioral and pharmacological treatments supported by guidelines.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Premature ejaculation" },
   audience: { "@type": "Patient" },
 };

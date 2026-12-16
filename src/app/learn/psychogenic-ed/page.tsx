@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("psychogenic-ed");
+
 export const metadata: Metadata = {
   title: "Performance anxiety and psychogenic ED",
-  description:
-    "When the tests are clean and it still fails: how psychogenic ED and performance anxiety work, why the loop feeds itself, how it blends with real blood-flow decline as you age, and what actually breaks it.",
+  description: articleDescription,
   alternates: { canonical: "/learn/psychogenic-ed" },
   openGraph: {
     title: "Performance anxiety and psychogenic ED",
-    description:
-      "When the tests are clean and it still fails: how psychogenic ED and performance anxiety work, why the loop feeds itself, how it blends with real blood-flow decline as you age, and what actually breaks it.",
+    description: articleDescription,
     url: `${SITE.url}/learn/psychogenic-ed`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Performance anxiety and psychogenic ED",
-    description:
-      "When the tests are clean and it still fails: how psychogenic ED and performance anxiety work, why the loop feeds itself, how it blends with real blood-flow decline as you age, and what actually breaks it.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Performance anxiety and psychogenic ED",
   url: `${SITE.url}/learn/psychogenic-ed`,
-  description:
-    "Psychogenic erectile dysfunction and performance anxiety: mechanism, the self-feeding anxiety loop, its overlap with vascular causes, and the behavioral and medical approaches supported by guidelines.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Psychogenic erectile dysfunction" },
   audience: { "@type": "Patient" },
 };

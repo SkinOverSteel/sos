@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
-const summary = "If a ring is stuck on your penis, go to the emergency department now. Learn what to say at triage and how the team checks for injury.";
+const summary = articleSummary("stuck-cock-ring");
 
 export const metadata: Metadata = {
   title: "Stuck cock ring? Go to the ER now",

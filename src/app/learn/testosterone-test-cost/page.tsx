@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -12,8 +13,7 @@ import { Prose } from "@/components/Prose";
 
 const SLUG = "testosterone-test-cost";
 const TITLE = "What a testosterone blood test costs without insurance";
-const DESCRIPTION =
-  "How to budget for two morning draws, compare assay methods, and check the full self-pay price.";
+const DESCRIPTION = articleSummary("testosterone-test-cost");
 
 export const metadata: Metadata = {
   title: TITLE,

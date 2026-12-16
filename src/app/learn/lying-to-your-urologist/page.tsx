@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("lying-to-your-urologist");
+
 export const metadata: Metadata = {
   title: "A brief history of men lying to their urologist",
-  description:
-    "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \"psychogenic\" label. Plus what to actually say.",
+  description: articleDescription,
   alternates: { canonical: "/learn/lying-to-your-urologist" },
   openGraph: {
     title: "A brief history of men lying to their urologist",
-    description:
-      "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \"psychogenic\" label. Plus what to actually say.",
+    description: articleDescription,
     url: `${SITE.url}/learn/lying-to-your-urologist`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "A brief history of men lying to their urologist",
-    description:
-      "What men leave out of the ED visit (the real drug list, gray-market compounds, steroids, poppers, the supplement bag, how often it actually fails), why the research says they do it, and what each omission costs the workup: a mis-dosed Doppler, a hidden nitrate interaction, a missed hypogonadism, a wrong \"psychogenic\" label. Plus what to actually say.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "A brief history of men lying to their urologist",
   url: `${SITE.url}/learn/lying-to-your-urologist`,
-  description:
-    "Patient nondisclosure in the erectile dysfunction workup: what men under-report, the evidence on why, and the concrete diagnostic cost of each omission, with a practical guide to giving a complete history.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };

@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -14,7 +15,7 @@ import { Prose } from "@/components/Prose";
 
 const slug = "retatrutide";
 const title = "Retatrutide: what the TRIUMPH-1 trial found";
-const description = "What the TRIUMPH-1 obesity trial measured at 80 and 104 weeks, how the estimates differ and what the FDA says about compounding retatrutide.";
+const description = articleSummary("retatrutide");
 
 export const metadata: Metadata = {
   title: "Retatrutide (LY3437943): trial data, legal status, and the gray market",

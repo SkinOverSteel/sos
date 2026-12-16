@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("what-it-costs");
+
 export const metadata: Metadata = {
   title: "What ED and testosterone treatment cost, from tests to refills",
-  description:
-    "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
+  description: articleDescription,
   alternates: { canonical: "/learn/what-it-costs" },
   openGraph: {
     title: "What ED and testosterone treatment cost, from tests to refills",
-    description:
-      "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
+    description: articleDescription,
     url: `${SITE.url}/learn/what-it-costs`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "What ED and testosterone treatment cost, from tests to refills",
-    description:
-      "The price of ED and men's-health therapy is a stack: labs, a consult, the product, and the prescriber's markup. A layer-by-layer journey to getting the most value inside the legal channel in your jurisdiction.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "What ED and testosterone treatment cost, from tests to refills",
   url: `${SITE.url}/learn/what-it-costs`,
-  description:
-    "A layer-by-layer breakdown of what men's-health therapy costs (labs, consult, product, and prescriber markup) and how to get value within the legal channel.",
+  description: articleDescription,
   audience: { "@type": "Patient" },
 };
 

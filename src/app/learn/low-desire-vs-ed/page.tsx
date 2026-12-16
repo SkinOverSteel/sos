@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("low-desire-vs-ed");
+
 export const metadata: Metadata = {
   title: "Low desire vs. ED: wanting to, and being able to",
-  description:
-    "Low libido and erectile dysfunction are different problems with different workups. How to tell them apart, why the distinction matters, what testosterone does and doesn't explain, and why guidelines say to screen for low testosterone without reaching for it by reflex.",
+  description: articleDescription,
   alternates: { canonical: "/learn/low-desire-vs-ed" },
   openGraph: {
     title: "Low desire vs. ED: wanting to, and being able to",
-    description:
-      "Low libido and erectile dysfunction are different problems with different workups. How to tell them apart, why the distinction matters, what testosterone does and doesn't explain, and why guidelines say to screen for low testosterone without reaching for it by reflex.",
+    description: articleDescription,
     url: `${SITE.url}/learn/low-desire-vs-ed`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Low desire vs. ED: wanting to, and being able to",
-    description:
-      "Low libido and erectile dysfunction are different problems with different workups. How to tell them apart, why the distinction matters, what testosterone does and doesn't explain, and why guidelines say to screen for low testosterone without reaching for it by reflex.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Low desire vs. ED: wanting to, and being able to",
   url: `${SITE.url}/learn/low-desire-vs-ed`,
-  description:
-    "A patient's guide to distinguishing low sexual desire (male hypoactive sexual desire) from erectile dysfunction: why they are separate systems, how the workup differs, the role and limits of testosterone, and the other common causes of low libido.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Low sexual desire (male hypoactive sexual desire disorder)" },
   audience: { "@type": "Patient" },
 };

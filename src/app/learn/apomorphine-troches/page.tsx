@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("apomorphine-troches");
+
 export const metadata: Metadata = {
   title: "Apomorphine's second act",
-  description:
-    "Apomorphine troches for ED, explained: what the dopamine-agonist actually does, why sublingual apomorphine (Uprima) was withdrawn, what's really inside the compounded sildenafil-tadalafil-apomorphine \"3-in-1\" troches sold by telehealth, and what user feedback says about them.",
+  description: articleDescription,
   alternates: { canonical: "/learn/apomorphine-troches" },
   openGraph: {
     title: "Apomorphine's second act",
-    description:
-      "Apomorphine troches for ED, explained: what the dopamine-agonist actually does, why sublingual apomorphine (Uprima) was withdrawn, what's really inside the compounded sildenafil-tadalafil-apomorphine \"3-in-1\" troches sold by telehealth, and what user feedback says about them.",
+    description: articleDescription,
     url: `${SITE.url}/learn/apomorphine-troches`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Apomorphine's second act",
-    description:
-      "Apomorphine troches for ED, explained: what the dopamine-agonist actually does, why sublingual apomorphine (Uprima) was withdrawn, what's really inside the compounded sildenafil-tadalafil-apomorphine \"3-in-1\" troches sold by telehealth, and what user feedback says about them.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Apomorphine's second act",
   url: `${SITE.url}/learn/apomorphine-troches`,
-  description:
-    "Apomorphine for erectile dysfunction: the Uprima history, the compounded sildenafil-tadalafil-apomorphine troche trend, and what the evidence and user feedback actually show.",
+  description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "Apomorphine" },
   audience: { "@type": "Patient" },
 };

@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -11,15 +12,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("testosterone-therapy");
+
 export const metadata: Metadata = {
   title: "Testosterone therapy, done right",
-  description:
-    "What TRT is and isn't, the diagnosis and monitoring that keep it safe, how to make it affordable through legitimate coverage and cash levers, and the hard line between hormone replacement and anabolic enhancement.",
+  description: articleDescription,
   alternates: { canonical: "/learn/testosterone-therapy" },
   openGraph: {
     title: "Testosterone therapy, done right",
-    description:
-      "What TRT is and isn't, the diagnosis and monitoring that keep it safe, how to make it affordable through legitimate coverage and cash levers, and the hard line between hormone replacement and anabolic enhancement.",
+    description: articleDescription,
     url: `${SITE.url}/learn/testosterone-therapy`,
     siteName: SITE.name,
     type: "article",
@@ -27,8 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Testosterone therapy, done right",
-    description:
-      "What TRT is and isn't, the diagnosis and monitoring that keep it safe, how to make it affordable through legitimate coverage and cash levers, and the hard line between hormone replacement and anabolic enhancement.",
+    description: articleDescription,
   },
 };
 
@@ -37,8 +37,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Testosterone therapy, done right",
   url: `${SITE.url}/learn/testosterone-therapy`,
-  description:
-    "Testosterone replacement therapy: diagnosis, safety monitoring, affordability, and the boundary between replacement and anabolic enhancement.",
+  description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "Testosterone replacement therapy" },
   audience: { "@type": "Patient" },
 };

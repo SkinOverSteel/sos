@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("pde5-lineup");
+
 export const metadata: Metadata = {
   title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
-  description:
-    "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
+  description: articleDescription,
   alternates: { canonical: "/learn/pde5-lineup" },
   openGraph: {
     title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
-    description:
-      "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
+    description: articleDescription,
     url: `${SITE.url}/learn/pde5-lineup`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
-    description:
-      "Viagra vs Cialis vs the rest, answered. How the four PDE5 inhibitors (sildenafil, tadalafil, vardenafil, avanafil) compare on speed, duration, food, and on-demand vs daily, plus the one hard safety rule they all share.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
   url: `${SITE.url}/learn/pde5-lineup`,
-  description:
-    "A comparison of the four PDE5 inhibitors used for erectile dysfunction (sildenafil, tadalafil, vardenafil, and avanafil) across onset, duration, food effect, dosing pattern, and shared safety.",
+  description: articleDescription,
   about: { "@type": "DrugClass", name: "PDE5 inhibitors" },
   audience: { "@type": "Patient" },
 };

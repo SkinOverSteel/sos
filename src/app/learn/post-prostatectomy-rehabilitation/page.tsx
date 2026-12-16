@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -11,15 +12,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("post-prostatectomy-rehabilitation");
+
 export const metadata: Metadata = {
   title: "After prostatectomy: erectile recovery and treatment options",
-  description:
-    "How prostate surgery can affect erections, what rehabilitation studies measured, and which options to discuss with a urologist.",
+  description: articleDescription,
   alternates: { canonical: "/learn/post-prostatectomy-rehabilitation" },
   openGraph: {
     title: "After prostatectomy: erectile recovery and treatment options",
-    description:
-      "How prostate surgery can affect erections, what rehabilitation studies measured, and which options to discuss with a urologist.",
+    description: articleDescription,
     url: `${SITE.url}/learn/post-prostatectomy-rehabilitation`,
     siteName: SITE.name,
     type: "article",
@@ -27,8 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "After prostatectomy: erectile recovery and treatment options",
-    description:
-      "How prostate surgery can affect erections, what rehabilitation studies measured, and which options to discuss with a urologist.",
+    description: articleDescription,
   },
 };
 
@@ -37,8 +37,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "After prostatectomy: erectile recovery and treatment options",
   url: `${SITE.url}/learn/post-prostatectomy-rehabilitation`,
-  description:
-    "Penile rehabilitation after radical prostatectomy: neuropraxia and cavernosal hypoxia, evidence for PDE5 inhibitors, vacuum erection devices and intracavernosal injections, pelvic floor muscle training for erectile function, continence and climacturia, and emerging approaches including NeuroSAFE, stem cells, nerve grafts and shockwave therapy.",
+  description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "Penile rehabilitation after radical prostatectomy" },
   mentions: [
     { "@type": "MedicalCondition", name: "Erectile dysfunction" },

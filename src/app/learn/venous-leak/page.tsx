@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -12,15 +13,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("venous-leak");
+
 export const metadata: Metadata = {
   title: "Venous leak: when the problem is holding, not getting",
-  description:
-    "Corporal veno-occlusive dysfunction, in plain terms: why some men get hard and lose it in minutes, why ED pills often disappoint them, how a duplex Doppler and cavernosometry diagnose it, and the honest state of the surgical fixes.",
+  description: articleDescription,
   alternates: { canonical: "/learn/venous-leak" },
   openGraph: {
     title: "Venous leak: when the problem is holding, not getting",
-    description:
-      "Corporal veno-occlusive dysfunction, in plain terms: why some men get hard and lose it in minutes, why ED pills often disappoint them, how a duplex Doppler and cavernosometry diagnose it, and the honest state of the surgical fixes.",
+    description: articleDescription,
     url: `${SITE.url}/learn/venous-leak`,
     siteName: SITE.name,
     type: "article",
@@ -28,8 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Venous leak: when the problem is holding, not getting",
-    description:
-      "Corporal veno-occlusive dysfunction, in plain terms: why some men get hard and lose it in minutes, why ED pills often disappoint them, how a duplex Doppler and cavernosometry diagnose it, and the honest state of the surgical fixes.",
+    description: articleDescription,
   },
 };
 
@@ -38,8 +38,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Venous leak: when the problem is holding, not getting",
   url: `${SITE.url}/learn/venous-leak`,
-  description:
-    "A patient's guide to corporal veno-occlusive dysfunction (venous leak): the trapping mechanism of a normal erection, why it fails, why PDE5 inhibitors underperform when outflow is the problem, how it is diagnosed, and the limited evidence behind surgical and embolization treatments.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Corporal veno-occlusive dysfunction (venous leak)" },
   audience: { "@type": "Patient" },
 };

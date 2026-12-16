@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import { BindingDiagram } from "@/components/graphics/BindingDiagram";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
@@ -14,15 +15,15 @@ import { LabBands } from "@/components/figures/LabBands";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("read-your-labs");
+
 export const metadata: Metadata = {
   title: "Read your labs",
-  description:
-    "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
+  description: articleDescription,
   alternates: { canonical: "/learn/read-your-labs" },
   openGraph: {
     title: "Read your labs",
-    description:
-      "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
+    description: articleDescription,
     url: `${SITE.url}/learn/read-your-labs`,
     siteName: SITE.name,
     type: "article",
@@ -30,8 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Read your labs",
-    description:
-      "Decode a men's health workup: total & free testosterone, SHBG, LH/FSH, estradiol, prolactin, fasting glucose/insulin, HbA1c, HOMA-IR, and hs-CRP. What each marker means and why context matters.",
+    description: articleDescription,
   },
 };
 
@@ -40,8 +40,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Read your labs",
   url: `${SITE.url}/learn/read-your-labs`,
-  description:
-    "A plain-language decoder for the hormone and metabolic markers in a men's health workup.",
+  description: articleDescription,
   audience: { "@type": "Patient" },
 };
 

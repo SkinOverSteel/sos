@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("withdrawn-erection-drugs");
+
 export const metadata: Metadata = {
   title: "Every erection drug that got pulled, ranked by how bad the idea was",
-  description:
-    "A ranked countdown of the erectile dysfunction drugs and products that were withdrawn, rejected, banned, or prosecuted: Uprima, yohimbine, Vasomax, papaverine, Topiglan and Vitaros, the nasal apomorphine that never launched, Enzyte, ExtenZe, and the gas-station Rhino wave. What each was, why it sold, why it was pulled, and what the survivors got right.",
+  description: articleDescription,
   alternates: { canonical: "/learn/withdrawn-erection-drugs" },
   openGraph: {
     title: "Every erection drug that got pulled, ranked by how bad the idea was",
-    description:
-      "A ranked countdown of the erectile dysfunction drugs and products that were withdrawn, rejected, banned, or prosecuted: Uprima, yohimbine, Vasomax, papaverine, Topiglan and Vitaros, the nasal apomorphine that never launched, Enzyte, ExtenZe, and the gas-station Rhino wave. What each was, why it sold, why it was pulled, and what the survivors got right.",
+    description: articleDescription,
     url: `${SITE.url}/learn/withdrawn-erection-drugs`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Every erection drug that got pulled, ranked by how bad the idea was",
-    description:
-      "A ranked countdown of the erectile dysfunction drugs and products that were withdrawn, rejected, banned, or prosecuted: Uprima, yohimbine, Vasomax, papaverine, Topiglan and Vitaros, the nasal apomorphine that never launched, Enzyte, ExtenZe, and the gas-station Rhino wave. What each was, why it sold, why it was pulled, and what the survivors got right.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Every erection drug that got pulled, ranked by how bad the idea was",
   url: `${SITE.url}/learn/withdrawn-erection-drugs`,
-  description:
-    "Regulatory history of withdrawn, rejected, and prosecuted erectile dysfunction drugs and products, ranked by evidence at launch, harm, and honesty of marketing.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };

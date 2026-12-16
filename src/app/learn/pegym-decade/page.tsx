@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("pegym-decade");
+
 export const metadata: Metadata = {
   title: "Ten years of r/PEGym, so you don't have to",
-  description:
-    "A veteran's history of the male-enhancement exercise forums: Thunder's Place, MattersOfSize, PEGym, and the Reddit era. The vocabulary, the measuring rituals, the gains logs, the survivorship bias, and what the urology literature actually says about traction, jelqing, injury, and why most men who want to be bigger are already normal.",
+  description: articleDescription,
   alternates: { canonical: "/learn/pegym-decade" },
   openGraph: {
     title: "Ten years of r/PEGym, so you don't have to",
-    description:
-      "A veteran's history of the male-enhancement exercise forums: Thunder's Place, MattersOfSize, PEGym, and the Reddit era. The vocabulary, the measuring rituals, the gains logs, the survivorship bias, and what the urology literature actually says about traction, jelqing, injury, and why most men who want to be bigger are already normal.",
+    description: articleDescription,
     url: `${SITE.url}/learn/pegym-decade`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ten years of r/PEGym, so you don't have to",
-    description:
-      "A veteran's history of the male-enhancement exercise forums: Thunder's Place, MattersOfSize, PEGym, and the Reddit era. The vocabulary, the measuring rituals, the gains logs, the survivorship bias, and what the urology literature actually says about traction, jelqing, injury, and why most men who want to be bigger are already normal.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Ten years of r/PEGym, so you don't have to",
   url: `${SITE.url}/learn/pegym-decade`,
-  description:
-    "An ethnography of the penile enhancement exercise subculture (Thunder's Place, MattersOfSize, PEGym, Reddit) set against the clinical evidence: small-effect traction trials, no trials and documented injuries for manual exercises, and the body-image literature showing most men seeking enlargement have normal anatomy.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Penile injury" },
   audience: { "@type": "Patient" },
 };

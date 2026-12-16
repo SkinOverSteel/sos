@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("telemedicine-visit");
+
 export const metadata: Metadata = {
   title: "What a good telemedicine visit looks like",
-  description:
-    "How to tell a legitimate men's-health telemedicine visit from a pill mill: the green flags of real evaluation, the red flags of a checkout-form prescription, and the questions to ask.",
+  description: articleDescription,
   alternates: { canonical: "/learn/telemedicine-visit" },
   openGraph: {
     title: "What a good telemedicine visit looks like",
-    description:
-      "How to tell a legitimate men's-health telemedicine visit from a pill mill: the green flags of real evaluation, the red flags of a checkout-form prescription, and the questions to ask.",
+    description: articleDescription,
     url: `${SITE.url}/learn/telemedicine-visit`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "What a good telemedicine visit looks like",
-    description:
-      "How to tell a legitimate men's-health telemedicine visit from a pill mill: the green flags of real evaluation, the red flags of a checkout-form prescription, and the questions to ask.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "What a good telemedicine visit looks like",
   url: `${SITE.url}/learn/telemedicine-visit`,
-  description:
-    "Distinguishing legitimate men's-health telemedicine from pill-mill prescribing: evaluation standards, red flags, and questions to ask.",
+  description: articleDescription,
   audience: { "@type": "Patient" },
 };
 

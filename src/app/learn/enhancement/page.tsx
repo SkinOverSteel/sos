@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -13,15 +14,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("enhancement");
+
 export const metadata: Metadata = {
   title: "Enhancement, honestly",
-  description:
-    "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
+  description: articleDescription,
   alternates: { canonical: "/learn/enhancement" },
   openGraph: {
     title: "Enhancement, honestly",
-    description:
-      "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
+    description: articleDescription,
     url: `${SITE.url}/learn/enhancement`,
     siteName: SITE.name,
     type: "article",
@@ -29,8 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Enhancement, honestly",
-    description:
-      "Penis pumps, fillers, traction devices, surgery, jelqing, peptide 'healing stacks' (BPC-157, TB-500), growth hormone, and gray-market injections: the enhancement landscape, mapped and evidence-graded. What legitimately helps, what's temporary, and what causes permanent injury.",
+    description: articleDescription,
   },
 };
 
@@ -39,8 +39,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Enhancement, honestly",
   url: `${SITE.url}/learn/enhancement`,
-  description:
-    "An evidence-graded map of penile enhancement methods (vacuum devices, traction, fillers, surgery, manual techniques, and gray-market injections) covering efficacy, what is temporary, and injury risk.",
+  description: articleDescription,
   about: { "@type": "MedicalProcedure", name: "Penile augmentation" },
   audience: { "@type": "Patient" },
 };

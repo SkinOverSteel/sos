@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -10,15 +11,15 @@ import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("xiaflex-collagenase");
+
 export const metadata: Metadata = {
   title: "Xiaflex: the enzyme that eats the plaque",
-  description:
-    "Xiaflex (collagenase clostridium histolyticum) is the only FDA-approved drug for Peyronie's disease. What the IMPRESS trials delivered (about 17 degrees, not a straight line), the eight-injection course and modeling, the 30 to 90 degree window, the corporal-rupture risk, and the weeks of no sex that come with it.",
+  description: articleDescription,
   alternates: { canonical: "/learn/xiaflex-collagenase" },
   openGraph: {
     title: "Xiaflex: the enzyme that eats the plaque",
-    description:
-      "Xiaflex (collagenase clostridium histolyticum) is the only FDA-approved drug for Peyronie's disease. What the IMPRESS trials delivered (about 17 degrees, not a straight line), the eight-injection course and modeling, the 30 to 90 degree window, the corporal-rupture risk, and the weeks of no sex that come with it.",
+    description: articleDescription,
     url: `${SITE.url}/learn/xiaflex-collagenase`,
     siteName: SITE.name,
     type: "article",
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Xiaflex: the enzyme that eats the plaque",
-    description:
-      "Xiaflex (collagenase clostridium histolyticum) is the only FDA-approved drug for Peyronie's disease. What the IMPRESS trials delivered (about 17 degrees, not a straight line), the eight-injection course and modeling, the 30 to 90 degree window, the corporal-rupture risk, and the weeks of no sex that come with it.",
+    description: articleDescription,
   },
 };
 
@@ -36,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Xiaflex: the enzyme that eats the plaque",
   url: `${SITE.url}/learn/xiaflex-collagenase`,
-  description:
-    "Intralesional collagenase clostridium histolyticum (Xiaflex) for Peyronie's disease: mechanism, IMPRESS trial results, the approved treatment course and penile modeling, candidacy criteria, adverse events including corporal rupture, and its use in Dupuytren's contracture.",
+  description: articleDescription,
   // MedicalTherapy, not Drug: schema.org Drug is also a Product, and Google
   // then demands offers/ratings on an education page.
   about: {

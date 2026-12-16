@@ -1,3 +1,4 @@
+import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import { MaterialSection } from "@/components/graphics/MaterialSection";
@@ -13,13 +14,15 @@ import { VesselCaliber } from "@/components/figures/VesselCaliber";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
+const articleDescription = articleSummary("erectile-function-signal");
+
 export const metadata: Metadata = {
   title: "Erectile function is a signal",
-  description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
+  description: articleDescription,
   alternates: { canonical: "/learn/erectile-function-signal" },
   openGraph: {
     title: "Erectile function is a signal",
-    description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
+    description: articleDescription,
     url: `${SITE.url}/learn/erectile-function-signal`,
     siteName: SITE.name,
     type: "article",
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Erectile function is a signal",
-    description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
+    description: articleDescription,
   },
 };
 
@@ -36,7 +39,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Erectile function is a signal",
   url: `${SITE.url}/learn/erectile-function-signal`,
-  description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
+  description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };
