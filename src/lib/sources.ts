@@ -378,6 +378,10 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "pde5-lineup": [
     {
+      "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction",
+      "title": "EAU guidance on erectile dysfunction"
+    },
+    {
       "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
       "title": "AUA Erectile Dysfunction Guideline"
     },
@@ -497,6 +501,10 @@ export const SOURCES: Record<string, Citation[]> = {
     }
   ],
   "penile-doppler-ultrasound": [
+    {
+      "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction",
+      "title": "EAU guidance on erectile dysfunction"
+    },
     {
       "url": "https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline",
       "title": "AUA Erectile Dysfunction Guideline"
@@ -728,6 +736,14 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "read-your-labs": [
     {
+      "url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction",
+      "title": "EAU guidance on erectile dysfunction"
+    },
+    {
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy",
+      "title": "Endocrine Society guideline on testosterone therapy"
+    },
+    {
       "url": "https://www.auanet.org/guidelines-and-quality/guidelines/testosterone-deficiency-guideline",
       "title": "AUA Testosterone Deficiency Guideline"
     },
@@ -754,8 +770,8 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "AJMC: Retatrutide achieves up to 30.3% average weight loss in Phase 3 TRIUMPH-1 trial"
     },
     {
-      "url": "https://www.medscape.com/viewarticle/retatrutide-data-show-dramatic-weight-loss-other-benefits-2026a1000iz0",
-      "title": "Medscape: Retatrutide data show dramatic weight loss, other benefits"
+      "url": "https://www.prnewswire.com/news-releases/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss-in-pivotal-phase-3-obesity-trial-302778859.html",
+      "title": "Lilly TRIUMPH-1 results, May 21, 2026"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Retatrutide",
@@ -764,6 +780,14 @@ export const SOURCES: Record<string, Citation[]> = {
     {
       "url": "https://www.sec.gov/Archives/edgar/data/0000059478/000005947826000077/q226lillysalesandearningsp.htm",
       "title": "Eli Lilly and Company: Q2 2026 earnings release (Form 8-K)"
+    },
+    {
+      "url": "https://clinicaltrials.gov/study/NCT05929066",
+      "title": "ClinicalTrials.gov study NCT05929066"
+    },
+    {
+      "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
+      "title": "FDA guidance on unapproved GLP-1 drugs"
     }
   ],
   "semen-retention": [
@@ -870,11 +894,19 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "testosterone-test-cost": [
     {
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy",
+      "title": "Endocrine Society guideline on testosterone therapy"
+    },
+    {
       "url": "https://doi.org/10.1210/jc.2018-00229",
       "title": "Endocrine Society Clinical Practice Guideline, J Clin Endocrinol Metab. 2018;103(5):1715–1744"
     }
   ],
   "testosterone-therapy": [
+    {
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy",
+      "title": "Endocrine Society guideline on testosterone therapy"
+    },
     {
       "url": "https://www.auanet.org/guidelines-and-quality/guidelines/testosterone-deficiency-guideline",
       "title": "AUA Testosterone Deficiency Guideline"
@@ -908,6 +940,10 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "trt-fertility": [
     {
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy",
+      "title": "Endocrine Society guideline on testosterone therapy"
+    },
+    {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9243576/",
       "title": "managing spermatogenesis suppression from TRT/AAS"
     },
@@ -922,52 +958,20 @@ export const SOURCES: Record<string, Citation[]> = {
   ],
   "trt-high-hematocrit": [
     {
-      "url": "https://academic.oup.com/jcem/article/103/5/1715/4939465",
-      "title": "Bhasin et al., Endocrine Society Clinical Practice Guideline on Testosterone Therapy (JCEM, 2018), hematocrit monitoring and the >54% stop rule"
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy",
+      "title": "Endocrine Society guideline on testosterone therapy"
     },
     {
-      "url": "https://d56bochluxqnz.cloudfront.net/media/EAU-Guidelines-on-Male-Hypogonadism-2019v2.pdf",
-      "title": "EAU Guidelines on Male Hypogonadism (2019), venesection at >54%"
+      "url": "https://academic.oup.com/jcem/article/103/5/1715/4939465",
+      "title": "Bhasin et al., monitoring guidance, Table 9"
     },
     {
       "url": "https://pubmed.ncbi.nlm.nih.gov/24158761/",
-      "title": "Bachman et al., testosterone induces erythrocytosis via increased EPO and suppressed hepcidin (Am J Physiol Endocrinol Metab, 2014)"
-    },
-    {
-      "url": "https://pubmed.ncbi.nlm.nih.gov/33372284/",
-      "title": "Ganz, erythroferrone, hepcidin, and iron homeostasis (J Cell Physiol, 2021)"
+      "title": "Bachman et al., testosterone and red cell production"
     },
     {
       "url": "https://pubmed.ncbi.nlm.nih.gov/28150363/",
-      "title": "Delage et al., blood donation and testosterone replacement therapy (Transfusion, 2017)"
-    },
-    {
-      "url": "https://www.jomh.org/articles/10.22514/jomh.2024.010",
-      "title": "Kelleher, controlling the polycythemia effect associated with TRT (J Men's Health, 2024)"
-    },
-    {
-      "url": "https://pubmed.ncbi.nlm.nih.gov/11682015/",
-      "title": "normal hematological values at 4,000 m in Bolivia (High Alt Med Biol, 2001)"
-    },
-    {
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34694927/",
-      "title": "subcutaneous testosterone enanthate autoinjector vs IM cypionate outcomes (J Urol, 2021)"
-    },
-    {
-      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-drug-its-kind-polycythemia-vera-rare-blood-disorder",
-      "title": "FDA approval of Mimrylo (rusfertide) for polycythemia vera, VERIFY trial data (August 28, 2026)"
-    },
-    {
-      "url": "https://www.redcrossblood.org/donate-blood/how-to-donate/eligibility-requirements/eligibility-criteria-alphabetical.html",
-      "title": "American Red Cross donor eligibility criteria and donation intervals"
-    },
-    {
-      "url": "https://vorck.com/erythrocytosis.html",
-      "title": "the Vorck erythrocytosis and ferritin page, as the community-document this debate runs on"
-    },
-    {
-      "url": "http://www.sportdw.com/2013/01/lance-armstrong-blood-passport-analysis.html",
-      "title": "analyses of Armstrong's biological passport values"
+      "title": "Delage et al., blood donation and testosterone replacement therapy"
     }
   ],
   "urologist-visit": [

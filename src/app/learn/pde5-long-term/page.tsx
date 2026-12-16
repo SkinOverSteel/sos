@@ -13,13 +13,11 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "PDE5 inhibitors, long term",
-  description:
-    "Why PDE5 inhibitors seem to lose effect, which is usually disease progression rather than tolerance, the emerging case for long-term vascular benefit, and why blood-pressure drug choice (nebivolol, telmisartan) matters when you have both ED and hypertension.",
+  description: "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
   alternates: { canonical: "/learn/pde5-long-term" },
   openGraph: {
     title: "PDE5 inhibitors, long term",
-    description:
-      "Why PDE5 inhibitors seem to lose effect, which is usually disease progression rather than tolerance, the emerging case for long-term vascular benefit, and why blood-pressure drug choice (nebivolol, telmisartan) matters when you have both ED and hypertension.",
+    description: "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
     url: `${SITE.url}/learn/pde5-long-term`,
     siteName: SITE.name,
     type: "article",
@@ -27,8 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "PDE5 inhibitors, long term",
-    description:
-      "Why PDE5 inhibitors seem to lose effect, which is usually disease progression rather than tolerance, the emerging case for long-term vascular benefit, and why blood-pressure drug choice (nebivolol, telmisartan) matters when you have both ED and hypertension.",
+    description: "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
   },
 };
 
@@ -37,8 +34,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "PDE5 inhibitors, long term",
   url: `${SITE.url}/learn/pde5-long-term`,
-  description:
-    "Long-term PDE5 inhibitor use: diminishing returns vs. disease progression, emerging vascular benefits, blood-pressure drug interactions, and safety.",
+  description: "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
   about: { "@type": "MedicalTherapy", name: "PDE5 inhibitor" },
   audience: { "@type": "Patient" },
 };
@@ -88,23 +84,18 @@ export default function Pde5Page() {
         &quot;stopped working&quot; or reach for a bigger effect.
       </Prose>
 
-      <Section title="Why they seem to stop working, and usually haven't">
-        <Prose size="base" style={{ marginBottom: "12px" }}>
-          True tolerance, <em>tachyphylaxis</em>, the drug genuinely wearing out,
-          has <strong>not</strong>{" "}been confirmed clinically. Chronic use
-          doesn&apos;t appear to breed resistance. So when the response fades, the
-          more likely explanation is that the <strong>underlying disease is
-          progressing</strong>: worsening endothelial function, atherosclerosis,
-          or diabetes.
+      <Section title="What changed since the pills worked?">
+        <Prose size="base">
+          Tell your prescriber when you took the medicine, whether you ate
+          beforehand and what other medicines have changed. Food can delay
+          the effect of some pills. Arousal, stress, diabetes and changes
+          in circulation can also affect the response. One disappointing
+          result cannot tell you which explanation fits.
         </Prose>
         <Prose size="base">
-          That reframes &quot;diminishing returns&quot; entirely. It&apos;s less
-          a reason to push the dose and more a reason to look deeper. The fading
-          effect is itself a signal. (That&apos;s the whole thesis of{" "}
-          <Link href="/learn/erectile-function-signal">erectile function is a signal</Link>.)
-          Many apparent &quot;failures&quot; are also fixable inputs (timing and
-          food with some agents, insufficient stimulation, or low testosterone),
-          not the pill quitting.
+          If the change persists, ask whether you need a{" "}
+          <Link href="/learn/ed-workup">fresh evaluation</Link> before
+          changing the dose.
         </Prose>
       </Section>
 
@@ -212,14 +203,9 @@ export default function Pde5Page() {
 
       <Section title="The bottom line">
         <Prose>
-          PDE5 inhibitors probably don&apos;t wear out: your vasculature changing
-          is the likelier story, and that&apos;s a reason to investigate, not just
-          escalate. There&apos;s a real, still-emerging case that they support the
-          endothelium long-term. And if you&apos;re treating blood pressure too,
-          the smart lever isn&apos;t a bigger combined hit. It&apos;s choosing
-          agents like nebivolol and telmisartan that defend erectile function and
-          the metabolism beneath it. Take this to a clinician; the combination has
-          to be built for you and watched.
+          A change in response is worth reviewing with your prescriber.
+          Observational studies cannot show that taking these drugs prevents
+          heart attacks. Never change blood pressure treatment on your own.
         </Prose>
       </Section>
 

@@ -196,7 +196,10 @@ export default function Pde5LineupPage() {
             The rule that isn&apos;t optional: <strong>never combine any of them
             with nitrates</strong> (the heart/chest-pain drugs like
             nitroglycerin, or recreational &quot;poppers&quot;). Together they can
-            drop blood pressure to a dangerous level. Alpha-blockers for the
+            drop blood pressure to a dangerous level. If you have chest pain
+            after taking an ED pill, call emergency services now. Tell the
+            team what you took and when. Do not take nitroglycerin yourself.
+            For a prolonged erection, see <Link href="/support">emergency guidance</Link>. Alpha-blockers for the
             prostate need care too. This is exactly why these stay prescription
             and why the <Link href="/learn/telemedicine-visit">visit</Link>{" "}that
             screens your heart history matters, the same ground covered in{" "}
@@ -245,6 +248,7 @@ export default function Pde5LineupPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
+          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
           <a href="https://www.auanet.org/guidelines-and-quality/guidelines/erectile-dysfunction-(ed)-guideline" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK549843/" target="_blank" rel="noopener noreferrer">StatPearls: PDE5 Inhibitors</a>; and a{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4542406/" target="_blank" rel="noopener noreferrer">comparative review of the available PDE5 inhibitors</a>. The figure&apos;s time-to-peak and half-life values follow the FDA labels for{" "}

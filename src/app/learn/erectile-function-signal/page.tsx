@@ -15,13 +15,11 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Erectile function is a signal",
-  description:
-    "Erectile dysfunction is often the earliest visible sign of cardiovascular or metabolic disease, years before a heart attack or diabetes diagnosis. Why the body flags it here first, and why it's a reason to get a workup.",
+  description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
   alternates: { canonical: "/learn/erectile-function-signal" },
   openGraph: {
     title: "Erectile function is a signal",
-    description:
-      "Erectile dysfunction is often the earliest visible sign of cardiovascular or metabolic disease, years before a heart attack or diabetes diagnosis. Why the body flags it here first, and why it's a reason to get a workup.",
+    description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
     url: `${SITE.url}/learn/erectile-function-signal`,
     siteName: SITE.name,
     type: "article",
@@ -29,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Erectile function is a signal",
-    description:
-      "Erectile dysfunction is often the earliest visible sign of cardiovascular or metabolic disease, years before a heart attack or diabetes diagnosis. Why the body flags it here first, and why it's a reason to get a workup.",
+    description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
   },
 };
 
@@ -39,8 +36,7 @@ const jsonLd = {
   "@type": "MedicalWebPage",
   name: "Erectile function is a signal",
   url: `${SITE.url}/learn/erectile-function-signal`,
-  description:
-    "Erectile dysfunction as an early marker of cardiovascular and metabolic disease, and why it warrants a medical workup.",
+  description: "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
   audience: { "@type": "Patient" },
 };
@@ -93,11 +89,9 @@ export default function SignalPage() {
               The artery size hypothesis, to scale. The same thickness of
               plaque laid into a penile artery (1 to 2 mm), a coronary artery
               (3 to 4 mm), and an internal carotid (5 to 7 mm). The small
-              vessel is nearly shut while the large one barely notices, which
-              is why the plaque burden that impairs an erection may only
-              narrow a coronary by 30 to 40 percent, and why erectile symptoms
-              typically run two to three years ahead of chest symptoms.
-              Plaque thickness illustrative; calibers as published.
+              vessel is nearly shut while the larger one has room for blood
+              to pass. The drawing illustrates one possible mechanism.
+              It cannot predict the timing of heart symptoms.
             </>
           }
         >
@@ -112,11 +106,9 @@ export default function SignalPage() {
               Cardiovascular disease
             </h3>
             <Prose>
-              Research consistently finds ED often precedes cardiovascular
-              disease by roughly <strong>2–5 years</strong>, a window in which
-              risk can actually be measured and lowered. Guidelines increasingly
-              treat new ED as a prompt to screen for cardiovascular risk factors,
-              especially in a younger or otherwise healthy man.
+              In some men with coronary disease, erection problems came
+              before chest symptoms. The timing varies. Ask about your
+              blood pressure, blood sugar, cholesterol and smoking history.
             </Prose>
           </div>
           <div className="journal-claim">

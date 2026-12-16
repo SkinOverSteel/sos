@@ -66,7 +66,8 @@ export default function VenousLeakPage() {
         Losing firmness after a good start can happen for several reasons.
         One possibility is a <strong>venous leak</strong>, where blood
         leaves the erectile tissue too quickly. A clinician can help decide
-        whether testing blood flow would change your care.
+        whether testing blood flow would change your care. Start with{" "}
+        <Link href="/learn/ed-workup">the initial evaluation</Link>.
       </p>
 
       <KeyTakeaways

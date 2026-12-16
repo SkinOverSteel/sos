@@ -101,8 +101,7 @@ export default function TestosteroneTestCostPage() {
           </li>
         </ul>
         <Prose size="base" style={{ marginTop: "14px" }}>
-          The full baseline a clinician wants before talking about therapy is
-          longer than this. It is on{" "}
+          Ask which additional tests would affect your treatment. See{" "}
           <Link href="/labs#baseline">the lab checklists</Link>, with the
           reason for each line.
         </Prose>
@@ -120,14 +119,14 @@ export default function TestosteroneTestCostPage() {
             <strong>Single test or panel.</strong>{" "}Check which markers the panel adds and whether your clinician needs them.
           </li>
           <li>
-            <strong>Going through a clinic.</strong>{" "}The same draw ordered
-            through a clinic is often marked up.{" "}
+            <strong>Going through a clinic.</strong>{" "}Ask for an itemized quote
+            and check whether it includes a visit or a repeat draw.{" "}
             <Link href="/learn/what-it-costs">What it costs</Link> walks the
             whole stack.
           </li>
           <li>
-            <strong>Insurance.</strong>{" "}When there is a documented
-            deficiency, monitoring labs are frequently covered. If you have
+            <strong>Insurance.</strong>{" "}Ask your insurer about coverage
+            and any deductible. With{" "}
             coverage, a clinician&apos;s order may cost you less than
             self-pay. See{" "}
             <Link href="/learn/testosterone-therapy">testosterone therapy, done right</Link>.
@@ -159,6 +158,7 @@ export default function TestosteroneTestCostPage() {
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           The two-draw, early-morning standard and the role of
           free testosterone are from Bhasin S, et al.{" "}
+          <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
           <a href="https://doi.org/10.1210/jc.2018-00229" target="_blank" rel="noopener noreferrer">
             Endocrine Society Clinical Practice Guideline, J Clin Endocrinol
             Metab. 2018;103(5):1715&ndash;1744

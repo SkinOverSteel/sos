@@ -59,11 +59,10 @@ export default function TestosteroneTherapyPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        If you&apos;re on testosterone, or weighing it, almost all of the
-        difference between doing it well and drifting into the gray zone comes
-        down to two things: a <strong>real diagnosis</strong>{" "}and{" "}
-        <strong>real monitoring</strong>. Get those right and TRT is legitimate,
-        boring, effective medicine. Skip them and it becomes something else.
+        Diagnosis starts with symptoms and consistently low testosterone
+        on separate fasting morning tests. If you plan to conceive soon,
+        discuss <Link href="/learn/trt-fertility">fertility before starting TRT</Link>.
+        Ask who will monitor your response and blood count.
       </Prose>
 
       <Section title="What TRT is, and isn't">
@@ -100,7 +99,7 @@ export default function TestosteroneTherapyPage() {
             <strong>Hematocrit</strong>: testosterone can thicken the blood
             (polycythemia). If it climbs too high (above ~54%), therapy is paused.{" "}
             <Link href="/learn/trt-high-hematocrit">The full hematocrit story</Link>,
-            including the donation debate and the myths, has its own page.
+            including what to ask your prescriber, has its own page.
           </li>
           <li>
             <strong>PSA</strong>: a prostate baseline in men over 40, watched for
@@ -204,6 +203,7 @@ export default function TestosteroneTherapyPage() {
         </p>
         <p className="sos-note" style={{ marginBottom: "12px" }}>
           Drawn from:{" "}
+          <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
           <a href="https://www.auanet.org/guidelines-and-quality/guidelines/testosterone-deficiency-guideline" target="_blank" rel="noopener noreferrer">AUA Testosterone Deficiency Guideline</a>;{" "}
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK534853/" target="_blank" rel="noopener noreferrer">StatPearls: Androgen Replacement</a>;{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4111565/" target="_blank" rel="noopener noreferrer">cardiac &amp; metabolic effects of anabolic-steroid abuse</a>; and{" "}

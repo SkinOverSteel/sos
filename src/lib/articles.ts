@@ -46,11 +46,11 @@ export const articles: Article[] = [
   },
   {
     slug: "retatrutide",
-    title: "Retatrutide: the strongest weight-loss data yet, and no lawful way to buy it",
+    title: "Retatrutide: what the TRIUMPH-1 trial found",
     deck:
       "What the Phase 3 TRIUMPH-1 obesity trial showed, why retatrutide is still investigational, and why there is no legitimate pharmacy channel for it.",
     summary:
-      "The investigational GIP/GLP-1/glucagon triple agonist (LY3437943) posted bariatric-range weight loss in Phase 3 TRIUMPH-1, but it is not FDA-approved, cannot be lawfully prescribed or compounded, and the gray-market testosterone-and-erection pitch outruns the evidence. Education only: no sourcing or self-treatment protocol.",
+      "What the TRIUMPH-1 obesity trial measured at 80 and 104 weeks, how the estimates differ and what the FDA says about compounding retatrutide.",
     grade: "emerging",
     section: "Treatment & pharmacology",
     published: "2026-11-10",
@@ -64,7 +64,7 @@ export const articles: Article[] = [
     deck:
       "Why erectile trouble is often the first sign of heart or metabolic disease, and what to do with that.",
     summary:
-      "Often the first visible sign of a vascular or metabolic problem, years before a heart attack or a diabetes diagnosis. Why the body flags it here first, and why it's a reason to get a workup, not to feel shame.",
+      "A persistent change in erections can prompt a check of blood pressure, blood sugar and other cardiovascular risks. Here’s what to discuss at a visit.",
     grade: "established",
     section: "Why it matters",
     published: "2026-07-20",
@@ -240,7 +240,7 @@ export const articles: Article[] = [
     deck:
       "How nocturnal penile tumescence testing works and when it separates a physical cause from a psychological one.",
     summary:
-      "The oldest question in an ED workup: is the wiring intact? Nocturnal penile tumescence testing checks whether you get erections in your sleep, the classic way to separate a physical cause from a psychological one. What the home and clinic versions measure, why the answer is rarely black-and-white, and where it fits now.",
+      "Overnight testing records erections during sleep. A result can inform an ED evaluation but cannot settle the cause on its own.",
     grade: "established",
     section: "The workup",
     published: "2026-08-22",
@@ -301,7 +301,7 @@ export const articles: Article[] = [
     deck:
       "Why sildenafil and tadalafil seem to stop working, and what long-term daily use does to your vessels.",
     summary:
-      "When they seem to stop working, the drug usually hasn't worn out: your vasculature has changed. The emerging case for long-term vascular benefit, and why your blood-pressure drug choice (nebivolol, telmisartan) matters when you have both ED and hypertension.",
+      "A weaker response to an ED pill can have several causes. Review timing, other medicines and health changes with your prescriber before changing the dose.",
     grade: "emerging",
     section: "Treatment & pharmacology",
     published: "2026-07-20",
@@ -322,11 +322,11 @@ export const articles: Article[] = [
   },
   {
     slug: "trt-fertility",
-    title: "TRT and fertility, without the panic",
+    title: "TRT and fertility: what to discuss before starting",
     deck:
       "How testosterone therapy affects sperm count, how reversible it is, and how to protect fertility on TRT.",
     summary:
-      "The fear is that testosterone therapy makes you infertile, full stop. The reality is calmer: TRT suppresses sperm while you're on it, but for most men it's a non-issue, usually reversible, often preventable, and only a real concern if you're actively trying to conceive.",
+      "Testosterone therapy can suppress sperm production. If you want to conceive soon, talk with a fertility specialist before starting. Recovery varies.",
     grade: "established",
     section: "Treatment & pharmacology",
     published: "2026-08-04",
@@ -564,11 +564,11 @@ export const articles: Article[] = [
   {
     slug: "trt-high-hematocrit",
     title:
-      "High hematocrit on TRT: the number that ends therapy, and the bad advice that follows",
+      "High hematocrit on TRT: what to ask your prescriber",
     deck:
       "What high hematocrit on testosterone therapy means, the real threshold, and what blood donation does and does not fix.",
     summary:
-      "Erythrocytosis is the most common TRT side effect, and the advice that follows it is a mess: the guideline's 54% number versus the borrowed 45%, the misread blood-donation studies, the altitude and athlete myths, the delivery-route and BP-drug levers that actually move it, and the ferritin crash from repeated phlebotomy that nobody tests for.",
+      "A rising hematocrit on testosterone therapy needs a prescriber review. Learn what to ask about your blood count, other causes and the limits of blood donation.",
     grade: "emerging",
     section: "Treatment & pharmacology",
     published: "2026-09-05",

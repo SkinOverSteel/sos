@@ -13,9 +13,8 @@ import { sources } from "./sources";
 import { Prose } from "@/components/Prose";
 
 const slug = "retatrutide";
-const title = "Retatrutide: the strongest weight-loss data yet, and no lawful way to buy it";
-const description =
-  "Retatrutide (LY3437943): what the Phase 3 TRIUMPH-1 obesity trial actually showed, why it is still investigational and not FDA-approved, why there is no legitimate pharmacy channel, and why the gray-market men's-health pitch outruns the evidence.";
+const title = "Retatrutide: what the TRIUMPH-1 trial found";
+const description = "What the TRIUMPH-1 obesity trial measured at 80 and 104 weeks, how the estimates differ and what the FDA says about compounding retatrutide.";
 
 export const metadata: Metadata = {
   title: "Retatrutide (LY3437943): trial data, legal status, and the gray market",
@@ -86,13 +85,10 @@ export default function RetatrutidePage() {
       <aside className="sos-card" role="note" style={{ borderLeft: "3px solid var(--sos-emergency)", marginBottom: "32px" }}>
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>The short version</p>
         <Prose size="base">
-          Retatrutide is an investigational triple-hormone drug with some of the
-          largest weight-loss numbers ever reported in a trial. It is also{" "}
-          <strong>not FDA-approved and not lawfully available from any licensed
-          pharmacy</strong>: it cannot be prescribed, and it cannot be compounded.
-          Anything sold online as &quot;retatrutide&quot; is gray-market research
-          product with no guarantee of identity, purity, or dose. The honest move
-          is to read the evidence, not to buy the molecule.<Cite ids={[1, 5]} />
+          The FDA’s December 2, 2026 update says retatrutide is not an
+          ingredient in any FDA-approved drug and cannot be compounded
+          under US federal law. Trial results cannot establish what’s in a
+          vial sold online.<Cite ids={[1, 7]} />
         </Prose>
       </aside>
 
@@ -115,30 +111,31 @@ export default function RetatrutidePage() {
 
       <Section title="What TRIUMPH-1 actually showed">
         <Prose>
-          TRIUMPH-1 is the pivotal Phase 3 obesity trial. Over 80 weeks,
-          participants on the highest dose lost roughly 28% of their body weight
-          on average, against about 2% on placebo; a per-protocol analysis of
-          people who took it as intended reached about 30%. Those are
-          bariatric-surgery-range figures, larger than what semaglutide or
-          tirzepatide reported in their own trials.<Cite ids={[2, 3]} />
+          TRIUMPH-1 enrolled adults with overweight or obesity without
+          type 2 diabetes. At 80 weeks, the sponsor reported an average
+          weight loss of <strong>25.0%</strong> in the group assigned to
+          12 mg and 3.9% with placebo, regardless of whether participants
+          stayed on treatment.<Cite ids={[3, 6]} />
         </Prose>
         <Prose>
-          The trial also reported meaningful cardiometabolic movement, including
-          systolic blood-pressure reductions of up to roughly 12 mm Hg at 80
-          weeks. That is a genuinely large effect, and it is also a reason for
-          caution rather than celebration if you already take a blood-pressure
-          medicine.<Cite ids={[2]} />
+          The same report estimated 28.3% versus 2.2% at 80 weeks under
+          the assumption that participants stayed on treatment. That
+          analysis answers a different question about the same trial.
+        </Prose>
+        <Prose>
+          The <strong>30.3%</strong> figure came from a selected group at
+          104 weeks. Participants in the extension had a starting BMI of
+          at least 35 and had completed 80 weeks on study medication
+          without stopping or permanently reducing the dose. The figure
+          applies to those who continued from the 12 mg group.<Cite ids={[2, 3]} />
         </Prose>
         <p className="sos-note">
-          Read what the number is before you spend it. &quot;28% weight loss over
-          80 weeks in a supervised trial, with dose escalation and monitoring&quot;
-          is not the same as &quot;buy a vial and lose a quarter of your body
-          weight.&quot; The result belongs to the trial conditions that produced
-          it.
+          Correction · We previously described the extension result as an
+          80-week analysis. The follow-up period and eligible population differed.
         </p>
       </Section>
 
-      <Section title="The side-effect profile is real, and some of it is cardiovascular">
+      <Section title="What participants reported">
         <Prose>
           The most common adverse effects are gastrointestinal: nausea, vomiting,
           diarrhea, and constipation, as with the whole GLP-1 class. In TRIUMPH-1,
@@ -147,13 +144,9 @@ export default function RetatrutidePage() {
           That is not a trivial tail.<Cite ids={[3]} />
         </Prose>
         <Prose>
-          Two effects deserve specific attention for men watching their heart and
-          vascular health. Low blood pressure was reported in roughly 9% of
-          participants on the top dose against under 1% on placebo, which matters
-          most if you are already on antihypertensives. And like other drugs in
-          the class, retatrutide is associated with a small rise in resting heart
-          rate. A dedicated cardiovascular-outcomes trial has not reported, so the
-          long-term heart story is genuinely unfinished.<Cite ids={[2, 3]} />
+          Blood pressure changes during the trial do not establish whether
+          treatment prevents heart attacks or strokes. Ask your clinician
+          how weight changes could affect your blood pressure medicines.
         </Prose>
         <p className="sos-note">
           Some participants also reported dysesthesia, a burning or altered skin
@@ -163,27 +156,12 @@ export default function RetatrutidePage() {
         </p>
       </Section>
 
-      <Section title="Where it stands with the FDA: filed is not approved">
+      <Section title="What the FDA has said">
         <Prose>
-          As of this writing, retatrutide is <strong>investigational and not
-          FDA-approved</strong>. Lilly has reported additional positive Phase 3
-          results and has said it intends to file for regulatory approval; public
-          summaries describe a planned submission in early 2027. A filing is a
-          request, not a decision: no approval exists and no FDA action date has
-          been set.<Cite ids={[1, 5]} />
+          A company announcement about plans to submit a drug for review
+          is separate from an FDA decision. Check the agency’s current
+          guidance before relying on a claim about US availability.<Cite ids={[5, 7]} />
         </Prose>
-        <Prose>
-          There has also been a reported disagreement over whether retatrutide is
-          regulated as a biologic, which can affect the filing pathway and
-          timing. The practical takeaway does not change: until the FDA acts,
-          there is no approved retatrutide product and no approved label, dose, or
-          indication to rely on.<Cite ids={[5]} />
-        </Prose>
-        <p className="sos-note">
-          Approval status for an investigational drug can move. We checked it for
-          this piece; verify the current status before you act on anything you
-          read about retatrutide anywhere, including here.
-        </p>
       </Section>
 
       <Section title="Why there is no legitimate way to buy it yet">
@@ -275,7 +253,7 @@ export default function RetatrutidePage() {
           ))}
         </ul>
         <p className="sos-note" style={{ marginTop: "20px" }}>
-          Evidence and regulatory status checked November 10, 2026. Emerging grade
+          US regulatory information reflects the FDA update of December 2, 2026. Emerging grade
           reflects strong but still-maturing Phase 3 efficacy, an unfinished
           cardiovascular-outcomes picture, and an investigational legal status that
           can change. Trial figures are rounded and attributed; company material is
