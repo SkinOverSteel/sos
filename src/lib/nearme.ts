@@ -216,6 +216,97 @@ export function titleCase(s: string): string {
     .replace(/\bCrossfit\b/g, "CrossFit");
 }
 
+/** One render-time cleanup. The dataset on disk is left alone. */
+export type NormalizationChange = {
+  field: "name" | "address";
+  before: string;
+  after: string;
+  reason: string;
+};
+
+const CREDENTIAL_AFTER_STRAY = /^(MD|DO|NP|DDS|DMD)$/i;
+
+const ADDRESS_FIXES: { source: string; replacement: string; reason: string }[] = [
+  { source: "\\bBLVE\\b", replacement: "BLVD", reason: "Blve → Blvd" },
+  { source: "\\bSTEET\\b", replacement: "STREET", reason: "Steet → Street" },
+  { source: "\\bHIGHWY\\b", replacement: "HIGHWAY", reason: "Highwy → Highway" },
+  { source: "\\bAVENU\\b", replacement: "AVENUE", reason: "Avenu → Avenue" },
+  { source: "\\bPKW\\b", replacement: "PKWY", reason: "Pkw → Pkwy" },
+];
+
+function bareToken(token: string): string {
+  return token.replace(/^[^\w]+|[^\w]+$/g, "");
+}
+
+/**
+ * Drop a bare integer that sits between a name token and a credential
+ * ("RINAL PATEL 30 MD PA" → "RINAL PATEL MD PA"). Numbered business names
+ * ("HIGHWAY 30 FAMILY…", "DISTRICT NO 1") stay intact.
+ */
+export function normalizeListingName(name: string): { value: string; changes: NormalizationChange[] } {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const kept: string[] = [];
+  const changes: NormalizationChange[] = [];
+  for (let i = 0; i < parts.length; i++) {
+    const core = bareToken(parts[i]!);
+    const next = i + 1 < parts.length ? bareToken(parts[i + 1]!) : "";
+    const stray =
+      i > 0 &&
+      i < parts.length - 1 &&
+      /^\d+$/.test(core) &&
+      CREDENTIAL_AFTER_STRAY.test(next);
+    if (stray) {
+      changes.push({
+        field: "name",
+        before: name,
+        after: "",
+        reason: `dropped stray token "${parts[i]}" before ${next.toUpperCase()}`,
+      });
+      continue;
+    }
+    kept.push(parts[i]!);
+  }
+  let value = kept.join(" ");
+  value = applyAddressFixes(value, name, changes, "name");
+  for (const change of changes) {
+    if (change.field === "name") change.after = value;
+  }
+  return { value, changes };
+}
+
+/** Fix obvious street-suffix typos in a registry address. */
+export function normalizeListingAddress(address: string): { value: string; changes: NormalizationChange[] } {
+  const changes: NormalizationChange[] = [];
+  const value = applyAddressFixes(address, address, changes, "address");
+  return { value, changes };
+}
+
+function applyAddressFixes(
+  input: string,
+  before: string,
+  changes: NormalizationChange[],
+  field: "name" | "address",
+): string {
+  let value = input;
+  for (const fix of ADDRESS_FIXES) {
+    const pattern = new RegExp(fix.source, "gi");
+    if (!pattern.test(value)) continue;
+    value = value.replace(new RegExp(fix.source, "gi"), fix.replacement);
+    changes.push({ field, before, after: value, reason: fix.reason });
+  }
+  return value;
+}
+
+/** Display name after source-artifact cleanup. */
+export function displayListingName(name: string): string {
+  return titleCase(normalizeListingName(name).value);
+}
+
+/** Display address after source-artifact cleanup. */
+export function displayListingAddress(address: string): string {
+  return titleCase(normalizeListingAddress(address).value);
+}
+
 /**
  * Dedupe key for organization names on city listing pages. Case-folds, strips
  * punctuation (so "PA" / "P.A." collapse), and collapses whitespace. Display

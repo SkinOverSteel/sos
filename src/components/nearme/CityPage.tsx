@@ -9,6 +9,8 @@ import {
   META,
   PUBLISHED_PRICE,
   confidenceLabel,
+  displayListingAddress,
+  displayListingName,
   groupPoisByOrg,
   groupSpecialtyOnlyByZip,
   isSpecialtyOnlyName,
@@ -16,11 +18,14 @@ import {
   metroBySlug,
   metroFor,
   miiBand,
+  normalizeListingAddress,
+  normalizeListingName,
   priceLabel,
   sourceLabel,
   stateByCode,
   titleCase,
   type Kind,
+  type NormalizationChange,
 } from "@/lib/nearme";
 import { cityBySlug, citiesToPrerender, citiesWithPages } from "@/lib/nearme-cities";
 import { poisInCity } from "@/lib/nearme-server";
@@ -97,6 +102,16 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
   const metro = anchor ? metroFor(anchor.lat, anchor.lon) ?? (anchor.m ? metroBySlug(anchor.m) : undefined) : undefined;
   const other: Kind[] = kind === "trt" ? ["glp1", "pharmacy", "gym"] : ["trt", "pharmacy", "gym"];
   const href = `/${kind}/${st.toLowerCase()}/${slug}`;
+  const normalized: NormalizationChange[] = [];
+  for (const p of all) {
+    normalized.push(...normalizeListingName(p.n).changes, ...normalizeListingAddress(p.a).changes);
+  }
+  if (normalized.length) {
+    console.info(
+      `[near-me] normalized ${normalized.length} source artifact${normalized.length === 1 ? "" : "s"} on ${href}:`,
+      normalized.map((c) => `${c.field}: ${c.before} → ${c.after} (${c.reason})`).join(" | "),
+    );
+  }
 
   const jsonLd = [
     {
@@ -110,10 +125,10 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         position: i + 1,
         item: {
           "@type": "MedicalBusiness",
-          name: titleCase(g.primary.n),
+          name: displayListingName(g.primary.n),
           address: {
             "@type": "PostalAddress",
-            streetAddress: titleCase(g.primary.a),
+            streetAddress: displayListingAddress(g.primary.a),
             addressLocality: g.primary.c,
             addressRegion: g.primary.st,
             postalCode: g.primary.z,
@@ -191,7 +206,7 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
               <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="sos-entry__name" style={{ margin: 0 }}>
-                  {titleCase(p.n)}
+                  {displayListingName(p.n)}
                   {multi ? (
                     <span className="sos-note" style={{ marginLeft: 8, fontWeight: 400 }}>
                       {g.locations.length} locations
@@ -202,7 +217,7 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
                   const tip = locationLabel(loc);
                   return (
                     <p key={loc.id} className="sos-note" style={{ margin: "2px 0 0" }}>
-                      {[loc.a && titleCase(loc.a), loc.z].filter(Boolean).join(" · ")}
+                      {[loc.a && displayListingAddress(loc.a), loc.z].filter(Boolean).join(" · ")}
                       {tip ? ` · ${tip}` : ""}
                     </p>
                   );
@@ -232,7 +247,7 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
               </p>
               <ul className="sos-note" style={{ listStyle: "none", margin: "6px 0 0", padding: 0, display: "grid", gap: 4 }}>
                 {g.rows.map((p) => (
-                  <li key={p.id}>{titleCase(p.n)} · {[p.a && titleCase(p.a), p.z].filter(Boolean).join(" · ")} · {confidenceLabel(p.cf)}</li>
+                  <li key={p.id}>{displayListingName(p.n)} · {[p.a && displayListingAddress(p.a), p.z].filter(Boolean).join(" · ")} · {confidenceLabel(p.cf)}</li>
                 ))}
               </ul>
             </div>
