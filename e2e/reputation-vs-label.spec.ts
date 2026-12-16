@@ -1,0 +1,77 @@
+import { test, expect } from "@playwright/test";
+import { articles } from "../src/lib/articles";
+import { categories, published } from "../src/lib/reputation-vs-label/registry";
+
+const hub = "/reputation-vs-label";
+
+test("Learn, footer and filters lead to published spotlights", async ({ page, request }) => {
+  await page.goto("/learn");
+  const link = `a[href="${hub}"]`;
+  await expect(page.locator("footer").locator(link)).toBeVisible();
+  await page.locator("main").locator(link).click();
+  await expect(page).toHaveURL(hub);
+  const cards = page.locator(".sos-lib__item");
+  await expect(cards).toHaveCount(published.length);
+  for (const [category, name] of Object.entries(categories)) {
+    await page.getByRole("button", { name: new RegExp(name) }).click();
+    await expect(cards).toHaveCount(published.filter(e => e.category === category).length);
+  }
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const urls = [...xml.matchAll(/<loc>https?:\/\/[^/]+(\/reputation-vs-label[^<]*)<\/loc>/g)].map(m => m[1]);
+  expect(urls.sort()).toEqual([hub, ...published.map(e => hub + "/" + e.slug)].sort());
+  expect((await request.get(hub + "/unpublished")).status()).toBe(404);
+});
+
+for (const entry of published) {
+  test(`${entry.brand} compares both claims and mirrors its citations`, async ({ page }) => {
+    expect(entry.reputation.length).toBeLessThanOrEqual(180);
+    expect(entry.labelTruth.length).toBeLessThanOrEqual(180);
+    await page.goto(hub + "/" + entry.slug);
+    const article = page.locator("article");
+    await expect(article).toContainText(entry.reputation);
+    await expect(article).toContainText(entry.labelTruth);
+    const schema = JSON.parse(await article.locator('script[type="application/ld+json"]').textContent() ?? "");
+    const links = await article.locator('a[href^="https"]').evaluateAll(nodes => nodes.map(n => n.getAttribute("href")));
+    expect(links).toEqual(schema.citation.map((source: { url: string }) => source.url));
+    expect(links[0]).toContain(entry.dailymedSetId);
+    const columns = article.locator("section");
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [left, right] = await columns.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().top));
+      expect(left === right).toBe(width === 1280);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
+test("Sin Dept links to the nightlife guide and GHB story on a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(hub);
+  const feature = page.getByRole("complementary", { name: /Sin Dept/ });
+  await expect(feature).toContainText("Miami");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await feature.getByRole("link", { name: /Miami and Vegas/ }).click();
+  await expect(page).toHaveURL("/learn/miami-vegas-after-dark");
+  await expect(page.locator('article a[href="tel:911"]')).toBeVisible();
+  await expect(page.locator('article a[href="tel:+18002221222"]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole("link", { name: "Sin Dept." }).click();
+  await feature.getByRole("link", { name: /Xyrem/ }).click();
+  await expect(page).toHaveURL(hub + "/xyrem");
+  await expect(page.locator("article")).toContainText("bodybuilders");
+});
+
+test("Miami After Hours separates the GHB history, label and emergency action", async ({ page }) => {
+  await page.goto(hub);
+  const collection = page.getByRole("region", { name: "Miami After Hours" });
+  const paths = await collection.getByRole("link").evaluateAll(links => links.map(a => a.getAttribute("href")));
+  expect(paths).toEqual(articles.filter(a => a.afterHours).map(a => `/learn/${a.slug}`));
+  await page.getByRole("link", { name: /supplement years/ }).click();
+  await expect(page).toHaveURL("/learn/ghb-supplement-years");
+  const article = page.locator("article");
+  await expect(article).toContainText("health-food stores");
+  await expect(article).toContainText("GHB alone can still cause coma or death");
+  await expect(article.locator('a[href="tel:911"]')).toBeVisible();
+  await article.getByRole("link", { name: "Read the Xyrem label comparison." }).click();
+  await expect(page).toHaveURL(hub + "/xyrem");
+});

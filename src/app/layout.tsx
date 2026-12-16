@@ -111,6 +111,7 @@ export default function RootLayout({
             <nav className="sos-foot__nav" aria-label="Footer">
               {[
                 { href: "/learn", label: "Learn" },
+                { href: "/reputation-vs-label", label: "Reputation vs. Label" },
                 { href: "/tools", label: "Tools" },
                 { href: "/near-me", label: "Near me" },
                 { href: "/log", label: "The Log" },

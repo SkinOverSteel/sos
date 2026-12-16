@@ -1,0 +1,51 @@
+import { AfterHoursArticle, afterHoursMetadata } from "@/components/AfterHoursArticle";
+import { Prose } from "@/components/Prose";
+
+const slug = "recovery-score";
+export const metadata = afterHoursMetadata(slug);
+
+export default function Page() {
+  return (
+    <AfterHoursArticle slug={slug} gradeNote="The grade covers recognized sleep apnea symptoms and limits on diagnosis. It does not validate a specific device.">
+      <Prose>
+        Your watch gives the weekend an 86. Your partner tells you they lay awake listening to you
+        go quiet, then gasp for air. Keep both observations. Lead with the second one.
+      </Prose>
+      <section>
+        <h2>Why two apps disagree</h2>
+        <Prose>
+          Heart rate variability describes how the time between heartbeats changes. Breathing and
+          the length of the recording can change a reading. A short measurement at your desk and an
+          overnight estimate aren’t interchangeable. [1]
+        </Prose>
+        <Prose>
+          The American Academy of Sleep Medicine draws a useful distinction between a consumer
+          estimate and a tool validated for a specific medical purpose. A general readiness score
+          can’t rule out a sleep disorder. [2]
+        </Prose>
+      </section>
+      <section>
+        <h2>Bring the observation, too</h2>
+        <Prose>
+          Frequent loud snoring, pauses in breathing and gasping are recognized sleep apnea
+          symptoms. You might be the last person in the room to know they’re happening. A training
+          partner who notices you falling asleep between meetings has another piece of the picture.
+          [3]
+        </Prose>
+        <Prose>
+          Write down bedtime, time awake, daytime sleepiness and what your partner heard. Bring that
+          alongside the graph to a clinician. If you’re too sleepy to drive, a green score can wait.
+          Get a rested driver. [3–5]
+        </Prose>
+      </section>
+      <section>
+        <h2>The part you can compare</h2>
+        <Prose>
+          Look at ordinary weeks alongside travel weekends. Did your schedule change? Does the
+          sleepiness follow you home? Persistent symptoms on nights you gave yourself enough time to
+          sleep deserve attention even if the app gives you a personal best.
+        </Prose>
+      </section>
+    </AfterHoursArticle>
+  );
+}
