@@ -33,3 +33,19 @@ test("discounts cannot create negative costs and bundled costs flag overlap", as
   await page.locator("#consultCost").fill("0");
   await expect(page.locator(".cost-caution")).toBeHidden();
 });
+
+test("quote question follows the largest current charge and handles a zero total", async ({ page }) => {
+  await page.goto("/tools/treatment-cost");
+  await page.locator("#labCost").fill("0");
+  await page.locator("#consultCost").fill("0");
+  await page.locator("#tab").fill("2");
+  await page.getByRole("button", { name: "Estimate the year" }).click();
+  const question = page.getByTestId("quote-question");
+  await expect(question).toContainText("Medication · 100%");
+  await page.getByRole("button", { name: "Pin estimate" }).click();
+  await page.locator("#tab").fill("0");
+  await expect(question).toContainText("add up to zero");
+  await page.locator("#labCost").fill("50");
+  await expect(question).toContainText("Labs · 100%");
+  await expect(question).toContainText("collection fees");
+});

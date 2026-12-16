@@ -448,7 +448,7 @@ export function FreeTestosteroneCalc() {
                 </div>
                 <small>The band shows your entered limits in {interval.unit}. {comparison.clipped && "The result is beyond the scale, so the marker stops at the edge. "}Comparison uses the estimate before display rounding.</small>
               </>
-            ) : <p>Unclassified. Add a matching free T interval above to compare.</p>}
+            ) : <p>Unclassified. Enter and confirm a matching range to compare. Use the same calculation method and units.</p>}
           </div>
           <Prose className="fraction-context">
             {research || cohort !== "Within"
@@ -457,6 +457,11 @@ export function FreeTestosteroneCalc() {
           </Prose>
           <p className="sos-note">
             Higher SHBG generally lowers the free fraction. Albumin binds testosterone more loosely. This estimate uses {albumin ? "the entered albumin" : "assumed albumin of 4.3 g/dL"}.
+          </p>
+          <p className="sos-note">
+            The percentage tells you how much of your total is unbound. The range
+            compares concentrations. Ask your clinician, “Does my lab use this
+            method, and do my symptoms and the timing of the draw warrant a repeat test?”
           </p>
           <div className="ft-panel">
             <p className="sos-kicker">Total T · population context</p>
