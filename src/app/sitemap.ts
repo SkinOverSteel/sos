@@ -1,3 +1,4 @@
+import { published } from "@/lib/reputation-vs-label/registry";
 import type { MetadataRoute } from "next";
 import { SITE, editorialPath } from "@/lib/site";
 import { articles } from "@/lib/articles";
@@ -11,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/support", priority: 0.8 },
     { path: "/learn", priority: 0.7 },
+    { path: "/reputation-vs-label", priority: 0.7 },
+    ...published.map(({ slug }) => ({ path: `/reputation-vs-label/${slug}`, priority: 0.6 })),
     { path: "/tools", priority: 0.7 },
     { path: "/log", priority: 0.7 },
     ...labCostGuides.map(g => ({ path: `/guides/labs-and-cost/${g.slug}`, priority: 0.5 })),

@@ -1,5 +1,17 @@
 // Ordered by the next question a reader is likely to ask. No catalog fallback.
 export const related: Record<string, string[]> = {
+  "ghb-supplement-years": ["afterparty-consent", "alcohol-free-bodybuilder", "overdose-on-a-night-out"],
+  "sober-at-space": ["miami-vegas-after-dark", "sunday-crash", "afterparty-consent"],
+  "six-am-physique-check": ["alcohol-free-bodybuilder", "recovery-score", "sleep-and-erections"],
+  "alcohol-free-bodybuilder": ["six-am-physique-check", "sober-at-space", "ghb-supplement-years"],
+  "other-side-of-the-pump": ["cialis-pre-workout", "six-am-physique-check", "recovery-score"],
+  "poppers-and-ed-pills": ["lying-to-your-urologist", "honey-packets", "afterparty-consent"],
+  "sunday-crash": ["sober-at-space", "sleep-and-erections", "overdose-on-a-night-out"],
+  "what-was-in-the-pill": ["honey-packets", "poppers-and-ed-pills", "overdose-on-a-night-out"],
+  "afterparty-consent": ["ghb-supplement-years", "poppers-and-ed-pills", "low-desire-vs-ed"],
+  "recovery-score": ["sleep-and-erections", "six-am-physique-check", "morning-erections"],
+  "overdose-on-a-night-out": ["what-was-in-the-pill", "ghb-supplement-years", "afterparty-consent"],
+  "miami-vegas-after-dark": ["lying-to-your-urologist", "pde5-lineup", "sleep-and-erections"],
   "atx-304": ["retatrutide", "training-for-erections", "erectile-function-signal"],
   "retatrutide": ["atx-304", "training-for-erections", "read-your-labs"],
   "erectile-function-signal": ["ed-workup", "urologist-visit", "sleep-and-erections"],

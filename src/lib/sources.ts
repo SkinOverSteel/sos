@@ -7,6 +7,92 @@
 export type Citation = { url: string; title: string };
 
 export const SOURCES: Record<string, Citation[]> = {
+  "ghb-supplement-years": [
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4462042/", "title": "Busardò & Jones · GHB pharmacology, toxicology and withdrawal"},
+    {"url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00001847.htm", "title": "CDC · Multistate outbreak of poisonings associated with gamma hydroxy butyrate, November 1990"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7837237/", "title": "Marinelli et al. · GHB poisoning and withdrawal management"},
+    {"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca", "title": "DailyMed · Xyrem, boxed warning and sections 1, 4, 5 and 14"},
+    {"url": "https://rainn.org/articles/what-is-consent", "title": "RAINN · Consent 101"},
+    {"url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control, when to call 911"},
+    {"url": "https://www.cdc.gov/stop-overdose/response/index.html", "title": "CDC, what to do if you think someone is overdosing"}
+  ],
+  "sober-at-space": [
+    {"url": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-topics/alcohol-facts-and-statistics/alcohol-and-young-adults-ages-18-25", "title": "NIAAA, 2024 US alcohol survey results for ages 18 to 25"},
+    {"url": "https://www.nhtsa.gov/risky-driving/drowsy-driving", "title": "National Highway Traffic Safety Administration, drowsy driving"},
+    {"url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-alcohol-use-disorder", "title": "National Institute on Alcohol Abuse and Alcoholism · Understanding alcohol use disorder"},
+    {"url": "https://www.niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/recommend-evidence-based-treatment-know-options", "title": "National Institute on Alcohol Abuse and Alcoholism · Evidence-based treatment options"}
+  ],
+  "six-am-physique-check": [
+    {"url": "https://medlineplus.gov/ency/article/003084.htm", "title": "MedlinePlus · Unintentional weight gain"},
+    {"url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects", "title": "National Heart, Lung, and Blood Institute · Effects of sleep deficiency"},
+    {"url": "https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html", "title": "CDC · A1C testing for diabetes and prediabetes"}
+  ],
+  "alcohol-free-bodybuilder": [
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3922864/", "title": "Parr et al., alcohol and muscle protein synthesis after exercise, PLOS ONE (2014)"},
+    {"url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers", "title": "National Institute on Alcohol Abuse and Alcoholism · Hangovers"},
+    {"url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects", "title": "National Heart, Lung, and Blood Institute · Effects of sleep deficiency"},
+    {"url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-alcohol-use-disorder", "title": "National Institute on Alcohol Abuse and Alcoholism · Understanding alcohol use disorder"},
+    {"url": "https://www.niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/recommend-evidence-based-treatment-know-options", "title": "National Institute on Alcohol Abuse and Alcoholism · Evidence-based treatment options"}
+  ],
+  "other-side-of-the-pump": [
+    {"url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much", "title": "FDA · How much caffeine is too much?"},
+    {"url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/", "title": "NIH Office of Dietary Supplements · Dietary supplements for exercise"},
+    {"url": "https://www.cdc.gov/heart-disease/about/heart-attack.html", "title": "CDC · Heart attack symptoms and emergency response"},
+    {"url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control, when to call 911"}
+  ],
+  "poppers-and-ed-pills": [
+    {"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b0be196-0c62-461c-94f4-9a35339b4501", "title": "DailyMed, Viagra contraindications, section 4.1"},
+    {"url": "https://medlineplus.gov/druginfo/meds/a699015.html", "title": "MedlinePlus, sildenafil and poppers"},
+    {"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895", "title": "DailyMed · Cialis, contraindications and patient information"},
+    {"url": "https://www.fda.gov/consumers/health-fraud-scams/tainted-honey-based-products-hidden-active-drug-ingredients", "title": "FDA · Honey products with hidden drug ingredients"},
+    {"url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control, when to call 911"},
+    {"url": "https://www.cdc.gov/heart-disease/about/heart-attack.html", "title": "CDC · Heart attack symptoms and emergency response"}
+  ],
+  "sunday-crash": [
+    {"url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers", "title": "National Institute on Alcohol Abuse and Alcoholism · Hangovers"},
+    {"url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects", "title": "National Heart, Lung, and Blood Institute · Effects of sleep deficiency"},
+    {"url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-alcohol-use-disorder", "title": "National Institute on Alcohol Abuse and Alcoholism · Understanding alcohol use disorder"},
+    {"url": "https://www.nimh.nih.gov/health/publications/my-mental-health-do-i-need-help", "title": "National Institute of Mental Health · My mental health, do I need help?"}
+  ],
+  "what-was-in-the-pill": [
+    {"url": "https://www.cdc.gov/mmwr/volumes/72/wr/mm7235a3.htm", "title": "CDC · Overdose deaths with evidence of counterfeit pill use, July 2019–December 2021"},
+    {"url": "https://www.fda.gov/consumers/health-fraud-scams/tainted-honey-based-products-hidden-active-drug-ingredients", "title": "FDA · Honey products with hidden drug ingredients"},
+    {"url": "https://www.cdc.gov/stop-overdose/caring/naloxone.html", "title": "CDC · Lifesaving naloxone"},
+    {"url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control, when to call 911"},
+    {"url": "https://www.cdc.gov/stop-overdose/response/index.html", "title": "CDC, what to do if you think someone is overdosing"}
+  ],
+  "afterparty-consent": [
+    {"url": "https://rainn.org/articles/what-is-consent", "title": "RAINN · Consent 101"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7837237/", "title": "Marinelli et al. · GHB poisoning and withdrawal management"},
+    {"url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control, when to call 911"},
+    {"url": "https://www.cdc.gov/stop-overdose/response/index.html", "title": "CDC, what to do if you think someone is overdosing"},
+    {"url": "https://www.cdc.gov/hiv/prevention/pep.html", "title": "CDC · Preventing HIV with PEP"}
+  ],
+  "recovery-score": [
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5624990/", "title": "Shaffer & Ginsberg · Heart rate variability metrics and norms"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5940440/", "title": "American Academy of Sleep Medicine · Consumer sleep technology position statement"},
+    {"url": "https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms", "title": "National Heart, Lung, and Blood Institute · Sleep apnea symptoms"},
+    {"url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects", "title": "National Heart, Lung, and Blood Institute · Effects of sleep deficiency"},
+    {"url": "https://www.nhtsa.gov/risky-driving/drowsy-driving", "title": "National Highway Traffic Safety Administration, drowsy driving"}
+  ],
+  "overdose-on-a-night-out": [
+    {"url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control, when to call 911"},
+    {"url": "https://www.cdc.gov/stop-overdose/response/index.html", "title": "CDC, what to do if you think someone is overdosing"},
+    {"url": "https://www.cdc.gov/stop-overdose/caring/naloxone.html", "title": "CDC · Lifesaving naloxone"},
+    {"url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-dangers-of-alcohol-overdose", "title": "National Institute on Alcohol Abuse and Alcoholism · Alcohol overdose"},
+    {"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca", "title": "DailyMed · Xyrem, boxed warning and sections 1, 4, 5 and 14"}
+  ],
+  "miami-vegas-after-dark": [
+    { "url": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-topics/alcohol-facts-and-statistics/alcohol-and-young-adults-ages-18-25", "title": "NIAAA, 2024 US alcohol survey results for ages 18 to 25" },
+    { "url": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-topics-z/alcohol-facts-and-statistics/alcohol-and-older-adults-ages-65", "title": "NIAAA, 2024 US alcohol survey results for ages 65 and older" },
+    { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3922864/", "title": "Parr et al., alcohol and muscle protein synthesis after exercise, PLOS ONE (2014)" },
+    { "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca", "title": "DailyMed, Xyrem boxed warning and sections 4–5" },
+    { "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b0be196-0c62-461c-94f4-9a35339b4501", "title": "DailyMed, Viagra contraindications, section 4.1" },
+    { "url": "https://medlineplus.gov/druginfo/meds/a699015.html", "title": "MedlinePlus, sildenafil and poppers" },
+    { "url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control, when to call 911" },
+    { "url": "https://www.cdc.gov/stop-overdose/response/index.html", "title": "CDC, what to do if you think someone is overdosing" },
+    { "url": "https://www.nhtsa.gov/risky-driving/drowsy-driving", "title": "National Highway Traffic Safety Administration, drowsy driving" }
+  ],
   "is-it-helping": [
     { "url": "https://pubmed.ncbi.nlm.nih.gov/15333621/", "title": "Barnett et al. on regression to the mean" },
     { "url": "https://pubmed.ncbi.nlm.nih.gov/10637462/", "title": "Rosen et al. on the IIEF-5" },

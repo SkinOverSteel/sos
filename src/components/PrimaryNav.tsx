@@ -14,7 +14,7 @@ const sections = [
 export function PrimaryNav() {
   const pathname = usePathname();
   const root = "/" + pathname.split("/")[1];
-  const section = root === "/map" ? "/near-me" : root;
+  const section = root === "/map" ? "/near-me" : root === "/reputation-vs-label" ? "/learn" : root;
   return (
     <nav className="sos-header__nav" aria-label="Primary">
       {sections.map(({ href, label, stage }) => (

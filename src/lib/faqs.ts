@@ -9,6 +9,86 @@
 export type Faq = { q: string; a: string };
 
 export const faqs: Record<string, Faq[]> = {
+  "ghb-supplement-years": [
+    {
+      q: "Did the FDA approve GHB as a bodybuilding supplement?",
+      a: "No. Sales through health-food stores document where people encountered it. The FDA warned about GHB in 1990. The prescription sodium oxybate label discussed here covers narcolepsy symptoms.",
+    },
+  ],
+  "sober-at-space": [
+    {
+      q: "Do I owe people an explanation for skipping a round?",
+      a: "No. “I’m good with this” works. If you’re hosting, include a drink without alcohol in the first order and keep the cost of bottles separate.",
+    },
+  ],
+  "six-am-physique-check": [
+    {
+      q: "Can Monday’s A1C tell me what Saturday night did?",
+      a: "A1C reflects average blood sugar over roughly three months. It cannot isolate one meal or one night.",
+    },
+  ],
+  "alcohol-free-bodybuilder": [
+    {
+      q: "Does one drink erase a workout?",
+      a: "The often-quoted experiment studied heavy alcohol consumption after exercise. It cannot estimate the effect of a single drink on long-term gains.",
+    },
+  ],
+  "other-side-of-the-pump": [
+    {
+      q: "Can a normal heart rate on my watch rule out a heart attack?",
+      a: "No. Call 911 for possible heart attack symptoms, including chest pressure or pain, especially with shortness of breath, nausea or a cold sweat.",
+    },
+  ],
+  "poppers-and-ed-pills": [
+    {
+      q: "Does tadalafil for urinary symptoms still count?",
+      a: "Yes. The reason for the prescription doesn’t change the interaction. Tadalafil taken for prostate symptoms still matters when discussing poppers or nitrates.",
+    },
+  ],
+  "sunday-crash": [
+    {
+      q: "Should I wait two weeks before getting help?",
+      a: "No. Duration is one clue. Get help sooner if symptoms worsen, interfere with daily life or feel unsafe. Immediate danger requires emergency help.",
+    },
+  ],
+  "what-was-in-the-pill": [
+    {
+      q: "Can a friend vouch for the contents of a pill?",
+      a: "A friend can tell you what they believe it is. Appearance and a familiar name cannot confirm the ingredients or strength.",
+    },
+  ],
+  "afterparty-consent": [
+    {
+      q: "Does an erection mean someone wants sex?",
+      a: "No. Physical arousal can be involuntary. Consent requires a freely made, ongoing choice by someone able to make it.",
+    },
+  ],
+  "recovery-score": [
+    {
+      q: "Is a higher HRV always better?",
+      a: "No universal number makes a person ready to train. Breathing, recording length and measurement conditions can change the result. Trends under comparable conditions are easier to interpret.",
+    },
+  ],
+  "overdose-on-a-night-out": [
+    {
+      q: "What if I don’t know what they took?",
+      a: "Call 911 for a suspected overdose. Give the location, describe responsiveness and breathing, and tell the dispatcher what you know. You don’t need to identify a drug first.",
+    },
+  ],
+  "miami-vegas-after-dark": [
+    {
+      q: "How do I skip the bottle split without making it a whole thing?",
+      a: "Say it in the group chat before anyone puts a card down. “I’m in for dinner and the show. Count me out of the bottle split.” If the table has a minimum, agree on your share before you commit.",
+    },
+    {
+      q: "Does a bigger build make it safe to mix poppers and Viagra?",
+      a: "No. The sildenafil label rules out combining it with organic nitrites, including poppers. The combination can cause a dangerous drop in blood pressure. There’s no exception for body size or fitness.",
+    },
+    {
+      q: "Can I drive home after an all-nighter if I skipped alcohol?",
+      a: "Being alcohol-free doesn’t tell you how alert you are. If you’re struggling to keep your eyes open, don’t drive. Arrange a ride with a rested, sober driver.",
+    },
+  ],
   "atx-304": [
     {
       q: "How can I tell if two headlines describe the same trial?",

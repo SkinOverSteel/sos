@@ -13,7 +13,7 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
   const picks = (related[slug] ?? []).flatMap(target =>
     articles.filter(a => a.slug === target && a.slug !== slug)
   ).slice(0, max);
-  const urgent = ["priapism-clock", "penile-injections", "stuck-cock-ring"].includes(slug);
+  const urgent = ["overdose-on-a-night-out", "priapism-clock", "penile-injections", "stuck-cock-ring"].includes(slug);
 
   return (
     <>
