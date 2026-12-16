@@ -175,6 +175,11 @@ export function miiBand(mii: number): string {
   return "sparse";
 }
 
+/** Spelled-out density for city summary bands: "thin — 48 of 100". */
+export function densityBandLabel(mii: number): string {
+  return `${miiBand(mii)} — ${mii} of 100`;
+}
+
 /**
  * Neutral fill opacity for an index value, quantised to the four bands above so
  * the map reads as banded instrumentation and every legend swatch is exactly

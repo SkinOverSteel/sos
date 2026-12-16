@@ -9,6 +9,7 @@ import {
   META,
   PUBLISHED_PRICE,
   confidenceLabel,
+  densityBandLabel,
   displayListingAddress,
   displayListingName,
   cityListingCounts,
@@ -19,7 +20,6 @@ import {
   locationLabel,
   metroBySlug,
   metroFor,
-  miiBand,
   normalizeListingAddress,
   normalizeListingName,
   priceLabel,
@@ -166,9 +166,6 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         <Link href="/" style={{ color: "var(--sos-text-md)" }}>Home</Link> › <Link href="/near-me" style={{ color: "var(--sos-text-md)" }}>Near me</Link> ›{" "}
         <Link href={`/map/${st.toLowerCase()}`} style={{ color: "var(--sos-text-md)" }}>{stateName}</Link> › {c.city}
       </nav>
-      <p className="sos-kicker" style={{ marginBottom: 14 }}>
-        {c.city}, {st} · <b>MII {c.mii}</b> · {miiBand(c.mii)} · {META.built}
-      </p>
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>{KIND_LABELS[kind]} in {c.city}</h1>
       <Prose size="base" style={{ marginBottom: 22, maxWidth: "64ch" }}>{copy.intro(c.city, st)}</Prose>
 
@@ -190,9 +187,14 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         />
       )}
 
-      <p className="sos-note" style={{ margin: "22px 0 8px" }}>
-        {honestListingCount(list.length, generic.length)} · published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>).
-      </p>
+      <section className="sos-frame" aria-label="City summary" style={{ margin: "22px 0 12px", padding: "12px 16px" }}>
+        <p className="sos-note" style={{ margin: 0 }}>{honestListingCount(list.length, generic.length)}</p>
+        <p className="sos-note" style={{ margin: "6px 0 0" }}>
+          published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>)
+        </p>
+        <p className="sos-note" style={{ margin: "6px 0 0" }}>{densityBandLabel(c.mii)}</p>
+        <p className="sos-note" style={{ margin: "6px 0 0" }}>updated {META.built}</p>
+      </section>
       <p className="sos-note" style={{ margin: "0 0 12px" }}>
         no member reports yet — the published range above applies until three members report what they paid; rows with reports show that range instead.
       </p>
