@@ -14,7 +14,7 @@ import { sources } from "./sources";
 import { Prose } from "@/components/Prose";
 
 const slug = "atx-304";
-const title = "ATX-304: the exercise pill is real. The six-pack is still hypothetical.";
+const title = "ATX-304 and metabolism: what the human trials measured";
 const description = articleSummary("atx-304");
 
 export const metadata: Metadata = {

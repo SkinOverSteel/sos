@@ -33,7 +33,7 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: "atx-304",
-    title: "ATX-304: the exercise pill is real. The six-pack is still hypothetical.",
+    title: "ATX-304 and metabolism: what the human trials measured",
     deck:
       "The small human study found little weight loss. Claims about preserving muscle come largely from animal research.",
     summary:
@@ -592,7 +592,7 @@ export const articles: Article[] = [
   },
   {
     slug: "withdrawn-erection-drugs",
-    title: "Every erection drug that got pulled, ranked by how bad the idea was",
+    title: "What happened to these nine ED treatments and products?",
     deck:
       "Some products left the market, others never won approval, and some contained hidden drugs. The reasons matter.",
     summary:

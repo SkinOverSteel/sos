@@ -14,11 +14,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("withdrawn-erection-drugs");
 
 export const metadata: Metadata = {
-  title: "Every erection drug that got pulled, ranked by how bad the idea was",
+  title: "What happened to these nine ED treatments and products?",
   description: articleDescription,
   alternates: { canonical: "/learn/withdrawn-erection-drugs" },
   openGraph: {
-    title: "Every erection drug that got pulled, ranked by how bad the idea was",
+    title: "What happened to these nine ED treatments and products?",
     description: articleDescription,
     url: `${SITE.url}/learn/withdrawn-erection-drugs`,
     siteName: SITE.name,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Every erection drug that got pulled, ranked by how bad the idea was",
+    title: "What happened to these nine ED treatments and products?",
     description: articleDescription,
   },
 };
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "Every erection drug that got pulled, ranked by how bad the idea was",
+  name: "What happened to these nine ED treatments and products?",
   url: `${SITE.url}/learn/withdrawn-erection-drugs`,
   description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Erectile dysfunction" },
@@ -50,11 +50,11 @@ export default function WithdrawnErectionDrugsPage() {
         <b>Treatment &amp; pharmacology</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Every erection drug that got pulled, ranked by how bad the idea was
+        What happened to these nine ED treatments and products?
       </h1>
       <ArticleMeta
         slug="withdrawn-erection-drugs"
-        gradeNote="The regulatory history here is documented fact: FDA and EMA records, court filings, and the original trial reports. The ranking itself is editorial, and the rubric for it is printed below so you can disagree with it."
+        gradeNote="The sources include trial reports, regulatory records and company statements. The ranking is our editorial judgment."
       />
 
       <MorseSOS style={{ margin: "34px 0" }} />
@@ -73,10 +73,9 @@ export default function WithdrawnErectionDrugsPage() {
           Read this first
         </p>
         <Prose size="base">
-          The last entry on this list is still on shelves. &quot;Natural&quot;
-          gas-station capsules with undeclared sildenafil or tadalafil analogs are
-          the one category here that is actively hurting people right now, mostly
-          men on nitrates who did not know they were taking a PDE5 inhibitor.
+          Some products sold as natural sexual aids contain undeclared
+          drugs related to sildenafil or tadalafil. Combining them with
+          nitrates can cause a dangerous drop in blood pressure.
           Seek emergency care now for chest pain, fainting, an erection
           lasting four hours or longer, or severe pain sooner.
           Our{" "}
@@ -86,16 +85,10 @@ export default function WithdrawnErectionDrugsPage() {
       </aside>
 
       <Prose style={{ marginBottom: "40px" }}>
-        Every drug that survives has a graveyard behind it. For erectile
-        function the graveyard is unusually well stocked, because the problem
-        is common, the customers are motivated, and for most of the twentieth
-        century nobody was checking the claims. We spent years on the forums
-        watching these products arrive with a press release and leave with a
-        warning letter, and after a while a pattern showed up: the ones that
-        went away for honest reasons taught us something, and the ones that
-        went away in handcuffs taught us more. So here they are, ranked. Not by
-        how badly they failed, but by how bad the idea was when someone decided
-        to sell it.
+        An old forum post mentions a tablet you can’t find at your pharmacy.
+        Was it withdrawn, sold in another country or only studied in trials?
+        Those are different histories. Here’s how to read the records behind
+        nine products and spot gaps in what a seller tells you.
       </Prose>
 
       <Section title="The rubric, so you can argue with it">
@@ -234,35 +227,12 @@ export default function WithdrawnErectionDrugsPage() {
         </p>
       </Section>
 
-      <Section title="What the survivors have in common">
-        <Prose size="base" style={{ marginBottom: "12px" }}>
-          Look at what is left standing. The PDE5 inhibitors, four of them now,
-          each with published trials, a label that names the nitrate
-          interaction, and two decades of post-market safety data. Alprostadil,
-          in the vial and in the pellet, with its priapism rate printed on the
-          handout. The inflatable implant, the oldest option of all and still in
-          use. None of these are
-          exciting. All of them survived for the same reason: someone ran the
-          trial, someone published the harm, and a regulator was allowed to say
-          no.
-        </Prose>
-        <Prose size="base" style={{ marginBottom: "12px" }}>
-          That is the thing the graveyard actually teaches. Uprima and Topiglan
-          did not fail because the system was hostile; they failed because the
-          system worked, and their numbers were not good enough. Papaverine was
-          retired by its own follow-up data. The products that did the most
-          damage are precisely the ones that found a way around the trial:
-          yohimbine by being old, ExtenZe and Enzyte by calling themselves
-          supplements, and the Rhino capsules by simply lying. The evidence
-          machine is not the obstacle between you and a working treatment. It is
-          the reason the working treatments exist.
-        </Prose>
+      <Section title="How to check a treatment claim">
         <Prose size="base">
-          So the practical lesson is dull and we will say it anyway. If a product
-          for erectile function has not been through the machine, you are the
-          trial. The clinician-and-pharmacy channel is not a hoop; it is the
-          entire difference between the bottom of this list and the top. Start
-          with the{" "}
+          Ask a pharmacist to check the exact ingredients and whether the
+          product is approved for ED where you live. Look for studies that
+          report both the benefits and the side effects for that formulation.
+          For common options, compare the{" "}
           <Link href="/learn/pde5-lineup">PDE5 lineup</Link>, understand the{" "}
           <Link href="/learn/product-forms">product forms</Link>{" "}you might be
           offered, and if something is not working, get the{" "}
