@@ -768,6 +768,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cialis-pre-workout",
+    sourceNote: "General education on a harm-reduction footing, and not a green light: off-label use of a prescription vasodilator for a cosmetic pump is what this page documents, not recommends. Nothing here replaces a prescriber who knows your history and your stack.",
     title: "Why bodybuilders take Cialis as a pre-workout",
     deck:
       "A change in blood flow during a workout tells you little about muscle growth. Tadalafil also interacts with nitrates.",
