@@ -13,13 +13,14 @@
     "lint:guardrails": "node scripts/check-eslint-guardrails.mjs",
     "gsc": "node scripts/gsc-report.mjs sc-domain:skinoversteel.com",
     "gsc:index": "node scripts/gsc-request-indexing.mjs",
-    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts tests/*.test.mjs && vitest run",
+    "test": "npm run citations:check && node --experimental-strip-types --no-warnings --test tests/*.test.ts tests/*.test.mjs && vitest run",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "data:upload": "node scripts/upload-nearme-data.mjs",
     "geo:upload": "node scripts/upload-geo.mjs",
     "map:preview": "node scripts/build-map-preview.mjs",
-    "citations:build": "node scripts/build-citations.mjs"
+    "citations:build": "node scripts/build-citations.mjs",
+    "citations:check": "node scripts/check-citations.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",
