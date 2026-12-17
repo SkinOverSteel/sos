@@ -563,6 +563,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pde5-lineup",
+    sourceNote: "Which agent fits, and at what dose if any, is a decision for a licensed prescriber who knows your heart history and medications.",
     featured: true,
     title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
     deck:

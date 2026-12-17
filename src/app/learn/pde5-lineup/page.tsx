@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -78,7 +79,7 @@ export default function Pde5LineupPage() {
         what other medicines do you take? Both drugs need sexual
         stimulation to work. Tell your prescriber if you use nitroglycerin
         for chest pain or recreational poppers. Combining either with an
-        ED pill can cause a dangerous drop in blood pressure.
+        ED pill can cause a dangerous drop in blood pressure. [1, 2]
       </Prose>
 
       <section>
@@ -86,7 +87,7 @@ export default function Pde5LineupPage() {
           How long the window lasts
         </h2>
         <p className="sos-note" style={{ marginBottom: "18px" }}>
-          The single biggest difference between them.
+          The single biggest difference between them. [4]
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           {DURATION.map((d) => (
@@ -128,6 +129,10 @@ export default function Pde5LineupPage() {
         >
           <Pde5Curves />
         </Figure>
+        <p className="sos-note">
+          The figure&apos;s time-to-peak and half-life values follow the FDA labels for
+          Viagra and Levitra and the PMC review of PDE5 inhibitors in ED. [5–7]
+        </p>
       </section>
 
       <section style={{ marginTop: "44px" }}>
@@ -187,7 +192,7 @@ export default function Pde5LineupPage() {
           Because they&apos;re one class, they share a side-effect profile:
           headache, facial flushing, a stuffy nose, and indigestion are the
           common ones; sildenafil can add a temporary blue tint to vision. Most
-          are mild and fade.
+          are mild and fade. [3]
         </Prose>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
           <Prose size="base">
@@ -240,26 +245,7 @@ export default function Pde5LineupPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/31751033/" target="_blank" rel="noopener noreferrer">StatPearls: PDE5 Inhibitors</a>; and a{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4542406/" target="_blank" rel="noopener noreferrer">comparative review of the available PDE5 inhibitors</a>. The figure&apos;s time-to-peak and half-life values follow the FDA labels for{" "}
-          <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/20895s039s042lbl.pdf" target="_blank" rel="noopener noreferrer">Viagra</a>{" "}and{" "}
-          <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/021400s011lbl.pdf" target="_blank" rel="noopener noreferrer">Levitra</a>{" "}and the{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3776492/" target="_blank" rel="noopener noreferrer">PMC review of PDE5 inhibitors in ED</a>.
-        </p>
-        <p className="sos-note">
-          Which
-          agent fits, and at what dose if any, is a decision for a licensed
-          prescriber who knows your heart history and medications.
-        </p>
-      </div>
+      <SourcesCard slug="pde5-lineup" />
 
       <Faq slug="pde5-lineup" />
       <RelatedArticles slug="pde5-lineup" />
