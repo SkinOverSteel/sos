@@ -90,7 +90,7 @@
   text-underline-offset: .18em;
 }
 .sos-journal article section > h2.sos-h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.12; }
-.sos-journal article .sos-prose { max-width: var(--sos-measure); }
+.sos-journal article :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
 .journal-claims { display: grid; gap: var(--sos-space-5); }
 .journal-claim { padding-top: var(--sos-space-3); border-top: var(--journal-hairline) solid var(--sos-line); }
 .journal-claim h3 { margin: 0 0 8px; font: 500 22px/1.2 var(--sos-serif); color: var(--sos-text-hi); }
@@ -152,7 +152,8 @@
 /* The reading measure stays narrow below the full-width signal plate. */
 @media screen {
   .sos-container.signal-article { max-width: 1240px; padding-top: 0; overflow: clip; }
-  .sos-journal article.signal-article > :not(.signal-opening) { max-width: 712px; margin-inline: auto; }
+  .sos-journal article.signal-article > :not(.signal-opening) { max-width: 858px; margin-inline: auto; }
+  .sos-journal article.signal-article > :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
   .signal-opening {
     display: grid;
     grid-template-columns: 53% 47%;

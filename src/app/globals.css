@@ -2052,19 +2052,21 @@ a.sos-card:hover {
 
 /* ---- reading layout: TOC rail + reading column, centered ---- */
 .sos-reading {
-  max-width: 1120px;
+  /* TOC rail plus a body column wide enough for 62ch inside a callout. */
+  max-width: 1172px;
   margin: 0 auto;
   padding: var(--sos-space-8) var(--sos-space-6) var(--sos-space-11);
 }
 .sos-reading__body {
   min-width: 0;
-  max-width: 760px;
+  /* 858px fits 62ch of the 23px article body inside callout padding. */
+  max-width: 858px;
   margin: 0 auto;
 }
 @media (min-width: 1080px) {
   .sos-reading:not(.sos-reading--solo) {
     display: grid;
-    grid-template-columns: minmax(0, 210px) minmax(0, 740px);
+    grid-template-columns: minmax(0, 210px) minmax(0, 858px);
     gap: 56px;
     justify-content: center;
     align-items: start;
@@ -2945,7 +2947,11 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   letter-spacing: inherit;
   color: inherit;
 }
-.sos-journal article .sos-prose { max-width: var(--sos-measure); }
+/* Article bodies only. Tool shells keep .sos-container at 760px. */
+.sos-journal article.sos-container:not(.signal-article) {
+  max-width: calc(858px + 48px);
+}
+.sos-journal article :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
 .sos-journal .sos-opt {
   min-height: 44px;
   color: var(--journal-ink);
