@@ -284,6 +284,7 @@ export const articles: Article[] = [
   },
   {
     slug: "atx-304",
+    sourceNote: "Evidence checked September 16, 2026. Emerging grade reflects preliminary human efficacy, a small conference report, and substantial reliance on developer disclosures for the current program. Sponsor material is identified as such; it is not independent confirmation. General education, not individualized medical advice. No sourcing, self-dosing, or stacking protocol is provided for this investigational compound.",
     title: "ATX-304 and metabolism: what the human trials measured",
     deck:
       "The small human study found little weight loss. Claims about preserving muscle come largely from animal research.",
@@ -297,6 +298,7 @@ export const articles: Article[] = [
   },
   {
     slug: "retatrutide",
+    sourceNote: "US regulatory information reflects the FDA update of December 2, 2026. Emerging grade reflects strong but still-maturing Phase 3 efficacy, an unfinished cardiovascular-outcomes picture, and an investigational legal status that can change. Trial figures are rounded and attributed; company material is identified as such and is not independent confirmation. General education, not individualized medical advice. No sourcing, dosing, or self-treatment protocol is provided for this investigational compound.",
     title: "Retatrutide: what the TRIUMPH-1 trial found",
     deck:
       "The 80-week trial and the longer extension tell different stories. Neither shows that retatrutide treats ED.",
