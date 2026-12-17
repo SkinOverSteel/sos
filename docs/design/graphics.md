@@ -4,7 +4,7 @@
 
 The editorial palette pairs warm paper and copper with a dark instrument surface. The shared colors live in `brand/tokens.css`. Social cards use literal equivalents in `src/assets/brand/share-palette.ts`. Reserve cyan for signals and data.
 
-The single O keeps one transparent Morse dash at tab size. Use the full SOS wordmark in the masthead. Portraits and engravings are decorative. Keep explanatory diagrams with their captions, units and sources.
+The tab glyph is a square O with one transparent Morse dash, drawn so 16px is a hard silhouette. Use the full SOS wordmark in the masthead. Portraits and engravings are decorative. Keep explanatory diagrams with their captions, units and sources.
 
 ## Adding or changing an asset
 
