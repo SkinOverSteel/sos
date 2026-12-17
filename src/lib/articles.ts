@@ -310,6 +310,7 @@ export const articles: Article[] = [
   },
   {
     slug: "erectile-function-signal",
+    sourceNote: "If you have new or worsening erectile difficulty, see a clinician. It's worth a real workup.",
     featured: true,
     title: "Erectile function is a signal",
     deck:
@@ -323,6 +324,7 @@ export const articles: Article[] = [
   },
   {
     slug: "training-for-erections",
+    sourceNote: "Because erectile dysfunction can signal heart disease, clear a higher-intensity program with a licensed clinician first, especially if you have cardiovascular risk factors.",
     title: "Erections are trainable",
     deck:
       "Aerobic exercise can improve erections. The best intensity for that benefit is still uncertain.",
@@ -335,6 +337,7 @@ export const articles: Article[] = [
   },
   {
     slug: "how-an-erection-works",
+    sourceNote: "If your own sequence is failing somewhere, the workup is how a clinician finds the step, and if something feels acutely wrong, get support now.",
     title: "How an erection actually works",
     deck:
       "Nerves start the process. Blood enters the penis, and pressure slows its exit long enough to maintain firmness.",
@@ -348,6 +351,7 @@ export const articles: Article[] = [
   },
   {
     slug: "morning-erections",
+    sourceNote: "A single observation is not a diagnosis; a consistent change over weeks is worth raising with a clinician who can examine you and knows your history.",
     title: "Morning erections: the signal you wake up with",
     deck:
       "Missing a morning erection once tells you little. A lasting change is worth mentioning alongside changes in sleep.",
@@ -361,6 +365,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pelvic-floor-and-erections",
+    sourceNote: "Whether exercises fit your situation, and how to do them safely, belong to a clinician and ideally a pelvic-floor physical therapist who can assess you.",
     title: "The pelvic floor and erections",
     deck:
       "Pelvic floor exercises helped some men in a trial with biofeedback. Pain or tightness calls for an assessment first.",
@@ -374,6 +379,7 @@ export const articles: Article[] = [
   },
   {
     slug: "sleep-and-erections",
+    sourceNote: "Whether sleep apnea or short sleep is driving your situation, and what to do about it, belong to a clinician who can evaluate you.",
     title: "Sleep and erections: the overnight connection",
     deck:
       "Sleep apnea and ED often occur together. Treating apnea may help, but the effect on erections varies.",
@@ -387,6 +393,7 @@ export const articles: Article[] = [
   },
   {
     slug: "premature-ejaculation",
+    sourceNote: "Which treatment fits, and at what dose if any, is a decision for a licensed clinician who knows your history.",
     title: "Premature ejaculation, honestly",
     deck:
       "When it started, how much control you feel and how much it bothers you matter alongside timing.",
@@ -399,6 +406,7 @@ export const articles: Article[] = [
   },
   {
     slug: "psychogenic-ed",
+    sourceNote: "Whether a treatment fits, and at what dose if any, is a decision for a licensed clinician who knows your history.",
     title: "Performance anxiety and psychogenic ED",
     deck:
       "Anxiety can affect erections even when physical factors are involved. One good night cannot rule those factors out.",
@@ -411,6 +419,7 @@ export const articles: Article[] = [
   },
   {
     slug: "peyronies-disease",
+    sourceNote: "Diagnosis, staging, and treatment belong to a licensed clinician who can examine you and knows your history.",
     title: "Peyronie's disease: when it curves",
     deck:
       "A new curve deserves an exam. Sudden pain and swelling after an injury need emergency care now.",
@@ -423,6 +432,7 @@ export const articles: Article[] = [
   },
   {
     slug: "venous-leak",
+    sourceNote: "Whether a venous leak is your problem, which tests you need, and what to do about it belong to a licensed clinician who can examine you and knows your history. Go to the ER now for an erection lasting four hours or longer or severe pain sooner.",
     title: "Venous leak: when the problem is holding, not getting",
     deck:
       "Losing firmness quickly can have several causes. The timing alone cannot diagnose a venous leak.",
@@ -436,6 +446,7 @@ export const articles: Article[] = [
   },
   {
     slug: "low-desire-vs-ed",
+    sourceNote: "Which problem you have, which tests you need, and whether treatment (including testosterone) is right for you belong to a licensed clinician who can examine you and knows your history.",
     title: "Low desire vs. ED: wanting to, and being able to",
     deck:
       "Has your interest in sex changed, or is it harder to get an erection when you want one? Tell your clinician which changed first.",
@@ -449,6 +460,7 @@ export const articles: Article[] = [
   },
   {
     slug: "delayed-ejaculation",
+    sourceNote: "What's causing it, whether a medication is involved, and what to try belong to a licensed clinician who can examine you and knows your history, and no antidepressant should be changed without your prescriber.",
     title: "Delayed ejaculation: when the finish line keeps moving",
     deck:
       "If orgasm takes longer than it used to, note when it happens and ask about medication effects before changing a prescription.",
@@ -462,6 +474,7 @@ export const articles: Article[] = [
   },
   {
     slug: "hard-flaccid",
+    sourceNote: "Hard flaccid syndrome is poorly understood; whether it's what you have, and what to do about it, require a licensed clinician and ideally a pelvic-floor physical therapist who can examine you.",
     title: "Hard flaccid syndrome: what's known, what isn't",
     deck:
       "People report pain, altered sensation and firmness at rest. Evidence about the cause and treatment is limited.",
@@ -475,6 +488,7 @@ export const articles: Article[] = [
   },
   {
     slug: "ed-workup",
+    sourceNote: "Diagnosis and any testing or treatment belong to a licensed clinician who can examine you and knows your history.",
     featured: true,
     title: "The ED workup, start to finish",
     deck:
@@ -488,6 +502,7 @@ export const articles: Article[] = [
   },
   {
     slug: "nocturnal-tumescence-testing",
+    sourceNote: "Whether this test is warranted, and what its findings mean for you, belong to a licensed clinician who can examine you and knows your history.",
     title: "Overnight erection testing (NPT), explained",
     deck:
       "Nighttime erections give clues about function during sleep. A single test cannot separate all physical and psychological causes.",
@@ -500,6 +515,7 @@ export const articles: Article[] = [
   },
   {
     slug: "penile-doppler-ultrasound",
+    sourceNote: "Which test you need, how it's dosed, and what your numbers mean belong to a licensed clinician who can examine you and knows your history.",
     title: "The penile Doppler ultrasound, explained",
     deck:
       "This ultrasound measures blood flow. Anxiety and the response to the injection can change the result.",
@@ -512,6 +528,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cavernosography",
+    sourceNote: "Whether this test is warranted, and what its findings mean for you, belong to a licensed clinician who can examine you and knows your history.",
     title: "Cavernosography: mapping a venous leak",
     deck:
       "Contrast imaging can show where blood drains. It rarely belongs in a first visit and cannot predict success after surgery.",
@@ -524,6 +541,7 @@ export const articles: Article[] = [
   },
   {
     slug: "read-your-labs",
+    sourceNote: "Interpret your results with a licensed clinician who knows your history.",
     featured: true,
     title: "Read your labs",
     deck:
@@ -784,6 +802,7 @@ export const articles: Article[] = [
   },
   {
     slug: "death-grip",
+    sourceNote: "General education, graded Emerging on purpose: the mechanism is clinically accepted and the behavioral fixes are standard practice, but the trial base is thin and \"death grip syndrome\" is slang, not a diagnosis. If you can't climax solo at all, or the problem arrived with a medication, see a clinician before assuming the habit version.",
     title: "Death grip and delayed orgasm: what the evidence says",
     deck:
       "If climax is easier alone, describe the difference to your clinician. The slang term doesn’t identify the cause.",
@@ -809,6 +828,7 @@ export const articles: Article[] = [
   },
   {
     slug: "semen-retention",
+    sourceNote: "General education, graded Emerging on purpose: the direct hormone-abstinence literature is thin and the retraction is the centerpiece of that thinness, while the prostate-cancer association is observational. The honest read is that the movement's specific hormonal claims are unsupported, not that the discipline framework is worthless. Neither conclusion is a prescription.",
     title: "Semen retention: where the 7-day testosterone claim came from",
     deck:
       "The paper behind the day-seven testosterone claim was retracted. It cannot support a schedule for ejaculation.",
@@ -927,6 +947,7 @@ export const articles: Article[] = [
   },
   {
     slug: "is-it-helping",
+    sourceNote: "General education. A clinician can interpret your record in the context of your health history.",
     title: "How to tell whether something is actually helping",
     deck:
       "Record what changed, what else was different and any side effects. A single good week rarely explains why you improved.",

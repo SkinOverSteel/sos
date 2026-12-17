@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -89,7 +90,7 @@ export default function SemenRetentionPage() {
           It isn&apos;t settled. The journal retracted the paper in December
           2021 because it substantially duplicated an earlier Chinese-language
           article by the same lead author, a retraction for redundancy and
-          duplicate publication. Retraction doesn&apos;t by itself prove the
+          duplicate publication. [1] Retraction doesn&apos;t by itself prove the
           data wrong, and to be fair to the movement, nobody has demonstrated
           fraud either. But it means the number has been pulled out of the
           record by the journal that published it, and everything that was
@@ -133,7 +134,7 @@ export default function SemenRetentionPage() {
           One careful study of hormonal responses to orgasm, with and without
           a preceding abstinence period, is worth naming because it settles
           the argument cleanly: orgasm produced its usual endocrine response
-          either way, and abstinence didn&apos;t change how orgasm behaved.
+          either way, and abstinence didn&apos;t change how orgasm behaved. [2]
           Abstinence did raise basal testosterone modestly in that study,
           echoing the day-seven idea at smaller scale, but a modest,
           transient rise in a baseline reading is not the same thing as more
@@ -156,7 +157,7 @@ export default function SemenRetentionPage() {
           over decades. In the 2016 update, men reporting 21 or more
           ejaculations per month in middle age had roughly a third lower risk
           of being diagnosed with prostate cancer than men reporting four to
-          seven per month, and a later pooled analysis put the difference at
+          seven per month [3], and a later pooled analysis put the difference at
           around 50% for the highest-frequency group. It&apos;s observational
           data, so it shows association, not proof of causation, and it has
           to be read with that caveat held tight. But it is large,
@@ -188,7 +189,7 @@ export default function SemenRetentionPage() {
           it&apos;s the recalibration covered in{" "}
           <Link href="/learn/death-grip">the death-grip piece</Link>, and
           large cross-national studies find no association between
-          pornography use as such and sexual dysfunction, which suggests the
+          pornography use as such and sexual dysfunction [4], which suggests the
           benefit, when there is one, comes from changing a compulsive
           pattern, not from retaining semen. The discipline, focus, and
           self-efficacy that retention communities report are real
@@ -222,26 +223,7 @@ export default function SemenRetentionPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/12659241/" target="_blank" rel="noopener noreferrer">Jiang et al. 2003, the day-seven testosterone peak study (retracted December 2021, duplicate publication)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/11760788/" target="_blank" rel="noopener noreferrer">Exton et al., endocrine response to orgasm with and without abstinence (World J Urol, 2001)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/27033442/" target="_blank" rel="noopener noreferrer">Rider et al., ejaculation frequency and prostate cancer risk (Eur Urol, 2016)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/25816904/" target="_blank" rel="noopener noreferrer">Landripet &amp; Štulhofer, pornography use and sexual difficulties (J Sex Med, 2015)</a>; and the ejaculation-frequency and health review literature.
-        </p>
-        <p className="sos-note">
-          General education, graded Emerging on purpose: the direct
-          hormone-abstinence literature is thin and the retraction is the
-          centerpiece of that thinness, while the prostate-cancer association
-          is observational. The honest read is that the movement&apos;s
-          specific hormonal claims are unsupported, not that the discipline
-          framework is worthless. Neither conclusion is a prescription.
-        </p>
-      </div>
+      <SourcesCard slug="semen-retention" />
 
       <Faq slug="semen-retention" />
       <RelatedArticles slug="semen-retention" />

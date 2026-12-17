@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { ArticleShell } from "@/components/ArticleShell";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -110,7 +111,7 @@ export default function EdWorkupPage() {
               stress or a medication); a <strong>gradual, everywhere</strong>{" "}
               decline points toward the plumbing. Your clinician also walks your
               medications, sleep, mood, and relationship, because every one of
-              them shows up here.
+              them shows up here. [1]
             </Prose>
           </div>
         </div>
@@ -125,7 +126,7 @@ export default function EdWorkupPage() {
               <Link href="/learn/erectile-function-signal">erectile function is a signal</Link>,
               sometimes the earliest visible sign of vascular or metabolic
               trouble. Blood pressure, waistline, the genital exam, and signs of
-              low testosterone get checked here, not assumed.
+              low testosterone get checked here, not assumed. [2]
             </Prose>
           </div>
         </div>
@@ -155,7 +156,7 @@ export default function EdWorkupPage() {
             <Prose size="base">
               Now it gets named. The clinician sorts the cause into{" "}
               <strong>vascular, hormonal, neurological, medication-related, or
-              psychological</strong>, most often a mix of a few. That
+              psychological</strong>, most often a mix of a few. [3] That
               classification isn&apos;t academic: it&apos;s the diagnosis every
               downstream decision rests on.
             </Prose>
@@ -202,7 +203,7 @@ export default function EdWorkupPage() {
               is the whole workup for most men, and it is the tier that catches
               diabetes and heart risk. Each narrower tier is reserved for the
               situations listed for that tier, which are the guideline&apos;s own
-              indications for specialized testing. Widths illustrative.
+              indications for specialized testing. Widths illustrative. [1]
             </>
           }
         >
@@ -224,21 +225,7 @@ export default function EdWorkupPage() {
 
       <LabsCallout />
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>; and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32965924/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>. The figure&apos;s tiers and triggers follow the AUA guideline&apos;s indications for specialized testing.
-        </p>
-        <p className="sos-note">
-          Diagnosis and any testing or treatment belong to a licensed
-          clinician who can examine you and knows your history.
-        </p>
-      </div>
+      <SourcesCard slug="ed-workup" />
 
       <Faq slug="ed-workup" />
       <RelatedArticles slug="ed-workup" />

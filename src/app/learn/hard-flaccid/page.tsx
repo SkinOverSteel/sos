@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -124,8 +125,8 @@ export default function HardFlaccidPage() {
           This is the part most pages skip, so we&apos;ll be blunt about it. A
           2020 review that went looking for the literature found only sixteen
           articles and concluded the condition was poorly recognized and
-          not well defined. Since then the published evidence has grown only to a
-          handful of small case series and case reports, plus qualitative
+          not well defined. [1] Since then the published evidence has grown only to a
+          handful of small case series and case reports [2], plus qualitative
           analyses of online forum posts. There is no large, controlled study,
           no agreed diagnostic test, and no treatment with real trial evidence
           behind it. That is precisely why this carries the{" "}
@@ -180,22 +181,7 @@ export default function HardFlaccidPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from the limited literature:{" "}
-          <a href="https://link.springer.com/article/10.1186/s12610-020-00105-5" target="_blank" rel="noopener noreferrer">Abdessater et al., &ldquo;Hard flaccid syndrome: state of current knowledge,&rdquo; Basic and Clinical Andrology 2020</a>{" "}(found only sixteen articles; poorly defined); and a{" "}
-          <a href="https://www.mdpi.com/2227-9032/11/20/2793" target="_blank" rel="noopener noreferrer">2023 biopsychosocial case report in Healthcare (MDPI)</a>{" "}describing multimodal, pelvic-floor-informed management. The evidence base is small case series and reports, not controlled trials.
-        </p>
-        <p className="sos-note">
-          Hard flaccid syndrome is poorly understood;
-          whether it&apos;s what you have, and what to do about it, require a
-          licensed clinician and ideally a pelvic-floor physical therapist who
-          can examine you.
-        </p>
-      </div>
+      <SourcesCard slug="hard-flaccid" />
 
       <Faq slug="hard-flaccid" />
       <RelatedArticles slug="hard-flaccid" />

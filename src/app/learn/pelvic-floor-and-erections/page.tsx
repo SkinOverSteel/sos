@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -86,7 +87,7 @@ export default function PelvicFloorPage() {
         <Prose size="base">
           When an erection forms, blood fills the chambers and the penis presses
           the draining veins shut to trap it &mdash; the{" "}
-          <Link href="/learn/how-an-erection-works">veno-occlusive step</Link>.
+          <Link href="/learn/how-an-erection-works">veno-occlusive step</Link>. [3]
           The pelvic-floor muscles (chiefly the ischiocavernosus and
           bulbospongiosus, wrapped around the base) add to that: when they
           contract, they raise the pressure inside the erection and help pin the
@@ -106,9 +107,9 @@ export default function PelvicFloorPage() {
           the data. The strongest single piece of evidence is a randomized
           controlled trial: men with erectile dysfunction who did pelvic-floor
           muscle exercises with biofeedback and lifestyle advice improved
-          significantly more than controls on a standard erectile-function score,
+          significantly more than controls on a standard erectile-function score [1],
           and after six months a portion had regained normal function while
-          others improved partially and some didn&apos;t respond. Most of the
+          others improved partially and some didn&apos;t respond. [2] Most of the
           evidence comes from this trial and a few smaller studies.
           Hence the <strong>Emerging</strong> grade: worth
           trying, not a guaranteed fix, and better for some causes of ED (notably
@@ -156,22 +157,7 @@ export default function PelvicFloorPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/15527607/" target="_blank" rel="noopener noreferrer">Dorey G, et al. Randomised controlled trial of pelvic floor muscle exercises and manometric biofeedback for erectile dysfunction, Br J Gen Pract 2004;54(508):819&ndash;825</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/16104916/" target="_blank" rel="noopener noreferrer">Dorey G, et al. Pelvic floor exercises for erectile dysfunction, BJU Int 2005</a>; and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive role of the pelvic muscles).
-        </p>
-        <p className="sos-note">
-          Whether exercises fit your situation, and how to do them
-          safely, belong to a clinician and ideally a pelvic-floor physical
-          therapist who can assess you.
-        </p>
-      </div>
+      <SourcesCard slug="pelvic-floor-and-erections" />
 
       <Faq slug="pelvic-floor-and-erections" />
       <RelatedArticles slug="pelvic-floor-and-erections" />

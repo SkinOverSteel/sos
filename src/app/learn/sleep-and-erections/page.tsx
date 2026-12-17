@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -86,7 +87,7 @@ export default function SleepAndErectionsPage() {
           healthy young men restricted to about five hours of sleep for a week saw
           their daytime testosterone fall by roughly 10 to 15 percent, with the
           lowest levels in the afternoon, and they reported feeling worse as it
-          dropped. It&apos;s a small study published as a research letter, so treat
+          dropped. [1] It&apos;s a small study published as a research letter, so treat
           the exact number as preliminary rather than precise, but the
           direction is consistent with what&apos;s known: chronic short sleep works
           against the hormonal system that supports{" "}
@@ -129,7 +130,7 @@ export default function SleepAndErectionsPage() {
         <Prose size="base">
           Honestly: sometimes, partly. Reviews suggest that treating apnea (most
           often with CPAP) can improve erectile-function scores for some men, but
-          the high-quality evidence is limited and the effect is modest.
+          the high-quality evidence is limited and the effect is modest. [2]
           For the ED itself, <Link href="/learn/pde5-lineup">PDE5 pills</Link>{" "}
           tend to outperform CPAP, with the two sometimes combined. So the honest
           framing isn&apos;t &ldquo;fix your sleep and the ED disappears.&rdquo;
@@ -141,22 +142,9 @@ export default function SleepAndErectionsPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
+      <SourcesCard slug="sleep-and-erections" />
+      <p className="sos-note">If low mood is part of the picture, <Link href="/support">support is here</Link>.
         </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/21632481/" target="_blank" rel="noopener noreferrer">Leproult R, Van Cauter E. Effect of 1 week of sleep restriction on testosterone levels in young healthy men, JAMA 2011;305(21):2173&ndash;2174</a>; and the{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/34555186/" target="_blank" rel="noopener noreferrer">Cochrane review: positive airway pressure therapy for erectile dysfunction in men with obstructive sleep apnoea</a>{" "}(the association is clear; the treatment benefit for ED is uncertain and modest).
-        </p>
-        <p className="sos-note">
-          Whether sleep apnea or short
-          sleep is driving your situation, and what to do about it, belong to a
-          clinician who can evaluate you. If low mood is part of the picture,{" "}
-          <Link href="/support">support is here</Link>.
-        </p>
-      </div>
 
       <Faq slug="sleep-and-erections" />
       <RelatedArticles slug="sleep-and-erections" />

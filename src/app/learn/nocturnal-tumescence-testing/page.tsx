@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -121,9 +122,9 @@ export default function NptTestingPage() {
               <p className="sos-step__title">RigiScan: the detailed record</p>
               <Prose size="base">
                 A device worn on the penis overnight, sometimes across two or three
-                nights, occasionally in a sleep lab. It continuously logs the{" "}
+                nights, occasionally in a sleep lab. [3] It continuously logs the{" "}
                 <strong>number</strong>{" "}of erections, their <strong>rigidity</strong>{" "}
-                at base and tip, and how <strong>long</strong>{" "}each lasts. This is
+                at base and tip, and how <strong>long</strong>{" "}each lasts. [2] This is
                 the version that produces a real, gradable answer, not just whether
                 erections happened, but whether they were rigid enough to count.
               </Prose>
@@ -159,7 +160,7 @@ export default function NptTestingPage() {
           vascular problem at all, muddying the result. So NPT is best read as one
           strong pointer among several, weighed alongside your{" "}
           <Link href="/learn/ed-workup">history, exam, and labs</Link>, not as a
-          standalone diagnosis.
+          standalone diagnosis. [1]
         </Prose>
       </section>
 
@@ -194,22 +195,7 @@ export default function NptTestingPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32965924/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>; and{" "}
-          <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>.
-        </p>
-        <p className="sos-note">
-          Whether this test is warranted, and what its findings mean for
-          you, belong to a licensed clinician who can examine you and knows your
-          history.
-        </p>
-      </div>
+      <SourcesCard slug="nocturnal-tumescence-testing" />
 
       <Faq slug="nocturnal-tumescence-testing" />
       <RelatedArticles slug="nocturnal-tumescence-testing" />

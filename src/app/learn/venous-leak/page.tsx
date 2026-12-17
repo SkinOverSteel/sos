@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -90,7 +91,7 @@ export default function VenousLeakPage() {
           exits. Blood comes in, and then it&apos;s <strong>trapped</strong>. That
           second job, the squeeze that seals the veins, is the
           veno-occlusive mechanism, and it&apos;s what turns inflow into rigidity
-          you can keep.
+          you can keep. [2]
         </Prose>
         <Prose size="base">
           Venous leak is what it&apos;s called when that seal doesn&apos;t hold.
@@ -113,7 +114,7 @@ export default function VenousLeakPage() {
           &mdash; the chambers can&apos;t expand the way they should, and the
           veins never get pinched shut. Work correlating corporal structure with
           function has found exactly this: the more the smooth muscle is lost to
-          connective tissue, the worse the outflow control. A smaller number of
+          connective tissue, the worse the outflow control. [3] A smaller number of
           men have an anatomic or congenital drainage pattern rather than
           tissue-based leak. The point for a reader is simple: venous leak is
           usually a <strong>symptom of the tissue</strong>, not a loose valve
@@ -173,7 +174,7 @@ export default function VenousLeakPage() {
           infused into the chambers while pressure is measured, and contrast dye
           plus imaging shows where blood is escaping. It&apos;s more invasive, and
           it&apos;s reserved for the specific situations where the answer will
-          actually change the plan.
+          actually change the plan. [1]
         </Prose>
       </section>
 
@@ -183,7 +184,7 @@ export default function VenousLeakPage() {
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           The European Association of Urology advises against tying off
-          penile veins because long-term results are poor. Embolization
+          penile veins because long-term results are poor. [4] Embolization
           blocks veins through a catheter. If a clinic offers it, ask how
           it confirmed the diagnosis, how many patients like you it followed
           for a year and how many still needed other ED treatment.
@@ -213,24 +214,9 @@ export default function VenousLeakPage() {
         </Callout>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
+      <SourcesCard slug="venous-leak" />
+      <p className="sos-note">For more guidance, <Link href="/support">get support now</Link>.
         </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}(vascular evaluation);{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the veno-occlusive mechanism);{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/8808863/" target="_blank" rel="noopener noreferrer">Nehra A, et al. Mechanisms of venous leakage: a prospective clinicopathological correlation of corporeal function and structure, J Urol 1996</a>{" "}(smooth muscle and connective-tissue pathophysiology); and{" "}
-          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction" target="_blank" rel="noopener noreferrer">EAU guidance on erectile dysfunction</a>{" "}(diagnosis and venous ligation).
-        </p>
-        <p className="sos-note">
-          Whether a venous leak is your problem, which tests you need, and
-          what to do about it belong to a licensed clinician who can examine you
-          and knows your history. Go to the ER now for an erection
-          lasting four hours or longer or severe pain sooner. For more guidance, <Link href="/support">get support now</Link>.
-        </p>
-      </div>
 
       <Faq slug="venous-leak" />
       <RelatedArticles slug="venous-leak" />
