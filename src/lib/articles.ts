@@ -860,6 +860,7 @@ export const articles: Article[] = [
   },
   {
     slug: "withdrawn-erection-drugs",
+    sourceNote: "Nothing here is a recommendation to take, avoid, or source any product; treatment decisions belong with a licensed clinician and a licensed pharmacy. Rankings are editorial judgement against the printed rubric.",
     title: "What happened to these nine ED treatments and products?",
     deck:
       "Some products left the market, others never won approval, and some contained hidden drugs. The reasons matter.",
