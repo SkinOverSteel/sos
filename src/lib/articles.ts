@@ -701,6 +701,7 @@ export const articles: Article[] = [
   },
   {
     slug: "telemedicine-visit",
+    sourceNote: "Telemedicine regulations and what a clinician can prescribe vary by state and country. Verify licensure where you live.",
     title: "What a good telemedicine visit looks like",
     deck:
       "Before paying, check who reviews your history, how to reach them and what follow-up costs.",
