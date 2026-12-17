@@ -1,7 +1,13 @@
 import { articles } from "@/lib/articles";
 import { SOURCES } from "@/lib/sources";
 
-export function SourcesCard({ slug, note }: { slug: string; note?: string }) {
+type SourcesCardProps = {
+  slug: string;
+  note?: string;
+  renderNote?: (note: string) => React.ReactNode;
+};
+
+export function SourcesCard({ slug, note, renderNote }: SourcesCardProps) {
   const sourceNote = articles.find(article => article.slug === slug)?.sourceNote ?? note;
   if (!sourceNote) throw new Error(`Missing source note for ${slug}`);
 
@@ -13,7 +19,7 @@ export function SourcesCard({ slug, note }: { slug: string; note?: string }) {
           <span key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
         ))}
       </p>
-      <p className="sos-note">{sourceNote}</p>
+      <p className="sos-note">{renderNote ? renderNote(sourceNote) : sourceNote}</p>
     </div>
   );
 }

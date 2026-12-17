@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -73,9 +74,9 @@ export default function SignalPage() {
         <Prose style={{ marginBottom: "12px" }}>
           The same lining that runs through your heart&apos;s arteries (the
           endothelium) runs through the arteries of the penis. When that lining
-          starts to stiffen or fur with plaque, blood flow suffers everywhere.
+          starts to stiffen or fur with plaque, blood flow suffers everywhere. [3]
           But the penile arteries are <strong>smaller</strong>, so they choke
-          first. The result can precede chest symptoms by years.
+          first. [4–6] The result can precede chest symptoms by years.
         </Prose>
         <Prose>
           In other words, ED and cardiovascular disease are often two faces of{" "}
@@ -107,8 +108,8 @@ export default function SignalPage() {
             </h3>
             <Prose>
               In some men with coronary disease, erection problems came
-              before chest symptoms. The timing varies. Ask about your
-              blood pressure, blood sugar, cholesterol and smoking history.
+              before chest symptoms. [2] The timing varies. Ask about your
+              blood pressure, blood sugar, cholesterol and smoking history. [1]
             </Prose>
           </div>
           <div className="journal-claim">
@@ -118,7 +119,7 @@ export default function SignalPage() {
             <Prose>
               Insulin resistance impairs the same nitric-oxide signaling, and it
               tracks with low testosterone and low SHBG, a relationship that runs
-              both directions. ED can be the first clinical sign of insulin
+              both directions. [7] ED can be the first clinical sign of insulin
               resistance and metabolic syndrome, sometimes well before a diabetes
               diagnosis.
             </Prose>
@@ -168,25 +169,7 @@ export default function SignalPage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <div className="journal-references">
-          <p>Drawn from:</p>
-          <ul>
-            <li><a href="https://www.mayoclinic.org/diseases-conditions/erectile-dysfunction/in-depth/erectile-dysfunction/art-20045141" target="_blank" rel="noopener noreferrer">Mayo Clinic (ED: a sign of heart disease?)</a>;</li>
-            <li><a href="https://pubmed.ncbi.nlm.nih.gov/24011423/" target="_blank" rel="noopener noreferrer">systematic review of ED &amp; cardiovascular disease</a>;</li>
-            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9405076/" target="_blank" rel="noopener noreferrer">review of endothelial dysfunction, ED &amp; CVD</a>;</li>
-            <li><a href="https://pubmed.ncbi.nlm.nih.gov/16387561/" target="_blank" rel="noopener noreferrer">Montorsi et al., the artery size hypothesis (Am J Cardiol 2005)</a>{" "}with the calibers as summarized in{" "}<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4442980/" target="_blank" rel="noopener noreferrer">ED and cardiovascular disease (PMC)</a>{" "}and{" "}<a href="https://cuaj.ca/index.php/journal/article/view/2311" target="_blank" rel="noopener noreferrer">Brock, CUAJ 2014</a>; and</li>
-            <li><a href="https://pubmed.ncbi.nlm.nih.gov/21709300/" target="_blank" rel="noopener noreferrer">Diabetes Care (low testosterone, metabolic syndrome &amp; T2D)</a>.</li>
-          </ul>
-        </div>
-        <p className="sos-note">
-          If you have new or worsening
-          erectile difficulty, see a clinician. It&apos;s worth a real workup.
-        </p>
-      </div>
+      <SourcesCard slug="erectile-function-signal" />
       <Faq slug="erectile-function-signal" />
       <RelatedArticles slug="erectile-function-signal" />
     </article>

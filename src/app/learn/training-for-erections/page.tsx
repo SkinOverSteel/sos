@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -145,8 +146,8 @@ export default function TrainingForErectionsPage() {
         <Prose size="base">
           Men in aerobic exercise trials reported better erectile function
           on average, with larger gains among those with worse symptoms at
-          the start. Some studies comparing intervals with steady exercise
-          measured how well arteries dilated. That tells us about blood
+          the start. [1, 2] Some studies comparing intervals with steady exercise
+          measured how well arteries dilated. [3] That tells us about blood
           vessels. It cannot tell us which workout improved erections more.
         </Prose>
       </section>
@@ -213,22 +214,7 @@ export default function TrainingForErectionsPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/37814532/" target="_blank" rel="noopener noreferrer">aerobic exercise &amp; erectile function (meta-analysis of RCTs)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/27707739/" target="_blank" rel="noopener noreferrer">physical activity &amp; ED (systematic review &amp; meta-analysis)</a>; and{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11502486/" target="_blank" rel="noopener noreferrer">HIIT vs. moderate-intensity training on vascular function</a>.
-        </p>
-        <p className="sos-note">
-          Because erectile dysfunction can signal heart disease, clear a
-          higher-intensity program with a licensed clinician first, especially if
-          you have cardiovascular risk factors.
-        </p>
-      </div>
+      <SourcesCard slug="training-for-erections" />
 
       <p className="sos-note" style={{ marginTop: "28px" }}>
         Looking at the experimental-drug version of this idea? Read the separate{" "}

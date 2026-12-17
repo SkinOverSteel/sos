@@ -310,6 +310,7 @@ export const articles: Article[] = [
   },
   {
     slug: "erectile-function-signal",
+    sourceNote: "If you have new or worsening erectile difficulty, see a clinician. It's worth a real workup.",
     featured: true,
     title: "Erectile function is a signal",
     deck:
@@ -323,6 +324,7 @@ export const articles: Article[] = [
   },
   {
     slug: "training-for-erections",
+    sourceNote: "Because erectile dysfunction can signal heart disease, clear a higher-intensity program with a licensed clinician first, especially if you have cardiovascular risk factors.",
     title: "Erections are trainable",
     deck:
       "Aerobic exercise can improve erections. The best intensity for that benefit is still uncertain.",
@@ -335,6 +337,7 @@ export const articles: Article[] = [
   },
   {
     slug: "how-an-erection-works",
+    sourceNote: "If your own sequence is failing somewhere, the workup is how a clinician finds the step, and if something feels acutely wrong, get support now.",
     title: "How an erection actually works",
     deck:
       "Nerves start the process. Blood enters the penis, and pressure slows its exit long enough to maintain firmness.",
@@ -348,6 +351,7 @@ export const articles: Article[] = [
   },
   {
     slug: "morning-erections",
+    sourceNote: "A single observation is not a diagnosis; a consistent change over weeks is worth raising with a clinician who can examine you and knows your history.",
     title: "Morning erections: the signal you wake up with",
     deck:
       "Missing a morning erection once tells you little. A lasting change is worth mentioning alongside changes in sleep.",
@@ -361,6 +365,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pelvic-floor-and-erections",
+    sourceNote: "Whether exercises fit your situation, and how to do them safely, belong to a clinician and ideally a pelvic-floor physical therapist who can assess you.",
     title: "The pelvic floor and erections",
     deck:
       "Pelvic floor exercises helped some men in a trial with biofeedback. Pain or tightness calls for an assessment first.",
@@ -374,6 +379,7 @@ export const articles: Article[] = [
   },
   {
     slug: "sleep-and-erections",
+    sourceNote: "Whether sleep apnea or short sleep is driving your situation, and what to do about it, belong to a clinician who can evaluate you.",
     title: "Sleep and erections: the overnight connection",
     deck:
       "Sleep apnea and ED often occur together. Treating apnea may help, but the effect on erections varies.",
@@ -822,6 +828,7 @@ export const articles: Article[] = [
   },
   {
     slug: "semen-retention",
+    sourceNote: "General education, graded Emerging on purpose: the direct hormone-abstinence literature is thin and the retraction is the centerpiece of that thinness, while the prostate-cancer association is observational. The honest read is that the movement's specific hormonal claims are unsupported, not that the discipline framework is worthless. Neither conclusion is a prescription.",
     title: "Semen retention: where the 7-day testosterone claim came from",
     deck:
       "The paper behind the day-seven testosterone claim was retracted. It cannot support a schedule for ejaculation.",
