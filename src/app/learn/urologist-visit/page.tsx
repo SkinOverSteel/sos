@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -118,7 +119,7 @@ export default function UrologistVisitPage() {
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           A good ED evaluation has a known shape: history, exam, blood work,
-          and, only when the question is specifically vascular, imaging. We&apos;ve
+          and, only when the question is specifically vascular, imaging. [1, 2] We&apos;ve
           walked the whole sequence in{" "}
           <Link href="/learn/ed-workup">the ED workup, start to finish</Link>,
           and the imaging step in{" "}
@@ -134,7 +135,7 @@ export default function UrologistVisitPage() {
           don&apos;t, when it started, what&apos;s changed, every medication and
           supplement you take, and any labs you already have (our{" "}
           <Link href="/learn/read-your-labs">read your labs</Link>{" "}primer
-          covers which ones matter). Five minutes of notes beats an hour of
+          covers which ones matter). [3] Five minutes of notes beats an hour of
           trying to remember under fluorescent lights, and{" "}
           <Link href="/tools/appointment-sheet">the appointment sheet</Link>{" "}
           puts those notes on one page you can hand over.
@@ -309,24 +310,7 @@ export default function UrologistVisitPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}
-          (shared decision-making and the evaluation sequence);{" "}
-          <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>; and{" "}
-          <a href="https://medlineplus.gov/talkingwithyourdoctor.html" target="_blank" rel="noopener noreferrer">MedlinePlus on talking with your doctor</a>.
-        </p>
-        <p className="sos-note">
-          What
-          you disclose belongs in your clinician&apos;s hands; what they
-          prescribe, and at what dose, belongs in theirs. Cost figures are
-          typical ranges reported by patients and vary by market and facility.
-        </p>
-      </div>
+      <SourcesCard slug="urologist-visit" />
 
       <Faq slug="urologist-visit" />
       <RelatedArticles slug="urologist-visit" />

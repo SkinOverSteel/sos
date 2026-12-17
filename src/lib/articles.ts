@@ -689,6 +689,7 @@ export const articles: Article[] = [
   },
   {
     slug: "urologist-visit",
+    sourceNote: "What you disclose belongs in your clinician's hands; what they prescribe, and at what dose, belongs in theirs. Cost figures are typical ranges reported by patients and vary by market and facility.",
     title: "The urologist visit, on your terms",
     deck:
       "Bring a medication list and a short timeline. Start with the change that matters most to you.",

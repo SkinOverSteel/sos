@@ -67,7 +67,7 @@
   "treatment-cost": "UNNUMBERED",
   "trt-fertility": "NUMBERED",
   "trt-high-hematocrit": "NUMBERED",
-  "urologist-visit": "UNNUMBERED",
+  "urologist-visit": "NUMBERED",
   "venous-leak": "NUMBERED",
   "what-it-costs": "UNNUMBERED",
   "what-was-in-the-pill": "NUMBERED",
