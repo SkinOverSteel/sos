@@ -2952,6 +2952,12 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   max-width: calc(858px + 48px);
 }
 .sos-journal article :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
+/* Takeaways and sources keep the column widths they had before the body measure. */
+.sos-reading--solo :is(.sos-takeaways, .journal-sources) { max-width: 760px; }
+.sos-journal article.sos-container :is(.sos-takeaways, .journal-sources) { max-width: 712px; }
+@media (min-width: 1080px) {
+  .sos-reading:not(.sos-reading--solo) :is(.sos-takeaways, .journal-sources) { max-width: 740px; }
+}
 .sos-journal .sos-opt {
   min-height: 44px;
   color: var(--journal-ink);
