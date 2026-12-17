@@ -5,6 +5,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -91,7 +92,7 @@ export default function PenileInjectionsPage() {
               <p className="sos-step__title">Second line: injections</p>
               <Prose size="base">
                 Injections act directly on erectile tissue and may help when
-                pills haven’t worked. Response varies.
+                pills haven’t worked. Response varies. [4]
               </Prose>
             </div>
           </div>
@@ -126,7 +127,7 @@ export default function PenileInjectionsPage() {
           What the injection actually is
         </h2>
         <Prose size="base">
-          Alprostadil is an FDA-approved injectable medicine for ED.
+          Alprostadil is an FDA-approved injectable medicine for ED. [3, 5]
           Trimix combines alprostadil, papaverine and phentolamine. A
           licensed pharmacy compounds it for a prescription. Ask your
           urologist about <Link href="/learn/product-forms">the formulation</Link>,
@@ -143,7 +144,7 @@ export default function PenileInjectionsPage() {
           your response and sets the dose. The FDA label for alprostadil
           alone does not give a dose for compounded trimix. Concentrations
           vary, so the same syringe marking can deliver different amounts
-          from different vials. Ask your pharmacist to check the label with
+          from different vials. [6, 7] Ask your pharmacist to check the label with
           you whenever the prescription changes.
         </Prose>
       </section>
@@ -155,7 +156,7 @@ export default function PenileInjectionsPage() {
           to change your other ED medicines. If the erection lasts longer
           than your team expected, call them promptly. Never repeat a dose
           on your own. At four hours or with severe pain sooner, go straight
-          to the ER without waiting for a reply.
+          to the ER without waiting for a reply. [1, 2, 8]
         </Prose>
         <Prose size="base">
           Review <Link href="/support">emergency guidance</Link> and
@@ -167,25 +168,7 @@ export default function PenileInjectionsPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          <a href="https://www.nhs.uk/conditions/priapism-painful-erections/">NHS guidance on priapism and sickle cell disease</a>,{" "}
-          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism">EAU guidance on priapism</a>.{" "}
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/31194374/" target="_blank" rel="noopener noreferrer">StatPearls: Alprostadil</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/37078428/" target="_blank" rel="noopener noreferrer">current status of intracavernosal injection therapy in ED</a>; the{" "}
-          <a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a295fc1e-d82c-4f44-bc2d-a552bf594c98" target="_blank" rel="noopener noreferrer">CAVERJECT (alprostadil) FDA label</a>; patient dosing guidance from{" "}
-          <a href="https://www.defymedical.com/blog/trimix-patient-info-sheet/" target="_blank" rel="noopener noreferrer">Defy Medical (Trimix patient info)</a> and{" "}
-          <a href="https://www.olympiapharmacy.com/blog/trimix-injection-dosage-chart-explained/" target="_blank" rel="noopener noreferrer">Olympia Pharmacy</a>; and the{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/35536142/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Priapism Guideline (2022)</a>.
-        </p>
-        <p className="sos-note">
-          Your prescriber sets and adjusts your dose. Ask for instructions specific to your prescription.
-        </p>
-      </div>
+      <SourcesCard slug="penile-injections" />
 
       <p className="sos-note" style={{ marginTop: "24px" }}>
         <strong>Safety correction</strong> · We removed example dose steps that could be mistaken for instructions for a different prescription.

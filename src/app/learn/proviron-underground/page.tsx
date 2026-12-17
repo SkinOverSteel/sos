@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -105,7 +106,7 @@ export default function ProvironUndergroundPage() {
           adjunct in idiopathic male infertility on the theory that a mild,
           non-suppressive androgen might nudge sperm quality. It was never
           approved in the United States, Canada, or New Zealand, and it still
-          isn&apos;t.
+          isn&apos;t. [1]
         </Prose>
         <Prose size="base">
           So this is not a research chemical or a designer steroid. It is a
@@ -177,7 +178,7 @@ export default function ProvironUndergroundPage() {
             <Prose size="base">
               DHT binds the androgen receptor more strongly than testosterone,
               genital tissue is rich in 5-alpha reductase and runs on DHT, and
-              desire is androgen-dependent. Put a DHT-like molecule in the blood
+              desire is androgen-dependent. [9] Put a DHT-like molecule in the blood
               and the tissue that matters should respond. The catch, per the
               endocrinology reviews, is that androgen-sensitive tissues
               regulate their own intracellular androgen levels and those
@@ -217,12 +218,12 @@ export default function ProvironUndergroundPage() {
           undecanoate with mesterolone in hypogonadal men, scoring sexual
           activity and mood. Testosterone won, and not narrowly: after four
           weeks, libido, erections, ejaculation, and mental state were all
-          significantly better on testosterone than on mesterolone. In men who
+          significantly better on testosterone than on mesterolone. [2] In men who
           were actually androgen-deficient, the DHT derivative was the weaker
           replacement. There is a 2014 report from Turkey in which 34 men with
           aging-male symptoms took mesterolone for two months and scored better
           on symptom questionnaires, but it had no placebo arm and no control
-          group, which puts it in the same evidence tier as the forums it is
+          group [3], which puts it in the same evidence tier as the forums it is
           quoted on.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
@@ -233,12 +234,12 @@ export default function ProvironUndergroundPage() {
           with idiopathic male-factor infertility. Pregnancy rates were 9% on
           placebo and 12% and 16% on the two mesterolone arms, with confidence
           intervals that comfortably included no effect, and semen quality did
-          not differ between groups. A 1991 Belgian placebo-controlled trial
+          not differ between groups. [4] A 1991 Belgian placebo-controlled trial
           found the same thing over twelve months: sperm motility and
           morphology improved on the drug, but they also improved on placebo,
-          and the pregnancy rate was numerically lower in the treated group.
+          and the pregnancy rate was numerically lower in the treated group. [5]
           The Cochrane review that pooled eleven androgen trials in 930 men
-          concluded there was no evidence of benefit. The infertility
+          concluded there was no evidence of benefit. [6] The infertility
           indication faded on its evidence.
         </Prose>
         <Prose size="base">
@@ -271,7 +272,7 @@ export default function ProvironUndergroundPage() {
           an erection. General well-being did not differ from placebo. Lipids
           and prostate measures were unchanged, hematocrit rose, and, this is
           the part to hold onto, testosterone, LH, FSH, and estradiol all fell
-          significantly. The DHT replaced the man&apos;s own axis rather than
+          significantly. [7] The DHT replaced the man&apos;s own axis rather than
           adding to it.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
@@ -281,7 +282,7 @@ export default function ProvironUndergroundPage() {
           suppressed native testosterone and estradiol for the duration. The
           result on sexual function was{" "}
           <strong>nothing</strong>: no effect on any measure, except a small,
-          reversible decrease in overall sexual desire. Spinal bone density
+          reversible decrease in overall sexual desire. [8] Spinal bone density
           fell, because estrogen protects bone in men and this androgen makes
           none.
         </Prose>
@@ -354,7 +355,7 @@ export default function ProvironUndergroundPage() {
           In the United States, mesterolone is listed by name in the federal
           definition of &quot;anabolic steroid&quot; at 21 U.S.C. 802(41), which
           makes it a <strong>Schedule III controlled substance</strong>{" "}under
-          the Anabolic Steroids Control Act. Possession without a valid
+          the Anabolic Steroids Control Act. [10] Possession without a valid
           prescription is a federal offense, and since the drug is not
           FDA-approved, there is no US prescription to be had; a compounding
           pharmacy cannot lawfully make it either. That is different from
@@ -419,31 +420,7 @@ export default function ProvironUndergroundPage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://en.wikipedia.org/wiki/Mesterolone" target="_blank" rel="noopener noreferrer">mesterolone history, approvals, and pharmacology</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/7000879/" target="_blank" rel="noopener noreferrer">Luisi &amp; Franchi 1980, double-blind testosterone undecanoate vs mesterolone in hypogonadal men</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/25842579/" target="_blank" rel="noopener noreferrer">Dugeroglu et al. 2014, uncontrolled mesterolone series in aging-male syndrome</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/2680994/" target="_blank" rel="noopener noreferrer">WHO Task Force 1989, mesterolone and idiopathic male infertility (double-blind RCT)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/1900485/" target="_blank" rel="noopener noreferrer">Gerris et al. 1991, placebo-controlled trial of high-dose mesterolone in male infertility</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/10796496/" target="_blank" rel="noopener noreferrer">Cochrane review, androgens vs placebo for idiopathic oligo/asthenospermia</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/11932266/" target="_blank" rel="noopener noreferrer">Kunelius et al. 2002, transdermal DHT in the aging male (randomized, double-blind)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/24751323/" target="_blank" rel="noopener noreferrer">Sartorius, Ly &amp; Handelsman 2014, 24-month placebo-controlled DHT trial in healthy older men</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6459338/" target="_blank" rel="noopener noreferrer">Swerdloff et al. 2017, Endocrine Reviews: DHT biochemistry, physiology, and clinical implications</a>; and{" "}
-          <a href="https://www.law.cornell.edu/uscode/text/21/802#41_A_xxi" target="_blank" rel="noopener noreferrer">21 U.S.C. 802(41)(A)(xxi), the federal anabolic steroid definition listing mesterolone</a>.
-        </p>
-        <p className="sos-note">
-          Mesterolone is not FDA-approved and is a Schedule III controlled
-          substance in the United States; this page describes a market and its
-          evidence, and deliberately publishes no dose, cycle, or source.
-          Androgen evaluation, treatment, and monitoring belong with a licensed
-          clinician who knows your history and your labs.
-        </p>
-      </div>
+      <SourcesCard slug="proviron-underground" />
       <Faq slug="proviron-underground" />
       <RelatedArticles slug="proviron-underground" />
     </article>

@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -109,7 +110,7 @@ export default function ShockwaveTherapyPage() {
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The modern story starts in Haifa. A 2010 pilot was followed by the
-          first randomized, double-blind, sham-controlled trial in 2012, and
+          first randomized, double-blind, sham-controlled trial in 2012 [3], and
           the numbers from it are the ones still quoted:
         </Prose>
         <div
@@ -153,7 +154,7 @@ export default function ShockwaveTherapyPage() {
           <li>
             <strong>PDE5 non-responders</strong>{" "}(2016, 58 men, sham-controlled):
             after shockwave, 54% could achieve a penetration-hard erection on
-            their pill again, versus none in the sham group. This is the
+            their pill again, versus none in the sham group. [4] This is the
             strongest single result in the field: not a cure, but converting a
             man for whom{" "}
             <Link href="/learn/pde5-lineup">tadalafil</Link>{" "}had stopped working
@@ -162,7 +163,7 @@ export default function ShockwaveTherapyPage() {
           <li>
             <strong>A second non-responder trial</strong>{" "}(2021, 76 men,
             electromagnetic device): 52% versus 28% with a functional erection
-            at six months. Positive, modest, consistent with the first.
+            at six months. [6] Positive, modest, consistent with the first.
           </li>
           <li>
             <strong>Negative trials exist.</strong>{" "}A Scandinavian
@@ -177,7 +178,7 @@ export default function ShockwaveTherapyPage() {
             found a mean IIEF gain of <strong>2.0 points</strong>{" "}over
             control; a 2019 analysis of sham-controlled trials only, 873 men,
             found <strong>4.0 points</strong>{" "}and a fourfold higher odds of
-            reaching a usable erection hardness. Both note the benefit
+            reaching a usable erection hardness. [7, 8] Both note the benefit
             concentrates in <strong>mild to moderate vascular ED</strong>{" "}
             and thins out in severe disease and diabetes.
           </li>
@@ -192,7 +193,7 @@ export default function ShockwaveTherapyPage() {
           The best durability data come from the same Haifa group following
           156 treated men for two years. Roughly <strong>two-thirds</strong>{" "}
           responded initially. Of those responders, about{" "}
-          <strong>half still had the benefit at two years</strong>. The split
+          <strong>half still had the benefit at two years</strong>. [5] The split
           was not random: men with milder ED and no diabetes had about a
           three-in-four chance of holding their gains, while every diabetic
           man with severe ED at baseline had lost his. Read that as a
@@ -214,12 +215,12 @@ export default function ShockwaveTherapyPage() {
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The American Urological Association guideline classifies
-          low-intensity shockwave as investigational. The Sexual Medicine
+          low-intensity shockwave as investigational. [1] The Sexual Medicine
           Society of North America, in a 2021 position statement covering
           shockwave, platelet-rich plasma, and stem cells together, found an
           absence of robust data and said these restorative therapies should
           be offered inside clinical trials, or with explicit informed
-          consent that the evidence is preliminary. The European guideline is
+          consent that the evidence is preliminary. [2] The European guideline is
           a shade warmer and allows it as an option in mild vascular ED. None
           of them recommend it as first-line, and none of them say it is a
           scam. The honest reading is: <strong>a real, small, selective
@@ -316,11 +317,11 @@ export default function ShockwaveTherapyPage() {
         <Prose size="base" style={{ marginTop: "16px" }}>
           And where it has been tested and lost: after prostatectomy, where a
           randomized trial adding shockwave to early tadalafil found{" "}
-          <Link href="/learn/post-prostatectomy-rehabilitation">no difference</Link>;
+          <Link href="/learn/post-prostatectomy-rehabilitation">no difference</Link> [9];
           in severe diabetic ED, where the two-year data show it washing out;
           and for <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>{" "}
           curvature, where a placebo-controlled trial found it relieved pain
-          but did nothing to the bend.
+          but did nothing to the bend. [10]
         </Prose>
       </section>
 
@@ -344,31 +345,7 @@ export default function ShockwaveTherapyPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/34000480/" target="_blank" rel="noopener noreferrer">SMSNA position statement on restorative therapies, Sex Med 2021</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/22425129/" target="_blank" rel="noopener noreferrer">Vardi et al., sham-controlled trial, J Urol 2012</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/26694904/" target="_blank" rel="noopener noreferrer">Kitrey et al., PDE5 non-responders, J Urol 2016</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29477719/" target="_blank" rel="noopener noreferrer">Kitrey et al., two-year durability, J Urol 2018</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32696128/" target="_blank" rel="noopener noreferrer">Vinay et al., PDE5-refractory sham-controlled trial, World J Urol 2021</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/27321373/" target="_blank" rel="noopener noreferrer">Lu et al., systematic review and meta-analysis, Eur Urol 2017</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30664671/" target="_blank" rel="noopener noreferrer">Sokolakis &amp; Hatzichristodoulou, meta-analysis of sham-controlled trials, Int J Impot Res 2019</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32007430/" target="_blank" rel="noopener noreferrer">Baccaglini et al., shockwave after prostatectomy, J Sex Med 2020</a>; and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/19473751/" target="_blank" rel="noopener noreferrer">Palmieri et al., shockwave in Peyronie&apos;s disease, Eur Urol 2009</a>.
-        </p>
-        <p className="sos-note">
-          Whether shockwave is
-          appropriate for you, and with which device and protocol, is a
-          decision for a urologist or sexual-medicine physician after a proper
-          evaluation of the cause of your erectile dysfunction. Costs quoted
-          are typical US cash prices and vary by market.
-        </p>
-      </div>
+      <SourcesCard slug="shockwave-therapy" />
 
       <Faq slug="shockwave-therapy" />
       <RelatedArticles slug="shockwave-therapy" />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -121,7 +122,7 @@ export default function ApomorphineTrochesPage() {
           developed as a real drug (Uprima, also sold as Ixense) and approved in
           Europe in 2001. In the pivotal studies, the 3 mg dose produced erections
           firm enough for intercourse in about{" "}
-          <strong>49% of attempts, against a baseline of about 24%</strong>. Real,
+          <strong>49% of attempts, against a baseline of about 24%</strong>. [1, 2] Real,
           measurable, and honest. Also clearly weaker than the PDE5 inhibitors it
           had to compete with.
         </Prose>
@@ -129,7 +130,7 @@ export default function ApomorphineTrochesPage() {
           Then came the tolerability bill. The signature side effect was{" "}
           <strong>nausea</strong>, the most common reason men quit the drug, with
           dizziness, yawning, and in rare cases fainting alongside. Public Citizen
-          formally urged the FDA to reject it over the syncope cases, the US
+          formally urged the FDA to reject it over the syncope cases [3], the US
           application was withdrawn, and after a few quiet years in Europe the
           product was discontinued there too.
         </Prose>
@@ -138,7 +139,7 @@ export default function ApomorphineTrochesPage() {
           apomorphine remains an approved rescue therapy in{" "}
           <strong style={{ color: "var(--sos-text-hi)" }}>Parkinson&apos;s disease</strong>, where its dopamine
           agonism is the whole point, and where nausea is so expected that
-          pre-treating with an anti-nausea drug is standard discussion.
+          pre-treating with an anti-nausea drug is standard discussion. [4]
         </p>
       </Section>
 
@@ -156,7 +157,7 @@ export default function ApomorphineTrochesPage() {
           <strong>about 6 mg of apomorphine</strong>. Sold as &quot;3-in-1&quot; and
           &quot;3x stronger than generics,&quot; by one flagship brand and by
           compounding pharmacies supplying med spas and telehealth clinics with
-          essentially the same recipe.
+          essentially the same recipe. [5–7]
         </Prose>
         <Prose size="base">
           Two things are true at once. First: this specific three-drug combination
@@ -228,7 +229,7 @@ export default function ApomorphineTrochesPage() {
           and erection <em>quality</em>{" "}(as distinct from acute rigidity, which
           PDE5 inhibitors own outright) largely didn&apos;t land on dopamine
           agonists. They landed on <strong>androgens</strong>: specifically DHT and
-          its derivatives, with mesterolone (Proviron) the perennial name, used as
+          its derivatives, with mesterolone (Proviron) [8] the perennial name, used as
           an add-on by men already on{" "}
           <Link href="/learn/testosterone-therapy">testosterone therapy</Link>.
         </Prose>
@@ -283,29 +284,7 @@ export default function ApomorphineTrochesPage() {
         <Link href="/learn/withdrawn-erection-drugs">why some ED drugs disappeared</Link>.
       </p>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/11741126/" target="_blank" rel="noopener noreferrer">oral apomorphine SL for erectile dysfunction (efficacy and tolerability)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/11558862/" target="_blank" rel="noopener noreferrer">dose-optimization study of sublingual apomorphine</a>;{" "}
-          <a href="https://www.citizen.org/article/letter-urging-rejection-of-apomorphine-uprima/" target="_blank" rel="noopener noreferrer">Public Citizen letter urging FDA rejection of Uprima</a>;{" "}
-          <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11136727/" target="_blank" rel="noopener noreferrer">apomorphine sublingual film in Parkinson&apos;s disease</a>;{" "}
-          compounded formulation specifications from{" "}
-          <a href="https://www.empowerpharmacy.com/compounding-pharmacy/sildenafil-apomorphine-hcl-troche/" target="_blank" rel="noopener noreferrer">Empower Pharmacy</a>{" "}and{" "}
-          <a href="https://www.cfspharmacy.com/apomorphine-sildenafil-tadalafil-compounded/" target="_blank" rel="noopener noreferrer">CareFirst Specialty Pharmacy</a>;{" "}
-          <a href="https://www.innerbody.com/rugiet-reviews" target="_blank" rel="noopener noreferrer">Innerbody&apos;s independent testing and review of the flagship troche</a>; and{" "}
-          <a href="https://en.wikipedia.org/wiki/Mesterolone" target="_blank" rel="noopener noreferrer">mesterolone pharmacology</a>.
-        </p>
-        <p className="sos-note">
-          Every drug named here is prescription-only where lawfully available at
-          all; mesterolone and other DHT derivatives are not FDA-approved and are
-          controlled substances in the US. Treatment decisions, combinations, and
-          monitoring belong with a licensed clinician who knows your history.
-        </p>
-      </div>
+      <SourcesCard slug="apomorphine-troches" />
       <Faq slug="apomorphine-troches" />
       <RelatedArticles slug="apomorphine-troches" />
     </article>

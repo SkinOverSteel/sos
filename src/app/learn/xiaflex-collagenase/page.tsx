@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -111,11 +112,11 @@ export default function XiaflexCollagenasePage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The percentages below describe average changes in curvature.
           They do not tell you how many people became straight. A rare but
-          serious risk is a tear in the erectile tissue (corporal rupture).
+          serious risk is a tear in the erectile tissue (corporal rupture). [1]
           Approval rested on two identical placebo-controlled trials called{" "}
           <strong>IMPRESS I and II</strong>, published in 2013: 832 men with
           stable Peyronie&apos;s disease and a curve of 30° to 90°, randomized
-          to collagenase or placebo, both arms modeled the same way. The primary
+          to collagenase or placebo, both arms modeled the same way. [2] The primary
           result is the number to carry around:
         </Prose>
         <div
@@ -163,7 +164,7 @@ export default function XiaflexCollagenasePage() {
           several years found the improvement was maintained without further
           treatment, and the American Urological Association guideline lists
           intralesional collagenase with modeling as the recommended
-          injectable for stable disease in the 30° to 90° range. Verapamil and
+          injectable for stable disease in the 30° to 90° range. [3] Verapamil and
           interferon, the older in-office injections, carry weaker
           recommendations on thinner evidence.
         </Prose>
@@ -206,7 +207,7 @@ export default function XiaflexCollagenasePage() {
           Two things have shifted since 2013. <strong>Shortened protocols</strong>{" "}
           (for example three injections at four-week intervals, one per visit)
           have reported results comparable to the eight-injection course with
-          far fewer appointments, and many centers use a variation of them.
+          far fewer appointments [4], and many centers use a variation of them.
           And <strong>traction</strong>{" "}devices worn between cycles, which
           turn the six-week gap into a continuous mechanical pull, have shown
           added curvature and length gains in prospective studies. Ask which
@@ -343,10 +344,10 @@ export default function XiaflexCollagenasePage() {
           indication, <strong>Dupuytren&apos;s contracture</strong>, the fibrous
           cord in the palm that curls a finger toward it. The two conditions are
           cousins: the same disordered collagen deposition, a shared genetic
-          tendency, and an overlap in about a fifth of men with Peyronie&apos;s.
+          tendency, and an overlap in about a fifth of men with Peyronie&apos;s. [6]
           In the hand, a single injection into the cord followed by a
           straightening manipulation a day or two later releases most treated
-          joints, and the drug is now a standard alternative to open surgery
+          joints [5], and the drug is now a standard alternative to open surgery
           there, with recurrence over the following years as its main
           limitation.
         </Prose>
@@ -378,26 +379,7 @@ export default function XiaflexCollagenasePage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=805cecd0-fd1f-11dd-87af-0800200c9a66" target="_blank" rel="noopener noreferrer">Xiaflex prescribing information (DailyMed)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/23376148/" target="_blank" rel="noopener noreferrer">Gelbard et al., IMPRESS I and II, J Urol 2013</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/26066402/" target="_blank" rel="noopener noreferrer">AUA Peyronie&apos;s Disease Guideline</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/28612401/" target="_blank" rel="noopener noreferrer">Abdel Raheem et al., shortened CCH protocol, BJU Int 2017</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/19726771/" target="_blank" rel="noopener noreferrer">Hurst et al., CORD I (Dupuytren&apos;s), NEJM 2009</a>; and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32809463/" target="_blank" rel="noopener noreferrer">StatPearls: Peyronie Disease</a>.
-        </p>
-        <p className="sos-note">
-          Trial figures are averages
-          from the populations studied; your result, candidacy, protocol, and
-          risk profile are for a certified urologist who has examined you.
-          Xiaflex is administered only in a clinical setting.
-        </p>
-      </div>
+      <SourcesCard slug="xiaflex-collagenase" />
 
       <Faq slug="xiaflex-collagenase" />
       <RelatedArticles slug="xiaflex-collagenase" />

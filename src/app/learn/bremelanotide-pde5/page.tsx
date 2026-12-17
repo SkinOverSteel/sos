@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -110,7 +111,7 @@ export default function BremelanotidePde5Page() {
               system on the pathways of sexual desire and arousal, upstream of
               the erection itself. That&apos;s a fundamentally different target
               from a PDE5 inhibitor, which is exactly why the two could address
-              different failure points.
+              different failure points. [3]
             </Prose>
           </div>
         </div>
@@ -120,10 +121,10 @@ export default function BremelanotidePde5Page() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Early-phase trials found that co-administering PT-141 with sildenafil
           produced a <strong>significantly greater erectile response</strong>{" "}than
-          sildenafil alone. In men who didn&apos;t respond adequately to sildenafil,
+          sildenafil alone. [1] In men who didn&apos;t respond adequately to sildenafil,
           PT-141 outperformed placebo (roughly <strong>34% vs 9%</strong>{" "}reporting
           meaningful improvement), pointing to a real add-on role for PDE5
-          non-responders.
+          non-responders. [2]
         </Prose>
         <p className="sos-note">
           Read that with care. These were <strong style={{ color: "var(--sos-text-hi)" }}>small, early-stage</strong>{" "}
@@ -143,7 +144,7 @@ export default function BremelanotidePde5Page() {
           heart rate, returning to baseline within about half a day. Its label
           <strong> contraindicates</strong>{" "}it in uncontrolled hypertension or
           known cardiovascular disease, does not recommend it in people at high
-          cardiovascular risk, and caps use at no more than a few doses a month.
+          cardiovascular risk, and caps use at no more than a few doses a month. [4]
         </Prose>
         <Prose size="base">
           So it isn&apos;t &quot;extra vasodilation&quot; layered on a PDE5
@@ -180,24 +181,7 @@ export default function BremelanotidePde5Page() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/15833522/" target="_blank" rel="noopener noreferrer">co-administration of PT-141 &amp; sildenafil (enhanced response)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/14999221/" target="_blank" rel="noopener noreferrer">PT-141 in men with inadequate response to sildenafil</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7752520/" target="_blank" rel="noopener noreferrer">review of emerging ED therapies</a>; and the{" "}
-          <a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9" target="_blank" rel="noopener noreferrer">FDA VYLEESI (bremelanotide) prescribing information</a>.
-        </p>
-        <p className="sos-note">
-          Bremelanotide is off-label in men and its use with a PDE5 inhibitor is
-          not an approved regimen; both are prescription drugs that must be
-          chosen, dosed, and monitored by a licensed clinician who knows your
-          cardiovascular history. Do not combine them on your own.
-        </p>
-      </div>
+      <SourcesCard slug="bremelanotide-pde5" />
       <Faq slug="bremelanotide-pde5" />
       <RelatedArticles slug="bremelanotide-pde5" />
     </article>

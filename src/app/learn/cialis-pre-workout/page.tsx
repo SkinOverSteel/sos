@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -108,7 +109,7 @@ export default function CialisPreWorkoutPage() {
               In a randomized, double-blind trial, 12 well-trained athletes
               took 20&nbsp;mg of tadalafil or placebo before a Wingate sprint
               test. Peak power, mean power, fatigue index: no meaningful
-              differences. The drug did not make them faster or stronger.
+              differences. [1] The drug did not make them faster or stronger.
             </Prose>
           </div>
           <div className="sos-card">
@@ -118,7 +119,7 @@ export default function CialisPreWorkoutPage() {
             <Prose size="sm">
               A 2021 study in fit men found a single 20&nbsp;mg dose raised
               creatine kinase and LDH, classic markers of muscle damage, 24
-              hours later, with no antioxidant benefit. One dose, no workout
+              hours later, with no antioxidant benefit. [2] One dose, no workout
               protocol attached, and the damage signal goes up. Whatever
               recovery story is being sold, this is not it.
             </Prose>
@@ -130,8 +131,8 @@ export default function CialisPreWorkoutPage() {
             <Prose size="sm">
               In RELAX, 216 people with heart failure received sildenafil or
               placebo. After 24 weeks, sildenafil did no better on peak oxygen
-              uptake. In a separate cycling study at simulated altitude,
-              sildenafil didn’t improve average power. Neither trial tested
+              uptake. [3] In a separate cycling study at simulated altitude,
+              sildenafil didn’t improve average power. [5] Neither trial tested
               whether tadalafil helps lifters gain strength.
             </Prose>
           </div>
@@ -154,7 +155,7 @@ export default function CialisPreWorkoutPage() {
         <Prose size="base" style={{ marginBottom: "16px" }}>
           The hard rule of every drug in this class is{" "}
           <Link href="/learn/pde5-lineup">the one about nitrates</Link>: the
-          combination can drop blood pressure to collapse. The pre-workout
+          combination can drop blood pressure to collapse. [6] The pre-workout
           context makes that rule harder to keep, not easier. Plenty of
           pre-workouts lean on nitric-oxide boosters, citrulline, arginine,
           beetroot extract, and stacking vasodilators on top of a PDE5
@@ -168,7 +169,7 @@ export default function CialisPreWorkoutPage() {
           The second trap is the half-life. Tadalafil&apos;s interaction with
           nitrates was measured directly: blood pressure responses were still
           amplified 24 hours after a dose, and only normalized around 48 hours
-          out. So if something cardiac happens, chest pain in the parking lot,
+          out. [4] So if something cardiac happens, chest pain in the parking lot,
           a training injury with shock, an ER visit, the standard
           nitroglycerin playbook is off the table for roughly two days. The
           drug label exists precisely for that window, and the gym trend
@@ -239,26 +240,7 @@ export default function CialisPreWorkoutPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/17586581/" target="_blank" rel="noopener noreferrer">tadalafil and anaerobic performance (BJSM RCT)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8508218/" target="_blank" rel="noopener noreferrer">tadalafil, redox homeostasis, and muscle-damage markers (IJERPH, 2021)</a>; the{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/23478662/" target="_blank" rel="noopener noreferrer">RELAX trial (JAMA, 2013)</a>; the{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/14642699/" target="_blank" rel="noopener noreferrer">tadalafil-nitrate time-course study (JACC)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30653578/" target="_blank" rel="noopener noreferrer">Sildenafil and cycling in simulated hypoxia</a>; and the{" "}
-          <a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895" target="_blank" rel="noopener noreferrer">CIALIS (tadalafil) FDA label</a>.
-        </p>
-        <p className="sos-note">
-          General education on a harm-reduction footing, and not a green light:
-          off-label use of a prescription vasodilator for a cosmetic pump is
-          what this page documents, not recommends. Nothing here replaces a
-          prescriber who knows your history and your stack.
-        </p>
-      </div>
+      <SourcesCard slug="cialis-pre-workout" />
 
       <Faq slug="cialis-pre-workout" />
       <RelatedArticles slug="cialis-pre-workout" />

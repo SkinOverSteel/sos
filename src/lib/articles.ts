@@ -537,6 +537,7 @@ export const articles: Article[] = [
   },
   {
     slug: "testosterone-therapy",
+    sourceNote: "Diagnosis, prescribing, monitoring, and any insurance claim must go through a licensed clinician and honest documentation.",
     title: "Testosterone therapy, done right",
     deck:
       "Symptoms and consistently low morning testosterone matter together. Discuss fertility and monitoring before treatment.",
@@ -549,6 +550,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pde5-long-term",
+    sourceNote: "Every drug and combination here is prescription-only and must be chosen, dosed, and monitored by a licensed clinician who knows your full history. Do not start, stop, or combine any of these on your own.",
     title: "PDE5 inhibitors, long term",
     deck:
       "If pills work less reliably, review meals, timing, other medicines and health changes with your prescriber.",
@@ -561,6 +563,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pde5-lineup",
+    sourceNote: "Which agent fits, and at what dose if any, is a decision for a licensed prescriber who knows your heart history and medications.",
     featured: true,
     title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
     deck:
@@ -574,6 +577,7 @@ export const articles: Article[] = [
   },
   {
     slug: "trt-fertility",
+    sourceNote: "Correction · Our earlier wording overstated how reliably sperm production recovers or can be preserved.",
     title: "TRT and fertility: what to discuss before starting",
     deck:
       "Planning to conceive soon? Speak with a specialist before starting testosterone. Sperm production can fall to zero.",
@@ -586,6 +590,7 @@ export const articles: Article[] = [
   },
   {
     slug: "shockwave-therapy",
+    sourceNote: "Whether shockwave is appropriate for you, and with which device and protocol, is a decision for a urologist or sexual-medicine physician after a proper evaluation of the cause of your erectile dysfunction. Costs quoted are typical US cash prices and vary by market.",
     title: "Shockwave therapy: the regenerative promise, graded",
     deck:
       "Some trials report better erections in selected patients. The type of device and whether men also used ED pills matter.",
@@ -599,6 +604,7 @@ export const articles: Article[] = [
   },
   {
     slug: "post-prostatectomy-rehabilitation",
+    sourceNote: "Rehabilitation protocols, drug choices, and timing are set by your surgical and sexual-medicine team, who know your cancer, your nerve-sparing status, and your history. Pelvic floor technique is best learned from a physiotherapist who treats men; the description here is to help you recognize good instruction, not replace it.",
     title: "After prostatectomy: erectile recovery and treatment options",
     deck:
       "Erections with medication and recovery without it are different outcomes. Ask your surgeon what to expect for each.",
@@ -612,6 +618,7 @@ export const articles: Article[] = [
   },
   {
     slug: "xiaflex-collagenase",
+    sourceNote: "Trial figures are averages from the populations studied; your result, candidacy, protocol, and risk profile are for a certified urologist who has examined you. Xiaflex is administered only in a clinical setting.",
     title: "Xiaflex: the enzyme that eats the plaque",
     deck:
       "Trials found an average reduction in curvature. Ask about the likely change for you and the risk of a serious tear.",
@@ -625,6 +632,7 @@ export const articles: Article[] = [
   },
   {
     slug: "penile-injections",
+    sourceNote: "Your prescriber sets and adjusts your dose. Ask for instructions specific to your prescription.",
     title: "Penile injections, when pills aren't enough",
     deck:
       "Your prescriber should supervise the first dose and give you a written plan for an erection that lasts too long.",
@@ -637,6 +645,7 @@ export const articles: Article[] = [
   },
   {
     slug: "apomorphine-troches",
+    sourceNote: "Every drug named here is prescription-only where lawfully available at all; mesterolone and other DHT derivatives are not FDA-approved and are controlled substances in the US. Treatment decisions, combinations, and monitoring belong with a licensed clinician who knows your history.",
     title: "Apomorphine's second act",
     deck:
       "Older studies of apomorphine alone cannot tell you how well a compounded combination lozenge works.",
@@ -649,6 +658,7 @@ export const articles: Article[] = [
   },
   {
     slug: "bremelanotide-pde5",
+    sourceNote: "Bremelanotide is off-label in men and its use with a PDE5 inhibitor is not an approved regimen; both are prescription drugs that must be chosen, dosed, and monitored by a licensed clinician who knows your cardiovascular history. Do not combine them on your own.",
     title: "Bremelanotide + PDE5: two different levers",
     deck:
       "A small trial used a nasal spray. Its results cannot establish the safety of combining an injection with an ED pill.",
@@ -761,6 +771,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cialis-pre-workout",
+    sourceNote: "General education on a harm-reduction footing, and not a green light: off-label use of a prescription vasodilator for a cosmetic pump is what this page documents, not recommends. Nothing here replaces a prescriber who knows your history and your stack.",
     title: "Why bodybuilders take Cialis as a pre-workout",
     deck:
       "A change in blood flow during a workout tells you little about muscle growth. Tadalafil also interacts with nitrates.",
@@ -823,6 +834,7 @@ export const articles: Article[] = [
   },
   {
     slug: "trt-high-hematocrit",
+    sourceNote: "Correction · Our earlier discussion overstated the reliability of repeated donation and understated the role of dose review. The donor study cannot establish a personal treatment plan.",
     title:
       "High hematocrit on TRT: what to ask your prescriber",
     deck:
@@ -848,6 +860,7 @@ export const articles: Article[] = [
   },
   {
     slug: "withdrawn-erection-drugs",
+    sourceNote: "Nothing here is a recommendation to take, avoid, or source any product; treatment decisions belong with a licensed clinician and a licensed pharmacy. Rankings are editorial judgement against the printed rubric.",
     title: "What happened to these nine ED treatments and products?",
     deck:
       "Some products left the market, others never won approval, and some contained hidden drugs. The reasons matter.",
@@ -860,6 +873,7 @@ export const articles: Article[] = [
   },
   {
     slug: "proviron-underground",
+    sourceNote: "Mesterolone is not FDA-approved and is a Schedule III controlled substance in the United States; this page describes a market and its evidence, and deliberately publishes no dose, cycle, or source. Androgen evaluation, treatment, and monitoring belong with a licensed clinician who knows your history and your labs.",
     title: "The Proviron underground",
     deck:
       "Mesterolone fertility studies cannot tell you whether it improves libido. Forum reports leave that question open.",
