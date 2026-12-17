@@ -479,6 +479,7 @@ export const articles: Article[] = [
   },
   {
     slug: "ed-workup",
+    sourceNote: "Diagnosis and any testing or treatment belong to a licensed clinician who can examine you and knows your history.",
     featured: true,
     title: "The ED workup, start to finish",
     deck:
