@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -75,7 +76,7 @@ export default function PenileDopplerPage() {
           <strong>This is a specialized test, not a routine one.</strong>{" "}It&apos;s
           usually considered for younger men, a history of pelvic trauma or
           surgery, suspected venous leak, or cases where first-line treatment
-          fails and surgery is on the table. If you haven&apos;t had the basic{" "}
+          fails and surgery is on the table. [1, 2] If you haven&apos;t had the basic{" "}
           <Link href="/learn/ed-workup">workup</Link>{" "}yet, that comes first.
         </Prose>
       </div>
@@ -94,7 +95,7 @@ export default function PenileDopplerPage() {
               <Link href="/learn/penile-injections">trimix</Link>: it&apos;s to{" "}
               <strong>produce</strong>{" "}an erection long enough to image, not to
               give you something to use at home. Then the ultrasound probe reads
-              the arteries and veins while the erection develops.
+              the arteries and veins while the erection develops. [3]
             </Prose>
           </div>
         </div>
@@ -124,7 +125,7 @@ export default function PenileDopplerPage() {
               <strong>fully engaged</strong>. If the in-office dose isn&apos;t
               enough for you, the study can show a &ldquo;leak&rdquo; that
               wouldn&apos;t appear at an adequate dose, a false alarm that has you
-              chasing a problem that isn&apos;t there. So tell the clinician,
+              chasing a problem that isn&apos;t there. [4, 5] So tell the clinician,
               specifically, what it actually takes to give you a reliable, full
               erection. That context helps them run and interpret the test against
               your real physiology, not an under-dosed snapshot.
@@ -183,7 +184,7 @@ export default function PenileDopplerPage() {
               inflow shows as a peak that never gets tall enough. A venous leak
               shows as a good peak on a floor that will not come down. The
               cutoffs are the commonly used ones; your lab&apos;s ranges govern.
-              Waveforms illustrative.
+              Waveforms illustrative. [4, 5]
             </>
           }
         >
@@ -328,24 +329,7 @@ export default function PenileDopplerPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>. The figure&apos;s cutoffs (PSV, EDV, RI) follow{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/31990215/" target="_blank" rel="noopener noreferrer">AJR 2020: Penile Doppler Ultrasound for ED, technique and interpretation</a>{" "}and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/33960127/" target="_blank" rel="noopener noreferrer">Andrology 2021: the penile duplex ultrasound, how and when</a>.
-        </p>
-        <p className="sos-note">
-          Which test you need, how it&apos;s dosed, and what your numbers
-          mean belong to a licensed clinician who can examine you and knows your
-          history.
-        </p>
-      </div>
+      <SourcesCard slug="penile-doppler-ultrasound" />
 
       <Faq slug="penile-doppler-ultrasound" />
       <RelatedArticles slug="penile-doppler-ultrasound" />

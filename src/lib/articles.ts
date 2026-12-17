@@ -506,6 +506,7 @@ export const articles: Article[] = [
   },
   {
     slug: "penile-doppler-ultrasound",
+    sourceNote: "Which test you need, how it's dosed, and what your numbers mean belong to a licensed clinician who can examine you and knows your history.",
     title: "The penile Doppler ultrasound, explained",
     deck:
       "This ultrasound measures blood flow. Anxiety and the response to the injection can change the result.",
