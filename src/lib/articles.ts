@@ -740,6 +740,7 @@ export const articles: Article[] = [
   },
   {
     slug: "generic-pde5-value",
+    sourceNote: "Prices vary and change; splitting and dosing decisions belong with your prescriber and pharmacist. We have no paid relationship with any pharmacy named here.",
     title: "Generic PDE5, filled for less",
     deck:
       "Ask for the same strength and tablet count, then include delivery and consultation fees.",
