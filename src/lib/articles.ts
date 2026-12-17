@@ -651,6 +651,7 @@ export const articles: Article[] = [
   },
   {
     slug: "bremelanotide-pde5",
+    sourceNote: "Bremelanotide is off-label in men and its use with a PDE5 inhibitor is not an approved regimen; both are prescription drugs that must be chosen, dosed, and monitored by a licensed clinician who knows your cardiovascular history. Do not combine them on your own.",
     title: "Bremelanotide + PDE5: two different levers",
     deck:
       "A small trial used a nasal spray. Its results cannot establish the safety of combining an injection with an ED pill.",
