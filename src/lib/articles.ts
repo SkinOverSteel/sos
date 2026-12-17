@@ -715,6 +715,7 @@ export const articles: Article[] = [
   },
   {
     slug: "testosterone-test-cost",
+    sourceNote: "Prices vary by state and can change without notice.",
     title: "What a testosterone blood test costs without insurance",
     deck:
       "Ask what the quote includes and what a repeat morning draw would cost if the first result is low.",
