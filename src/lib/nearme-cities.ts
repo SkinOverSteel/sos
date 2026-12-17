@@ -10,6 +10,14 @@ import type { City } from "@/lib/nearme";
 
 export const CITIES = cities as City[];
 
+/** Median Metabolic Infrastructure Index across every city in the dataset. */
+export function nationalMedianCityMii(): number {
+  const scores = CITIES.map((c) => c.mii).sort((a, b) => a - b);
+  if (scores.length === 0) return 0;
+  const mid = Math.floor(scores.length / 2);
+  return scores.length % 2 === 1 ? scores[mid]! : (scores[mid - 1]! + scores[mid]!) / 2;
+}
+
 export function cityBySlug(state: string, slug: string): City | undefined {
   const st = state.toUpperCase();
   return CITIES.find((c) => c.state === st && c.slug === slug);

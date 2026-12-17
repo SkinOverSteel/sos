@@ -12,6 +12,7 @@ import {
   confidenceLabel,
   cityListPageCount,
   cityListPageHref,
+  citySpecificFaq,
   densityBandLabel,
   displayListingAddress,
   displayListingName,
@@ -33,7 +34,7 @@ import {
   type Kind,
   type NormalizationChange,
 } from "@/lib/nearme";
-import { cityBySlug, citiesToPrerender, citiesWithPages } from "@/lib/nearme-cities";
+import { cityBySlug, citiesToPrerender, citiesWithPages, nationalMedianCityMii } from "@/lib/nearme-cities";
 import { poisInCity } from "@/lib/nearme-server";
 import { Prose } from "@/components/Prose";
 
@@ -115,6 +116,17 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
   const generic = all.filter((p) => isSpecialtyOnlyName(p.n));
   const specialtyGroups = groupSpecialtyOnlyByZip(generic);
   const copy = COPY[kind];
+  const faq = [
+    ...citySpecificFaq({
+      kind,
+      city: c.city,
+      state: st,
+      mii: c.mii,
+      medianMii: nationalMedianCityMii(),
+      pois: all,
+    }),
+    ...copy.faq,
+  ];
   const pub = PUBLISHED_PRICE[kind];
   const anchor = all.find((p) => p.t.includes("geocoded")) ?? all[0];
   const metro = anchor ? metroFor(anchor.lat, anchor.lon) ?? (anchor.m ? metroBySlug(anchor.m) : undefined) : undefined;
@@ -157,7 +169,7 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: copy.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
     {
       "@context": "https://schema.org",
@@ -311,7 +323,7 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
 
       <section style={{ marginTop: 36 }}>
         <h2 className="sos-h2" style={{ marginBottom: 12 }}>Questions</h2>
-        {copy.faq.map((f) => (
+        {faq.map((f) => (
           <details key={f.q} className="sos-card" style={{ padding: "12px 16px", marginBottom: 8 }}>
             <summary style={{ fontFamily: "var(--sos-serif)", fontSize: 16.5, color: "var(--sos-text-hi)", cursor: "pointer" }}>{f.q}</summary>
             <Prose size="base" style={{ marginTop: 10 }}>{f.a}</Prose>
