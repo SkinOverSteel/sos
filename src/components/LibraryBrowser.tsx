@@ -6,6 +6,7 @@ import Link from "next/link";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
 import { EvidenceMark } from "@/components/graphics/Signals";
 import { evidence } from "@/assets/brand/signals";
+import { seriesIds, seriesLabels, type AfterHoursSeries } from "@/lib/after-hours";
 import type { Article } from "@/lib/articles";
 import { EmptyState } from "@/components/EmptyState";
 import { Prose } from "@/components/Prose";
@@ -48,6 +49,7 @@ function monthYear(iso: string) {
 export function LibraryBrowser({ articles }: { articles: Article[] }) {
   const [section, setSection] = useState<string>("all");
   const [grade, setGrade] = useState<Grade | "all">("all");
+  const [series, setSeries] = useState<AfterHoursSeries | "all">("all");
   const [q, setQ] = useState("");
   const library = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -67,6 +69,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
     () =>
       articles
         .filter((a) => section === "all" || a.section === section)
+        .filter((a) => series === "all" || a.afterHoursSeries === series)
         .filter((a) => grade === "all" || a.grade === grade)
         .filter(
           (a) =>
@@ -81,7 +84,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
             sectionRank(a.section) - sectionRank(b.section) ||
             b.published.localeCompare(a.published),
         ),
-    [articles, section, grade, needle],
+    [articles, section, grade, series, needle],
   );
 
   const groups = useMemo(() => {
@@ -94,7 +97,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
     return [...m.entries()];
   }, [filtered]);
 
-  const isFiltered = section !== "all" || grade !== "all" || needle !== "";
+  const isFiltered = section !== "all" || grade !== "all" || series !== "all" || needle !== "";
 
   // On wide screens the controls remain in reach while the list scrolls.
   function showFirstResult() {
@@ -106,6 +109,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
     showFirstResult();
     setSection("all");
     setGrade("all");
+    setSeries("all");
     setQ("");
     search.current?.focus();
   }
@@ -148,6 +152,20 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
               onClick={() => { showFirstResult(); setSection(section === s.name ? "all" : s.name); }}
             >
               {s.name} <b>{s.count}</b>
+            </button>
+          ))}
+        </div>
+
+        <div className="sos-lib__chips" role="group" aria-label="Filter by series">
+          {(["all", ...seriesIds] as const).map((id) => (
+            <button
+              key={id}
+              type="button"
+              className="sos-chip"
+              aria-pressed={series === id}
+              onClick={() => { showFirstResult(); setSeries(series === id ? "all" : id); }}
+            >
+              {id === "all" ? "All" : seriesLabels[id]}
             </button>
           ))}
         </div>
