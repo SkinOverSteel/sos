@@ -722,6 +722,7 @@ export const articles: Article[] = [
   },
   {
     slug: "enhancement",
+    sourceNote: "Anything invasive belongs to a licensed clinician; anything sold outside that channel is a risk you carry alone.",
     title: "Enhancement, honestly",
     deck:
       "A device studied for a specific condition may carry different risks when used for cosmetic changes.",

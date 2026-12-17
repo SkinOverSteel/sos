@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
@@ -44,13 +45,13 @@ const jsonLd = {
   audience: { "@type": "Patient" },
 };
 
-const METHODS: { grade: Grade; name: string; what: string; verdict: string }[] = [
+const METHODS: { grade: Grade; name: string; what: string; verdict: React.ReactNode }[] = [
   {
     grade: "established",
     name: "Vacuum erection devices (“pumps”)",
     what: "A cylinder and pump draw blood into the penis; a ring at the base holds the erection.",
     verdict:
-      "Legitimate: for erections. A real, low-risk tool for ED and for rehabilitation after prostate surgery. What they don't do is permanently enlarge: the size effect lasts as long as the ring is on, and aggressive use mostly just bruises.",
+      <>Legitimate: for erections. A real, low-risk tool for ED and for rehabilitation after prostate surgery. [3] What they don&apos;t do is permanently enlarge: the size effect lasts as long as the ring is on, and aggressive use mostly just bruises.</>,
   },
   {
     grade: "emerging",
@@ -85,21 +86,21 @@ const METHODS: { grade: Grade; name: string; what: string; verdict: string }[] =
     name: "Peptide “healing stacks” (BPC-157 + TB-500, the “wolverine blend”)",
     what: "Gray-market peptides injected to “heal and grow” the micro-trauma from jelqing.",
     verdict:
-      "Genuinely interesting preclinical (animal) healing science, and near-zero human evidence: BPC-157's whole human record is a few dozen people in uncontrolled pilots, and it isn't even legally compoundable; TB-500 is an ill-defined product anti-doping agencies ban. “Better healing of tears you inflicted” was never shown to grow anything, and self-injecting unverified biologics into genital tissue carries the same infection and necrosis risk as the row below, minus any upside.",
+      <>Genuinely interesting preclinical (animal) healing science, and near-zero human evidence: BPC-157&apos;s whole human record is a few dozen people in uncontrolled pilots, and it isn&apos;t even legally compoundable; TB-500 is an ill-defined product anti-doping agencies ban. [5, 6] “Better healing of tears you inflicted” was never shown to grow anything, and self-injecting unverified biologics into genital tissue carries the same infection and necrosis risk as the row below, minus any upside.</>,
   },
   {
     grade: "high-risk",
     name: "rHGH (growth hormone) for size",
     what: "A powerful prescription hormone added for systemic “growth.”",
     verdict:
-      "It grows genitals in growth-hormone-deficient children, not in adults, where there's no enhancement evidence and little anabolic effect at all, but real harms: acromegaly, insulin resistance, joint pain, and, ironically, impotence. Distributing it for uses like this is a federal crime.",
+      <>It grows genitals in growth-hormone-deficient children, not in adults, where there&apos;s no enhancement evidence and little anabolic effect at all, but real harms: acromegaly, insulin resistance, joint pain, and, ironically, impotence. [7] Distributing it for uses like this is a federal crime.</>,
   },
   {
     grade: "high-risk",
     name: "Gray-market injections (silicone, oil, permanent fillers)",
     what: "Illicit injection of silicone, mineral or paraffin oil, or permanent fillers for size.",
     verdict:
-      "The one that maims. The documented record includes hard lumps (granulomas), skin death, deformity, permanent ED, Fournier's gangrene, and (when the material travels) organ damage and death, often surfacing a year or two later. Never. Not once.",
+      <>The one that maims. The documented record includes hard lumps (granulomas) [4], skin death, deformity, permanent ED, Fournier&apos;s gangrene, and (when the material travels) organ damage and death, often surfacing a year or two later. Never. Not once.</>,
   },
 ];
 
@@ -125,7 +126,7 @@ export default function EnhancementPage() {
         The enhancement market runs on anxiety, and it sells everything from a
         legitimate medical device to injections that have cost men their penises,
         with almost no honest signposting in between. The quality of the research
-        across the whole field is <strong>low</strong>. So this is a map, not a
+        across the whole field is <strong>low</strong>. [1] So this is a map, not a
         manual: each method, what it actually is, and an honest grade. So you can
         tell medicine from marketing from the things that maim. We don&apos;t
         publish the how-to for the risky ones, on purpose.
@@ -184,7 +185,7 @@ export default function EnhancementPage() {
           <strong>perception</strong>{" "}than anatomy, and no filler fixes that. It&apos;s
           exactly why sexual-medicine guidelines put a psychological conversation{" "}
           <em>before</em>{" "}any procedure: the most effective first appointment is
-          usually a talk, not a table. If the worry is function rather than size,
+          usually a talk, not a table. [2] If the worry is function rather than size,
           that&apos;s not cosmetic at all. That&apos;s an{" "}
           <Link href="/learn/ed-workup">ED workup</Link>, and{" "}
           <Link href="/learn/erectile-function-signal">a signal worth reading</Link>.
@@ -233,25 +234,7 @@ export default function EnhancementPage() {
         <Link href="/learn/pegym-decade">what enhancement forums left out</Link>.
       </p>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32575166/" target="_blank" rel="noopener noreferrer">systematic review of penile enhancement interventions (BJU Int)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/41344863/" target="_blank" rel="noopener noreferrer">ICSM 2024 penile augmentation recommendations</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4708600/" target="_blank" rel="noopener noreferrer">the science of vacuum devices in penile rehabilitation</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2945848/" target="_blank" rel="noopener noreferrer">mineral-oil sclerosing lipogranuloma of the penis</a>;{" "}
-          <a href="https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/" target="_blank" rel="noopener noreferrer">USADA on BPC-157</a>;{" "}
-          <a href="https://www.usada.org/athletes/substances/prohibited-list/" target="_blank" rel="noopener noreferrer">USADA guide to the WADA Prohibited List</a>; and{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3104052/" target="_blank" rel="noopener noreferrer">a review of growth-hormone abuse</a>.
-        </p>
-        <p className="sos-note">
-          Anything invasive belongs to a licensed
-          clinician; anything sold outside that channel is a risk you carry alone.
-        </p>
-      </div>
+      <SourcesCard slug="enhancement" />
 
       <Faq slug="enhancement" />
       <RelatedArticles slug="enhancement" />
