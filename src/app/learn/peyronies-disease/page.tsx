@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -76,7 +77,7 @@ export default function PeyroniesDiseasePage() {
           partly genetic: it overlaps with{" "}
           <strong>Dupuytren&apos;s contracture</strong>{" "}(the same kind of fibrous
           cording in the palm) in roughly a fifth of cases. It is not an
-          infection, not contagious, and not a cancer.
+          infection, not contagious, and not a cancer. [2]
         </Prose>
       </section>
 
@@ -101,9 +102,9 @@ export default function PeyroniesDiseasePage() {
             </p>
             <Prose size="sm">
               Roughly the first year. The plaque is still forming: pain with
-              erections, and a curve that&apos;s still <strong>changing</strong>.
+              erections, and a curve that&apos;s still <strong>changing</strong>. [3]
               The rule here: don&apos;t operate on a curve that hasn&apos;t
-              settled.
+              settled. [1]
             </Prose>
           </div>
           <div className="sos-card">
@@ -190,21 +191,7 @@ export default function PeyroniesDiseasePage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/26066402/" target="_blank" rel="noopener noreferrer">AUA Peyronie&apos;s Disease Guideline</a>;{" "}
-          <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/penile-curvature-peyronies-disease" target="_blank" rel="noopener noreferrer">NIDDK: Penile Curvature (Peyronie&apos;s Disease)</a>; and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32809463/" target="_blank" rel="noopener noreferrer">StatPearls: Peyronie Disease</a>.
-        </p>
-        <p className="sos-note">
-          Diagnosis, staging, and treatment belong to a licensed
-          clinician who can examine you and knows your history.
-        </p>
-      </div>
+      <SourcesCard slug="peyronies-disease" />
 
       <Faq slug="peyronies-disease" />
       <RelatedArticles slug="peyronies-disease" />

@@ -413,6 +413,7 @@ export const articles: Article[] = [
   },
   {
     slug: "peyronies-disease",
+    sourceNote: "Diagnosis, staging, and treatment belong to a licensed clinician who can examine you and knows your history.",
     title: "Peyronie's disease: when it curves",
     deck:
       "A new curve deserves an exam. Sudden pain and swelling after an injury need emergency care now.",
