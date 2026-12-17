@@ -748,6 +748,7 @@ export const articles: Article[] = [
   },
   {
     slug: "priapism-clock",
+    sourceNote: "Seek emergency care even if you are unsure when the erection began and it may already have lasted four hours.",
     title: "The priapism clock: when to go to the ER",
     deck:
       "Blood flow can be impaired before four hours. Even if you feel little pain, a prolonged erection can need urgent treatment.",

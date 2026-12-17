@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -59,7 +60,7 @@ export default function PriapismClockPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "24px" }}>
-        An erection lasting four hours needs emergency care even if it doesn’t hurt. Blood flow can already
+        An erection lasting four hours needs emergency care even if it doesn’t hurt. [1, 3, 4] Blood flow can already
         be impaired before then. You can’t tell how much oxygen is reaching
         the tissue by checking the time or judging the pain.
       </Prose>
@@ -68,9 +69,9 @@ export default function PriapismClockPage() {
         <h2 className="sos-h2">What to say at triage</h2>
         <Prose size="base">
           “My erection started around ___ and hasn’t gone down.” Tell staff
-          about pain, sickle cell disease, injuries and any medicines you took.
+          about pain, sickle cell disease, injuries and any medicines you took. [2, 3]
           If you used <Link href="/learn/penile-injections">an injection for ED</Link>,
-          tell them when and how much. Go even if you don’t have the vial.
+          tell them when and how much. [3, 5] Go even if you don’t have the vial.
         </Prose>
       </section>
 
@@ -82,7 +83,7 @@ export default function PriapismClockPage() {
           The longer blood flow stays blocked, the greater the risk of lasting
           erectile dysfunction. Studies of people who needed surgery after
           prolonged episodes cannot predict when an individual will suffer
-          permanent damage. Even if many hours have passed, go now.
+          permanent damage (Zacharakis et al., Bennett &amp; Mulhall, Ortac et al.). [3] Even if many hours have passed, go now.
         </Prose>
       </section>
 
@@ -92,30 +93,12 @@ export default function PriapismClockPage() {
           The team examines you and may test a small blood sample from the
           penis or use ultrasound. These tests help distinguish trapped blood
           from a different problem, such as excess blood flow after an injury.
-          When blood is trapped, treatment to restore circulation is urgent.
+          When blood is trapped, treatment to restore circulation is urgent. [2, 3]
           Read about <Link href="/support">emergency treatment and support</Link>.
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          <a href="https://www.nhs.uk/conditions/priapism-painful-erections/">NHS guidance on priapism and sickle cell disease</a>,{" "}
-          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism">EAU guidance on priapism</a>.{" "}
-          Drawn from: the{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/35536142/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Priapism Guideline (2022)</a>{" "}
-          and its evidence tables (Zacharakis et al., Bennett &amp; Mulhall,
-          Ortac et al.); the{" "}
-          <a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a295fc1e-d82c-4f44-bc2d-a552bf594c98" target="_blank" rel="noopener noreferrer">CAVERJECT (alprostadil) FDA label</a>; and the{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/31194374/" target="_blank" rel="noopener noreferrer">StatPearls: Alprostadil</a>{" "}
-          overview.
-        </p>
-        <p className="sos-note">
-          Seek emergency care even if you are unsure when the erection began and it may already have lasted four hours.
-        </p>
-      </div>
+      <SourcesCard slug="priapism-clock" />
 
       <p className="sos-note" style={{ marginTop: "24px" }}>
         <strong>Safety correction</strong> · The earlier timeline implied that loss of blood flow began at four hours. It can begin sooner. We removed the fixed timetable for injury.
