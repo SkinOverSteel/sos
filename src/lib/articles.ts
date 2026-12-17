@@ -298,6 +298,7 @@ export const articles: Article[] = [
   },
   {
     slug: "retatrutide",
+    sourceNote: "US regulatory information reflects the FDA update of December 2, 2026. Emerging grade reflects strong but still-maturing Phase 3 efficacy, an unfinished cardiovascular-outcomes picture, and an investigational legal status that can change. Trial figures are rounded and attributed; company material is identified as such and is not independent confirmation. General education, not individualized medical advice. No sourcing, dosing, or self-treatment protocol is provided for this investigational compound.",
     title: "Retatrutide: what the TRIUMPH-1 trial found",
     deck:
       "The 80-week trial and the longer extension tell different stories. Neither shows that retatrutide treats ED.",

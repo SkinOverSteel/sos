@@ -10,7 +10,8 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
-import { sources } from "./sources";
+import { SourceLink, SourcesCard } from "@/components/SourcesCard";
+import { annotations } from "./sources";
 import { Prose } from "@/components/Prose";
 
 const slug = "retatrutide";
@@ -52,18 +53,6 @@ const jsonLd = {
   audience: { "@type": "Patient" },
 };
 
-function Cite({ ids }: { ids: number[] }) {
-  return (
-    <>
-      {ids.map((id) => (
-        <a key={id} href={`#source-${id}`} aria-label={`Source ${id}`} style={{ fontSize: "0.8em", verticalAlign: "super" }}>
-          [{id}]
-        </a>
-      ))}
-    </>
-  );
-}
-
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section style={{ marginTop: "44px" }}>
@@ -89,7 +78,7 @@ export default function RetatrutidePage() {
           The FDA’s December 2, 2026 update says retatrutide is not an
           ingredient in any FDA-approved drug and cannot be compounded
           under US federal law. Trial results cannot establish what’s in a
-          vial sold online.<Cite ids={[1, 7]} />
+          vial sold online.<SourceLink anchor="source-1">[1]</SourceLink><SourceLink anchor="source-7">[7]</SourceLink>
         </Prose>
       </aside>
 
@@ -100,7 +89,7 @@ export default function RetatrutidePage() {
         activates the GLP-1 and GIP receptors and adds the glucagon receptor,
         which pushes the body to burn more fuel. That third target is why the
         weight-loss numbers are the headline, and why the blood-pressure and
-        heart-rate questions matter.<Cite ids={[3, 4]} />
+        heart-rate questions matter.<SourceLink anchor="source-3">[3]</SourceLink><SourceLink anchor="source-4">[4]</SourceLink>
       </Prose>
       <Prose style={{ marginTop: "16px" }}>
         It reaches a men&apos;s-health site like this one for two reasons. First,
@@ -116,7 +105,7 @@ export default function RetatrutidePage() {
           type 2 diabetes. At 80 weeks, the sponsor reported an average
           weight loss of <strong>25.0%</strong> in the group assigned to
           12 mg and 3.9% with placebo, regardless of whether participants
-          stayed on treatment.<Cite ids={[3, 6]} />
+          stayed on treatment.<SourceLink anchor="source-3">[3]</SourceLink><SourceLink anchor="source-6">[6]</SourceLink>
         </Prose>
         <Prose>
           The same report estimated 28.3% versus 2.2% at 80 weeks under
@@ -128,7 +117,7 @@ export default function RetatrutidePage() {
           104 weeks. Participants in the extension had a starting BMI of
           at least 35 and had completed 80 weeks on study medication
           without stopping or permanently reducing the dose. The figure
-          applies to those who continued from the 12 mg group.<Cite ids={[2, 3]} />
+          applies to those who continued from the 12 mg group.<SourceLink anchor="source-2">[2]</SourceLink><SourceLink anchor="source-3">[3]</SourceLink>
         </Prose>
         <p className="sos-note">
           Correction · We previously described the extension result as an
@@ -142,7 +131,7 @@ export default function RetatrutidePage() {
           diarrhea, and constipation, as with the whole GLP-1 class. In TRIUMPH-1,
           the share of people who stopped the drug for adverse events rose with
           dose, reaching about 11% at the 12 mg dose versus about 5% on placebo.
-          That is not a trivial tail.<Cite ids={[3]} />
+          That is not a trivial tail.<SourceLink anchor="source-3">[3]</SourceLink>
         </Prose>
         <Prose>
           Blood pressure changes during the trial do not establish whether
@@ -153,7 +142,7 @@ export default function RetatrutidePage() {
           Some participants also reported dysesthesia, a burning or altered skin
           sensation, more often than on placebo. None of this is a reason for
           panic; it is a reason these drugs are escalated and monitored by a
-          prescriber rather than self-dosed from a research vial.<Cite ids={[3]} />
+          prescriber rather than self-dosed from a research vial.<SourceLink anchor="source-3">[3]</SourceLink>
         </p>
       </Section>
 
@@ -161,7 +150,7 @@ export default function RetatrutidePage() {
         <Prose>
           A company announcement about plans to submit a drug for review
           is separate from an FDA decision. Check the agency’s current
-          guidance before relying on a claim about US availability.<Cite ids={[5, 7]} />
+          guidance before relying on a claim about US availability.<SourceLink anchor="source-5">[5]</SourceLink><SourceLink anchor="source-7">[7]</SourceLink>
         </Prose>
       </Section>
 
@@ -173,14 +162,14 @@ export default function RetatrutidePage() {
           compounding pharmacies work from approved or recognized pharmaceutical
           ingredients, and an unapproved investigational molecule does not qualify.
           The only lawful routes to retatrutide are enrolling in a clinical trial
-          or waiting for a decision.<Cite ids={[1]} />
+          or waiting for a decision.<SourceLink anchor="source-1">[1]</SourceLink>
         </Prose>
         <Prose>
           That is different from <Link href="/learn/bremelanotide-pde5">bremelanotide</Link>{" "}
           or trimix, which are either FDA-approved or legitimately compounded and
           can run through a licensed clinician and pharmacy. Retatrutide has no
           equivalent. Lilly itself warns the public against compounded or
-          counterfeit products sold under its drug names.<Cite ids={[1]} />
+          counterfeit products sold under its drug names.<SourceLink anchor="source-1">[1]</SourceLink>
         </Prose>
         <Prose>
           So anything currently marketed as &quot;retatrutide&quot; for sale,
@@ -244,25 +233,7 @@ export default function RetatrutidePage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <h2 className="sos-kicker" style={{ marginBottom: "14px" }}>Sources &amp; important note</h2>
-        <ul className="sos-note" style={{ listStyle: "none", padding: 0, display: "grid", gap: "14px" }}>
-          {sources.map((source) => (
-            <li id={`source-${source.id}`} key={source.id} style={{ scrollMarginTop: "100px" }}>
-              <a href={source.url} target="_blank" rel="noopener noreferrer">[{source.id}] {source.title}</a>. {source.note}
-            </li>
-          ))}
-        </ul>
-        <p className="sos-note" style={{ marginTop: "20px" }}>
-          US regulatory information reflects the FDA update of December 2, 2026. Emerging grade
-          reflects strong but still-maturing Phase 3 efficacy, an unfinished
-          cardiovascular-outcomes picture, and an investigational legal status that
-          can change. Trial figures are rounded and attributed; company material is
-          identified as such and is not independent confirmation. General
-          education, not individualized medical advice. No sourcing, dosing, or
-          self-treatment protocol is provided for this investigational compound.
-        </p>
-      </div>
+      <SourcesCard slug={slug} annotations={annotations} />
       <Faq slug={slug} />
       <RelatedArticles slug={slug} />
     </article>
