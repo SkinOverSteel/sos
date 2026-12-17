@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -61,12 +62,12 @@ export default function CavernosographyPage() {
       <Prose style={{ marginBottom: "40px" }}>
         The{" "}
         <Link href="/learn/penile-doppler-ultrasound">penile Doppler ultrasound</Link>{" "}
-        can tell you that blood isn&apos;t staying in (a venous leak) but it
+        can tell you that blood isn&apos;t staying in (a venous leak) [3] but it
         can&apos;t always tell you <em>where</em>. When that specific answer
         matters, there&apos;s a more detailed test:{" "}
         <strong>cavernosography</strong>, usually paired with{" "}
         <strong>dynamic infusion cavernosometry</strong>. It&apos;s invasive, and
-        it&apos;s reserved for a small number of men. Here&apos;s what it is, and
+        it&apos;s reserved for a small number of men. [2] Here&apos;s what it is, and
         the honest question of whether it&apos;s worth doing.
       </Prose>
 
@@ -88,10 +89,10 @@ export default function CavernosographyPage() {
           The penis is kept erect with a controlled saline infusion, then contrast
           dye is introduced and imaged with X-ray or fluoroscopy. On the images,
           dye escaping through the veins shows the leak directly, not inferred
-          from flow speeds, but seen. The paired{" "}
+          from flow speeds, but seen. [4] The paired{" "}
           <strong>cavernosometry</strong>{" "}half measures the pressures: how much
           infusion it takes to reach an erection, and how fast pressure falls when
-          the infusion stops. Together they answer two questions, <em>is there a
+          the infusion stops. [5] Together they answer two questions, <em>is there a
           leak</em> and <em>where is it</em>, with a precision the Doppler
           can&apos;t reach.
         </Prose>
@@ -106,7 +107,7 @@ export default function CavernosographyPage() {
               infusion stops, a competent chamber holds and a leaking one falls
               fast (a drop past roughly 45 mmHg in 30 seconds, or a high flow
               needed just to hold pressure, is the usual signature). Schematic,
-              not anatomy; curves illustrative.
+              not anatomy; curves illustrative. [4, 5]
             </>
           }
         >
@@ -144,7 +145,7 @@ export default function CavernosographyPage() {
           <Link href="/learn/penile-injections">penile injections</Link>, a vacuum
           device, or, when nothing else works, a penile implant, which sidesteps
           the leak question entirely. Cavernosography earns its place only when the
-          answer would actually change the plan.
+          answer would actually change the plan. [1]
         </Prose>
       </section>
 
@@ -162,24 +163,7 @@ export default function CavernosographyPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32965924/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>; and{" "}
-          <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/diagnosis" target="_blank" rel="noopener noreferrer">NIDDK: Diagnosis of Erectile Dysfunction</a>. The figure&apos;s pressure-decay and flow-to-maintain signature follows{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30707180/" target="_blank" rel="noopener noreferrer">Chinese Medical Journal 2019 (DICC classification of venous ED)</a>{" "}and{" "}
-          <a href="https://www.nature.com/articles/3901177" target="_blank" rel="noopener noreferrer">Int J Impot Res (congruence of veno-occlusive parameters during DICC)</a>.
-        </p>
-        <p className="sos-note">
-          Whether this test is warranted, and what its findings mean for
-          you, belong to a licensed clinician who can examine you and knows your
-          history.
-        </p>
-      </div>
+      <SourcesCard slug="cavernosography" />
 
       <Faq slug="cavernosography" />
       <RelatedArticles slug="cavernosography" />

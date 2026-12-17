@@ -519,6 +519,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cavernosography",
+    sourceNote: "Whether this test is warranted, and what its findings mean for you, belong to a licensed clinician who can examine you and knows your history.",
     title: "Cavernosography: mapping a venous leak",
     deck:
       "Contrast imaging can show where blood drains. It rarely belongs in a first visit and cannot predict success after surgery.",
