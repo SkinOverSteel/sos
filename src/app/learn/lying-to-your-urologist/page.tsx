@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -93,7 +94,7 @@ export default function LyingToYourUrologistPage() {
               compounded troche. The bremelanotide vial. The peptide that a guy
               with 4,000 posts swears by. And the supplement bag: the horny goat
               weed, the &quot;natural&quot; capsule from the gas station that turns
-              out, on FDA testing, to contain an unlabeled PDE5 inhibitor.
+              out, on FDA testing, to contain an unlabeled PDE5 inhibitor. [10]
               &quot;Current medications&quot; on the form gets the pharmacy list.
               The rest stays home.
             </Prose>
@@ -107,10 +108,10 @@ export default function LyingToYourUrologistPage() {
               colleagues interviewed weight-lifters in 2004 and found that{" "}
               <strong>56% of steroid users had never told any physician</strong>,
               and 40% trusted their dealer&apos;s information at least as much as
-              their doctor&apos;s. Sixteen years later, Bonnecaze surveyed 2,385
+              their doctor&apos;s. [5] Sixteen years later, Bonnecaze surveyed 2,385
               men who used anabolic steroids and got almost the identical
               number: <strong>56.1% had not disclosed</strong>, and of those who
-              had, more than half felt discriminated against for it. The
+              had, more than half felt discriminated against for it. [6] The
               non-disclosure rate did not move in a generation.
             </Prose>
           </div>
@@ -168,7 +169,7 @@ export default function LyingToYourUrologistPage() {
           withheld at least one type of medically relevant information</strong>{" "}
           from a clinician. The top reasons, in both groups: not wanting to be
           judged or lectured (82% and 64%), not wanting to hear how harmful the
-          behavior is (76% and 61%), and embarrassment (61% and 50%). Read those
+          behavior is (76% and 61%), and embarrassment (61% and 50%). [1] Read those
           three again. Two of them are not about shame at all. They are about
           not wanting to be told to stop.
         </Prose>
@@ -180,7 +181,7 @@ export default function LyingToYourUrologistPage() {
           the reasons were not fear. They were &quot;it wasn&apos;t important for
           the doctor to know&quot; (61%), &quot;the doctor never asked&quot; (60%),
           &quot;none of the doctor&apos;s business&quot; (31%), and &quot;the
-          doctor would not understand&quot; (20%). Swap &quot;alternative
+          doctor would not understand&quot; (20%). [2] Swap &quot;alternative
           therapy&quot; for &quot;the peptide from the forum&quot; and you have a
           near-perfect description of how a compounded troche or a research
           vial fails to make it onto the intake form: not hidden so much as
@@ -214,12 +215,12 @@ export default function LyingToYourUrologistPage() {
           <strong style={{ color: "var(--sos-text-hi)" }}>44% had some degree of erectile dysfunction and had
           not raised it</strong>. Embarrassment was the top reason (74%), but{" "}
           <strong style={{ color: "var(--sos-text-hi)" }}>82% of the men who had never discussed it with their
-          primary-care doctor said they wished the doctor had asked first</strong>.
+          primary-care doctor said they wished the doctor had asked first</strong>. [3]
           Most men with the problem never get as far as a visit at all: the
           Shabsigh six-country analysis of more than 32,000 men confirmed that
           only a minority with erectile dysfunction seek treatment, with the
           youngest men (20 to 39) least likely, usually because they assumed it
-          would go away. The silence starts before the door, and the room
+          would go away. [4] The silence starts before the door, and the room
           isn&apos;t built to break it.
         </p>
       </Section>
@@ -230,7 +231,7 @@ export default function LyingToYourUrologistPage() {
           ours. The AUA guideline&apos;s first statement on erectile dysfunction
           is that every man presenting with it should get{" "}
           <strong>a thorough medical, sexual, and psychosocial history</strong>,
-          a physical exam, and selective lab testing. The history is not the
+          a physical exam, and selective lab testing. [8] The history is not the
           preamble to the workup. It is the workup. Every test that follows is
           chosen, dosed, and interpreted against what you said in the first
           five minutes, which means every omission is not a private matter.
@@ -270,7 +271,7 @@ export default function LyingToYourUrologistPage() {
               contraindicate nitrates in any form because the combination can
               drop blood pressure to unsafe levels. The patient information
               names the recreational versions explicitly: amyl nitrate, amyl
-              nitrite, butyl nitrate, &quot;poppers.&quot; A man who uses poppers
+              nitrite, butyl nitrate, &quot;poppers.&quot; [9] A man who uses poppers
               and doesn&apos;t say so walks out with a prescription for a drug
               that has a stated, label-level danger with something already in
               his bedroom drawer. The doctor cannot warn about what he was not
@@ -289,7 +290,7 @@ export default function LyingToYourUrologistPage() {
               for months or longer. The result, reviewed by Rahnema and
               Lipshultz in 2014, is anabolic steroid-induced hypogonadism: low
               testosterone, low LH and FSH, poor libido, erectile dysfunction,
-              and often impaired fertility. A doctor who sees a low morning
+              and often impaired fertility. [7] A doctor who sees a low morning
               testosterone with no steroid history reads it as a testicular or
               pituitary problem and may start standard{" "}
               <Link href="/learn/testosterone-therapy">testosterone therapy</Link>,
@@ -402,7 +403,7 @@ export default function LyingToYourUrologistPage() {
             <strong>3. Recreational, honestly.</strong>{" "}Alcohol as a weekly
             number, not an adjective. Cannabis, stimulants, MDMA. And poppers
             by name, because the doctor is about to prescribe the one drug
-            class they are contraindicated with.
+            class they are contraindicated with. [11]
           </Prose>
           <Prose size="base" style={{ marginBottom: "10px" }}>
             <strong>4. The pattern, not the adjective.</strong>{" "}Onset (sudden
@@ -443,33 +444,7 @@ export default function LyingToYourUrologistPage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30646397/" target="_blank" rel="noopener noreferrer">Levy et al., prevalence of and factors associated with patient nondisclosure to clinicians (JAMA Network Open, 2018)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/11529698/" target="_blank" rel="noopener noreferrer">Eisenberg et al., perceptions about complementary therapies and reasons for nondisclosure (Annals of Internal Medicine, 2001)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/12789385/" target="_blank" rel="noopener noreferrer">Baldwin et al., under-reporting of erectile dysfunction among men with unrelated urologic conditions (2003)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/15541128/" target="_blank" rel="noopener noreferrer">Shabsigh et al., drivers and barriers to seeking treatment for erectile dysfunction in six countries (BJU International, 2004)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/15317640/" target="_blank" rel="noopener noreferrer">Pope et al., anabolic steroid users&apos; attitudes towards physicians (Addiction, 2004)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/33307930/" target="_blank" rel="noopener noreferrer">Bonnecaze et al., characteristics and attitudes of 2,385 men using anabolic androgenic steroids (2020)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/24636400/" target="_blank" rel="noopener noreferrer">Rahnema et al., anabolic steroid-induced hypogonadism: diagnosis and treatment (Fertility and Sterility, 2014)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline (2018)</a>;{" "}
-          <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/020895s048lbl.pdf" target="_blank" rel="noopener noreferrer">FDA prescribing information for sildenafil (Viagra), nitrate contraindication and patient information naming poppers</a>;{" "}
-          <a href="https://www.fda.gov/drugs/medication-health-fraud-notifications/sexual-enhancement-and-energy-product-notifications" target="_blank" rel="noopener noreferrer">FDA public notifications on sexual enhancement products with hidden drug ingredients</a>; and{" "}
-          <a href="https://www.medlineplus.gov/druginfo/meds/a699015.html" target="_blank" rel="noopener noreferrer">MedlinePlus sildenafil information</a>.
-        </p>
-        <p className="sos-note">
-          Nothing here is a protocol
-          for using, combining, or stopping any drug, prescribed or otherwise.
-          If you use nitrates or poppers, tell the prescriber before any PDE5
-          inhibitor is started. Decisions about testing, testosterone, and
-          recovery from androgen use belong with a licensed clinician who has
-          your full history, which is the whole argument of this page.
-        </p>
-      </div>
+      <SourcesCard slug="lying-to-your-urologist" />
       <Faq slug="lying-to-your-urologist" />
       <RelatedArticles slug="lying-to-your-urologist" />
     </article>

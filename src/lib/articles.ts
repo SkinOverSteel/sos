@@ -868,6 +868,7 @@ export const articles: Article[] = [
   },
   {
     slug: "lying-to-your-urologist",
+    sourceNote: "Nothing here is a protocol for using, combining, or stopping any drug, prescribed or otherwise. If you use nitrates or poppers, tell the prescriber before any PDE5 inhibitor is started. Decisions about testing, testosterone, and recovery from androgen use belong with a licensed clinician who has your full history, which is the whole argument of this page.",
     title: "A brief history of men lying to their urologist",
     deck:
       "Tell your urologist about medicines, supplements and products you tried. Those details can change what’s safe to prescribe.",
