@@ -62,7 +62,7 @@
   "sunday-crash": "NUMBERED",
   "telemedicine-visit": "UNNUMBERED",
   "testosterone-test-cost": "UNNUMBERED",
-  "testosterone-therapy": "UNNUMBERED",
+  "testosterone-therapy": "NUMBERED",
   "training-for-erections": "UNNUMBERED",
   "treatment-cost": "UNNUMBERED",
   "trt-fertility": "UNNUMBERED",

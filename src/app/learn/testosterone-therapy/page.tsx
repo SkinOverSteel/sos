@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -61,14 +62,14 @@ export default function TestosteroneTherapyPage() {
         Diagnosis starts with symptoms and consistently low testosterone
         on separate fasting morning tests. If you plan to conceive soon,
         discuss <Link href="/learn/trt-fertility">fertility before starting TRT</Link>.
-        Ask who will monitor your response and blood count.
+        Ask who will monitor your response and blood count. [1, 2]
       </Prose>
 
       <Section title="What TRT is, and isn't">
         <Prose size="base">
           Testosterone replacement therapy restores a{" "}
           <strong>diagnosed deficiency</strong>{" "}back to a normal range, under
-          monitoring. That&apos;s it. It is not a performance stack, and
+          monitoring. [3] That&apos;s it. It is not a performance stack, and
           &quot;normal&quot; is the target, not &quot;as high as possible.&quot;
           Holding that line is the whole game, and it&apos;s the thread running
           through the rest of this page.
@@ -169,9 +170,9 @@ export default function TestosteroneTherapyPage() {
             <li>Sharply lowered HDL and raised LDL cholesterol.</li>
             <li>
               Hypertension, cardiomyopathy, and arrhythmia risk. Nandrolone
-              specifically has been linked to ventricular fibrillation.
+              specifically has been linked to ventricular fibrillation. [4]
             </li>
-            <li>Testicular shrinkage and impaired fertility.</li>
+            <li>Testicular shrinkage and impaired fertility. [5]</li>
             <li>Controlled-substance territory, not routine care.</li>
           </ul>
           <Prose size="base" style={{ marginTop: "12px" }}>
@@ -196,23 +197,7 @@ export default function TestosteroneTherapyPage() {
 
       <LabsCallout variant="monitoring" />
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29601923/" target="_blank" rel="noopener noreferrer">AUA Testosterone Deficiency Guideline</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30521274/" target="_blank" rel="noopener noreferrer">StatPearls: Androgen Replacement</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4111565/" target="_blank" rel="noopener noreferrer">cardiac &amp; metabolic effects of anabolic-steroid abuse</a>; and{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8987149/" target="_blank" rel="noopener noreferrer">reproductive consequences of anabolic-steroid use</a>.
-        </p>
-        <p className="sos-note">
-          Diagnosis, prescribing, monitoring, and any insurance
-          claim must go through a licensed clinician and honest documentation.
-        </p>
-      </div>
+      <SourcesCard slug="testosterone-therapy" />
       <Faq slug="testosterone-therapy" />
       <RelatedArticles slug="testosterone-therapy" />
     </article>

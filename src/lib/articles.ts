@@ -537,6 +537,7 @@ export const articles: Article[] = [
   },
   {
     slug: "testosterone-therapy",
+    sourceNote: "Diagnosis, prescribing, monitoring, and any insurance claim must go through a licensed clinician and honest documentation.",
     title: "Testosterone therapy, done right",
     deck:
       "Symptoms and consistently low morning testosterone matter together. Discuss fertility and monitoring before treatment.",
