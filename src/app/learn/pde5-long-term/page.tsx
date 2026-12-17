@@ -7,6 +7,7 @@ import { ArticleMeta } from "@/components/ArticleMeta";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { SITE } from "@/lib/site";
@@ -74,7 +75,7 @@ export default function Pde5Page() {
           PDE5 inhibitors are vasodilators. <strong>Never</strong>{" "}combine them
           with nitrates (including heart nitroglycerin and recreational
           &quot;poppers&quot;/amyl nitrite). The combination can cause sudden,
-          life-threatening drops in blood pressure. Any combination with
+          life-threatening drops in blood pressure. [6] Any combination with
           blood-pressure medication must be set and monitored by your prescriber.
           Nothing below is a protocol to assemble yourself.
         </Prose>
@@ -92,7 +93,7 @@ export default function Pde5Page() {
           Tell your prescriber when you took the medicine, whether you ate
           beforehand and what other medicines have changed. Food can delay
           the effect of some pills. Arousal, stress, diabetes and changes
-          in circulation can also affect the response. One disappointing
+          in circulation can also affect the response. [1] One disappointing
           result cannot tell you which explanation fits.
         </Prose>
         <Prose size="base">
@@ -121,7 +122,7 @@ export default function Pde5Page() {
           of how much ED a man has. Large observational studies associate PDE5
           inhibitor use with meaningfully lower rates of major cardiovascular
           events and all-cause mortality, mostly in middle-aged men with elevated
-          baseline risk, with a possible dose-response.
+          baseline risk, with a possible dose-response. [3, 4]
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The plausible mechanisms are real: better endothelial function, mild
@@ -155,7 +156,7 @@ export default function Pde5Page() {
               <strong>nitric-oxide-mediated vasodilation</strong>. In head-to-head
               study, metoprolol worsened erectile-function scores while nebivolol
               did not, and even improved some, at comparable blood-pressure
-              control. Among beta-blockers, it&apos;s the erection-friendlier
+              control. [2] Among beta-blockers, it&apos;s the erection-friendlier
               choice.
             </Prose>
           </div>
@@ -165,7 +166,7 @@ export default function Pde5Page() {
             </h3>
             <Prose size="base">
               An ARB with <strong>PPAR-γ activity</strong>{" "}that improves insulin
-              sensitivity and endothelial function beyond other ARBs, while ARBs
+              sensitivity and endothelial function beyond other ARBs [5], while ARBs
               as a class are generally erection-neutral. For a man whose ED sits on
               top of metabolic syndrome, it treats blood pressure{" "}
               <em>and</em>{" "}the metabolic driver underneath.
@@ -217,25 +218,7 @@ export default function Pde5Page() {
         <Link href="/learn/is-it-helping">weigh the benefits against side effects</Link>.
       </p>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1397768/" target="_blank" rel="noopener noreferrer">Treating ED when PDE5 inhibitors fail</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/17324145/" target="_blank" rel="noopener noreferrer">MR NOED study (nebivolol vs metoprolol)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10878497/" target="_blank" rel="noopener noreferrer">tadalafil &amp; cardiovascular events/mortality</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11323371/" target="_blank" rel="noopener noreferrer">meta-analysis of PDE5i cardiovascular outcomes</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/21848583/" target="_blank" rel="noopener noreferrer">telmisartan &amp; insulin sensitivity (systematic review)</a>; and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32644404/" target="_blank" rel="noopener noreferrer">StatPearls: sildenafil pharmacology &amp; interactions</a>.
-        </p>
-        <p className="sos-note">
-          Every drug and combination here is prescription-only and must be chosen,
-          dosed, and monitored by a licensed clinician who knows your full
-          history. Do not start, stop, or combine any of these on your own.
-        </p>
-      </div>
+      <SourcesCard slug="pde5-long-term" />
       <Faq slug="pde5-long-term" />
       <RelatedArticles slug="pde5-long-term" />
     </article>

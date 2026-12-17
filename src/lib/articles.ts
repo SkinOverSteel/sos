@@ -550,6 +550,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pde5-long-term",
+    sourceNote: "Every drug and combination here is prescription-only and must be chosen, dosed, and monitored by a licensed clinician who knows your full history. Do not start, stop, or combine any of these on your own.",
     title: "PDE5 inhibitors, long term",
     deck:
       "If pills work less reliably, review meals, timing, other medicines and health changes with your prescriber.",
