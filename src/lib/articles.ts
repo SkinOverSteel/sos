@@ -629,6 +629,7 @@ export const articles: Article[] = [
   },
   {
     slug: "penile-injections",
+    sourceNote: "Your prescriber sets and adjusts your dose. Ask for instructions specific to your prescription.",
     title: "Penile injections, when pills aren't enough",
     deck:
       "Your prescriber should supervise the first dose and give you a written plan for an erection that lasts too long.",
