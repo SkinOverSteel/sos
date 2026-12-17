@@ -440,6 +440,7 @@ export const articles: Article[] = [
   },
   {
     slug: "low-desire-vs-ed",
+    sourceNote: "Which problem you have, which tests you need, and whether treatment (including testosterone) is right for you belong to a licensed clinician who can examine you and knows your history.",
     title: "Low desire vs. ED: wanting to, and being able to",
     deck:
       "Has your interest in sex changed, or is it harder to get an erection when you want one? Tell your clinician which changed first.",

@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -83,9 +84,9 @@ export default function LowDesirePage() {
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Desire is a <em>drive</em>, the brain&apos;s interest in sex,
-          shaped by mood, hormones, context, and the relationship. Erectile
+          shaped by mood, hormones, context, and the relationship. [1] Erectile
           function is a <em>mechanism</em>, the vascular and nerve
-          plumbing that turns arousal into a usable erection. They&apos;re
+          plumbing that turns arousal into a usable erection. [2] They&apos;re
           linked (nothing kills interest like a run of failures, and nothing
           softens an erection like wanting to leave), but they&apos;re
           not the same thing, and a workup that treats them as one misses.
@@ -112,7 +113,7 @@ export default function LowDesirePage() {
           is exactly why the guidelines say to check a morning testosterone
           level when libido is low, especially if it comes with other signs of
           deficiency (fatigue, loss of morning erections, low mood, body-composition
-          changes). That part is settled. What&apos;s less intuitive is that
+          changes). [3] That part is settled. What&apos;s less intuitive is that
           desire does <em>not</em> move neatly with the testosterone number,
           particularly in older men. The European guidance is explicit
           that sexual desire doesn&apos;t directly track circulating testosterone
@@ -180,24 +181,9 @@ export default function LowDesirePage() {
         <Link href="/learn/semen-retention">why the day-seven study was retracted</Link>.
       </p>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
+      <SourcesCard slug="low-desire-vs-ed" />
+      <p className="sos-note">If low mood is part of the picture, <Link href="/support">support is here</Link>.
         </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/low-sexual-desire-and-male-hypoactive-sexual-desire-disorder" target="_blank" rel="noopener noreferrer">EAU Guidelines on Sexual and Reproductive Health: Low Sexual Desire and Male Hypoactive Sexual Desire Disorder</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>; and the{" "}
-          <a href="https://www.issm.info/media/attachments/2021/08/17/03-clinical-guidelines---issm-quick-reference-guide-on-td---vsept2015.pdf" target="_blank" rel="noopener noreferrer">ISSM Quick Reference Guide on Testosterone Deficiency</a>{" "}(screen for low testosterone when desire is low).
-        </p>
-        <p className="sos-note">
-          Which problem you have, which
-          tests you need, and whether treatment (including testosterone) is right
-          for you belong to a licensed clinician who can examine you and knows
-          your history. If low mood is part of the picture,{" "}
-          <Link href="/support">support is here</Link>.
-        </p>
-      </div>
 
       <Faq slug="low-desire-vs-ed" />
       <RelatedArticles slug="low-desire-vs-ed" />
