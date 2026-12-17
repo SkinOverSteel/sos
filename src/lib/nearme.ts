@@ -459,6 +459,65 @@ export function sliceCityListPage<T>(rows: T[], page: number, pageSize = CITY_LI
   return rows.slice(start, start + pageSize);
 }
 
+export type CityFaq = { q: string; a: string };
+
+function topCount(values: string[]): { value: string; n: number } | null {
+  const counts = new Map<string, number>();
+  for (const value of values) {
+    if (!value) continue;
+    counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
+  let best: { value: string; n: number } | null = null;
+  for (const [value, n] of counts) {
+    if (!best || n > best.n || (n === best.n && value.localeCompare(best.value) < 0)) best = { value, n };
+  }
+  return best;
+}
+
+/**
+ * Three questions whose answers come from this city's listings and density
+ * score. City and state are in each question so two cities cannot share a set
+ * just because they happen to share a specialty or a median comparison.
+ */
+export function citySpecificFaq(opts: {
+  kind: "trt" | "glp1";
+  city: string;
+  state: string;
+  mii: number;
+  medianMii: number;
+  pois: Poi[];
+}): CityFaq[] {
+  const place = `${opts.city}, ${opts.state}`;
+  const noun = opts.kind === "trt" ? "testosterone therapy" : "GLP-1";
+  const specialtyRows = opts.pois.filter((p) => isSpecialtyOnlyName(p.n));
+  const topSpecialty = topCount(specialtyRows.map((p) => p.n));
+  const topZip = topCount(opts.pois.map((p) => p.z.trim()));
+  const side = opts.mii > opts.medianMii ? "above" : opts.mii < opts.medianMii ? "below" : "at";
+  const medianText = Number.isInteger(opts.medianMii) ? String(opts.medianMii) : opts.medianMii.toFixed(1);
+
+  const specialtyQ = `Which specialty shows up most among unnamed listings in ${place}?`;
+  const specialtyA = topSpecialty
+    ? `${titleCase(topSpecialty.value)} is the most common unnamed specialty in ${place}, on ${topSpecialty.n} of ${specialtyRows.length} specialty-only records.`
+    : `${place} has no unnamed specialty-only records in this listing. Named clinics are shown by business name instead.`;
+
+  const zipQ = `Which ${place} zip has the most ${noun} listings?`;
+  const zipA = topZip
+    ? `${topZip.value} has the most, with ${topZip.n} of ${opts.pois.length} listings in ${place}.`
+    : `No zip is recorded for listings in ${place}.`;
+
+  const densityQ = `Is ${place} above or below the national median density?`;
+  const densityA =
+    side === "at"
+      ? `${place} is at the national median. Its Metabolic Infrastructure Index is ${opts.mii} of 100, and the median across cities in this dataset is ${medianText}.`
+      : `${place} is ${side} the national median. Its Metabolic Infrastructure Index is ${opts.mii} of 100; the median across cities in this dataset is ${medianText}.`;
+
+  return [
+    { q: specialtyQ, a: specialtyA },
+    { q: zipQ, a: zipA },
+    { q: densityQ, a: densityA },
+  ];
+}
+
 /** "93 clinics listed, 160 specialist practices" */
 export function honestListingCount(clinics: number, specialists: number): string {
   const clinicWord = clinics === 1 ? "clinic" : "clinics";
