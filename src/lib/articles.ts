@@ -826,6 +826,7 @@ export const articles: Article[] = [
   },
   {
     slug: "semen-retention",
+    sourceNote: "General education, graded Emerging on purpose: the direct hormone-abstinence literature is thin and the retraction is the centerpiece of that thinness, while the prostate-cancer association is observational. The honest read is that the movement's specific hormonal claims are unsupported, not that the discipline framework is worthless. Neither conclusion is a prescription.",
     title: "Semen retention: where the 7-day testosterone claim came from",
     deck:
       "The paper behind the day-seven testosterone claim was retracted. It cannot support a schedule for ejaculation.",
