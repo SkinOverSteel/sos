@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -101,7 +102,7 @@ export default function PegymDecadePage() {
           The male-enhancement exercise subculture (&quot;PE&quot; to its
           members, which stood for penis enlargement long before anyone used
           the same letters for premature ejaculation) predates the web, but the
-          web is where it became a culture. The lineage runs through a handful
+          web is where it became a culture. [12, 13] The lineage runs through a handful
           of early-2000s message boards, and the names still carry weight:{" "}
           <strong>Thunder&apos;s Place</strong>, the ad-free elder statesman
           with its injury sub-forum and its encyclopedic archive;{" "}
@@ -179,7 +180,7 @@ export default function PegymDecadePage() {
           literature deals with this by having a professional measure a large
           sample under one standard procedure; the Veale 2015 nomograms in{" "}
           <em>BJU International</em>{" "}pooled seventeen such studies and up to
-          15,521 men to establish what normal even looks like. No gains thread
+          15,521 men to establish what normal even looks like. [8] No gains thread
           ever came close to that discipline. Second, and bigger: who kept
           posting.
         </Prose>
@@ -232,12 +233,12 @@ export default function PegymDecadePage() {
               from urology, not from the forums. Gontero and colleagues ran a
               single-arm phase II pilot in fifteen men complaining of a short
               penis (BJU Int, 2009) and reported a mean gain of 2.3 cm flaccid
-              and 1.7 cm stretched at six months, with no change in girth.
+              and 1.7 cm stretched at six months, with no change in girth. [1]
               Nikoobakht and colleagues (J Sex Med, 2011) followed 23 men for
               three months and reported flaccid length going from 8.8 to
-              10.5 cm on average. The same device class has a parallel
+              10.5 cm on average. [2] The same device class has a parallel
               literature in{" "}
-              <Link href="/learn/peyronies-disease">Peyronie&apos;s disease</Link>{" "}
+              <Link href="/learn/peyronies-disease">Peyronie&apos;s disease</Link> [3, 4]{" "}
               and after prostatectomy, where the goal is preserving or
               recovering length rather than adding it. Read the fine print:
               these are small, uncontrolled, mostly single-center studies with
@@ -256,22 +257,22 @@ export default function PegymDecadePage() {
               culture was actually built on have{" "}
               <strong>no clinical trials at all</strong>. None. A 2025 review of
               penile enhancement in <em>Current Urology</em>{" "}doesn&apos;t
-              even discuss them, because there is nothing to review. What the
+              even discuss them, because there is nothing to review. [5] What the
               literature does contain is the injury side. The StatPearls
               reference on penile fracture lists masturbation injury and forced
               bending of the erect penis among the causes of tunica albuginea
               rupture, and describes the long-term bill: erectile dysfunction,
-              curvature, fibrosis, painful erections. Clinical reviews and
+              curvature, fibrosis, painful erections. [6] Clinical reviews and
               anatomists writing for the public describe the same downstream
               problems from repetitive manual trauma: plaque and scar
               formation with a Peyronie&apos;s-like curve, sensory change from
-              nerve injury, and vascular injury. And the newest entry in the
+              nerve injury, and vascular injury. [12] And the newest entry in the
               literature came straight out of the forums:{" "}
               <strong>hard flaccid syndrome</strong>, first characterized by
               urologists reading the same threads we did, now described in a
               2020 review as an acquired, chronic, painful condition typically
               following a traumatic injury at the base of an erect penis, with
-              sensory change, pelvic-floor tension, and erectile loss. The
+              sensory change, pelvic-floor tension, and erectile loss. [7] The
               forums had a name for it years before medicine did. That is not
               a compliment to the method.
             </Prose>
@@ -285,15 +286,15 @@ export default function PegymDecadePage() {
               colleagues (Int J Impot Res, 2002) evaluated 67 men who came to
               an andrology clinic asking for surgical lengthening. Not one of
               them met the nomogram definition of a severely short penis, and
-              none had an anatomical abnormality. Wylie and Eardley&apos;s 2007
+              none had an anatomical abnormality. [9] Wylie and Eardley&apos;s 2007
               review in <em>BJU International</em>{" "}gave the pattern its
               clinical name, &quot;small penis syndrome,&quot; and placed it
               on a spectrum from ordinary worry through obsessive rumination
-              with checking rituals to body dysmorphic disorder. Veale&apos;s
+              with checking rituals to body dysmorphic disorder. [10] Veale&apos;s
               group then showed (Sex Med, 2015) that men with body dysmorphic
               concern about size were more likely than controls to have tried
               jelqing, pumps, or stretching devices, with poor reported
-              success, and more likely to have erectile difficulty. Read that
+              success, and more likely to have erectile difficulty. [11] Read that
               again next to the measuring ritual and the PI doctrine. The
               culture&apos;s daily practice looks, from the outside, a great
               deal like compulsive checking.
@@ -389,36 +390,7 @@ export default function PegymDecadePage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/18990153/" target="_blank" rel="noopener noreferrer">Gontero et al., pilot phase-II study of a penile-extender device for &apos;short penis&apos; (BJU Int, 2009)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/20102448/" target="_blank" rel="noopener noreferrer">Nikoobakht et al., penile-extender device in men with shortened penis (J Sex Med, 2011)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/19138361/" target="_blank" rel="noopener noreferrer">Gontero et al., penile extender in Peyronie&apos;s curvature (J Sex Med, 2009)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3547530/" target="_blank" rel="noopener noreferrer">Chung &amp; Brock, penile traction therapy and Peyronie&apos;s disease review (Ther Adv Urol, 2013)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12076428/" target="_blank" rel="noopener noreferrer">Penile enhancement: a comprehensive and current perspective (Curr Urol, 2025)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/31869082/" target="_blank" rel="noopener noreferrer">StatPearls, Penile Fracture</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32518654/" target="_blank" rel="noopener noreferrer">Abdessater et al., hard flaccid syndrome: state of current knowledge (Basic Clin Androl, 2020)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/25487360/" target="_blank" rel="noopener noreferrer">Veale et al., &quot;Am I normal?&quot; nomograms for penile length and circumference (BJU Int, 2015)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/12152118/" target="_blank" rel="noopener noreferrer">Mondaini et al., penile length is normal in most men seeking lengthening procedures (Int J Impot Res, 2002)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/17355371/" target="_blank" rel="noopener noreferrer">Wylie &amp; Eardley, penile size and the &apos;small penis syndrome&apos; (BJU Int, 2007)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4599552/" target="_blank" rel="noopener noreferrer">Veale et al., sexual functioning in men with body dysmorphic disorder concerning penis size (Sex Med, 2015)</a>;{" "}
-          <a href="https://theconversation.com/jelqing-the-latest-in-a-long-history-of-attempts-to-enlarge-the-male-member-222634" target="_blank" rel="noopener noreferrer">Taylor, jelqing and the long history of enlargement attempts (The Conversation, 2024)</a>; and{" "}
-          <a href="https://en.wikipedia.org/wiki/Penis_enlargement" target="_blank" rel="noopener noreferrer">Wikipedia, penis enlargement</a>.
-        </p>
-        <p className="sos-note">
-          The forum history above is
-          drawn from years inside those communities and their public archives;
-          the clinical claims are cited to the literature. Manual enhancement
-          methods carry documented injury risk and no trial evidence of
-          benefit. Any device use, and any concern about size, curvature, pain,
-          numbness, or erectile change, belongs with a licensed urologist who
-          can examine you.
-        </p>
-      </div>
+      <SourcesCard slug="pegym-decade" />
       <Faq slug="pegym-decade" />
       <RelatedArticles slug="pegym-decade" />
     </article>

@@ -885,6 +885,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pegym-decade",
+    sourceNote: "The forum history above is drawn from years inside those communities and their public archives; the clinical claims are cited to the literature. Manual enhancement methods carry documented injury risk and no trial evidence of benefit. Any device use, and any concern about size, curvature, pain, numbness, or erectile change, belongs with a licensed urologist who can examine you.",
     title: "Ten years of r/PEGym, so you don't have to",
     deck:
       "Forum accounts can describe an experience. Studies of supervised devices cannot establish that home techniques are safe.",
