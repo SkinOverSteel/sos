@@ -7,6 +7,20 @@
 export type Citation = { url: string; title: string };
 
 export const SOURCES: Record<string, Citation[]> = {
+  "what-is-chemsex": [
+    {"url": "https://www.bmj.com/content/351/bmj.h5790", "title": "McCall et al. · What is chemsex and why does it matter? BMJ, 2015"},
+    {"url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust/", "title": "RAINN · Consent 101"},
+    {"url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control · Need immediate assistance?"}
+  ],
+  "after-chemsex": [
+    {"url": "https://www.cdc.gov/hiv/prevention/pep.html", "title": "CDC · Preventing HIV with PEP"},
+    {"url": "https://www.cdc.gov/sti/testing/index.html", "title": "CDC · Getting Tested for STIs"},
+    {"url": "https://www.cdc.gov/hiv/prevention/prep.html", "title": "CDC · Preventing HIV with PrEP"}
+  ],
+  "chemsex-and-your-clinician": [
+    {"url": "https://www.dean.st/chemsex-care-plan/", "title": "56 Dean Street · Chemsex care plan"},
+    {"url": "https://www.cdc.gov/sti/hcp/clinical-guidance/taking-a-sexual-history.html", "title": "CDC · A Guide to Taking a Sexual History"}
+  ],
   "high-testosterone-low-desire": [
     {"url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/low-sexual-desire-and-male-hypoactive-sexual-desire-disorder", "title": "EAU Guidelines on Sexual and Reproductive Health: Low Sexual Desire and Male Hypoactive Sexual Desire Disorder"},
     {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4142768/", "title": "Finkelstein et al. · Gonadal steroids and sexual function in men"},

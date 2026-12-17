@@ -65,7 +65,7 @@ test("Miami After Hours separates the GHB history, label and emergency action", 
   await page.goto(hub);
   const collection = page.getByRole("region", { name: "Miami After Hours" });
   const paths = await collection.getByRole("link").evaluateAll(links => links.map(a => a.getAttribute("href")));
-  expect(paths).toEqual(articles.filter(a => a.afterHours).map(a => `/learn/${a.slug}`));
+  expect(paths).toEqual(articles.filter(a => a.afterHoursSeries === "miami-after-hours").map(a => `/learn/${a.slug}`));
   await page.getByRole("link", { name: /supplement years/ }).click();
   await expect(page).toHaveURL("/learn/ghb-supplement-years");
   const article = page.locator("article");
@@ -95,6 +95,36 @@ test("readers can reach Sin Dept from sexual health and treatment articles", asy
     await expect(page).toHaveURL(path);
     await expect(page.locator(`article a[href="${hub}#miami-after-hours"]`)).toBeVisible();
     expect(xml).toContain(path + "</loc>");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
+
+test("Chemsex has its own hub, library filter and article return links", async ({ page, request }) => {
+  const paths = [
+    "/learn/what-is-chemsex",
+    "/learn/after-chemsex",
+    "/learn/chemsex-and-your-clinician",
+  ];
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(hub);
+  await page.getByRole("navigation", { name: "Browse Sin Dept." }).getByRole("link", { name: /Chemsex/ }).click();
+  await expect(page).toHaveURL(hub + "#chemsex");
+  const collection = page.getByRole("region", { name: "Chemsex" });
+  expect(await collection.getByRole("link").evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual(paths);
+
+  await page.goto("/learn");
+  await page.getByRole("button", { name: "Chemsex" }).click();
+  const results = page.locator(".sos-lib__item");
+  await expect(results).toHaveCount(paths.length);
+  expect(await results.evaluateAll(links => links.map(a => a.getAttribute("href")).sort())).toEqual([...paths].sort());
+
+  const xml = await (await request.get("/sitemap.xml")).text();
+  for (const path of paths) {
+    expect(xml).toContain(path + "</loc>");
+    await page.goto(path);
+    const article = page.locator("article");
+    await expect(article.getByRole("link", { name: "Sin Dept. · Chemsex" })).toHaveAttribute("href", hub + "#chemsex");
+    await expect(article.locator(".journal-sources a").first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
 });
