@@ -63,7 +63,7 @@
   "telemedicine-visit": "UNNUMBERED",
   "testosterone-test-cost": "UNNUMBERED",
   "testosterone-therapy": "NUMBERED",
-  "training-for-erections": "UNNUMBERED",
+  "training-for-erections": "NUMBERED",
   "treatment-cost": "UNNUMBERED",
   "trt-fertility": "NUMBERED",
   "trt-high-hematocrit": "NUMBERED",

@@ -323,6 +323,7 @@ export const articles: Article[] = [
   },
   {
     slug: "training-for-erections",
+    sourceNote: "Because erectile dysfunction can signal heart disease, clear a higher-intensity program with a licensed clinician first, especially if you have cardiovascular risk factors.",
     title: "Erections are trainable",
     deck:
       "Aerobic exercise can improve erections. The best intensity for that benefit is still uncertain.",
