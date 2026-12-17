@@ -17,6 +17,8 @@ export type Article = {
   /** One-line plain-English promise under the H1: what the reader gets. */
   deck: string;
   summary: string;
+  /** Article-specific caveat below the numbered sources. */
+  sourceNote?: string;
   grade: Grade;
   section: string;
   /** Curated onto the homepage "Start here" set. */

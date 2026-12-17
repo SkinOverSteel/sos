@@ -11,7 +11,7 @@ import { seriesLabels, type AfterHoursSeries } from "@/lib/after-hours";
 import { articles } from "@/lib/articles";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
-import { SOURCES } from "@/lib/sources";
+import { SourcesCard } from "@/components/SourcesCard";
 
 function articleFor(slug: string) {
   const article = articles.find(item => item.slug === slug);
@@ -51,15 +51,7 @@ export function AfterHoursArticle({ slug, series, gradeNote, children }: {
       <h1 className="sos-h1">{title}</h1>
       <ArticleMeta slug={slug} gradeNote={gradeNote} />
       {children}
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker">Sources</p>
-        <p className="sos-note">
-          {SOURCES[slug].map(({ title, url }, index) => (
-            <span key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
-          ))}
-        </p>
-        <p className="sos-note">The scenes and dialogue are illustrative. This is general education.</p>
-      </div>
+      <SourcesCard slug={slug} note="The scenes and dialogue are illustrative. This is general education." />
       <Faq slug={slug} />
       <RelatedArticles slug={slug} />
     </ArticleShell>
