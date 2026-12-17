@@ -785,6 +785,7 @@ export const articles: Article[] = [
   },
   {
     slug: "stuck-cock-ring",
+    sourceNote: "Reports of individual injuries cannot establish a safe waiting period. A stuck ring alone warrants emergency care.",
     title: "Stuck cock ring? Go to the ER now",
     deck:
       "A trapped ring can cut off blood flow. You don’t need to see a color change or feel pain to seek emergency care.",
