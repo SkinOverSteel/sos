@@ -431,6 +431,34 @@ export function cityListingCounts(pois: Poi[]): { clinics: number; specialists: 
   };
 }
 
+/** Named clinic rows shown on one city-list page. */
+export const CITY_LIST_PAGE_SIZE = 25;
+
+/**
+ * Parse `?page=` for a city listing. Missing means page 1. Anything that is
+ * not a plain integer ≥ 1 is rejected so a crawler never lands on a made-up page.
+ */
+export function parseCityListPage(raw: string | string[] | undefined): number | null {
+  if (raw == null || raw === "") return 1;
+  if (Array.isArray(raw)) return null;
+  if (!/^[1-9]\d*$/.test(raw)) return null;
+  return Number(raw);
+}
+
+export function cityListPageCount(namedRows: number, pageSize = CITY_LIST_PAGE_SIZE): number {
+  return Math.max(1, Math.ceil(namedRows / pageSize));
+}
+
+/** Page 1 is the bare city URL. Later pages are `?page=N`. */
+export function cityListPageHref(path: string, page: number): string {
+  return page <= 1 ? path : `${path}?page=${page}`;
+}
+
+export function sliceCityListPage<T>(rows: T[], page: number, pageSize = CITY_LIST_PAGE_SIZE): T[] {
+  const start = (page - 1) * pageSize;
+  return rows.slice(start, start + pageSize);
+}
+
 /** "93 clinics listed, 160 specialist practices" */
 export function honestListingCount(clinics: number, specialists: number): string {
   const clinicWord = clinics === 1 ? "clinic" : "clinics";

@@ -5,10 +5,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { HexMap } from "@/components/nearme/HexMapLazy";
 import { SITE } from "@/lib/site";
 import {
+  CITY_LIST_PAGE_SIZE,
   KIND_LABELS,
   META,
   PUBLISHED_PRICE,
   confidenceLabel,
+  cityListPageCount,
+  cityListPageHref,
   densityBandLabel,
   displayListingAddress,
   displayListingName,
@@ -17,6 +20,7 @@ import {
   groupSpecialtyOnlyByZip,
   honestListingCount,
   isSpecialtyOnlyName,
+  sliceCityListPage,
   locationLabel,
   metroBySlug,
   metroFor,
@@ -76,21 +80,27 @@ export function cityStaticParams(kind: PageKind) {
   return citiesToPrerender(kind).map((c) => ({ state: c.state.toLowerCase(), city: c.slug }));
 }
 
-export async function cityMetadata(kind: PageKind, state: string, slug: string): Promise<Metadata> {
+export async function cityMetadata(kind: PageKind, state: string, slug: string, page = 1): Promise<Metadata> {
   const c = cityBySlug(state, slug);
   if (!c) return {};
   const all = await poisInCity(c.state, c.city, kind);
   const { clinics, specialists } = cityListingCounts(all);
   const count = honestListingCount(clinics, specialists);
   const label = kind === "trt" ? "TRT clinics" : "GLP-1 prescribers";
-  return {
-    title: `${label} in ${c.city}, ${c.state} (${count})`,
+  const pageBit = page > 1 ? ` · page ${page}` : "";
+  const meta: Metadata = {
+    title: `${label} in ${c.city}, ${c.state} (${count})${pageBit}`,
     description: `${count} in ${c.city}, ${stateByCode(c.state)?.name ?? c.state} from public registries, with source, confidence tier, and member-reported price ranges. Metabolic Infrastructure Index ${c.mii}/100.`,
-    alternates: { canonical: `/${kind}/${state.toLowerCase()}/${slug}` },
   };
+  // Canonical belongs on page 1 only. Later pages must not inherit the root
+  // layout's homepage canonical, and must not claim to be the city URL.
+  meta.alternates = page <= 1
+    ? { canonical: `/${kind}/${state.toLowerCase()}/${slug}` }
+    : { canonical: null };
+  return meta;
 }
 
-export async function CityPage({ kind, state, slug }: { kind: PageKind; state: string; slug: string }) {
+export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind; state: string; slug: string; page?: number }) {
   const c = cityBySlug(state, slug);
   if (!c || !c.pages.includes(kind)) notFound();
   const st = c.state;
@@ -98,6 +108,10 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
   const all = await poisInCity(st, c.city, kind);
   const namedRows = all.filter((p) => !isSpecialtyOnlyName(p.n));
   const list = groupPoisByOrg(namedRows);
+  const pageCount = cityListPageCount(list.length);
+  if (page < 1 || page > pageCount) notFound();
+  const pageRows = sliceCityListPage(list, page);
+  const pageStart = (page - 1) * CITY_LIST_PAGE_SIZE;
   const generic = all.filter((p) => isSpecialtyOnlyName(p.n));
   const specialtyGroups = groupSpecialtyOnlyByZip(generic);
   const copy = COPY[kind];
@@ -124,9 +138,9 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
       name: `${KIND_LABELS[kind]} in ${c.city}, ${st}`,
       url: `${SITE.url}${href}`,
       numberOfItems: list.length,
-      itemListElement: list.slice(0, 50).map((g, i) => ({
+      itemListElement: pageRows.map((g, i) => ({
         "@type": "ListItem",
-        position: i + 1,
+        position: pageStart + i + 1,
         item: {
           "@type": "MedicalBusiness",
           name: displayListingName(g.primary.n),
@@ -212,13 +226,13 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
           exposes a native list marker (and UA padding) whenever list-style
           fails to apply — the "001. 01" double counter. */}
       <ul className="sos-entries">
-        {list.map((g, i) => {
+        {pageRows.map((g, i) => {
           const p = g.primary;
           const price = priceLabel(p);
           const multi = g.locations.length > 1;
           return (
             <li key={g.key} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 10 }}>
-              <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
+              <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(pageStart + i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="sos-entry__name" style={{ margin: 0 }}>
                   {displayListingName(p.n)}
@@ -247,7 +261,19 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
         })}
       </ul>
 
-      {generic.length > 0 && (
+      {pageCount > 1 && (
+        <nav aria-label="Listing pages" className="sos-note" style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: "6px 12px" }}>
+          {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) =>
+            n === page ? (
+              <span key={n} aria-current="page">{n}</span>
+            ) : (
+              <Link key={n} href={cityListPageHref(href, n)}>{n}</Link>
+            ),
+          )}
+        </nav>
+      )}
+
+      {page === 1 && generic.length > 0 && (
         <details className="sos-frame" style={{ marginTop: 14, padding: "12px 16px" }}>
           <summary className="sos-note" style={{ cursor: "pointer", color: "var(--sos-text-md)" }}>
             {generic.length} specialty-only {generic.length === 1 ? "practice" : "practices"} in {specialtyGroups.length} specialty + zip {specialtyGroups.length === 1 ? "group" : "groups"}: individual NPI records with no business name on file, shown by specialty and address only
