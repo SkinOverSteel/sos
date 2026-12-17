@@ -7,6 +7,33 @@
 export type Citation = { url: string; title: string };
 
 export const SOURCES: Record<string, Citation[]> = {
+  "bodybuilders-bedroom-paradox": [
+    {"url": "https://doi.org/10.21037/tau.2018.04.23", "title": "Armstrong et al. · Impact of anabolic androgenic steroids on sexual function"},
+    {"url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/low-sexual-desire-and-male-hypoactive-sexual-desire-disorder", "title": "EAU Guidelines on Sexual and Reproductive Health: Low Sexual Desire and Male Hypoactive Sexual Desire Disorder"},
+    {"url": "https://pubmed.ncbi.nlm.nih.gov/29746858/", "title": "AUA Erectile Dysfunction Guideline"}
+  ],
+  "cialis-generation": [
+    {"url": "https://doi.org/10.1111/j.1743-6109.2012.02755.x", "title": "Harte & Meston · Recreational use of erectile dysfunction medications and erectile confidence"},
+    {"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895", "title": "DailyMed · Cialis, contraindications and patient information"},
+    {"url": "https://pubmed.ncbi.nlm.nih.gov/29746858/", "title": "AUA Erectile Dysfunction Guideline"}
+  ],
+  "sex-on-drugs": [
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4462042/", "title": "Busardò & Jones · GHB pharmacology, toxicology and withdrawal"},
+    {"url": "https://rainn.org/articles/what-is-consent", "title": "RAINN · Consent 101"},
+    {"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895", "title": "DailyMed · Cialis, contraindications and patient information"},
+    {"url": "https://www.poison.org/need-immediate-assistance", "title": "Poison Control, when to call 911"},
+    {"url": "https://www.cdc.gov/hiv/prevention/pep.html", "title": "CDC · Preventing HIV with PEP"}
+  ],
+  "original-biohackers": [
+    {"url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00001847.htm", "title": "CDC · Multistate outbreak of poisonings associated with gamma hydroxy butyrate, November 1990"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4462042/", "title": "Busardò & Jones · GHB pharmacology, toxicology and withdrawal"},
+    {"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca", "title": "DailyMed · Xyrem, boxed warning and sections 1, 4, 5 and 14"}
+  ],
+  "fertility-bill": [
+    {"url": "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy", "title": "Endocrine Society guideline on testosterone therapy"},
+    {"url": "https://doi.org/10.1093/humrep/deaa366", "title": "Smit et al. · Disruption and recovery of testicular function during and after androgen abuse, the HAARLEM study"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9243576/", "title": "Desai et al. · Managing sperm suppression from testosterone and anabolic steroid use"}
+  ],
   "ghb-supplement-years": [
     {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4462042/", "title": "Busardò & Jones · GHB pharmacology, toxicology and withdrawal"},
     {"url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00001847.htm", "title": "CDC · Multistate outbreak of poisonings associated with gamma hydroxy butyrate, November 1990"},

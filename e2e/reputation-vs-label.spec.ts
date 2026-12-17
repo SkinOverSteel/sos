@@ -75,3 +75,23 @@ test("Miami After Hours separates the GHB history, label and emergency action", 
   await article.getByRole("link", { name: "Read the Xyrem label comparison." }).click();
   await expect(page).toHaveURL(hub + "/xyrem");
 });
+
+test("readers can reach Sin Dept from sexual health and treatment articles", async ({ page, request }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const xml = await (await request.get("/sitemap.xml")).text();
+  for (const [from, to] of [
+    ["low-desire-vs-ed", "bodybuilders-bedroom-paradox"],
+    ["cialis-pre-workout", "cialis-generation"],
+    ["lying-to-your-urologist", "sex-on-drugs"],
+    ["product-forms", "original-biohackers"],
+    ["trt-fertility", "fertility-bill"],
+  ]) {
+    await page.goto(`/learn/${from}`);
+    const path = `/learn/${to}`;
+    await page.locator(`[aria-label="Related reading"] a[href="${path}"]`).click();
+    await expect(page).toHaveURL(path);
+    await expect(page.locator(`article a[href="${hub}#miami-after-hours"]`)).toBeVisible();
+    expect(xml).toContain(path + "</loc>");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
