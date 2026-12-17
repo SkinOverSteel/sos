@@ -175,16 +175,25 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
       </div>
 
       {anchor && (
-        <HexMap
-          region={metro ? `metros/${metro.slug}` : `states/${st.toLowerCase()}`}
-          resolutions={metro ? [7, 8, 9] : [6, 7]}
-          bbox={metro ? metro.bbox : { south: anchor.lat - 1.5, north: anchor.lat + 1.5, west: anchor.lon - 2, east: anchor.lon + 2 }}
-          focus={{ lat: anchor.lat, lon: anchor.lon }}
-          height={300}
-          initialZoom={3.2}
-          showReadout={false}
-          national={!metro}
-        />
+        <figure style={{ margin: "0 0 22px" }}>
+          {/* Slot matches the lazy placeholder (min-height 320) so the map
+              chunk can swap in without shifting the list. 318px of SVG plus
+              the frame border lands on that 320px cap. */}
+          <div style={{ height: 320, maxHeight: 320, overflow: "hidden" }}>
+            <HexMap
+              region={metro ? `metros/${metro.slug}` : `states/${st.toLowerCase()}`}
+              resolutions={metro ? [7, 8, 9] : [6, 7]}
+              bbox={metro ? metro.bbox : { south: anchor.lat - 1.5, north: anchor.lat + 1.5, west: anchor.lon - 2, east: anchor.lon + 2 }}
+              height={318}
+              initialZoom={1}
+              showReadout={false}
+              national={!metro}
+            />
+          </div>
+          <figcaption className="sos-note" style={{ marginTop: 8 }}>
+            <Link href={metro ? `/map/${metro.slug}` : `/map/${st.toLowerCase()}`}>See the {metro ? metro.name : stateName} map</Link>
+          </figcaption>
+        </figure>
       )}
 
       <section className="sos-frame" aria-label="City summary" style={{ margin: "22px 0 12px", padding: "12px 16px" }}>
@@ -264,8 +273,13 @@ export async function CityPage({ kind, state, slug }: { kind: PageKind; state: s
       <section style={{ marginTop: 36 }}>
         <h2 className="sos-h2" style={{ marginBottom: 12 }}>Also in {c.city}</h2>
         <p className="sos-note">
-          {other.map((k) => `${KIND_LABELS[k]}: ${c.counts[k] ?? 0}`).join(" · ")}.{" "}
-          <Link href={metro ? `/map/${metro.slug}` : `/map/${st.toLowerCase()}`}>See the {metro ? metro.name : stateName} map</Link>.
+          {other.map((k) => `${KIND_LABELS[k]}: ${c.counts[k] ?? 0}`).join(" · ")}.
+          {!anchor && (
+            <>
+              {" "}
+              <Link href={metro ? `/map/${metro.slug}` : `/map/${st.toLowerCase()}`}>See the {metro ? metro.name : stateName} map</Link>.
+            </>
+          )}
         </p>
       </section>
 
