@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { MorseSOS } from "@/components/MorseSOS";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
@@ -83,7 +84,7 @@ export default function TestosteroneTestCostPage() {
           <li>
             <strong>Budget for two draws, not one.</strong>{" "}A diagnosis needs
             a consistently low level, measured early in the morning on two
-            separate days. One low result is a reason to repeat the test, not
+            separate days. [1] One low result is a reason to repeat the test, not
             an answer.
           </li>
           <li>
@@ -96,7 +97,7 @@ export default function TestosteroneTestCostPage() {
             <strong>Check the assay, not just the price.</strong>{" "}For total
             testosterone the method to want is mass spectrometry (LC-MS/MS); for
             free testosterone, equilibrium dialysis or a calculated value, not
-            the cheaper &ldquo;direct&rdquo; immunoassay. <Link href="/learn/read-your-labs">Read your labs</Link> explains why
+            the cheaper &ldquo;direct&rdquo; immunoassay. [2] <Link href="/learn/read-your-labs">Read your labs</Link> explains why
             the method changes how much the number is worth.
           </li>
         </ul>
@@ -151,24 +152,7 @@ export default function TestosteroneTestCostPage() {
       </section>
 
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          The two-draw, early-morning standard and the role of
-          free testosterone are from Bhasin S, et al.{" "}
-          <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29562364/" target="_blank" rel="noopener noreferrer">
-            Endocrine Society Clinical Practice Guideline, J Clin Endocrinol
-            Metab. 2018;103(5):1715&ndash;1744
-          </a>
-          .
-        </p>
-        <p className="sos-note">
-          Prices vary by state and can change without notice.
-        </p>
-      </div>
+      <SourcesCard slug={SLUG} />
       <Faq slug={SLUG} />
       <RelatedArticles slug={SLUG} />
     </article>

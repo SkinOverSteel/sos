@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -80,10 +81,10 @@ export default function GenericPde5ValuePage() {
       <Section title="Would a 90-day fill save you money?">
         <Prose size="base">
           A conference abstract comparing pharmacy prices found savings
-          on 90-day fills of sildenafil and tadalafil at Cost Plus Drugs.
+          on 90-day fills of sildenafil and tadalafil at Cost Plus Drugs. [1]
           Those were prices at the time of the study. For your prescription,
           compare one 90-day quote with three 30-day fills, including each
-          delivery fee. For as-needed use, check the actual tablet count.
+          delivery fee. [2] For as-needed use, check the actual tablet count.
         </Prose>
         <Prose size="base">
           If you’re still working out whether the medicine helps, ask about
@@ -94,7 +95,7 @@ export default function GenericPde5ValuePage() {
 
       <Section title="Can I split this exact tablet?">
         <Prose size="base">
-          Ask your prescriber and pharmacist before splitting tablets.
+          Ask your prescriber and pharmacist before splitting tablets. [3]
           Bring the package so they can check the manufacturer, strength
           and labeling. Check again if the pharmacy changes brands. A
           different <Link href="/learn/product-forms">formulation</Link> can
@@ -102,22 +103,7 @@ export default function GenericPde5ValuePage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://doi.org/10.1093/jsxmed/qdae001.155" target="_blank" rel="noopener noreferrer">Cost Plus pharmacy price comparison (conference abstract)</a>;{" "}
-          <a href="https://www.costplusdrugs.com/" target="_blank" rel="noopener noreferrer">Mark Cuban Cost Plus Drugs</a>; and{" "}
-          <a href="https://www.fda.gov/drugs/ensuring-safe-use-medicine/tablet-splitting" target="_blank" rel="noopener noreferrer">FDA guidance on tablet splitting</a>.
-        </p>
-        <p className="sos-note">
-          Prices vary and change; splitting and dosing
-          decisions belong with your prescriber and pharmacist. We have no paid
-          relationship with any pharmacy named here.
-        </p>
-      </div>
+      <SourcesCard slug="generic-pde5-value" />
       <Faq slug="generic-pde5-value" />
       <RelatedArticles slug="generic-pde5-value" />
     </article>

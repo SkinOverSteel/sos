@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -41,6 +42,8 @@ const jsonLd = {
 };
 
 export default function WhatItCostsPage() {
+  const labRange = <>~$75–$250 self-pay [2]</>;
+
   return (
     <article className="sos-container">
       <JsonLd data={withReview(jsonLd, "what-it-costs")} />
@@ -70,7 +73,7 @@ export default function WhatItCostsPage() {
       <Step
         n="1"
         title="Baseline labs: the workup"
-        range="~$75–$250 self-pay"
+        range={labRange}
       >
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Ask which tests you need and which recent results your clinician
@@ -104,7 +107,7 @@ export default function WhatItCostsPage() {
         <ul className="sos-prose" style={list}>
           <li>
             Initial consults commonly run $0–$150 (some clinics $100–$500).
-            Memberships range ~$20–$133/month.
+            Memberships range ~$20–$133/month. [3]
           </li>
           <li>
             Two models: a <strong>one-time consult</strong>{" "}plus your own
@@ -127,7 +130,7 @@ export default function WhatItCostsPage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Your prescription is filled by a licensed compounding pharmacy. Using
           trimix as the worked example: a vial runs roughly{" "}
-          <strong>$50–$300</strong>, and how long it lasts, weeks to months,
+          <strong>$50–$300</strong> [1], and how long it lasts, weeks to months,
           depends on the protocol <em>your prescriber</em>{" "}sets, which is what
           turns a per-vial price into your real monthly cost.
         </Prose>
@@ -209,23 +212,7 @@ export default function WhatItCostsPage() {
         </ul>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Illustrative ranges drawn from published 2026 self-pay pricing:{" "}
-          <a href="https://www.defymedical.com/blog/how-much-does-trimix-cost/" target="_blank" rel="noopener noreferrer">Defy Medical (trimix cost)</a>,{" "}
-          <a href="https://hormonepanel.com/compare" target="_blank" rel="noopener noreferrer">Hormone Panel (blood panels)</a>, and{" "}
-          <a href="https://vidavitalmedical.com/mens-health-clinic-costs/" target="_blank" rel="noopener noreferrer">VidaVital MD (clinic cost guide)</a>.
-        </p>
-        <p className="sos-note">
-          This is general education, not medical, legal, or financial advice.
-          Prices and laws change and vary by provider and jurisdiction. Get
-          current quotes and confirm what&apos;s legal where you live with the
-          appropriate professional.
-        </p>
-      </div>
+      <SourcesCard slug="what-it-costs" />
       <Faq slug="what-it-costs" />
       <RelatedArticles slug="what-it-costs" />
     </article>
@@ -257,7 +244,7 @@ function Step({
 }: {
   n: string;
   title: string;
-  range: string;
+  range: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (

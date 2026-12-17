@@ -689,6 +689,7 @@ export const articles: Article[] = [
   },
   {
     slug: "urologist-visit",
+    sourceNote: "What you disclose belongs in your clinician's hands; what they prescribe, and at what dose, belongs in theirs. Cost figures are typical ranges reported by patients and vary by market and facility.",
     title: "The urologist visit, on your terms",
     deck:
       "Bring a medication list and a short timeline. Start with the change that matters most to you.",
@@ -701,6 +702,7 @@ export const articles: Article[] = [
   },
   {
     slug: "telemedicine-visit",
+    sourceNote: "Telemedicine regulations and what a clinician can prescribe vary by state and country. Verify licensure where you live.",
     title: "What a good telemedicine visit looks like",
     deck:
       "Before paying, check who reviews your history, how to reach them and what follow-up costs.",
@@ -713,6 +715,7 @@ export const articles: Article[] = [
   },
   {
     slug: "testosterone-test-cost",
+    sourceNote: "Prices vary by state and can change without notice.",
     title: "What a testosterone blood test costs without insurance",
     deck:
       "Ask what the quote includes and what a repeat morning draw would cost if the first result is low.",
@@ -726,6 +729,7 @@ export const articles: Article[] = [
   },
   {
     slug: "what-it-costs",
+    sourceNote: "This is general education, not medical, legal, or financial advice. Prices and laws change and vary by provider and jurisdiction. Get current quotes and confirm what's legal where you live with the appropriate professional.",
     title: "What ED and testosterone treatment cost, from tests to refills",
     deck:
       "Compare a full year of visits, tests, refills and fees. A low first-month price can hide recurring charges.",
@@ -738,6 +742,7 @@ export const articles: Article[] = [
   },
   {
     slug: "generic-pde5-value",
+    sourceNote: "Prices vary and change; splitting and dosing decisions belong with your prescriber and pharmacist. We have no paid relationship with any pharmacy named here.",
     title: "Generic PDE5, filled for less",
     deck:
       "Ask for the same strength and tablet count, then include delivery and consultation fees.",
@@ -868,6 +873,7 @@ export const articles: Article[] = [
   },
   {
     slug: "lying-to-your-urologist",
+    sourceNote: "Nothing here is a protocol for using, combining, or stopping any drug, prescribed or otherwise. If you use nitrates or poppers, tell the prescriber before any PDE5 inhibitor is started. Decisions about testing, testosterone, and recovery from androgen use belong with a licensed clinician who has your full history, which is the whole argument of this page.",
     title: "A brief history of men lying to their urologist",
     deck:
       "Tell your urologist about medicines, supplements and products you tried. Those details can change what’s safe to prescribe.",

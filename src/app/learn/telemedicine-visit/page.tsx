@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -84,7 +85,7 @@ export default function TelemedicineVisitPage() {
 
       <Prose style={{ marginBottom: "40px" }}>
         Telemedicine can deliver genuinely good men&apos;s-health care, or it can
-        be a checkout form with a doctor&apos;s signature stapled on. The
+        be a checkout form with a doctor&apos;s signature stapled on. [2, 3] The
         difference is simple: <strong>did anyone actually evaluate you?</strong>{" "}
         A real prescriber is the throughline that separates every safe path on
         this site from the gray market, so it&apos;s worth knowing how to spot one.
@@ -118,7 +119,7 @@ export default function TelemedicineVisitPage() {
         <Prose>
           Especially for testosterone therapy, guidelines favor an in-person exam
           by the prescriber where possible, or a local primary-care exam
-          alongside the telehealth visit. Good platforms acknowledge that and work
+          alongside the telehealth visit. [1] Good platforms acknowledge that and work
           with it. A pill mill just skips it. Telemedicine done right isn&apos;t
           lesser care; it&apos;s the same evaluation, delivered at a distance.
         </Prose>
@@ -151,22 +152,7 @@ export default function TelemedicineVisitPage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8604198/" target="_blank" rel="noopener noreferrer">Testosterone replacement therapy in the era of telemedicine</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32945730/" target="_blank" rel="noopener noreferrer">Evaluation of online telehealth platforms for ED</a>; and{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10397420/" target="_blank" rel="noopener noreferrer">Characteristics of direct-to-consumer ED platforms</a>.
-        </p>
-        <p className="sos-note">
-          Telemedicine regulations and what
-          a clinician can prescribe vary by state and country. Verify licensure
-          where you live.
-        </p>
-      </div>
+      <SourcesCard slug="telemedicine-visit" />
       <Faq slug="telemedicine-visit" />
       <RelatedArticles slug="telemedicine-visit" />
     </article>
