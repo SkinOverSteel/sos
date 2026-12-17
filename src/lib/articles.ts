@@ -535,6 +535,7 @@ export const articles: Article[] = [
   },
   {
     slug: "read-your-labs",
+    sourceNote: "Interpret your results with a licensed clinician who knows your history.",
     featured: true,
     title: "Read your labs",
     deck:

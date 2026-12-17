@@ -885,6 +885,14 @@ export const SOURCES: Record<string, Citation[]> = {
     {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280753/",
       "title": "C-reactive protein in risk stratification"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29562364/",
+      "title": "Bhasin S, et al. Endocrine Society Clinical Practice Guideline, J Clin Endocrinol Metab. 2018;103(5):1715–1744"
+    },
+    {
+      "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference",
+      "title": "FDA Safety Communication, updated November 2019"
     }
   ],
   "retatrutide": [

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -55,7 +56,7 @@ const HORMONES: Marker[] = [
         The headline number, but one value isn&apos;t a diagnosis. Because it
         swings by time of day and day to day, guidelines call for{" "}
         <strong>two early-morning (8–10 AM) draws</strong>{" "}on separate days
-        before anyone concludes it&apos;s low.
+        before anyone concludes it&apos;s low. [2, 3]
       </>
     ),
   },
@@ -91,7 +92,7 @@ const HORMONES: Marker[] = [
         The pituitary&apos;s signals. If testosterone is low, these say{" "}
         <em>where</em>{" "}the problem is: high LH/FSH means the testes aren&apos;t
         responding (primary); low-or-normal LH/FSH with low T means the signal
-        from the brain is down (secondary). It changes the whole workup.
+        from the brain is down (secondary). [4] It changes the whole workup.
       </>
     ),
   },
@@ -134,7 +135,7 @@ const METABOLIC: Marker[] = [
       <>
         The early-warning pair. Insulin can run <strong>high while glucose still
         looks normal</strong>: the body compensating before sugar rises. HOMA-IR
-        combines fasting insulin and glucose into one insulin-resistance estimate,
+        combines fasting insulin and glucose into one insulin-resistance estimate [5],
         and it often moves years before HbA1c does.
       </>
     ),
@@ -146,7 +147,7 @@ const METABOLIC: Marker[] = [
   {
     name: "hs-CRP",
     range: "<1 low · 1–3 avg · >3 high (mg/L)",
-    body: "A marker of low-grade inflammation used for cardiovascular risk. Above 10 usually means an active infection. Ignore it for risk until it settles.",
+    body: <>A marker of low-grade inflammation used for cardiovascular risk. [6] Above 10 usually means an active infection. Ignore it for risk until it settles.</>,
   },
 ];
 
@@ -187,7 +188,7 @@ export default function ReadYourLabsPage() {
         Start with the units, the lab’s own reference range and when the
         sample was taken. For an <Link href="/learn/ed-workup">ED evaluation</Link>,
         clinicians may review morning testosterone, glucose or HbA1c and
-        lipids if you have no recent results. Additional markers below,
+        lipids if you have no recent results. [1] Additional markers below,
         including fasting insulin and hs-CRP, answer more specific questions.
         Ask which results would change your care before ordering tests.
       </Prose>
@@ -218,6 +219,7 @@ export default function ReadYourLabsPage() {
       >
         <LabBands />
       </Figure>
+      <p className="sos-note">Glucose/HbA1c thresholds per the American Diabetes Association.</p>
 
       <Section title="Before the draw">
         <Prose style={{ marginBottom: "14px" }}>
@@ -240,7 +242,7 @@ export default function ReadYourLabsPage() {
             <strong>Hold high-dose biotin for a couple of days.</strong>{" "}The
             B7 in hair, skin and nail supplements can distort hormone
             immunoassays, throwing results falsely high or low. The FDA flags it
-            for exactly this. If you take a megadose, stop 2–3 days before and
+            for exactly this. [8] If you take a megadose, stop 2–3 days before and
             tell the lab.
           </li>
           <li>
@@ -262,14 +264,14 @@ export default function ReadYourLabsPage() {
           <li>
             <strong>Total testosterone: ask for LC-MS/MS.</strong>{" "}Liquid
             chromatography&ndash;mass spectrometry (or a lab certified through
-            the CDC&apos;s HoSt accuracy program) is what guidelines point to.
+            the CDC&apos;s HoSt accuracy program) is what guidelines point to. [7]
             Older direct immunoassays are least reliable precisely at the low
             concentrations that matter for a workup.
           </li>
           <li>
             <strong>Free testosterone: calculated or equilibrium dialysis, not
             the &ldquo;direct&rdquo; test.</strong>{" "}The reference method is
-            equilibrium dialysis. The accessible, validated alternative is a{" "}
+            equilibrium dialysis. [7] The accessible, validated alternative is a{" "}
             <em>calculated</em> free T from total T, SHBG and albumin,
             which you can{" "}
             <Link href="/tools/free-testosterone">run yourself</Link>. The cheap
@@ -315,36 +317,7 @@ export default function ReadYourLabsPage() {
 
       <LabsCallout variant="baseline" />
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Thresholds drawn from:{" "}
-          <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction">EAU guidance on erectile dysfunction</a>,{" "}
-          <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29601923/" target="_blank" rel="noopener noreferrer">AUA Testosterone Deficiency Guideline</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30422528/" target="_blank" rel="noopener noreferrer">StatPearls: Male Hypogonadism</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/25905189/" target="_blank" rel="noopener noreferrer">Endotext: Assessing Insulin Sensitivity (HOMA-IR)</a>; and{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8280753/" target="_blank" rel="noopener noreferrer">C-reactive protein in risk stratification</a>. Glucose/HbA1c thresholds per the American Diabetes Association.
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          On assay method and preparation: the preference for LC-MS/MS or a
-          CDC HoSt&ndash;certified assay for total testosterone, and for
-          equilibrium dialysis or a calculated free testosterone over the
-          direct immunoassay, is from Bhasin S, et al.{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29562364/" target="_blank" rel="noopener noreferrer">
-            Endocrine Society Clinical Practice Guideline, J Clin Endocrinol
-            Metab. 2018;103(5):1715&ndash;1744
-          </a>. Biotin interference with hormone immunoassays:{" "}
-          <a href="https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference" target="_blank" rel="noopener noreferrer">
-            FDA Safety Communication, updated November 2019
-          </a>.
-        </p>
-        <p className="sos-note">
-          Interpret your results with a licensed clinician who knows your history.
-        </p>
-      </div>
+      <SourcesCard slug="read-your-labs" />
       <Faq slug="read-your-labs" />
       <RelatedArticles slug="read-your-labs" />
     </article>
