@@ -7,6 +7,24 @@
 export type Citation = { url: string; title: string };
 
 export const SOURCES: Record<string, Citation[]> = {
+  "high-testosterone-low-desire": [
+    {"url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/low-sexual-desire-and-male-hypoactive-sexual-desire-disorder", "title": "EAU Guidelines on Sexual and Reproductive Health: Low Sexual Desire and Male Hypoactive Sexual Desire Disorder"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4142768/", "title": "Finkelstein et al. · Gonadal steroids and sexual function in men"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517163/", "title": "Anawalt · Diagnosis and management of anabolic androgenic steroid use"}
+  ],
+  "alcohol-exception": [
+    {"url": "https://www.niaaa.nih.gov/alcohols-effects-health/overview-alcohol-consumption/what-standard-drink", "title": "NIAAA · What is a standard drink?"},
+    {"url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet", "title": "National Cancer Institute · Alcohol and cancer risk"},
+    {"url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers", "title": "National Institute on Alcohol Abuse and Alcoholism · Hangovers"},
+    {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4462042/", "title": "Busardò & Jones · GHB pharmacology, toxicology and withdrawal"},
+    {"url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-alcohol-use-disorder", "title": "National Institute on Alcohol Abuse and Alcoholism · Understanding alcohol use disorder"},
+    {"url": "https://medlineplus.gov/ency/article/000764.htm", "title": "MedlinePlus · Alcohol withdrawal"}
+  ],
+  "south-beach-at-35": [
+    {"url": "https://www.cdc.gov/sleep/about/index.html", "title": "CDC · About sleep"},
+    {"url": "https://www.nhtsa.gov/risky-driving/drowsy-driving", "title": "National Highway Traffic Safety Administration, drowsy driving"},
+    {"url": "https://rainn.org/articles/what-is-consent", "title": "RAINN · Consent 101"}
+  ],
   "bodybuilders-bedroom-paradox": [
     {"url": "https://doi.org/10.21037/tau.2018.04.23", "title": "Armstrong et al. · Impact of anabolic androgenic steroids on sexual function"},
     {"url": "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/low-sexual-desire-and-male-hypoactive-sexual-desire-disorder", "title": "EAU Guidelines on Sexual and Reproductive Health: Low Sexual Desire and Male Hypoactive Sexual Desire Disorder"},

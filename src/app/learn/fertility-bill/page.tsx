@@ -51,6 +51,11 @@ export default function Page() {
           For the practical questions about testing and preserving options, read <Link
           href="/learn/trt-fertility">testosterone therapy and fertility</Link>.
         </Prose>
+        <Prose>
+          Two names come up a lot in that conversation. Compare the evidence for men with
+          the US labels for <Link href="/reputation-vs-label/clomid">clomiphene</Link> and{" "}
+          <Link href="/reputation-vs-label/pregnyl">human chorionic gonadotropin (hCG)</Link>.
+        </Prose>
       </section>
     </AfterHoursArticle>
   );

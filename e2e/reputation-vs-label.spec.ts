@@ -80,6 +80,9 @@ test("readers can reach Sin Dept from sexual health and treatment articles", asy
   await page.setViewportSize({ width: 320, height: 800 });
   const xml = await (await request.get("/sitemap.xml")).text();
   for (const [from, to] of [
+    ["testosterone-therapy", "high-testosterone-low-desire"],
+    ["alcohol-free-bodybuilder", "alcohol-exception"],
+    ["sleep-and-erections", "south-beach-at-35"],
     ["low-desire-vs-ed", "bodybuilders-bedroom-paradox"],
     ["cialis-pre-workout", "cialis-generation"],
     ["lying-to-your-urologist", "sex-on-drugs"],
