@@ -1,3 +1,4 @@
+import { InteractionGrid } from "./InteractionGrid";
 import Link from "next/link";
 import { seriesIds, seriesLabels, type AfterHoursSeries } from "@/lib/after-hours";
 import { articles } from "@/lib/articles";
@@ -54,6 +55,7 @@ export default function Series() {
           </Prose>
         )}
         <nav className="sos-lib__chips" aria-label="Browse Sin Dept.">
+          <a className="sos-chip" href="#interactions">Interaction grid</a>
           <a className="sos-chip" href="#spotlights">Drug spotlights <b>{published.length}</b></a>
           {collections.map(({ id, essays }) => (
             <a key={id} className="sos-chip" href={`#${id}`}>{seriesLabels[id]} <b>{essays.length}</b></a>
@@ -66,6 +68,7 @@ export default function Series() {
       </p>
       <h2 className="sos-h2" id="spotlights">Drug spotlights</h2>
       <SeriesBrowser entries={published} sections={categories} />
+      <InteractionGrid />
       {collections.map(({ id, essays }) => (
         <section key={id} className="mt-12" aria-labelledby={id}>
           <h2 className="sos-h2 mb-3" id={id}>{seriesLabels[id]}</h2>
