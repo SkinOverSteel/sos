@@ -348,6 +348,7 @@ export const articles: Article[] = [
   },
   {
     slug: "morning-erections",
+    sourceNote: "A single observation is not a diagnosis; a consistent change over weeks is worth raising with a clinician who can examine you and knows your history.",
     title: "Morning erections: the signal you wake up with",
     deck:
       "Missing a morning erection once tells you little. A lasting change is worth mentioning alongside changes in sleep.",

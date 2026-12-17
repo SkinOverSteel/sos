@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -83,7 +84,7 @@ export default function MorningErectionsPage() {
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Several times a night, during REM sleep, the body cycles through
           erections automatically, a phenomenon doctors call nocturnal
-          penile tumescence. Most healthy men have several per night, each
+          penile tumescence. [1] Most healthy men have several per night, each
           lasting some minutes; you simply sleep through nearly all of them and
           happen to notice the one still present when you wake. They&apos;re
           driven by the nervous system&apos;s overnight rhythm, not by arousal,
@@ -134,7 +135,7 @@ export default function MorningErectionsPage() {
           They can use a formal{" "}
           <Link href="/learn/nocturnal-tumescence-testing">nocturnal penile
           tumescence test</Link>, which measures the erections objectively
-          overnight. Think of your morning erections as the free, low-resolution
+          overnight. [2] Think of your morning erections as the free, low-resolution
           version: good for spotting a trend and starting a conversation, not for
           drawing conclusions. Where that conversation leads is the{" "}
           <Link href="/learn/ed-workup">full workup</Link>.
@@ -146,22 +147,10 @@ export default function MorningErectionsPage() {
         <Link href="/learn/sleep-and-erections">how disrupted sleep affects erections</Link>.
       </p>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(nocturnal erections and their REM-sleep basis); and the{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>. For the formal overnight test, see{" "}
-          <Link href="/learn/nocturnal-tumescence-testing">nocturnal tumescence testing</Link>.
-        </p>
-        <p className="sos-note">
-          A single observation is not a
-          diagnosis; a consistent change over weeks is worth raising with a
-          clinician who can examine you and knows your history.
-        </p>
-      </div>
+      <SourcesCard slug="morning-erections" />
+      <p className="sos-note">For the formal overnight test, see{" "}
+        <Link href="/learn/nocturnal-tumescence-testing">nocturnal tumescence testing</Link>.
+      </p>
 
       <Faq slug="morning-erections" />
       <RelatedArticles slug="morning-erections" />
