@@ -642,6 +642,7 @@ export const articles: Article[] = [
   },
   {
     slug: "apomorphine-troches",
+    sourceNote: "Every drug named here is prescription-only where lawfully available at all; mesterolone and other DHT derivatives are not FDA-approved and are controlled substances in the US. Treatment decisions, combinations, and monitoring belong with a licensed clinician who knows your history.",
     title: "Apomorphine's second act",
     deck:
       "Older studies of apomorphine alone cannot tell you how well a compounded combination lozenge works.",
