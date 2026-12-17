@@ -493,6 +493,7 @@ export const articles: Article[] = [
   },
   {
     slug: "nocturnal-tumescence-testing",
+    sourceNote: "Whether this test is warranted, and what its findings mean for you, belong to a licensed clinician who can examine you and knows your history.",
     title: "Overnight erection testing (NPT), explained",
     deck:
       "Nighttime erections give clues about function during sleep. A single test cannot separate all physical and psychological causes.",
