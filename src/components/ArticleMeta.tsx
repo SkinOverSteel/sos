@@ -34,7 +34,7 @@ export function ArticleMeta({
   gradeNote?: string;
 }) {
   const a = articles.find((x) => x.slug === slug);
-  if (!a) return null;
+  if (!a) throw new Error(`Missing article byline: ${slug}`);
 
   const reviewLabel = a.reviewer
     ? `Medically reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
