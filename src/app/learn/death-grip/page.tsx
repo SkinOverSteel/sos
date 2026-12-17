@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -62,7 +63,7 @@ export default function DeathGripPage() {
         with delayed orgasm report relying on a specific grip, pace, or type of
         stimulation. That pattern is worth bringing up at a visit. The research
         can help frame the conversation, and a clinician can check for other
-        contributors such as medications, anxiety, or changes after surgery.
+        contributors such as medications, anxiety, or changes after surgery. [4]
       </Prose>
 
       <section>
@@ -78,7 +79,7 @@ export default function DeathGripPage() {
           partner commonly report loss of penile sensitivity tied to vigorous
           technique, and delayed orgasm is frequently associated with
           idiosyncratic, hyperstimulating habits that a partner can&apos;t
-          replicate. Separately, research on sexual behavior finds that men
+          replicate. [1] Separately, research on sexual behavior finds that men
           who get more pleasure from a specific solo technique than from
           partnered sex tend to keep reinforcing exactly that technique. That
           pattern is one proposed explanation. The available research cannot
@@ -161,13 +162,13 @@ export default function DeathGripPage() {
             solo technique step by step toward what partnered sex actually
             feels like. Looser grip. Lube, always. Slower pace. Switch hands.
             Change positions and settings. The goal isn&apos;t abstinence,
-            it&apos;s teaching the reflex a second route.
+            it&apos;s teaching the reflex a second route. [2]
           </li>
           <li>
             <strong>Vibration, not more pressure.</strong> The best trial data
             in this space: penile vibratory stimulation restored orgasm in 72%
             of men with anorgasmia in a 36-man study, with results holding at
-            six months. Vibration recruits the reflex with intensity without
+            six months. [3] Vibration recruits the reflex with intensity without
             re-teaching the tight-grip pathway.
           </li>
           <li>
@@ -211,26 +212,7 @@ export default function DeathGripPage() {
         <Link href="/learn/delayed-ejaculation">other causes of delayed ejaculation</Link>.
       </p>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4816679/" target="_blank" rel="noopener noreferrer">Jenkins &amp; Mulhall, Delayed orgasm and anorgasmia (Fertil Steril, 2015)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5001992/" target="_blank" rel="noopener noreferrer">Perelman, Psychosexual therapy for delayed ejaculation (Transl Androl Urol, 2016)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4765806/" target="_blank" rel="noopener noreferrer">Nelson et al., penile vibratory stimulation trial (Urology, 2007)</a>; and the{" "}
-          <a href="https://www.nature.com/articles/s41443-023-00692-7" target="_blank" rel="noopener noreferrer">practical guide to male delayed orgasm and anorgasmia (Int J Impot Res, 2024)</a>.
-        </p>
-        <p className="sos-note">
-          General education, graded Emerging on purpose: the mechanism is
-          clinically accepted and the behavioral fixes are standard practice,
-          but the trial base is thin and &quot;death grip syndrome&quot; is
-          slang, not a diagnosis. If you can&apos;t climax solo at all, or the
-          problem arrived with a medication, see a clinician before assuming
-          the habit version.
-        </p>
-      </div>
+      <SourcesCard slug="death-grip" />
 
       <Faq slug="death-grip" />
       <RelatedArticles slug="death-grip" />

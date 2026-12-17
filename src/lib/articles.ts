@@ -792,6 +792,7 @@ export const articles: Article[] = [
   },
   {
     slug: "death-grip",
+    sourceNote: "General education, graded Emerging on purpose: the mechanism is clinically accepted and the behavioral fixes are standard practice, but the trial base is thin and \"death grip syndrome\" is slang, not a diagnosis. If you can't climax solo at all, or the problem arrived with a medication, see a clinician before assuming the habit version.",
     title: "Death grip and delayed orgasm: what the evidence says",
     deck:
       "If climax is easier alone, describe the difference to your clinician. The slang term doesn’t identify the cause.",
