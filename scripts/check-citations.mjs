@@ -7,6 +7,9 @@ import { join } from "node:path";
 // build-citations.mjs writes a JSON object after the TypeScript declaration.
 const sourceFile = readFileSync("src/lib/sources.ts", "utf8");
 const sources = JSON.parse(sourceFile.match(/export const SOURCES\b[^=]*=\s*({[\s\S]*})\s*;/)[1]);
+// Keep the list under review so deleting the final marker cannot silently
+// exempt an article. Update it when a template gains numbered citations.
+const templates = JSON.parse(readFileSync("scripts/citation-templates.json", "utf8"));
 const marker = /\[(\d+(?:\s*[,–—-]\s*\d+)*)\]/g;
 
 // Only read JSX text children. Skip JS strings and comments, and balance braces
@@ -56,17 +59,11 @@ function markersIn(page) {
   return ids;
 }
 
-function check(page, list) {
-  const ids = markersIn(page);
+function check(ids, list) {
   if (!list) {
     const refs = [...ids].map(id => `[${id}]`).join(", ");
     return ids.size ? [`NO SOURCE LIST for ${refs}`] : [];
   }
-
-  // Older inline bibliographies use plain links or local <Cite> IDs, not
-  // positions in SOURCES. Still check them if numbered prose is introduced.
-  const inlineList = page.split("journal-sources")[1];
-  if (!ids.size && inlineList && !/\[\s*\{\s*\w+\s*\+\s*1\s*\}\s*\]/.test(inlineList)) return [];
 
   const defects = [];
   for (const id of [...ids].sort((a, b) => a - b)) {
@@ -79,6 +76,7 @@ function check(page, list) {
 }
 
 let pages = 0;
+let exempt = 0;
 let total = 0;
 for (const section of ["learn", "tools"]) {
   const dir = join("src/app", section);
@@ -86,8 +84,19 @@ for (const section of ["learn", "tools"]) {
     const file = join(dir, slug, "page.tsx");
     if (!existsSync(file)) continue;
     pages++;
+    const ids = markersIn(readFileSync(file, "utf8"));
+    const numbered = templates[slug] === "NUMBERED";
+    if (!ids.size && !numbered) {
+      console.log(`${file}  UNNUMBERED (exempt)`);
+      exempt++;
+      continue;
+    }
+
     const list = Object.hasOwn(sources, slug) ? sources[slug] : undefined;
-    const defects = check(readFileSync(file, "utf8"), list);
+    const defects = check(ids, list);
+    if (numbered !== (ids.size > 0)) {
+      defects.push("TEMPLATE MISMATCH with scripts/citation-templates.json");
+    }
     if (!defects.length) continue;
     console.log(file);
     for (const defect of defects) console.log(`  ${defect}`);
@@ -95,5 +104,5 @@ for (const section of ["learn", "tools"]) {
   }
 }
 
-console.log(`Checked ${pages} pages, ${total} citation defect${total === 1 ? "" : "s"}.`);
+console.log(`Checked ${pages} pages (${pages - exempt} numbered, ${exempt} exempt), ${total} citation defect${total === 1 ? "" : "s"}.`);
 if (total) process.exitCode = 1;
