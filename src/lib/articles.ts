@@ -825,6 +825,7 @@ export const articles: Article[] = [
   },
   {
     slug: "trt-high-hematocrit",
+    sourceNote: "Correction · Our earlier discussion overstated the reliability of repeated donation and understated the role of dose review. The donor study cannot establish a personal treatment plan.",
     title:
       "High hematocrit on TRT: what to ask your prescriber",
     deck:
