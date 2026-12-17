@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import * as cabergoline from "@/app/learn/cabergoline/Article";
+import * as arimidex from "@/app/learn/arimidex/Article";
+import * as clomid from "@/app/learn/clomid/Article";
+import * as pregnyl from "@/app/learn/pregnyl/Article";
 import * as marinol from "@/app/learn/marinol/Article";
 import * as epidiolex from "@/app/learn/epidiolex/Article";
 import * as provigil from "@/app/learn/provigil/Article";
@@ -24,6 +28,10 @@ import { editorialEntity, editorialPath, SITE } from "@/lib/site";
 import { EntryMeta } from "../EntryMeta";
 
 const articles = {
+  cabergoline,
+  arimidex,
+  clomid,
+  pregnyl,
   spravato, viagra, xyrem, methamphetamine,
   marinol,
   epidiolex,

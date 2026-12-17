@@ -9,6 +9,24 @@
 export type Faq = { q: string; a: string };
 
 export const faqs: Record<string, Faq[]> = {
+  "high-testosterone-low-desire": [
+    {
+      q: "Does a high testosterone result mean the problem is psychological?",
+      a: "No. One measurement can’t distinguish a medication effect, a hormonal change, depression or relationship strain. Several can be present together.",
+    },
+  ],
+  "alcohol-exception": [
+    {
+      q: "Does being muscular change what counts as a standard drink?",
+      a: "No. The US measure describes the alcohol in the glass. It doesn’t predict how impaired a particular person will feel or whether they can drive.",
+    },
+  ],
+  "south-beach-at-35": [
+    {
+      q: "Is 35 a turning point for recovery after a night out?",
+      a: "There’s no special cutoff here. Thirty-five is the age in the story. The CDC recommends at least seven hours of daily sleep for adults aged 18 to 60.",
+    },
+  ],
   "bodybuilders-bedroom-paradox": [
     {
       q: "Can I still want sex and have trouble keeping an erection?",

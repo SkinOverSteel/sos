@@ -5,6 +5,10 @@ import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 
 const reviewed = {
+  "cabergoline": ["e497366b-a124-4d7f-bd45-a883c392d4bb", "dc06ce05d04107b2aec10ce497d363684fd0148ef745cb7800973bcbec80a103"],
+  "arimidex": ["acbfaaa9-503c-4691-9828-76a7146ed6de", "c25afd781103e40566af371f29d824d2fca4e24ff4e70a0f557caefa46841589"],
+  "clomid": ["2ca373c1-4dba-4126-8616-5c533d606fe5", "7e82a27b005858ebfb676e44ad0e0e77ae20721e44b33a14913cfee41a8b5384"],
+  "pregnyl": ["1e94155f-19be-4944-b197-be4edbb4faf9", "c5844315cc10265ffdc7c69cc327714bb48c0369737f2d778cc78020ebd453a7"],
   "ambien": ["747949c5-2c91-4909-8a07-71b6826f8e97", "89ab85f94f4db3ab6d4b96e5826d0dc1997fc7489b7759375d5e4263bb1a088a"],
   "cialis": ["bcd8f8ab-81a2-4891-83db-24a0b0e25895", "22ba41e3f50ab32e085910c9fa48be718a812a42e8f0f8495fa42a0db7b5a27c"],
   "depo-testosterone": ["cfbb53d4-b868-4a28-8436-f9112eb01c39", "90ce20281114d6caa8b4aaaadcd169e65f4245fb42ff84979b99b130ecade4da"],
