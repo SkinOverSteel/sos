@@ -376,6 +376,7 @@ export const articles: Article[] = [
   },
   {
     slug: "sleep-and-erections",
+    sourceNote: "Whether sleep apnea or short sleep is driving your situation, and what to do about it, belong to a clinician who can evaluate you.",
     title: "Sleep and erections: the overnight connection",
     deck:
       "Sleep apnea and ED often occur together. Treating apnea may help, but the effect on erections varies.",
