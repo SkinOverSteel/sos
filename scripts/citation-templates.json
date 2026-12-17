@@ -16,7 +16,7 @@
   "ed-workup": "NUMBERED",
   "enhancement": "NUMBERED",
   "erectile-function-score": "UNNUMBERED",
-  "erectile-function-signal": "UNNUMBERED",
+  "erectile-function-signal": "NUMBERED",
   "fertility-bill": "NUMBERED",
   "free-testosterone": "UNNUMBERED",
   "generic-pde5-value": "UNNUMBERED",

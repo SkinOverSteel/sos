@@ -310,6 +310,7 @@ export const articles: Article[] = [
   },
   {
     slug: "erectile-function-signal",
+    sourceNote: "If you have new or worsening erectile difficulty, see a clinician. It's worth a real workup.",
     featured: true,
     title: "Erectile function is a signal",
     deck:
