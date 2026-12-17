@@ -465,6 +465,7 @@ export const articles: Article[] = [
   },
   {
     slug: "hard-flaccid",
+    sourceNote: "Hard flaccid syndrome is poorly understood; whether it's what you have, and what to do about it, require a licensed clinician and ideally a pelvic-floor physical therapist who can examine you.",
     title: "Hard flaccid syndrome: what's known, what isn't",
     deck:
       "People report pain, altered sensation and firmness at rest. Evidence about the cause and treatment is limited.",
