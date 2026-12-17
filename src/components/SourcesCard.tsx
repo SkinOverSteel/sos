@@ -3,22 +3,45 @@ import { SOURCES } from "@/lib/sources";
 
 type SourcesCardProps = {
   slug: string;
+  annotations?: Record<string, { anchor: string; note: string }>;
   note?: string;
   renderNote?: (note: string) => React.ReactNode;
 };
 
-export function SourcesCard({ slug, note, renderNote }: SourcesCardProps) {
+export function SourceLink({ anchor, children }: { anchor: string; children: string }) {
+  return (
+    <a href={`#${anchor}`} aria-label={`Source ${children.slice(1, -1)}`} style={{ fontSize: "0.8em", verticalAlign: "super" }}>
+      {children}
+    </a>
+  );
+}
+
+export function SourcesCard({ slug, note, renderNote, annotations }: SourcesCardProps) {
   const sourceNote = articles.find(article => article.slug === slug)?.sourceNote ?? note;
   if (!sourceNote) throw new Error(`Missing source note for ${slug}`);
 
   return (
     <div className="sos-card sos-card--deep journal-sources">
       <p className="sos-kicker">Sources</p>
-      <p className="sos-note">
-        {SOURCES[slug].map(({ title, url }, index) => (
-          <span key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
-        ))}
-      </p>
+      {annotations ? (
+        <ul className="sos-note" style={{ listStyle: "none", padding: 0, display: "grid", gap: "14px" }}>
+          {SOURCES[slug].map(({ title, url }, index) => {
+            const annotation = annotations[url];
+            if (!annotation) throw new Error(`Missing annotation for ${slug}: ${url}`);
+            return (
+              <li id={annotation.anchor} key={url} style={{ scrollMarginTop: "100px" }}>
+                <a href={url} target="_blank" rel="noopener noreferrer">[{index + 1}] {title}</a>. {annotation.note}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="sos-note">
+          {SOURCES[slug].map(({ title, url }, index) => (
+            <span key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
+          ))}
+        </p>
+      )}
       <p className="sos-note">{renderNote ? renderNote(sourceNote) : sourceNote}</p>
     </div>
   );

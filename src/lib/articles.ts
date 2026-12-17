@@ -284,6 +284,7 @@ export const articles: Article[] = [
   },
   {
     slug: "atx-304",
+    sourceNote: "Evidence checked September 16, 2026. Emerging grade reflects preliminary human efficacy, a small conference report, and substantial reliance on developer disclosures for the current program. Sponsor material is identified as such; it is not independent confirmation. General education, not individualized medical advice. No sourcing, self-dosing, or stacking protocol is provided for this investigational compound.",
     title: "ATX-304 and metabolism: what the human trials measured",
     deck:
       "The small human study found little weight loss. Claims about preserving muscle come largely from animal research.",
