@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -140,7 +141,7 @@ export default function PsychogenicEdPage() {
           asks whether the wiring fires when your conscious mind is offline, and
           the{" "}
           <Link href="/learn/penile-doppler-ultrasound">penile Doppler ultrasound</Link>{" "}
-          measures blood flow directly. Between them you learn how much is body,
+          measures blood flow directly. [2] Between them you learn how much is body,
           how much is mind, and where to aim.
         </Prose>
       </section>
@@ -158,7 +159,7 @@ export default function PsychogenicEdPage() {
             <strong>Sex therapy and CBT.</strong>{" "}A licensed sex therapist or
             CBT clinician is the highest-yield move here, full stop. They
             interrupt the spectatoring, rebuild the anticipation, and treat the
-            anxiety as the medical target it is. The part most men skip and
+            anxiety as the medical target it is. [1] The part most men skip and
             shouldn&apos;t.
           </li>
           <li>
@@ -269,23 +270,7 @@ export default function PsychogenicEdPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}
-          (evaluation, psychogenic vs. organic); and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32965924/" target="_blank" rel="noopener noreferrer">StatPearls: Erectile Dysfunction</a>{" "}
-          (mechanism, sympathetic override, and the role of psychological factors).
-        </p>
-        <p className="sos-note">
-          Whether
-          a treatment fits, and at what dose if any, is a decision for a
-          licensed clinician who knows your history.
-        </p>
-      </div>
+      <SourcesCard slug="psychogenic-ed" />
 
       <Faq slug="psychogenic-ed" />
       <RelatedArticles slug="psychogenic-ed" />

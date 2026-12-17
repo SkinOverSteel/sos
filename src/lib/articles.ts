@@ -400,6 +400,7 @@ export const articles: Article[] = [
   },
   {
     slug: "psychogenic-ed",
+    sourceNote: "Whether a treatment fits, and at what dose if any, is a decision for a licensed clinician who knows your history.",
     title: "Performance anxiety and psychogenic ED",
     deck:
       "Anxiety can affect erections even when physical factors are involved. One good night cannot rule those factors out.",
