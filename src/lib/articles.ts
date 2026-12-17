@@ -872,6 +872,7 @@ export const articles: Article[] = [
   },
   {
     slug: "proviron-underground",
+    sourceNote: "Mesterolone is not FDA-approved and is a Schedule III controlled substance in the United States; this page describes a market and its evidence, and deliberately publishes no dose, cycle, or source. Androgen evaluation, treatment, and monitoring belong with a licensed clinician who knows your history and your labs.",
     title: "The Proviron underground",
     deck:
       "Mesterolone fertility studies cannot tell you whether it improves libido. Forum reports leave that question open.",
