@@ -1,10 +1,10 @@
 # After Hours interaction claims
 
-Phase 2 · Pending verdict review · Article snapshot `d216fa4`
+Phase 2 · Verdicts approved 2026-12-17 · Article snapshot `d216fa4`
 
-Each row represents one unordered pair explicitly described in the 20 After Hours articles. Numbers refer to the linked article’s own source list. The proposed `dont` verdict flags a combination the article warns against. All verdicts await review.
+Each row represents one unordered pair explicitly described in the 20 After Hours articles. Numbers refer to the linked article’s own source list. The approved `dont` verdict flags a combination the article warns against. Each data entry cites one supporting article. The table retains the full references.
 
-| Pair | Provisional verdict | Claim for review | Article and source numbers |
+| Pair | Approved verdict | Claim | Article and source numbers |
 | --- | --- | --- | --- |
 | Alcohol + GHB | `dont` | Alcohol increases the risk of dangerously slow breathing with GHB. GHB alone can also suppress breathing. | [Sex on drugs](../src/app/learn/sex-on-drugs/page.tsx) [1] · [GHB supplement years](../src/app/learn/ghb-supplement-years/page.tsx) [1–4] · [Alcohol exception](../src/app/learn/alcohol-exception/page.tsx) [4] · [Miami and Vegas](../src/app/learn/miami-vegas-after-dark/page.tsx) [4] |
 | Nitrite poppers + sildenafil | `dont` | Combining them can cause a dangerous drop in blood pressure. | [Poppers and ED pills](../src/app/learn/poppers-and-ed-pills/page.tsx) [1, 2] · [Miami and Vegas](../src/app/learn/miami-vegas-after-dark/page.tsx) [5, 6] |
