@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -83,15 +84,15 @@ export default function HoneyPacketsPage() {
           past two dozen products. Royal Honey VIP: tadalafil. X Rated Honey
           for Men: tadalafil. Black Thai Honey: sildenafil <em>and</em>{" "}
           tadalafil. Versace Real Honey: sildenafil, tadalafil, and
-          acetaminophen. The list keeps growing, the agency has issued
+          acetaminophen. [1] The list keeps growing, the agency has issued
           warning letters to sellers, and Health Canada has seized the same
-          products from store shelves. When a regulatory body prints product
+          products from store shelves. [4] When a regulatory body prints product
           names next to lab results, that is about as far from rumor as this
           subject gets.
         </Prose>
         <Prose size="base">
           And the agency&apos;s own caveat is the one that matters most: the
-          published list covers only the products it has happened to test. A
+          published list covers only the products it has happened to test. [5] A
           packet not on the list is not a clean packet; it&apos;s an
           untested one. The entire category is sold outside every system that
           would otherwise check what&apos;s inside it.
@@ -141,9 +142,9 @@ export default function HoneyPacketsPage() {
           cardiovascular instability after an &quot;energy honey,&quot;
           managed with fluids and vasopressors, with clinicians told to ask
           about supplements specifically because patients don&apos;t volunteer
-          it. And the urologic literature has its own entry: a published case
+          it. [2] And the urologic literature has its own entry: a published case
           of a man who took two honey packets, developed priapism, and needed
-          urgent hospital treatment. That is the two-sided risk in miniature:
+          urgent hospital treatment. [3] That is the two-sided risk in miniature:
           blood pressure on one side,{" "}
           <Link href="/learn/priapism-clock">the ischemic clock</Link>{" "}on
           the other, and no dose label in between to tell you which side
@@ -219,28 +220,7 @@ export default function HoneyPacketsPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from: the{" "}
-          <a href="https://www.fda.gov/consumers/health-fraud-scams/tainted-honey-based-products-hidden-active-drug-ingredients" target="_blank" rel="noopener noreferrer">FDA: tainted honey-based products with hidden active drug ingredients</a>{" "}
-          (named product findings, lab-confirmed); the{" "}
-          <a href="https://www.jems.com/patient-care/the-hidden-dangers-of-honey-packets/" target="_blank" rel="noopener noreferrer">JEMS prehospital guide to honey-packet complications</a>;{" "}
-          <a href="https://doi.org/10.1093/jsxmed/qdaf320.193" target="_blank" rel="noopener noreferrer">Hasley et al., priapism after viral honey packets (J Sex Med, 2025)</a>;{" "}
-          <a href="https://recalls-rappels.canada.ca/en/alert-recall/unauthorized-sexual-enhancement-products-may-pose-serious-health-risks" target="_blank" rel="noopener noreferrer">Health Canada: unauthorized sexual-enhancement product seizures</a>; and the{" "}
-          <a href="https://www.fda.gov/drugs/medication-health-fraud-notifications/sexual-enhancement-and-energy-product-notifications" target="_blank" rel="noopener noreferrer">FDA sexual-enhancement notification database</a>.
-        </p>
-        <p className="sos-note">
-          General education on a harm-reduction footing. The FDA findings are
-          laboratory-confirmed and named; the injury literature is case-level
-          and still accumulating, which is how these stories always start. If
-          you took a packet and have chest pain, faintness, or an erection
-          that has outstayed its welcome, that is emergency care, and the
-          packet goes in the story you tell the medics.
-        </p>
-      </div>
+      <SourcesCard slug="honey-packets" />
 
       <Faq slug="honey-packets" />
       <RelatedArticles slug="honey-packets" />

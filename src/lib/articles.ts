@@ -17,6 +17,8 @@ export type Article = {
   /** One-line plain-English promise under the H1: what the reader gets. */
   deck: string;
   summary: string;
+  /** Article-specific caveat below the numbered sources. */
+  sourceNote?: string;
   grade: Grade;
   section: string;
   /** Curated onto the homepage "Start here" set. */
@@ -720,6 +722,7 @@ export const articles: Article[] = [
   },
   {
     slug: "enhancement",
+    sourceNote: "Anything invasive belongs to a licensed clinician; anything sold outside that channel is a risk you carry alone.",
     title: "Enhancement, honestly",
     deck:
       "A device studied for a specific condition may carry different risks when used for cosmetic changes.",
@@ -732,6 +735,7 @@ export const articles: Article[] = [
   },
   {
     slug: "product-forms",
+    sourceNote: "Product availability and approval status change over time. Verify current status, and make decisions with a licensed clinician.",
     title: "What you're actually buying",
     deck:
       "A pharmacy license and FDA approval of a particular drug are separate checks. Ask exactly which formulation you’ll receive.",
@@ -744,6 +748,7 @@ export const articles: Article[] = [
   },
   {
     slug: "priapism-clock",
+    sourceNote: "Seek emergency care even if you are unsure when the erection began and it may already have lasted four hours.",
     title: "The priapism clock: when to go to the ER",
     deck:
       "Blood flow can be impaired before four hours. Even if you feel little pain, a prolonged erection can need urgent treatment.",
@@ -780,6 +785,7 @@ export const articles: Article[] = [
   },
   {
     slug: "stuck-cock-ring",
+    sourceNote: "Reports of individual injuries cannot establish a safe waiting period. A stuck ring alone warrants emergency care.",
     title: "Stuck cock ring? Go to the ER now",
     deck:
       "A trapped ring can cut off blood flow. You don’t need to see a color change or feel pain to seek emergency care.",
@@ -804,6 +810,7 @@ export const articles: Article[] = [
   },
   {
     slug: "honey-packets",
+    sourceNote: "General education on a harm-reduction footing. The FDA findings are laboratory-confirmed and named; the injury literature is case-level and still accumulating, which is how these stories always start. If you took a packet and have chest pain, faintness, or an erection that has outstayed its welcome, that is emergency care, and the packet goes in the story you tell the medics.",
     title: "That $5 'horny honey' packet is unregulated Viagra",
     deck:
       "FDA tests found hidden ED drugs in specific products. The label alone cannot tell you what’s inside a packet.",
@@ -865,6 +872,7 @@ export const articles: Article[] = [
   },
   {
     slug: "wolverine-blend",
+    sourceNote: "General education, graded Anecdote: extensive animal data, essentially no controlled human evidence, no established dose. Neither BPC-157 nor TB-500 is approved for human use anywhere, both are prohibited in sport, and products sold under these names are unregulated. This page contains no dosing or sourcing information on purpose. Injuries, new curvature, or a change in erectile function after an injury or injection are reasons to see a clinician promptly.",
     title: "The Wolverine Blend: how two peptides became a meme",
     deck:
       "BPC-157 and TB-500 are different compounds. Human evidence is too limited to establish that the blend safely heals injuries.",
@@ -877,6 +885,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pegym-decade",
+    sourceNote: "The forum history above is drawn from years inside those communities and their public archives; the clinical claims are cited to the literature. Manual enhancement methods carry documented injury risk and no trial evidence of benefit. Any device use, and any concern about size, curvature, pain, numbness, or erectile change, belongs with a licensed urologist who can examine you.",
     title: "Ten years of r/PEGym, so you don't have to",
     deck:
       "Forum accounts can describe an experience. Studies of supervised devices cannot establish that home techniques are safe.",

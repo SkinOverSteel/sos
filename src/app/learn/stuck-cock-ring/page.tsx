@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -69,9 +70,9 @@ export default function StuckCockRingPage() {
         <h2 className="sos-h2">Why a stuck ring needs immediate care</h2>
         <Prose size="base">
           A tight ring can trap blood and fluid. As tissue swells, the ring
-          squeezes harder and can cut off the supply of fresh blood.
+          squeezes harder and can cut off the supply of fresh blood. [1, 2]
           Loss of sensation can mean injury even when pain fades.
-          The time limits for a device you can remove and the advice for{" "}
+          The time limits for a device you can remove [2–4] and the advice for{" "}
           <Link href="/learn/priapism-clock">a prolonged erection</Link> do
           not apply to a trapped ring.
         </Prose>
@@ -83,25 +84,11 @@ export default function StuckCockRingPage() {
           Staff check circulation and sensation, treat pain and choose a way
           to remove the ring that protects the skin underneath. They may
           call a urologist. After removal, they check for tissue injury and
-          problems passing urine. Ask what follow-up you need before you leave.
+          problems passing urine. [1] Ask what follow-up you need before you leave.
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6362780/" target="_blank" rel="noopener noreferrer">Sarkar et al., penile strangulation and removal by aspiration and string method (Urol Ann, 2019)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3784970/" target="_blank" rel="noopener noreferrer">vacuum erection device review, 30-minute constriction-ring ischemia (Sex Med Rev)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/39957431/" target="_blank" rel="noopener noreferrer">Wang, vacuum erectile devices (Sex Med Rev, 2025)</a>;{" "}
-          <a href="https://medlineplus.gov/ency/patientinstructions/000985.htm" target="_blank" rel="noopener noreferrer">MedlinePlus: vacuum erectile devices</a>.
-        </p>
-        <p className="sos-note">
-          Reports of individual injuries cannot establish a safe waiting period. A stuck ring alone warrants emergency care.
-        </p>
-      </div>
+      <SourcesCard slug="stuck-cock-ring" />
 
       <p className="sos-note" style={{ marginTop: "24px" }}>
         <strong>Safety correction</strong> · We removed the comparison with the four-hour threshold for priapism. A trapped ring needs immediate care.

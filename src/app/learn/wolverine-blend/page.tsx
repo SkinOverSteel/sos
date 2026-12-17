@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -109,7 +110,7 @@ export default function WolverineBlendPage() {
           lab was looking for: something that explains why the stomach can bathe
           in acid and not digest itself. The peptide is stable in gastric juice,
           which is unusual, and that stability became the thread the whole
-          program pulled on for the next three decades.
+          program pulled on for the next three decades. [1]
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           What followed is genuinely one of the strangest bodies of work in
@@ -123,7 +124,7 @@ export default function WolverineBlendPage() {
           system modulation, fibroblast recruitment. A 2025 literature-and-patent
           review out of Poland, written by authors with no stake in the peptide,
           catalogs this breadth and calls it multifunctional, which is a polite
-          way of saying it does something in nearly every model anyone has tried.
+          way of saying it does something in nearly every model anyone has tried. [2]
         </Prose>
         <p className="sos-note">
           The catch, and the thing the forum threads always skipped: nearly all
@@ -135,7 +136,7 @@ export default function WolverineBlendPage() {
           knee-pain patients given intra-articular injections, a bladder study,
           an intravenous safety sample. A 2025 narrative review of BPC-157 for
           musculoskeletal healing counts three human pilot studies in total and
-          concludes the molecule should be considered investigational. Thirty
+          concludes the molecule should be considered investigational. [3] Thirty
           years, hundreds of rats, essentially zero controlled human trials.
         </p>
       </Section>
@@ -157,7 +158,7 @@ export default function WolverineBlendPage() {
           <em>Journal of Chromatography A</em>{" "}for detecting TB-500 and its
           metabolites in equine urine and plasma, specifically because the
           product had emerged and trainers were using it on horses with tendon
-          injuries. Racing regulators in the US issued their own bulletins
+          injuries. [4] Racing regulators in the US issued their own bulletins
           around the same time. That is the whole provenance of the second half
           of the Wolverine stack: a horse-doping compound with an equine
           anti-doping assay, before anyone had a human study to point to. As of
@@ -204,14 +205,14 @@ export default function WolverineBlendPage() {
           Anti-doping got there first, because the stack was built by athletes.
           TB-500 sits under <strong>S2</strong>{" "}(peptide hormones, growth
           factors and related substances) on the WADA Prohibited List, where
-          thymosin beta-4 and its derivatives are named outright. BPC-157 was
+          thymosin beta-4 and its derivatives are named outright. [5] BPC-157 was
           added in 2022 under <strong>S0</strong>, the non-approved-substances
           class that covers any drug with no current approval anywhere for human
-          use. Both are banned at all times, in and out of competition. USADA
+          use. Both are banned at all times, in and out of competition. [7] USADA
           followed with an unusually blunt athlete advisory: BPC-157 is not
           approved by the FDA or any global health authority, has not been
           studied enough in humans to know whether a safe dose exists, and is
-          turning up undeclared in wellness products. A therapeutic-use exemption
+          turning up undeclared in wellness products. [6] A therapeutic-use exemption
           is effectively off the table because there is no approved therapeutic
           use to exempt.
         </Prose>
@@ -226,7 +227,7 @@ export default function WolverineBlendPage() {
           significant safety risks&quot; and are not eligible for compounding.
           The stated reasons were immunogenicity risk by injection, complexity of
           peptide impurities and characterization, and little or no
-          safety-related information for the proposed routes. Compounders
+          safety-related information for the proposed routes. [8] Compounders
           stopped. The telehealth peptide clinics either dropped the product or
           quietly pointed patients toward &quot;research&quot; vendors, which is
           to say back to the gray market the forums had used all along.
@@ -238,7 +239,7 @@ export default function WolverineBlendPage() {
           for a Pharmacy Compounding Advisory Committee meeting in July 2026 to
           consider adding them to the 503A list, with the health secretary
           publicly arguing the 2023 restriction had pushed demand into a black
-          market. Removal from Category 2 is not approval, it is not placement on
+          market. [9, 10] Removal from Category 2 is not approval, it is not placement on
           the bulks list, and committee review is a step rather than a verdict;
           formal rulemaking follows any recommendation and takes a year or more.
           As of this writing, the legal channel for the Wolverine stack is what
@@ -357,33 +358,7 @@ export default function WolverineBlendPage() {
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11053547/" target="_blank" rel="noopener noreferrer">Sikiric et al., stable gastric pentadecapeptide BPC 157 pleiotropic activity (Pharmaceuticals, 2024)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11859134/" target="_blank" rel="noopener noreferrer">Józwiak et al., BPC 157 literature and patent review (Pharmaceuticals, 2025)</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12446177/" target="_blank" rel="noopener noreferrer">McGuire et al., narrative review of BPC-157 for musculoskeletal healing (2025)</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/23084823/" target="_blank" rel="noopener noreferrer">Ho et al., doping control analysis of TB-500 in equine urine and plasma (J Chromatogr A, 2012)</a>;{" "}
-          <a href="https://www.usada.org/athletes/substances/prohibited-list/" target="_blank" rel="noopener noreferrer">USADA guide to the WADA Prohibited List</a>;{" "}
-          <a href="https://www.usada.org/spirit-of-sport/bpc-157-peptide-prohibited/" target="_blank" rel="noopener noreferrer">USADA, BPC-157: experimental peptide creates risk for athletes</a>{" "}and its{" "}
-          <a href="https://www.usada.org/athlete-advisory/key-changes-2022-prohibited-list/" target="_blank" rel="noopener noreferrer">2022 Prohibited List advisory</a>;{" "}
-          <a href="https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks" target="_blank" rel="noopener noreferrer">FDA, bulk drug substances that may present significant safety risks (503A Category 2)</a>;{" "}
-          <a href="https://www.govinfo.gov/content/pkg/FR-2026-04-16/pdf/2026-07361.pdf" target="_blank" rel="noopener noreferrer">Federal Register, Pharmacy Compounding Advisory Committee notice of meeting (April 16, 2026)</a>; and{" "}
-          <a href="https://www.biospace.com/fda/fda-mulls-compounding-for-peptides-previously-flagged-over-safety-risks" target="_blank" rel="noopener noreferrer">BioSpace coverage of the FDA peptide review</a>.
-        </p>
-        <p className="sos-note">
-          General education, graded Anecdote: extensive animal data, essentially
-          no controlled human evidence, no established dose. Neither BPC-157 nor
-          TB-500 is approved for human use anywhere, both are prohibited in
-          sport, and products sold under these names are unregulated. This page
-          contains no dosing or sourcing information on purpose. Injuries, new
-          curvature, or a change in erectile function after an injury or
-          injection are reasons to see a clinician promptly.
-        </p>
-      </div>
+      <SourcesCard slug="wolverine-blend" />
       <Faq slug="wolverine-blend" />
       <RelatedArticles slug="wolverine-blend" />
     </article>
