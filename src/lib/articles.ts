@@ -729,6 +729,7 @@ export const articles: Article[] = [
   },
   {
     slug: "what-it-costs",
+    sourceNote: "This is general education, not medical, legal, or financial advice. Prices and laws change and vary by provider and jurisdiction. Get current quotes and confirm what's legal where you live with the appropriate professional.",
     title: "What ED and testosterone treatment cost, from tests to refills",
     deck:
       "Compare a full year of visits, tests, refills and fees. A low first-month price can hide recurring charges.",

@@ -69,7 +69,7 @@
   "trt-high-hematocrit": "NUMBERED",
   "urologist-visit": "NUMBERED",
   "venous-leak": "NUMBERED",
-  "what-it-costs": "UNNUMBERED",
+  "what-it-costs": "NUMBERED",
   "what-was-in-the-pill": "NUMBERED",
   "withdrawn-erection-drugs": "NUMBERED",
   "wolverine-blend": "NUMBERED",
