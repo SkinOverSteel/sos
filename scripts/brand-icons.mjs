@@ -15,14 +15,14 @@ function artwork(size, path, ground = false) {
 }
 
 // Increase the mark to 130px on Apple's 180px canvas.
-const apple = artwork(180, "M61 25H155V119L119 155H25V61ZM52 72H137L128 108H43Z", true);
+const apple = artwork(180, "M25 25H155V155H25ZM52 72H128V108H52Z", true);
 await sharp(apple).png().toFile("src/app/apple-icon.png");
 
 const svg = await readFile("src/app/icon.svg");
 const frames = [
-  [16, "M5 1H15V11L11 15H1V5ZM4 6H13L12 10H3Z"],
+  [16, "M1 1H15V15H1ZM3 6H13V10H3Z"],
   [32, null],
-  [48, "M15 3H45V33L33 45H3V15ZM12 18H39L36 30H9Z"],
+  [48, "M3 3H45V45H3ZM9 18H39V30H9Z"],
 ];
 // ICO directory followed by three independent RGBA PNGs.
 const directory = Buffer.alloc(6 + 16 * frames.length);

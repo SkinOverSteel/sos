@@ -36,6 +36,30 @@ test("each favicon has a transparent dash between solid uprights", async () => {
   }
 });
 
+test("the 16px favicon is a square silhouette", async () => {
+  const ico = await readFile("src/app/favicon.ico");
+  const start = ico.readUInt32LE(6 + 12);
+  const png = ico.subarray(start, start + ico.readUInt32LE(6 + 8));
+  const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([info.width, info.height], [16, 16]);
+  let partial = 0;
+  let minX = 16, minY = 16, maxX = -1, maxY = -1;
+  for (let i = 0; i < data.length; i += 4) {
+    const alpha = data[i + 3];
+    if (alpha !== 0 && alpha !== 255) partial++;
+    if (alpha === 0) continue;
+    const x = i / 4 % 16;
+    const y = Math.floor(i / 4 / 16);
+    minX = Math.min(minX, x);
+    minY = Math.min(minY, y);
+    maxX = Math.max(maxX, x);
+    maxY = Math.max(maxY, y);
+  }
+  assert.equal(partial, 0);
+  assert.deepEqual([minX, minY, maxX, maxY], [1, 1, 14, 14]);
+  assert.equal(maxX - minX, maxY - minY);
+});
+
 function luminance(hex) {
   return hex.slice(1).match(/../g).reduce((sum, pair, i) => {
     const c = parseInt(pair, 16) / 255;
