@@ -590,6 +590,7 @@ export const articles: Article[] = [
   },
   {
     slug: "shockwave-therapy",
+    sourceNote: "Whether shockwave is appropriate for you, and with which device and protocol, is a decision for a urologist or sexual-medicine physician after a proper evaluation of the cause of your erectile dysfunction. Costs quoted are typical US cash prices and vary by market.",
     title: "Shockwave therapy: the regenerative promise, graded",
     deck:
       "Some trials report better erections in selected patients. The type of device and whether men also used ED pills matter.",
