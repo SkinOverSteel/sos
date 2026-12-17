@@ -68,7 +68,7 @@
   "trt-fertility": "NUMBERED",
   "trt-high-hematocrit": "NUMBERED",
   "urologist-visit": "UNNUMBERED",
-  "venous-leak": "UNNUMBERED",
+  "venous-leak": "NUMBERED",
   "what-it-costs": "UNNUMBERED",
   "what-was-in-the-pill": "NUMBERED",
   "withdrawn-erection-drugs": "NUMBERED",

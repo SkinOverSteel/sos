@@ -426,6 +426,7 @@ export const articles: Article[] = [
   },
   {
     slug: "venous-leak",
+    sourceNote: "Whether a venous leak is your problem, which tests you need, and what to do about it belong to a licensed clinician who can examine you and knows your history. Go to the ER now for an erection lasting four hours or longer or severe pain sooner.",
     title: "Venous leak: when the problem is holding, not getting",
     deck:
       "Losing firmness quickly can have several causes. The timing alone cannot diagnose a venous leak.",
