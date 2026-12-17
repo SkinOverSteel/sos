@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -89,7 +90,7 @@ export default function PrematureEjaculationPage() {
             <b>Acquired</b> · secondary
           </p>
           <Prose size="sm">
-            New, or newly worse. A latency that used to be normal has shortened.
+            New, or newly worse. A latency that used to be normal has shortened. [2]
             This kind more often has a specific, <strong>treatable driver</strong>{" "}
             behind it, which is the good news.
           </Prose>
@@ -145,12 +146,12 @@ export default function PrematureEjaculationPage() {
           </li>
           <li>
             <strong>Topical anesthetics.</strong>{" "}A cream or spray that gently
-            dials down sensitivity, applied before sex.
+            dials down sensitivity, applied before sex. [3]
           </li>
           <li>
             <strong>Prescription options.</strong>{" "}Certain antidepressants
             (SSRIs) delay ejaculation as a class effect, daily or on-demand
-            depending on the agent. Whether, and which, is a prescriber&apos;s
+            depending on the agent. [1] Whether, and which, is a prescriber&apos;s
             call matched to your pattern, not a self-serve decision.
           </li>
         </ul>
@@ -179,22 +180,7 @@ export default function PrematureEjaculationPage() {
         </Prose>
       </section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/34961344/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Disorders of Ejaculation Guideline</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4184677/" target="_blank" rel="noopener noreferrer">ISSM Guidelines for the Diagnosis &amp; Treatment of PE</a>; and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/31536307/" target="_blank" rel="noopener noreferrer">StatPearls: Premature Ejaculation</a>.
-        </p>
-        <p className="sos-note">
-          Which
-          treatment fits, and at what dose if any, is a decision for a licensed
-          clinician who knows your history.
-        </p>
-      </div>
+      <SourcesCard slug="premature-ejaculation" />
 
       <Faq slug="premature-ejaculation" />
       <RelatedArticles slug="premature-ejaculation" />

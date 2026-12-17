@@ -387,6 +387,7 @@ export const articles: Article[] = [
   },
   {
     slug: "premature-ejaculation",
+    sourceNote: "Which treatment fits, and at what dose if any, is a decision for a licensed clinician who knows your history.",
     title: "Premature ejaculation, honestly",
     deck:
       "When it started, how much control you feel and how much it bothers you matter alongside timing.",
