@@ -14,7 +14,7 @@ import { Prose } from "@/components/Prose";
 /**
  * The library, browsable. A flat column of identical cards for every article
  * made the reader scroll blind; this groups them by section in reading order,
- * lets them narrow by section, evidence grade, or a word in the title, and
+ * lets them narrow by section, series, evidence grade, or a word in the title, and
  * keeps every row compact enough to scan. Everything renders on the server
  * with no filter applied, so the page works (and indexes) without JS.
  */
