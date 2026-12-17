@@ -872,6 +872,7 @@ export const articles: Article[] = [
   },
   {
     slug: "wolverine-blend",
+    sourceNote: "General education, graded Anecdote: extensive animal data, essentially no controlled human evidence, no established dose. Neither BPC-157 nor TB-500 is approved for human use anywhere, both are prohibited in sport, and products sold under these names are unregulated. This page contains no dosing or sourcing information on purpose. Injuries, new curvature, or a change in erectile function after an injury or injection are reasons to see a clinician promptly.",
     title: "The Wolverine Blend: how two peptides became a meme",
     deck:
       "BPC-157 and TB-500 are different compounds. Human evidence is too limited to establish that the blend safely heals injuries.",
