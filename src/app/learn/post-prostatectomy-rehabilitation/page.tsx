@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -119,7 +120,7 @@ export default function PostProstatectomyRehabilitationPage() {
           The idea was born in a 1997 trial of thirty men: those given
           alprostadil injections three times a week starting a month after
           surgery recovered spontaneous erections far more often than those
-          left alone. It was small and it was unblinded, but it launched a
+          left alone. [2] It was small and it was unblinded, but it launched a
           field. What came after is more sobering and more useful:
         </Prose>
         <ul className="sos-prose" style={list}>
@@ -127,13 +128,13 @@ export default function PostProstatectomyRehabilitationPage() {
             <strong>Nightly sildenafil</strong>{" "}(2008, 76 men, placebo-controlled):
             27% of the treated group reported the return of unassisted
             erections at a year, versus 4% on placebo. Encouraging, but the
-            study was stopped early and the numbers are small.
+            study was stopped early and the numbers are small. [3]
           </li>
           <li>
             <strong>Nightly versus on-demand vardenafil</strong>{" "}(2008, 628 men,
             the REINVENT trial): on-demand use was as good as or better than a
             nightly dose while men were taking it, and after a two-month
-            washout, neither beat placebo on unassisted function. The nightly
+            washout, neither beat placebo on unassisted function. [4] The nightly
             dogma took its first real hit here.
           </li>
           <li>
@@ -141,12 +142,12 @@ export default function PostProstatectomyRehabilitationPage() {
             daily 5 mg gave better erections than placebo during the nine
             months of treatment and, notably, <strong>reduced penile length
             loss</strong>{" "}by about 4 mm. After a six-week washout, unassisted
-            recovery was the same in all three groups, roughly one in five.
+            recovery was the same in all three groups, roughly one in five. [5]
           </li>
           <li>
             <strong>Early vacuum device</strong>{" "}(2007, 28 men): starting daily
             vacuum use one month after surgery, rather than six, preserved
-            length and improved erectile scores at every follow-up.
+            length and improved erectile scores at every follow-up. [6]
           </li>
         </ul>
         <Prose size="base" style={{ marginTop: "16px", marginBottom: "12px" }}>
@@ -157,7 +158,7 @@ export default function PostProstatectomyRehabilitationPage() {
           <strong>accelerate the nerves</strong>. That distinction is why the
           AUA/SMSNA guideline says clinicians should inform men about
           rehabilitation while calling the evidence for any specific protocol
-          limited, and why a good program is framed as preservation rather
+          limited [1], and why a good program is framed as preservation rather
           than a countdown to a fixed date.
         </Prose>
         <Prose size="base">
@@ -209,7 +210,7 @@ export default function PostProstatectomyRehabilitationPage() {
             randomized trial in Brazil started biofeedback-guided pelvic floor
             training fifteen days after catheter removal. At twelve months,{" "}
             <strong>47% of the trained group were potent versus 12.5% of
-            controls</strong>{" "}who got verbal instructions only. Fifty-two men,
+            controls</strong>{" "}who got verbal instructions only. [7] Fifty-two men,
             so treat the size of the effect with care, but a number needed to
             treat of three is hard to ignore. The same trial found continence
             status was the strongest predictor of erectile recovery, which
@@ -221,7 +222,7 @@ export default function PostProstatectomyRehabilitationPage() {
             and is rarely mentioned in advance. A 2016 Belgian randomized trial
             in men with persistent erectile dysfunction a year after surgery
             found three months of pelvic floor training improved erectile
-            scores and reduced climacturia compared with waiting.
+            scores and reduced climacturia compared with waiting. [8]
           </li>
           <li>
             <strong>For erectile dysfunction in general.</strong>{" "}The
@@ -229,7 +230,7 @@ export default function PostProstatectomyRehabilitationPage() {
             dysfunction, not surgical patients, to pelvic floor training plus
             lifestyle advice versus advice alone. At six months,{" "}
             <strong>40% had regained normal erectile function and another 35%
-            had improved</strong>. The authors argued it should be first-line,
+            had improved</strong>. [9] The authors argued it should be first-line,
             and two decades later it is still under-prescribed.
           </li>
           <li>
@@ -330,7 +331,7 @@ export default function PostProstatectomyRehabilitationPage() {
               randomized trial of 381 men found a mean erectile-function
               score of 12.7 versus 9.7 at twelve months, better early
               continence, and no added serious harm. The gain was largest in
-              men who would otherwise not have had nerve-sparing at all. Ask
+              men who would otherwise not have had nerve-sparing at all. [10] Ask
               whether your center offers it.
             </Prose>
           </div>
@@ -343,7 +344,7 @@ export default function PostProstatectomyRehabilitationPage() {
               fat-derived regenerative cells into the penis after failed
               recovery. It was safe, and eight of seventeen men recovered
               enough function for intercourse, but the responders were all
-              continent; incontinent men did not improve. The signal is
+              continent; incontinent men did not improve. [11] The signal is
               real and the continence link keeps reappearing. Larger
               placebo-controlled trials are underway; anything sold today as
               a stem cell cure is ahead of its evidence.
@@ -371,7 +372,7 @@ export default function PostProstatectomyRehabilitationPage() {
               <Link href="/learn/shockwave-therapy">Low-intensity shockwave</Link>{" "}
               is marketed hard for post-surgical recovery. The one randomized trial that tested it in this
               setting, 92 men given early tadalafil with or without eight
-              weeks of shockwave, found no difference in recovery. Its
+              weeks of shockwave, found no difference in recovery. [12] Its
               evidence in mild vascular ED is modest and separate; in the
               post-prostatectomy penis it has not earned a place yet.
             </Prose>
@@ -455,34 +456,7 @@ export default function PostProstatectomyRehabilitationPage() {
         <Link href="/learn/pelvic-floor-and-erections">pelvic floor therapy fits your recovery</Link>.
       </p>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA/SMSNA Erectile Dysfunction Guideline</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/9302132/" target="_blank" rel="noopener noreferrer">Montorsi et al., early alprostadil after prostatectomy, J Urol 1997</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/18650827/" target="_blank" rel="noopener noreferrer">Padma-Nathan et al., nightly sildenafil, Int J Impot Res 2008</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/18640769/" target="_blank" rel="noopener noreferrer">Montorsi et al., REINVENT, Eur Urol 2008</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/24169081/" target="_blank" rel="noopener noreferrer">Montorsi et al., REACTT, Eur Urol 2014</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/17822466/" target="_blank" rel="noopener noreferrer">Köhler et al., early vacuum device, BJU Int 2007</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/22573231/" target="_blank" rel="noopener noreferrer">Prota et al., early pelvic floor biofeedback, Int J Impot Res 2012</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/26538105/" target="_blank" rel="noopener noreferrer">Geraerts et al., pelvic floor training for ED and climacturia, Int J Impot Res 2016</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/16104916/" target="_blank" rel="noopener noreferrer">Dorey et al., pelvic floor exercises for ED, BJU Int 2005</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/40147459/" target="_blank" rel="noopener noreferrer">Dinneen et al., NeuroSAFE PROOF, Lancet Oncol 2025</a>;{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/27077129/" target="_blank" rel="noopener noreferrer">Haahr et al., adipose-derived regenerative cells, EBioMedicine 2016</a>; and{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/32007430/" target="_blank" rel="noopener noreferrer">Baccaglini et al., shockwave after prostatectomy, J Sex Med 2020</a>.
-        </p>
-        <p className="sos-note">
-          Rehabilitation protocols,
-          drug choices, and timing are set by your surgical and sexual-medicine
-          team, who know your cancer, your nerve-sparing status, and your
-          history. Pelvic floor technique is best learned from a physiotherapist
-          who treats men; the description here is to help you recognize good
-          instruction, not replace it.
-        </p>
-      </div>
+      <SourcesCard slug="post-prostatectomy-rehabilitation" />
 
       <Faq slug="post-prostatectomy-rehabilitation" />
       <RelatedArticles slug="post-prostatectomy-rehabilitation" />

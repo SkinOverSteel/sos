@@ -604,6 +604,7 @@ export const articles: Article[] = [
   },
   {
     slug: "post-prostatectomy-rehabilitation",
+    sourceNote: "Rehabilitation protocols, drug choices, and timing are set by your surgical and sexual-medicine team, who know your cancer, your nerve-sparing status, and your history. Pelvic floor technique is best learned from a physiotherapist who treats men; the description here is to help you recognize good instruction, not replace it.",
     title: "After prostatectomy: erectile recovery and treatment options",
     deck:
       "Erections with medication and recovery without it are different outcomes. Ask your surgeon what to expect for each.",
