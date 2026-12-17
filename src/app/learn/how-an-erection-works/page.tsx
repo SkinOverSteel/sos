@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -123,7 +124,7 @@ export default function HowAnErectionWorksPage() {
               <Prose size="base">
                 Those nerves (and the vessel lining itself) release{" "}
                 <strong>nitric oxide</strong>. It&apos;s the on-switch: it tells
-                the smooth muscle inside the chambers to relax. This is the exact
+                the smooth muscle inside the chambers to relax. [1] This is the exact
                 step <Link href="/learn/pde5-lineup">PDE5 pills</Link> protect.
                 They keep the nitric-oxide signal working longer. Arousal
                 still has to start the signal.
@@ -155,7 +156,7 @@ export default function HowAnErectionWorksPage() {
                 As the chambers swell, they press the small draining veins flat
                 against the tunica albuginea, pinching off the exits. Blood is now{" "}
                 <strong>trapped</strong>, pressure climbs, and a full, firm
-                erection you can keep is the result. This second job,
+                erection you can keep is the result. [1] This second job,
                 holding the blood, is the one that fails in{" "}
                 <Link href="/learn/venous-leak">venous leak</Link>, where the
                 seal never fully closes and the erection drains away.
@@ -203,27 +204,19 @@ export default function HowAnErectionWorksPage() {
           Every treatment in this library targets one of these steps: pills
           protect step 2, injections force steps 2 and 3, a constriction ring
           helps step 4, and the <Link href="/learn/ed-workup">workup</Link>{" "}
-          exists to find which step is yours. Knowing the sequence is what turns
+          exists to find which step is yours. [2] Knowing the sequence is what turns
           &ldquo;it doesn&apos;t work&rdquo; into a specific, answerable question.
         </Prose>
       </Callout>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30020650/" target="_blank" rel="noopener noreferrer">StatPearls: Physiology, Erection</a>{" "}(the neural, nitric-oxide, and veno-occlusive mechanism); and the{" "}
-          <a href="https://pubmed.ncbi.nlm.nih.gov/29746858/" target="_blank" rel="noopener noreferrer">AUA Erectile Dysfunction Guideline</a>{" "}(how the physiology maps to evaluation and treatment).
-        </p>
-        <p className="sos-note">
-          If your own sequence is failing
-          somewhere, the <Link href="/learn/ed-workup">workup</Link> is how a
-          clinician finds the step, and if something feels acutely wrong,{" "}
-          <Link href="/support">get support now</Link>.
-        </p>
-      </div>
+      <SourcesCard
+        slug="how-an-erection-works"
+        renderNote={(note) => note.split(/(workup|get support now)/).map((part) => {
+          if (part === "workup") return <Link key={part} href="/learn/ed-workup">{part}</Link>;
+          if (part === "get support now") return <Link key={part} href="/support">{part}</Link>;
+          return part;
+        })}
+      />
 
       <Faq slug="how-an-erection-works" />
       <RelatedArticles slug="how-an-erection-works" />

@@ -337,6 +337,7 @@ export const articles: Article[] = [
   },
   {
     slug: "how-an-erection-works",
+    sourceNote: "If your own sequence is failing somewhere, the workup is how a clinician finds the step, and if something feels acutely wrong, get support now.",
     title: "How an erection actually works",
     deck:
       "Nerves start the process. Blood enters the penis, and pressure slows its exit long enough to maintain firmness.",
