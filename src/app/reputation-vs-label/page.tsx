@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   title: "Reputation vs. Label",
   description: "Compare what prescription drugs are famous for with their FDA-approved uses, warnings and access requirements.",
   alternates: { canonical: "/reputation-vs-label" },
+  openGraph: {
+    title: "Reputation vs. Label",
+    description: "Compare what prescription drugs are famous for with their FDA-approved uses, warnings and access requirements.",
+    url: "https://skinoversteel.com/reputation-vs-label",
+    siteName: "Skin Over Steel",
+    type: "website",
+  },
 };
 
 const intros: Record<AfterHoursSeries, string> = {
