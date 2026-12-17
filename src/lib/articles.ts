@@ -735,6 +735,7 @@ export const articles: Article[] = [
   },
   {
     slug: "product-forms",
+    sourceNote: "Product availability and approval status change over time. Verify current status, and make decisions with a licensed clinician.",
     title: "What you're actually buying",
     deck:
       "A pharmacy license and FDA approval of a particular drug are separate checks. Ask exactly which formulation you’ll receive.",

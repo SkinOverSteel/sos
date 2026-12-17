@@ -7,6 +7,7 @@ import { ArticleMeta } from "@/components/ArticleMeta";
 import { JsonLd } from "@/components/JsonLd";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { SITE } from "@/lib/site";
@@ -130,18 +131,18 @@ export default function ProductFormsPage() {
           <CompoundRow grade="established" name="Trimix">
             Trimix is a compounded prescription medicine. Memorial Sloan
             Kettering advises refrigerating Trimix and protecting it from
-            light. Confirm the storage instructions and beyond-use date
+            light. [4] Confirm the storage instructions and beyond-use date
             with the dispensing pharmacist.
           </CompoundRow>
           <CompoundRow grade="established" name="Bremelanotide (PT-141)">
             The FDA approved <strong>Vyleesi</strong> for certain premenopausal
-            women with acquired, generalized hypoactive sexual desire disorder.
+            women with acquired, generalized hypoactive sexual desire disorder. [5]
             Use in men is off-label and the evidence is emerging. The approval
             does not extend to compounded bremelanotide.
           </CompoundRow>
           <CompoundRow grade="emerging" name="Retatrutide">
             Retatrutide is investigational. The FDA says it cannot be used in
-            compounding under federal law. <strong>There is no legitimate
+            compounding under federal law. [3] <strong>There is no legitimate
             pharmacy channel for it.</strong> Check the FDA update below
             for changes in approval status.
           </CompoundRow>
@@ -150,36 +151,17 @@ export default function ProductFormsPage() {
 
       <Section title="The bottom line">
         <Prose>
-          Verify the pharmacy through your state board of pharmacy. A license
+          Verify the pharmacy through your state board of pharmacy. [2] A license
           gives you a way to check who dispensed the medicine. Compounded
           drugs do not undergo FDA review for safety, effectiveness or
-          quality before sale. If the label or storage history raises
+          quality before sale. [1] If the label or storage history raises
           questions, contact the pharmacist before using the product.
           For another example of misleading packaging, see{" "}
           <Link href="/learn/honey-packets">honey packets</Link>.
         </Prose>
       </Section>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources
-        </p>
-        <p className="sos-note">
-          <a href="https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers">FDA guidance on compounded drugs</a> ·{" "}
-          <a href="https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/besaferx-resources-consumers">FDA pharmacy license lookup resources</a> ·{" "}
-          <a href="https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss">FDA update on unapproved GLP-1 drugs and retatrutide</a> ·{" "}
-          <a href="https://www.mskcc.org/cancer-care/patient-education/penile-injection-therapy">Memorial Sloan Kettering guidance on Trimix storage</a> ·{" "}
-          <a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8c9607a2-5b57-4a59-b159-cf196deebdd9">Vyleesi prescribing information on DailyMed</a>
-        </p>
-        <p className="sos-kicker" style={{ margin: "20px 0 10px" }}>
-          Important note
-        </p>
-        <p className="sos-note">
-          Product availability and
-          approval status change over time. Verify current status, and make
-          decisions with a licensed clinician.
-        </p>
-      </div>
+      <SourcesCard slug="product-forms" />
       <Faq slug="product-forms" />
       <RelatedArticles slug="product-forms" />
     </article>
