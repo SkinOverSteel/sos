@@ -54,7 +54,7 @@ export function EnhancementMap() {
     >
       <text x="20" y="28" className="t-title f-hi">
         The map, on two axes
-      </text>
+      </text>{" "}
       <text x="20" y="46" className="t-label f-lo">
         across: evidence of lasting gain · up: injury risk · positions editorial
       </text>

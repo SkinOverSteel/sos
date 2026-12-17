@@ -113,8 +113,8 @@ export default function HoneyPacketsPage() {
           removes every one of those guardrails while keeping the drug. You
           don&apos;t know whether you&apos;re getting nothing, a therapeutic
           dose, or several times a therapeutic dose. You don&apos;t know
-          which PDE5 inhibitor it is, so you don&apos;t know the duration,{" "}
-          and tadalafil runs 36 hours, which changes what a bad reaction
+          which PDE5 inhibitor it is, so you don&apos;t know the duration, and tadalafil
+          runs 36 hours, which changes what a bad reaction
           looks like at 3 a.m. You don&apos;t know what else is in there;
           some tested products carried acetaminophen and undeclared extras.
           And nobody asked you the one question the drugs depend on: are you
