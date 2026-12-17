@@ -111,8 +111,8 @@ export default function LearnHub() {
           Everything in the library
         </h2>
         <p className="sos-note" style={{ marginBottom: "20px" }}>
-          Grouped in reading order. Narrow by section, grade, or a word in the
-          title.
+          Grouped in reading order. Narrow by section, series, grade, or a word
+          in the title.
         </p>
         <LibraryBrowser articles={articles} />
       </section>
