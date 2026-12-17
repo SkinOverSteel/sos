@@ -618,6 +618,7 @@ export const articles: Article[] = [
   },
   {
     slug: "xiaflex-collagenase",
+    sourceNote: "Trial figures are averages from the populations studied; your result, candidacy, protocol, and risk profile are for a certified urologist who has examined you. Xiaflex is administered only in a clinical setting.",
     title: "Xiaflex: the enzyme that eats the plaque",
     deck:
       "Trials found an average reduction in curvature. Ask about the likely change for you and the risk of a serious tear.",
