@@ -14,6 +14,8 @@ import { test, expect } from "@playwright/test";
  *    or "hack" as a noun. Articles and the library hub are prose and exempt;
  *    their voice is reviewed by a person, not a regex. The /trt and /glp1
  *    city pages print registry business names verbatim, so they are exempt too.
+ *    The author index prints article titles, including titles that use a
+ *    clinical term the instrument surfaces avoid.
  *
  * Hard line 4: the support link is in the header of every page.
  */
@@ -29,6 +31,7 @@ const INSTRUMENT = [
 
 function isInstrumentSurface(path: string): boolean {
   if (path.startsWith("/trt/") || path.startsWith("/glp1/")) return false; // third-party business names are data
+  if (path.startsWith("/authors/")) return false; // the index prints article titles
   return path !== "/learn" && !path.startsWith("/learn/") && path !== "/privacy";
 }
 
