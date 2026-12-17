@@ -34,6 +34,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run citations:check
       - run: npm run lint:guardrails
       - run: npx tsc --noEmit
       - run: npm test
