@@ -810,6 +810,7 @@ export const articles: Article[] = [
   },
   {
     slug: "honey-packets",
+    sourceNote: "General education on a harm-reduction footing. The FDA findings are laboratory-confirmed and named; the injury literature is case-level and still accumulating, which is how these stories always start. If you took a packet and have chest pain, faintness, or an erection that has outstayed its welcome, that is emergency care, and the packet goes in the story you tell the medics.",
     title: "That $5 'horny honey' packet is unregulated Viagra",
     deck:
       "FDA tests found hidden ED drugs in specific products. The label alone cannot tell you what’s inside a packet.",
