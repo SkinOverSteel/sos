@@ -4,6 +4,9 @@ import { articles } from "../src/lib/articles.ts";
 
 // Include intentional copy changes here so reviewers see the exact wording.
 const expected: Record<string, { title: string; deck: string; summary: string }> = {
+  "after-chemsex": { title: "After chemsex, what needs attention today?",
+    deck: "You remember some of last night. You can still ask for care while you work out the rest.",
+    summary: "When to ask about HIV post-exposure prophylaxis after chemsex, which STI tests to discuss and how to plan follow-up care." },
   "afterparty-consent": { title: "The conversation before the afterparty",
     deck: "You wanted less alcohol, a little more nerve and a good night with somebody. Here’s the part worth saying out loud.",
     summary: "Sex, attraction and consent in Miami nightlife, including impaired awareness, GHB, alcohol-free dates and urgent care after a possible HIV exposure." },
@@ -28,6 +31,9 @@ const expected: Record<string, { title: string; deck: string; summary: string }>
   "cavernosography": { title: "Cavernosography: mapping a venous leak",
     deck: "Contrast imaging can show where blood drains. It rarely belongs in a first visit and cannot predict success after surgery.",
     summary: "What cavernosography can show about blood leaving the penis and what to ask before agreeing to an invasive test for venous leak." },
+  "chemsex-and-your-clinician": { title: "How to bring up chemsex at a visit",
+    deck: "“I want to talk about the drugs. I also want to talk about what I miss about sex.”",
+    summary: "How to start a conversation about chemsex, describe gaps in memory and ask a clinician for support that fits your goals." },
   "cialis-generation": { title: "The Cialis generation",
     deck: "The date went well. Now you’re wondering whether you can leave the pill at home.",
     summary: "What a US student survey tells us about recreational ED medication, confidence and satisfaction, plus the tadalafil safety warnings." },
@@ -199,6 +205,9 @@ const expected: Record<string, { title: string; deck: string; summary: string }>
   "venous-leak": { title: "Venous leak: when the problem is holding, not getting",
     deck: "Losing firmness quickly can have several causes. The timing alone cannot diagnose a venous leak.",
     summary: "Why losing an erection can have several causes, when a Doppler scan helps and what to ask before considering a vein procedure." },
+  "what-is-chemsex": { title: "What does chemsex mean?",
+    deck: "An invitation says “party and play.” What have you actually agreed to?",
+    summary: "What chemsex means, how to check for consent when drugs are involved and when someone needs emergency help." },
   "what-it-costs": { title: "What ED and testosterone treatment cost, from tests to refills",
     deck: "Compare a full year of visits, tests, refills and fees. A low first-month price can hide recurring charges.",
     summary: "Compare the full cost of ED or testosterone treatment by adding up visits, testing, medication, supplies and recurring fees." },

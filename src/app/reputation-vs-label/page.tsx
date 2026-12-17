@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 const intros: Record<AfterHoursSeries, string> = {
   "miami-after-hours": "For the nights you want to remember and the mornings you’d like to keep.",
-  chemsex: "", // Phase 4
+  chemsex: "What to ask before meeting, when to seek care and how to talk about sex and drugs at a visit.",
 };
 
 export default function Series() {
