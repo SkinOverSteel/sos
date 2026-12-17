@@ -4,6 +4,7 @@ import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -57,7 +58,7 @@ export default function TrtFertilityPage() {
       <Prose>
         If you’re planning to conceive soon, tell your prescriber before
         starting testosterone. The Endocrine Society recommends against TRT
-        when you’re trying to have a child in the near future. Already on
+        when you’re trying to have a child in the near future. [1] Already on
         treatment? Talk to your prescriber before changing it.
       </Prose>
 
@@ -67,7 +68,7 @@ export default function TrtFertilityPage() {
           Testosterone from outside the body can turn down the hormonal
           signals that tell the testicles to make testosterone and sperm.
           Your blood level can rise while sperm production falls, sometimes
-          to zero. A testosterone result cannot tell you your sperm count.
+          to zero. [2] A testosterone result cannot tell you your sperm count.
           And because suppression varies, TRT is unreliable as birth control.
         </Prose>
       </section>
@@ -79,7 +80,7 @@ export default function TrtFertilityPage() {
           treatment. Recovery after stopping can take months or longer.
           Estimates from contraceptive studies in healthy volunteers may
           not apply to someone who already had low testosterone or has
-          used TRT for years. A return of sperm does not guarantee pregnancy.
+          used TRT for years. [4] A return of sperm does not guarantee pregnancy.
         </Prose>
       </section>
 
@@ -91,7 +92,7 @@ export default function TrtFertilityPage() {
           Ask what might be causing the low testosterone and which options
           fit your goals. A reproductive urologist can explain whether a
           medicine such as hCG is appropriate and how to check the response.
-          No add-on reliably preserves fertility for everyone.
+          No add-on reliably preserves fertility for everyone. [3]
         </Prose>
         <Prose size="base">
           See how clinicians <Link href="/learn/testosterone-therapy">confirm
@@ -104,21 +105,7 @@ export default function TrtFertilityPage() {
         <Link href="/learn/proviron-underground">what the fertility trials found</Link>.
       </p>
 
-      <div className="sos-card sos-card--deep journal-sources">
-        <p className="sos-kicker" style={{ marginBottom: "10px" }}>
-          Sources &amp; important note
-        </p>
-        <p className="sos-note" style={{ marginBottom: "12px" }}>
-          Drawn from:{" "}
-          <a href="https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy">Endocrine Society guideline on testosterone therapy</a>,{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9243576/" target="_blank" rel="noopener noreferrer">managing spermatogenesis suppression from TRT/AAS</a>;{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10890669/" target="_blank" rel="noopener noreferrer">managing male fertility in hypogonadal men on TRT</a>; and{" "}
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12513088/" target="_blank" rel="noopener noreferrer">strategies for reversing testosterone-induced infertility</a>.
-        </p>
-        <p className="sos-note">
-          Correction · Our earlier wording overstated how reliably sperm production recovers or can be preserved.
-        </p>
-      </div>
+      <SourcesCard slug="trt-fertility" />
 
       <Faq slug="trt-fertility" />
       <RelatedArticles slug="trt-fertility" />

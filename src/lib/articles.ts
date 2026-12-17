@@ -575,6 +575,7 @@ export const articles: Article[] = [
   },
   {
     slug: "trt-fertility",
+    sourceNote: "Correction · Our earlier wording overstated how reliably sperm production recovers or can be preserved.",
     title: "TRT and fertility: what to discuss before starting",
     deck:
       "Planning to conceive soon? Speak with a specialist before starting testosterone. Sperm production can fall to zero.",
