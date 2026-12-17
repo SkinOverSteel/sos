@@ -454,6 +454,7 @@ export const articles: Article[] = [
   },
   {
     slug: "delayed-ejaculation",
+    sourceNote: "What's causing it, whether a medication is involved, and what to try belong to a licensed clinician who can examine you and knows your history, and no antidepressant should be changed without your prescriber.",
     title: "Delayed ejaculation: when the finish line keeps moving",
     deck:
       "If orgasm takes longer than it used to, note when it happens and ask about medication effects before changing a prescription.",
