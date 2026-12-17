@@ -362,6 +362,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pelvic-floor-and-erections",
+    sourceNote: "Whether exercises fit your situation, and how to do them safely, belong to a clinician and ideally a pelvic-floor physical therapist who can assess you.",
     title: "The pelvic floor and erections",
     deck:
       "Pelvic floor exercises helped some men in a trial with biofeedback. Pain or tightness calls for an assessment first.",
