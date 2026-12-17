@@ -33,6 +33,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run articles:check
       - run: npm run lint
       - run: npm run citations:check
       - run: npm run lint:guardrails
@@ -50,6 +51,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run articles:check
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:e2e
