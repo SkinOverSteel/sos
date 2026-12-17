@@ -936,6 +936,7 @@ export const articles: Article[] = [
   },
   {
     slug: "is-it-helping",
+    sourceNote: "General education. A clinician can interpret your record in the context of your health history.",
     title: "How to tell whether something is actually helping",
     deck:
       "Record what changed, what else was different and any side effects. A single good week rarely explains why you improved.",
