@@ -7,7 +7,7 @@ export const metadata = afterHoursMetadata(slug);
 
 export default function Page() {
   return (
-    <AfterHoursArticle slug={slug} gradeNote="The grade reflects documented poisonings. The historical record establishes what sellers claimed, with no controlled evidence here for muscle gain.">
+    <AfterHoursArticle slug={slug} gradeNote="The grade covers how gym lore travels. The 1989 recall covered L-tryptophan supplements. By 1990, sellers were pitching GHB as a replacement.">
       <Prose>
         Somatomax PM. Put that name on a shelf next to the protein powder and you can almost hear
         the pitch. You’ve handled training and food. What are you doing for the eight hours you

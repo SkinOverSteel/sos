@@ -22,6 +22,7 @@ export type Article = {
   /** Curated onto the homepage "Start here" set. */
   featured?: boolean;
   afterHours?: boolean;
+  afterHoursSeries?: "miami-after-hours" | "chemsex";
   /** First published (ISO date). */
   published: string;
   /** Last reviewed against the editorial standard (ISO date). */
@@ -34,6 +35,7 @@ export type Article = {
 export const articles: Article[] = [
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "high-testosterone-low-desire",
     title: "High testosterone, low desire",
     deck: "Your testosterone result is above range. You still haven’t wanted sex in weeks. Which part of that story gets heard?",
@@ -46,6 +48,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "alcohol-exception",
     title: "The alcohol exception",
     deck: "You check every ingredient in a pre-workout. At dinner, two cans count as two drinks. Look again.",
@@ -58,6 +61,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "south-beach-at-35",
     title: "South Beach at 35",
     deck: "You still want the music, the flirting and the ocean in the morning. This time you’ve got a vote on when the night ends.",
@@ -70,6 +74,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "bodybuilders-bedroom-paradox",
     title: "The bodybuilder’s bedroom paradox",
     deck: "You still want your partner. You’ve started going to bed after they fall asleep. What changed first?",
@@ -82,6 +87,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "cialis-generation",
     title: "The Cialis generation",
     deck: "The date went well. Now you’re wondering whether you can leave the pill at home.",
@@ -94,6 +100,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "sex-on-drugs",
     title: "Sex on drugs",
     deck: "It felt easier to say what you wanted. Could you both still change your minds?",
@@ -106,18 +113,20 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "original-biohackers",
     title: "The original biohackers",
     deck: "A sleep pitch, a recalled supplement and a name on a bottle in 1990. How gym lore travels.",
     summary: "The sales pitch linking L-tryptophan, GHB and bodybuilding, and what a Florida poisoning report can tell us about supplement claims.",
-    grade: "high-risk",
+    grade: "anecdote",
     section: "Quality & safety",
     published: "2026-12-16",
-    reviewed: "2026-12-16",
+    reviewed: "2026-12-17",
     reviewer: null,
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "fertility-bill",
     title: "The fertility bill comes due",
     deck: "You said kids were a few years away. Now you’re picking a month. What can a testosterone result actually tell you?",
@@ -130,6 +139,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "ghb-supplement-years",
     title: "Before the club, GHB was on the supplement shelf",
     deck: "Bodybuilders heard a pitch about sleep and fat loss. Some clubgoers wanted connection without drinking. The poison reports arrived in 1990.",
@@ -142,6 +152,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "sober-at-space",
     title: "Sober at Space, still there for the music",
     deck: "An alcohol-free night in Miami starts in the group chat. Keep the people, the music and your own way home.",
@@ -154,6 +165,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "six-am-physique-check",
     title: "The 6 a.m. physique check",
     deck: "You left the club, stepped on a hotel scale and decided your metabolism was broken. What can one morning actually tell you?",
@@ -166,6 +178,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "alcohol-free-bodybuilder",
     title: "The alcohol-free bodybuilder",
     deck: "What the famous 24% figure measures, what it leaves out and how to figure out whether cutting back changes your week.",
@@ -178,6 +191,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "other-side-of-the-pump",
     title: "The other side of the pump",
     deck: "Coffee, pre-workout, an energy drink and a pounding heart. Why the whole day belongs in the conversation.",
@@ -190,6 +204,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "poppers-and-ed-pills",
     title: "Poppers and ED pills",
     deck: "One may be in the medicine cabinet, the other in a nightstand. They belong in the same medication history.",
@@ -202,6 +217,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "sunday-crash",
     title: "The Sunday crash",
     deck: "When the room goes quiet, anxiety can get loud. What to do with the low mood that follows a weekend out.",
@@ -214,6 +230,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "what-was-in-the-pill",
     title: "What was actually in that pill?",
     deck: "A familiar imprint, a friend you trust and a foil packet can each give you more confidence than the evidence warrants.",
@@ -226,6 +243,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "afterparty-consent",
     title: "The conversation before the afterparty",
     deck: "You wanted less alcohol, a little more nerve and a good night with somebody. Here’s the part worth saying out loud.",
@@ -238,6 +256,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "recovery-score",
     title: "Recovery is more than a wearable score",
     deck: "Your ring says you’re ready. Your partner says you stopped breathing in your sleep. Which one gets your attention?",
@@ -250,6 +269,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "overdose-on-a-night-out",
     title: "When your friend won’t wake up",
     deck: "Call 911 for a suspected overdose. What to say from a crowded club or hotel, what naloxone can do and why somebody needs to stay.",
@@ -869,6 +889,7 @@ export const articles: Article[] = [
   },
   {
     afterHours: true,
+    afterHoursSeries: "miami-after-hours",
     slug: "miami-vegas-after-dark",
     title: "A lifter’s guide to Miami and Vegas after dark",
     deck:

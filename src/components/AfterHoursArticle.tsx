@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedArticles } from "@/components/RelatedArticles";
+import { seriesLabels, type AfterHoursSeries } from "@/lib/after-hours";
 import { articles } from "@/lib/articles";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
@@ -28,12 +29,15 @@ export function afterHoursMetadata(slug: string): Metadata {
   };
 }
 
-export function AfterHoursArticle({ slug, gradeNote, children }: {
+export function AfterHoursArticle({ slug, series, gradeNote, children }: {
   slug: string;
+  series?: AfterHoursSeries;
   gradeNote: string;
   children: ReactNode;
 }) {
-  const { title, summary } = articleFor(slug);
+  const { title, summary, afterHoursSeries } = articleFor(slug);
+  const id = series ?? afterHoursSeries ?? "miami-after-hours";
+  if (!Object.hasOwn(seriesLabels, id)) throw new Error(`Unknown After Hours series for ${slug}: ${id}`);
   return (
     <ArticleShell>
       <JsonLd data={withReview({
@@ -42,7 +46,7 @@ export function AfterHoursArticle({ slug, gradeNote, children }: {
       }, slug)} />
       <Breadcrumbs slug={slug} />
       <p className="sos-kicker">
-        <Link href="/reputation-vs-label#miami-after-hours">Sin Dept. · Miami After Hours</Link>
+        <Link href={`/reputation-vs-label#${id}`}>{`Sin Dept. · ${seriesLabels[id]}`}</Link>
       </p>
       <h1 className="sos-h1">{title}</h1>
       <ArticleMeta slug={slug} gradeNote={gradeNote} />

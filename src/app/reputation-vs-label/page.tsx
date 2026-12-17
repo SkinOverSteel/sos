@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { seriesIds, seriesLabels, type AfterHoursSeries } from "@/lib/after-hours";
 import { articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { Prose } from "@/components/Prose";
@@ -13,8 +14,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/reputation-vs-label" },
 };
 
+const intros: Record<AfterHoursSeries, string> = {
+  "miami-after-hours": "For the nights you want to remember and the mornings you’d like to keep.",
+  chemsex: "", // Phase 4
+};
+
 export default function Series() {
-  const essays = articles.filter(article => article.afterHours);
+  const collections = seriesIds.map(id => ({
+    id,
+    essays: articles.filter(article => article.afterHoursSeries === id),
+  })).filter(({ essays }) => essays.length > 0);
   const feature = published.find(entry => entry.slug === "xyrem");
   return (
     <div className="sos-container journal-index">
@@ -39,7 +48,9 @@ export default function Series() {
         )}
         <nav className="sos-lib__chips" aria-label="Browse Sin Dept.">
           <a className="sos-chip" href="#spotlights">Drug spotlights <b>{published.length}</b></a>
-          <a className="sos-chip" href="#miami-after-hours">Miami After Hours <b>{essays.length}</b></a>
+          {collections.map(({ id, essays }) => (
+            <a key={id} className="sos-chip" href={`#${id}`}>{seriesLabels[id]} <b>{essays.length}</b></a>
+          ))}
         </nav>
       </aside>
       <p className="sos-note mb-8">
@@ -48,23 +59,23 @@ export default function Series() {
       </p>
       <h2 className="sos-h2" id="spotlights">Drug spotlights</h2>
       <SeriesBrowser entries={published} sections={categories} />
-      <section className="mt-12" aria-labelledby="miami-after-hours">
-        <h2 className="sos-h2 mb-3" id="miami-after-hours">Miami After Hours</h2>
-        <Prose>
-          For the nights you want to remember and the mornings you’d like to keep.
-        </Prose>
-        <ul className="sos-lib__list mt-6">
-          {essays.map(article => (
-            <li key={article.slug}>
-              <Link href={`/learn/${article.slug}`} className="block py-5" prefetch={false}>
-                <EvidenceBadge grade={article.grade} />
-                <span className="sos-lib__title mt-2">{article.title}</span>
-                <span className="sos-lib__deck">{article.deck}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {collections.map(({ id, essays }) => (
+        <section key={id} className="mt-12" aria-labelledby={id}>
+          <h2 className="sos-h2 mb-3" id={id}>{seriesLabels[id]}</h2>
+          {intros[id] && <Prose>{intros[id]}</Prose>}
+          <ul className="sos-lib__list mt-6">
+            {essays.map(article => (
+              <li key={article.slug}>
+                <Link href={`/learn/${article.slug}`} className="block py-5" prefetch={false}>
+                  <EvidenceBadge grade={article.grade} />
+                  <span className="sos-lib__title mt-2">{article.title}</span>
+                  <span className="sos-lib__deck">{article.deck}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
