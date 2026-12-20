@@ -63,6 +63,7 @@ export function utilitiesForSection(section: string): UtilityKey[] {
 
 export function UtilityPanel({
   rows = ["zip", "selfcheck", "log"],
+  children,
   idPrefix = "panel",
   heading = "The tools",
   headingHidden = false,
@@ -70,6 +71,7 @@ export function UtilityPanel({
   as: Tag = "h2",
 }: {
   rows?: UtilityKey[];
+  children?: React.ReactNode;
   /** Keeps the zip input's id unique when a page shows more than one form. */
   idPrefix?: string;
   heading?: string;
@@ -140,6 +142,7 @@ export function UtilityPanel({
           </Link>
         ),
       )}
+      {children}
     </aside>
   );
 }

@@ -1,3 +1,4 @@
+import type { ArticleCta } from "./content/schema";
 import type { Grade } from "@/components/EvidenceBadge";
 
 /**
@@ -12,6 +13,7 @@ export type Reviewer = {
 };
 
 export type Article = {
+  cta?: ArticleCta;
   slug: string;
   title: string;
   /** One-line plain-English promise under the H1: what the reader gets. */

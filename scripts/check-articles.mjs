@@ -2,11 +2,13 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import ts from "typescript";
 import { articles } from "../src/lib/articles.ts";
+import { validateCta } from "../src/lib/content/schema.ts";
 import { SOURCES } from "../src/lib/sources.ts";
 
 const errors = [];
 const slugs = new Set();
-for (const { slug } of articles) {
+for (const { slug, cta } of articles) {
+  if (cta !== undefined) validateCta(cta);
   if (slugs.has(slug)) errors.push(`${slug}: duplicate article slug`);
   slugs.add(slug);
 }

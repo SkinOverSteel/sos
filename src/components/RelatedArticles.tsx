@@ -2,7 +2,7 @@ import { ArticleArt } from "@/components/EditorialFrame";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
-import { UtilityPanel, utilitiesForSection } from "@/components/UtilityPanel";
+import { ArticleEndPanel } from "@/components/ArticleEndPanel";
 
 import { related } from "@/lib/related";
 
@@ -21,7 +21,7 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
         <Link href="/methodology#corrections">Report a correction</Link>
       </footer>
       {!urgent && <div style={{ marginTop: "48px" }}>
-        <UtilityPanel rows={utilitiesForSection(current.section)} idPrefix={`article-${slug}`} steel />
+        <ArticleEndPanel slug={slug} section={current.section} cta={current.cta} />
       </div>}
     {picks.length > 0 && <nav
       aria-label="Related reading"
