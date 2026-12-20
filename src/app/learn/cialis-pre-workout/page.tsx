@@ -230,8 +230,9 @@ export default function CialisPreWorkoutPage() {
         <Prose>
           There’s a reason the idea caught on. Real pharmacology, visible
           effect, sincere testimonials, and
-          a trial record that mostly shrugs. The pump is real. The performance
-          isn&apos;t. And the combination of a 17.5-hour half-life, gym
+          a trial record that mostly shrugs. A stronger pump doesn’t tell
+          you whether you’re getting stronger. The trials here haven’t
+          established a strength benefit. And the combination of a 17.5-hour half-life, gym
           stimulant stacks, and nitrate-adjacent supplements is exactly the
           kind of low-probability, high-consequence gamble that looks fine
           until the one time it isn&apos;t. If you&apos;re going to chase

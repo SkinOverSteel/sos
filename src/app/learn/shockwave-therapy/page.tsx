@@ -154,11 +154,11 @@ export default function ShockwaveTherapyPage() {
           <li>
             <strong>PDE5 non-responders</strong>{" "}(2016, 58 men, sham-controlled):
             after shockwave, 54% could achieve a penetration-hard erection on
-            their pill again, versus none in the sham group. [4] This is the
-            strongest single result in the field: not a cure, but converting a
-            man for whom{" "}
-            <Link href="/learn/pde5-lineup">tadalafil</Link>{" "}had stopped working
-            back into one for whom it works.
+            their pill again, versus none in the sham group. [4] In this
+            trial, about half the men who received shockwave treatment could
+            achieve an erection firm enough for penetration with a{" "}
+            <Link href="/learn/pde5-lineup">PDE5 inhibitor</Link>{" "}at one month.
+            Longer follow-up was needed.
           </li>
           <li>
             <strong>A second non-responder trial</strong>{" "}(2021, 76 men,
