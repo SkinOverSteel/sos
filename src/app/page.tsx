@@ -236,35 +236,7 @@ export default function Home() {
               </span>
             </Link>
             <div className="sos-home__care-side">
-              <form action="/near-me" method="get" className="sos-home__tile sos-home__tile--deep" style={{ cursor: "default" }}>
-                <span className="sos-kicker">Near me</span>
-                <h3 className="sos-home__tile-title">Who treats this near you</h3>
-                <p className="sos-home__tile-body" style={{ flex: "none" }}>
-                  Sorted by distance. Your ZIP is included in the results URL.
-                </p>
-                <div className="sos-home__care-form" style={{ marginTop: "6px" }}>
-                  <div style={{ flex: "1 1 120px" }}>
-                    <label className="sos-label" htmlFor="home-zip-2">
-                      Zip code
-                    </label>
-                    <input
-                      id="home-zip-2"
-                      name="zip"
-                      className="sos-field"
-                      inputMode="numeric"
-                      pattern="[0-9]{5}"
-                      title="A five-digit US zip code"
-                      required
-                      maxLength={5}
-                      placeholder="75201"
-                      autoComplete="postal-code"
-                    />
-                  </div>
-                  <button type="submit" className="sos-btn sos-btn--primary" style={{ border: 0, cursor: "pointer" }}>
-                    Find
-                  </button>
-                </div>
-              </form>
+              <Link href="/near-me" className="sos-home__more">Find care near you →</Link>
               <Link href="/directory" className="sos-home__tile">
                 <span className="sos-kicker">Directory · licensed only</span>
                 <h3 className="sos-home__tile-title">Find a provider</h3>

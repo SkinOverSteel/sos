@@ -22,6 +22,8 @@ test("every route tile and section link resolves", async ({ page, request }) => 
 test("the hero zip form lands on Near me with that zip", async ({ page }) => {
   await page.goto("/");
   const zip = page.locator("#home-zip");
+  await expect(page.locator('form[action="/near-me"]')).toHaveCount(1);
+  await expect(page.locator('.sos-home__care-side a.sos-home__more')).toHaveAttribute("href", "/near-me");
   await zip.fill("75201");
   await zip.press("Enter");
   await expect(page).toHaveURL(/\/near-me\?zip=75201/);
