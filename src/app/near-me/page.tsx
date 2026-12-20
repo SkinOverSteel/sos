@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SignalRail } from "@/components/SignalRail";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_LABELS, META, STATES } from "@/lib/nearme";
-import { metroRows } from "@/lib/metro-rows";
+import { MetroList } from "@/components/nearme/MetroList";
 
 export const metadata: Metadata = {
   title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
@@ -78,14 +78,7 @@ export default function NearMePage() {
         </p>
       </section>
 
-      <section style={{ marginTop: 36 }}>
-        <h2 className="sos-h2" style={{ marginBottom: 12 }}>Metros at street scale</h2>
-        <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px" }}>
-          {metroRows.map((m) => (
-            <Link key={m.slug} href={`/map/${m.slug}`} prefetch={false}>{m.name} · MII {m.mii}</Link>
-          ))}
-        </p>
-      </section>
+      <MetroList />
 
       <p className="sos-note" style={{ marginTop: 36 }}>
         Education and wayfinding, not a referral. A clinic on this map has
