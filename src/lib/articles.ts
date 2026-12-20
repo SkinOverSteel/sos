@@ -856,7 +856,7 @@ export const articles: Article[] = [
       "FDA tests found hidden ED drugs in specific products. The label alone cannot tell you what’s inside a packet.",
     summary:
       "Why sexual enhancement honey packets may contain hidden ED drugs, what makes nitrates dangerous and when to seek emergency help.",
-    grade: "established",
+    grade: "high-risk",
     section: "Quality & safety",
     published: "2026-08-30",
     reviewed: "2026-08-30",
