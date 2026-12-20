@@ -1,3 +1,4 @@
+import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
 import { SITE } from "@/lib/site";
 import { articles } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
@@ -104,7 +105,7 @@ function buildLlmsTxt(): string {
 
   lines.push("## About the evidence grades");
   lines.push(
-    "- Established: guideline-level evidence. Emerging: early or mixed research. Anecdote: member n=1, fenced off. High risk: evidence points to injury.",
+    `- Established: ${ESTABLISHED_DEFINITION} Emerging: early or mixed research. Anecdote: member n=1, fenced off. High risk: evidence points to injury.`,
   );
   lines.push(
     "- Hard lines: harm reduction, not DIY. For supervised prescription therapies we publish the dosing and reversal numbers competent programs already print, framed as literacy. Gray-market compounds get education and warning signs, never self-treatment protocols. No how-to for physically risky enhancement procedures.",

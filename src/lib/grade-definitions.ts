@@ -1,9 +1,12 @@
 import type { Grade } from "@/assets/brand/signals";
 
+export const ESTABLISHED_DEFINITION =
+  "Supported by major clinical guidelines, strong and consistent peer-reviewed research, or authoritative public-health and regulatory evidence within its scope. Individual findings still have limits.";
+
 export const GRADES: { grade: Grade; def: string }[] = [
   {
     grade: "established",
-    def: "Guideline-level evidence: major clinical guidelines (e.g., the AUA) or strong, consistent peer-reviewed research. Individual findings still have limits.",
+    def: ESTABLISHED_DEFINITION,
   },
   {
     grade: "emerging",
