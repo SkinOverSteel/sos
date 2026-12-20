@@ -412,8 +412,8 @@ export default function ProvironUndergroundPage() {
           gel trials, shows at most a transient effect in androgen-deficient
           men and nothing in healthy ones. In the US it is Schedule III with no
           legal supply. If the signal it points to is yours, low desire or
-          erection quality that PDE5 inhibitors don&apos;t address, the move
-          that actually pays is a lab draw and a{" "}
+          erection quality that PDE5 inhibitors don&apos;t address, a useful
+          next step is a lab draw and a{" "}
           <Link href="/learn/urologist-visit">clinician who can read it</Link>.
           The underground had the question right. It just never had the
           answer.
