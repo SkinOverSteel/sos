@@ -162,8 +162,8 @@ export default function HoneyPacketsPage() {
           How to read the risk, harm-reduction style
         </h2>
         <p className="sos-note" style={{ marginBottom: "22px" }}>
-          The packet is a bad tool for the job it&apos;s sold for. Here is
-          the honest comparison, not a lecture.
+          The packet is a bad tool for the job it&apos;s sold for. Here’s how
+          the two options compare.
         </p>
         <ul className="sos-prose" style={list}>
           <li>
@@ -214,8 +214,8 @@ export default function HoneyPacketsPage() {
           Sometimes it&apos;s Cialis at several times the therapeutic dose in
           a packet labeled royal jelly. The trend&apos;s appeal is real, the
           pharmacology inside it is real, and so are the documented
-          hospitalizations in between. The move isn&apos;t courage. It&apos;s
-          the legitimate channel: same molecules, known doses, someone
+          hospitalizations in between. The safer option is a licensed prescriber
+          and pharmacy: same molecules, known doses, someone
           licensed standing behind them.
         </Prose>
       </section>
