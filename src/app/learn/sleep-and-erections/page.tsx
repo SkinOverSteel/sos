@@ -128,7 +128,7 @@ export default function SleepAndErectionsPage() {
           Does treating the sleep problem fix the erection?
         </h2>
         <Prose size="base">
-          Honestly: sometimes, partly. Reviews suggest that treating apnea (most
+          Sometimes, and usually only partly. Reviews suggest that treating apnea (most
           often with CPAP) can improve erectile-function scores for some men, but
           the high-quality evidence is limited and the effect is modest. [2]
           For the ED itself, <Link href="/learn/pde5-lineup">PDE5 pills</Link>{" "}
