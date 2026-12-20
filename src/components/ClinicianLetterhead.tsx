@@ -1,9 +1,10 @@
+import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
 
 const GRADE_LEGEND: { grade: Grade; meaning: string }[] = [
-  { grade: "established", meaning: "Guideline-level evidence" },
+  { grade: "established", meaning: ESTABLISHED_DEFINITION },
   { grade: "emerging", meaning: "Early or mixed research" },
   { grade: "anecdote", meaning: "Member experience, not clinical evidence" },
   { grade: "high-risk", meaning: "Evidence points to injury" },

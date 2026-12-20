@@ -1,3 +1,4 @@
+import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { evidence, type Grade } from "@/assets/brand/signals";
 import { INTERVENTIONS, OUTCOME_LABELS, formatDate } from "@/lib/log";
@@ -130,7 +131,7 @@ function rawModel(p: ProtocolRecord, handle: string, stamp: string): Omit<Clinic
       "This log is one person's experience (n=1). It is a signal to discuss, not evidence that the intervention works.",
     ),
     legend: [
-      line("established", "Guideline-level evidence"),
+      line("established", ESTABLISHED_DEFINITION),
       line("emerging", "Early or mixed research"),
       line("anecdote", "Member experience, not clinical evidence"),
       line("high-risk", "Evidence points to injury"),

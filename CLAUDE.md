@@ -41,8 +41,10 @@ cost-effective web application. Live at skinoversteel.com.
 | Anecdote | Dot | #949FAB | #5C6873 |
 | High risk | Triangle | #FF4A3D | #9E3220 |
 
-Use EvidenceBadge for an outlined label with a distinct shape. Established
-indicates guideline-level evidence, Emerging covers early or mixed research,
+Use EvidenceBadge for an outlined label with a distinct shape. Established means
+the claim is supported by major clinical guidelines, strong and consistent
+peer-reviewed research, or authoritative public-health and regulatory evidence
+within its scope. Individual findings still have limits. Emerging covers early or mixed research,
 Anecdote marks individual reports, and High risk flags evidence of injury.
 
 ## Brand system

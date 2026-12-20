@@ -1,3 +1,4 @@
+import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { SITE } from "@/lib/site";
 import { SituationMark } from "@/components/graphics/Signals";
@@ -51,7 +52,7 @@ export default function LearnHub() {
           <dt>
             <EvidenceBadge grade="established" />
           </dt>
-          <dd>Guideline-level evidence. {established} of {articleCount} articles.</dd>
+          <dd>{ESTABLISHED_DEFINITION} {established} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt>
