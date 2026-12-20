@@ -144,8 +144,9 @@ export default function DeathGripPage() {
           The retraining, which is mostly common sense with citations
         </h2>
         <p className="sos-note" style={{ marginBottom: "22px" }}>
-          There are no approved drugs for delayed ejaculation. What works is
-          behavioral, and the literature is honest about that.
+          There are no approved drugs for delayed ejaculation. Behavioral
+          approaches are among the options clinicians use. What helps depends
+          on the cause.
         </p>
         <ul className="sos-prose" style={list}>
           <li>
