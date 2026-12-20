@@ -159,8 +159,8 @@ export default function PsychogenicEdPage() {
             <strong>Sex therapy and CBT.</strong>{" "}A licensed sex therapist or
             CBT clinician is the highest-yield move here, full stop. They
             interrupt the spectatoring, rebuild the anticipation, and treat the
-            anxiety as the medical target it is. [1] The part most men skip and
-            shouldn&apos;t.
+            anxiety as the medical target it is. [1] It can be a difficult
+            conversation to start.
           </li>
           <li>
             <strong>Getting out of your own head.</strong>{" "}Mindfulness and
