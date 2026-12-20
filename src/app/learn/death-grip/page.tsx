@@ -86,8 +86,7 @@ export default function DeathGripPage() {
           establish what is causing an individual reader’s symptoms.
         </Prose>
         <Prose size="base">
-          What the evidence does <em>not</em>{" "}support, and the shame industry
-          loves to blur: there is no credible science that masturbation itself
+          What the evidence does <em>not</em>{" "}support: there is no credible science that masturbation itself
           causes harm, lowers testosterone, or shrinks anything. The problem
           isn&apos;t the act. It&apos;s the specificity, the grip, the pace,
           the angle, the context, rehearsed until nothing else registers.

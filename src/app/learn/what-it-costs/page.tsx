@@ -86,7 +86,7 @@ export default function WhatItCostsPage() {
             if your first testosterone result is low.
           </li>
           <li>
-            <strong>Value lever:</strong>{" "}ordering direct-to-consumer (you book
+            <strong>How to compare costs:</strong>{" "}ordering direct-to-consumer (you book
             online, draw at a local lab) is usually cheaper than the same panel
             marked up through a clinic. Ask exactly what analytes are included.
           </li>
@@ -115,7 +115,7 @@ export default function WhatItCostsPage() {
             care and product together.
           </li>
           <li>
-            <strong>Value lever:</strong>{" "}figure out whether a membership is
+            <strong>How to compare costs:</strong>{" "}figure out whether a membership is
             buying you real ongoing care or just a subscription to marked-up
             product. Ask if you can use your own pharmacy for the fill.
           </li>
@@ -142,7 +142,7 @@ export default function WhatItCostsPage() {
             cash price.
           </li>
           <li>
-            <strong>Value lever:</strong>{" "}ask the pharmacy for its{" "}
+            <strong>How to compare costs:</strong>{" "}ask the pharmacy for its{" "}
             <em>cash price</em>{" "}directly and compare bundled vs. unbundled. Online
             compounding pharmacies often have the lowest per-dose cost.{" "}
             <strong>HSA/FSA</strong>{" "}dollars effectively cut 20–37% via tax
@@ -206,8 +206,7 @@ export default function WhatItCostsPage() {
           </li>
           <li>
             <strong>Bottom line:</strong>{" "}verify what&apos;s legal where you live.
-            The value move is optimizing <em>within</em>{" "}the legal channel. Never
-            routing around it.
+            Look for savings <em>within</em>{" "}licensed care. Never route around it.
           </li>
         </ul>
       </Section>

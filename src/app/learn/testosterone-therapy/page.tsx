@@ -71,8 +71,8 @@ export default function TestosteroneTherapyPage() {
           <strong>diagnosed deficiency</strong>{" "}back to a normal range, under
           monitoring. [3] That&apos;s it. It is not a performance stack, and
           &quot;normal&quot; is the target, not &quot;as high as possible.&quot;
-          Holding that line is the whole game, and it&apos;s the thread running
-          through the rest of this page.
+          That distinction matters throughout treatment, and it&apos;s the
+          thread running through the rest of this page.
         </Prose>
       </Section>
 

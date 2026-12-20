@@ -167,8 +167,8 @@ export default function PrematureEjaculationPage() {
           The bottom line
         </h2>
         <Prose>
-          Common, treatable, medical: three facts that between them dissolve most
-          of the shame around premature ejaculation. The move isn&apos;t a
+          Premature ejaculation is common and treatable. It can still be
+          difficult to talk about. The move isn&apos;t a
           lifetime of workarounds or a mystery pill; it&apos;s a conversation that
           sorts the type, checks for a fixable cause, and matches a treatment to
           it. A clinician (or a{" "}
