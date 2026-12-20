@@ -27,7 +27,7 @@ function MetroGroup({ group, first, byName }: {
           {group.name} <span aria-hidden="true">{open ? "−" : "+"}</span>
         </button>
       </h2>
-      <div id={id} hidden={!open}>
+      <div id={id} className={open ? undefined : "sos-metros__rows--collapsed"}>
         {rows.slice(page * pageSize, (page + 1) * pageSize).map(row => (
           <Link className="sos-metros__row" key={row.slug} href={`/map/${row.slug}`} prefetch={false}>
             <strong>{row.name}</strong>
