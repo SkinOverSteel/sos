@@ -830,7 +830,7 @@ export const articles: Article[] = [
       "A trapped ring can cut off blood flow. You don’t need to see a color change or feel pain to seek emergency care.",
     summary:
       "If a ring is stuck on your penis, go to the emergency department now, even if it doesn’t hurt. Here’s what to say at triage.",
-    grade: "established",
+    grade: "high-risk",
     section: "Quality & safety",
     published: "2026-08-30",
     reviewed: "2026-08-30",
