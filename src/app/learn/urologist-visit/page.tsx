@@ -200,8 +200,9 @@ export default function UrologistVisitPage() {
         <ul className="sos-prose" style={list}>
           <li>
             <strong>From a Doppler:</strong>{" "}PSV, EDV, and RI, for{" "}
-            <strong>both the right and left sides</strong>. Those three values{" "}
-            <em>are</em>{" "}the test; everything else is interpretation. The{" "}
+            <strong>both the right and left sides</strong>. Ask for those numbers
+            alongside the full report, and ask your clinician what they mean
+            in your case. The{" "}
             <Link href="/learn/penile-doppler-ultrasound">Doppler piece</Link>{" "}
             explains what each one reflects.
           </li>
