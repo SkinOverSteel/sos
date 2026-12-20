@@ -105,7 +105,7 @@ export function UtilityPanel({
         key === "zip" ? (
           <form key={key} action="/near-me" method="get" className="sos-home__panel-row">
             <label className="sos-label" htmlFor={zipId} style={{ marginBottom: "6px" }}>
-              Who treats this near me
+              Zip code
             </label>
             <div className="sos-home__care-form" style={{ marginTop: 0 }}>
               <input
@@ -118,7 +118,7 @@ export function UtilityPanel({
                 title="A five-digit US zip code"
                 required
                 maxLength={5}
-                placeholder="Zip code"
+                placeholder="75201"
                 autoComplete="postal-code"
                 aria-describedby={`${zipId}-note`}
               />

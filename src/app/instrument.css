@@ -768,3 +768,35 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   .sos-journal article section + section { margin-block-start: 32px; }
   .sos-scenario .sos-scenario__teaches { font-size: 1rem; line-height: 1.5; }
 }
+
+.sos-metros { margin-top: 36px; }
+.sos-metros__controls { display: flex; gap: 16px; margin-block: 16px; flex-wrap: wrap; }
+.sos-metros__controls label { display: grid; gap: 4px; }
+.sos-metros__group { border-top: 1px solid var(--border-instrument); }
+.sos-metros__group h2 button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-block: 14px;
+  cursor: pointer;
+}
+.sos-metros__row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 7ch 16ch;
+  gap: 12px;
+  align-items: center;
+  padding-block: 14px;
+  font: 14px/1.5 var(--sos-mono);
+}
+.sos-metros__row strong { font: 600 17px/1.4 var(--sos-sans); text-decoration: underline; }
+.sos-metros__bar { background: var(--border-instrument); }
+.sos-metros__bar i { display: block; height: 5px; background: var(--sos-signal); }
+@media (max-width: 640px) {
+  .sos-metros__row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .sos-metros__bar { grid-row: 2; }
+}
+@media print {
+  .sos-metros__controls, .sos-metros__group h2 span { display: none; }
+  .sos-metros__group [hidden] { display: block !important; }
+  .sos-metros__row { break-inside: avoid; }
+}
