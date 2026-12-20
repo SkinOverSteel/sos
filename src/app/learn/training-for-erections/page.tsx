@@ -217,8 +217,8 @@ export default function TrainingForErectionsPage() {
       <SourcesCard slug="training-for-erections" />
 
       <p className="sos-note" style={{ marginTop: "28px" }}>
-        Looking at the experimental-drug version of this idea? Read the separate{" "}
-        <Link href="/learn/atx-304">ATX-304 human-trial evidence audit</Link>{" "}before
+        Looking at the experimental-drug version of this idea? Read{" "}
+        <Link href="/learn/atx-304">what the human trials of ATX-304 actually found</Link>{" "}before
         treating an &quot;exercise mimetic&quot; as a replacement for training.
       </p>
       <Faq slug="training-for-erections" />
