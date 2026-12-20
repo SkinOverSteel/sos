@@ -2,7 +2,7 @@
   .editorial-frame {
     position: relative;
     margin: 28px 0;
-    background: #12100f;
+    background: var(--bg-panel);
     border-radius: 5px;
     height: clamp(185px, 31vw, 350px);
     overflow: hidden;
@@ -18,9 +18,40 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: #d98a52;
+    background: var(--sos-copper);
     mix-blend-mode: color;
+    opacity: .14;
+  }
+  .editorial-frame { isolation: isolate; }
+  .editorial-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
     opacity: .32;
+    mix-blend-mode: overlay;
+  }
+  .editorial-frame[data-frame-treatment="grain"]::before {
+    background:
+      repeating-radial-gradient(at 11% 63%, currentColor 0 .5px, transparent 1px 2.3px) 0 0 / 13px 17px,
+      repeating-conic-gradient(from 37deg, var(--bg-panel) 0 7deg, transparent 9deg 18deg) 0 0 / 19px 11px;
+  }
+  .editorial-frame[data-frame-treatment="halftone"]::before {
+    background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 5px 5px;
+  }
+  .editorial-frame[data-frame-treatment="engraving"]::before {
+    background: repeating-linear-gradient(115deg, currentColor 0 1px, transparent 1px 4px);
+  }
+  .editorial-frame[data-frame-treatment="duotone"] {
+    background: var(--journal-accent, var(--accent-cyan));
+  }
+  .editorial-frame[data-frame-treatment="duotone"] img {
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: luminosity;
+  }
+  .editorial-frame[data-frame-treatment="duotone"]::after {
+    background: var(--journal-accent, var(--accent-cyan));
   }
   .sos-home__hero .portrait {
     height: auto;
@@ -86,7 +117,10 @@
     .sos-home__hero .portrait { grid-row: 1; margin: 0 0 26px; height: min(56vw,340px); width: 100%; }
   }
 }
-@media print { .editorial-frame { display: none; } }
+@media print {
+  .editorial-frame { break-inside: avoid; }
+  .editorial-frame img { display: block; width: 100%; height: auto; max-height: 55mm; object-fit: contain; filter: grayscale(1); }
+}
 @media screen {
   .signal-opening .editorial-frame { grid-column: 1 / -1; }
   .editorial-frame img[src*="profile"] { object-position: 50% 31%; }
