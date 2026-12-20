@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { HexMap } from "@/components/nearme/HexMapLazy";
 import { US_VIEW, type Bbox } from "@/components/nearme/view";
@@ -93,7 +93,7 @@ export function NearMeTool() {
   const metro = hit ? metroFor(hit.lat, hit.lon) : undefined;
   const region = metro ? `metros/${metro.slug}` : hit ? `states/${hit.state.toLowerCase()}` : "us";
   const resolutions = metro ? [7, 8, 9] : hit ? [6, 7] : [4, 5];
-  const bbox: Bbox = metro ? metro.bbox : hit ? stateBox(hit) : US_VIEW;
+  const bbox = useMemo(() => metro ? metro.bbox : hit ? stateBox(hit) : US_VIEW, [metro, hit]);
 
   return (
     <div>
@@ -130,7 +130,7 @@ export function NearMeTool() {
       </form>
 
       <HexMap
-        key={region}
+        key={region + (hit && !metro ? hit.zip : "")}
         region={region}
         resolutions={resolutions}
         bbox={bbox}

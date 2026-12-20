@@ -1,9 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { miiBand, miiOpacity } from "@/lib/nearme";
 import { dataUrl } from "@/lib/nearme-data";
 import { GeoLayer } from "./GeoLayer";
+
+import { type Bbox, projectPoint, US_VIEW } from "./view";
+import { HexCells } from "./HexCells";
+import type { CompactLayer, DecodeRequest, HexPath } from "./hex-geometry";
+
+export { US_VIEW, type Bbox };
 
 /**
  * Hex map rendered as SVG from the exported GeoJSON (no tile server, no
@@ -20,31 +26,7 @@ import { GeoLayer } from "./GeoLayer";
  * prefers-reduced-motion.
  */
 
-import { type Bbox, US_VIEW } from "./view";
-export { US_VIEW, type Bbox };
-
-type Feature = {
-  properties: { h3: string; mii: number; mii_us: number; trt: number; glp1: number; pharmacy: number; gym: number; n: number; coverage: string };
-  geometry: { coordinates: [number, number][][] };
-};
-
-type CompactLayer = { cols: string[]; rows: (string | number)[][] };
-type HexPath = { f: Feature; d: string };
-
-/** Compact rows -> features, deriving each outline from its H3 index. */
-async function decode(layer: CompactLayer): Promise<Feature[]> {
-  const { cellToBoundary } = await import("h3-js");
-  return layer.rows.map((r) => {
-    const ring = cellToBoundary(r[0] as string, true) as [number, number][]; // [lng, lat]
-    return {
-      properties: {
-        h3: r[0] as string, mii: r[1] as number, mii_us: r[2] as number, trt: r[3] as number, glp1: r[4] as number,
-        pharmacy: r[5] as number, gym: r[6] as number, n: r[7] as number, coverage: r[8] ? "full" : "registry",
-      },
-      geometry: { coordinates: [ring] },
-    };
-  });
-}
+const empty: HexPath[] = [];
 
 type Props = {
   /** Path in the data store, e.g. "us", "states/tx", "metros/dfw". */
@@ -80,11 +62,8 @@ export function HexMap({
   const H = Math.round((W * (bbox.north - bbox.south)) / ((bbox.east - bbox.west) * Math.cos((midLat * Math.PI) / 180)));
   // Stable across renders so the geography layer's path memoisation holds.
   const project = useCallback(
-    (lon: number, lat: number): [number, number] => [
-      ((lon - bbox.west) / (bbox.east - bbox.west)) * W,
-      ((bbox.north - lat) / (bbox.north - bbox.south)) * H,
-    ],
-    [bbox.west, bbox.east, bbox.north, bbox.south, H],
+    (lon: number, lat: number) => projectPoint({ bbox, width: W, height: H }, lon, lat),
+    [bbox, H],
   );
 
   const home = useCallback(
@@ -105,11 +84,16 @@ export function HexMap({
     viewRef.current = view;
   }, [view]);
 
-  const [layers, setLayers] = useState<Record<number, Feature[]>>({});
-  const [hover, setHover] = useState<Feature | null>(null);
+  const [layers, setLayers] = useState<Record<number, HexPath[]>>({});
+  const [selected, setSelected] = useState<HexPath | null>(null);
+  // Resolution follows zoom. Keep the last available layer while loading.
+  const step = Math.min(resolutions.length - 1, Math.max(0, Math.floor(Math.log2(view.z) + 0.4)));
+  const res = resolutions[step];
+  const paths = layers[res] ?? resolutions.map(r => layers[r]).find(Boolean) ?? empty;
+  const hover = selected && paths.includes(selected) ? selected : null;
   // Cursor-following tooltip: position in container coords, plus edge flips.
   const [tip, setTip] = useState<{ x: number; y: number; flipX: boolean; flipY: boolean } | null>(null);
-  const hoverRef = useRef<Feature | null>(null);
+  const hoverRef = useRef<HexPath | null>(null);
   useEffect(() => {
     hoverRef.current = hover;
   }, [hover]);
@@ -193,61 +177,56 @@ export function HexMap({
   const z = view.z;
   const { vx, vy, vw, vh } = boxOf(view);
 
-  // Resolution follows zoom; each doubling moves one step up.
-  const step = Math.min(resolutions.length - 1, Math.max(0, Math.floor(Math.log2(z) + 0.4)));
-  const res = resolutions[step];
-
   useEffect(() => {
     if (layers[res]) return;
-    let live = true;
-    fetch(dataUrl(`${region}/hex-r${res}.json`))
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((layer: CompactLayer) => decode(layer))
-      .then((features) => {
-        if (live) setLayers((l) => ({ ...l, [res]: features }));
-      })
-      .catch(() => {
-        if (live) setError(true);
-      });
+    const controller = new AbortController();
+    let worker: Worker | undefined;
+
+    async function load() {
+      const response = await fetch(dataUrl(`${region}/hex-r${res}.json`), { signal: controller.signal });
+      if (!response.ok) throw new Error("Map data unavailable");
+      const layer: CompactLayer = await response.json();
+      if (controller.signal.aborted) return;
+      const request: DecodeRequest = { layer, national, bbox, width: W, height: H };
+      const publish = (cells: HexPath[]) => {
+        worker?.terminate();
+        if (controller.signal.aborted) return;
+        setError(false);
+        setLayers(current => ({ ...current, [res]: cells }));
+      };
+      // A failed worker download must not disable the map.
+      const fallback = async () => {
+        worker?.terminate();
+        const { decode } = await import("./hex-geometry");
+        if (!controller.signal.aborted) publish(decode(request));
+      };
+      try {
+        worker = new Worker(new URL("./hex.worker.ts", import.meta.url));
+        worker.onmessage = (e: MessageEvent<HexPath[]>) => publish(e.data);
+        worker.onerror = () => fallback().catch(fail);
+        worker.postMessage(request);
+      } catch {
+        await fallback();
+      }
+    }
+    function fail() {
+      if (!controller.signal.aborted) setError(true);
+    }
+    load().catch(fail);
     return () => {
-      live = false;
+      controller.abort();
+      worker?.terminate();
     };
-  }, [region, res, layers]);
-
-  const features = useMemo(() => {
-    for (const r of [res, ...resolutions]) if (layers[r]) return layers[r];
-    return [] as Feature[];
-  }, [layers, res, resolutions]);
-
-  const val = useCallback((f: Feature) => (national ? f.properties.mii_us : f.properties.mii), [national]);
-
-  // Only cells with a reading are drawn; near-empty cells let the land show.
-  const paths = useMemo<HexPath[]>(
-    () =>
-      features
-        .filter((f) => miiOpacity(val(f)) > 0)
-        .map((f) => ({
-          f,
-          d:
-            f.geometry.coordinates[0]
-              .map(([lon, lat], i) => {
-                const [x, y] = project(lon, lat);
-                return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
-              })
-              .join(" ") + "Z",
-        })),
-    [features, project, val],
-  );
+  }, [region, res, layers, national, bbox, H]);
 
   // Cross-fade the outgoing resolution out as the new one fades in.
   const [exit, setExit] = useState<{ paths: HexPath[]; id: number; op: number } | null>(null);
   const [enterOp, setEnterOp] = useState(1);
-  const prevFeat = useRef(features);
   const prevPaths = useRef(paths);
   const fadeId = useRef(0);
   useEffect(() => {
-    if (prevFeat.current !== features) {
-      if (prevFeat.current.length && !reduced.current) {
+    if (prevPaths.current !== paths) {
+      if (prevPaths.current.length && !reduced.current) {
         const id = ++fadeId.current;
         setExit({ paths: prevPaths.current, id, op: 1 });
         setEnterOp(0);
@@ -258,14 +237,12 @@ export function HexMap({
           }),
         );
         const t = setTimeout(() => setExit((e) => (e && e.id === id ? null : e)), 220);
-        prevFeat.current = features;
         prevPaths.current = paths;
         return () => { cancelAnimationFrame(r1); clearTimeout(t); };
       }
-      prevFeat.current = features;
     }
     prevPaths.current = paths;
-  }, [features, paths]);
+  }, [paths]);
 
   // The SVG uses xMidYMid meet: the smaller dimension sets its scale.
   const [baseScale, setBaseScale] = useState(1);
@@ -296,28 +273,6 @@ export function HexMap({
 
   const focusXY = focus ? project(focus.lon, focus.lat) : null;
   const ring25 = focus ? Math.abs(project(focus.lon, focus.lat + DEG_PER_25MI)[1] - project(focus.lon, focus.lat)[1]) : 0;
-
-  const hex = (p: HexPath, interactive: boolean) => {
-    const m = val(p.f);
-    const on = hover === p.f;
-    return (
-      <path
-        key={p.f.properties.h3}
-        data-cell={interactive ? p.f.properties.h3 : undefined}
-        d={p.d}
-        fill={on ? "var(--sos-text-hi)" : "var(--map-cell, var(--sos-text-hi))"}
-        fillOpacity={on ? 1 : miiOpacity(m)}
-        stroke={on ? "var(--sos-e0)" : "none"}
-        strokeWidth={on ? 1.4 / z : 0}
-        onPointerEnter={interactive ? () => setHover(p.f) : undefined}
-        onPointerLeave={interactive ? (event) => {
-          if (event.pointerType !== "touch") setHover((h) => h === p.f ? null : h);
-        } : undefined}
-      >
-        <title>{`MII ${m} · ${p.f.properties.n} listings`}</title>
-      </path>
-    );
-  };
 
   return (
     <div className="sos-frame sos-map-frame" style={{ position: "relative", overflow: "hidden" }}>
@@ -361,7 +316,7 @@ export function HexMap({
             const start = drag.current;
             if (event.pointerType === "touch" && start && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) {
               const cell = document.elementFromPoint(event.clientX, event.clientY)?.getAttribute("data-cell");
-              setHover(paths.find(({ f }) => f.properties.h3 === cell)?.f ?? null);
+              setSelected(paths.find(p => p.h3 === cell) ?? null);
             }
             drag.current = null;
             setDragging(false);
@@ -370,7 +325,7 @@ export function HexMap({
           onPointerLeave={(event) => {
             drag.current = null;
             setDragging(false);
-            if (event.pointerType !== "touch") setHover(null);
+            if (event.pointerType !== "touch") setSelected(null);
           }}
           onKeyDown={(e) => {
             if (e.key === "+" || e.key === "=") zoomBy(1.25);
@@ -382,15 +337,14 @@ export function HexMap({
             else if (e.key === "Enter") {
               // Read the closest visible cell to the center after keyboard panning.
               let distance = Infinity;
-              let closest: Feature | null = null;
-              for (const { f } of paths) {
-                const [lon, lat] = f.geometry.coordinates[0][0];
-                const [x, y] = project(lon, lat);
+              let closest: HexPath | null = null;
+              for (const f of paths) {
+                const { x, y } = f;
                 if (x < vx || x > vx + vw || y < vy || y > vy + vh) continue;
                 const d = Math.hypot(x - vx - vw / 2, y - vy - vh / 2);
                 if (d < distance) { closest = f; distance = d; }
               }
-              setHover(closest);
+              setSelected(closest);
               setTip(null);
             } else return;
             e.preventDefault();
@@ -400,11 +354,14 @@ export function HexMap({
           <GeoLayer project={project} region={region} zoom={z} labelPx={labelPx} metros={labels} left={vx} right={vx + vw}>
             {exit && (
               <g style={{ opacity: exit.op, transition: "opacity 200ms ease", pointerEvents: "none" }}>
-                {exit.paths.map((p) => hex(p, false))}
+                <HexCells paths={exit.paths} />
               </g>
             )}
             <g style={{ opacity: enterOp, transition: "opacity 200ms ease" }}>
-              {paths.map((p) => hex(p, true))}
+              <HexCells paths={paths} onHover={setSelected} />
+              {hover && (
+                <path d={hover.d} fill="var(--sos-text-hi)" stroke="var(--sos-e0)" strokeWidth={0.8 / z} pointerEvents="none" />
+              )}
             </g>
           </GeoLayer>
           {focusXY && (
@@ -448,14 +405,14 @@ export function HexMap({
             }}
           >
             <div>
-              <b style={{ color: "var(--sos-text-hi)", fontSize: 13 }}>MII {val(hover)}</b>
-              <span style={{ color: "var(--sos-copper-hot)" }}> · {miiBand(val(hover))}</span>
+              <b style={{ color: "var(--sos-text-hi)", fontSize: 13 }}>MII {hover.score}</b>
+              <span style={{ color: "var(--sos-copper-hot)" }}> · {miiBand(hover.score)}</span>
             </div>
             <div style={{ color: "var(--sos-text-lo)" }}>
-              TRT {hover.properties.trt} · GLP-1 {hover.properties.glp1} · Rx {hover.properties.pharmacy} · gym {hover.properties.gym}
+              TRT {hover.trt} · GLP-1 {hover.glp1} · Rx {hover.pharmacy} · gym {hover.gym}
             </div>
             <div style={{ color: "var(--sos-text-lo)" }}>
-              {hover.properties.n} listings{hover.properties.coverage === "registry" ? " · registry only" : ""}
+              {hover.n} listings{hover.registry ? " · registry only" : ""}
             </div>
           </div>
         )}
@@ -470,10 +427,10 @@ export function HexMap({
               "Map data unavailable."
             ) : hover ? (
               <>
-                <b style={{ color: "var(--sos-text-hi)" }}>MII {val(hover)}</b> · {miiBand(val(hover))} · r{res}
-                {hover.properties.coverage === "registry" ? " · registry layers only" : ""}
+                <b style={{ color: "var(--sos-text-hi)" }}>MII {hover.score}</b> · {miiBand(hover.score)} · r{res}
+                {hover.registry ? " · registry layers only" : ""}
                 <br />
-                TRT {hover.properties.trt} · GLP-1 {hover.properties.glp1} · Rx {hover.properties.pharmacy} · gym {hover.properties.gym}
+                TRT {hover.trt} · GLP-1 {hover.glp1} · Rx {hover.pharmacy} · gym {hover.gym}
               </>
             ) : (
               <>
