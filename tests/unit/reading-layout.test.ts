@@ -2,19 +2,23 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { articles } from "@/lib/articles";
-import ReadingLayout from "@/components/ReadingLayout";
+import { ArticleArt, EditorialFrame } from "@/components/EditorialFrame";
+import { frames, panoramas } from "@/assets/brand/editorial";
+import Learn from "@/app/learn/layout";
+import Guides from "@/app/guides/layout";
+import About from "@/app/about/layout";
+import Methodology from "@/app/methodology/layout";
+import Series from "@/app/reputation-vs-label/layout";
 
 test("reading pages lead with one hidden Morse 01 divider", () => {
-  for (const route of ["learn", "guides", "about", "methodology", "reputation-vs-label", ...articles.map(a => a.slug)]) {
-    const html = renderToStaticMarkup(createElement(ReadingLayout, { children: createElement("main", null, route) }));
+  for (const Layout of [Learn, Guides, About, Methodology, Series]) {
+    const html = renderToStaticMarkup(createElement(Layout, null, createElement("main")));
     expect(html.match(/class="sos-seam" aria-hidden="true"/g)).toHaveLength(1);
     expect(html.match(/sos-seam__(dash|dot)/g)?.map(mark => mark.endsWith("dot") ? "." : "-").join("")).toBe("-----.----");
     expect(html.indexOf("sos-seam")).toBeLessThan(html.indexOf("<main>"));
   }
 });
 
-import { ArticleArt, EditorialFrame } from "@/components/EditorialFrame";
-import { frames, panoramas } from "@/assets/brand/editorial";
 
 test("all photographic frames have a treatment and plates retain their own artwork", () => {
   const treatments = new Set<string>();

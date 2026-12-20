@@ -184,7 +184,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     .sos-home__masthead .sos-home__panel-row { border: 0; padding-bottom: 0; }
   }
   [data-theme] .sos-badge.evidence-badge {
-    font: 600 11px/1.35 var(--sos-mono);
+    font: 600 12px/1.35 var(--sos-mono);
     letter-spacing: .07em;
     border: 1px solid currentColor;
     background: transparent;
@@ -797,6 +797,17 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
 }
 @media print {
   .sos-metros__controls, .sos-metros__group h2 span { display: none; }
-  .sos-metros__group [hidden] { display: block !important; }
   .sos-metros__row { break-inside: avoid; }
+}
+@media screen {
+  .sos-metros__rows--collapsed { display: none; }
+}
+@media screen and (max-width: 639px) {
+  [data-theme] .sos-badge.evidence-badge { min-height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sos-journal .sos-progress, .sos-progress, .sos-morse--loading, .sos-morse--loading i {
+    animation: none !important;
+    transition: none !important;
+  }
 }
