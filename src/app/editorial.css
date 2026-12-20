@@ -201,3 +201,28 @@
 @media screen {
   .sos-letterhead .rating-trend { --sos-signal: #006682; }
 }
+
+.sos-seam { display: none; }
+@media screen {
+  .sos-seam {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 1px;
+  }
+  .sos-seam::before, .sos-seam::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-instrument);
+  }
+  .sos-seam span { display: flex; gap: 3px; }
+  .sos-seam i { height: 3px; background: var(--journal-accent); border-radius: 2px; }
+  .sos-seam__dot { width: 3px; }
+  .sos-seam__dash { width: 9px; }
+}
+@media screen and (max-width: 599px) {
+  .sos-seam { gap: 0; }
+  .sos-seam span { display: none; }
+}
