@@ -107,9 +107,9 @@ export default function PsychogenicEdPage() {
           <em>memory</em>, the memory becomes an <em>expectation</em>, and next
           time you&apos;re bracing for the failure before anything has happened.
           Clinicians call the next part <strong>spectatoring</strong>: you stop
-          being <em>in</em> it and start <em>watching</em>{" "}yourself, monitoring
-          for the failure, which guarantees the sympathetic surge that causes
-          it. Anxiety, failure, more anxiety. The loop doesn&apos;t need real
+          being <em>in</em> it and start <em>watching</em>{" "}for signs that
+          you’re losing your erection. That anxiety can make it harder to stay
+          erect. Anxiety, failure, more anxiety. The loop doesn&apos;t need real
           hardware trouble to keep running. It runs on itself.
         </Prose>
         <Prose size="base">
@@ -157,7 +157,7 @@ export default function PsychogenicEdPage() {
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Sex therapy and CBT.</strong>{" "}A licensed sex therapist or
-            CBT clinician is the highest-yield move here, full stop. They
+            a clinician trained in CBT can help you work through that anxiety. They
             interrupt the spectatoring, rebuild the anticipation, and treat the
             anxiety as the medical target it is. [1] It can be a difficult
             conversation to start.
