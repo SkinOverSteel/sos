@@ -43,7 +43,7 @@ const toc = [
 
 export default function MiamiVegasAfterDark() {
   return (
-    <ArticleShell toc={toc}>
+    <ArticleShell slug="miami-vegas-after-dark" toc={toc}>
       <JsonLd data={withReview({
         "@context": "https://schema.org", "@type": "MedicalWebPage",
         name: article.title, description: article.summary, url: SITE.url + canonical,

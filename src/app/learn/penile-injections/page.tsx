@@ -46,7 +46,7 @@ const jsonLd = {
 
 export default function PenileInjectionsPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="penile-injections" className="sos-container">
       <JsonLd data={withReview(jsonLd, "penile-injections")} />
       <EmergencyNotice />
       <Breadcrumbs slug="penile-injections" />

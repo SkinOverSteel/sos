@@ -1,5 +1,6 @@
 "use client";
 
+import { Readout } from "../Surfaces";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -32,9 +33,9 @@ function MetroGroup({ group, first, byName }: {
           <Link className="sos-metros__row" key={row.slug} href={`/map/${row.slug}`} prefetch={false}>
             <strong>{row.name}{row.states.length > 1 && <small className="block">spans {row.states.slice(1).join(", ")}</small>}</strong>
             <span className="sos-metros__bar" aria-hidden="true"><i style={{ width: row.mii + "%" }} /></span>
-            <span className="metro-score" title="Metabolic Infrastructure Index — density of mapped services, not a quality rating">
+            <Readout className="metro-score" title="Metabolic Infrastructure Index — density of mapped services, not a quality rating">
               MII {row.mii * 10} <small>({row.mii}/100 on map)</small>
-            </span>
+            </Readout>
             <span><span aria-hidden="true">· </span>{row.total.toLocaleString("en-US")} listings</span>
           </Link>
         ))}

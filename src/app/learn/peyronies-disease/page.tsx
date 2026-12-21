@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function PeyroniesDiseasePage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="peyronies-disease" className="sos-container">
       <JsonLd data={withReview(jsonLd, "peyronies-disease")} />
       <Breadcrumbs slug="peyronies-disease" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

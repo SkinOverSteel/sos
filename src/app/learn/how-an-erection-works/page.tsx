@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function HowAnErectionWorksPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="how-an-erection-works" className="sos-container">
       <JsonLd data={withReview(jsonLd, "how-an-erection-works")} />
       <Breadcrumbs slug="how-an-erection-works" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

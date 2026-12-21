@@ -51,7 +51,7 @@ const jsonLd = {
 
 export default function PostProstatectomyRehabilitationPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="post-prostatectomy-rehabilitation" className="sos-container">
       <JsonLd data={withReview(jsonLd, "post-prostatectomy-rehabilitation")} />
       <Breadcrumbs slug="post-prostatectomy-rehabilitation" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

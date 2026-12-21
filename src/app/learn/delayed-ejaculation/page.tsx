@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function DelayedEjaculationPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="delayed-ejaculation" className="sos-container">
       <JsonLd data={withReview(jsonLd, "delayed-ejaculation")} />
       <Breadcrumbs slug="delayed-ejaculation" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

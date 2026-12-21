@@ -46,7 +46,7 @@ const jsonLd = {
 
 export default function PriapismClockPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="priapism-clock" className="sos-container">
       <JsonLd data={withReview(jsonLd, "priapism-clock")} />
       <EmergencyNotice />
       <Breadcrumbs slug="priapism-clock" />

@@ -46,7 +46,7 @@ const jsonLd = {
 
 export default function TestosteroneTherapyPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="testosterone-therapy" className="sos-container">
       <JsonLd data={withReview(jsonLd, "testosterone-therapy")} />
       <Breadcrumbs slug="testosterone-therapy" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

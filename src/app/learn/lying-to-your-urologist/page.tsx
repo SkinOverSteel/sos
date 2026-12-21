@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function LyingToYourUrologistPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="lying-to-your-urologist" className="sos-container">
       <JsonLd data={withReview(jsonLd, "lying-to-your-urologist")} />
       <Breadcrumbs slug="lying-to-your-urologist" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function BremelanotidePde5Page() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="bremelanotide-pde5" className="sos-container">
       <JsonLd data={withReview(jsonLd, "bremelanotide-pde5")} />
       <Breadcrumbs slug="bremelanotide-pde5" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

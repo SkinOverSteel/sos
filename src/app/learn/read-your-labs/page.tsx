@@ -172,7 +172,7 @@ const SAFETY: Marker[] = [
 
 export default function ReadYourLabsPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="read-your-labs" className="sos-container">
       <JsonLd data={withReview(jsonLd, "read-your-labs")} />
       <Breadcrumbs slug="read-your-labs" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function CavernosographyPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="cavernosography" className="sos-container">
       <JsonLd data={withReview(jsonLd, "cavernosography")} />
       <Breadcrumbs slug="cavernosography" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

@@ -48,7 +48,7 @@ const rows = [
 
 export default function AcidLineupPage() {
   return (
-    <ArticleShell className="sos-container [&_.sos-prose+.sos-prose]:mt-4 [&_.evidence-badge+.sos-prose]:mt-3 [&_.sos-prose+.evidence-badge]:mt-5">
+    <ArticleShell slug="acid-lineup" className="sos-container [&_.sos-prose+.sos-prose]:mt-4 [&_.evidence-badge+.sos-prose]:mt-3 [&_.sos-prose+.evidence-badge]:mt-5">
       <JsonLd data={withReview(jsonLd, slug)} />
       <Breadcrumbs slug={slug} />
       <p className="sos-kicker mb-3"><b>Treatment &amp; pharmacology</b></p>

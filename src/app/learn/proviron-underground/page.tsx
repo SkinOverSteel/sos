@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function ProvironUndergroundPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="proviron-underground" className="sos-container">
       <JsonLd data={withReview(jsonLd, "proviron-underground")} />
       <Breadcrumbs slug="proviron-underground" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

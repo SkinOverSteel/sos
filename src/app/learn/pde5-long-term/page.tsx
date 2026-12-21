@@ -46,7 +46,7 @@ const jsonLd = {
 
 export default function Pde5Page() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="pde5-long-term" className="sos-container">
       <JsonLd data={withReview(jsonLd, "pde5-long-term")} />
       <Breadcrumbs slug="pde5-long-term" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

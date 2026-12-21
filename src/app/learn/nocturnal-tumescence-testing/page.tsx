@@ -44,7 +44,7 @@ const jsonLd = {
 
 export default function NptTestingPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="nocturnal-tumescence-testing" className="sos-container">
       <JsonLd data={withReview(jsonLd, "nocturnal-tumescence-testing")} />
       <Breadcrumbs slug="nocturnal-tumescence-testing" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

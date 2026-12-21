@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function ProductFormsPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="product-forms" className="sos-container">
       <JsonLd data={withReview(jsonLd, "product-forms")} />
       <Breadcrumbs slug="product-forms" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

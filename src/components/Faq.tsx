@@ -1,3 +1,4 @@
+import { citeText } from "./EvidenceCite";
 import { faqs } from "@/lib/faqs";
 import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
@@ -39,7 +40,7 @@ export function Faq({ slug }: { slug: string }) {
         {items.map((f) => (
           <details key={f.q}>
             <summary className="cursor-pointer py-2 font-semibold">{f.q}</summary>
-            <Prose size="base">{f.a}</Prose>
+            <Prose size="base">{citeText(f.a,slug)}</Prose>
           </details>
         ))}
       </div>

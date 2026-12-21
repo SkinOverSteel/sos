@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function VenousLeakPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="venous-leak" className="sos-container">
       <JsonLd data={withReview(jsonLd, "venous-leak")} />
       <Breadcrumbs slug="venous-leak" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

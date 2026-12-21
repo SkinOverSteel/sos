@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function PrematureEjaculationPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="premature-ejaculation" className="sos-container">
       <JsonLd data={withReview(jsonLd, "premature-ejaculation")} />
       <Breadcrumbs slug="premature-ejaculation" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

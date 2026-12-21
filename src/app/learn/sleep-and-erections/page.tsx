@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function SleepAndErectionsPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="sleep-and-erections" className="sos-container">
       <JsonLd data={withReview(jsonLd, "sleep-and-erections")} />
       <Breadcrumbs slug="sleep-and-erections" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

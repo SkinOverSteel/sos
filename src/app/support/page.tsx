@@ -1,3 +1,4 @@
+import { SteelPanel } from "@/components/Surfaces";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -49,7 +50,7 @@ export default function SupportPage() {
       <JsonLd data={jsonLd} />
       <div className="support-layout">
         <EmergencyNotice />
-        <aside className="steel-panel crisis">
+        <SteelPanel className="crisis">
           <h2 className="sos-h2">Call 911 if…</h2>
           <p>You have new chest pain, trouble breathing, or someone has collapsed or won’t wake up. In the US, <a href="tel:911">call 911</a> for immediate danger.</p>
         {/* Mental-health / crisis, permanent */}
@@ -67,7 +68,7 @@ export default function SupportPage() {
           </p>
         </Section>
 
-        </aside>
+        </SteelPanel>
         <div>
         {/* Header */}
         <p

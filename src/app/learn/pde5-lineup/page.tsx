@@ -61,7 +61,7 @@ const ROWS = [
 
 export default function Pde5LineupPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="pde5-lineup" className="sos-container">
       <JsonLd data={withReview(jsonLd, "pde5-lineup")} />
       <Breadcrumbs slug="pde5-lineup" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

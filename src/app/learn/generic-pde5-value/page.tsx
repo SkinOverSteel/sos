@@ -44,7 +44,7 @@ const jsonLd = {
 
 export default function GenericPde5ValuePage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="generic-pde5-value" className="sos-container">
       <JsonLd data={withReview(jsonLd, "generic-pde5-value")} />
       <Breadcrumbs slug="generic-pde5-value" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

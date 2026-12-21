@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function PelvicFloorPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="pelvic-floor-and-erections" className="sos-container">
       <JsonLd data={withReview(jsonLd, "pelvic-floor-and-erections")} />
       <Breadcrumbs slug="pelvic-floor-and-erections" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

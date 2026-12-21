@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function WithdrawnErectionDrugsPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="withdrawn-erection-drugs" className="sos-container">
       <JsonLd data={withReview(jsonLd, "withdrawn-erection-drugs")} />
       <Breadcrumbs slug="withdrawn-erection-drugs" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

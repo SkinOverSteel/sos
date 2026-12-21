@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function HoneyPacketsPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="honey-packets" className="sos-container">
       <JsonLd data={withReview(jsonLd, "honey-packets")} />
       <Breadcrumbs slug="honey-packets" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

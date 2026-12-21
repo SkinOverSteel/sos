@@ -13,6 +13,8 @@ import "@/assets/brand/graphics.css";
 import "./instrument.css";
 import "./editorial.css";
 import "./surfaces.css";
+import { GradeKey } from "@/components/GradeKey";
+import { Rule } from "@/components/Surfaces";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const newsreader = localFont({
@@ -117,6 +119,8 @@ export default function RootLayout({
                 <a className="sos-header__support" href="/support">Get support now</a>
                 <ThemeToggle />
               </div>
+              <Rule />
+              <GradeKey />
               <h2 id="standard-title">The standard</h2>
               <nav aria-labelledby="standard-title" className="sos-foot__nav">
                 {[["methodology","Methodology"],["labs","Lab checklists"],["prep-packet","Prep packet"],

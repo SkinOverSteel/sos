@@ -54,7 +54,7 @@ const list: React.CSSProperties = {
 
 export default function TestosteroneTestCostPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="testosterone-test-cost" className="sos-container">
       <JsonLd data={withReview(jsonLd, SLUG)} />
       <Breadcrumbs slug={SLUG} />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

@@ -53,7 +53,7 @@ const jsonLd = {
 
 export default function ShockwaveTherapyPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="shockwave-therapy" className="sos-container">
       <JsonLd data={withReview(jsonLd, "shockwave-therapy")} />
       <Breadcrumbs slug="shockwave-therapy" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

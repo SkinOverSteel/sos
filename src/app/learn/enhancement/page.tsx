@@ -107,7 +107,7 @@ const METHODS: { grade: Grade; name: string; what: string; verdict: React.ReactN
 
 export default function EnhancementPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="enhancement" className="sos-container">
       <JsonLd data={withReview(jsonLd, "enhancement")} />
       <Breadcrumbs slug="enhancement" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

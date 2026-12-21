@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function PenileDopplerPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="penile-doppler-ultrasound" className="sos-container">
       <JsonLd data={withReview(jsonLd, "penile-doppler-ultrasound")} />
       <Breadcrumbs slug="penile-doppler-ultrasound" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

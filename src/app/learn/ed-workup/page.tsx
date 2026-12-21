@@ -56,7 +56,7 @@ const jsonLd = {
 
 export default function EdWorkupPage() {
   return (
-    <ArticleShell toc={TOC}>
+    <ArticleShell slug="ed-workup" toc={TOC}>
       <JsonLd data={withReview(jsonLd, "ed-workup")} />
       <Breadcrumbs slug="ed-workup" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

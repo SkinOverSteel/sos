@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function SemenRetentionPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="semen-retention" className="sos-container">
       <JsonLd data={withReview(jsonLd, "semen-retention")} />
       <Breadcrumbs slug="semen-retention" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

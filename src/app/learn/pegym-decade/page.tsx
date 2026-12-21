@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function PegymDecadePage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="pegym-decade" className="sos-container">
       <JsonLd data={withReview(jsonLd, "pegym-decade")} />
       <Breadcrumbs slug="pegym-decade" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

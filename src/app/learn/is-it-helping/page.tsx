@@ -40,7 +40,7 @@ const toc = [
 
 export default function IsItHelping() {
   return (
-    <ArticleShell toc={toc}>
+    <ArticleShell slug="is-it-helping" toc={toc}>
       <JsonLd data={withReview({
         "@context": "https://schema.org", "@type": "MedicalWebPage",
         name: article.title, description: article.summary, url: SITE.url + canonical,

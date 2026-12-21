@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function ApomorphineTrochesPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="apomorphine-troches" className="sos-container">
       <JsonLd data={withReview(jsonLd, "apomorphine-troches")} />
       <Breadcrumbs slug="apomorphine-troches" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

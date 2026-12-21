@@ -71,7 +71,7 @@ const QUESTIONS = [
 
 export default function TelemedicineVisitPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="telemedicine-visit" className="sos-container">
       <JsonLd data={withReview(jsonLd, "telemedicine-visit")} />
       <Breadcrumbs slug="telemedicine-visit" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

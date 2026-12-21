@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function WolverineBlendPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="wolverine-blend" className="sos-container">
       <JsonLd data={withReview(jsonLd, "wolverine-blend")} />
       <Breadcrumbs slug="wolverine-blend" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

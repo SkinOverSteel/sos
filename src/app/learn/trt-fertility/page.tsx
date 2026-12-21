@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function TrtFertilityPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="trt-fertility" className="sos-container">
       <JsonLd data={withReview(jsonLd, "trt-fertility")} />
       <Breadcrumbs slug="trt-fertility" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

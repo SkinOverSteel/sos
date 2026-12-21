@@ -5,7 +5,8 @@ export function EvidenceMark({ grade, color = "currentColor", size = 11 }: {
 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
-      <path d={evidence[grade].path} fill={grade === "anecdote" ? color : "none"} stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      {grade === "emerging" && <path d="M8 2a6 6 0 0 0 0 12Z" fill={color} />}
+      <path d={evidence[grade].path} fill={grade === "anecdote" || grade === "high-risk" ? color : "none"} stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }

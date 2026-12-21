@@ -48,7 +48,7 @@ const jsonLd = {
 
 export default function SignalPage() {
   return (
-    <ArticleShell className="sos-container signal-article">
+    <ArticleShell slug="erectile-function-signal" className="sos-container signal-article">
       <JsonLd data={withReview(jsonLd, "erectile-function-signal")} />
       <header className="signal-opening">
         <div className="signal-opening__title">

@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function HardFlaccidPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="hard-flaccid" className="sos-container">
       <JsonLd data={withReview(jsonLd, "hard-flaccid")} />
       <Breadcrumbs slug="hard-flaccid" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

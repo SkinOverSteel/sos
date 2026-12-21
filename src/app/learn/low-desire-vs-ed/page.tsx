@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function LowDesirePage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="low-desire-vs-ed" className="sos-container">
       <JsonLd data={withReview(jsonLd, "low-desire-vs-ed")} />
       <Breadcrumbs slug="low-desire-vs-ed" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

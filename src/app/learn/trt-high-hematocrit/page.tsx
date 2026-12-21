@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function TrtHighHematocritPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="trt-high-hematocrit" className="sos-container">
       <JsonLd data={withReview(jsonLd, "trt-high-hematocrit")} />
       <Breadcrumbs slug="trt-high-hematocrit" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

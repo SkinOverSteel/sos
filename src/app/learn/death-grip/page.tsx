@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function DeathGripPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="death-grip" className="sos-container">
       <JsonLd data={withReview(jsonLd, "death-grip")} />
       <Breadcrumbs slug="death-grip" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

@@ -45,7 +45,7 @@ const jsonLd = {
 
 export default function PsychogenicEdPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="psychogenic-ed" className="sos-container">
       <JsonLd data={withReview(jsonLd, "psychogenic-ed")} />
       <Breadcrumbs slug="psychogenic-ed" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

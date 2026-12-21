@@ -55,7 +55,7 @@ const jsonLd = {
 
 export default function XiaflexCollagenasePage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="xiaflex-collagenase" className="sos-container">
       <JsonLd data={withReview(jsonLd, "xiaflex-collagenase")} />
       <Breadcrumbs slug="xiaflex-collagenase" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>

@@ -46,7 +46,7 @@ const jsonLd = {
 
 export default function StuckCockRingPage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="stuck-cock-ring" className="sos-container">
       <JsonLd data={withReview(jsonLd, "stuck-cock-ring")} />
       <EmergencyNotice ring />
       <Breadcrumbs slug="stuck-cock-ring" />

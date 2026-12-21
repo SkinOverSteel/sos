@@ -65,7 +65,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default function RetatrutidePage() {
   return (
-    <ArticleShell className="sos-container">
+    <ArticleShell slug="retatrutide" className="sos-container">
       <JsonLd data={withReview(jsonLd, slug)} />
       <Breadcrumbs slug={slug} />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}><b>Treatment &amp; pharmacology</b></p>
