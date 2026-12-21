@@ -1,0 +1,95 @@
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./_fonts/ibm-plex-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@media screen {
+  /* Keep the chrome constant. The checkbox also works without hydration. */
+  html:is([data-theme="dark"], :has(#dark-paper:checked)) {
+    --journal-paper: #18191b;
+    --journal-panel: #212326;
+    --journal-ink: #faf5ee;
+    --journal-body: #dfdcd6;
+    --journal-rule: rgb(250 245 238 / 20%);
+    --journal-accent: #e8a06a;
+    --journal-muted: #bdbab6;
+    --journal-control: #969a9e;
+    --reading-scheme: dark;
+    --reading-signal: #5cc8e0;
+    --reading-red: #ff776c;
+    --reading-green: #74c99a;
+    --reading-amber: #e5ba70;
+  }
+  html main, html main :is(.sos-paper,.sos-journal,.sos-journal-care,.paper-surface) {
+    color-scheme: var(--reading-scheme, light);
+    --sos-e0: var(--journal-paper);
+    --sos-e1: var(--journal-panel);
+    --sos-e2: var(--journal-panel);
+    --sos-e3: color-mix(in srgb, var(--journal-ink) 6%, var(--journal-paper));
+    --sos-text-hi: var(--journal-ink);
+    --sos-text-md: var(--journal-body);
+    --sos-text-lo: var(--journal-muted);
+    --sos-copper: var(--journal-accent);
+    --sos-copper-hot: var(--journal-accent);
+    --sos-skin: var(--journal-accent);
+    --sos-line: var(--journal-rule);
+    --sos-line-soft: var(--journal-rule);
+    --sos-line-control: var(--journal-control);
+    --sos-grade-established: var(--reading-green,#286044);
+    --sos-grade-emerging: var(--reading-amber,#805009);
+    --sos-grade-anecdote: var(--journal-muted);
+    --sos-emergency: var(--reading-red,#ac241a);
+    --sos-emergency-hot: var(--sos-emergency);
+    --sos-grade-high-risk: var(--sos-emergency);
+    --sos-signal: var(--reading-signal,#006682);
+    --sos-radius: 3px;
+    --sos-radius-sm: 3px;
+    --sos-radius-md: 3px;
+    --sos-radius-lg: 3px;
+    background: var(--sos-e0);
+    color: var(--sos-text-md);
+  }
+  :root, main, .steel-panel, .sos-home__panel, .sos-home__rail, .journal-calculator, .shim, .sos-readout, thead {
+    --bg-canvas: var(--sos-e0);
+    --bg-panel: var(--sos-e1);
+    --bg-panel-elevated: var(--sos-e3);
+    --border-instrument: var(--sos-line);
+    --border-subtle: var(--sos-line-soft);
+    --ink-primary: var(--sos-text-hi);
+    --ink-secondary: var(--sos-text-lo);
+    --accent-cyan: var(--sos-signal);
+    --accent-teal: var(--sos-grade-established);
+    --accent-amber: var(--sos-grade-emerging);
+    --accent-coral: var(--sos-emergency);
+  }
+  html body :is(.sos-header,.sos-foot,.sos-home__rail,.sos-home__panel,.steel-panel,.journal-calculator,.shim,.sos-readout,thead,thead th) {
+    background: var(--sos-e0);
+    color: var(--sos-text-hi);
+    border-color: var(--sos-line);
+    --journal-ink: var(--sos-text-hi);
+    --journal-body: var(--sos-text-md);
+    --journal-muted: var(--sos-text-lo);
+    --journal-accent: var(--sos-copper);
+    --journal-rule: var(--sos-line);
+    --journal-panel: var(--sos-e1);
+    --journal-paper: var(--sos-e0);
+  }
+  html body :is(.sos-home__panel,.steel-panel,.journal-calculator,.shim,.sos-readout) {
+    background: var(--sos-e1);
+    border: 1px solid var(--sos-line);
+    border-radius: 2px;
+    padding: clamp(14px,2vw,26px);
+  }
+  html body main h1 { text-transform: none; font-stretch: normal; font-family: var(--sos-serif); }
+  html[data-theme] body main :is(h2,h3) { text-transform: uppercase; font-stretch: condensed; font-family: var(--sos-sans); letter-spacing: .02em; }
+  html body :is(.journal-byline__dates,em,blockquote,.sos-pullquote) { color: var(--sos-copper); }
+  html .sos-header__link[aria-current] { box-shadow: inset 0 -2px var(--sos-copper); }
+  html body :is(.sos-num, td, th, output, data, .sos-unit, .sos-mono, .sos-readout, input[type=number], input[inputmode=numeric], input[inputmode=decimal], .lab-guide__example) {
+    font-family: var(--sos-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  html body :is(.sos-badge.evidence-badge, .sos-header__support) { border-radius: 999px; }
+  .theme-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .theme-choice input { accent-color: var(--sos-copper); }
+}

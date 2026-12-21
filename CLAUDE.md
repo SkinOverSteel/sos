@@ -59,7 +59,7 @@ brand/tokens.css. Earlier HTML guides in brand/ document previous directions.
   --sos-signal) identifies actions, active states and data.
 - Keep clinician letterheads light and print pages on white.
 
-Warm palette (alternate, `[data-theme="warm"]`):
+Warm palette (alternate, `.sos-paper`):
 - E0 #FAF5EE cream page · E1 #F4ECE1 panel · E2 #FFFFFF card · E3 #EFE4D5 raised
 - lines #E4D7C6 / #EFE6D9 · ink #2A2320 / #4C433B / #6B5F53
 - Accent terracotta #B0462A (hover #8E3620) — the ONLY warm color, ~10% of any

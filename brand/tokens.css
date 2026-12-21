@@ -1,13 +1,13 @@
 /* Skin Over Steel — design tokens
    Single source of truth; the brand guides in /brand/ render these values.
-   Human Signal uses data-theme="field" with the screen palette below.
+   Human Signal uses steel with the screen palette below.
    Clinician letterheads use the light scale. */
 
 :root {
   /* type */
   --sos-serif: 'Newsreader', Georgia, serif;
   --sos-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --sos-mono: var(--sos-sans); /* compatibility with existing UI and data labels */
+  --sos-mono: "IBM Plex Mono", ui-monospace, monospace; /* compatibility with existing UI and data labels */
 
   --sos-display-weight: 850;
   --sos-display-width: 78%;    /* font-stretch */
@@ -31,11 +31,11 @@
   --sos-space-11: 96px;
 
   /* ---- radius scale ---- */
-  --sos-radius-sm: 6px;
-  --sos-radius: 8px;
-  --sos-radius-md: 10px;
-  --sos-radius-lg: 12px;
-  --sos-radius-pill: 999px;
+  --sos-radius-sm: 2px;
+  --sos-radius: 2px;
+  --sos-radius-md: 2px;
+  --sos-radius-lg: 2px;
+  --sos-radius-pill: 2px;
 
   /* ---- type scale ---- the body/prose sizes that were set inline per page.
      Display/heading sizes keep living on their named classes (.sos-h1 etc). */
@@ -158,7 +158,7 @@
 }
 
 /* ---- light (marketing / education) ---- */
-[data-theme="light"] {
+.sos-letterhead[data-theme="light"] {
   color-scheme: light;
   --sos-e0: #EFF1F2;   /* cold sheet — cool gray, never cream */
   --sos-e1: #E6E9EB;
@@ -190,89 +190,8 @@
   --sos-grain: 0.02;
 }
 
-/* ---- warm (welcoming surface) ----
-   A re-theme toward approachable men's health: the cool steel canvas becomes a
-   warm cream ground, ink goes warm-brown, and a warm vital terracotta stays the
-   one accent (deepened from the light-theme copper so it clears AA on cream).
-   Shadows are soft and warm, geometry is rounder, and the forge grain is off —
-   the mood is a calm clinic waiting room, not a workshop.
-   This is the canonical app theme (set site-wide on <html data-theme="warm">).
-   The spine (evidence grades, copper accent, safety red) is preserved so
-   nothing in the brand's meaning drifts. */
-[data-theme="warm"], .sos-journal {
-  color-scheme: light;
-  --sos-e0: #FAF5EE;   /* warm page — cream, invitational */
-  --sos-e1: #F4ECE1;   /* panel */
-  --sos-e2: #FFFFFF;   /* card */
-  --sos-e3: #EFE4D5;   /* raised / hover */
-  --sos-line: #E4D7C6;
-  --sos-line-soft: #EFE6D9;
-  --sos-text-hi: #2A2320;   /* warm near-black, ~13:1 on cream */
-  --sos-text-md: #4C433B;   /* body ≥8:1 on E0 */
-  --sos-text-lo: #6B5F53;
-  /* accent inks tuned for the warm surfaces: the lighter cream ground needs
-     deeper copper/grades than the cool light theme to clear WCAG AA 4.5:1 —
-     each verified ≥4.5:1 on the darkest surface it sits on (E1). The accent is
-     a warm, vital terracotta (healthy blood-flow / warm-oil read, not a muddy
-     brown); the medical-emergency red is pushed to a deeper true-crimson so it
-     stays unmistakably distinct from the accent. */
-  --sos-copper: #B0462A;      /* 5.2:1 on E0, 4.8:1 on E1 — vital terracotta */
-  --sos-copper-hot: #8E3620;  /* darker terracotta for hover / pressed */
-  --sos-copper-deep: #8E3620;
-  --sos-copper-glow: rgba(176, 70, 42, 0.12);
-  --sos-grade-established: #37704F;  /* 4.99:1 on E1 */
-  --sos-grade-emerging: #83600F;     /* 4.91:1 on E1 */
-  --sos-grade-anecdote: #5C6873;
-  --sos-grade-high-risk: var(--sos-emergency-hot);
-  --sos-emergency: #B81E12;   /* true-crimson, kept distinct from the accent; 6.0:1 on E0 */
-  --sos-emergency-glow: rgba(184, 30, 18, 0.10);
-  --sos-emergency-hot: #981A0F;  /* small emergency text on cards */
-
-  /* material depth: warm, low shadows do the lifting on cream; no top highlight */
-  --sos-edge-hi: inset 0 0 0 transparent;
-  --sos-shadow-1: 0 1px 2px rgba(74, 56, 38, 0.06);
-  --sos-shadow-2: 0 2px 6px rgba(74, 56, 38, 0.06), 0 10px 30px -16px rgba(74, 56, 38, 0.22);
-  --sos-shadow-3: 0 4px 12px rgba(74, 56, 38, 0.08), 0 22px 50px -24px rgba(74, 56, 38, 0.26);
-  --sos-grain: 0;
-
-  /* friendlier geometry — softer corners than the engineered dark theme */
-  --sos-radius-sm: 8px;
-  --sos-radius: 10px;
-  --sos-radius-md: 14px;
-  --sos-radius-lg: 18px;
-}
-
-/* ---- steel on the dark canvas ----
-   When the skin itself is dark, a steel module at the warm-theme value would
-   sit too close to the page to read. Recess it below the page instead, as an
-   inset instrument well with a crisper top edge, so "skin over steel" still
-   reads. Warm and light keep the base steel from :root; copper-on-steel keeps
-   the dark theme's copper. */
-[data-theme="dark"] {
-  --sos-steel: #0E1317;        /* darker than the page (#12161A): a recessed well */
-  --sos-steel-2: #161D23;
-  --sos-steel-3: #202830;
-  --sos-steel-line: #2C353E;
-  --sos-steel-line-soft: #1C242B;
-  --sos-on-steel-hi: #E8EAEC;
-  --sos-on-steel: #AEB6BD;
-  --sos-on-steel-lo: #8F99A3;
-  --sos-steel-edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --sos-steel-shadow: 0 18px 48px -26px rgba(0, 0, 0, 0.7);
-}
-
-
-/* ---- field (hardened / underground field-manual) ----
-   Obsidian → gunmetal → cold-rolled steel, separated by 1px structural rules,
-   not shadows. The accent role (--sos-copper, consumed everywhere) is remapped
-   to a clinical SIGNAL cyan for links / active data; copper survives as
-   --sos-skin, the one human-warm voice (Morse mark, vulnerable italics).
-   Crimson is reserved for HIGH RISK + medical emergency only.
-   Contrast (WCAG, on E0 / E2): hi 17.0/15.3 · md 10.9/9.8 · lo 6.8/6.1 ·
-   signal 10.2/9.1 · est 8.0/7.2 · emg 9.1/8.2 · anec 7.4/6.6 ·
-   emergency 5.9/5.3 · emergency-hot 7.1/6.4 · skin 7.3/6.5.
-   Opt in with <html data-theme="field">; scoped components: /brand/field.css. */
-[data-theme="field"] {
+/* Steel chrome and instrumentation */
+:root, .steel-panel, .sos-home__rail, .sos-home__panel, .journal-calculator, .shim, .sos-readout, thead {
   color-scheme: dark;
   --sos-e0: #090A0C;   /* obsidian floor */
   --sos-e1: #0E1014;   /* gunmetal panel */
@@ -285,9 +204,9 @@
   --sos-text-md: #B9C1CB;
   --sos-text-lo: #8E98A4;
   --sos-brand-signal: #5CC8E0;
-  --sos-copper: var(--sos-brand-signal);
-  --sos-copper-hot: #8ADCEE;
-  --sos-copper-deep: #1F6F82;
+  --sos-copper: #d98a52;
+  --sos-copper-hot: #e8a06a;
+  --sos-copper-deep: #8b431d;
   --sos-copper-glow: rgba(92, 200, 224, 0.10);
   --sos-signal: #5CC8E0;
   --sos-skin: #D98A52;        /* the human voice: Morse, italics, member marks */
@@ -308,9 +227,9 @@
 
   /* machined geometry */
   --sos-radius-sm: 2px;
-  --sos-radius: 3px;
-  --sos-radius-md: 4px;
-  --sos-radius-lg: 6px;
+  --sos-radius: 2px;
+  --sos-radius-md: 2px;
+  --sos-radius-lg: 2px;
   --sos-radius-pill: 2px;     /* badges become stamped tags, not pills */
 
   --sos-steel: #050607;       /* instrument well sits below the floor */
@@ -350,13 +269,13 @@
 
 /* Journal reading surfaces and graphite instruments. */
 :root {
-  --journal-skin-paper: #f5f1e8;
+  --journal-skin-paper: #faf5ee;
   --journal-paper: var(--journal-skin-paper);
   --journal-panel: #faf8f3;
   --journal-ink: #252722;
   --journal-body: #41443d;
-  --journal-muted: #575c54;
-  --journal-accent: #335f5b;
+  --journal-muted: #5c5044;
+  --journal-accent: #904018;
   --journal-control: #807d73;
   --journal-rule: rgb(37 39 34 / 20%);
   --journal-graphite: #20282b;
@@ -364,7 +283,7 @@
   --journal-bone: #f4efe6;
   --journal-body-dark: #d4d8d2;
   --journal-muted-dark: #b3bdb8;
-  --journal-accent-dark: #a0c8bf;
+  --journal-accent-dark: #e8a06a;
   --journal-control-dark: #86938f;
   --journal-rule-dark: rgb(244 239 230 / 20%);
   --journal-hairline: 1px;
@@ -374,52 +293,4 @@
   --journal-focus-offset: 3px;
   --journal-eyebrow-tracking: .1em;
   --journal-section-gap: clamp(40px, 6vw, 72px);
-}
-
-/* Human Signal. Copper for editorial details, cyan for interaction and data. Paper colors remain available for print. */
-@media screen {
-  :root[data-theme="field"] {
-    --bg-canvas: #12100f;
-    --bg-panel: #201f1e;
-    --bg-panel-elevated: #2a2826;
-    --border-instrument: #49433e;
-    --border-subtle: #383532;
-    --ink-primary: #f2e9de;
-    --ink-secondary: #b4aba2;
-    --accent-cyan: var(--sos-brand-signal);
-    --accent-teal: #14B8A6;
-    --accent-amber: #F59E0B;
-    --accent-coral: #F97316;
-    --journal-paper: var(--bg-canvas);
-    --journal-panel: var(--bg-panel);
-    --journal-graphite: var(--bg-panel);
-    --journal-steel: var(--bg-panel-elevated);
-    --journal-ink: var(--ink-primary);
-    --journal-bone: var(--ink-primary);
-    --journal-body: #d1c9c1;
-    --journal-body-dark: var(--journal-body);
-    --journal-muted: var(--ink-secondary);
-    --journal-muted-dark: var(--ink-secondary);
-    --journal-accent: var(--accent-cyan);
-    --journal-accent-dark: var(--accent-cyan);
-    --journal-control: #857a71;
-    --journal-control-dark: #94877d;
-    --journal-rule: var(--border-subtle);
-    --journal-rule-dark: var(--border-instrument);
-    --journal-radius: 3px;
-    --sos-e0: var(--bg-canvas);
-    --sos-e1: var(--bg-panel);
-    --sos-e2: var(--bg-panel-elevated);
-    --sos-e3: #35312c;
-    --sos-line: var(--border-instrument);
-    --sos-line-soft: var(--border-subtle);
-    --sos-line-control: var(--journal-control);
-    --sos-text-hi: var(--ink-primary);
-    --sos-text-md: var(--journal-body);
-    --sos-text-lo: var(--ink-secondary);
-    --sos-signal: var(--accent-cyan);
-    --sos-skin: #d98a52;
-    --sos-grain: .025;
-    --sos-mono: ui-monospace, "Liberation Mono", monospace;
-  }
 }

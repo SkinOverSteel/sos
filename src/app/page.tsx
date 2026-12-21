@@ -42,7 +42,7 @@ export default function Home() {
   const featured = (featuredArticles.length ? featuredArticles : articles).slice(0, 4);
 
   return (
-    <div className="sos-journal">
+    <div className="sos-paper">
       <section className="sos-home__masthead" aria-labelledby="home-title">
         <div className="sos-home">
           <div className="sos-home__hero">

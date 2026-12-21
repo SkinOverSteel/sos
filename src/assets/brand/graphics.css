@@ -32,7 +32,7 @@
 }
 
 /* The number, its units and its scale stay together at every width. */
-.sos-journal .sos-readout { border-top: 1px solid var(--journal-control); }
+:is(.sos-paper, .sos-journal) .sos-readout { border-top: 1px solid var(--journal-control); }
 .score-scale { margin: 0 0 1.25rem; }
 .score-scale__ticks, .score-scale__ticks > div { display: flex; align-items: end; gap: 2px; }
 .score-scale__ticks { gap: 6px; }
@@ -74,7 +74,7 @@
   border-top: var(--journal-hairline) solid var(--sos-line);
   font: 500 14px/1.5 var(--sos-sans);
 }
-.sos-journal article .evidence-badge {
+:is(.sos-paper, .sos-journal) article .evidence-badge {
   gap: 6px;
   padding: 4px 8px;
   border: var(--journal-hairline) solid currentColor;
@@ -84,23 +84,23 @@
 }
 .journal-byline__dates { margin: 0; color: var(--sos-text-lo); font: 400 13px/1.65 var(--sos-sans); }
 .journal-byline__dates :is(span, a) { display: inline-block; }
-.journal-byline__dates a, .sos-journal article .journal-sources a {
+.journal-byline__dates a, :is(.sos-paper, .sos-journal) article .journal-sources a {
   color: var(--sos-copper);
   text-decoration: underline;
   text-underline-offset: .18em;
 }
-.sos-journal article section > h2.sos-h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.12; }
-.sos-journal article :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
+:is(.sos-paper, .sos-journal) article section > h2.sos-h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.12; }
+:is(.sos-paper, .sos-journal) article :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
 .journal-claims { display: grid; gap: var(--sos-space-5); }
 .journal-claim { padding-top: var(--sos-space-3); border-top: var(--journal-hairline) solid var(--sos-line); }
 .journal-claim h3 { margin: 0 0 8px; font: 500 22px/1.2 var(--sos-serif); color: var(--sos-text-hi); }
-.sos-journal article .journal-sources {
+:is(.sos-paper, .sos-journal) article .journal-sources {
   margin-top: var(--journal-section-gap);
   padding: clamp(16px, 3vw, 28px);
   background: var(--journal-panel);
   border-radius: var(--journal-radius);
 }
-.sos-journal article .journal-sources .sos-note, .journal-references {
+:is(.sos-paper, .sos-journal) article .journal-sources .sos-note, .journal-references {
   font: 400 15px/1.65 var(--sos-sans);
   color: var(--journal-body);
   overflow-wrap: anywhere;
@@ -112,7 +112,7 @@
 .journal-references ul { list-style: disc; margin: 6px 0 16px; padding-inline-start: 1.2em; }
 .journal-references li + li { margin-top: var(--sos-space-2); }
 .journal-references li::marker { color: var(--journal-muted); }
-.sos-journal blockquote { border-inline-start: 1px solid var(--journal-control); padding-inline-start: 1rem; }
+:is(.sos-paper, .sos-journal) blockquote { border-inline-start: 1px solid var(--journal-control); padding-inline-start: 1rem; }
 .evidence-badge svg { flex: none; }
 .category-mark { vertical-align: -.1em; margin-right: .45em; color: var(--sos-copper); }
 .density-legend { position: absolute; top: 10px; left: 10px; display: grid; gap: 4px; padding: 9px 11px; background: var(--sos-e0); border: 1px solid var(--sos-line); font: 12px/1.5 var(--sos-mono); color: var(--sos-text-md); }
@@ -152,8 +152,8 @@
 /* The reading measure stays narrow below the full-width signal plate. */
 @media screen {
   .sos-container.signal-article { max-width: 1240px; padding-top: 0; overflow: clip; }
-  .sos-journal article.signal-article > :not(.signal-opening) { max-width: 858px; margin-inline: auto; }
-  .sos-journal article.signal-article > :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
+  :is(.sos-paper, .sos-journal) article.signal-article > :not(.signal-opening) { max-width: 858px; margin-inline: auto; }
+  :is(.sos-paper, .sos-journal) article.signal-article > :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
   .signal-opening {
     display: grid;
     grid-template-columns: 53% 47%;
@@ -163,7 +163,7 @@
   .signal-opening__title { align-self: end; padding-top: 32px; }
   .signal-opening .journal-byline { display: contents; }
   .signal-opening .material-section { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 110%; max-height: 500px; }
-  .sos-journal .signal-opening h1.sos-h1 {
+  :is(.sos-paper, .sos-journal) .signal-opening h1.sos-h1 {
     margin: 28px 0 18px;
     font: 460 clamp(48px, 7vw, 86px)/.98 var(--sos-serif);
     letter-spacing: -.036em;
@@ -180,7 +180,7 @@
     .signal-opening .journal-byline__dates { grid-area: 5 / 1; }
     .signal-opening .sos-morse { grid-area: 6 / 1; justify-self: start; }
     .signal-opening .journal-byline__deck { padding-bottom: 8px; }
-    .sos-journal .signal-opening h1.sos-h1 { font-size: 11.5vw; }
+    :is(.sos-paper, .sos-journal) .signal-opening h1.sos-h1 { font-size: 11.5vw; }
   }
 }
 

@@ -11,6 +11,8 @@ import "./globals.css";
 import "@/assets/brand/graphics.css";
 import "./instrument.css";
 import "./editorial.css";
+import "./surfaces.css";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const newsreader = localFont({
   variable: "--font-newsreader",
@@ -35,7 +37,7 @@ const plexSans = localFont({
 // manifest loads. Matches manifest theme_color/background_color (the field
 // theme's Human Signal canvas).
 export const viewport: Viewport = {
-  themeColor: "#12100f",
+  themeColor: "#090a0c",
 };
 
 export const metadata: Metadata = {
@@ -71,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="field"
+      data-theme="light" suppressHydrationWarning
       className={`${newsreader.variable} ${plexSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
@@ -108,6 +110,7 @@ export default function RootLayout({
               <MorseSOS />
               <p className="sos-foot__tag">The signal, <em>answered.</em></p>
             </div>
+            <ThemeToggle />
             <nav className="sos-foot__nav" aria-label="Footer">
               {[
                 { href: "/learn", label: "Learn" },
