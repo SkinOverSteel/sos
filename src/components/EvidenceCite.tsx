@@ -8,7 +8,7 @@ export function EvidenceCite({slug, marker}: {slug: string; marker: string}) {
   const sources = SOURCES[slug];
   if (!ids.every(id => sources?.[id-1])) return marker;
   return <sup className="evidence-cite">
-    <a href={"#source-"+ids[0]} aria-label={"Sources "+marker}>{marker}</a>
+    <a href={"#citation-"+ids[0]} aria-label={"Sources "+marker}>{marker}</a>
     <span className="cite-card">
       {ids.map(id => <a key={id} href={sources[id-1].url} rel="noopener noreferrer" target="_blank">
         [{id}] {sources[id-1].title}

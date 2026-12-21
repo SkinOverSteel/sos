@@ -28,10 +28,12 @@ function fmt(iso: string) {
 export function ArticleMeta({
   slug,
   gradeNote,
+  separateStrip = false,
 }: {
   slug: string;
   /** Optional article-specific evidence context (e.g. "the BP effect is Established, the combination is Emerging"). */
   gradeNote?: string;
+  separateStrip?: boolean;
 }) {
   const a = articles.find((x) => x.slug === slug);
   if (!a) throw new Error(`Missing article byline: ${slug}`);
@@ -49,7 +51,7 @@ export function ArticleMeta({
     <div className="journal-byline">
       <ReadingProgress />
       <p className="journal-byline__deck">{a.deck}</p>
-      <p className="journal-byline__dates">By <Link href={editorialPath}>{EDITORIAL.name}</Link></p>
+      <p className="journal-byline__dates">By <Link prefetch={false} href={editorialPath}>{EDITORIAL.name}</Link></p>
       <div className="article-review-band">
         <span>{a.reviewer?.url ? <a href={a.reviewer.url}>{reviewLabel}</a> : reviewLabel}</span>
         <details className="grade-context">
@@ -62,25 +64,35 @@ export function ArticleMeta({
       <p className="journal-byline__dates">
         <span>Published <time dateTime={a.published}>{fmt(a.published)}</time></span>
         {" · "}
-        <Link href="/methodology">
+        <Link prefetch={false} href="/methodology">
           How we review &rarr;
         </Link>
       </p>
-      <div className="review-strip">
-        <EvidenceBadge grade={a.grade} />
-        <span>Last reviewed <time dateTime={a.reviewed}>{fmt(a.reviewed)}</time></span>
-      </div>
+      {!separateStrip && <ReviewStrip slug={slug} />}
       {plate && plateFig ? (
         <Figure
           src={`/editorial/${plate[0]}.webp`}
+          loading="eager"
           alt={plateFig.alt}
           width={1536}
           height={plate[1]}
           caption={plateFig.caption}
         />
       ) : (
-        <ArticleArt slug={slug} />
+        <ArticleArt slug={slug} priority />
       )}
     </div>
+  );
+}
+
+// A feature header can end before the strip so it sticks to the full article.
+export function ReviewStrip({ slug }: { slug: string }) {
+  const a = articles.find(item => item.slug === slug);
+  if (!a) throw new Error("Missing article review for " + slug);
+  return (
+      <div className="review-strip">
+        <EvidenceBadge grade={a.grade} />
+        <span>Last reviewed <time dateTime={a.reviewed}>{fmt(a.reviewed)}</time></span>
+      </div>
   );
 }

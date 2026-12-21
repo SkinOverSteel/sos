@@ -22,7 +22,7 @@ export function PrimaryNav() {
         <Link
           key={href}
           href={href}
-          prefetch={stage === "care" ? false : undefined}
+          prefetch={false}
           aria-current={pathname === href ? "page" : section === href ? "location" : undefined}
           className="sos-header__link"
         >

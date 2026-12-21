@@ -1,7 +1,6 @@
-import { ArticleShell } from "@/components/ArticleShell";
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -49,14 +48,6 @@ const jsonLd = {
   audience: { "@type": "Patient" },
 };
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "18px" }}>{title}</h2>
-      <div style={{ display: "grid", gap: "16px" }}>{children}</div>
-    </section>
-  );
-}
 
 export default function Atx304Page() {
   return (

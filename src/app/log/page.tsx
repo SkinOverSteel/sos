@@ -62,7 +62,13 @@ export default function LogPage() {
       </aside>
 
       {/* Flag off: no prop at all, so the page carries no trace of the Vault. */}
-      {vaultEnabled() ? <LogTool vault /> : <LogTool />}
+      <noscript>
+        <h2>Paper log</h2>
+        <p>Print this page to keep your own record. Browser storage requires JavaScript.</p>
+        {["Baseline and date", "Prescribed treatment", "Weekly check-in and date", "Outcome and questions"].map(label =>
+          <p key={label} className="py-6 border-b">{label}</p>)}
+      </noscript>
+      <div className="requires-scripting">{vaultEnabled() ? <LogTool vault /> : <LogTool />}</div>
 
       <section className="log-ratings">
         <h2 className="sos-h2">How to read your ratings</h2>

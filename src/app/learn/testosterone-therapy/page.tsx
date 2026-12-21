@@ -1,4 +1,4 @@
-import { ArticleShell } from "@/components/ArticleShell";
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
@@ -212,12 +212,3 @@ const list: React.CSSProperties = {
   gap: "12px",
   fontSize: "16px",
 };
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
-  );
-}

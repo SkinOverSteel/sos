@@ -5,12 +5,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
     short_name: "SOS",
-    description:
-      "Evidence-graded men's health education and a pseudonymous community.",
+    description: SITE.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#12100f",
-    theme_color: "#12100f",
+    background_color: "#090a0c",
+    theme_color: "#090a0c",
     icons: [
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any", purpose: "any" },
       { src: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48", purpose: "any" },

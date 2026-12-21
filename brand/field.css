@@ -1,8 +1,4 @@
-/* Skin Over Steel — FIELD theme component layer.
-   Everything is scoped to html[data-theme], so the warm alternate and the
-   clinician print path (data-theme="light") are untouched. Colors come only
-   from tokens.css. Principles: 1px rules over shadow, mono + tabular-nums for
-   every number, outline-only grades, crimson only for safety. */
+/* Shared component typography and one-pixel rules. */
 
 html[data-theme] {
   --f-rule: 1px solid var(--sos-line);
@@ -66,7 +62,7 @@ html[data-theme] .sos-badge--high-risk::before { clip-path: polygon(50% 0, 100% 
 .sos-router a { display: grid; grid-template-columns: 3.5ch 1fr auto; gap: var(--sos-space-4); align-items: baseline;
   padding: var(--sos-space-4) 0; border-bottom: 1px solid var(--sos-line); color: var(--sos-text-hi); text-decoration: none; }
 .sos-router a:hover { background: var(--sos-copper-glow); }
-.sos-router a:hover .sos-router__go { color: var(--sos-signal); transform: translateX(3px); }
+.sos-router a:hover .sos-router__go { color: var(--sos-copper); transform: translateX(3px); }
 .sos-router__n { font: 600 12px var(--sos-mono); color: var(--sos-text-lo); font-variant-numeric: tabular-nums; }
 .sos-router__t { font: 700 19px/1.2 var(--sos-sans); }
 .sos-router__go { font: 500 12px var(--sos-mono); color: var(--sos-text-lo); transition: transform var(--sos-dur) var(--sos-ease); }

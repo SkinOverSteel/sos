@@ -40,13 +40,13 @@ export function Breadcrumbs({ slug }: { slug: string }) {
           }}
         >
           <li>
-            <Link href="/" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
+            <Link prefetch={false} href="/" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
               Home
             </Link>
           </li>
           <li aria-hidden="true">›</li>
           <li>
-            <Link href="/learn" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
+            <Link prefetch={false} href="/learn" style={{ color: "var(--sos-text-md)", textDecoration: "none" }}>
               Learn
             </Link>
           </li>

@@ -13,24 +13,25 @@ const treatments: Partial<Record<Frame, Treatment>> = {
   amber: "duotone",
 };
 
-export function EditorialFrame({ frame, hero = false, treatment = treatments[frame] ?? "grain" }: {
+export function EditorialFrame({ frame, hero = false, priority = hero, treatment = treatments[frame] ?? "grain" }: {
   frame: Frame;
   hero?: boolean;
+  priority?: boolean;
   treatment?: Treatment;
 }) {
   const wide = panoramas.some(name => name === frame);
   return (
     <div className={hero ? "editorial-frame portrait" : "editorial-frame"} data-frame={frame} data-frame-treatment={treatment} aria-hidden="true">
-      <Image src={`/editorial/${frame}.webp`} alt="" width={wide ? 760 : 506} height={wide ? 246 : 506} unoptimized fetchPriority={hero ? "high" : undefined} loading={hero ? "eager" : "lazy"} />
+      <Image src={`/editorial/${frame}.webp`} alt="" width={wide ? 760 : 506} height={wide ? 246 : 506} sizes={wide ? "760px" : "506px"} fetchPriority={priority ? "high" : undefined} loading={priority ? "eager" : "lazy"} />
     </div>
   );
 }
 
-export function ArticleArt({ slug }: { slug: string }) {
+export function ArticleArt({ slug, priority = false }: { slug: string; priority?: boolean }) {
   const plate = plates[slug];
   return plate ? (
-    <Image className="engraved-plate" src={`/editorial/${plate[0]}.webp`} width={1536} height={plate[1]} unoptimized alt="" />
+    <Image className="engraved-plate" src={`/editorial/${plate[0]}.webp`} width={1536} height={plate[1]} sizes="(max-width: 900px) 95vw, 858px" loading={priority ? "eager" : "lazy"} alt="" />
   ) : (
-    <EditorialFrame frame={frames[slug] ?? "linen"} />
+    <EditorialFrame priority={priority} frame={frames[slug] ?? "linen"} />
   );
 }

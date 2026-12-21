@@ -6,8 +6,8 @@ export function EmergencyNotice({ ring = false }: { ring?: boolean }) {
       style={{
         border: "2px solid var(--sos-emergency)",
         background: "var(--sos-emergency-glow)",
-        borderRadius: "10px",
-        padding: "18px 20px",
+        borderRadius: "var(--sos-radius)",
+        padding: "clamp(10px, 3vw, 18px) clamp(12px, 3vw, 20px)",
         marginBottom: "28px",
         fontFamily: "var(--sos-sans)",
         color: "var(--sos-text-hi)",

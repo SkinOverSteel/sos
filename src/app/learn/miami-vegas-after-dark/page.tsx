@@ -173,7 +173,7 @@ export default function MiamiVegasAfterDark() {
         <p className="sos-kicker">Sources</p>
         <p className="sos-note">
           {SOURCES[slug].map(({ title, url }, index) => (
-            <span key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
+            <span id={"citation-" + (index + 1)} key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
           ))}
         </p>
       </div>

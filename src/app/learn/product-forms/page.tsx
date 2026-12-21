@@ -1,4 +1,4 @@
-import { ArticleShell } from "@/components/ArticleShell";
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -178,22 +178,6 @@ const flagList: React.CSSProperties = {
   lineHeight: 1.5,
 };
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section style={{ marginTop: "40px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
 
 function FormCard({
   label,

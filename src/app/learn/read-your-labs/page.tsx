@@ -1,4 +1,4 @@
-import { ArticleShell } from "@/components/ArticleShell";
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import { BindingDiagram } from "@/components/graphics/BindingDiagram";
 import type { Metadata } from "next";
@@ -200,10 +200,10 @@ export default function ReadYourLabsPage() {
         your clinician&apos;s job.
       </p>
 
-      <MarkerGroup title="The hormones" markers={HORMONES} />
+      <Section title="The hormones"><MarkerGroup markers={HORMONES} /></Section>
       <BindingDiagram />
-      <MarkerGroup title="The metabolism (the drivers underneath)" markers={METABOLIC} />
-      <MarkerGroup title="Safety baselines (before & during treatment)" markers={SAFETY} />
+      <Section title="The metabolism (the drivers underneath)"><MarkerGroup markers={METABOLIC} /></Section>
+      <Section title="Safety baselines (before & during treatment)"><MarkerGroup markers={SAFETY} /></Section>
 
       <Figure
         num={1}
@@ -333,19 +333,10 @@ const list: React.CSSProperties = {
   fontSize: "16px",
 };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
-  );
-}
 
-function MarkerGroup({ title, markers }: { title: string; markers: Marker[] }) {
+function MarkerGroup({ markers }: { markers: Marker[] }) {
   return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
+    <>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
         {markers.map((m) => (
           <div key={m.name} className="sos-card">
@@ -380,6 +371,6 @@ function MarkerGroup({ title, markers }: { title: string; markers: Marker[] }) {
           </div>
         ))}
       </div>
-    </section>
+    </>
   );
 }

@@ -22,31 +22,13 @@
   --color-copper: var(--sos-copper);
 }
 
-/* Dark is the canonical app theme (tokens default :root to the dark scale). */
+/* Steel surrounds the reading surface. */
 body {
   background: var(--sos-e0);
   color: var(--sos-text-md);
   font-family: var(--sos-sans);
   font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-smoothing: antialiased;
-}
-
-/* ---- film grain: a near-invisible fractal-noise overlay over the whole
-   viewport. It gives the dark ground the "forge floor" texture the brand
-   language promises and, more practically, breaks up the banding the large
-   hero gradient shows on wide OLED panels. pointer-events:none keeps it
-   inert; it's hidden for print and carries no motion. ---- */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: var(--sos-grain);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@media print {
-  body::after { display: none; }
 }
 
 ::selection {
@@ -2667,37 +2649,19 @@ a.sos-card:hover {
 }
 
 /* Shared Journal surfaces. */
-main:has(> :is(:is(.sos-paper, .sos-journal), .sos-journal-care)) {
+main:has(> :is(.sos-paper, .sos-journal, .sos-journal-care)) {
   background: var(--journal-paper);
 }
 .sos-header__brand {
   --sos-copper: var(--journal-bone);
   --sos-text-hi: var(--journal-bone);
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) {
   color-scheme: light;
   --journal-focus: var(--journal-accent);
   width: 100%;
-  --sos-e0: var(--journal-paper);
-  --sos-e1: var(--journal-panel);
-  --sos-e2: var(--journal-paper);
-  --sos-text-hi: var(--journal-ink);
-  --sos-text-md: var(--journal-body);
-  --sos-text-lo: var(--journal-muted);
-  --sos-line: var(--journal-rule);
-  --sos-line-soft: var(--journal-rule);
-  --sos-line-control: var(--journal-control);
-  --sos-copper: var(--journal-accent);
-  --sos-copper-hot: var(--journal-accent);
-
-  --sos-skin: inherit;
   --sos-copper-deep: var(--journal-accent);
-  --sos-copper-glow: rgb(51 95 91 / 9%);
-  --sos-grade-established: var(--journal-accent);
-  --sos-grade-emerging: var(--journal-accent);
-  --sos-grade-anecdote: var(--journal-accent);
-  --sos-emergency-hot: var(--journal-ink);
-  --sos-emergency: var(--journal-ink);
+  --sos-copper-glow: rgb(145 68 29 / 9%);
   --sos-emergency-glow: var(--journal-panel);
   --sos-steel: var(--journal-graphite);
   --sos-steel-2: var(--journal-steel);
@@ -2717,7 +2681,7 @@ main:has(> :is(:is(.sos-paper, .sos-journal), .sos-journal-care)) {
   color: var(--sos-text-md);
   font-family: var(--sos-sans);
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) :is(h1.sos-h1, .sos-page-head h1.sos-home__title, h2.sos-h2) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(h1.sos-h1, .sos-page-head h1.sos-home__title, h2.sos-h2) {
   font-family: var(--sos-serif);
   font-weight: 520;
   letter-spacing: -.04em;
@@ -2725,36 +2689,36 @@ main:has(> :is(:is(.sos-paper, .sos-journal), .sos-journal-care)) {
   line-height: 1.08;
   text-wrap: balance;
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) :is(h1.sos-h1, .sos-page-head h1.sos-home__title) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(h1.sos-h1, .sos-page-head h1.sos-home__title) {
   font-size: clamp(38px, 5.4vw, 60px);
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) :is(.sos-prose, .sos-page-head p:not(.sos-home__step)) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-prose, .sos-page-head p:not(.sos-home__step)) {
   font: 400 17px/1.6 var(--sos-sans);
 }
 /* Size modifiers must beat the journal `font` shorthand the way inline fontSize did. */
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) .sos-prose.sos-prose--sm {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-prose.sos-prose--sm {
   font-size: var(--sos-prose-sm);
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) .sos-prose.sos-prose--base {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-prose.sos-prose--base {
   font-size: var(--sos-prose-base);
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) .sos-prose.sos-prose--lg {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-prose.sos-prose--lg {
   font-size: var(--sos-prose-lg);
 }
 /* Figure captions keep the 14.5px caption measure, not the journal body clamp. */
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) .sos-figure__cap .sos-prose.sos-figure__prose {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-figure__cap .sos-prose.sos-figure__prose {
   font: inherit;
   font-size: inherit;
   line-height: inherit;
   color: inherit;
   margin: 0;
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) .sos-btn--primary {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-btn--primary {
   background: var(--journal-ink);
   color: var(--journal-panel);
   box-shadow: none;
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) :is(.sos-field, .sos-btn, .sos-map-frame button) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-field, .sos-btn, .sos-map-frame button) {
   min-height: 44px;
 }
 .sos-journal-care .sos-map-frame button { min-width: 44px; }
@@ -2776,12 +2740,12 @@ main:has(> :is(:is(.sos-paper, .sos-journal), .sos-journal-care)) {
   outline: var(--journal-focus-width) solid var(--journal-focus) !important;
   outline-offset: -3px;
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) .sos-field {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-field {
   background: var(--journal-panel);
   color: var(--journal-ink);
   border-color: var(--journal-control);
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) .sos-field:focus-visible {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-field:focus-visible {
   outline: 2px solid var(--journal-accent);
   outline-offset: 2px;
 }
@@ -2877,9 +2841,9 @@ main:has(> :is(:is(.sos-paper, .sos-journal), .sos-journal-care)) {
   --sos-emergency-hot: var(--journal-control-dark);
 
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) :is(.sos-btn, .sos-card, .sos-field, .sos-readout, .sos-home__panel, .sos-home__spine, .sos-map-frame),
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-btn, .sos-card, .sos-field, .sos-readout, .sos-home__panel, .sos-home__spine, .sos-map-frame),
 .sos-header :is(.sos-header__link, .sos-header__support) { border-radius: var(--journal-radius); }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) :is(.sos-btn--ghost, .sos-opt) { border-color: var(--journal-control); }
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-btn--ghost, .sos-opt) { border-color: var(--journal-control); }
 :is(.sos-paper, .sos-journal) .sos-home__panel--steel .sos-btn--primary {
   background: var(--journal-bone);
   color: var(--journal-graphite);
@@ -2894,10 +2858,10 @@ main:has(> :is(:is(.sos-paper, .sos-journal), .sos-journal-care)) {
   border-color: var(--journal-rule-dark);
   box-shadow: none;
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) :is(td, output, .sos-num, .cost-shares, .clinical-plate, .score-scale) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(td, output, .sos-num, .cost-shares, .clinical-plate, .score-scale) {
   font-variant-numeric: lining-nums tabular-nums;
 }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) :focus-visible { outline-offset: var(--journal-focus-offset); }
+:is(.sos-paper, .sos-journal, .sos-journal-care) :focus-visible { outline-offset: var(--journal-focus-offset); }
 :is(.sos-paper, .sos-journal) .sos-home__panel--steel :focus-visible { outline: 2px solid var(--journal-accent-dark); }
 
 :is(.sos-paper, .sos-journal) .sos-home__spine .stage-mark { color: var(--journal-muted-dark); }
@@ -2906,7 +2870,7 @@ main:has(> :is(:is(.sos-paper, .sos-journal), .sos-journal-care)) {
 :is(.sos-paper, .sos-journal) :is(.sos-home__step b, .sos-home__spine-n) { font-weight: 600; }
 :is(.sos-paper, .sos-journal) .sos-home__panel--steel { padding: var(--sos-space-6); }
 :is(.sos-paper, .sos-journal) :is(.sos-readout, .sos-card) { box-shadow: var(--journal-shadow); }
-:is(:is(.sos-paper, .sos-journal), .sos-journal-care) .sos-kicker {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-kicker {
   font-family: var(--sos-sans);
   letter-spacing: var(--journal-eyebrow-tracking);
 }

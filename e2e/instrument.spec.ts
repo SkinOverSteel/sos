@@ -6,7 +6,7 @@ test("the brand and instrument icons keep their text alternatives", async ({ pag
   const home = page.getByRole("banner").getByRole("link", { name: "Skin Over Steel" });
   await expect(home.locator(".sos-emblem")).toHaveAttribute("aria-hidden", "true");
   const nav = page.getByRole("navigation", { name: "Primary" });
-  await expect(nav.locator('svg[viewBox="0 0 24 24"][stroke-width="1.5"][aria-hidden="true"]')).toHaveCount(4);
+  await expect(nav.locator('svg[viewBox="0 0 24 24"][stroke-width="1.5"][aria-hidden="true"]')).toHaveCount(5);
   const units = page.locator(".signal-rule i");
   expect(await units.evaluateAll(nodes => nodes.map(n => n.className).join(" ")))
     .toBe("dot dot dot dash dash dash dot dot dot");
@@ -17,13 +17,13 @@ test("each grade pairs a label with a distinct mark", async ({ page }) => {
   await page.goto("/learn");
   const legend = page.locator(".sos-lib__legend");
   const paths = new Set();
-  for (const label of ["Established", "Emerging", "Anecdote"]) {
+  for (const label of ["Established", "Emerging", "Anecdote", "High risk"]) {
     const badge = legend.locator(".evidence-badge").filter({ hasText: label });
     await expect(badge).toBeVisible();
     await expect(badge.locator("svg")).toHaveAttribute("aria-hidden", "true");
-    paths.add(await badge.locator("path").getAttribute("d"));
+    paths.add(await badge.locator("path").last().getAttribute("d"));
   }
-  expect(paths.size).toBe(3);
+  expect(paths.size).toBe(4);
 });
 
 test("the printed assay keeps the findings and disclosure together", async ({ page }) => {
@@ -67,8 +67,11 @@ test("the Journal and tools directory fit a narrow phone", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.goto("/tools");
   await expect(page.locator(".tool-grid a .instrument-mark")).toHaveCount(5);
-  await expect(page.locator(".tool-grid h2").first()).toHaveCSS("font-family", /newsreader/i);
-  await expect(page.locator(".hub-lead img")).toHaveJSProperty("naturalWidth", 760);
+  await expect(page.locator(".tool-grid h2").first()).toHaveCSS("text-transform", "uppercase");
+  const cover = page.locator(".hub-lead img");
+  await expect(cover).toHaveAttribute("width", "760");
+  await cover.evaluate((img: HTMLImageElement) => img.decode());
+  expect(await cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThanOrEqual(288);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 

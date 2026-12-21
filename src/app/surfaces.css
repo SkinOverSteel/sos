@@ -21,7 +21,7 @@
     --reading-green: #74c99a;
     --reading-amber: #e5ba70;
   }
-  html main, html main :is(.sos-paper,.sos-journal,.sos-journal-care,.paper-surface) {
+  html main, html main :is(.sos-paper,.sos-journal,.sos-journal-care) {
     color-scheme: var(--reading-scheme, light);
     --sos-e0: var(--journal-paper);
     --sos-e1: var(--journal-panel);
@@ -82,14 +82,14 @@
     padding: clamp(14px,2vw,26px);
   }
   html body main h1 { text-transform: none; font-stretch: normal; font-family: var(--sos-serif); }
-  html[data-theme] body main :is(h2,h3) { text-transform: uppercase; font-stretch: condensed; font-family: var(--sos-sans); letter-spacing: .02em; }
+  html[data-theme] body main :is(h2,h3) { text-transform: uppercase !important; font-stretch: condensed !important; font-family: var(--sos-sans); letter-spacing: .02em; }
   html body :is(.journal-byline__dates,em,blockquote,.sos-pullquote) { color: var(--sos-copper); }
   html .sos-header__link[aria-current] { box-shadow: inset 0 -2px var(--sos-copper); }
   html body :is(.sos-num, td, th, output, data, .sos-unit, .sos-mono, .sos-readout, input[type=number], input[inputmode=numeric], input[inputmode=decimal], .lab-guide__example) {
     font-family: var(--sos-mono);
     font-variant-numeric: tabular-nums;
   }
-  html body :is(.sos-badge.evidence-badge, .sos-header__support) { border-radius: 999px; }
+  html body .sos-header__support { border-radius: 999px; }
   .theme-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
   .theme-choice input { accent-color: var(--sos-copper); }
 }
@@ -150,7 +150,7 @@
   .sos-reading .journal-byline { display: contents; }
   .journal-byline > p { margin-block: 12px; }
   .review-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font: 400 13px/1.5 var(--sos-sans); background: var(--journal-paper); position: sticky; top: 0; z-index: 4; padding-block: 9px; border-block: 1px solid var(--journal-rule); margin-bottom: 24px; }
-  .signal-opening .review-strip, .signal-opening .journal-byline .journal-byline__dates { grid-area: auto / 1 / auto / -1; }
+  .signal-opening .journal-byline .journal-byline__dates { grid-area: auto / 1 / auto / -1; }
   .sos-reading :is(h2,h3,[id]) { scroll-margin-top: 90px; }
   @media (min-width: 1080px) {
     .sos-reading:not(.sos-reading--solo) { grid-template-columns: minmax(0,858px) minmax(0,210px); }
@@ -158,7 +158,7 @@
   @media (max-width: 1079px) {
     .sos-reading { display: flex; flex-direction: column; }
     .sos-reading > article { width: 100%; }
-    .sos-reading .sos-toc { display: block; order: -1; max-height: 135px; overflow: auto; margin-bottom: 16px; }
+
   }
   @media (scripting: none) {
     .sos-metros__rows--collapsed { display: block; }
@@ -183,4 +183,46 @@
   @media (max-width: 1150px) {
     .evidence-cite:is(:hover,:focus-within) .cite-card { position: fixed; top: auto; bottom: 10px; }
   }
+}
+@media screen {
+  html body :focus-visible, html body .sos-skip:focus-visible {
+    outline: 2px solid var(--sos-signal) !important;
+    outline-offset: 3px !important;
+  }
+  .sos-progress { background-color: var(--sos-signal); }
+  html body :is(.sos-card,.sos-btn,.sos-entry,.sos-frame,.sos-field,.sos-lib__item,.sos-chip,details,select,input,textarea,button,[style*="border-radius"]):not(.evidence-badge,.sos-header__support,[style*="50%"]) {
+    border-radius: var(--sos-radius) !important;
+  }
+  .reading-paper article { overflow-wrap: anywhere; }
+  .sos-toc__link { scroll-margin-block: 5px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
+}
+@media screen {
+  .sos-home__journey .sos-home__spine-step { background: var(--sos-steel-2); border-radius: 2px; --ink-secondary: var(--sos-on-steel); }
+  html body .sos-header .sos-header__support { border-color: var(--sos-emergency); }
+  html[data-theme] body .sos-badge.evidence-badge { border-radius: 999px; }
+  .sos-journal-care .sos-map-frame { --bg-panel-elevated: var(--sos-steel-3); --sos-signal: #5cc8e0; }
+  .hub-lead .sos-figure--frame .sos-figure__frame { height: auto; }
+  .hub-lead .sos-figure--frame .sos-figure__frame img { height: auto; }
+
+  .sos-reading .sos-toc__link { line-height: 1.4; }
+  @media (max-width: 1079px) {
+    .sos-reading { padding-top: 14px; }
+    .sos-reading > article.sos-container:not(.signal-article):has(.journal-byline) { padding-top: 0; }
+  }
+  @media (max-width: 370px) {
+    .sos-header .sos-header__brand span span { font-size: 10px; }
+    .sos-header .search-launch { width: 32px; }
+    .sos-header .sos-header__link { font-size: 11px; }
+  }
+}
+@media screen {
+  .sos-home .sos-home__log .sos-home__more { color: var(--journal-accent-dark); }
+  .sos-header .sos-header__link[aria-current] { box-shadow: inset 0 -2px var(--sos-copper); }
+  .sos-map-frame .map-plot svg:focus-visible { outline: 2px solid var(--sos-signal) !important; outline-offset: 3px !important; }
+}
+@media (scripting: none) {
+  .requires-scripting, .sos-home__panel form, .sos-map-frame { display: none; }
 }

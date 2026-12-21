@@ -52,7 +52,10 @@ export default function NearMePage() {
         licensed compounding pharmacies and strength gyms.
       </HubLead>
 
-      <NearMeTool />
+      <noscript>
+        <p>ZIP matching runs on your device with JavaScript. Without it, browse the metros below or open the <Link href="/map">state and metro index</Link>.</p>
+      </noscript>
+      <div className="requires-scripting"><NearMeTool /></div>
 
       <section className="care-data">
         <div className="care-data__head">

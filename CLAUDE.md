@@ -37,9 +37,9 @@ cost-effective web application. Live at skinoversteel.com.
 | Grade | Shape | Field | Light |
 | --- | --- | --- | --- |
 | Established | Check | #5FB58A | #37704F |
-| Emerging | Bars | #D9A84E | #83600F |
-| Anecdote | Dot | #949FAB | #5C6873 |
-| High risk | Triangle | #FF4A3D | #9E3220 |
+| Emerging | Half circle | #D9A84E | #83600F |
+| Anecdote | Quotation mark | #949FAB | #5C6873 |
+| High risk | Filled triangle | #FF4A3D | #9E3220 |
 
 Use EvidenceBadge for an outlined label with a distinct shape. Established means
 the claim is supported by major clinical guidelines, strong and consistent
@@ -49,30 +49,15 @@ Anecdote marks individual reports, and High risk flags evidence of injury.
 
 ## Brand system
 
-Human Signal is the live field theme. See docs/design/field-theme.md and
-brand/tokens.css. Earlier HTML guides in brand/ document previous directions.
+Human Signal uses steel chrome and paper reading surfaces. See
+docs/design/field-theme.md, brand/tokens.css and src/app/surfaces.css.
 
-- Newsreader for editorial headings and long-form reading, IBM Plex Sans
-  for UI and summaries, system monospace for labels and instrument data.
-- Use copper (#E7A37A, --sos-skin) for human emphasis, static Morse
-  (··· ––– ···) and the decorative wave. Signal cyan (#5CC8E0,
-  --sos-signal) identifies actions, active states and data.
+- Use Newsreader for article titles and reading, IBM Plex Sans for UI and
+  IBM Plex Mono for numbers and units.
+- Copper marks editorial emphasis and active navigation. Reserve cyan for
+  instrumentation and focus, red for safety.
 - Keep clinician letterheads light and print pages on white.
-
-Warm palette (alternate, `.sos-paper`):
-- E0 #FAF5EE cream page · E1 #F4ECE1 panel · E2 #FFFFFF card · E3 #EFE4D5 raised
-- lines #E4D7C6 / #EFE6D9 · ink #2A2320 / #4C433B / #6B5F53
-- Accent terracotta #B0462A (hover #8E3620) — the ONLY warm color, ~10% of any
-  screen; a vital "blood-flow / warm-oil" read, deepened to clear AA on cream.
-- Grades deepened for cream: established #37704F, emerging #83600F, anecdote
-  #5C6873. Medical-emergency red #B81E12 — a deeper true-crimson, kept
-  deliberately distinct from the accent so a safety signal never reads as a CTA.
-Dark palette (alternate, `[data-theme="dark"]`):
-- E0 #12161A page · E1 #191E24 panel · E2 #21272E card · E3 #2A313A raised
-- lines #333B44 / #272E36 · text #E8EAEC / #AEB6BD / #8F99A3
-- Copper #C97438 (hover #E08A47) — the one warm color on dark
-Light palette (alternate, `[data-theme="light"]`; backs the clinician print
-export): bg #EFF1F2 (cool, not cream), ink #242A31, copper #B15C24, tint #F3E3D6.
+- Use .sos-paper for new reading surfaces. The .sos-journal alias is temporary.
 
 Voice:
 - UI = instrument voice: terse mono, factual, no confetti, no guilt.

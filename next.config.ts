@@ -59,6 +59,7 @@ const nextConfig: NextConfig = {
     root: path.join(__dirname),
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     // No remote images are used; keep the optimizer closed to third-party hosts.
     remotePatterns: [],
     dangerouslyAllowSVG: false,

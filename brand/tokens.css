@@ -93,28 +93,6 @@
   --sos-dur: 0.15s;
   --sos-dur-slow: 0.4s;
 
-  /* evidence grades — outline badges only, never filled */
-  --sos-grade-established: #5FA983;
-  --sos-grade-emerging: #CFA145;
-  --sos-grade-anecdote: #8B95A0;
-  --sos-grade-high-risk: var(--sos-emergency-hot);
-
-  /* ---- steel: the engineered material the warm skin rests on ----
-     "Skin over steel" made literal. A fixed graphite substrate, identical in
-     every theme (it is a material, not a mood): it carries the instruments,
-     the journey rail, and the page's base. Copper — not the warm terracotta
-     accent — is the one warm voice that reads on it. Contrast on #1B2227:
-     bone #E8E4DC ~13:1, mid #AEB4B6 ~7.8:1, copper-text #E08A47 ~5.6:1. */
-  --sos-steel: #1B2227;        /* the material */
-  --sos-steel-2: #242C33;      /* raised steel plane / inset control */
-  --sos-steel-3: #2E373F;      /* hover */
-  --sos-steel-line: #39434C;
-  --sos-steel-line-soft: #2A333B;
-  --sos-on-steel-hi: #E8E4DC;  /* bone, for titles on steel */
-  --sos-on-steel: #AEB4B6;     /* body on steel, ≥7:1 */
-  --sos-on-steel-lo: #9AA1A4;  /* quiet metadata on steel */
-  --sos-copper-on-steel: #E08A47;      /* text-safe copper on steel (~5.6:1) */
-  --sos-copper-on-steel-fill: #C97438; /* solid dots / edges / button face */
   --sos-steel-edge: inset 0 1px 0 rgba(255, 255, 255, 0.05); /* light catching a raised plane */
   --sos-steel-shadow: 0 18px 48px -26px rgba(12, 16, 20, 0.55);
   /* brushed finish: fine vertical grain + a raking sheen, layered on the
@@ -124,40 +102,7 @@
     linear-gradient(115deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0.05) 70%);
 }
 
-/* ---- dark (app canonical) ---- */
-:root, [data-theme="dark"] {
-  /* Render native controls, scrollbars, and autofill to match the theme, not
-     the visitor's OS setting — a cream page must not draw a dark scrollbar. */
-  color-scheme: dark;
-  --sos-e0: #12161A;   /* page / forge floor */
-  --sos-e1: #191E24;   /* panel */
-  --sos-e2: #21272E;   /* card */
-  --sos-e3: #2A313A;   /* raised / hover */
-  --sos-line: #333B44;
-  --sos-line-soft: #272E36;
-  --sos-text-hi: #E8EAEC;   /* bone */
-  --sos-text-md: #AEB6BD;
-  --sos-text-lo: #8F99A3;   /* 4.5:1 on E3, 5.0 on E2, 7.3 on E0 (was #78828B: 3.8 on E2) */
-  --sos-copper: #C97438;      /* the one warm voice, ~10% of any screen */
-  --sos-copper-hot: #E08A47;  /* hover / pressed */
-  --sos-copper-deep: #8A4519;
-  --sos-copper-glow: rgba(201, 116, 56, 0.14);
-  --sos-emergency: #E0563D;   /* semantic: medical emergency / HIGH RISK. Safety-critical use only, never decorative. Fills the v2.1 red-family slot. */
-  --sos-emergency-glow: rgba(224, 86, 61, 0.12);
-  --sos-emergency-hot: #F0705A;  /* small emergency text on a card (E2/E3), 5:1; the base red reads 4.0 there */
-
-  /* ---- material depth (dark) ----
-     "Skin over steel" is a light model, not just borders. On the dark canvas
-     depth is mostly shadow + a 1px lighter top edge where light would catch a
-     raised surface. Kept subtle: instrumentation, not drama. */
-  --sos-edge-hi: inset 0 1px 0 rgba(255, 255, 255, 0.045);  /* light on the top edge of a raised plane */
-  --sos-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --sos-shadow-2: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.55);
-  --sos-shadow-3: 0 4px 10px rgba(0, 0, 0, 0.35), 0 20px 48px -20px rgba(0, 0, 0, 0.6);
-  --sos-grain: 0.03;  /* film-grain overlay opacity; kills gradient banding on wide OLED */
-}
-
-/* ---- light (marketing / education) ---- */
+/* Light clinician letterhead */
 .sos-letterhead[data-theme="light"] {
   color-scheme: light;
   --sos-e0: #EFF1F2;   /* cold sheet — cool gray, never cream */
@@ -207,7 +152,7 @@
   --sos-copper: #d98a52;
   --sos-copper-hot: #e8a06a;
   --sos-copper-deep: #8b431d;
-  --sos-copper-glow: rgba(92, 200, 224, 0.10);
+  --sos-copper-glow: rgb(217 138 82 / 10%);
   --sos-signal: #5CC8E0;
   --sos-skin: #D98A52;        /* the human voice: Morse, italics, member marks */
   --sos-grade-established: #5FB58A;
@@ -240,8 +185,8 @@
   --sos-on-steel-hi: #ECEEF1;
   --sos-on-steel: #B9C1CB;
   --sos-on-steel-lo: #8E98A4;
-  --sos-copper-on-steel: #5CC8E0;
-  --sos-copper-on-steel-fill: #5CC8E0;
+  --sos-copper-on-steel: #e8a06a;
+  --sos-copper-on-steel-fill: #d98a52;
 }
 
 /* ---- signature: morse SOS divider (··· ––– ···) ---- */

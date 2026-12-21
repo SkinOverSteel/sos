@@ -38,7 +38,13 @@ export default function PrepPacketPage() {
         </Prose>
       </header>
 
-      <PrepPacketView />
+      <noscript>
+        <h2>Patient visit summary</h2>
+        <p>Print this sheet and fill it in by hand. Importing your saved tool results requires JavaScript.</p>
+        {["Main question", "Symptoms and timeline", "Medicines and supplements", "Lab values, units and dates", "Questions for your clinician"].map(label =>
+          <p className="py-8 border-b" key={label}>{label}</p>)}
+      </noscript>
+      <div className="requires-scripting"><PrepPacketView /></div>
     </div>
   );
 }

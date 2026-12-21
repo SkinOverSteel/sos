@@ -1,4 +1,4 @@
-import { ArticleShell } from "@/components/ArticleShell";
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -108,14 +108,5 @@ export default function GenericPde5ValuePage() {
       <Faq slug="generic-pde5-value" />
       <RelatedArticles slug="generic-pde5-value" />
     </ArticleShell>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
   );
 }

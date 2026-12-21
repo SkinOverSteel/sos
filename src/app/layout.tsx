@@ -25,6 +25,7 @@ const newsreader = localFont({
     { path: "./_fonts/newsreader-italic.woff2", weight: "200 800", style: "italic" },
   ],
   display: "swap",
+  preload: false,
   adjustFontFallback: "Times New Roman",
 });
 
@@ -35,6 +36,7 @@ const plexSans = localFont({
     { path: "./_fonts/ibm-plex-sans-italic.woff2", weight: "100 700", style: "italic" },
   ],
   display: "swap",
+  preload: false,
 });
 
 // Field page token: colors the mobile browser chrome (address bar) before the
@@ -92,7 +94,7 @@ export default function RootLayout({
           }}
         />
         <header className="sos-header">
-          <Link href="/" className="sos-header__brand">
+          <Link href="/" prefetch={false} className="sos-header__brand">
             <span className="morse-o" aria-hidden="true" />
             <Wordmark />
           </Link>
