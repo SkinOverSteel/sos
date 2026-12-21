@@ -8,13 +8,14 @@ const sections = [
   { href: "/learn", label: "Learn", stage: "understand" },
   { href: "/tools", label: "Tools", stage: "measure" },
   { href: "/near-me", label: "Near me", stage: "care" },
+  { href: "/directory", label: "Directory", stage: "care" },
   { href: "/log", label: "The Log", stage: "track" },
 ] as const;
 
 export function PrimaryNav() {
   const pathname = usePathname();
   const root = "/" + pathname.split("/")[1];
-  const section = root === "/map" ? "/near-me" : root === "/reputation-vs-label" ? "/learn" : root;
+  const section = root === "/map" ? "/near-me" : ["/reputation-vs-label", "/series", "/glossary"].includes(root) ? "/learn" : root;
   return (
     <nav className="sos-header__nav" aria-label="Primary">
       {sections.map(({ href, label, stage }) => (

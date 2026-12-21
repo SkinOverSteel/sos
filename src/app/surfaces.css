@@ -93,3 +93,32 @@
   .theme-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
   .theme-choice input { accent-color: var(--sos-copper); }
 }
+@media screen {
+  .standard { margin-block: 22px; }
+  .standard h2 { margin-top: 16px; font: 400 14px var(--sos-mono); color: var(--sos-copper); }
+  html body .sos-header__support { display: inline-flex; align-items: center; padding: 8px 12px; border: 1px solid var(--sos-emergency); color: var(--sos-text-hi); background: transparent; }
+  .sos-header .sos-header__support .stage-mark { color: var(--sos-emergency); }
+  .search-launch { display: grid; place-items: center; width: 44px; height: 44px; }
+  .article-search { margin: auto; padding: 24px; width: min(94%,640px); background: var(--sos-e1); color: var(--sos-text-hi); border: 1px solid var(--sos-line); }
+  .article-search::backdrop { background: rgb(0 0 0 / 65%); }
+  .article-search ul { overflow: auto; max-height: 52dvh; }
+  .article-search li a { display: block; padding: 10px; color: inherit; }
+  .article-search li:is([aria-selected=true],:hover) { background: var(--sos-e3); box-shadow: inset 3px 0 var(--sos-copper); }
+  .article-search small { color: var(--sos-text-md); }
+  .reference-index :is(section,li,dl div) { border-top: 1px solid var(--journal-rule); padding-block: 16px; }
+  .reference-index :is(h2,dt) { font-weight: 600; margin-bottom: 8px; }
+  .reference-index p { margin-block: 16px; }
+  .reference-index a { text-decoration: underline; }
+  @media (max-width: 1100px) {
+    .sos-header { flex-wrap: wrap; gap: 4px; }
+    .sos-header .sos-header__nav { display: grid; grid-template-columns: repeat(5,1fr); order: 3; flex-basis: 100%; margin: 0; gap: 0; }
+    .sos-header .sos-header__link { justify-content: center; padding-inline: 0; }
+    .search-launch { margin-left: auto; }
+  }
+  @media (max-width: 520px) {
+    html .sos-header { padding-inline: 10px; }
+    html body .sos-header .sos-header__support { padding-inline: 8px; }
+    .sos-header .sos-header__support .stage-mark { display: none; }
+    html .sos-header .sos-header__link { font-size: 12px; }
+  }
+}

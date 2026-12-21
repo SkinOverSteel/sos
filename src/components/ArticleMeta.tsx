@@ -37,7 +37,7 @@ export function ArticleMeta({
   if (!a) throw new Error(`Missing article byline: ${slug}`);
 
   const reviewLabel = a.reviewer
-    ? `Medically reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
+    ? `Reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
     : "Non-clinical editorial review";
 
   const plate = plates[slug];

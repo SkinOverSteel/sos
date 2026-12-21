@@ -1,5 +1,6 @@
 "use client";
 
+import { matchesArticle } from "@/lib/article-search";
 import { useId, useMemo, useRef, useState } from "react";
 import { ArticleArt } from "@/components/EditorialFrame";
 import Link from "next/link";
@@ -71,13 +72,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         .filter((a) => section === "all" || a.section === section)
         .filter((a) => series === "all" || a.afterHoursSeries === series)
         .filter((a) => grade === "all" || a.grade === grade)
-        .filter(
-          (a) =>
-            !needle ||
-            a.title.toLowerCase().includes(needle) ||
-            a.deck.toLowerCase().includes(needle) ||
-            a.summary.toLowerCase().includes(needle),
-        )
+        .filter(a => matchesArticle(a, needle))
         .slice()
         .sort(
           (a, b) =>
@@ -157,6 +152,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         </div>
 
         <div className="sos-lib__chips" role="group" aria-label="Filter by series">
+          <Link href="/series">Browse series</Link>
           {(["all", ...seriesIds] as const).map((id) => (
             <button
               key={id}

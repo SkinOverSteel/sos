@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { TrackClicks } from "@/components/TrackClicks";
 import { siteJsonLd } from "@/lib/jsonld";
 import { StageMark } from "@/components/graphics/Signals";
+import { ArticleSearch } from "@/components/ArticleSearch";
 import { PrimaryNav } from "@/components/PrimaryNav";
 import { Wordmark } from "@/components/Wordmark";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -94,6 +95,7 @@ export default function RootLayout({
             <Wordmark />
           </Link>
           <PrimaryNav />
+          <ArticleSearch />
           {/* Hard line 4: the support path is a permanent nav item, never buried. */}
           <a href="/support" className="sos-header__support">
             <StageMark stage="urgent" />
@@ -110,7 +112,20 @@ export default function RootLayout({
               <MorseSOS />
               <p className="sos-foot__tag">The signal, <em>answered.</em></p>
             </div>
-            <ThemeToggle />
+            <div className="standard">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <a className="sos-header__support" href="/support">Get support now</a>
+                <ThemeToggle />
+              </div>
+              <h2 id="standard-title">The standard</h2>
+              <nav aria-labelledby="standard-title" className="sos-foot__nav">
+                {[["methodology","Methodology"],["labs","Lab checklists"],["prep-packet","Prep packet"],
+                  ["authors","Authors"],["corrections","Corrections"],["disclosure","Disclosure"],
+                  ["accessibility","Accessibility"]].map(([path,label]) =>
+                  <Link className="sos-foot__link" prefetch={false} key={path} href={"/"+path}
+                    {...(path === "labs" ? { "data-track": "labs_entry", "data-track-from": "footer" } : {})}>{label}</Link>)}
+              </nav>
+            </div>
             <nav className="sos-foot__nav" aria-label="Footer">
               {[
                 { href: "/learn", label: "Learn" },
@@ -119,11 +134,11 @@ export default function RootLayout({
                 { href: "/near-me", label: "Near me" },
                 { href: "/log", label: "The Log" },
                 { href: "/directory", label: "Directory" },
-                { href: "/labs", label: "Lab checklists" },
-                { href: "/methodology", label: "How we grade" },
+                { href: "/series", label: "Series" },
+                { href: "/glossary", label: "Glossary" },
                 { href: "/about", label: "About" },
                 { href: "/privacy", label: "Privacy" },
-                { href: "/support", label: "Get support now" },
+                { href: "/updates", label: "Updates" },
               ].map((l) => (
                 <Link
                   key={l.href}
@@ -131,7 +146,6 @@ export default function RootLayout({
                   // Footer links are low-intent: don't prefetch a tool page's
                   // client chunk just because the reader reached the bottom.
                   prefetch={false}
-                  {...(l.href === "/labs" ? { "data-track": "labs_entry", "data-track-from": "footer" } : {})}
                   className="sos-foot__link"
                 >
                   {l.label}
