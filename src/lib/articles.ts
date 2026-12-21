@@ -16,6 +16,10 @@ export type Article = {
   cta?: ArticleCta;
   slug: string;
   title: string;
+  /** Shorter search-result title when the headline runs past ~42 chars. */
+  seoTitle?: string;
+  /** Search snippet when the reviewed summary is too short; never shown on the page. */
+  seoDescription?: string;
   /** One-line plain-English promise under the H1: what the reader gets. */
   deck: string;
   summary: string;
@@ -145,6 +149,7 @@ export const articles: Article[] = [
     afterHours: true,
     afterHoursSeries: "miami-after-hours",
     slug: "ghb-supplement-years",
+    seoTitle: "GHB’s history as a health-food supplement",
     title: "Before the club, GHB was on the supplement shelf",
     deck: "Bodybuilders heard a pitch about sleep and fat loss. Some clubgoers wanted connection without drinking. The poison reports arrived in 1990.",
     summary: "The health-food store history of GHB, the appeal of alcohol-free nightlife, consent, dependence and what prescription sodium oxybate actually treats.",
@@ -171,6 +176,7 @@ export const articles: Article[] = [
     afterHours: true,
     afterHoursSeries: "miami-after-hours",
     slug: "six-am-physique-check",
+    seoDescription: "Bodybuilding check-ins after a late night: fluid shifts, sleep loss, appetite and what an A1C blood test actually measures.",
     title: "The 6 a.m. physique check",
     deck: "You left the club, stepped on a hotel scale and decided your metabolism was broken. What can one morning actually tell you?",
     summary: "Bodybuilding check-ins after a late night, fluid shifts, sleep loss, appetite and what an A1C test measures.",
@@ -262,6 +268,7 @@ export const articles: Article[] = [
     afterHours: true,
     afterHoursSeries: "miami-after-hours",
     slug: "recovery-score",
+    seoDescription: "Sleep trackers, HRV, sleep apnea symptoms and how to bring useful observations from a wearable to a sleep evaluation.",
     title: "Recovery is more than a wearable score",
     deck: "Your ring says you’re ready. Your partner says you stopped breathing in your sleep. Which one gets your attention?",
     summary: "Sleep trackers, HRV, sleep apnea symptoms and how to bring useful observations to a sleep evaluation.",
@@ -772,6 +779,7 @@ export const articles: Article[] = [
   },
   {
     slug: "product-forms",
+    seoDescription: "Why a tablet, troche or vial can carry different risks, and how to check the label and source of a medicine you buy.",
     sourceNote: "Product availability and approval status change over time. Verify current status, and make decisions with a licensed clinician.",
     title: "What you're actually buying",
     deck:
@@ -944,6 +952,7 @@ export const articles: Article[] = [
     afterHours: true,
     afterHoursSeries: "miami-after-hours",
     slug: "miami-vegas-after-dark",
+    seoTitle: "Miami and Vegas after dark, for lifters",
     title: "A lifter’s guide to Miami and Vegas after dark",
     deck:
       "You can love a crowded dance floor and still want your Sunday. What to decide before the first round, which combinations can hurt you and when to call 911.",
@@ -957,6 +966,7 @@ export const articles: Article[] = [
   },
   {
     slug: "is-it-helping",
+    seoTitle: "Is it helping? Tracking an ED treatment",
     sourceNote: "General education. A clinician can interpret your record in the context of your health history.",
     title: "How to tell whether something is actually helping",
     deck:
@@ -973,6 +983,7 @@ export const articles: Article[] = [
     afterHours: true,
     afterHoursSeries: "chemsex",
     slug: "what-is-chemsex",
+    seoDescription: "What chemsex means, how to check for consent when drugs are involved and when someone needs emergency help right away.",
     title: "What does chemsex mean?",
     deck: "An invitation says “party and play.” What have you actually agreed to?",
     summary: "What chemsex means, how to check for consent when drugs are involved and when someone needs emergency help.",
@@ -1017,4 +1028,11 @@ export function articleSummary(slug: string): string {
   const article = articles.find((item) => item.slug === slug);
   if (!article) throw new Error(`Unknown article: ${slug}`);
   return article.summary;
+}
+
+/** Meta description: the search-only override when set, else the reviewed summary. */
+export function articleMetaDescription(slug: string): string {
+  const article = articles.find((item) => item.slug === slug);
+  if (!article) throw new Error(`Unknown article: ${slug}`);
+  return article.seoDescription ?? article.summary;
 }

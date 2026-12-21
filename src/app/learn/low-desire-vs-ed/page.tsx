@@ -17,11 +17,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("low-desire-vs-ed");
 
 export const metadata: Metadata = {
-  title: "Low desire vs. ED: wanting to, and being able to",
+  title: "Low desire vs. ED: telling them apart",
   description: articleDescription,
   alternates: { canonical: "/learn/low-desire-vs-ed" },
   openGraph: {
-    title: "Low desire vs. ED: wanting to, and being able to",
+    title: "Low desire vs. ED: telling them apart",
     description: articleDescription,
     url: `${SITE.url}/learn/low-desire-vs-ed`,
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Low desire vs. ED: wanting to, and being able to",
+    title: "Low desire vs. ED: telling them apart",
     description: articleDescription,
   },
 };

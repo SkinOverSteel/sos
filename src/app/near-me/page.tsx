@@ -9,23 +9,23 @@ import { KINDS, KIND_LABELS, META, STATES } from "@/lib/nearme";
 import { MetroList } from "@/components/nearme/MetroList";
 
 export const metadata: Metadata = {
-  title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
+  title: "TRT clinics and GLP-1 prescribers near me",
   description:
-    "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+    "Enter a US ZIP to find nearby testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies and gyms, from public registries. Businesses only.",
   alternates: { canonical: "/near-me" },
   openGraph: {
-    title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
+    title: "TRT clinics and GLP-1 prescribers near me",
     description:
-      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+      "Enter a US ZIP to find nearby testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies and gyms, from public registries. Businesses only.",
     url: `${SITE.url}/near-me`,
     siteName: SITE.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
+    title: "TRT clinics and GLP-1 prescribers near me",
     description:
-      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+      "Enter a US ZIP to find nearby testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies and gyms, from public registries. Businesses only.",
   },
 };
 

@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("trt-fertility");
 
 export const metadata: Metadata = {
-  title: "TRT and fertility: what to discuss before starting",
+  title: "TRT and fertility: what to ask first",
   description: articleDescription,
   alternates: { canonical: "/learn/trt-fertility" },
   openGraph: {
-    title: "TRT and fertility: what to discuss before starting",
+    title: "TRT and fertility: what to ask first",
     description: articleDescription,
     url: `${SITE.url}/learn/trt-fertility`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TRT and fertility: what to discuss before starting",
+    title: "TRT and fertility: what to ask first",
     description: articleDescription,
   },
 };

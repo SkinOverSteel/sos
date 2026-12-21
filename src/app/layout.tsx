@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     template: "%s | Skin Over Steel",
   },
   description:
-    "Evidence-graded men's sexual-health education, private self-assessment tools, and a transparent directory of licensed providers. The conversation your urologist doesn't have time for.",
+    "Evidence-graded men's sexual health education, private self-check tools and licensed providers. The conversation your urologist doesn't have time for.",
   alternates: {
     canonical: "/",
   },

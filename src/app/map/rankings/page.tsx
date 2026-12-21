@@ -6,23 +6,23 @@ import { KINDS, KIND_SHORT, META, METROS, miiBand, miiOpacity } from "@/lib/near
 import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
-  title: "Best US metros for men's metabolic health access, ranked",
+  title: "Best US metros for metabolic health access",
   description:
-    "The 20 street-scale metros ranked by the Metabolic Infrastructure Index: how much testosterone, GLP-1, compounding-pharmacy, and strength-gym access is actually within reach. A measure of infrastructure, not of the people who live there. Public sources; published methodology.",
+    "US metros ranked by access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and gyms, from public registry data. Businesses only.",
   alternates: { canonical: "/map/rankings" },
   openGraph: {
-    title: "Best US metros for men's metabolic health access, ranked",
+    title: "Best US metros for metabolic health access",
     description:
-      "The 20 street-scale metros ranked by the Metabolic Infrastructure Index: how much testosterone, GLP-1, compounding-pharmacy, and strength-gym access is actually within reach. A measure of infrastructure, not of the people who live there. Public sources; published methodology.",
+      "US metros ranked by access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and gyms, from public registry data. Businesses only.",
     url: `${SITE.url}/map/rankings`,
     siteName: SITE.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best US metros for men's metabolic health access, ranked",
+    title: "Best US metros for metabolic health access",
     description:
-      "The 20 street-scale metros ranked by the Metabolic Infrastructure Index: how much testosterone, GLP-1, compounding-pharmacy, and strength-gym access is actually within reach. A measure of infrastructure, not of the people who live there. Public sources; published methodology.",
+      "US metros ranked by access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and gyms, from public registry data. Businesses only.",
   },
 };
 

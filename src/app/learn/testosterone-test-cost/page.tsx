@@ -14,14 +14,15 @@ import { Prose } from "@/components/Prose";
 
 const SLUG = "testosterone-test-cost";
 const TITLE = "What a testosterone blood test costs without insurance";
+const META_TITLE = "Testosterone test cost without insurance";
 const DESCRIPTION = articleSummary("testosterone-test-cost");
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: META_TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `/learn/${SLUG}` },
   openGraph: {
-    title: TITLE,
+    title: META_TITLE,
     description: DESCRIPTION,
     url: `${SITE.url}/learn/${SLUG}`,
     siteName: SITE.name,
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: META_TITLE,
     description: DESCRIPTION,
   },
 };

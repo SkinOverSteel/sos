@@ -3,6 +3,7 @@
 // Limits mirror SEO_LIMITS in src/lib/page-metadata.ts; keep them in sync.
 //
 //   npm run seo:check            report only (exit 0)
+//   postbuild runs it with --strict, so a regression fails the build.
 //   npm run seo:check -- --strict fail on any problem
 //   npm run seo:check -- --json   machine-readable output
 //

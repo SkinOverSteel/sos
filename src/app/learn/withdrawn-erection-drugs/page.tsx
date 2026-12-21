@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("withdrawn-erection-drugs");
 
 export const metadata: Metadata = {
-  title: "What happened to these nine ED treatments and products?",
+  title: "Withdrawn ED treatments: what happened",
   description: articleDescription,
   alternates: { canonical: "/learn/withdrawn-erection-drugs" },
   openGraph: {
-    title: "What happened to these nine ED treatments and products?",
+    title: "Withdrawn ED treatments: what happened",
     description: articleDescription,
     url: `${SITE.url}/learn/withdrawn-erection-drugs`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "What happened to these nine ED treatments and products?",
+    title: "Withdrawn ED treatments: what happened",
     description: articleDescription,
   },
 };

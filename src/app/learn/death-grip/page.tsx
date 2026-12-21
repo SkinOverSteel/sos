@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("death-grip");
 
 export const metadata: Metadata = {
-  title: "Death grip and delayed orgasm: what the evidence says",
+  title: "Death grip and delayed orgasm, explained",
   description: articleDescription,
   alternates: { canonical: "/learn/death-grip" },
   openGraph: {
-    title: "Death grip and delayed orgasm: what the evidence says",
+    title: "Death grip and delayed orgasm, explained",
     description: articleDescription,
     url: `${SITE.url}/learn/death-grip`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Death grip and delayed orgasm: what the evidence says",
+    title: "Death grip and delayed orgasm, explained",
     description: articleDescription,
   },
 };

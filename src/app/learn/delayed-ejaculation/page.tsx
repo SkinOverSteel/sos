@@ -17,11 +17,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("delayed-ejaculation");
 
 export const metadata: Metadata = {
-  title: "Delayed ejaculation: when the finish line keeps moving",
+  title: "Delayed ejaculation, explained",
   description: articleDescription,
   alternates: { canonical: "/learn/delayed-ejaculation" },
   openGraph: {
-    title: "Delayed ejaculation: when the finish line keeps moving",
+    title: "Delayed ejaculation, explained",
     description: articleDescription,
     url: `${SITE.url}/learn/delayed-ejaculation`,
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Delayed ejaculation: when the finish line keeps moving",
+    title: "Delayed ejaculation, explained",
     description: articleDescription,
   },
 };

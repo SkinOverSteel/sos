@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("shockwave-therapy");
 
 export const metadata: Metadata = {
-  title: "Shockwave therapy: the regenerative promise, graded",
+  title: "Shockwave therapy for ED, graded",
   description: articleDescription,
   alternates: { canonical: "/learn/shockwave-therapy" },
   openGraph: {
-    title: "Shockwave therapy: the regenerative promise, graded",
+    title: "Shockwave therapy for ED, graded",
     description: articleDescription,
     url: `${SITE.url}/learn/shockwave-therapy`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shockwave therapy: the regenerative promise, graded",
+    title: "Shockwave therapy for ED, graded",
     description: articleDescription,
   },
 };

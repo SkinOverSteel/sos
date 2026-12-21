@@ -13,12 +13,12 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "US metabolic infrastructure map",
   description:
-    "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
+    "A US hex map scoring access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and gyms from 0 to 100, from public sources. Businesses only.",
   alternates: { canonical: "/near-me" },
   openGraph: {
     title: "US metabolic infrastructure map",
     description:
-      "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
+      "A US hex map scoring access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and gyms from 0 to 100, from public sources. Businesses only.",
     url: `${SITE.url}/near-me`,
     siteName: SITE.name,
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "US metabolic infrastructure map",
     description:
-      "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
+      "A US hex map scoring access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and gyms from 0 to 100, from public sources. Businesses only.",
   },
 };
 

@@ -10,12 +10,12 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "How we review",
   description:
-    "How we grade evidence, check sources, credit reviewers, and correct errors.",
+    "How Skin Over Steel grades evidence, checks sources, credits clinical reviewers and corrects errors, with each of the four evidence grades defined.",
   alternates: { canonical: "/methodology" },
   openGraph: {
     title: "How we review",
     description:
-      "How we grade evidence, check sources, credit reviewers, and correct errors.",
+      "How Skin Over Steel grades evidence, checks sources, credits clinical reviewers and corrects errors, with each of the four evidence grades defined.",
     url: `${SITE.url}/methodology`,
     siteName: SITE.name,
     type: "website",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "How we review",
     description:
-      "How we grade evidence, check sources, credit reviewers, and correct errors.",
+      "How Skin Over Steel grades evidence, checks sources, credits clinical reviewers and corrects errors, with each of the four evidence grades defined.",
   },
 };
 

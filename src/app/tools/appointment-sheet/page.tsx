@@ -9,15 +9,16 @@ import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/appointment-sheet`;
 const TITLE = "Appointment sheet: what to bring to a urology or men's-health visit";
+const META_TITLE = "Appointment sheet for a urology visit";
 const DESCRIPTION =
-  "Put what changed, your SHIM score, everything you take, the labs you have and your questions on one printed page before an erectile-function or testosterone appointment. Private: nothing is saved or sent.";
+  "Put what changed, your SHIM score, your medications, labs and questions on one printed page before an ED or testosterone visit. Nothing is saved or sent.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: META_TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/tools/appointment-sheet" },
   openGraph: {
-    title: TITLE,
+    title: META_TITLE,
     description: DESCRIPTION,
     url: URL,
     siteName: SITE.name,
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: META_TITLE,
     description: DESCRIPTION,
   },
 };

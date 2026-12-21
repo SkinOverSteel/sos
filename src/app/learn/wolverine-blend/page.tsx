@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("wolverine-blend");
 
 export const metadata: Metadata = {
-  title: "The Wolverine Blend: how two peptides became a meme",
+  title: "The Wolverine Blend: BPC-157 and TB-500",
   description: articleDescription,
   alternates: { canonical: "/learn/wolverine-blend" },
   openGraph: {
-    title: "The Wolverine Blend: how two peptides became a meme",
+    title: "The Wolverine Blend: BPC-157 and TB-500",
     description: articleDescription,
     url: `${SITE.url}/learn/wolverine-blend`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Wolverine Blend: how two peptides became a meme",
+    title: "The Wolverine Blend: BPC-157 and TB-500",
     description: articleDescription,
   },
 };

@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("honey-packets");
 
 export const metadata: Metadata = {
-  title: "That $5 'horny honey' packet is unregulated Viagra",
+  title: "'Horny honey' packets and hidden ED drugs",
   description: articleDescription,
   alternates: { canonical: "/learn/honey-packets" },
   openGraph: {
-    title: "That $5 'horny honey' packet is unregulated Viagra",
+    title: "'Horny honey' packets and hidden ED drugs",
     description: articleDescription,
     url: `${SITE.url}/learn/honey-packets`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "That $5 'horny honey' packet is unregulated Viagra",
+    title: "'Horny honey' packets and hidden ED drugs",
     description: articleDescription,
   },
 };

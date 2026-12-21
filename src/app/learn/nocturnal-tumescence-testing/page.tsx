@@ -14,11 +14,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("nocturnal-tumescence-testing");
 
 export const metadata: Metadata = {
-  title: "Overnight erection testing (NPT), explained",
+  title: "Overnight erection test (NPT), explained",
   description: articleDescription,
   alternates: { canonical: "/learn/nocturnal-tumescence-testing" },
   openGraph: {
-    title: "Overnight erection testing (NPT), explained",
+    title: "Overnight erection test (NPT), explained",
     description: articleDescription,
     url: `${SITE.url}/learn/nocturnal-tumescence-testing`,
     siteName: SITE.name,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Overnight erection testing (NPT), explained",
+    title: "Overnight erection test (NPT), explained",
     description: articleDescription,
   },
 };

@@ -41,8 +41,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!r) return {};
   const name = r.metro ? r.metro.name : r.state!.name;
   const total = r.metro ? r.metro.total : r.state!.total;
-  const title = `${name} metabolic infrastructure map`;
-  const description = `${name} on a hex grid: ${total} testosterone clinics, GLP-1 prescribers, compounding pharmacies, and gyms from public registries, scored 0–100 per hex. Businesses only.`;
+  // A metro can share its name with a state (New York); keep titles unique.
+  const label = r.metro && STATES.some((s) => s.name === r.metro!.name) ? `${name} metro` : name;
+  const title = `${label} TRT & GLP-1 map`;
+  const description = `${label}: ${total.toLocaleString("en-US")} TRT clinics, GLP-1 prescribers, compounding pharmacies and gyms from public registries, scored 0–100 per hex. Businesses only.`;
   const canonical = `/map/${region}`;
   return {
     title,

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { SITE } from "@/lib/site";
 import { MorseSOS } from "@/components/MorseSOS";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { SituationMark, StageMark } from "@/components/graphics/Signals";
@@ -13,6 +15,18 @@ import { articleCount, articles } from "@/lib/articles";
 import { ROUTES } from "@/lib/routes";
 import { liveTools } from "@/lib/tools";
 import { Prose } from "@/components/Prose";
+
+const HOME_TITLE = "Men's sexual health, evidence-graded | Skin Over Steel";
+const HOME_DESCRIPTION = "Evidence-graded men's sexual health education, private self-check tools and licensed providers. The conversation your urologist doesn't have time for.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { title: HOME_TITLE, description: HOME_DESCRIPTION, url: SITE.url, siteName: SITE.name, type: "website" },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION },
+};
+
 
 // The site-wide WebSite + Organization graph is emitted once in the root
 // layout (see lib/jsonld.ts → siteJsonLd), so the homepage no longer repeats it.

@@ -16,11 +16,11 @@ import { Prose } from "@/components/Prose";
 const summary = articleSummary("penile-injections");
 
 export const metadata: Metadata = {
-  title: "Penile injections, when pills aren't enough",
+  title: "Penile injections for ED, explained",
   description: summary,
   alternates: { canonical: "/learn/penile-injections" },
   openGraph: {
-    title: "Penile injections, when pills aren't enough",
+    title: "Penile injections for ED, explained",
     description: summary,
     url: `${SITE.url}/learn/penile-injections`,
     siteName: SITE.name,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Penile injections, when pills aren't enough",
+    title: "Penile injections for ED, explained",
     description: summary,
   },
 };

@@ -7,12 +7,12 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+    "What Skin Over Steel collects, and what it doesn't. The self-check tools run in your browser, we set no tracking cookies, and we sell nothing.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     title: "Privacy",
     description:
-      "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+      "What Skin Over Steel collects, and what it doesn't. The self-check tools run in your browser, we set no tracking cookies, and we sell nothing.",
     url: `${SITE.url}/privacy`,
     siteName: SITE.name,
     type: "website",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Privacy",
     description:
-      "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+      "What Skin Over Steel collects, and what it doesn't. The self-check tools run in your browser, we set no tracking cookies, and we sell nothing.",
   },
 };
 

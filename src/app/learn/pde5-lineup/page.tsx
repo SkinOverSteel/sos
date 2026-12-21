@@ -17,11 +17,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("pde5-lineup");
 
 export const metadata: Metadata = {
-  title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
+  title: "Sildenafil vs. tadalafil and other PDE5s",
   description: articleDescription,
   alternates: { canonical: "/learn/pde5-lineup" },
   openGraph: {
-    title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
+    title: "Sildenafil vs. tadalafil and other PDE5s",
     description: articleDescription,
     url: `${SITE.url}/learn/pde5-lineup`,
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
+    title: "Sildenafil vs. tadalafil and other PDE5s",
     description: articleDescription,
   },
 };

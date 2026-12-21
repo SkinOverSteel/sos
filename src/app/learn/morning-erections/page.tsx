@@ -17,11 +17,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("morning-erections");
 
 export const metadata: Metadata = {
-  title: "Morning erections: the signal you wake up with",
+  title: "Morning erections: what changes mean",
   description: articleDescription,
   alternates: { canonical: "/learn/morning-erections" },
   openGraph: {
-    title: "Morning erections: the signal you wake up with",
+    title: "Morning erections: what changes mean",
     description: articleDescription,
     url: `${SITE.url}/learn/morning-erections`,
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Morning erections: the signal you wake up with",
+    title: "Morning erections: what changes mean",
     description: articleDescription,
   },
 };

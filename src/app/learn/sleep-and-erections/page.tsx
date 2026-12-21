@@ -17,11 +17,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("sleep-and-erections");
 
 export const metadata: Metadata = {
-  title: "Sleep and erections: the overnight connection",
+  title: "Sleep, sleep apnea and erections",
   description: articleDescription,
   alternates: { canonical: "/learn/sleep-and-erections" },
   openGraph: {
-    title: "Sleep and erections: the overnight connection",
+    title: "Sleep, sleep apnea and erections",
     description: articleDescription,
     url: `${SITE.url}/learn/sleep-and-erections`,
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sleep and erections: the overnight connection",
+    title: "Sleep, sleep apnea and erections",
     description: articleDescription,
   },
 };

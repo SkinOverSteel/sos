@@ -20,7 +20,9 @@ function articleFor(slug: string) {
 }
 
 export function afterHoursMetadata(slug: string): Metadata {
-  const { title, summary: description } = articleFor(slug);
+  const { title: headline, seoTitle, summary, seoDescription } = articleFor(slug);
+  const description = seoDescription ?? summary;
+  const title = seoTitle ?? headline;
   const canonical = `/learn/${slug}`;
   return {
     title, description, alternates: { canonical },

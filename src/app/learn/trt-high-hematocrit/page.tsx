@@ -17,11 +17,11 @@ const articleDescription = articleSummary("trt-high-hematocrit");
 
 export const metadata: Metadata = {
   title:
-    "High hematocrit on TRT: what to ask your prescriber",
+    "High hematocrit on TRT: what to ask",
   description: articleDescription,
   alternates: { canonical: "/learn/trt-high-hematocrit" },
   openGraph: {
-    title: "High hematocrit on TRT: what to ask your prescriber",
+    title: "High hematocrit on TRT: what to ask",
     description: articleDescription,
     url: `${SITE.url}/learn/trt-high-hematocrit`,
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "High hematocrit on TRT: what to ask your prescriber",
+    title: "High hematocrit on TRT: what to ask",
     description: articleDescription,
   },
 };

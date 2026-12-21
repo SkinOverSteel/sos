@@ -20,11 +20,14 @@ export type Entry = {
   dailymedSetId: string;
   status: "draft" | "published";
   lastVerified: string;
+  /** Shorter search-result title when the article headline runs long. */
+  seoTitle?: string;
 };
 
 const entries = [
   {
     slug: "cabergoline",
+    seoTitle: "Cabergoline, prolactin and refractory time",
     brand: "Cabergoline",
     generic: "cabergoline tablets",
     schedule: "Rx",
@@ -37,6 +40,7 @@ const entries = [
   },
   {
     slug: "arimidex",
+    seoTitle: "Anastrozole on TRT: chasing low estradiol",
     brand: "Arimidex",
     generic: "anastrozole",
     schedule: "Rx",
@@ -49,6 +53,7 @@ const entries = [
   },
   {
     slug: "clomid",
+    seoTitle: "Clomid after steroids: back to normal?",
     brand: "Clomid",
     generic: "clomiphene citrate",
     schedule: "Rx",
@@ -97,6 +102,7 @@ const entries = [
   },
   {
     slug: "methamphetamine",
+    seoTitle: "Prescription methamphetamine: the label",
     brand: "Prescription methamphetamine",
     generic: "methamphetamine hydrochloride",
     schedule: "CII",
@@ -109,6 +115,7 @@ const entries = [
   },
   {
     slug: "spravato",
+    seoTitle: "Spravato: ketamine therapy and its label",
     brand: "Spravato",
     generic: "esketamine hydrochloride",
     schedule: "CIII",
@@ -121,6 +128,7 @@ const entries = [
   },
   {
     slug: "marinol",
+    seoTitle: "Marinol: the limits of “prescription weed”",
     brand: "Marinol",
     generic: "dronabinol",
     schedule: "CIII",
@@ -133,6 +141,7 @@ const entries = [
   },
   {
     slug: "epidiolex",
+    seoTitle: "Prescription CBD vs. the gummy aisle",
     brand: "Epidiolex",
     generic: "cannabidiol",
     schedule: "Rx",
@@ -145,6 +154,7 @@ const entries = [
   },
   {
     slug: "provigil",
+    seoTitle: "Provigil after an all-nighter",
     brand: "Provigil",
     generic: "modafinil",
     schedule: "CIV",
@@ -157,6 +167,7 @@ const entries = [
   },
   {
     slug: "lyrica",
+    seoTitle: "Lyrica’s two very different reputations",
     brand: "Lyrica",
     generic: "pregabalin",
     schedule: "CV",
@@ -169,6 +180,7 @@ const entries = [
   },
   {
     slug: "xanax",
+    seoTitle: "Xanax: nerves vs. panic disorder",
     brand: "Xanax",
     generic: "alprazolam",
     schedule: "CIV",
@@ -193,6 +205,7 @@ const entries = [
   },
   {
     slug: "depo-testosterone",
+    seoTitle: "TRT and the number on your gym app",
     brand: "Depo-Testosterone",
     generic: "testosterone cypionate",
     schedule: "CIII",
@@ -205,6 +218,7 @@ const entries = [
   },
   {
     slug: "genotropin",
+    seoTitle: "Growth hormone pitch vs. the strength test",
     brand: "Genotropin",
     generic: "somatropin",
     schedule: "Rx",
@@ -229,6 +243,7 @@ const entries = [
   },
   {
     slug: "vyleesi",
+    seoTitle: "PT-141 (Vyleesi): desire and the trials",
     brand: "Vyleesi",
     generic: "bremelanotide",
     schedule: "Rx",

@@ -9,12 +9,12 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects.",
+    "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects, with evidence-graded education.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About",
     description:
-      "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects.",
+      "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects, with evidence-graded education.",
     url: `${SITE.url}/about`,
     siteName: SITE.name,
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About",
     description:
-      "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects.",
+      "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects, with evidence-graded education.",
   },
 };
 

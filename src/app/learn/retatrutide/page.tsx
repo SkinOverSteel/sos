@@ -19,7 +19,7 @@ const title = "Retatrutide: what the TRIUMPH-1 trial found";
 const description = articleSummary("retatrutide");
 
 export const metadata: Metadata = {
-  title: "Retatrutide (LY3437943): trial data, legal status, and the gray market",
+  title: "Retatrutide: trial data and legal status",
   description,
   alternates: { canonical: `/learn/${slug}` },
   openGraph: {

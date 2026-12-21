@@ -19,7 +19,7 @@ const title = "ATX-304 and metabolism: what the human trials measured";
 const description = articleSummary("atx-304");
 
 export const metadata: Metadata = {
-  title: "ATX-304 (ATX304): human trials, fat loss, and safety",
+  title: "ATX-304: human trials, fat loss and safety",
   description,
   alternates: { canonical: `/learn/${slug}` },
   openGraph: {

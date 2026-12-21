@@ -17,11 +17,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("venous-leak");
 
 export const metadata: Metadata = {
-  title: "Venous leak: when the problem is holding, not getting",
+  title: "Venous leak: tests and what to ask",
   description: articleDescription,
   alternates: { canonical: "/learn/venous-leak" },
   openGraph: {
-    title: "Venous leak: when the problem is holding, not getting",
+    title: "Venous leak: tests and what to ask",
     description: articleDescription,
     url: `${SITE.url}/learn/venous-leak`,
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Venous leak: when the problem is holding, not getting",
+    title: "Venous leak: tests and what to ask",
     description: articleDescription,
   },
 };

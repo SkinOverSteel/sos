@@ -24,11 +24,11 @@ export async function generateMetadata({
   if (!guide) return {};
   const canonical = `/guides/labs-and-cost/${guide.slug}`;
   return {
-    title: guide.title,
+    title: guide.seoTitle ?? guide.title,
     description: guide.description,
     alternates: { canonical },
     openGraph: {
-      title: guide.title,
+      title: guide.seoTitle ?? guide.title,
       description: guide.description,
       url: `${SITE.url}${canonical}`,
       siteName: SITE.name,
@@ -36,7 +36,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: guide.title,
+      title: guide.seoTitle ?? guide.title,
       description: guide.description,
     },
   };

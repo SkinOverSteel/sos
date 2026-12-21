@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("cialis-pre-workout");
 
 export const metadata: Metadata = {
-  title: "Why bodybuilders take Cialis as a pre-workout",
+  title: "Why bodybuilders take Cialis pre-workout",
   description: articleDescription,
   alternates: { canonical: "/learn/cialis-pre-workout" },
   openGraph: {
-    title: "Why bodybuilders take Cialis as a pre-workout",
+    title: "Why bodybuilders take Cialis pre-workout",
     description: articleDescription,
     url: `${SITE.url}/learn/cialis-pre-workout`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Why bodybuilders take Cialis as a pre-workout",
+    title: "Why bodybuilders take Cialis pre-workout",
     description: articleDescription,
   },
 };

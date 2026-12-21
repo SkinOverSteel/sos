@@ -7,7 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/stage-geo.mjs",
     "build": "next build",
-    "postbuild": "node scripts/check-jsx-whitespace.mjs",
+    "postbuild": "node scripts/check-jsx-whitespace.mjs && node scripts/check-meta.mjs --strict",
     "start": "next start",
     "lint": "eslint --quiet",
     "lint:guardrails": "node scripts/check-eslint-guardrails.mjs",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageMetadata, seoProblems, TITLE_SUFFIX } from "@/lib/page-metadata";
+import { cityListingCopy, pageMetadata, seoProblems, TITLE_SUFFIX } from "@/lib/page-metadata";
 
 describe("pageMetadata", () => {
   it("keeps title and description identical across canonical, OG and Twitter", () => {
@@ -21,5 +21,23 @@ describe("seoProblems", () => {
     expect(seoProblems("Ok", "short")[0]).toMatch(/< 110/);
     expect(seoProblems("Ok", "x".repeat(161))[0]).toMatch(/> 160/);
     expect(seoProblems("Ok", undefined)).toContain("description: missing");
+  });
+});
+
+describe("city listing copy", async () => {
+  const { CITIES } = await import("@/lib/nearme-cities");
+  const { STATES } = await import("@/lib/nearme");
+  const stateName = (st: string) => STATES.find((s) => s.code === st)?.name ?? st;
+  // Worst-case count string from honestListingCount.
+  const counts = ["1 clinic listed", "9999 clinics listed, 999 specialist practices"];
+  it("fits every eligible city, both kinds, short and long counts", () => {
+    const failures: string[] = [];
+    for (const c of CITIES) for (const kind of c.pages) for (const count of counts) {
+      const label = kind === "trt" ? "TRT clinics" : "GLP-1 prescribers";
+      const { title, description } = cityListingCopy({ label, city: c.city, state: c.state, stateName: stateName(c.state), count });
+      const p = seoProblems(title + TITLE_SUFFIX, description);
+      if (p.length) failures.push(`${c.city}, ${c.state} ${kind}: ${p.join("; ")} | ${title}`);
+    }
+    expect(failures).toEqual([]);
   });
 });

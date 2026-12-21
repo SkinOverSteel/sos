@@ -13,12 +13,12 @@ const URL = `${SITE.url}/tools/treatment-cost`;
 export const metadata: Metadata = {
   title: "ED & TRT treatment-cost estimator",
   description:
-    "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
+    "Add up the real cost of ED medication or testosterone therapy, from labs and consults to refills, across pharmacy cash, discount cards and clinic bundles.",
   alternates: { canonical: "/tools/treatment-cost" },
   openGraph: {
     title: "ED & TRT treatment-cost estimator",
     description:
-      "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
+      "Add up the real cost of ED medication or testosterone therapy, from labs and consults to refills, across pharmacy cash, discount cards and clinic bundles.",
     url: `${SITE.url}/tools/treatment-cost`,
     siteName: SITE.name,
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ED & TRT treatment-cost estimator",
     description:
-      "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
+      "Add up the real cost of ED medication or testosterone therapy, from labs and consults to refills, across pharmacy cash, discount cards and clinic bundles.",
   },
 };
 

@@ -12,6 +12,8 @@ export type GuideFaq = {
 export type LabCostGuide = {
   slug: string;
   title: string;
+  /** Shorter search-result title when the headline runs past ~42 chars. */
+  seoTitle?: string;
   description: string;
   kicker: string;
   evidenceGrade: "established" | "emerging" | "anecdote" | "high-risk";
@@ -33,6 +35,7 @@ export const labCostGuides: LabCostGuide[] = [
   {
     slug: "normal-total-t-low-free-t",
     title: "Why can free testosterone be low when total T is normal?",
+    seoTitle: "Normal total T but low free T: why",
     description:
       "Why a normal total testosterone result can still leave bioavailable and free testosterone low when SHBG is elevated, and how to calculate it before your visit.",
     kicker: "Lab Interpretation Guide",
@@ -91,6 +94,7 @@ export const labCostGuides: LabCostGuide[] = [
     slug: "core-lab-panel-context",
     title:
       "How to read a sample testosterone lab report",
+    seoTitle: "How to read a testosterone lab report",
     description:
       "Use a sample report to find the three inputs for a free testosterone estimate and decide what questions to bring to your clinician.",
     kicker: "Lab Panel Guide",
@@ -136,8 +140,9 @@ export const labCostGuides: LabCostGuide[] = [
     slug: "ed-medication-pricing",
     title:
       "How to compare an ED prescription with a subscription",
+    seoTitle: "ED prescription vs. subscription cost",
     description:
-      "Compare the same number of sildenafil tablets over a year, including visits, shipping and recurring fees.",
+      "Compare the same number of sildenafil tablets over a year, including visits, shipping and recurring fees, to see the real cost.",
     kicker: "Cost & Access Guide",
     evidenceGrade: "established",
     sources: [

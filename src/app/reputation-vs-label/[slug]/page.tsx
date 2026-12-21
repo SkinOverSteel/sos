@@ -61,11 +61,16 @@ async function lookup({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { entry, article, path } = await lookup(props);
+  const seoTitle = entry.seoTitle ?? article.title;
+  // Pad very short label summaries so the snippet clears ~110 chars.
+  const description = entry.labelTruth.length < 110
+    ? `${entry.labelTruth} Compare its reputation with the FDA label.`
+    : entry.labelTruth;
   return {
-    title: article.title,
-    description: entry.labelTruth,
+    title: seoTitle,
+    description,
     alternates: { canonical: path },
-    openGraph: { title: article.title, description: entry.labelTruth, url: SITE.url + path, type: "article" },
+    openGraph: { title: seoTitle, description, url: SITE.url + path, type: "article" },
   };
 }
 

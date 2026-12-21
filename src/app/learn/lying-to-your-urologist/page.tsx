@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("lying-to-your-urologist");
 
 export const metadata: Metadata = {
-  title: "A brief history of men lying to their urologist",
+  title: "Men lying to their urologist: a history",
   description: articleDescription,
   alternates: { canonical: "/learn/lying-to-your-urologist" },
   openGraph: {
-    title: "A brief history of men lying to their urologist",
+    title: "Men lying to their urologist: a history",
     description: articleDescription,
     url: `${SITE.url}/learn/lying-to-your-urologist`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "A brief history of men lying to their urologist",
+    title: "Men lying to their urologist: a history",
     description: articleDescription,
   },
 };

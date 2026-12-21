@@ -13,15 +13,16 @@ import { Prose } from "@/components/Prose";
 const TOC = LAB_PANELS.map((p) => ({ id: p.id, label: p.title }));
 
 const TITLE = "Lab checklists: testosterone baseline, on-therapy monitoring, ED workup";
+const META_TITLE = "Lab checklists for testosterone and ED";
 const DESCRIPTION =
-  "Which blood tests belong to a testosterone baseline, to monitoring on testosterone therapy, and to an ED workup, each with a one-line reason and its source. A checklist to take to a clinician.";
+  "Which blood tests belong to a testosterone baseline, on-therapy monitoring and an ED workup, each with its reason and source. A checklist for your clinician.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: META_TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/labs" },
   openGraph: {
-    title: TITLE,
+    title: META_TITLE,
     description: DESCRIPTION,
     url: `${SITE.url}/labs`,
     siteName: SITE.name,
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
+    title: META_TITLE,
     description: DESCRIPTION,
   },
 };

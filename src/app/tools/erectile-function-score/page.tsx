@@ -11,12 +11,12 @@ import { Prose } from "@/components/Prose";
 const URL = `${SITE.url}/tools/erectile-function-score`;
 
 export const metadata: Metadata = {
-  title: "SHIM score (IIEF-5): erectile function self-check",
+  title: "SHIM (IIEF-5) erectile function score",
   description:
     "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
   alternates: { canonical: "/tools/erectile-function-score" },
   openGraph: {
-    title: "SHIM score (IIEF-5): erectile function self-check",
+    title: "SHIM (IIEF-5) erectile function score",
     description:
       "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
     url: `${SITE.url}/tools/erectile-function-score`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SHIM score (IIEF-5): erectile function self-check",
+    title: "SHIM (IIEF-5) erectile function score",
     description:
       "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
   },

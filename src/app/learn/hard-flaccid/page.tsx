@@ -17,11 +17,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("hard-flaccid");
 
 export const metadata: Metadata = {
-  title: "Hard flaccid syndrome: what's known, what isn't",
+  title: "Hard flaccid syndrome: what's known",
   description: articleDescription,
   alternates: { canonical: "/learn/hard-flaccid" },
   openGraph: {
-    title: "Hard flaccid syndrome: what's known, what isn't",
+    title: "Hard flaccid syndrome: what's known",
     description: articleDescription,
     url: `${SITE.url}/learn/hard-flaccid`,
     siteName: SITE.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hard flaccid syndrome: what's known, what isn't",
+    title: "Hard flaccid syndrome: what's known",
     description: articleDescription,
   },
 };

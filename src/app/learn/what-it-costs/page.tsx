@@ -15,11 +15,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("what-it-costs");
 
 export const metadata: Metadata = {
-  title: "What ED and testosterone treatment cost, from tests to refills",
+  title: "ED and TRT costs, from tests to refills",
   description: articleDescription,
   alternates: { canonical: "/learn/what-it-costs" },
   openGraph: {
-    title: "What ED and testosterone treatment cost, from tests to refills",
+    title: "ED and TRT costs, from tests to refills",
     description: articleDescription,
     url: `${SITE.url}/learn/what-it-costs`,
     siteName: SITE.name,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "What ED and testosterone treatment cost, from tests to refills",
+    title: "ED and TRT costs, from tests to refills",
     description: articleDescription,
   },
 };

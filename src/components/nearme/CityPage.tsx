@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { HexMap } from "@/components/nearme/HexMapLazy";
 import { SITE } from "@/lib/site";
+import { cityListingCopy } from "@/lib/page-metadata";
 import {
   CITY_LIST_PAGE_SIZE,
   KIND_LABELS,
@@ -88,11 +89,10 @@ export async function cityMetadata(kind: PageKind, state: string, slug: string, 
   const { clinics, specialists } = cityListingCounts(all);
   const count = honestListingCount(clinics, specialists);
   const label = kind === "trt" ? "TRT clinics" : "GLP-1 prescribers";
-  const pageBit = page > 1 ? ` · page ${page}` : "";
-  const meta: Metadata = {
-    title: `${label} in ${c.city}, ${c.state} (${count})${pageBit}`,
-    description: `${count} in ${c.city}, ${stateByCode(c.state)?.name ?? c.state} from public registries, with source, confidence tier, and member-reported price ranges. Metabolic Infrastructure Index ${c.mii}/100.`,
-  };
+  const { title, description } = cityListingCopy({
+    label, city: c.city, state: c.state, stateName: stateByCode(c.state)?.name ?? c.state, count, page,
+  });
+  const meta: Metadata = { title, description };
   // Canonical belongs on page 1 only. Later pages must not inherit the root
   // layout's homepage canonical, and must not claim to be the city URL.
   meta.alternates = page <= 1

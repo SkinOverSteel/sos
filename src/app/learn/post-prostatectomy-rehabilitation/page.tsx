@@ -16,11 +16,11 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("post-prostatectomy-rehabilitation");
 
 export const metadata: Metadata = {
-  title: "After prostatectomy: erectile recovery and treatment options",
+  title: "Erections after prostatectomy: recovery",
   description: articleDescription,
   alternates: { canonical: "/learn/post-prostatectomy-rehabilitation" },
   openGraph: {
-    title: "After prostatectomy: erectile recovery and treatment options",
+    title: "Erections after prostatectomy: recovery",
     description: articleDescription,
     url: `${SITE.url}/learn/post-prostatectomy-rehabilitation`,
     siteName: SITE.name,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "After prostatectomy: erectile recovery and treatment options",
+    title: "Erections after prostatectomy: recovery",
     description: articleDescription,
   },
 };

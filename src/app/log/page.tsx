@@ -13,12 +13,12 @@ const URL = `${SITE.url}/log`;
 export const metadata: Metadata = {
   title: "The Log: a private protocol tracker",
   description:
-    "Track one supervised ED or testosterone protocol from baseline through weekly check-ins to outcome, entirely in your browser, and print a one-page summary for your clinician.",
+    "Track one supervised ED or testosterone protocol from baseline to outcome, privately in your browser, and print a one-page summary for your clinician.",
   alternates: { canonical: "/log" },
   openGraph: {
     title: "The Log: a private protocol tracker",
     description:
-      "Track one supervised ED or testosterone protocol from baseline through weekly check-ins to outcome, entirely in your browser, and print a one-page summary for your clinician.",
+      "Track one supervised ED or testosterone protocol from baseline to outcome, privately in your browser, and print a one-page summary for your clinician.",
     url: `${SITE.url}/log`,
     siteName: SITE.name,
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "The Log: a private protocol tracker",
     description:
-      "Track one supervised ED or testosterone protocol from baseline through weekly check-ins to outcome, entirely in your browser, and print a one-page summary for your clinician.",
+      "Track one supervised ED or testosterone protocol from baseline to outcome, privately in your browser, and print a one-page summary for your clinician.",
   },
 };
 

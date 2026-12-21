@@ -16,11 +16,11 @@ const slug = "is-it-helping";
 const article = articles.find(item => item.slug === slug)!;
 const canonical = "/learn/" + slug;
 export const metadata = {
-  title: article.title,
+  title: article.seoTitle ?? article.title,
   description: article.summary,
   alternates: { canonical },
   openGraph: {
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.summary,
     url: `${SITE.url}${canonical}`,
     siteName: SITE.name,
@@ -28,7 +28,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image" as const,
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.summary,
   },
 };

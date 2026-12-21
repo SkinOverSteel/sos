@@ -44,3 +44,37 @@ export function seoProblems(renderedTitle: string, description: string | undefin
   else if (d.length < SEO_LIMITS.descMin) out.push(`description: ${d.length} chars < ${SEO_LIMITS.descMin}`);
   return out;
 }
+
+const TITLE_BUDGET = SEO_LIMITS.titleMax - TITLE_SUFFIX.length;
+
+/** First candidate that fits the title budget once the suffix is added; else the shortest. */
+export function fitTitle(candidates: string[], extra = ""): string {
+  const fit = candidates.find((t) => (t + extra).length <= TITLE_BUDGET);
+  return (fit ?? candidates.reduce((a, b) => (b.length < a.length ? b : a))) + extra;
+}
+
+/** head plus the longest tail that keeps the description within the limit. */
+export function fitDescription(head: string, tails: string[]): string {
+  const tail = tails.find((t) => (head + t).length <= SEO_LIMITS.descMax) ?? "";
+  return head + tail;
+}
+
+/** Search copy for a TRT / GLP-1 city listing page. */
+export function cityListingCopy(o: {
+  label: string; city: string; state: string; stateName: string; count: string; page?: number;
+}): { title: string; description: string } {
+  const pageBit = o.page && o.page > 1 ? ` · page ${o.page}` : "";
+  const title = fitTitle(
+    [`${o.label} in ${o.city}, ${o.state}`, `${o.label}, ${o.city} ${o.state}`, `${o.city}, ${o.state} ${o.label}`,
+      // Very long place names: drop to the leading keyword ("TRT", "GLP-1").
+      `${o.city}, ${o.state}: ${o.label.split(" ")[0]}`],
+    pageBit,
+  );
+  const description = fitDescription(`${o.label} in ${o.city}, ${o.stateName}: ${o.count}.`, [
+    " From public registries, with sources, confidence tiers and member-reported price ranges.",
+    " From public registries, with sources, confidence tiers and member prices.",
+    " From public registries, with sources and confidence tiers.",
+    " From public registries.",
+  ]);
+  return { title, description };
+}

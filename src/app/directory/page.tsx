@@ -24,13 +24,13 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = {
   title: "Find a provider",
   description:
-    "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
+    "Compare licensed telemedicine providers and compounding pharmacies by published criteria. No provider can pay for a better ranking.",
   robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
   alternates: { canonical: "/directory" },
   openGraph: {
     title: "Find a provider",
     description:
-      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
+      "Compare licensed telemedicine providers and compounding pharmacies by published criteria. No provider can pay for a better ranking.",
     url: `${SITE.url}/directory`,
     siteName: SITE.name,
     type: "website",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Find a provider",
     description:
-      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
+      "Compare licensed telemedicine providers and compounding pharmacies by published criteria. No provider can pay for a better ranking.",
   },
 };
 

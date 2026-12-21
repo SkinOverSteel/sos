@@ -1,4 +1,4 @@
-import { articleSummary } from "@/lib/articles";
+import { articleMetaDescription } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -13,10 +13,10 @@ import { Faq } from "@/components/Faq";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
-const articleDescription = articleSummary("product-forms");
+const articleDescription = articleMetaDescription("product-forms");
 
 export const metadata: Metadata = {
-  title: "What you're actually buying: forms, quality & red flags",
+  title: "What you're buying: forms and red flags",
   description: articleDescription,
   alternates: { canonical: "/learn/product-forms" },
   openGraph: {

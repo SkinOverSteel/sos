@@ -11,12 +11,12 @@ import { SignalRail } from "@/components/SignalRail";
 export const metadata: Metadata = {
   title: "Tools",
   description:
-    "Private men's-health instruments: the SHIM (IIEF-5) erectile-function score, a bioavailable testosterone calculator, a treatment cost estimator, and a printable appointment sheet. They run in your browser. Some results are saved there for visit prep.",
+    "Private men's-health tools: the SHIM (IIEF-5) score, a free testosterone calculator, a treatment cost estimator and an appointment sheet, all in your browser.",
   alternates: { canonical: "/tools" },
   openGraph: {
     title: "Tools",
     description:
-      "Private men's-health instruments: the SHIM (IIEF-5) erectile-function score, a bioavailable testosterone calculator, a treatment cost estimator, and a printable appointment sheet. They run in your browser. Some results are saved there for visit prep.",
+      "Private men's-health tools: the SHIM (IIEF-5) score, a free testosterone calculator, a treatment cost estimator and an appointment sheet, all in your browser.",
     url: `${SITE.url}/tools`,
     siteName: SITE.name,
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tools",
     description:
-      "Private men's-health instruments: the SHIM (IIEF-5) erectile-function score, a bioavailable testosterone calculator, a treatment cost estimator, and a printable appointment sheet. They run in your browser. Some results are saved there for visit prep.",
+      "Private men's-health tools: the SHIM (IIEF-5) score, a free testosterone calculator, a treatment cost estimator and an appointment sheet, all in your browser.",
   },
 };
 
