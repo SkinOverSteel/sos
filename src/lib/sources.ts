@@ -7,6 +7,80 @@
 export type Citation = { url: string; title: string };
 
 export const SOURCES: Record<string, Citation[]> = {
+  "acid-lineup": [
+    {
+      "url": "https://journals.lww.com/ajg/fulltext/10.14309/ajg.0000000000001538",
+      "title": "ACG Clinical Guideline for the Diagnosis and Management of GERD"
+    },
+    {
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215151s009lbl.pdf",
+      "title": "Voquezna (vonoprazan) prescribing information"
+    },
+    {
+      "url": "https://investors.phathompharma.com/news-releases/news-release-details/phathom-pharmaceuticals-announces-fda-approval-voqueznar-0",
+      "title": "FDA approval of Voquezna for heartburn in non-erosive GERD"
+    },
+    {
+      "url": "https://www.cghjournal.org/article/S1542-3565(24)00443-9/fulltext",
+      "title": "Vonoprazan for heartburn in non-erosive reflux disease: randomized trial"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32095968/",
+      "title": "Vonoprazan versus PPIs for GERD: systematic review and meta-analysis"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38263507",
+      "title": "Vonoprazan for PPI-resistant GERD: systematic review and meta-analysis"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172555/",
+      "title": "Vonoprazan for reflux symptoms in PPI-resistant non-erosive reflux disease"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752701",
+      "title": "Safety of long-term potassium-competitive acid blocker use: narrative review"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6036656/",
+      "title": "Alginate therapy for GERD symptoms: systematic review and meta-analysis"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23600790/",
+      "title": "Raft-forming alginate versus antacid for post-prandial reflux"
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/apt.13567",
+      "title": "Alginate as add-on in reflux patients with inadequate PPI response"
+    },
+    {
+      "url": "https://secure.medicalletter.org/TML-article-1713c",
+      "title": "The Medical Letter: vonoprazan for nonerosive GERD"
+    },
+    {
+      "url": "https://www.va.gov/formularyadvisor/DOC_PDF/MON_Vonoprazan_VOQUEZNA_in_Erosive_Esophagitis_Monograph_May_2024.pdf",
+      "title": "VA national drug monograph: vonoprazan in erosive esophagitis"
+    },
+    {
+      "url": "https://www.goodrx.com/voquezna",
+      "title": "Voquezna cash price"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=famotidine+tolerance+tachyphylaxis",
+      "title": "Tolerance during sustained H2 blocker dosing"
+    },
+    {
+      "url": "https://gastro.org/clinical-guidance/de-prescribing-proton-pump-inhibitors-ppis/",
+      "title": "American Gastroenterological Association: de-prescribing proton pump inhibitors"
+    },
+    {
+      "url": "https://www.voqueznapro.com/savings",
+      "title": "Voquezna patient access and cash price options"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41171556/",
+      "title": "Sexual dysfunction reports associated with proton pump inhibitors in VigiBase"
+    }
+  ],
   "what-is-chemsex": [
     {"url": "https://www.bmj.com/content/351/bmj.h5790", "title": "McCall et al. · What is chemsex and why does it matter? BMJ, 2015"},
     {"url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust/", "title": "RAINN · Consent 101"},
