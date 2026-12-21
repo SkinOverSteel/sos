@@ -9,6 +9,24 @@
 export type Faq = { q: string; a: string };
 
 export const faqs: Record<string, Faq[]> = {
+  "acid-lineup": [
+    {
+      q: "Can I take an antacid with my other reflux medicine?",
+      a: "Usually, yes. An antacid neutralizes acid already in your stomach. Other medicines can reduce how much acid you make. Ask a pharmacist how far apart to take your medicines because an antacid can change what you absorb. [1, 2]",
+    },
+    {
+      q: "Why does my PPI work better some days than others?",
+      a: "Check timing and consistency first. Most once-daily PPIs work best 30–60 minutes before your first meal and take about three to four days to reach full effect. Skipping a dose or taking it with breakfast can leave more acid pumps active. [1]",
+    },
+    {
+      q: "Is vonoprazan just a stronger PPI?",
+      a: "No. It belongs to a different class. It works without acid activation or a timed meal. Your CYP2C19 metabolizer status has little effect on drug exposure, though vonoprazan can still affect other medicines. Most people start with a less expensive option. [2, 5, 12]",
+    },
+    {
+      q: "Can I stop my PPI suddenly?",
+      a: "Sometimes. Check why you take it first. If your prescriber agrees you can stop, either tapering or stopping at once may be reasonable. Some people notice extra burning for a week or two. Ask what to do if symptoms persist. [1, 16]",
+    },
+  ],
   "high-testosterone-low-desire": [
     {
       q: "Does a high testosterone result mean the problem is psychological?",

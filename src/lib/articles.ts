@@ -194,6 +194,20 @@ export const articles: Article[] = [
     reviewer: null,
   },
   {
+    slug: "acid-lineup",
+    sourceNote: "Which rung you start on, and whether you ever reach the top one, is a decision for a prescriber who knows your other medicines and your history.",
+    title: "The acid line-up: antacids, alginates, PPIs and vonoprazan",
+    deck:
+      "Four rungs, one order. What each one actually does, and the two medicines that make the rest look optional.",
+    summary:
+      "Compare antacids, alginates, H2 blockers, PPIs and vonoprazan for reflux by onset, duration, timing and interactions, and when reflux needs a scope.",
+    grade: "established",
+    section: "Treatment & pharmacology",
+    published: "2026-12-21",
+    reviewed: "2026-12-21",
+    reviewer: null,
+  },
+  {
     afterHours: true,
     afterHoursSeries: "miami-after-hours",
     slug: "other-side-of-the-pump",
