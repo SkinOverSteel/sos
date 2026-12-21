@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { TrackClicks } from "@/components/TrackClicks";
+import { SITE } from "@/lib/site";
 import { siteJsonLd } from "@/lib/jsonld";
 import { StageMark } from "@/components/graphics/Signals";
 import { ArticleSearch } from "@/components/ArticleSearch";
@@ -49,8 +50,7 @@ export const metadata: Metadata = {
     default: "Skin Over Steel",
     template: "%s | Skin Over Steel",
   },
-  description:
-    "Evidence-graded men's sexual-health education, private self-assessment tools, and a transparent directory of licensed providers. The conversation your urologist doesn't have time for.",
+  description: SITE.description,
   alternates: {
     canonical: "/",
   },

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { LogTool } from "@/components/LogToolLazy";
 import { SITE } from "@/lib/site";
-import { SignalRail } from "@/components/SignalRail";
 import { ToolShell } from "@/components/ToolShell";
 import { vaultEnabled } from "@/lib/vault/flags";
 
@@ -84,7 +83,6 @@ export default function LogPage() {
           during a protocol, <Link href="/support">get support now</Link>.
         </p>
       </section>
-      <SignalRail className="sos-rail--close" />
     </ToolShell>
   );
 }

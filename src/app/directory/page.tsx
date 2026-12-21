@@ -17,7 +17,6 @@ import {
 } from "@/lib/providers";
 import { JsonLd } from "@/components/JsonLd";
 import { directoryHubJsonLd } from "@/lib/jsonld";
-import { SignalRail } from "@/components/SignalRail";
 import { Prose } from "@/components/Prose";
 
 // Indexed only once live; kept out of nav + sitemap while in draft.
@@ -132,7 +131,6 @@ export default function DirectoryPage() {
         );
       })}
 
-      <SignalRail className="sos-rail--close" />
     </div>
   );
 }
