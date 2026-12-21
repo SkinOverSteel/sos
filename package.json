@@ -21,7 +21,8 @@
     "geo:upload": "node scripts/upload-geo.mjs",
     "map:preview": "node scripts/build-map-preview.mjs",
     "citations:build": "node scripts/build-citations.mjs",
-    "citations:check": "node scripts/check-citations.mjs"
+    "citations:check": "node scripts/check-citations.mjs",
+    "seo:check": "node scripts/check-meta.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",
