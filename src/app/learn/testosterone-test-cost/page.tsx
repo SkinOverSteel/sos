@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -53,7 +54,7 @@ const list: React.CSSProperties = {
 
 export default function TestosteroneTestCostPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, SLUG)} />
       <Breadcrumbs slug={SLUG} />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -155,6 +156,6 @@ export default function TestosteroneTestCostPage() {
       <SourcesCard slug={SLUG} />
       <Faq slug={SLUG} />
       <RelatedArticles slug={SLUG} />
-    </article>
+    </ArticleShell>
   );
 }

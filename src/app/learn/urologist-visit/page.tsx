@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function UrologistVisitPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "urologist-visit")} />
       <Breadcrumbs slug="urologist-visit" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -315,7 +316,7 @@ export default function UrologistVisitPage() {
 
       <Faq slug="urologist-visit" />
       <RelatedArticles slug="urologist-visit" />
-    </article>
+    </ArticleShell>
   );
 }
 

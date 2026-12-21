@@ -37,17 +37,10 @@ export function Faq({ slug }: { slug: string }) {
       </h2>
       <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
         {items.map((f) => (
-          <div key={f.q}>
-            <h3
-              className="sos-h2"
-              style={{ fontSize: "16px", textTransform: "none", marginBottom: "8px" }}
-            >
-              {f.q}
-            </h3>
-            <Prose size="base">
-              {f.a}
-            </Prose>
-          </div>
+          <details key={f.q}>
+            <summary className="cursor-pointer py-2 font-semibold">{f.q}</summary>
+            <Prose size="base">{f.a}</Prose>
+          </details>
         ))}
       </div>
     </section>

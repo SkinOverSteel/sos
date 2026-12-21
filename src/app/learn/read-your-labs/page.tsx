@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import { BindingDiagram } from "@/components/graphics/BindingDiagram";
 import type { Metadata } from "next";
@@ -171,7 +172,7 @@ const SAFETY: Marker[] = [
 
 export default function ReadYourLabsPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "read-your-labs")} />
       <Breadcrumbs slug="read-your-labs" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -320,7 +321,7 @@ export default function ReadYourLabsPage() {
       <SourcesCard slug="read-your-labs" />
       <Faq slug="read-your-labs" />
       <RelatedArticles slug="read-your-labs" />
-    </article>
+    </ArticleShell>
   );
 }
 

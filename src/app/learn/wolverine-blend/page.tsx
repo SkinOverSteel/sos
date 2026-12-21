@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function WolverineBlendPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "wolverine-blend")} />
       <Breadcrumbs slug="wolverine-blend" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -361,7 +362,7 @@ export default function WolverineBlendPage() {
       <SourcesCard slug="wolverine-blend" />
       <Faq slug="wolverine-blend" />
       <RelatedArticles slug="wolverine-blend" />
-    </article>
+    </ArticleShell>
   );
 }
 

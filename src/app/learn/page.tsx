@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export default function LearnHub() {
-  const established = articles.filter((a) => a.grade === "established").length;
+  const count = (grade: string) => articles.filter(a => a.grade === grade).length;
   return (
     <div className="sos-container journal-index">
       <JsonLd data={learnHubJsonLd()} />
@@ -52,23 +52,23 @@ export default function LearnHub() {
           <dt>
             <EvidenceBadge grade="established" />
           </dt>
-          <dd>{ESTABLISHED_DEFINITION} {established} of {articleCount} articles.</dd>
+          <dd>{ESTABLISHED_DEFINITION} {count("established")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt>
             <EvidenceBadge grade="emerging" />
           </dt>
-          <dd>Early or mixed research. Promising, not settled.</dd>
+          <dd>Early or mixed research. Promising, not settled. {count("emerging")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt>
             <EvidenceBadge grade="anecdote" />
           </dt>
-          <dd>Member n=1 reports, fenced off from the evidence.</dd>
+          <dd>Member n=1 reports, fenced off from the evidence. {count("anecdote")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt><EvidenceBadge grade="high-risk" /></dt>
-          <dd>Potential for harm.</dd>
+          <dd>Potential for harm. {count("high-risk")} of {articleCount} articles.</dd>
         </div>
         <div className="sos-lib__legend-link">
           <dd>

@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function ApomorphineTrochesPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "apomorphine-troches")} />
       <Breadcrumbs slug="apomorphine-troches" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -287,7 +288,7 @@ export default function ApomorphineTrochesPage() {
       <SourcesCard slug="apomorphine-troches" />
       <Faq slug="apomorphine-troches" />
       <RelatedArticles slug="apomorphine-troches" />
-    </article>
+    </ArticleShell>
   );
 }
 

@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -47,7 +48,7 @@ const jsonLd = {
 
 export default function SignalPage() {
   return (
-    <article className="sos-container signal-article">
+    <ArticleShell className="sos-container signal-article">
       <JsonLd data={withReview(jsonLd, "erectile-function-signal")} />
       <header className="signal-opening">
         <div className="signal-opening__title">
@@ -172,7 +173,7 @@ export default function SignalPage() {
       <SourcesCard slug="erectile-function-signal" />
       <Faq slug="erectile-function-signal" />
       <RelatedArticles slug="erectile-function-signal" />
-    </article>
+    </ArticleShell>
   );
 }
 

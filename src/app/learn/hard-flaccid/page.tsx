@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -46,7 +47,7 @@ const jsonLd = {
 
 export default function HardFlaccidPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "hard-flaccid")} />
       <Breadcrumbs slug="hard-flaccid" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -185,6 +186,6 @@ export default function HardFlaccidPage() {
 
       <Faq slug="hard-flaccid" />
       <RelatedArticles slug="hard-flaccid" />
-    </article>
+    </ArticleShell>
   );
 }

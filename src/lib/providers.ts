@@ -51,6 +51,9 @@ export type Provider = {
   slug: string;
   name: string;
   category: ProviderCategory;
+  linkChecked?: string;
+  reading?: [string, string];
+  unmet?: string[];
   url: string; // canonical listing URL (never a tracking link)
   blurb: string;
   jurisdictions: string;
@@ -134,6 +137,8 @@ export const providers: Provider[] = [
   // ---- Telemedicine ----
   {
     slug: "defy-medical",
+    linkChecked: "2026-12-21",
+    reading: ["telemedicine-visit", "Prepare for a telemedicine visit"],
     name: "Defy Medical",
     category: "telemedicine",
     url: "https://www.defymedical.com/",
@@ -154,6 +159,8 @@ export const providers: Provider[] = [
   },
   {
     slug: "marek-health",
+    linkChecked: "2026-12-21",
+    reading: ["read-your-labs", "Read your lab results"],
     name: "Marek Health",
     category: "telemedicine",
     url: "https://marekhealth.com/",
@@ -176,6 +183,8 @@ export const providers: Provider[] = [
   // ---- Compounding pharmacy ----
   {
     slug: "empower-pharmacy",
+    linkChecked: "2026-12-21",
+    reading: ["product-forms", "Check compounded product forms"],
     name: "Empower Pharmacy",
     category: "pharmacy",
     url: "https://www.empowerpharmacy.com/",
@@ -196,6 +205,8 @@ export const providers: Provider[] = [
   },
   {
     slug: "cost-plus-drugs",
+    linkChecked: "2026-12-21",
+    reading: ["generic-pde5-value", "Compare generic ED pill prices"],
     name: "Mark Cuban Cost Plus Drugs",
     category: "pharmacy",
     url: "https://www.costplusdrugs.com/",

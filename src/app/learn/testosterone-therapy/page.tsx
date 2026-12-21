@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { LabsCallout } from "@/components/LabsCallout";
@@ -45,7 +46,7 @@ const jsonLd = {
 
 export default function TestosteroneTherapyPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "testosterone-therapy")} />
       <Breadcrumbs slug="testosterone-therapy" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -200,7 +201,7 @@ export default function TestosteroneTherapyPage() {
       <SourcesCard slug="testosterone-therapy" />
       <Faq slug="testosterone-therapy" />
       <RelatedArticles slug="testosterone-therapy" />
-    </article>
+    </ArticleShell>
   );
 }
 

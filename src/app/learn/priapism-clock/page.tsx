@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
@@ -45,7 +46,7 @@ const jsonLd = {
 
 export default function PriapismClockPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "priapism-clock")} />
       <EmergencyNotice />
       <Breadcrumbs slug="priapism-clock" />
@@ -106,6 +107,6 @@ export default function PriapismClockPage() {
 
       <Faq slug="priapism-clock" />
       <RelatedArticles slug="priapism-clock" />
-    </article>
+    </ArticleShell>
   );
 }

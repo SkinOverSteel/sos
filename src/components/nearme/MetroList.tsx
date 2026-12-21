@@ -7,7 +7,7 @@ import { STATES } from "@/lib/nearme";
 import { metroRows } from "@/lib/metro-rows";
 
 const groups = STATES.map(({ state, name }) => ({
-  state, name, rows: metroRows.filter(row => row.states.includes(state)),
+  state, name, rows: metroRows.filter(row => row.states[0] === state),
 })).filter(group => group.rows.length);
 const pageSize = 50;
 
@@ -30,10 +30,12 @@ function MetroGroup({ group, first, byName }: {
       <div id={id} className={open ? undefined : "sos-metros__rows--collapsed"}>
         {rows.slice(page * pageSize, (page + 1) * pageSize).map(row => (
           <Link className="sos-metros__row" key={row.slug} href={`/map/${row.slug}`} prefetch={false}>
-            <strong>{row.name}</strong>
+            <strong>{row.name}{row.states.length > 1 && <small className="block">spans {row.states.slice(1).join(", ")}</small>}</strong>
             <span className="sos-metros__bar" aria-hidden="true"><i style={{ width: row.mii + "%" }} /></span>
-            <span>MII {row.mii}</span>
-            <span>{row.total.toLocaleString("en-US")} listings</span>
+            <span className="metro-score" title="Metabolic Infrastructure Index — density of mapped services, not a quality rating">
+              MII {row.mii * 10} <small>({row.mii}/100 on map)</small>
+            </span>
+            <span><span aria-hidden="true">· </span>{row.total.toLocaleString("en-US")} listings</span>
           </Link>
         ))}
         {rows.length > pageSize && <div className="sos-metros__controls">
@@ -55,7 +57,8 @@ function List({ state = "", sort = "mii" }) {
   }
   return (
     <section aria-label="Metros at street scale" className="sos-metros">
-      <p className="sos-kicker">Metros at street scale · National MII out of 100</p>
+      <p className="sos-kicker">Metros at street scale · MII · 0–1000</p>
+      <p className="sos-note">Metabolic Infrastructure Index measures service density. This list shows ten times the map score. Each metro appears under its primary state.</p>
       <div className="sos-metros__controls">
         <label>State
           <select className="sos-field" value={state} onChange={e => change("state", e.target.value)}>

@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
@@ -45,7 +46,7 @@ const jsonLd = {
 
 export default function StuckCockRingPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "stuck-cock-ring")} />
       <EmergencyNotice ring />
       <Breadcrumbs slug="stuck-cock-ring" />
@@ -96,6 +97,6 @@ export default function StuckCockRingPage() {
 
       <Faq slug="stuck-cock-ring" />
       <RelatedArticles slug="stuck-cock-ring" />
-    </article>
+    </ArticleShell>
   );
 }

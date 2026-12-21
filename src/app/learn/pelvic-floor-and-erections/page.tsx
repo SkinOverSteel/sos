@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -46,7 +47,7 @@ const jsonLd = {
 
 export default function PelvicFloorPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "pelvic-floor-and-erections")} />
       <Breadcrumbs slug="pelvic-floor-and-erections" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -161,6 +162,6 @@ export default function PelvicFloorPage() {
 
       <Faq slug="pelvic-floor-and-erections" />
       <RelatedArticles slug="pelvic-floor-and-erections" />
-    </article>
+    </ArticleShell>
   );
 }

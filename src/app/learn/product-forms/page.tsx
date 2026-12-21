@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function ProductFormsPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, "product-forms")} />
       <Breadcrumbs slug="product-forms" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -164,7 +165,7 @@ export default function ProductFormsPage() {
       <SourcesCard slug="product-forms" />
       <Faq slug="product-forms" />
       <RelatedArticles slug="product-forms" />
-    </article>
+    </ArticleShell>
   );
 }
 

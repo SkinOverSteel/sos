@@ -10,6 +10,9 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
   const current = articles.find((a) => a.slug === slug);
   if (!current) return null;
 
+  const series = current.afterHoursSeries
+    ? articles.filter(a => a.afterHoursSeries === current.afterHoursSeries) : [];
+  const index = series.indexOf(current);
   const picks = (related[slug] ?? []).flatMap(target =>
     articles.filter(a => a.slug === target && a.slug !== slug)
   ).slice(0, max);
@@ -64,6 +67,11 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
           </Link>
         ))}
       </div>
+    </nav>}
+    {series.length > 1 && <nav aria-label="In this series" className="mt-8 grid gap-3">
+      {series[index-1] && <Link href={"/learn/"+series[index-1].slug}>← Previous · {series[index-1].title}</Link>}
+      <Link href={"/series#"+current.afterHoursSeries}>All in this series</Link>
+      {series[index+1] && <Link href={"/learn/"+series[index+1].slug}>Next · {series[index+1].title} →</Link>}
     </nav>}
     </>
   );

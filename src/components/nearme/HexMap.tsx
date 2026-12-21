@@ -434,7 +434,7 @@ export function HexMap({
               </>
             ) : (
               <>
-                res {res} · {paths.length} hexes · drag to pan, wheel to zoom
+                Drag to pan · use + and − to zoom
               </>
             )}
           </div>
@@ -442,11 +442,11 @@ export function HexMap({
       </div>
       {showLegend && (
         <div className="density-legend">
-          <div style={{ color: "var(--sos-text-lo)", textTransform: "uppercase", marginBottom: 2 }}>Density index</div>
+          <div style={{ color: "var(--sos-text-lo)", textTransform: "uppercase", marginBottom: 2 }}>Hex shading · MII</div>
           {[80, 60, 35, 10].map((v) => (
             <div key={v} style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <span aria-hidden="true" style={{ width: 14, height: 14, clipPath: "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)", background: "var(--map-cell, var(--sos-text-hi))", opacity: miiOpacity(v), border: "1px solid var(--sos-line)" }} />
-              {miiBand(v)}
+              {miiBand(v)} {v >= 75 ? "75–100" : v >= 50 ? "50–74" : v >= 25 ? "25–49" : "0–24"}
             </div>
           ))}
         </div>

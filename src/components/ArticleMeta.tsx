@@ -51,7 +51,6 @@ export function ArticleMeta({
       <p className="journal-byline__deck">{a.deck}</p>
       <p className="journal-byline__dates">By <Link href={editorialPath}>{EDITORIAL.name}</Link></p>
       <div className="article-review-band">
-        <EvidenceBadge grade={a.grade} />
         <span>{a.reviewer?.url ? <a href={a.reviewer.url}>{reviewLabel}</a> : reviewLabel}</span>
         <details className="grade-context">
           <summary>What this grade means</summary>
@@ -63,12 +62,14 @@ export function ArticleMeta({
       <p className="journal-byline__dates">
         <span>Published <time dateTime={a.published}>{fmt(a.published)}</time></span>
         {" · "}
-        <span>Last reviewed <time dateTime={a.reviewed}>{fmt(a.reviewed)}</time></span>
-        {" · "}
         <Link href="/methodology">
           How we review &rarr;
         </Link>
       </p>
+      <div className="review-strip">
+        <EvidenceBadge grade={a.grade} />
+        <span>Last reviewed <time dateTime={a.reviewed}>{fmt(a.reviewed)}</time></span>
+      </div>
       {plate && plateFig ? (
         <Figure
           src={`/editorial/${plate[0]}.webp`}

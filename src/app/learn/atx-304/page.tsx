@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -59,7 +60,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default function Atx304Page() {
   return (
-    <article className="sos-container">
+    <ArticleShell className="sos-container">
       <JsonLd data={withReview(jsonLd, slug)} />
       <Breadcrumbs slug={slug} />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}><b>Treatment &amp; pharmacology</b></p>
@@ -191,6 +192,6 @@ export default function Atx304Page() {
       <SourcesCard slug={slug} annotations={annotations} />
       <Faq slug={slug} />
       <RelatedArticles slug={slug} />
-    </article>
+    </ArticleShell>
   );
 }

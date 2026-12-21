@@ -130,6 +130,7 @@ export function NearMeTool() {
       </form>
 
       <HexMap
+        showLegend
         key={region + (hit && !metro ? hit.zip : "")}
         region={region}
         resolutions={resolutions}
