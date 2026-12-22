@@ -321,3 +321,12 @@ html .comparison { max-width: 1040px; }
   .compare-box, .compare-bar { display: none; }
   .matrix :is(th,td) { padding: 5px; font-size: 10pt; }
 }
+
+@media screen {
+  html body:has(.sos-home__masthead) .sos-header .sos-header__support {
+    border-color: transparent; background: transparent;
+  }
+  html body:has(.sos-home__masthead) .sos-header .sos-header__support:hover {
+    border-color: var(--sos-emergency);
+  }
+}
