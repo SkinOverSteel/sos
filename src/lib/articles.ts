@@ -35,7 +35,7 @@ export type Article = {
   reviewer?: Reviewer | null;
   changes?: ({ date: string } & (
     | { kind: "correction"; note: string }
-    | { kind: "grade"; from: Grade; to: Grade }
+    | { kind: "grade"; from: Grade; to: Grade; reason: string }
   ))[];
 };
 

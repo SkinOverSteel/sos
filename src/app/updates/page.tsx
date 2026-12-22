@@ -1,27 +1,23 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import { articles } from "@/lib/articles";
-import { evidence } from "@/assets/brand/signals";
+import { UpdateFeed } from "./UpdateFeed";
 
-const entries = articles.flatMap(({slug,title,reviewed,grade,changes=[]}) => [
-  {slug,title,date:reviewed,label:"Review · "+evidence[grade].label},
-  ...changes.map(change => ({slug,title,date:change.date,label:change.kind === "correction"
-    ? "Correction — "+change.note
-    : evidence[change.from].label+" → "+evidence[change.to].label})),
-]).sort((a,b) => b.date.localeCompare(a.date));
 export const metadata = pageMetadata({
   title: "Editorial updates",
   path: "/updates",
-  description: "See the most recent editorial review for each article, along with recorded evidence grade changes and corrections at Skin Over Steel.",
+  description: "Latest review per article and recorded grade changes in the Skin Over Steel library.",
 });
 
 export default function Page() {
+  const entries = articles.flatMap(({slug,title,reviewed,grade,changes=[]}) => [
+    {slug,title,date:reviewed,kind:"review" as const,grade},
+    ...changes.map(change => ({slug,title,...change})),
+  ]).sort((a,b) => b.date.localeCompare(a.date));
   return (
     <article className="sos-container reference-index">
       <h1 className="sos-h1">Editorial updates</h1>
-      <p>Latest review per article, plus recorded grade changes and corrections. <a href="/corrections">Report an error</a>.</p>
-      <ol>{entries.map(({date, slug, title, label},i) =>
-        <li key={i}><time dateTime={date}>{date}</time> · {label}<br /><a href={"/learn/"+slug}>{title}</a></li>
-      )}</ol>
+      <p>Latest review per article and recorded grade changes. <a href="/corrections">Report an error</a>.</p>
+      <UpdateFeed entries={entries} />
     </article>
   );
 }
