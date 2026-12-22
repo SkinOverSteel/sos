@@ -1,3 +1,4 @@
+import { CitationLinks } from "./CitationLinks";
 import { articles } from "@/lib/articles";
 import { SOURCES } from "@/lib/sources";
 
@@ -22,6 +23,7 @@ export function SourcesCard({ slug, note, renderNote, annotations }: SourcesCard
 
   return (
     <div className="sos-card sos-card--deep journal-sources">
+      <CitationLinks />
       <p className="sos-kicker">Sources</p>
       {annotations ? (
         <ul className="sos-note" style={{ listStyle: "none", padding: 0, display: "grid", gap: "14px" }}>
@@ -29,8 +31,8 @@ export function SourcesCard({ slug, note, renderNote, annotations }: SourcesCard
             const annotation = annotations[url];
             if (!annotation) throw new Error(`Missing annotation for ${slug}: ${url}`);
             return (
-              <li id={annotation.anchor} key={url} style={{ scrollMarginTop: "100px" }}>
-                <a id={"citation-"+(index+1)} href={url} target="_blank" rel="noopener noreferrer">[{index + 1}] {title}</a>. {annotation.note}
+              <li id={"citation-"+(index+1)} key={url} style={{ scrollMarginTop: "100px" }}>
+                <a id={annotation.anchor} href={url} target="_blank" rel="noopener noreferrer">[{index + 1}] {title}</a>. {annotation.note} <BackLink number={index+1} />
               </li>
             );
           })}
@@ -38,11 +40,15 @@ export function SourcesCard({ slug, note, renderNote, annotations }: SourcesCard
       ) : (
         <p className="sos-note">
           {SOURCES[slug].map(({ title, url }, index) => (
-            <span key={url} id={"citation-"+(index+1)}><a href={url}>[{index + 1}] {title}</a><br /></span>
+            <span key={url} id={"citation-"+(index+1)}><a href={url}>[{index + 1}] {title}</a> <BackLink number={index+1} /></span>
           ))}
         </p>
       )}
       <p className="sos-note">{renderNote ? renderNote(sourceNote) : sourceNote}</p>
     </div>
   );
+}
+
+export function BackLink({ number }: { number: number }) {
+  return <a hidden className="cite-back" aria-label={`Back to first citation of source ${number}`}>↑</a>;
 }

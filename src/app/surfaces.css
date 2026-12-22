@@ -252,3 +252,15 @@
 @media print {
   .review-strip .grade-context > div { position: static; }
 }
+
+@media screen {
+  .journal-sources [id^="citation-"] { scroll-margin-top: 110px; }
+  .journal-sources :is(.citation-hit,:target) {
+    background: color-mix(in srgb, var(--sos-copper) 15%, transparent);
+    box-shadow: -3px 0 var(--sos-copper); padding-inline: 6px;
+  }
+  .cite-back:not([hidden]) { padding: 6px; }
+}
+@media print { .cite-back, .evidence-cite .cite-card { display: none !important; } }
+.journal-sources [id^="citation-"] { display: block; }
+html body main article .evidence-cite { font-size: .7em; vertical-align: super; line-height: 1; }
