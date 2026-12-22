@@ -16,7 +16,7 @@ test("Paper uses copper for emphasis and blue only for focus", async ({ page }) 
   await page.goto("/");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(9, 10, 12)");
   await expect(page.locator("h1 em")).toHaveCount(0);
-  await expect(page.locator(".portrait img")).toBeVisible();
+  await expect(page.getByRole("img", { name: /engraved human heart/i })).toBeVisible();
   await expect(page.locator(".sos-home__hero .sos-btn--primary")).toHaveCSS("background-color", copper);
   await page.goto("/learn/erectile-function-signal");
   await expect(page.locator(".reading-paper")).toHaveCSS("background-color", "rgb(243, 241, 236)");

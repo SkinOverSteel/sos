@@ -53,13 +53,6 @@
   .editorial-frame[data-frame-treatment="duotone"]::after {
     background: var(--journal-accent, var(--sos-copper));
   }
-  .sos-home__hero .portrait {
-    height: auto;
-    aspect-ratio: 1;
-    margin: 0 0 0 6%;
-    border-radius: 2px;
-    box-shadow: 0 0 0 1px var(--border-instrument);
-  }
   html body .sos-btn.sos-btn--primary { background: #d98a52; color: #12100f; }
   html body .sos-btn.sos-btn--primary:hover { background: #edab79; }
   html main .reading-paper .sos-figure__cap .sos-prose.sos-figure__prose {
@@ -72,9 +65,7 @@
   html main .reading-paper .sos-card { border-radius: var(--sos-radius); }
   html main .reading-paper :focus-visible { outline-color: var(--sos-signal); }
   html main .reading-paper .journal-byline { min-width: 0; }
-  @media (max-width: 900px) {
-    .sos-home__hero .portrait { grid-row: 1; margin: 0 0 26px; height: min(56vw,340px); width: 100%; }
-  }
+
 }
 @media print {
   .editorial-frame { break-inside: avoid; }
@@ -142,10 +133,6 @@
   color: var(--ink-primary);
   border-block: 1px solid var(--border-instrument);
   padding-top: .2em;
-}
-.lost-signal__number .morse-o {
-  width: .72em;
-  margin: 0 .035em .18em;
 }
 .lost-signal .sos-h1 { margin: 20px 0 12px; }
 .lost-signal .sos-h1 em { color: var(--sos-skin); }

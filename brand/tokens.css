@@ -157,7 +157,7 @@
 }
 
 /* Steel chrome and instrumentation */
-:root, .steel-panel, .sos-home__rail, .sos-home__panel, .journal-calculator, .shim, .sos-readout, thead {
+:root, .steel-panel, .sos-home__panel, .journal-calculator, .shim, .sos-readout, thead {
   color-scheme: dark;
   --sos-e0: #090A0C;   /* obsidian floor */
   --sos-e1: #0E1014;   /* gunmetal panel */

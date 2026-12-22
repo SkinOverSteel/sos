@@ -80,6 +80,40 @@ export default function NearMePage() {
         </p>
       </section>
 
+      <section className="care-options" aria-label="Map and directory">
+        <div className="sos-home__care">
+          <Link prefetch={false} href="/map" className="sos-home__map">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="sos-home__map-img"
+              src="/map/us-preview.svg"
+              width={900}
+              height={468}
+              loading="lazy"
+              decoding="async"
+              alt="Map of the United States, hex by hex, shaded by the density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies and strength gyms"
+            />
+            <span className="sos-home__map-cap">
+              <span className="sos-kicker">The map · every US zip</span>
+              <span className="sos-home__map-title">Where care is, and where it&apos;s thin</span>
+              <span className="sos-note">
+                Hex by hex: testosterone clinics, GLP-1 prescribers, licensed
+                compounding pharmacies, strength gyms.
+              </span>
+            </span>
+          </Link>
+          <div className="sos-home__care-side">
+            <Link prefetch={false} href="/directory" className="sos-home__tile">
+              <span className="sos-kicker">Directory · licensed only</span>
+              <h2 className="sos-home__tile-title">Find a provider</h2>
+              <p className="sos-home__tile-body">
+                Compare telemedicine providers and compounding pharmacies.
+              </p>
+              <p className="sos-home__tile-foot">See the directory →</p>
+            </Link>
+          </div>
+        </div>
+      </section>
       <MetroList />
 
       <p className="sos-note" style={{ marginTop: 36 }}>

@@ -19,27 +19,43 @@ test("every route tile and section link resolves", async ({ page, request }) => 
   expect(bad, bad.join("\n")).toEqual([]);
 });
 
-test("the hero zip form lands on Near me with that zip", async ({ page }) => {
+test("the care strip leads to the ZIP finder and validates input", async ({ page }) => {
+  await page.route("**/zips/752.json", route => route.fulfill({
+    json: { "75201": [32.79, -96.8, "Dallas", "TX"] },
+  }));
+  await page.route("**/pois/*.json", route => route.fulfill({ json: [] }));
   await page.goto("/");
-  const zip = page.locator("#home-zip");
-  await expect(page.locator('form[action="/near-me"]')).toHaveCount(1);
-  await expect(page.locator('.sos-home__care-side a.sos-home__more')).toHaveAttribute("href", "/near-me");
+  await page.locator('.sos-home__next a[href="/near-me"]').click();
+  await expect(page).toHaveURL(/\/near-me$/);
+  const zip = page.getByLabel("US ZIP code");
+  await zip.fill("752");
+  await zip.press("Enter");
+  expect(await zip.evaluate((el: HTMLInputElement) => el.checkValidity())).toBe(false);
   await zip.fill("75201");
   await zip.press("Enter");
-  await expect(page).toHaveURL(/\/near-me\?zip=75201/);
-  // The tool picks the zip up from the query and runs it.
-  await expect(page.locator("h1")).toContainText(/near you/i);
-  await expect(page.locator("body")).not.toContainText("Enter a 5-digit zip.");
+  await expect(page.getByText(/Near 75201/).first()).toContainText("Dallas, TX");
 });
 
-test("the zip form refuses a non-zip before navigating", async ({ page }) => {
+test("the trust line and three-line heading fit the first viewport", async ({ page }) => {
   await page.goto("/");
-  const zip = page.locator("#home-zip");
-  await zip.fill("abc");
-  await zip.press("Enter");
-  await expect(page).toHaveURL(/\/$/);
-  const valid = await zip.evaluate((el) => (el as HTMLInputElement).checkValidity());
-  expect(valid).toBe(false);
+  await page.evaluate(() => document.fonts.ready);
+  const trust = page.locator(".sos-home__trust");
+  await expect(trust).toHaveAttribute("href", "/methodology");
+  await expect(trust).toContainText(/Editorial Desk · Updated .* · [1-9]\d* cited sources/);
+  for (const [width, height] of [[320, 680], [375, 667], [768, 768], [1440, 800], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    await expect(trust).toBeInViewport({ ratio: 1 });
+    const lines = await page.locator("h1").evaluate(el =>
+      Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+    expect(lines).toBeLessThanOrEqual(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await expect(page.locator(".sos-morse")).toHaveCount(1);
+  await expect(page.locator(".signal-rule .dot").first()).toHaveCSS("width", "6px");
+  await expect(page.locator(".signal-rule .dash").first()).toHaveCSS("width", "22px");
+  await expect(page.locator(".signal-rule .sos-morse")).toHaveCSS("gap", "12px");
+  await expect(page.locator(".sos-ruler")).toBeVisible();
+  await expect(page.locator("main a")).toHaveCount(18);
 });
 
 test("support is reachable above the fold on a phone", async ({ page }) => {
@@ -52,7 +68,16 @@ test("support is reachable above the fold on a phone", async ({ page }) => {
 });
 
 test("the Find care map is a static image that links to the full map", async ({ page }) => {
+  const shards: string[] = [];
+  page.on("request", request => {
+    if (/hex-r\d\.json/.test(request.url())) shards.push(request.url());
+  });
   await page.goto("/");
+  await page.mouse.wheel(0, 2000);
+  await page.waitForLoadState("networkidle");
+  expect(shards).toEqual([]);
+  await expect(page.locator("a.sos-home__map")).toHaveCount(0);
+  await page.goto("/near-me");
   const img = page.locator("a.sos-home__map img");
   await img.scrollIntoViewIfNeeded();
   await expect(img).toHaveAttribute("src", "/map/us-preview.svg");
@@ -61,28 +86,20 @@ test("the Find care map is a static image that links to the full map", async ({ 
     .poll(() => img.evaluate((el) => { const i = el as HTMLImageElement; return i.complete && i.naturalWidth > 0; }), { timeout: 10000 })
     .toBe(true);
   await expect(page.locator("a.sos-home__map")).toHaveAttribute("href", "/map");
-  // No hex shard is fetched on the front door.
-  const shard = page.waitForRequest(/hex-r\d\.json/, { timeout: 1500 }).then(() => true, () => false);
-  await page.mouse.wheel(0, 2000);
-  expect(await shard).toBe(false);
 });
 
-test("the journey rail links to each homepage section on mobile", async ({ page }) => {
+test("the ruled links lead to care, the directory and the four Log phases", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
   await page.goto("/");
-  const rail = page.getByRole("navigation", { name: "On this page" });
-  const steps = [
-    ["Understand", "home-routes"],
-    ["Measure", "home-tools"],
-    ["Find care", "home-care"],
-    ["Track", "home-log"],
-  ];
-
-  for (const [name, target] of steps) {
-    await rail.getByRole("link", { name: new RegExp(`^${name}`) }).press("Enter");
-    await expect(page).toHaveURL(new RegExp(`#${target}$`));
-    await expect(page.locator(`h2#${target}`)).toBeInViewport();
+  const links = page.getByRole("navigation", { name: "Care and tracking" }).getByRole("link");
+  await expect(links).toHaveCount(3);
+  for (const [i, target] of ["/near-me", "/directory", "/log"].entries()) {
+    await expect(links.nth(i)).toHaveAttribute("href", target);
   }
+  await links.last().press("Enter");
+  await expect(page.locator(".log-timeline li")).toHaveCount(4);
+  await page.goto("/missing-signal-test");
+  await expect(page.locator(".sos-morse")).toHaveCount(0);
 });
 
 test("the primary mobile action jumps to four starting points", async ({ page }) => {

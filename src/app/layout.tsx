@@ -7,7 +7,6 @@ import { siteJsonLd } from "@/lib/jsonld";
 import { StageMark } from "@/components/graphics/Signals";
 import { PrimaryNav } from "@/components/PrimaryNav";
 import { Wordmark } from "@/components/Wordmark";
-import { MorseSOS } from "@/components/MorseSOS";
 import "./globals.css";
 import "@/assets/brand/graphics.css";
 import "./instrument.css";
@@ -111,7 +110,6 @@ export default function RootLayout({
               <Link className="sos-foot__brand" href="/" prefetch={false} aria-label="Skin Over Steel home">
                 <Wordmark />
               </Link>
-              <MorseSOS />
               <p className="sos-foot__tag">The signal, <em>answered.</em></p>
             </div>
             <div className="standard">

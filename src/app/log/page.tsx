@@ -44,6 +44,13 @@ const jsonLd = {
   inLanguage: "en-US",
 };
 
+const LOG_PHASES: { name: string; note: string }[] = [
+  { name: "Baseline", note: "Your score and labs, before anything changes." },
+  { name: "Intervention", note: "The protocol exactly as prescribed." },
+  { name: "Weekly check-ins", note: "Two SHIM items and a line on side effects." },
+  { name: "Outcome", note: "What changed, on one page for your clinician." },
+];
+
 export default function LogPage() {
   return (
     <ToolShell slug="log" chrome={false} className="sos-log-page">
@@ -70,6 +77,18 @@ export default function LogPage() {
       </noscript>
       <div className="requires-scripting">{vaultEnabled() ? <LogTool vault /> : <LogTool />}</div>
 
+      <section className="log-timeline" aria-labelledby="log-phases">
+        <h2 id="log-phases">From baseline to outcome</h2>
+        <ol className="sos-home__log-phases" aria-label="The Log's four phases">
+          {LOG_PHASES.map((p, i) => (
+            <li key={p.name}>
+              <span className="sos-home__index">{String(i + 1).padStart(2, "0")}</span>
+              <span className="sos-home__log-name">{p.name}</span>
+              <span className="sos-home__log-note">{p.note}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section className="log-ratings">
         <h2 className="sos-h2">How to read your ratings</h2>
         <p className="sos-note" style={{ marginBottom: "12px" }}>

@@ -51,38 +51,15 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   }
   .sos-header__support:hover { text-decoration: underline; }
   .sos-home { max-width: 1240px; }
-  :is(.sos-paper, .sos-journal) .sos-home__masthead {
-    overflow: clip;
-    background: var(--bg-canvas);
-  }
-  .sos-home .sos-home__hero {
-    grid-template-columns: 53% 47%;
-    align-items: center;
-    gap: 0;
-    padding: clamp(46px, 5vw, 80px) 0 48px;
-  }
-  .sos-home__hero > div { z-index: 1; }
-  .sos-home__hero .material-section {
-    width: 116%;
-    height: auto;
-    max-width: none;
-    margin: 0;
-  }
-  :is(.sos-paper, .sos-journal) .sos-home__hero .sos-kicker {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--sos-skin);
-  }
-
-
-  .sos-home__hero .sos-home__cta { gap: 14px; margin-top: 28px; }
   .sos-home__cta .sos-btn {
     font: 600 16px var(--sos-sans);
     letter-spacing: 0;
     text-transform: none;
     padding: 13px 21px;
     border-radius: 3px;
+  }
+  @media (max-width: 900px) {
+    .sos-home__cta .sos-btn { padding: 12px 10px; font-size: 14px; }
   }
   .sos-home__cta span { font-size: 20px; line-height: 1; }
   html body .sos-btn.sos-btn--primary {
@@ -96,44 +73,10 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   html[data-theme] .sos-morse--loading i { background: var(--sos-copper); }
   html[data-theme] .sos-morse .dot { width: 4px; }
   html[data-theme] .sos-morse .dash { width: 14px; }
-  .sos-home__journey { margin-top: 26px; }
-  :is(.sos-paper, .sos-journal) .sos-home__journey .sos-home__spine {
-    background: none;
-    border: none;
-    gap: 16px;
-  }
-  .sos-home__journey .sos-home__spine-step {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-instrument);
-    border-radius: 3px;
-  }
-  .sos-home__spine-step:hover { border-color: var(--sos-copper); }
-  :is(.sos-paper, .sos-journal) .sos-home__spine .sos-home__spine-n {
-    flex-direction: row-reverse;
-    font: 500 13px var(--sos-mono);
-    letter-spacing: .1em;
-  }
-  :is(.sos-paper, .sos-journal) .sos-home__spine .stage-mark, :is(.sos-paper, .sos-journal) .sos-home__step .stage-mark { color: var(--sos-skin); }
-  .sos-home__spine-v { font: 600 23px/1.2 var(--sos-sans); letter-spacing: -.025em; }
-  .sos-home__spine-d { font-size: 15px; color: var(--ink-secondary); }
-  .sos-home__spine-v::after { content: "";
-    float: right;
-    width: 9px;
-    height: 9px;
-    margin: 8px 3px;
-    border: solid var(--sos-copper);
-    border-width: 1.5px 1.5px 0 0;
-    transform: rotate(45deg); }
+  .signal-rule .sos-morse { gap: 12px; }
+  html[data-theme] .signal-rule .dot { width: 6px; }
+  html[data-theme] .signal-rule .dash { width: 22px; }
   .sos-home__panel--steel { position: relative; }
-  .sos-home__masthead .sos-home__panel { margin-top: 24px; }
-  .sos-home__masthead .sos-home__rail { margin-top: 24px; }
-  .sos-home__masthead .sos-home__rail > span { font: 400 14px/1.5 var(--sos-sans); }
-  .sos-home__masthead .sos-home__panel-head { grid-column: 1 / -1; color: var(--sos-copper); }
-  .sos-home__masthead .sos-home__panel-row { min-width: 0; }
-  @media (min-width: 940px) {
-    .sos-home__masthead .sos-home__panel { display: grid; grid-template-columns: 1.2fr 1fr 1fr; column-gap: 32px; }
-    .sos-home__masthead .sos-home__panel-row { border: 0; padding-bottom: 0; }
-  }
   [data-theme] .sos-badge.evidence-badge {
     font: 600 12px/1.35 var(--sos-mono);
     letter-spacing: .07em;
@@ -171,10 +114,6 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     .sos-header__nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 0; margin: 0; }
     .sos-header .sos-header__link { padding-inline: 2px; font-size: 14px; }
     .sos-header .stage-mark { margin-right: 5px; }
-    .sos-home .sos-home__hero { grid-template-columns: 1fr; padding-bottom: 12px; }
-    .sos-home__hero .material-section { margin: 18px auto 0; width: 100%; height: min(40vw, 270px); }
-    .sos-home__hero .sos-prose { max-width: none; }
-    .sos-home__journey .sos-home__spine { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
   .sos-letterhead__head, .sos-letterhead__legend-list li { flex-wrap: wrap; }
   .sos-letterhead { overflow-wrap: anywhere; }
@@ -189,12 +128,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
     .sos-header__brand .morse-o { display: block; width: 28px; }
     .sos-header__brand span span { font-size: 12px; }
     .sos-home { padding-inline: 18px; }
-    :is(.sos-paper, .sos-journal) .sos-home__hero .sos-kicker { gap: 5px; }
-    .sos-home__cta .sos-btn { padding: 12px; font-size: 14px; }
-    :is(.sos-paper, .sos-journal) .sos-home__journey .sos-home__spine { gap: 10px; }
-    .sos-home__spine-v { font-size: 18px; }
-    .sos-home__spine-d { font-size: 13px; }
-    .sos-home__spine-v::after { content: none; }
+
   }
 }
 
