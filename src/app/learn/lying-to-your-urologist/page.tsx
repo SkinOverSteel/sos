@@ -86,7 +86,7 @@ export default function LyingToYourUrologistPage() {
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               The real drug list
             </h3>
             <Prose size="base">
@@ -101,7 +101,7 @@ export default function LyingToYourUrologistPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Anabolic steroids, past or present
             </h3>
             <Prose size="base">
@@ -117,7 +117,7 @@ export default function LyingToYourUrologistPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Recreational drugs, poppers, and the actual drinking
             </h3>
             <Prose size="base">
@@ -131,7 +131,7 @@ export default function LyingToYourUrologistPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               How often it actually fails, and when
             </h3>
             <Prose size="base">
@@ -145,7 +145,7 @@ export default function LyingToYourUrologistPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               The partner situation
             </h3>
             <Prose size="base">
@@ -241,7 +241,7 @@ export default function LyingToYourUrologistPage() {
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Omit the PDE5 use, mis-steer the Doppler
             </h3>
             <Prose size="base">
@@ -263,7 +263,7 @@ export default function LyingToYourUrologistPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Omit the poppers, hide the one interaction that can put you on the floor
             </h3>
             <Prose size="base">
@@ -282,7 +282,7 @@ export default function LyingToYourUrologistPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Omit the steroids, hide a secondary hypogonadism
             </h3>
             <Prose size="base">
@@ -304,7 +304,7 @@ export default function LyingToYourUrologistPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Omit the pattern, get the wrong &quot;psychogenic&quot; label
             </h3>
             <Prose size="base">
@@ -325,7 +325,7 @@ export default function LyingToYourUrologistPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Omit the supplement bag, mislead the prescription
             </h3>
             <Prose size="base">
@@ -383,7 +383,7 @@ export default function LyingToYourUrologistPage() {
           ask the follow-ups.
         </Prose>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)", marginBottom: "16px" }}>
-          <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+          <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
             The one-page history
           </h3>
           <Prose size="base" style={{ marginBottom: "10px" }}>

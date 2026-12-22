@@ -151,7 +151,7 @@ export default function NearMeMethodologyPage() {
         <Prose size="base" style={{ marginBottom: 12 }}>
           For each H3 hexagon and each layer that covers it:
         </Prose>
-        <pre className="sos-note" style={{ background: "var(--sos-e1)", border: "1px solid var(--sos-line)", borderRadius: 8, padding: 14, overflowX: "auto", color: "var(--sos-text-md)" }}>
+        <pre className="sos-note" style={{ background: "var(--sos-e1)", border: "1px solid var(--sos-line)", borderRadius: "var(--sos-radius)", padding: 14, overflowX: "auto", color: "var(--sos-text-md)" }}>
 {`raw_k  = Σ confidence inside the hex + 0.5 × Σ confidence in the 6 neighbours
 comp_k = min(1, ln(1 + raw_k) / ln(1 + P95_k))     P95 over the scoring region
 MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `${KIND_SHORT[k]} ${META.weights[k].toFixed(2)}`).join(", ")}`}

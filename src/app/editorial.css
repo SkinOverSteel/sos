@@ -62,11 +62,6 @@
   }
   html body .sos-btn.sos-btn--primary { background: #d98a52; color: #12100f; }
   html body .sos-btn.sos-btn--primary:hover { background: #edab79; }
-  html main .reading-paper .sos-prose { font: 400 clamp(20px,1.7vw,23px)/1.55 var(--sos-serif); }
-  /* Size modifiers must beat the reading-paper clamp the way inline fontSize did. */
-  html main .reading-paper .sos-prose.sos-prose--sm { font-size: var(--sos-prose-sm); }
-  html main .reading-paper .sos-prose.sos-prose--base { font-size: var(--sos-prose-base); }
-  html main .reading-paper .sos-prose.sos-prose--lg { font-size: var(--sos-prose-lg); }
   html main .reading-paper .sos-figure__cap .sos-prose.sos-figure__prose {
     font: inherit;
     font-size: inherit;
@@ -75,7 +70,7 @@
     margin: 0;
   }
   html main .reading-paper .sos-card { border-radius: var(--sos-radius); }
-  html main .reading-paper :focus-visible { outline-color: #006682; }
+  html main .reading-paper :focus-visible { outline-color: var(--sos-signal); }
   html main .reading-paper .journal-byline { min-width: 0; }
   @media (max-width: 900px) {
     .sos-home__hero .portrait { grid-row: 1; margin: 0 0 26px; height: min(56vw,340px); width: 100%; }
@@ -118,10 +113,6 @@
   .reading-paper .reading-next > :is(.editorial-frame,.engraved-plate) { grid-row: 1 / span 2; }
   .reading-paper .reading-next > div:not(.editorial-frame) { align-self: end; }
   .reading-paper :is(.reading-next,.sos-lib__item) .engraved-plate { object-fit: contain; aspect-ratio: auto; }
-  .reading-paper .reading-next h3.sos-h2, .reading-paper .sos-lib__title {
-    font: 520 clamp(21px,2vw,26px)/1.14 var(--sos-serif);
-    letter-spacing: -.02em;
-  }
   @media (max-width: 620px) {
     .reading-paper .sos-lib__list > li:first-child .sos-lib__item,
     .reading-paper .reading-next { display: block; }
@@ -156,7 +147,7 @@
   width: .72em;
   margin: 0 .035em .18em;
 }
-.lost-signal .sos-h1 { font-size: clamp(42px, 5vw, 76px); margin: 20px 0 12px; }
+.lost-signal .sos-h1 { margin: 20px 0 12px; }
 .lost-signal .sos-h1 em { color: var(--sos-skin); }
 .lost-signal__copy { max-width: 38ch; font: 400 21px/1.45 var(--sos-serif); }
 .lost-signal__links { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 28px; }
@@ -183,8 +174,8 @@
 .rating-trend p { margin: 0; font: 12px/1.5 var(--sos-sans); }
 @media screen {
   .rating-trend { border-top: 1px solid var(--sos-line); padding-top: 14px; }
-  .rating-trend__readout { color: var(--sos-signal); font: 13px/1.6 var(--sos-mono); margin-block: 8px; }
-  .rating-trend input { display: block; width: 100%; height: 44px; accent-color: var(--sos-signal); }
+  .rating-trend__readout { color: var(--sos-copper); font: 13px/1.6 var(--sos-mono); margin-block: 8px; }
+  .rating-trend input { display: block; width: 100%; height: 44px; accent-color: var(--sos-copper); }
 }
 @media print {
   .rating-trend input, .rating-trend__readout, .rating-trend__cursor { display: none; }
@@ -196,9 +187,6 @@
 .sos-letterhead .rating-trend__readout,
 .sos-letterhead .rating-trend__cursor { display: none; }
 .sos-letterhead .rating-trend svg { pointer-events: none; max-width: 300px; }
-@media screen {
-  .sos-letterhead .rating-trend { --sos-signal: #006682; }
-}
 
 .sos-seam { display: none; }
 @media screen {

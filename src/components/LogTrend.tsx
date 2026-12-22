@@ -38,16 +38,16 @@ export function LogTrend({ title, points, anchors }: Props) {
           </g>
         ))}
         <polyline points={sorted.map((p, i) => `${x(i)},${y(p.value)}`).join(" ")}
-          fill="none" stroke="var(--sos-signal)" strokeWidth="2" strokeLinejoin="round" />
+          fill="none" stroke="var(--sos-copper)" strokeWidth="2" strokeLinejoin="round" />
         {sorted.map((p, i) => (
           <g key={p.id}>
-            <circle cx={x(i)} cy={y(p.value)} r="4" fill="var(--sos-signal)" stroke="var(--sos-e2)" />
+            <circle cx={x(i)} cy={y(p.value)} r="4" fill="var(--sos-copper)" stroke="var(--sos-e2)" />
             <circle cx={x(i)} cy={y(p.value)} r="11" fill="transparent"
               onPointerEnter={() => setSelection(p.id)} onClick={() => setSelection(p.id)} />
           </g>
         ))}
         <circle className="rating-trend__cursor" cx={x(index)} cy={y(current.value)} r="8"
-          stroke="var(--sos-signal)" fill="none" pointerEvents="none" />
+          stroke="var(--sos-copper)" fill="none" pointerEvents="none" />
         <text x="22" y="112">{formatDate(sorted[0].date)}</text>
         <text x="304" y="112" textAnchor="end">{formatDate(sorted[last].date)}</text>
       </svg>

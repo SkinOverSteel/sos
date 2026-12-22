@@ -96,7 +96,7 @@ export default function TelemedicineVisitPage() {
         <div className="sos-card sos-card--deep">
           <ul className="sos-prose" style={flagList}>
             {GREEN.map((item, i) => (
-              <li key={i} style={{ color: "var(--sos-grade-established)" }}>
+              <li key={i} style={{ color: "var(--sos-copper)" }}>
                 <span style={{ color: "var(--sos-text-md)" }}>✓ {item}</span>
               </li>
             ))}

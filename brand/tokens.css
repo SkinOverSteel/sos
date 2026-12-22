@@ -5,14 +5,16 @@
 
 :root {
   /* type */
-  --sos-serif: 'Newsreader', Georgia, serif;
-  --sos-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --sos-serif: var(--font-newsreader, 'Newsreader'), Georgia, serif;
+  --sos-sans: var(--font-ibm-plex-sans, 'IBM Plex Sans'), system-ui, sans-serif;
   --sos-mono: "IBM Plex Mono", ui-monospace, monospace; /* compatibility with existing UI and data labels */
 
-  --sos-display-weight: 850;
-  --sos-display-width: 78%;    /* font-stretch */
-  --sos-heading-weight: 750;
-  --sos-heading-width: 88%;
+  --sos-display: "Archivo", var(--sos-sans);
+  --sos-display-weight: 780;
+  --sos-display-width: 78%;
+  --sos-display-track: -0.015em;
+  --sos-display-leading: 0.92;
+  --sos-display-case: uppercase;
 
   /* ---- spacing scale (theme-independent) ----
      One rhythm for the whole app. Every margin/gap/pad snaps to a step so the
@@ -30,13 +32,6 @@
   --sos-space-10: 72px;
   --sos-space-11: 96px;
 
-  /* ---- radius scale ---- */
-  --sos-radius-sm: 2px;
-  --sos-radius: 2px;
-  --sos-radius-md: 2px;
-  --sos-radius-lg: 2px;
-  --sos-radius-pill: 2px;
-
   /* ---- type scale ---- the body/prose sizes that were set inline per page.
      Display/heading sizes keep living on their named classes (.sos-h1 etc). */
   --sos-text-xs: 12px;     /* mono labels, metadata */
@@ -48,9 +43,9 @@
 
   /* ---- prose sizes ---- extracted from former inline fontSize on .sos-prose.
      <Prose size> is the only API; do not reintroduce inline font-size. */
-  --sos-prose-sm: 15.5px;  /* dense / secondary prose */
-  --sos-prose-base: 16px;   /* article body (was the dominant inline override) */
-  --sos-prose-lg: 18px;     /* default .sos-prose / standfirst-adjacent */
+  --sos-prose-sm: 17px;
+  --sos-prose-base: 18px;
+  --sos-prose-lg: 19px;
 
   /* ---- reading measure ---- article body line length only.
      Tool / shared shells keep max-width: 760px (.sos-container, letterhead). */
@@ -100,6 +95,32 @@
   --sos-steel-grain:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.020) 0 1px, rgba(0, 0, 0, 0.022) 1px 3px),
     linear-gradient(115deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0.05) 70%);
+
+  /* Reading surfaces. Quiet and copper text use deeper inks on paper. */
+  --journal-skin-paper: #F3F1EC;
+  --journal-paper: var(--journal-skin-paper);
+  --journal-panel: #EAE7E0;
+  --journal-ink: #20252A;
+  --journal-body: #3A3F45;
+  --journal-muted: #535B64;
+  --journal-accent: #894212;
+  --journal-control: #6B737C;
+  --journal-rule: rgb(58 63 69 / 20%);
+  --journal-graphite: #20282b;
+  --journal-steel: #2c3639;
+  --journal-bone: #f4efe6;
+  --journal-body-dark: #d4d8d2;
+  --journal-muted-dark: #b3bdb8;
+  --journal-accent-dark: #e8a06a;
+  --journal-control-dark: #86938f;
+  --journal-rule-dark: rgb(244 239 230 / 20%);
+  --journal-hairline: 1px;
+  --journal-radius: 3px;
+  --journal-shadow: none;
+  --journal-focus-width: 2px;
+  --journal-focus-offset: 3px;
+  --journal-eyebrow-tracking: .16em;
+  --journal-section-gap: clamp(40px, 6vw, 72px);
 }
 
 /* Light clinician letterhead */
@@ -148,12 +169,12 @@
   --sos-text-hi: #ECEEF1;
   --sos-text-md: #B9C1CB;
   --sos-text-lo: #8E98A4;
-  --sos-brand-signal: #5CC8E0;
   --sos-copper: #d98a52;
   --sos-copper-hot: #e8a06a;
   --sos-copper-deep: #8b431d;
   --sos-copper-glow: rgb(217 138 82 / 10%);
   --sos-signal: #5CC8E0;
+  --sos-mark: var(--sos-copper);
   --sos-skin: #D98A52;        /* the human voice: Morse, italics, member marks */
   --sos-grade-established: #5FB58A;
   --sos-grade-emerging: #D9A84E;
@@ -175,7 +196,6 @@
   --sos-radius: 2px;
   --sos-radius-md: 2px;
   --sos-radius-lg: 2px;
-  --sos-radius-pill: 2px;     /* badges become stamped tags, not pills */
 
   --sos-steel: #050607;       /* instrument well sits below the floor */
   --sos-steel-2: #0E1014;
@@ -200,10 +220,10 @@
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--sos-mono); font-size: 11px; font-weight: 600;
   letter-spacing: 0.09em; text-transform: uppercase;
-  padding: 5px 11px; border-radius: 999px;
+  padding: 5px 11px; border-radius: var(--sos-radius);
   border: 1.5px solid currentColor; background: transparent;
 }
-.sos-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.sos-badge::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
 .sos-badge--established { color: var(--sos-grade-established); }
 .sos-badge--emerging { color: var(--sos-grade-emerging); }
 .sos-badge--anecdote { color: var(--sos-grade-anecdote); }
@@ -212,30 +232,19 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Journal reading surfaces and graphite instruments. */
-:root {
-  --journal-skin-paper: #faf5ee;
-  --journal-paper: var(--journal-skin-paper);
-  --journal-panel: #faf8f3;
-  --journal-ink: #252722;
-  --journal-body: #41443d;
-  --journal-muted: #5c5044;
-  --journal-accent: #904018;
-  --journal-control: #807d73;
-  --journal-rule: rgb(37 39 34 / 20%);
-  --journal-graphite: #20282b;
-  --journal-steel: #2c3639;
-  --journal-bone: #f4efe6;
-  --journal-body-dark: #d4d8d2;
-  --journal-muted-dark: #b3bdb8;
-  --journal-accent-dark: #e8a06a;
-  --journal-control-dark: #86938f;
-  --journal-rule-dark: rgb(244 239 230 / 20%);
-  --journal-hairline: 1px;
-  --journal-radius: 3px;
-  --journal-shadow: none;
-  --journal-focus-width: 2px;
-  --journal-focus-offset: 3px;
-  --journal-eyebrow-tracking: .1em;
-  --journal-section-gap: clamp(40px, 6vw, 72px);
+@media print {
+  :root {
+    --sos-prose-sm: 15.5px;
+    --sos-prose-base: 16px;
+    --sos-prose-lg: 18px;
+    --journal-skin-paper: #faf5ee;
+    --journal-paper: var(--journal-skin-paper);
+    --journal-panel: #faf8f3;
+    --journal-ink: #252722;
+    --journal-body: #41443d;
+    --journal-muted: #5c5044;
+    --journal-accent: #904018;
+    --journal-control: #807d73;
+    --journal-rule: rgb(37 39 34 / 20%);
+  }
 }

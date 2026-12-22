@@ -245,7 +245,7 @@ function Step({
         <span style={{ fontFamily: "var(--sos-mono)", fontSize: "12px", color: "var(--sos-copper-hot)", letterSpacing: "0.12em" }}>
           STEP {n}
         </span>
-        <h2 className="sos-h2" style={{ textTransform: "none", fontSize: "17px" }}>{title}</h2>
+        <h2 className="sos-h2">{title}</h2>
       </div>
       <p style={{ fontFamily: "var(--sos-mono)", fontSize: "14px", color: "var(--sos-text-hi)", marginBottom: "12px" }}>
         {range}

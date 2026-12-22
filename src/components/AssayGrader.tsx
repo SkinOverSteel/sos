@@ -12,7 +12,6 @@ import {
   type FreeTMethod,
   type TotalTMethod,
   gradeAssayWithHeadline,
-  TIER_GRADE,
   TIER_LABEL,
 } from "@/lib/assay";
 import { Prose } from "@/components/Prose";
@@ -94,8 +93,8 @@ const TONE_MARK: Record<"good" | "caution" | "flag", string> = {
   flag: "!",
 };
 const TONE_COLOR: Record<"good" | "caution" | "flag", string> = {
-  good: "var(--sos-grade-established)",
-  caution: "var(--sos-grade-emerging)",
+  good: "var(--sos-copper)",
+  caution: "var(--sos-copper)",
   flag: "var(--sos-grade-anecdote)",
 };
 
@@ -199,7 +198,7 @@ export function AssayGrader() {
           <p className="sos-kicker" style={{ marginBottom: "12px" }}>
             Panel grade
           </p>
-          <p className="assay-grade" style={{ color: `var(--sos-grade-${TIER_GRADE[result.tier]})` }}>
+          <p className="assay-grade" style={{ color: "var(--sos-copper)" }}>
             {TIER_LABEL[result.tier]}
           </p>
           <Prose size="base" style={{ marginBottom: "20px" }}>
@@ -247,7 +246,7 @@ export function AssayGrader() {
             </div>
           ) : null}
 
-          <div className="assay-actions" style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "18px" }}>
+          <div className="assay-actions">
             <button type="button" className="sos-home__more" onClick={() => window.print()}>
               Print / save as PDF
             </button>

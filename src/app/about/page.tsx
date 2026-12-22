@@ -67,7 +67,7 @@ export default function AboutPage() {
       <Section title="What’s here">
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <Link href="/learn" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
-            <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "6px" }}>
               The library →
             </h3>
             <Prose size="sm">
@@ -77,7 +77,7 @@ export default function AboutPage() {
             </Prose>
           </Link>
           <Link href="/tools" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
-            <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "6px" }}>
               The tools →
             </h3>
             <Prose size="sm">
@@ -87,7 +87,7 @@ export default function AboutPage() {
             </Prose>
           </Link>
           <Link href="/near-me" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
-            <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "6px" }}>
               Near me →
             </h3>
             <Prose size="sm">
@@ -96,7 +96,7 @@ export default function AboutPage() {
             </Prose>
           </Link>
           <Link href="/log" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
-            <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "6px" }}>
               The Log →
             </h3>
             <Prose size="sm">
@@ -105,7 +105,7 @@ export default function AboutPage() {
             </Prose>
           </Link>
           <Link href="/directory" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
-            <h3 className="sos-h2" style={{ fontSize: "16px", textTransform: "none", marginBottom: "6px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "6px" }}>
               The directory →
             </h3>
             <Prose size="sm">

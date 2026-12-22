@@ -51,8 +51,7 @@ export default function Home() {
                 Men&apos;s sexual health · <b>evidence-graded</b>
               </p>
               <h1 id="home-title" className="sos-home__h1">
-                The conversation your urologist{" "}
-                <em>doesn&apos;t have time for.</em>
+                The conversation your urologist doesn&apos;t have time for.
               </h1>
               <Prose style={{ maxWidth: "50ch", margin: "26px 0 0" }}>
                 If your erections have changed, your testosterone result is

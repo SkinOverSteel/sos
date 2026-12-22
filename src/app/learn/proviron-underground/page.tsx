@@ -156,7 +156,7 @@ export default function ProvironUndergroundPage() {
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               The SHBG argument
             </h3>
             <Prose size="base">
@@ -173,7 +173,7 @@ export default function ProvironUndergroundPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               The DHT-and-genital-tissue argument
             </h3>
             <Prose size="base">
@@ -188,7 +188,7 @@ export default function ProvironUndergroundPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               The &quot;no estrogen&quot; argument
             </h3>
             <Prose size="base">

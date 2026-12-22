@@ -23,11 +23,6 @@
   text-transform: none;
   letter-spacing: -.02em;
 }
-.journal-calculator .sos-label {
-  font: 550 16px/1.35 var(--sos-sans);
-  letter-spacing: normal;
-  text-transform: none;
-}
 .calculator-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
@@ -117,12 +112,12 @@
 .ft-examples, .journal-calculator .ft-mode { display: flex; gap: 10px; flex-wrap: wrap; }
 section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
 .ft-comparison strong { color: var(--sos-copper); }
-.ft-comparison:is([data-status="Below"], [data-status="Above"]) strong { color: var(--accent-amber); }
+.ft-comparison:is([data-status="Below"], [data-status="Above"]) strong { color: var(--sos-copper); }
 .ft-scale {
   position: relative;
   height: 6px;
   margin: 20px 8px 12px;
-  background: linear-gradient(to right, var(--border-instrument) 20%, var(--accent-teal) 20% 80%, var(--border-instrument) 80%);
+  background: linear-gradient(to right, var(--border-instrument) 20%, var(--sos-copper) 20% 80%, var(--border-instrument) 80%);
 }
 .ft-scale i {
   position: absolute;
@@ -132,7 +127,7 @@ section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
   height: 14px;
   background: var(--ink-primary);
   border: 2px solid var(--bg-canvas);
-  border-radius: 50%;
+  border-radius: 2px;
 }
 @media (max-width: 640px) {
   .calculator-totals.ft-totals { grid-template-columns: 1fr; }
@@ -147,26 +142,23 @@ section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
   overflow-wrap: anywhere;
 }
 .journal-calculator .cost-compare h3 {
-  font: 480 26px/1.15 var(--sos-serif);
-  letter-spacing: -.02em;
-  text-transform: none;
   margin-bottom: 12px;
 }
 .cost-compare p { margin-block: 10px; }
 .cost-compare summary { cursor: pointer; padding-block: 12px; text-decoration: underline; }
-.cost-delta { color: var(--sos-signal); font-weight: 600; }
+.cost-delta { color: var(--sos-copper); font-weight: 600; }
 .cost-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 16px; }
 .cost-bar strong { font-family: var(--sos-mono); }
 .cost-bar div { width: 100%; background: var(--border-instrument); }
 .cost-bar i { display: block; height: 8px; background: var(--sos-text-md); }
-.cost-bar + .cost-bar i { background: var(--sos-signal); }
+.cost-bar + .cost-bar i { background: var(--sos-copper); }
 .cost-caution { border-left: 2px solid var(--sos-skin); padding-left: 14px; }
 
 .ft-binding figcaption { font: 480 24px/1.15 var(--sos-serif); color: var(--ink-primary); }
 .ft-binding > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 15px; }
 .ft-binding strong, .ft-limits { font: 14px var(--sos-mono); color: var(--ink-primary); }
 .ft-binding > div > div { width: 100%; background: var(--border-instrument); }
-.ft-binding i { display: block; height: 7px; background: var(--sos-signal); }
+.ft-binding i { display: block; height: 7px; background: var(--sos-copper); }
 .ft-comparison .ft-limits { display: flex; justify-content: space-between; margin: 0 8px 12px; }
 .ft-limits span { width: 40%; text-align: center; overflow-wrap: anywhere; }
 .ft-comparison { overflow-wrap: anywhere; }

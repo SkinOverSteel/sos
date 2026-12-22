@@ -33,7 +33,7 @@ export function AcidOnsetDuration() {
               {row.name === "Antacid" && <span className="absolute w-1/8 border-t-8 border-dotted" />}
               <div className="border-t-8" style={{
                 width: `${row.hours / 24 * 100}%`,
-                borderColor: row.name === "Vonoprazan" ? "var(--sos-signal)" : "currentColor",
+                borderColor: row.name === "Vonoprazan" ? "var(--sos-copper)" : "currentColor",
               }} />
             </div>
             <span className="text-xs leading-relaxed">{row.duration}</span>
