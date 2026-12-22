@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AfterHoursArticle, afterHoursMetadata } from "@/components/AfterHoursArticle";
 import { Prose } from "@/components/Prose";
 
@@ -44,6 +45,15 @@ export default function Page() {
           Look at ordinary weeks alongside travel weekends. Did your schedule change? Does the
           sleepiness follow you home? Persistent symptoms on nights you gave yourself enough time to
           sleep deserve attention even if the app gives you a personal best.
+        </Prose>
+      </section>
+      <section>
+        <h2 id="why-this-belongs-here">Why this belongs here</h2>
+        <Prose>
+          If you’ve lost interest in sex, the pauses in breathing your partner heard belong
+          in the same conversation. Reduced libido can be a symptom of sleep apnea. [3] Bring
+          up both changes when you ask your clinician about <Link href="/learn/sleep-and-erections">sleep and sexual function</Link>,
+          even if your watch gave you a great score.
         </Prose>
       </section>
     </AfterHoursArticle>

@@ -53,6 +53,16 @@ export default function Page() {
           figure out which substance or diagnosis explains it before getting help. [4]
         </Prose>
       </section>
+      <section>
+        <h2 id="why-this-belongs-here">Why this belongs here</h2>
+        <Prose>
+          “I haven’t wanted sex since Saturday” can mean a few different things. Do you still
+          want closeness but feel anxious about what happened, or have you lost interest in
+          other things you usually enjoy, too? If this keeps happening, tell your clinician
+          when your mood and <Link href="/learn/low-desire-vs-ed">interest in sex</Link> change and
+          whether they pick up again during the week. [4]
+        </Prose>
+      </section>
     </AfterHoursArticle>
   );
 }

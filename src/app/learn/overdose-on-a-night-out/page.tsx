@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AfterHoursArticle, afterHoursMetadata } from "@/components/AfterHoursArticle";
 import { Prose } from "@/components/Prose";
 import { Callout } from "@/components/Callout";
@@ -45,6 +46,17 @@ export default function Page() {
         <Prose>
           For a possible poisoning without emergency symptoms, US Poison Control is available at <a
           href="tel:+18002221222">1-800-222-1222</a>. Suspected overdose belongs with 911. [1, 2]
+        </Prose>
+      </section>
+      <section>
+        <h2 id="why-this-belongs-here">Why this belongs here</h2>
+        <Prose>
+          An overdose can happen during sex, too. If a partner won’t wake up, stop sexual
+          contact and call 911 immediately. [1, 2] If you’re worried about explaining{" "}
+          <Link href="/learn/what-is-chemsex">chemsex</Link>, start with what you see. “My partner
+          won’t wake up.” Give your exact location. Tell the dispatcher about any drugs or
+          medicines you know they took, including ED pills. Don’t delay the call to look for
+          a bottle.
         </Prose>
       </section>
     </AfterHoursArticle>

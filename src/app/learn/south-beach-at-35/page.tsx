@@ -68,6 +68,16 @@ export default function Page() {
           href="/learn/sober-at-space">what a sober night at Space can look like</Link>.
         </Prose>
       </section>
+      <section>
+        <h2 id="why-this-belongs-here">Why this belongs here</h2>
+        <Prose>
+          A shared hotel room can make a simple change of plans feel awkward. If your date wants
+          to go home, can they get there without your key, your phone or your friends’ approval?
+          Sorting out the ride before you leave dinner gives both of you room to change your
+          minds about sex. [3] That’s one way to put <Link href="/learn/afterparty-consent">consent</Link>{" "}
+          into practice on a trip.
+        </Prose>
+      </section>
     </AfterHoursArticle>
   );
 }
