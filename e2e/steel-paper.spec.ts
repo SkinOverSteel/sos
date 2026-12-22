@@ -43,3 +43,18 @@ test("article contents, citation cards, review record and questions work without
   await expect(page.locator("a[href='/map/new-york'].sos-metros__row")).toContainText("spans NJ, CT");
   await page.close();
 });
+
+test("mobile article deep links and citation cards survive deferred layout", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/learn/acid-lineup#alarm");
+  await expect(page.locator("#alarm h2")).toBeInViewport();
+  const marker = page.locator("article > section > .sos-prose .evidence-cite").last();
+  const link = marker.locator(":scope > a");
+  await link.focus();
+  await expect(marker.locator(".cite-card")).toBeInViewport({ ratio: 0.95 });
+  const target = await link.getAttribute("href");
+  await link.press("Enter");
+  await expect(page.locator(target!)).toBeInViewport();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("article > section").last()).toHaveCSS("content-visibility", "visible");
+});

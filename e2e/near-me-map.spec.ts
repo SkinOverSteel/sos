@@ -23,6 +23,12 @@ for (const fallback of [false, true]) {
     await expect(cells).toHaveCount(469);
     await expect(cells.last().locator("title")).toHaveText("MII 40 · 10 listings");
     if (!fallback) expect(workers.length).toBeGreaterThan(0);
+    // Hover a cell in the last batch, then leave the layer before using the keyboard.
+    const reading = page.locator(".map-readout");
+    await cells.last().hover();
+    await expect(reading).toContainText("MII 40");
+    await page.mouse.move(0, 0);
+    await expect(reading).not.toContainText("MII 40");
     await map.press("Enter");
     await expect(page.locator(".map-readout")).toContainText("MII 40");
     await map.press("+");
