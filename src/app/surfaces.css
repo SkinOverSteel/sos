@@ -264,3 +264,17 @@
 @media print { .cite-back, .evidence-cite .cite-card { display: none !important; } }
 .journal-sources [id^="citation-"] { display: block; }
 html body main article .evidence-cite { font-size: .7em; vertical-align: super; line-height: 1; }
+
+.primary-menu { display: contents; }
+.mobile-toggle { display: none; }
+@media screen and (min-width: 720px) {
+  .primary-menu .search-launch { display: flex; gap: 6px; width: auto; padding-inline: 6px; }
+}
+@media screen and (max-width: 719px) {
+  .mobile-toggle { display: block; order: 2; flex-basis: 100%; }
+  .mobile-toggle summary { cursor: pointer; padding: 10px; text-align: center; }
+  .primary-menu .search-launch span { display: none; }
+  .primary-menu .mobile-toggle:not([open]) + .sos-header__nav { display: none; }
+  .mobile-toggle[open] ~ .search-launch { order: 4; margin: 0 auto; }
+  .sos-header:has(.mobile-toggle[open]) .sos-header__support { margin-left: auto; }
+}

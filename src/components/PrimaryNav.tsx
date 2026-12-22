@@ -1,5 +1,6 @@
 "use client";
 
+import { ArticleSearch } from "./ArticleSearch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { StageMark } from "@/components/graphics/Signals";
@@ -17,7 +18,11 @@ export function PrimaryNav() {
   const root = "/" + pathname.split("/")[1];
   const section = root === "/map" ? "/near-me" : ["/reputation-vs-label", "/series", "/glossary"].includes(root) ? "/learn" : root;
   return (
-    <nav className="sos-header__nav" aria-label="Primary">
+    <nav className="primary-menu" aria-label="Primary">
+      <details key={pathname} className="mobile-toggle">
+        <summary aria-controls="primary-links">Menu</summary>
+      </details>
+      <div id="primary-links" className="sos-header__nav">
       {sections.map(({ href, label, stage }) => (
         <Link
           key={href}
@@ -30,6 +35,8 @@ export function PrimaryNav() {
           {label}
         </Link>
       ))}
+      </div>
+      <ArticleSearch />
     </nav>
   );
 }

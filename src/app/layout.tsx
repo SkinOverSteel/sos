@@ -5,7 +5,6 @@ import { TrackClicks } from "@/components/TrackClicks";
 import { SITE } from "@/lib/site";
 import { siteJsonLd } from "@/lib/jsonld";
 import { StageMark } from "@/components/graphics/Signals";
-import { ArticleSearch } from "@/components/ArticleSearch";
 import { PrimaryNav } from "@/components/PrimaryNav";
 import { Wordmark } from "@/components/Wordmark";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -99,7 +98,6 @@ export default function RootLayout({
             <Wordmark />
           </Link>
           <PrimaryNav />
-          <ArticleSearch />
           {/* Hard line 4: the support path is a permanent nav item, never buried. */}
           <a href="/support" className="sos-header__support">
             <StageMark stage="urgent" />
