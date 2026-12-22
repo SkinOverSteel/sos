@@ -16,3 +16,15 @@ test("updates default to all, with counts and honest empty states", async ({page
   await page.getByRole("navigation",{name:"Years"}).getByRole("link").first().click();
   await expect(page).toHaveURL(/#year-\d{4}$/);
 });
+
+test("glossary jump links track the matching definitions", async ({page}) => {
+  await page.goto("/glossary");
+  await page.getByLabel("Filter terms").fill("alginate");
+  await expect(page.locator("main dt")).toHaveCount(1);
+  const letters = page.getByRole("navigation",{name:"Jump to a letter"});
+  await expect(letters.getByRole("link")).toHaveCount(1);
+  await letters.getByRole("link",{name:"A"}).click();
+  await expect(page).toHaveURL(/#alginate$/);
+  await expect(page.locator("#alginate dd a")).toHaveAttribute("href","/learn/acid-lineup");
+  await expect(page.getByText("Missing a term?")).toHaveAttribute("href","/corrections");
+});

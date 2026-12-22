@@ -278,3 +278,18 @@ html body main article .evidence-cite { font-size: .7em; vertical-align: super; 
   .mobile-toggle[open] ~ .search-launch { order: 4; margin: 0 auto; }
   .sos-header:has(.mobile-toggle[open]) .sos-header__support { margin-left: auto; }
 }
+
+@media screen {
+  .term-index {
+    display: grid; grid-template-columns: repeat(13,1fr); text-align: center;
+    position: sticky; top: 0; background: var(--sos-e1); color: var(--sos-text-lo);
+    font: 15px/36px var(--sos-mono); border-block: 1px solid var(--sos-line);
+  }
+  .term-index a { color: var(--sos-text-hi); font-weight: 600; }
+  .term { scroll-margin-top: 80px; }
+}
+@media (max-width: 370px) {
+  .term-index { grid-template-columns: repeat(9,1fr); }
+  .term { scroll-margin-top: 115px; }
+}
+@media print { .term-index, .reference-index label, [aria-label="Filter updates"] { display: none; } }
