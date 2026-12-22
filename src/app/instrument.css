@@ -6,6 +6,7 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   [data-theme="light"] .sos-emblem { --sos-copper: inherit; }
   .sos-paper article:is(.sos-container, .sos-article) :is(.sos-prose, .sos-lead) {
     color: var(--sos-text-md);
+    font-variant-numeric: normal;
   }
   .sos-paper article:is(.sos-container, .sos-article) .sos-figure__cap .sos-prose.sos-figure__prose {
     font: inherit;

@@ -156,6 +156,10 @@
   .signal-opening .journal-byline__deck { grid-area: 2 / 1; max-width: 45ch; padding-bottom: 32px; }
   .signal-opening .journal-byline__dates { grid-area: 4 / 1 / 5 / -1; padding-block: 8px 16px; border-bottom: 1px solid var(--sos-line); }
   .signal-opening .sos-morse { grid-area: 3 / 2; justify-self: end; align-self: center; padding-top: 18px; }
+  @media (max-width: 480px) and (max-height: 700px) {
+    .signal-opening__title { padding-top: 8px; }
+    .sos-paper .signal-opening h1.sos-h1 { margin-block: 16px 12px; }
+  }
   @media (max-width: 760px) {
     .signal-opening { grid-template-columns: 1fr; grid-template-rows: auto; margin-bottom: 28px; }
     .signal-opening .material-section { grid-area: 3 / 1; width: calc(100% + 48px); margin: 0 -24px 20px; height: 42vw; }
