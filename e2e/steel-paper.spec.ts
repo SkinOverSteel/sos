@@ -3,6 +3,8 @@ import { articles } from "../src/lib/articles";
 
 test("search uses the full library and supports keyboard navigation", async ({page}) => {
   await page.goto("/");
+  const launcher = page.getByRole("link", { name: "Search articles" });
+  await expect(launcher).toHaveAttribute("aria-keyshortcuts", "/");
   await page.keyboard.press("/");
   const search = page.getByRole("combobox", {name:"Search the library"});
   await expect(search).toBeFocused();
@@ -13,7 +15,7 @@ test("search uses the full library and supports keyboard navigation", async ({pa
   await expect(search).toHaveAttribute("aria-activedescendant", "match-0");
   await search.press("Escape");
   await expect(search).toBeHidden();
-  await page.getByLabel("Search articles", {exact:true}).first().click();
+  await launcher.click();
   await search.fill("vonoprazan");
   await expect(page.getByRole("option").first()).toContainText("Treatment & pharmacology · Established");
   await search.press("Enter");
@@ -23,6 +25,9 @@ test("search uses the full library and supports keyboard navigation", async ({pa
 test("article contents, citation cards, review record and questions work without scripts", async ({browser}) => {
   const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:1440,height:900}});
   await page.goto("http://localhost:3111/learn/acid-lineup");
+  const launcher = page.getByRole("link", { name: "Search articles" });
+  await expect(launcher).toHaveAttribute("href", "/learn");
+  await expect(launcher).not.toHaveAttribute("aria-keyshortcuts", "/");
   await expect(page.locator(".sos-toc a").first()).toBeVisible();
   await expect(page.locator(".grade-key")).toHaveCount(1);
   const marker = page.locator(".evidence-cite").first();

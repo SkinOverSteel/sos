@@ -60,10 +60,10 @@ export default function Home() {
                 question you want answered.
               </Prose>
               <div className="sos-home__cta">
-                <Link href="#home-routes" className="sos-btn sos-btn--primary">
+                <a href="#home-routes" className="sos-btn sos-btn--primary">
                   Find my starting point <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/tools/appointment-sheet" className="sos-home__more">
+                </a>
+                <Link prefetch={false} href="/tools/appointment-sheet" className="sos-home__more">
                   Prepare for a visit
                 </Link>
               </div>
@@ -116,6 +116,7 @@ export default function Home() {
             {ROUTES.filter(r => r.href !== "/support").map((r) => {
               return (
                 <Link
+                  prefetch={false}
                   key={r.title}
                   href={r.href}
                   className="sos-home__tile"
@@ -141,7 +142,7 @@ export default function Home() {
               const hasArtwork = a.slug === "erectile-function-signal";
               return (
                 <li key={a.slug} className={hasArtwork ? "sos-home__list-lead" : undefined}>
-                  <Link href={`/learn/${a.slug}`} className="sos-home__entry">
+                  <Link prefetch={false} href={`/learn/${a.slug}`} className="sos-home__entry">
                     {hasArtwork && (
                       <Image className="sos-home__entry-image" src="/editorial/vessel-engraving.svg" width={340} height={238} alt="Engraving of a blood vessel segment, its wall drawn in cross-hatched lines and open at both ends" unoptimized />
                     )}
@@ -170,14 +171,14 @@ export default function Home() {
           >
             Check your symptoms, estimate free testosterone or compare costs.
             The tools run in your browser. On a shared device, review what’s
-            saved in your <Link href="/prep-packet">Clinician Prep Packet</Link>.
+            saved in your <Link prefetch={false} href="/prep-packet">Clinician Prep Packet</Link>.
           </StepHeader>
           {/* The instruments as a table-like rack: icon · name · payoff · arrow,
               aligned on one grid rather than stacked as cards. */}
           <ul className="sos-home__tools">
             {liveTools.map((t) => (
               <li key={t.slug}>
-                <Link href={`/tools/${t.slug}`} className="sos-home__tool">
+                <Link prefetch={false} href={`/tools/${t.slug}`} className="sos-home__tool">
                   <span className="sos-home__tool-ic">
                     <ToolIcon slug={t.slug} />
                   </span>
@@ -192,7 +193,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="sos-note" style={{ marginTop: "18px" }}>
-            <Link href="/labs" data-track="labs_entry" data-track-from="home">
+            <Link prefetch={false} href="/labs" data-track="labs_entry" data-track-from="home">
               The lab checklists
             </Link>{" "}
           </p>
@@ -209,7 +210,7 @@ export default function Home() {
             Find clinics, prescribers, and licensed pharmacies by distance.
           </StepHeader>
           <div className="sos-home__care">
-            <Link href="/map" className="sos-home__map">
+            <Link prefetch={false} href="/map" className="sos-home__map">
               {/* A static render of the national hex map (scripts/build-map-preview.mjs):
                   no shard, no h3 library and no map JavaScript on the front door.
                   A plain <img> for a hand-built SVG keeps the front door JS-free;
@@ -234,8 +235,8 @@ export default function Home() {
               </span>
             </Link>
             <div className="sos-home__care-side">
-              <Link href="/near-me" className="sos-home__more">Find care near you →</Link>
-              <Link href="/directory" className="sos-home__tile">
+              <Link prefetch={false} href="/near-me" className="sos-home__more">Find care near you →</Link>
+              <Link prefetch={false} href="/directory" className="sos-home__tile">
                 <span className="sos-kicker">Directory · licensed only</span>
                 <h3 className="sos-home__tile-title">Find a provider</h3>
                 <p className="sos-home__tile-body">
@@ -258,7 +259,7 @@ export default function Home() {
               this device unless you export it.
             </p>
             <div className="sos-home__cta" style={{ marginTop: "24px" }}>
-              <Link href="/log" className="sos-home__more">
+              <Link prefetch={false} href="/log" className="sos-home__more">
                 Open the Log
               </Link>
             </div>

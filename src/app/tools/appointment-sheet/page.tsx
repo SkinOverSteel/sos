@@ -74,7 +74,7 @@ export default function AppointmentSheetPage() {
         Nothing you type here is sent, and nothing is saved unless you choose
         “Save to Prep Packet”, which keeps it in this browser only. Otherwise it
         stays in this tab until you print it or close it. The reasoning behind each section is in{" "}
-        <Link href="/learn/urologist-visit">the urologist visit, on your terms</Link>.
+        <Link prefetch={false} href="/learn/urologist-visit">the urologist visit, on your terms</Link>.
       </p>
 
       <MorseSOS style={{ margin: "28px 0 34px" }} />
