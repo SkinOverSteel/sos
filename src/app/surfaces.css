@@ -22,7 +22,7 @@
     --reading-green: #74c99a;
     --reading-amber: #e5ba70;
   }
-  html main, html main :is(.sos-paper,.sos-journal,.sos-journal-care) {
+  html main, html main :is(.sos-paper, .sos-journal-care) {
     color-scheme: var(--reading-scheme, light);
     --sos-e0: var(--journal-paper);
     --sos-e1: var(--journal-panel);

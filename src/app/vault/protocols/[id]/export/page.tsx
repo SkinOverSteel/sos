@@ -99,7 +99,7 @@ export default async function ExportPage({ params, searchParams }: { params: Par
           </p>
           {p.goal && <p><strong>Patient&apos;s goal:</strong> {p.goal}</p>}
 
-          <MorseSOS dim style={{ margin: "14px 0" }} />
+          <MorseSOS style={{ margin: "14px 0" }} />
 
           <Heading>Baseline{baseline ? ` · ${formatDate(baseline.date)}` : ""}</Heading>
           {baseline ? (

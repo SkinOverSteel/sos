@@ -4,24 +4,24 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
 @media screen {
   .sos-emblem { --sos-copper: var(--sos-skin); }
   [data-theme="light"] .sos-emblem { --sos-copper: inherit; }
-  :is(.sos-paper, .sos-journal) article:is(.sos-container, .sos-article) :is(.sos-prose, .sos-lead) {
+  .sos-paper article:is(.sos-container, .sos-article) :is(.sos-prose, .sos-lead) {
     color: var(--sos-text-md);
   }
-  :is(.sos-paper, .sos-journal) article:is(.sos-container, .sos-article) .sos-figure__cap .sos-prose.sos-figure__prose {
+  .sos-paper article:is(.sos-container, .sos-article) .sos-figure__cap .sos-prose.sos-figure__prose {
     font: inherit;
     font-size: inherit;
     line-height: inherit;
     color: inherit;
     margin: 0;
   }
-  :is(.sos-paper, .sos-journal) .lab-guide__example { border-inline-start: 3px solid var(--sos-copper); }
+  .sos-paper .lab-guide__example { border-inline-start: 3px solid var(--sos-copper); }
   .lab-guide__example .sos-btn {
     max-width: 100%;
     font: 600 16px/1.35 var(--sos-sans);
     letter-spacing: normal;
     text-transform: none;
   }
-  :is(.sos-paper, .sos-journal) article .journal-byline__deck {
+  .sos-paper article .journal-byline__deck {
     font: 400 19px/1.6 var(--sos-serif);
     color: var(--journal-body);
   }
@@ -47,46 +47,34 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   }
   .signal-rule { display: flex; gap: 18px; align-items: center; }
   .signal-rule::before, .signal-rule::after { content: ""; height: 1px; background: var(--border-instrument); flex: 1; }
-  html[data-theme] .sos-morse i { background: var(--sos-skin); border-radius: 0; height: 4px; }
-  html[data-theme] .sos-morse--loading i { background: var(--sos-copper); }
-  html[data-theme] .sos-morse .dot { width: 4px; }
-  html[data-theme] .sos-morse .dash { width: 14px; }
   .signal-rule .sos-morse { gap: 12px; }
   html[data-theme] .signal-rule .dot { width: 6px; }
   html[data-theme] .signal-rule .dash { width: 22px; }
   .sos-home__panel--steel { position: relative; }
-  [data-theme] .sos-badge.evidence-badge {
-    font: 600 12px/1.35 var(--sos-mono);
-    letter-spacing: .07em;
-    border: 1px solid currentColor;
-    background: transparent;
-    border-radius: 2px;
-  }
-  :is(.sos-paper, .sos-journal) :is(.sos-lib__controls, .sos-takeaways, .sos-card, .sos-log-section, .sos-readout, .sos-frame),
-  .sos-journal-care :is(.sos-card, .sos-map-frame), :is(.sos-paper, .sos-journal) article .journal-sources {
+  .sos-paper :is(.sos-lib__controls, .sos-takeaways, .sos-card, .sos-log-section, .sos-readout, .sos-frame),
+  .sos-journal-care :is(.sos-card, .sos-map-frame), .sos-paper article .journal-sources {
     border: 1px solid var(--border-instrument);
     background: var(--bg-panel);
     border-radius: var(--journal-radius);
   }
-  :is(.sos-paper, .sos-journal) :is(.sos-lib__controls, .sos-takeaways) { padding: clamp(14px, 3vw, 24px); }
-  :is(.sos-paper, .sos-journal) :is(.sos-takeaways, .sos-readout) { border-left: 3px solid var(--sos-copper); }
-  :is(:is(.sos-paper, .sos-journal), .sos-journal-care) :is(.sos-lib__item:hover, .map-readout, .density-legend) { background: var(--bg-panel-elevated); }
-  :is(.sos-paper, .sos-journal) :is(.sos-chip, .sos-seg button)[aria-pressed=true] {
+  .sos-paper :is(.sos-lib__controls, .sos-takeaways) { padding: clamp(14px, 3vw, 24px); }
+  .sos-paper :is(.sos-takeaways, .sos-readout) { border-left: 3px solid var(--sos-copper); }
+  :is(.sos-paper, .sos-journal-care) :is(.sos-lib__item:hover, .map-readout, .density-legend) { background: var(--bg-panel-elevated); }
+  .sos-paper :is(.sos-chip, .sos-seg button)[aria-pressed=true] {
     color: var(--sos-copper);
     border-color: var(--sos-copper);
     background: var(--sos-copper-glow);
   }
-  .journal-references li::marker, :is(.sos-paper, .sos-journal) .sos-takeaways__label { color: var(--sos-copper); }
-  :is(.sos-paper, .sos-journal) .sos-lib__legend { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px; }
+  .sos-paper .sos-takeaways__label { color: var(--sos-copper); }
+  .sos-paper .sos-lib__legend { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px; }
   .sos-lib__legend dd { font: 400 14px/1.5 var(--sos-sans); }
-  :is(.sos-paper, .sos-journal) a.sos-card:hover { border-color: var(--sos-copper); background: var(--bg-panel-elevated); }
-  :is(.sos-paper, .sos-journal) a.sos-card .instrument-mark { color: var(--sos-copper); margin: 0; }
-  :is(.sos-paper, .sos-journal) .sos-letterhead[data-theme="light"] {
+  .sos-paper a.sos-card:hover { border-color: var(--sos-copper); background: var(--bg-panel-elevated); }
+  .sos-paper a.sos-card .instrument-mark { color: var(--sos-copper); margin: 0; }
+  .sos-paper .sos-letterhead[data-theme="light"] {
     --journal-panel: white;
     --journal-ink: var(--sos-text-hi);
     --journal-muted: var(--sos-text-lo);
   }
-  [data-theme="light"] .sos-badge.evidence-badge { background: transparent; }
   .sos-letterhead__head, .sos-letterhead__legend-list li { flex-wrap: wrap; }
   .sos-letterhead { overflow-wrap: anywhere; }
   .assay-print-head { display: none; }
@@ -236,52 +224,51 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   }
 
   /* Keep prose and patient instructions distinct from measurement labels. */
-  :is(.sos-paper, .sos-journal) :is(.journal-calculator, .shim, .appointment-sheet, .sos-log-page) .sos-note {
+  .sos-paper :is(.journal-calculator, .shim, .appointment-sheet, .sos-log-page) .sos-note {
     font: 400 15px/1.5 var(--sos-sans);
     letter-spacing: 0;
     color: var(--sos-text-md);
   }
-  :is(.sos-paper, .sos-journal) :is(.journal-calculator, .shim) .sos-frame__head {
+  .sos-paper :is(.journal-calculator, .shim) .sos-frame__head {
     background: var(--bg-panel-elevated);
     border-radius: var(--journal-radius) var(--journal-radius) 0 0;
     line-height: 1.45;
   }
   .sos-frame__head > span:first-child { color: var(--sos-copper); }
   .sos-frame__head > span:last-child { text-align: right; }
-  :is(.sos-paper, .sos-journal) .journal-calculator legend,
-  :is(.sos-paper, .sos-journal) .shim .sos-q {
+  .sos-paper .journal-calculator legend,
+  .sos-paper .shim .sos-q {
     font: 600 21px/1.25 var(--sos-sans);
     letter-spacing: -.02em;
     color: var(--ink-primary);
     text-wrap: balance;
   }
-  :is(.sos-paper, .sos-journal) .journal-calculator .sos-seg button[aria-pressed=true] {
+  .sos-paper .journal-calculator .sos-seg button[aria-pressed=true] {
     background: var(--sos-copper-glow);
     color: var(--sos-copper);
     box-shadow: inset 0 -2px var(--sos-copper);
   }
-  :is(.sos-paper, .sos-journal) .journal-calculator input.sos-field,
-  :is(.sos-paper, .sos-journal) .appointment-sheet :is(select, textarea).sos-field { background: var(--bg-canvas); }
-  :is(.sos-paper, .sos-journal) .calculator-totals .sos-readout__v {
+  .sos-paper .journal-calculator input.sos-field,
+  .sos-paper .appointment-sheet :is(select, textarea).sos-field { background: var(--bg-canvas); }
+  .sos-paper .calculator-totals .sos-readout__v {
     font-family: var(--sos-sans);
     font-weight: 600;
     letter-spacing: -.04em;
   }
-  :is(.sos-paper, .sos-journal) .calculator-totals .fraction-track i { background: var(--sos-copper); }
   .sos-map-frame, .sos-journal-care { --map-cell: #62dcf4; }
   .sos-map-frame :is(.density-legend, .map-readout) { border-radius: 3px; }
 }
 
 @media screen {
   /* Separate the value, its units and the interpretation without adding thresholds. */
-  :is(.sos-paper, .sos-journal) :is(.journal-calculator, .shim) .sos-readout {
+  .sos-paper :is(.journal-calculator, .shim) .sos-readout {
     border: 1px solid var(--border-instrument);
     border-top: 3px solid var(--sos-copper);
     background: linear-gradient(var(--bg-panel-elevated), var(--bg-panel) 260px);
   }
   .sos-readout > .sos-kicker:first-child { color: var(--sos-copper); }
-  :is(.sos-paper, .sos-journal) .calculator-totals { gap: 12px; border: 0; padding: 0; }
-  :is(.sos-paper, .sos-journal) .calculator-totals > div {
+  .sos-paper .calculator-totals { gap: 12px; border: 0; padding: 0; }
+  .sos-paper .calculator-totals > div {
     min-width: 0;
     padding: clamp(12px, 2vw, 20px);
     background: var(--bg-canvas);
@@ -291,47 +278,44 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
   }
   .calculator-totals .sos-readout__v { margin: 0; }
   .calculator-totals .sos-q-num { font: 600 14px/1.4 var(--sos-sans); letter-spacing: 0; text-transform: none; }
-  :is(.sos-paper, .sos-journal) .sos-readout .fraction-context {
+  .sos-paper .sos-readout .fraction-context {
     border-left: 2px solid var(--sos-copper);
     padding-left: 16px;
     margin: 2px 0 18px;
     font-size: 16px;
   }
-  :is(.sos-paper, .sos-journal) .sos-readout .cost-shares rect { fill: var(--sos-copper); }
+  .sos-paper .sos-readout .cost-shares rect { fill: var(--sos-copper); }
   .sos-readout .sos-ledger tfoot td { background: var(--bg-panel-elevated); color: var(--sos-copper); }
-  :is(.sos-paper, .sos-journal) .shim-score .sos-readout__v { font: 600 56px/1 var(--sos-sans); letter-spacing: -.04em; }
-  :is(.sos-paper, .sos-journal) .shim-band { font: 600 24px/1.25 var(--sos-sans); color: var(--sos-copper); }
+  .sos-paper .shim-score .sos-readout__v { font: 600 56px/1 var(--sos-sans); letter-spacing: -.04em; }
+  .sos-paper .shim-band { font: 600 24px/1.25 var(--sos-sans); color: var(--sos-copper); }
   .shim .score-scale__ticks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .shim .score-scale p [aria-current] { font-weight: 600; }
   .shim .score-scale p [aria-current] b::before { content: "✓ "; }
-  :is(.sos-paper, .sos-journal) .assay-grade { font-family: var(--sos-sans); font-weight: 600; }
+  .sos-paper .assay-grade { font-family: var(--sos-sans); font-weight: 600; }
   @media (max-width: 640px) {
-    :is(.sos-paper, .sos-journal) .calculator-totals { grid-template-columns: 1fr; }
-    :is(.sos-paper, .sos-journal) .shim .score-scale__ticks { display: none; }
+    .sos-paper .calculator-totals { grid-template-columns: 1fr; }
+    .sos-paper .shim .score-scale__ticks { display: none; }
     .shim .score-scale p { grid-template-columns: 1fr; }
     .shim .score-scale p span { display: flex; align-items: center; padding: 9px 10px; }
     .shim .score-scale p b { min-width: 9ch; }
   }
 
   /* Article annotations */
-  :is(.sos-paper, .sos-journal) .sos-progress {
+  .sos-paper .sos-progress {
     height: 3px;
     background: var(--sos-mark, var(--sos-copper));
     pointer-events: none;
   }
-  :is(.sos-paper, .sos-journal) article .sos-takeaways li {
+  .sos-paper article .sos-takeaways li {
     font: 400 17px/1.55 var(--sos-sans);
     padding-left: 28px;
   }
-  :is(.sos-paper, .sos-journal) .sos-takeaways li + li { padding-top: 12px; border-top: 1px solid var(--border-subtle); }
-  :is(.sos-paper, .sos-journal) .sos-takeaways li + li::before { top: 23px; }
-  :is(.sos-paper, .sos-journal) article .journal-sources { border-top: 2px solid var(--sos-copper); }
-  :is(.sos-paper, .sos-journal) article .journal-sources > .sos-kicker { color: var(--ink-primary); }
-  :is(.sos-paper, .sos-journal) article .journal-sources a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  :is(.sos-paper, .sos-journal) article .journal-references ul { list-style: decimal-leading-zero; padding-left: 2em; }
-  .journal-references li { padding-left: 6px; }
-  .journal-references li::marker { font: 500 13px var(--sos-mono); }
-  :is(.sos-paper, .sos-journal) article .journal-sources > .sos-note:last-child { color: var(--journal-body); margin-bottom: 0; }
+  .sos-paper .sos-takeaways li + li { padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+  .sos-paper .sos-takeaways li + li::before { top: 23px; }
+  .sos-paper article .journal-sources { border-top: 2px solid var(--sos-copper); }
+  .sos-paper article .journal-sources > .sos-kicker { color: var(--ink-primary); }
+  .sos-paper article .journal-sources a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .sos-paper article .journal-sources > .sos-note:last-child { color: var(--journal-body); margin-bottom: 0; }
 }
 @media print {
   .sos-progress { display: none; }
@@ -339,14 +323,13 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
 
 /* Keep amounts aligned and unit conversions readable on a phone. */
 @media screen and (max-width: 540px) {
-  :is(.sos-paper, .sos-journal) .journal-calculator .sos-readout { padding: 16px 12px; }
-  :is(.sos-paper, .sos-journal) .calculator-totals .sos-readout__v {
+  .sos-paper .journal-calculator .sos-readout { padding: 16px 12px; }
+  .sos-paper .calculator-totals .sos-readout__v {
     font-size: clamp(30px, 8.8vw, 40px);
     line-height: 1.2;
   }
-  :is(.sos-paper, .sos-journal) .calculator-totals .sos-unit { margin-inline-start: 4px; }
-  :is(.sos-paper, .sos-journal) .calculator-totals .sos-note { font-size: 14px; }
-  :is(.sos-paper, .sos-journal) .calculator-totals .fraction-track { margin: 12px 0 2px; }
+  .sos-paper .calculator-totals .sos-unit { margin-inline-start: 4px; }
+  .sos-paper .calculator-totals .sos-note { font-size: 14px; }
   .sos-readout .sos-ledger :is(th, td) { padding: 10px 6px; }
   .sos-readout .sos-ledger .n { white-space: nowrap; }
   .sos-readout .sos-ledger td:first-child { overflow-wrap: anywhere; font: 500 14px/1.4 var(--sos-sans); }
@@ -547,24 +530,23 @@ body :is(main, header, footer) * { font-variant-numeric: lining-nums tabular-num
 
 /* The article heading already identifies the current breadcrumb on small screens. */
 @media screen and (max-width: 600px) {
-  :is(.sos-paper, .sos-journal) article.sos-container:has(.journal-byline) {
+  .sos-paper article.sos-container:has(.journal-byline) {
     --sos-prose-sm: 1rem;
     --sos-prose-base: 1.125rem;
     overflow-wrap: anywhere;
   }
-  :is(.sos-paper, .sos-journal) article nav[aria-label="Breadcrumb"] li:is([aria-current], :has(+ [aria-current])) {
+  .sos-paper article nav[aria-label="Breadcrumb"] li:is([aria-current], :has(+ [aria-current])) {
     display: none;
   }
-  :is(.sos-paper, .sos-journal) article.sos-container:not(.signal-article):has(.journal-byline) {
+  .sos-paper article.sos-container:not(.signal-article):has(.journal-byline) {
     padding-block-start: 22px;
   }
-  :is(.sos-paper, .sos-journal) article .journal-byline__deck { text-wrap: pretty; }
-  :is(.sos-paper, .sos-journal) article .article-review-band { gap: 6px 12px; }
-  :is(.sos-paper, .sos-journal) article .grade-context summary { min-height: 44px; }
-  :is(.sos-paper, .sos-journal) article .journal-byline__dates { font-size: .875rem; }
-  :is(.sos-paper, .sos-journal) article section > h2.sos-h2 + .sos-prose { margin-block-start: 12px; }
-  :is(.sos-paper, .sos-journal) article .sos-prose + .sos-prose { margin-block-start: 1em; }
-  :is(.sos-paper, .sos-journal) article section + section { margin-block-start: 32px; }
+  .sos-paper article .journal-byline__deck { text-wrap: pretty; }
+  .sos-paper article .grade-context summary { min-height: 44px; }
+  .sos-paper article .journal-byline__dates { font-size: .875rem; }
+  .sos-paper article section > h2.sos-h2 + .sos-prose { margin-block-start: 12px; }
+  .sos-paper article .sos-prose + .sos-prose { margin-block-start: 1em; }
+  .sos-paper article section + section { margin-block-start: 32px; }
   .sos-scenario .sos-scenario__teaches { font-size: 1rem; line-height: 1.5; }
 }
 

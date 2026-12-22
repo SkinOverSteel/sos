@@ -209,25 +209,6 @@
   --sos-copper-on-steel-fill: #d98a52;
 }
 
-/* ---- signature: morse SOS divider (··· ––– ···) ---- */
-.sos-morse { display: flex; align-items: center; gap: 9px; }
-.sos-morse i { display: block; height: 5px; border-radius: 3px; background: var(--sos-copper); }
-.sos-morse .dot { width: 5px; }
-.sos-morse .dash { width: 26px; }
-
-/* ---- evidence badge base ---- */
-.sos-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--sos-mono); font-size: 11px; font-weight: 600;
-  letter-spacing: 0.09em; text-transform: uppercase;
-  padding: 5px 11px; border-radius: var(--sos-radius);
-  border: 1.5px solid currentColor; background: transparent;
-}
-.sos-badge::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
-.sos-badge--established { color: var(--sos-grade-established); }
-.sos-badge--emerging { color: var(--sos-grade-emerging); }
-.sos-badge--anecdote { color: var(--sos-grade-anecdote); }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

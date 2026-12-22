@@ -149,7 +149,7 @@ async function Marketing({
         </p>
       </div>
 
-      <MorseSOS dim />
+      <MorseSOS />
 
       <div className="sos-vault__grid">
         <section className="sos-card">

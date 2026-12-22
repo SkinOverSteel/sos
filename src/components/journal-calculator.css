@@ -86,12 +86,7 @@
   color: var(--journal-ink);
 }
 .calculator-totals .sos-unit { white-space: nowrap; font: 500 15px/1 var(--sos-sans); }
-.calculator-totals .fraction-track { width: 100%; }
 .journal-calculator .cost-shares { width: min(100%, 24rem); }
-@media (max-width: 540px) {
-  .calculator-totals:has(.fraction-track) { grid-template-columns: 1fr; }
-  .calculator-totals:has(.fraction-track) > div + div { border-top: 1px solid var(--journal-rule); padding-top: 14px; }
-}
 
 .ft-panel, .ft-comparison {
   min-width: 0;
