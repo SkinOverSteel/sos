@@ -226,3 +226,12 @@
 @media (scripting: none) {
   .requires-scripting, .sos-home__panel form, .sos-map-frame { display: none; }
 }
+
+/* Skip distant sections on narrow screens. Release containment for fixed
+   citation popovers and deep links. Print always lays out the full article. */
+@media screen and (max-width: 767px) {
+  .acid-lineup > section ~ :is(section, aside, div, nav):not(:focus-within, :target, :has(:target, .evidence-cite:hover)) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 48rem;
+  }
+}

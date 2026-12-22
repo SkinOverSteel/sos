@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { articles } from "@/lib/articles";
+import type { Article } from "@/lib/articles";
 import { matchesArticle } from "@/lib/article-search";
 import { evidence } from "@/assets/brand/signals";
 
@@ -12,14 +12,21 @@ export function ArticleSearch() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
+  const [articles, setArticles] = useState<Article[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const needle = query.trim().toLowerCase();
-  const results = open ? articles.filter(a => matchesArticle(a, needle)) : [];
+  const results = open && articles ? articles.filter(a => matchesArticle(a, needle)) : [];
 
   function show() {
     setOpen(true);
     dialog.current?.showModal();
     input.current?.focus();
     input.current?.select();
+    // Keep the launcher and input immediate. The module is cached across opens.
+    setFailed(false);
+    import("@/lib/articles")
+      .then(library => setArticles(library.articles))
+      .catch(() => setFailed(true));
   }
 
   useEffect(() => {
@@ -66,7 +73,10 @@ export function ArticleSearch() {
             }} />
           <button onClick={() => dialog.current?.close()}>Close</button>
         </div>
-        <p role="status" className="my-3">{results.length} results</p>
+        <p role="status" className="my-3">
+          {failed ? <>Search unavailable. <a href="/learn">Browse the library</a></>
+            : articles ? `${results.length} results` : "Loading articles…"}
+        </p>
         <ul id="matches" role="listbox" aria-label="Matching articles">
           {results.map((a,i) => <li key={a.slug} role="option" id={"match-"+i} aria-selected={i===active}>
             <a href={"/learn/"+a.slug} tabIndex={-1}>{a.title}
