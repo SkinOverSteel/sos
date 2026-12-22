@@ -163,7 +163,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         </div>
 
         <div className="sos-lib__chips" role="group" aria-label="Filter by series">
-          <Link href="/series">Browse series</Link>
+          <Link prefetch={false} href="/series">Browse series</Link>
           {(["all", ...seriesIds] as const).map((id) => (
             <button
               key={id}
@@ -218,7 +218,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
               <button type="button" className="sos-lib__reset" onClick={reset}>
                 clear the filters
               </button>
-              . If the question is urgent, <Link href="/support">Support</Link> is one tap away.
+              . If the question is urgent, <Link prefetch={false} href="/support">Support</Link> is one tap away.
             </p>
           </EmptyState>
         ) : (

@@ -21,7 +21,7 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
   return (
     <>
       <footer className="sos-note" style={{ marginTop: "32px" }}>
-        <Link href="/methodology#corrections">Report a correction</Link>
+        <Link prefetch={false} href="/methodology#corrections">Report a correction</Link>
       </footer>
       {!urgent && <div style={{ marginTop: "48px" }}>
         <ArticleEndPanel slug={slug} section={current.section} cta={current.cta} />
@@ -40,6 +40,7 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
         {picks.map((a) => (
           <Link
+            prefetch={false}
             key={a.slug}
             href={`/learn/${a.slug}`}
             className="sos-card reading-next"
@@ -69,9 +70,9 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
       </div>
     </nav>}
     {series.length > 1 && <nav aria-label="In this series" className="mt-8 grid gap-3">
-      {series[index-1] && <Link href={"/learn/"+series[index-1].slug}>← Previous · {series[index-1].title}</Link>}
-      <Link href={"/series#"+current.afterHoursSeries}>All in this series</Link>
-      {series[index+1] && <Link href={"/learn/"+series[index+1].slug}>Next · {series[index+1].title} →</Link>}
+      {series[index-1] && <Link prefetch={false} href={"/learn/"+series[index-1].slug}>← Previous · {series[index-1].title}</Link>}
+      <Link prefetch={false} href={"/series#"+current.afterHoursSeries}>All in this series</Link>
+      {series[index+1] && <Link prefetch={false} href={"/learn/"+series[index+1].slug}>Next · {series[index+1].title} →</Link>}
     </nav>}
     </>
   );

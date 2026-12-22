@@ -74,7 +74,7 @@ export default function MorningErectionsPage() {
           <>Nighttime erections happen during <strong>REM sleep</strong>, several times a night, largely independent of sexual thoughts.</>,
           <>Because they don&apos;t need desire or a partner, a steady presence is a <strong>reassuring sign</strong> the plumbing and wiring work.</>,
           <>A consistent <em>loss</em> over weeks can be an early physical clue, but on its own it <strong>proves nothing</strong>; sleep and stress affect whether you notice one.</>,
-          <>This everyday signal is the informal cousin of the formal <Link href="/learn/nocturnal-tumescence-testing">overnight (NPT) test</Link> a clinician can order.</>,
+          <>This everyday signal is the informal cousin of the formal <Link prefetch={false} href="/learn/nocturnal-tumescence-testing">overnight (NPT) test</Link> a clinician can order.</>,
         ]}
       />
 

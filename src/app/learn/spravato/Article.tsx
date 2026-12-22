@@ -37,7 +37,7 @@ export function Verdict() {
     <>
       <Prose>For an adult with treatment-resistant depression, the nasal spray can be a stand-alone treatment. For the acute indication, the oral antidepressant is part of the label. IV ketamine for depression is off-label. A take-home compounded product has no FDA approval for depression. [1–4]</Prose>
       <Prose>In the acute trials, people receiving Spravato plus standard care had a larger drop in depression scores at 24 hours than those receiving placebo plus standard care. A lower score does not establish that someone is safe to go home. “The effectiveness of SPRAVATO in preventing suicide or in reducing suicidal ideation or behavior has not been demonstrated.” Hospital care may still be necessary. [1, §§1, 14]</Prose>
-      <Prose>For the acute indication, evidence beyond four weeks remains limited. If you’re in immediate danger, call emergency services. <Link href="/support">Get support now →</Link></Prose>
+      <Prose>For the acute indication, evidence beyond four weeks remains limited. If you’re in immediate danger, call emergency services. <Link prefetch={false} href="/support">Get support now →</Link></Prose>
     </>
   );
 }

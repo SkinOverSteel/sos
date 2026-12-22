@@ -25,7 +25,7 @@ export function Reputation() {
         MedlinePlus lists GHB among club drugs. The gym connection goes back
         decades. In 1990, the CDC reported that sellers were already pitching
         GHB to bodybuilders and promoting it for sleep and weight control. [2, 3]{" "}
-        <Link href="/learn/ghb-supplement-years">Read the supplement-store history →</Link>
+        <Link prefetch={false} href="/learn/ghb-supplement-years">Read the supplement-store history →</Link>
       </Prose>
       <EvidenceBadge grade="emerging" />
       <Prose size="base">

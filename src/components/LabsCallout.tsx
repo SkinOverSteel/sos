@@ -39,6 +39,7 @@ export function LabsCallout({ variant = "baseline" }: { variant?: Variant }) {
             Compare blood panels →
           </Link>
           <Link
+            prefetch={false}
             href="/labs"
             className="sos-home__more"
             data-track="labs_callout"

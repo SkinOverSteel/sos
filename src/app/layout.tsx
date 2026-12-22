@@ -162,7 +162,7 @@ export default function RootLayout({
               <p className="sos-foot__copy">
                 <strong>© {new Date().getUTCFullYear()} Skin Over Steel.</strong>{" "}
                 Education only. Not medical advice.{" "}
-                <Link href="/disclosure">Fees never move a grade or a rank — how this works</Link>
+                <Link prefetch={false} href="/disclosure">Fees never move a grade or a rank — how this works</Link>
               </p>
             </div>
           </div>

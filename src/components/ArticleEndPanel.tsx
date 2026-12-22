@@ -8,7 +8,7 @@ export function ArticleEndPanel({ slug, section, cta }: Pick<Article, "slug" | "
   return (
     <UtilityPanel rows={cta ? ["zip"] : utilitiesForSection(section)} idPrefix={`article-${slug}`} steel>
       {cta && (
-        <Link href={cta.href} className="sos-home__panel-row sos-home__panel-link">
+        <Link prefetch={false} href={cta.href} className="sos-home__panel-row sos-home__panel-link">
           <span className="sos-home__panel-title">{cta.label} →</span>
           <span className="sos-note">{cta.blurb}</span>
         </Link>

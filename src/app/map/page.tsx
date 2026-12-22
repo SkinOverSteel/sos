@@ -66,7 +66,7 @@ export default function MapPage() {
         are. It says nothing about who lives there.
       </Prose>
 
-      <Link href="/near-me" className="sos-home__map" style={{ display: "block", marginBottom: 8 }}>
+      <Link prefetch={false} href="/near-me" className="sos-home__map" style={{ display: "block", marginBottom: 8 }}>
         {/* Static national preview (scripts/build-map-preview.mjs): interactive
             HexMap mounts only on /near-me so the care surface has one render path. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -80,7 +80,7 @@ export default function MapPage() {
         />
       </Link>
       <p className="sos-note" style={{ marginBottom: 22 }}>
-        <Link href="/near-me">Open the interactive map and look up a zip →</Link>
+        <Link prefetch={false} href="/near-me">Open the interactive map and look up a zip →</Link>
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginTop: 22 }}>
@@ -101,12 +101,12 @@ export default function MapPage() {
         <div className="sos-frame sos-frame--pad">
           <h2 className="sos-h2" style={{ marginBottom: 4 }}>Metros at street scale</h2>
           <p className="sos-note" style={{ marginBottom: 10 }}>
-            <Link href="/map/rankings">Ranked by index →</Link>
+            <Link prefetch={false} href="/map/rankings">Ranked by index →</Link>
           </p>
           <ol className="sos-note" style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 3 }}>
             {topMetros.map((m) => (
               <li key={m.slug}>
-                <Link href={`/map/${m.slug}`} style={{ color: "var(--sos-text-md)" }}>{m.name}</Link>{" "}
+                <Link prefetch={false} href={`/map/${m.slug}`} style={{ color: "var(--sos-text-md)" }}>{m.name}</Link>{" "}
                 <span style={{ color: "var(--sos-text-lo)" }}>· MII {m.mii_us}</span>
               </li>
             ))}
@@ -116,7 +116,7 @@ export default function MapPage() {
           <h2 className="sos-h2" style={{ marginBottom: 10 }}>States</h2>
           <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "4px 10px" }}>
             {topStates.map((s) => (
-              <Link key={s.state} href={`/map/${s.slug}`} style={{ color: "var(--sos-text-md)", minWidth: 24, minHeight: 24 }}>{s.state}</Link>
+              <Link prefetch={false} key={s.state} href={`/map/${s.slug}`} style={{ color: "var(--sos-text-md)", minWidth: 24, minHeight: 24 }}>{s.state}</Link>
             ))}
           </p>
         </div>
@@ -126,8 +126,8 @@ export default function MapPage() {
         Data: the national, state, and metro hex layers are{" "}
         <a href={dataUrl("us/hex-r5.json")}>downloadable</a> as compact JSON (H3 index + scores
         per row; CC BY-NC 4.0, attribution to Skin Over Steel). Methodology, sources, and limits:{" "}
-        <Link href="/near-me/methodology">how the map is built</Link>. Not for use in housing,
-        lending, or insurance decisions. <Link href="/near-me">Look up a zip</Link>.
+        <Link prefetch={false} href="/near-me/methodology">how the map is built</Link>. Not for use in housing,
+        lending, or insurance decisions. <Link prefetch={false} href="/near-me">Look up a zip</Link>.
       </p>
     </div>
   );

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 /**
  * Payload budget for the front door. The homepage is static HTML, one CSS
@@ -30,23 +30,55 @@ test("the homepage ships no map or Log code and stays under budget", async ({ pa
   expect(js, `homepage JavaScript ${(js / 1024).toFixed(0)} KB uncompressed`).toBeLessThan(560 * 1024);
 });
 
+// Track Next route traffic separately from the JSON layers used by the map.
+function watchRouteRequests(page: Page) {
+  const paths: string[] = [];
+  page.on("request", request => {
+    const url = new URL(request.url());
+    if (url.searchParams.has("_rsc") || request.headers()["next-router-prefetch"]) {
+      paths.push(url.pathname);
+    }
+  });
+  return paths;
+}
+
 // Next prefetch only runs in production, and depends on which links enter
 // the viewport. A desktop can expose the entire tool directory at once.
 for (const width of [390, 1440]) {
   test(`browsing at ${width}px does not fetch other routes before navigation`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
-    const prefetched: string[] = [];
-    page.on("request", request => {
-      const url = new URL(request.url());
-      if (url.searchParams.has("_rsc") || request.headers()["next-router-prefetch"]) {
-        prefetched.push(url.pathname);
-      }
-    });
+    const prefetched = watchRouteRequests(page);
 
     for (const path of ["/", "/tools", "/tools/free-testosterone", "/tools/appointment-sheet", "/near-me"]) {
       await page.goto(path, { waitUntil: "networkidle" });
       await expect(page.locator("main h1").first()).toBeVisible();
       expect(prefetched, `Unexpected prefetch on ${path}`).toEqual([]);
+    }
+  });
+
+  test(`reading and scrolling at ${width}px keeps map and article links idle`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const paths = watchRouteRequests(page);
+    for (const path of [
+      "/map", "/map/rankings", "/map/dfw", "/learn/alcohol-exception",
+      "/learn/acid-lineup", "/learn/venous-leak", "/learn/read-your-labs",
+      "/reputation-vs-label", "/reputation-vs-label/xyrem",
+    ]) {
+      await page.goto(path);
+      await expect(page.locator('a[aria-keyshortcuts="/"]')).toBeVisible();
+      // Let IntersectionObserver see inline links, the reading list and the footer.
+      await page.evaluate(async () => {
+        const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight * 0.8) {
+          window.scrollTo(0, y);
+          await frame();
+          await frame();
+        }
+      });
+      await page.getByRole("contentinfo").getByText(/Fees never move/).hover();
+      await page.waitForLoadState("networkidle");
+      expect(paths, `Unexpected route downloads while reading ${path}`).toEqual([]);
     }
   });
 }
@@ -66,4 +98,18 @@ test("the calculator stays under budget and remains reachable through Tools", as
   await page.locator('main a[href="/tools/free-testosterone"]').click();
   await expect(page).toHaveURL(/\/tools\/free-testosterone$/);
   await expect(page.locator("main h1")).toContainText(/testosterone/i);
+});
+
+test("map and article links navigate on demand, including series fragments", async ({ page }) => {
+  await page.goto("/map");
+  await page.getByRole("link", { name: /Ranked by index/ }).click();
+  await expect(page).toHaveURL(/\/map\/rankings$/);
+  await page.locator('main a[href="/map/dfw"]').click();
+  await expect(page).toHaveURL(/\/map\/dfw$/);
+  await expect(page.locator("h1")).toContainText("Dallas");
+
+  await page.goto("/learn/alcohol-exception");
+  await page.locator('article a[href="/reputation-vs-label#miami-after-hours"]').click();
+  await expect(page).toHaveURL(/\/reputation-vs-label#miami-after-hours$/);
+  await expect(page.locator("#miami-after-hours")).toBeInViewport();
 });

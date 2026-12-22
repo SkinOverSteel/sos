@@ -44,14 +44,14 @@ export default function Series() {
         <h2 id="sin-dept" className="sos-kicker">Sin Dept. · Miami &amp; Las Vegas</h2>
         <Prose>
           Before GHB had a reputation on the dance floor, it had a sales pitch in the
-          weight room. <Link href="/learn/ghb-supplement-years">Start with the supplement years →</Link>
+          weight room. <Link prefetch={false} href="/learn/ghb-supplement-years">Start with the supplement years →</Link>
         </Prose>
         <Prose size="base">
-          <Link href="/learn/miami-vegas-after-dark">A lifter’s guide to Miami and Vegas after dark →</Link>
+          <Link prefetch={false} href="/learn/miami-vegas-after-dark">A lifter’s guide to Miami and Vegas after dark →</Link>
         </Prose>
         {feature && (
           <Prose size="base">
-            <Link href={`/reputation-vs-label/${feature.slug}`}>What the Xyrem label says today →</Link>
+            <Link prefetch={false} href={`/reputation-vs-label/${feature.slug}`}>What the Xyrem label says today →</Link>
           </Prose>
         )}
         <nav className="sos-lib__chips" aria-label="Browse Sin Dept.">
@@ -64,7 +64,7 @@ export default function Series() {
       </aside>
       <p className="sos-note mb-8">
         <strong>Suspected overdose? Call <a href="tel:911">911</a> now in the US.</strong>{" "}
-        <Link href="/learn/overdose-on-a-night-out">When your friend won’t wake up →</Link>
+        <Link prefetch={false} href="/learn/overdose-on-a-night-out">When your friend won’t wake up →</Link>
       </p>
       <h2 className="sos-h2" id="spotlights">Drug spotlights</h2>
       <SeriesBrowser entries={published} sections={categories} />

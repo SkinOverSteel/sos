@@ -70,8 +70,8 @@ const HORMONES: Marker[] = [
         is borderline, or when symptoms don&apos;t match the total, especially if
         SHBG is off. Not the primary diagnostic on its own. If your panel shows
         total T and SHBG but not free T, you can{" "}
-        <Link href="/tools/free-testosterone">estimate free T with the calculator</Link>.
-        See <Link href="/guides/labs-and-cost/normal-total-t-low-free-t">why free T can be low when total T looks normal</Link>.
+        <Link prefetch={false} href="/tools/free-testosterone">estimate free T with the calculator</Link>.
+        See <Link prefetch={false} href="/guides/labs-and-cost/normal-total-t-low-free-t">why free T can be low when total T looks normal</Link>.
       </>
     ),
   },
@@ -164,7 +164,7 @@ const SAFETY: Marker[] = [
         Testosterone therapy can thicken the blood by raising red-cell count, so
         hematocrit is a baseline and a monitored safety marker, not something to
         read in isolation. If yours is climbing, that has its own playbook:{" "}
-        <Link href="/learn/trt-high-hematocrit">high hematocrit on TRT</Link>.
+        <Link prefetch={false} href="/learn/trt-high-hematocrit">high hematocrit on TRT</Link>.
       </>
     ),
   },
