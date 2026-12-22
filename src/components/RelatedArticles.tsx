@@ -61,7 +61,7 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
             </div>
             <h3
               className="sos-h2"
-              style={{ textTransform: "none", margin: 0 }}
+              style={{ margin: 0 }}
             >
               {a.title}&nbsp;&rarr;
             </h3>

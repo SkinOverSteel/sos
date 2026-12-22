@@ -178,7 +178,7 @@ export default function ApomorphineTrochesPage() {
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               &quot;It works&quot; tracks the PDE5 payload
             </h3>
             <Prose size="base">
@@ -190,7 +190,7 @@ export default function ApomorphineTrochesPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Nausea is the tell
             </h3>
             <Prose size="base">
@@ -202,7 +202,7 @@ export default function ApomorphineTrochesPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               The product friction is its own review
             </h3>
             <Prose size="base">

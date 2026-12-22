@@ -6,7 +6,7 @@ export function GradeKey() {
     <summary>Evidence grades</summary>
     <dl>{GRADES.map(({grade,def}) => <div key={grade}>
       <dt><EvidenceBadge grade={grade} /></dt>
-      <dd>{def}</dd>
+      <dd id={`grade-definition-${grade}`}>{def}</dd>
     </div>)}</dl>
   </details>;
 }

@@ -226,7 +226,7 @@ export default function PegymDecadePage() {
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Traction devices: real trials, small effects
             </h3>
             <Prose size="base">
@@ -250,7 +250,7 @@ export default function PegymDecadePage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Manual methods: no trials, and an injury record
             </h3>
             <Prose size="base">
@@ -279,7 +279,7 @@ export default function PegymDecadePage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               The men doing it: mostly already normal
             </h3>
             <Prose size="base">

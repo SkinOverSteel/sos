@@ -6,7 +6,10 @@ test("the brand and instrument icons keep their text alternatives", async ({ pag
   const home = page.getByRole("banner").getByRole("link", { name: "Skin Over Steel" });
   await expect(home.locator(".sos-emblem")).toHaveAttribute("aria-hidden", "true");
   const nav = page.getByRole("navigation", { name: "Primary" });
-  await expect(nav.locator('svg[viewBox="0 0 24 24"][stroke-width="1.5"][aria-hidden="true"]')).toHaveCount(5);
+  await expect(nav.locator('svg[viewBox="0 0 24 24"][stroke-width="1.5"][aria-hidden="true"]')).toHaveCount(6);
+  const marks = page.locator('.sos-home__routes svg.situation-mark[stroke-linecap="round"] path');
+  await expect(marks).toHaveCount(4);
+  expect(new Set(await marks.evaluateAll(nodes => nodes.map(n => n.getAttribute("d")))).size).toBe(4);
   const units = page.locator(".signal-rule i");
   expect(await units.evaluateAll(nodes => nodes.map(n => n.className).join(" ")))
     .toBe("dot dot dot dash dash dash dot dot dot");
@@ -21,6 +24,11 @@ test("each grade pairs a label with a distinct mark", async ({ page }) => {
     const badge = legend.locator(".evidence-badge").filter({ hasText: label });
     await expect(badge).toBeVisible();
     await expect(badge.locator("svg")).toHaveAttribute("aria-hidden", "true");
+    await expect(badge).toHaveAccessibleName(label);
+    const id = await badge.getAttribute("aria-describedby");
+    const definition = page.locator(`.grade-key dd#${id}`);
+    await expect(definition).toHaveCount(1);
+    await expect(badge).toHaveAccessibleDescription((await definition.textContent())!);
     paths.add(await badge.locator("path").last().getAttribute("d"));
   }
   expect(paths.size).toBe(4);
@@ -75,22 +83,51 @@ test("the Journal and tools directory fit a narrow phone", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("the compact Morse O keeps the support link beside the brand", async ({ page }) => {
+test("one lockup keeps support and five named destinations visible", async ({ page }) => {
   await page.goto("/missing-signal-test");
+  await page.evaluate(() => document.fonts.ready);
   const banner = page.getByRole("banner");
   const home = banner.getByRole("link", { name: "Skin Over Steel" });
   const support = banner.getByRole("link", { name: "Get support now" });
-  await expect(home.locator(".sos-emblem")).toBeVisible();
-  await expect(home.locator(".morse-o")).toBeHidden();
-  for (const width of [320, 390, 600]) {
+  const links = banner.locator(".sos-header__link");
+  await expect(links).toHaveCount(5);
+  for (const width of [320, 375, 410, 519, 520, 768, 1101, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 });
-    await expect(home.locator(".morse-o")).toBeVisible();
-    await expect(home.locator(".sos-emblem")).toBeHidden();
-    await expect(support).toBeVisible();
+    await expect(home.locator(".sos-emblem")).toBeVisible();
+    await expect(support.locator("svg")).toBeVisible();
+    await expect(support).toHaveCSS("border-top-width", "1px");
     const brandBox = await home.boundingBox();
     const supportBox = await support.boundingBox();
     expect(brandBox!.y).toBeCloseTo(supportBox!.y, 0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    for (const link of await links.all()) {
+      const label = link.locator("span");
+      await expect(link).toHaveAccessibleName((await label.textContent())!);
+      await expect(link.locator("svg")).toBeVisible();
+      await expect(label).toBeVisible({ visible: width >= 520 });
+      if (width >= 520) {
+        expect(await label.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+      }
+    }
+  }
+});
+
+test("tool descriptions move alongside display titles at 721px", async ({ page }) => {
+  for (const [url, title, description] of [
+    ["/", ".sos-home__tool-name", ".sos-home__tool-pay"],
+    ["/tools", ".tool-grid h2", ".tool-row p"],
+  ]) {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const name = page.locator(title).first();
+    await expect(name).toHaveCSS("font-family", /archivo/i);
+    for (const width of [720, 721]) {
+      await page.setViewportSize({ width, height: 800 });
+      const a = (await name.boundingBox())!;
+      const b = (await page.locator(description).first().boundingBox())!;
+      if (width === 720) expect(b.y).toBeGreaterThanOrEqual(a.y + a.height);
+      else expect(b.x).toBeGreaterThanOrEqual(a.x + a.width);
+    }
   }
 });
 

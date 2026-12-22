@@ -115,7 +115,7 @@ export default function WithdrawnErectionDrugsPage() {
 
       <Section title="Control group: the one that stayed">
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-          <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+          <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
             MUSE (alprostadil urethral pellet), approved 1996, still here
           </h3>
           <Prose size="base">

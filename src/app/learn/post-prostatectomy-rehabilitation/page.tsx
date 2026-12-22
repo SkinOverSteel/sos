@@ -202,7 +202,7 @@ export default function PostProstatectomyRehabilitationPage() {
           which is why they matter twice.
         </Prose>
 
-        <h3 className="sos-h2" style={{ fontSize: "17px", textTransform: "none", margin: "24px 0 12px" }}>
+        <h3 className="sos-h2" style={{ margin: "24px 0 12px" }}>
           What the trials found
         </h3>
         <ul className="sos-prose" style={list}>
@@ -242,7 +242,7 @@ export default function PostProstatectomyRehabilitationPage() {
           </li>
         </ul>
 
-        <h3 className="sos-h2" style={{ fontSize: "17px", textTransform: "none", margin: "24px 0 12px" }}>
+        <h3 className="sos-h2" style={{ margin: "24px 0 12px" }}>
           How the training actually works
         </h3>
         <Prose size="base" style={{ marginBottom: "12px" }}>

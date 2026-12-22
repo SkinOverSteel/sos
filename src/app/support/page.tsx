@@ -133,7 +133,7 @@ export default function SupportPage() {
             padding: "22px 24px",
             background: "var(--sos-e1)",
             border: "1px solid var(--sos-line)",
-            borderRadius: "10px",
+            borderRadius: "var(--sos-radius)",
           }}
         >
           <p

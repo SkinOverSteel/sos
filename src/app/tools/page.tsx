@@ -43,11 +43,13 @@ export default function ToolsHub() {
             <>
               <div className="tool-grid__head">
                 <ToolIcon slug={t.slug} className="instrument-mark" />
-                <span className="sos-kicker">
-                  {t.status === "live" ? t.kind : `${t.kind} · In development`}
-                </span>
+                <div>
+                  <span className="sos-kicker">
+                    {t.status === "live" ? t.kind : `${t.kind} · In development`}
+                  </span>
+                  <h2 className="sos-tool-name">{t.title}</h2>
+                </div>
               </div>
-              <h2>{t.title}</h2>
               <p>{t.blurb}</p>
               {t.status === "live" && <span className="tool-row__arrow" aria-hidden="true">→</span>}
             </>

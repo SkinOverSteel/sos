@@ -6,21 +6,26 @@ reading locally. Header, footer and instruments stay steel in both settings.
 
 | Role | Steel | Light reading | Dark reading |
 | --- | --- | --- | --- |
-| Background | #090a0c | #faf5ee | #18191b |
-| Body | #b9c1cb | #41443d | #dfdcd6 |
-| Quiet text | #8e98a4 | #5c5044 | #bdbab6 |
-| Copper | #d98a52 | #904018 | #e8a06a |
-| Focus and data | #5cc8e0 | #006682 | #5cc8e0 |
+| Background | #090a0c | #f3f1ec | #18191b |
+| Body | #b9c1cb | #3a3f45 | #dfdcd6 |
+| Quiet text | #8e98a4 | #535b64 | #bdbab6 |
+| Copper | #d98a52 | #894212 | #e8a06a |
+| Keyboard focus | #5cc8e0 | #2e7d8c | #5cc8e0 |
 
-Use PaperSurface and SteelPanel to establish the context. Use 3px corners on
-paper and 2px on steel. Reserve pills for the support action and evidence
-labels. Each label pairs its name with a distinct mark and definition.
-Keep the light clinician letterhead independent of screen preferences.
+Use PaperSurface and SteelPanel to establish the context. Corners are 3px on
+paper and 2px on steel, including support links and evidence badges. Preserve
+the grade marks and keep the light clinician letterhead independent of screen
+preferences.
 
-Use Newsreader for the article title and body, IBM Plex Sans for UI and
-section headings, and IBM Plex Mono with tabular numbers for measurements.
-Article titles retain their written case. The historical HTML guides in
-brand/ describe earlier versions.
+On light paper use #b4611f for copper marks and #6b737c for controls. The
+deeper text inks above keep small text legible on the #eae7e0 panel. Reserve
+#b3331f for safety. Green and amber belong to evidence badges.
+
+Use self-hosted Archivo for uppercase headings and card titles. The display
+tokens set weight 780, width 78%, tracking -0.015em and H1 leading 0.92.
+Keep heading text in its written case in source. Use Newsreader for prose and
+decks, IBM Plex Sans for UI and IBM Plex Mono for labels and measurements.
+The historical HTML guides in brand/ describe earlier versions.
 
 ## Rebuild and verify
 

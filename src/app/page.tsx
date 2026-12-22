@@ -1,107 +1,76 @@
-import { MorseSOS } from "@/components/MorseSOS";
-import { EditorialFrame } from "@/components/EditorialFrame";
-import { SituationMark, StageMark } from "@/components/graphics/Signals";
 import Image from "next/image";
 import Link from "next/link";
-import { EvidenceBadge } from "@/components/EvidenceBadge";
+import { MorseSOS } from "@/components/MorseSOS";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { STEPS, StepHeader, type StepKey } from "@/components/StepHeader";
-import { UtilityPanel } from "@/components/UtilityPanel";
+import { Prose } from "@/components/Prose";
+import { StepHeader } from "@/components/StepHeader";
 import { ToolIcon } from "@/components/ToolIcon";
-import { SignalRail } from "@/components/SignalRail";
+import { SituationMark } from "@/components/graphics/Signals";
 import { articleCount, articles } from "@/lib/articles";
 import { ROUTES } from "@/lib/routes";
+import { SOURCES } from "@/lib/sources";
 import { liveTools } from "@/lib/tools";
-import { Prose } from "@/components/Prose";
 
-// The site-wide WebSite + Organization graph is emitted once in the root
-// layout (see lib/jsonld.ts → siteJsonLd), so the homepage no longer repeats it.
-
-/**
- * The page is ordered by what people come here to do, heaviest demand first:
- * understand what's happening, measure it, find someone licensed to treat it,
- * then track the protocol. The editorial standard that backs all of it is one
- * link in the rail; it earns trust on the article page, not on the front door.
- */
-const SPINE: { key: StepKey; target: string; note: string }[] = [
-  { key: "understand", target: "home-routes", note: "Read the page that fits where you're stuck." },
-  { key: "measure", target: "home-tools", note: "Check a score, a lab result or a quote." },
-  { key: "care", target: "home-care", note: "Someone licensed near you, ranked on trust." },
-  { key: "track", target: "home-log", note: "One protocol, baseline to outcome, on a page." },
-];
-
-const LOG_PHASES: { name: string; note: string }[] = [
-  { name: "Baseline", note: "Your score and labs, before anything changes." },
-  { name: "Intervention", note: "The protocol exactly as prescribed." },
-  { name: "Weekly check-ins", note: "Two SHIM items and a line on side effects." },
-  { name: "Outcome", note: "What changed, on one page for your clinician." },
-];
+// Library-wide editorial checks. No clinician has reviewed the entire library.
+const updated = articles.map(a => a.reviewed).sort().at(-1)!;
+const reviewDate = new Date(updated).toLocaleDateString("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+const sourceCount = new Set(articles.flatMap(({ slug }) =>
+  (SOURCES[slug] ?? []).map(({ url }) => url.replace(/#.*$/, "").replace(/\/$/, ""))
+)).size;
+const measureTools = liveTools.filter(({ slug }) =>
+  ["erectile-function-score", "free-testosterone", "treatment-cost"].includes(slug)
+);
 
 export default function Home() {
-  const featuredArticles = articles.filter((a) => a.featured);
-  const featured = (featuredArticles.length ? featuredArticles : articles).slice(0, 4);
-
   return (
     <div className="sos-paper">
+      <a className="urgent-strip" href="/support">
+        <span><strong>Get support now →</strong> {ROUTES.find(r => r.href === "/support")?.bestFor}</span>
+      </a>
       <section className="sos-home__masthead" aria-labelledby="home-title">
         <div className="sos-home">
           <div className="sos-home__hero">
-            <div>
-              <p className="sos-kicker" style={{ marginBottom: "22px" }}>
-                Men&apos;s sexual health · <b>evidence-graded</b>
-              </p>
+            <div className="sos-home__intro">
+              <p className="sos-kicker">Men&apos;s sexual health · <b>Evidence-graded</b></p>
               <h1 id="home-title" className="sos-home__h1">
-                The conversation your urologist{" "}
-                <em>doesn&apos;t have time for.</em>
+                The conversation your urologist doesn&apos;t have time for.
               </h1>
-              <Prose style={{ maxWidth: "50ch", margin: "26px 0 0" }}>
-                If your erections have changed, your testosterone result is
-                confusing or treatment seems expensive, start with the
-                question you want answered.
+              <Prose>
+                Understand changes in your erections, read your lab results
+                and compare treatment costs.
               </Prose>
               <div className="sos-home__cta">
                 <a href="#home-routes" className="sos-btn sos-btn--primary">
                   Find my starting point <span aria-hidden="true">→</span>
                 </a>
-                <Link prefetch={false} href="/tools/appointment-sheet" className="sos-home__more">
+                <Link prefetch={false} href="/tools/appointment-sheet" className="sos-btn sos-btn--ghost">
                   Prepare for a visit
                 </Link>
               </div>
+              <Link href="/methodology" prefetch={false} className="sos-home__trust">
+                <span>Reviewed by the Editorial Desk</span>{" · "}
+                <span>Updated <time dateTime={updated}>{reviewDate}</time></span>{" · "}
+                <span>{sourceCount} cited sources</span>
+              </Link>
             </div>
-
-            <EditorialFrame frame="window" hero />
+            <Image
+              className="sos-home__plate"
+              src="/editorial/heart-steel.webp"
+              alt="Engraved human heart with the branching coronary arteries traced in copper."
+              width={1000}
+              height={800}
+              unoptimized
+              fetchPriority="high"
+              loading="eager"
+            />
           </div>
-
-          <a className="urgent-strip" href="/support">
-            <strong>Get support now →</strong> {ROUTES.find(r => r.href === "/support")?.bestFor}
-          </a>
           <div className="signal-rule"><MorseSOS /></div>
-          <nav className="sos-home__journey" aria-label="On this page">
-            <ol className="sos-home__spine sos-steel">
-              {SPINE.map(({ key, target, note }) => {
-                const { step, verb } = STEPS[key];
-                return (
-                  <li key={key} className="sos-home__spine-step">
-                    <a className="sos-home__spine-link" href={`#${target}`}>
-                      <span className="sos-home__spine-n" aria-hidden="true">{step}<StageMark stage={key} /></span>
-                      <span className="sos-home__spine-v">{verb}</span>
-                      <span className="sos-home__spine-d">{note}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-
-          {/* The signal rail: what this is, in instrument voice. The editorial
-              standard lives here as one link, not as a section. */}
-          <SignalRail />
-          <UtilityPanel idPrefix="home" headingHidden steel />
         </div>
       </section>
 
       <div className="sos-home">
-        {/* 01 Understand: the situation routes, then the curated four */}
         <section className="sos-home__section" aria-labelledby="home-routes">
           <StepHeader
             id="home-routes"
@@ -124,44 +93,16 @@ export default function Home() {
                   <SituationMark kind={r.mark} />
                   <h3 className="sos-home__tile-title">{r.title}</h3>
                   <p className="sos-home__tile-body">{r.bestFor}</p>
-                  <p
-                    className="sos-home__tile-foot"
-                  >
+                  <p className="sos-home__tile-foot">
                     {`Start: ${r.startWith} →`}
                   </p>
                 </Link>
               );
             })}
           </div>
-
-          <div className="sos-home__sub-head">
-            <h3 className="sos-h2">Read these first</h3>
-          </div>
-          <ol className="sos-home__list">
-            {featured.map((a) => {
-              const hasArtwork = a.slug === "erectile-function-signal";
-              return (
-                <li key={a.slug} className={hasArtwork ? "sos-home__list-lead" : undefined}>
-                  <Link prefetch={false} href={`/learn/${a.slug}`} className="sos-home__entry">
-                    {hasArtwork && (
-                      <Image className="sos-home__entry-image" src="/editorial/vessel-engraving.svg" width={340} height={238} alt="Engraving of a blood vessel segment, its wall drawn in cross-hatched lines and open at both ends" unoptimized />
-                    )}
-                    <span className="sos-home__entry-body">
-                      <span className="sos-home__tile-meta">
-                        <span className="sos-kicker">{a.section}</span>
-                        <EvidenceBadge grade={a.grade} />
-                      </span>
-                      <span className="sos-home__entry-title">{a.title}</span>
-                      <span className="sos-home__tile-body">{a.deck}</span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
         </section>
 
-        {/* 02 Measure: the instruments */}
+        <div className="sos-ruler" aria-hidden="true" />
         <section className="sos-home__section" aria-labelledby="home-tools">
           <StepHeader
             id="home-tools"
@@ -176,7 +117,7 @@ export default function Home() {
           {/* The instruments as a table-like rack: icon · name · payoff · arrow,
               aligned on one grid rather than stacked as cards. */}
           <ul className="sos-home__tools">
-            {liveTools.map((t) => (
+            {measureTools.map((t) => (
               <li key={t.slug}>
                 <Link prefetch={false} href={`/tools/${t.slug}`} className="sos-home__tool">
                   <span className="sos-home__tool-ic">
@@ -199,81 +140,11 @@ export default function Home() {
           </p>
         </section>
 
-        {/* 03 Find care: near me (the utility) and the directory (the trust standard) */}
-        <section className="sos-home__section" aria-labelledby="home-care">
-          <StepHeader
-            id="home-care"
-            step="care"
-            title="Someone licensed, near you"
-            more={{ href: "/map", label: "See the whole map →" }}
-          >
-            Find clinics, prescribers, and licensed pharmacies by distance.
-          </StepHeader>
-          <div className="sos-home__care">
-            <Link prefetch={false} href="/map" className="sos-home__map">
-              {/* A static render of the national hex map (scripts/build-map-preview.mjs):
-                  no shard, no h3 library and no map JavaScript on the front door.
-                  A plain <img> for a hand-built SVG keeps the front door JS-free;
-                  next/image would add a loader and buy nothing for a vector. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="sos-home__map-img"
-                src="/map/us-preview.svg"
-                width={900}
-                height={468}
-                loading="lazy"
-                decoding="async"
-                alt="Map of the United States, hex by hex, shaded by the density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies and strength gyms"
-              />
-              <span className="sos-home__map-cap">
-                <span className="sos-kicker">The map · every US zip</span>
-                <span className="sos-home__map-title">Where care is, and where it&apos;s thin</span>
-                <span className="sos-note">
-                  Hex by hex: testosterone clinics, GLP-1 prescribers, licensed
-                  compounding pharmacies, strength gyms.
-                </span>
-              </span>
-            </Link>
-            <div className="sos-home__care-side">
-              <Link prefetch={false} href="/near-me" className="sos-home__more">Find care near you →</Link>
-              <Link prefetch={false} href="/directory" className="sos-home__tile">
-                <span className="sos-kicker">Directory · licensed only</span>
-                <h3 className="sos-home__tile-title">Find a provider</h3>
-                <p className="sos-home__tile-body">
-                  Compare telemedicine providers and compounding pharmacies.
-                </p>
-                <p className="sos-home__tile-foot">See the directory →</p>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* 04 Track: the Log, phase one live and browser-local */}
-        <section className="sos-home__log" aria-labelledby="home-log">
-          <div>
-            <StepHeader id="home-log" step="track" title="One protocol, start to finish" className="sos-home__log-head" />
-            <p className="sos-prose" style={{ maxWidth: "50ch", fontSize: "17px" }}>
-              Record a baseline, follow the protocol as prescribed, and check
-              in once a week with the same two ratings. At the end you have
-              one page that shows your clinician what changed. It stays on
-              this device unless you export it.
-            </p>
-            <div className="sos-home__cta" style={{ marginTop: "24px" }}>
-              <Link prefetch={false} href="/log" className="sos-home__more">
-                Open the Log
-              </Link>
-            </div>
-          </div>
-          <ol className="sos-home__log-phases" aria-label="The Log's four phases">
-            {LOG_PHASES.map((p, i) => (
-              <li key={p.name}>
-                <span className="sos-home__index">{String(i + 1).padStart(2, "0")}</span>
-                <span className="sos-home__log-name">{p.name}</span>
-                <span className="sos-home__log-note">{p.note}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <nav className="sos-home__next" aria-label="Care and tracking">
+          <Link prefetch={false} href="/near-me">Find care near you</Link>
+          <Link prefetch={false} href="/directory">Compare providers</Link>
+          <Link prefetch={false} href="/log">Open the Log</Link>
+        </nav>
 
         {process.env.BUTTONDOWN_API_KEY ? (
           <div style={{ marginTop: "40px" }}>

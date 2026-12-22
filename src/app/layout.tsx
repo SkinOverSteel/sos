@@ -7,7 +7,6 @@ import { siteJsonLd } from "@/lib/jsonld";
 import { StageMark } from "@/components/graphics/Signals";
 import { PrimaryNav } from "@/components/PrimaryNav";
 import { Wordmark } from "@/components/Wordmark";
-import { MorseSOS } from "@/components/MorseSOS";
 import "./globals.css";
 import "@/assets/brand/graphics.css";
 import "./instrument.css";
@@ -93,16 +92,16 @@ export default function RootLayout({
           }}
         />
         <header className="sos-header">
-          <Link href="/" prefetch={false} className="sos-header__brand">
-            <span className="morse-o" aria-hidden="true" />
-            <Wordmark />
-          </Link>
-          <PrimaryNav />
-          {/* Hard line 4: the support path is a permanent nav item, never buried. */}
-          <a href="/support" className="sos-header__support">
-            <StageMark stage="urgent" />
-            Get support now
-          </a>
+          <div className="sos-header__inner">
+            <Link href="/" prefetch={false} className="sos-header__brand">
+              <Wordmark size="var(--brand-size)" />
+            </Link>
+            <PrimaryNav />
+            <a href="/support" className="sos-header__support">
+              <StageMark stage="urgent" />
+              Get support now
+            </a>
+          </div>
         </header>
         <main id="main" className="flex flex-1 flex-col">{children}</main>
         <footer className="sos-foot">
@@ -111,12 +110,11 @@ export default function RootLayout({
               <Link className="sos-foot__brand" href="/" prefetch={false} aria-label="Skin Over Steel home">
                 <Wordmark />
               </Link>
-              <MorseSOS />
               <p className="sos-foot__tag">The signal, <em>answered.</em></p>
             </div>
             <div className="standard">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <a className="sos-header__support" href="/support">Get support now</a>
+                <a className="sos-header__support" href="/support"><StageMark stage="urgent" />Get support now</a>
                 <ThemeToggle />
               </div>
               <Rule />

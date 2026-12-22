@@ -97,7 +97,7 @@ export default function ProductFormsPage() {
           <div className="sos-card sos-card--deep">
             <p
               className="sos-kicker"
-              style={{ color: "var(--sos-grade-established)", marginBottom: "12px" }}
+              style={{ color: "var(--sos-copper)", marginBottom: "12px" }}
             >
               Checks to make
             </p>
@@ -197,7 +197,7 @@ function FormCard({
     >
       <h3
         className="sos-h2"
-        style={{ fontSize: "13px", color: accent, marginBottom: "8px" }}
+        style={{ color: accent, marginBottom: "8px" }}
       >
         {label}
       </h3>

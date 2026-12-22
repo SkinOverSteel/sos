@@ -93,7 +93,7 @@ export default function BremelanotidePde5Page() {
       <Section title="Two mechanisms, not one bigger one">
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               PDE5 inhibitors: peripheral
             </h3>
             <Prose size="base">
@@ -104,7 +104,7 @@ export default function BremelanotidePde5Page() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Bremelanotide (PT-141): central
             </h3>
             <Prose size="base">

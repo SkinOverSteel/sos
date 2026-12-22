@@ -257,7 +257,7 @@ export default function WolverineBlendPage() {
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               After a &quot;PE injury&quot;
             </h3>
             <Prose size="base">
@@ -276,7 +276,7 @@ export default function WolverineBlendPage() {
             </Prose>
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
-            <h3 className="sos-h2" style={{ fontSize: "13px", marginBottom: "8px" }}>
+            <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
               Alongside trimix
             </h3>
             <Prose size="base">

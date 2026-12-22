@@ -20,7 +20,7 @@ const inputStyle: React.CSSProperties = {
   background: "var(--sos-e2)",
   color: "var(--sos-text-hi)",
   border: "1px solid var(--sos-line)",
-  borderRadius: "8px",
+  borderRadius: "var(--sos-radius)",
 };
 
 export function NewsletterSignup() {

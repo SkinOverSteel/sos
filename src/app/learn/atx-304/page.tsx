@@ -108,7 +108,7 @@ export default function Atx304Page() {
           That does not make the metabolic findings worthless, and it does not tell us what a different exposure might do. It does mean this study is not evidence of dramatic human weight loss. Resting metabolic rate measures energy expenditure at rest; it is not a percentage of body fat lost, an exercise-performance score, or a promise about how your waist will change.
         </Prose>
         <div className="sos-card sos-card--deep">
-          <h3 className="sos-h2" style={{ fontSize: "22px", marginBottom: "12px" }}>8% versus &quot;up to 33%&quot;: do not shop for the bigger number</h3>
+          <h3 className="sos-h2" style={{ marginBottom: "12px" }}>8% versus &quot;up to 33%&quot;: do not shop for the bigger number</h3>
           <Prose size="base">
             The published abstract says resting metabolic rate increased &quot;up to 33%&quot; compared with baseline. The sponsor&apos;s later release reports 8%. The available text does not reconcile the populations, time points, or summary statistics behind those figures. We cannot treat them as interchangeable, label 33% the average, or turn either into a placebo-adjusted treatment effect without the corresponding analysis.<SourceLink anchor="source-5">[4]</SourceLink><SourceLink anchor="source-6">[5]</SourceLink>
           </Prose>

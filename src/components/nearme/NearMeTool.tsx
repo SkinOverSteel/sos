@@ -1,5 +1,7 @@
 "use client";
 
+import { Icon } from "@/components/graphics/Icon";
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { HexMap } from "@/components/nearme/HexMapLazy";
@@ -181,7 +183,7 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
   const pub = PUBLISHED_PRICE[kind];
   return (
     <section style={{ marginBottom: 30 }}>
-      <h2 className="sos-h2" style={{ marginBottom: 4 }}><svg className="category-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={categoryPaths[kind]} /></svg>{KIND_LABELS[kind]}</h2>
+      <h2 className="sos-h2" style={{ marginBottom: 4 }}><Icon className="category-mark"><path d={categoryPaths[kind]} /></Icon>{KIND_LABELS[kind]}</h2>
       <p className="sos-note" style={{ marginBottom: 12 }}>
         Published range ${pub.low}–${pub.high}{pub.unit} · <Link prefetch={false} href={pub.href}>{pub.source}</Link>
       </p>

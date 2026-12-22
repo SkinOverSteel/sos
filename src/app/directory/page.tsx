@@ -198,7 +198,7 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
               style={{
                 fontFamily: "var(--sos-mono)",
                 fontSize: "12px",
-                color: met ? "var(--sos-grade-established)" : "var(--sos-text-lo)",
+                color: met ? "var(--sos-copper)" : "var(--sos-text-lo)",
               }}
             >
               {met ? "✓" : p.unmet?.includes(c.key) ? "✗" : "–"} {c.label}

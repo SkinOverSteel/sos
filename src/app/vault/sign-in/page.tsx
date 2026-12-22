@@ -25,7 +25,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Searc
       <div className="sos-vault__stack" style={{ maxWidth: "60ch" }}>
         <p className="sos-kicker">Check your email</p>
         <h1>Link sent</h1>
-        <MorseSOS dim />
+        <MorseSOS />
         <p className="sos-note">
           The subject line is &ldquo;Your sign-in link.&rdquo; It works once and
           expires in 15 minutes. Nothing in the email mentions what this site is

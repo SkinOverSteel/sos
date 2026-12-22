@@ -17,9 +17,9 @@ export const stages = {
 } as const;
 
 export const situationPaths = {
-  signal: "M3 22h11c8 0 7-15 15-15s6 15 15 15h16",
-  labs: "M4 10h52M4 23h52M18 6v8m22 5v8",
-  treatment: "M4 17h13c10 0 9-10 19-10h19M18 17c10 0 9 10 18 10h19",
-  cost: "M4 26h52M11 21h38M18 16h24M25 11h10",
-  urgent: "M29 4 43 28H15zM29 12v7m0 4v.4",
+  signal: "M2 12h5l3-9 4 18 3-9h5",
+  labs: "M7 3h10M9 3v15a3 3 0 0 0 6 0V3M9 12h6M12 7h3",
+  treatment: "M4.5 12.5l8-8a5 5 0 0 1 7 7l-8 8a5 5 0 0 1-7-7ZM8.5 8.5l7 7",
+  cost: "M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21ZM9 8h6M9 12h4",
+  urgent: "M12 3 22 21H2zM12 9v5m0 3v.25",
 } as const;
