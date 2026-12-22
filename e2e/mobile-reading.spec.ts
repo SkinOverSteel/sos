@@ -20,7 +20,7 @@ for (const width of [320, 390, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/learn/erectile-function-signal");
     await page.evaluate(() => document.fonts.ready);
-    const rows = page.locator(".signal-opening .journal-byline__dates");
+    const rows = page.locator(".journal-byline__dates, .review-strip");
     await expect(rows).toHaveCount(2);
     const [byline, dates] = await rows.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()));
     expect(byline.bottom).toBeLessThanOrEqual(dates.top);

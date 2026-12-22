@@ -37,7 +37,7 @@ test("article contents, citation cards, review record and questions work without
   const question = page.locator("section[aria-label='Common questions'] details").first();
   await question.locator("summary").click();
   await expect(question.locator("p")).toBeVisible();
-  await expect(page.locator(".review-strip time")).toHaveAttribute("datetime","2026-12-21");
+  await expect(page.locator(".review-strip a time")).toHaveAttribute("datetime","2026-12-21");
   await page.goto("http://localhost:3111/near-me");
   await expect(page.locator(".sos-metros__row:visible")).toHaveCount(20);
   await expect(page.locator("a[href='/map/new-york'].sos-metros__row")).toContainText("spans NJ, CT");

@@ -22,7 +22,7 @@ test("every Learn article renders the byline and the grade explainer", async ({ 
       "By Skin Over Steel editorial desk",
     );
     const explainer = byline.locator("details.grade-context");
-    await expect(explainer.locator("summary"), path).toHaveText("What this grade means");
+    await expect(explainer.locator("summary"), path).toHaveText(/^(Established|Emerging|Anecdote|High risk)$/i);
     await expect(explainer.locator("p").first(), path).not.toHaveText("");
   }
 });

@@ -5,7 +5,7 @@ import { Figure } from "@/components/Figure";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
-import { EvidenceBadge } from "@/components/EvidenceBadge";
+import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
 import { plateFigures, plates } from "@/assets/brand/editorial";
 
 const MONTHS = [
@@ -28,19 +28,17 @@ function fmt(iso: string) {
 export function ArticleMeta({
   slug,
   gradeNote,
-  separateStrip = false,
 }: {
   slug: string;
   /** Optional article-specific evidence context (e.g. "the BP effect is Established, the combination is Emerging"). */
   gradeNote?: string;
-  separateStrip?: boolean;
 }) {
   const a = articles.find((x) => x.slug === slug);
   if (!a) throw new Error(`Missing article byline: ${slug}`);
 
   const reviewLabel = a.reviewer
-    ? `Reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
-    : "Non-clinical editorial review";
+    ? `Medically reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
+    : "Editorial review, no clinician credited.";
 
   const plate = plates[slug];
   const plateFig = plate
@@ -52,23 +50,16 @@ export function ArticleMeta({
       <ReadingProgress />
       <p className="journal-byline__deck">{a.deck}</p>
       <p className="journal-byline__dates">By <Link prefetch={false} href={editorialPath}>{EDITORIAL.name}</Link></p>
-      <div className="article-review-band">
-        <span>{a.reviewer?.url ? <a href={a.reviewer.url}>{reviewLabel}</a> : reviewLabel}</span>
-        <details className="grade-context">
-          <summary>What this grade means</summary>
-          <p>{GRADES.find(({ grade }) => grade === a.grade)?.def}</p>
-          {gradeNote && <p>{gradeNote}</p>}
-          {!a.reviewer && <p>No clinician is credited with medical review of this article.</p>}
-        </details>
-      </div>
-      <p className="journal-byline__dates">
-        <span>Published <time dateTime={a.published}>{fmt(a.published)}</time></span>
-        {" · "}
+      <div className="review-strip">
+        <GradeChip grade={a.grade} note={gradeNote} />
         <Link prefetch={false} href="/methodology">
-          How we review &rarr;
+          Last reviewed <time dateTime={a.reviewed}>{fmt(a.reviewed)}</time>
         </Link>
+        <small>Published <time dateTime={a.published}>{fmt(a.published)}</time></small>
+      </div>
+      <p className="review-status">
+        {a.reviewer?.url ? <a href={a.reviewer.url}>{reviewLabel}</a> : reviewLabel}
       </p>
-      {!separateStrip && <ReviewStrip slug={slug} />}
       {plate && plateFig ? (
         <Figure
           src={`/editorial/${plate[0]}.webp`}
@@ -85,14 +76,16 @@ export function ArticleMeta({
   );
 }
 
-// A feature header can end before the strip so it sticks to the full article.
-export function ReviewStrip({ slug }: { slug: string }) {
-  const a = articles.find(item => item.slug === slug);
-  if (!a) throw new Error("Missing article review for " + slug);
+function GradeChip({ grade, note }: { grade: Grade; note?: string }) {
+  const definition = GRADES.find(item => item.grade === grade)?.def;
   return (
-      <div className="review-strip">
-        <EvidenceBadge grade={a.grade} />
-        <span>Last reviewed <time dateTime={a.reviewed}>{fmt(a.reviewed)}</time></span>
+    <details className="grade-context">
+      <summary title={definition}><EvidenceBadge grade={grade} /></summary>
+      <div>
+        <strong>What this grade means</strong>
+        <p>{definition}</p>
+        {note && <p>{note}</p>}
       </div>
+    </details>
   );
 }

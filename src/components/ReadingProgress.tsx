@@ -11,10 +11,12 @@ export function ReadingProgress() {
     const article = el?.closest("article");
     if (!el || !article) return;
     const end = article.querySelector(".journal-sources") ?? article;
+    const strip = article.querySelector(".review-strip");
     let raf = 0;
     const update = () => {
       raf = 0;
       const top = article.getBoundingClientRect().top;
+      if (strip) strip.classList.toggle("is-stuck", strip.getBoundingClientRect().top <= 0);
       const distance = end.getBoundingClientRect().bottom - top - window.innerHeight;
       const p = distance > 0 ? Math.min(1, Math.max(0, -top / distance)) : 1;
       el.style.setProperty("--p", String(p));

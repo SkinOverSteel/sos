@@ -235,3 +235,20 @@
     contain-intrinsic-block-size: auto 48rem;
   }
 }
+
+.review-strip .grade-context { flex: none; position: relative; }
+.review-strip summary { list-style: none; padding: 0; display: flex; align-items: center; text-decoration: none; }
+.review-strip .grade-context > div {
+  position: absolute; top: 100%; width: min(360px, 85vw); padding: 12px;
+  border: 1px solid var(--sos-line); background: var(--journal-paper);
+}
+.review-status { font: 14px/1.5 var(--sos-sans); }
+@media screen {
+  .journal-byline .review-strip { flex-direction: column; align-items: start; gap: 4px 14px; margin-bottom: 0; font-size: 14px; }
+  html body main .journal-byline .review-strip :is(a, small) { color: var(--sos-text-lo); }
+  .journal-byline .review-strip.is-stuck { flex-direction: row; align-items: center; }
+  .review-strip.is-stuck small { display: none; }
+}
+@media print {
+  .review-strip .grade-context > div { position: static; }
+}
