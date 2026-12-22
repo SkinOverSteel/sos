@@ -67,87 +67,86 @@ body {
   box-shadow: 0 0 0 3px var(--sos-copper-glow);
 }
 
-/* ---- site header: wordmark, primary nav, and the permanent support link.
-   On phones the nav drops to its own row under the wordmark. ---- */
-.sos-header {
+/* One lockup and five permanent destinations. On smaller screens the links
+   get their own row so search and emergency support stay beside the brand. */
+.sos-header { background: var(--bg-canvas); border-bottom: 1px solid var(--sos-line); }
+.sos-header__inner {
   display: flex;
   align-items: center;
-  gap: 8px 28px;
-  padding: 14px 24px;
-  border-bottom: 1px solid var(--sos-line-soft);
+  gap: 20px;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 16px 24px;
 }
-.morse-o {
-  aspect-ratio: 1;
-  background: var(--sos-skin);
-  mask: url("/icon.svg") center / contain no-repeat;
-}
-.sos-header__brand .morse-o { display: none; }
 .sos-header__brand {
+  --brand-size: 15px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   min-height: 44px;
-  text-decoration: none;
   margin-right: auto;
 }
-.sos-header__nav {
-  display: flex;
+.primary-menu { display: contents; }
+.sos-header__nav { display: flex; gap: 6px; margin-right: auto; }
+.sos-header__link, .sos-header__support, .search-launch {
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-}
-.sos-header__link,
-.sos-header__support {
-  font-family: var(--sos-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  padding: 7px 10px;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 10px;
+  font: 500 15px/1.2 var(--sos-sans);
+  color: var(--sos-text-hi);
   border-radius: var(--sos-radius);
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
-}
-.sos-header__link,
-.sos-header__support {
+  text-decoration: none;
   white-space: nowrap;
 }
-.sos-header__link {
-  color: var(--sos-text-md);
+.sos-header__link:hover, .search-launch:hover, .sos-header__link[aria-current] {
+  background: var(--sos-e3);
 }
-.sos-header__link:hover {
-  color: var(--sos-text-hi);
-  background: var(--sos-e2);
+.sos-header__link[aria-current] { box-shadow: inset 0 -2px var(--sos-copper); }
+.sos-header__link:focus-visible { box-shadow: inset 0 -2px var(--sos-signal); }
+.sos-header__link .stage-mark, .sos-header__support .stage-mark, .search-launch svg {
+  width: 20px;
+  height: 20px;
+  margin: 0;
 }
 .sos-header__support {
-  color: var(--sos-text-hi);
-  border: 1px solid var(--sos-line);
-  margin-left: 8px;
+  border: 1px solid var(--sos-line-control);
+  padding-inline: 14px;
+  font-size: 14px;
 }
-.sos-header__support:hover {
-  border-color: var(--sos-copper);
-  color: var(--sos-copper);
-}
-.sos-header__link:focus-visible,
-.sos-header__support:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--sos-copper-glow);
-}
-@media (max-width: 640px) {
-  .sos-header {
-    flex-wrap: wrap;
-    padding-bottom: 10px;
-  }
+.sos-header__support:hover { background: var(--sos-emergency-glow); text-decoration: underline; }
+@media (max-width: 1100px) {
+  .sos-header__inner { flex-wrap: wrap; gap: 6px 14px; padding-block: 10px 6px; }
   .sos-header__nav {
     order: 3;
     flex-basis: 100%;
-    margin-left: -10px;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--sos-line-soft);
   }
+  .sos-header__link { padding: 0; font-size: 14px; }
 }
-/* the smallest phones: keep the wordmark and the support link on one row */
-@media (max-width: 380px) {
-  .sos-header { padding-left: 16px; padding-right: 16px; column-gap: 8px; }
-  .sos-header__support { margin-left: 0; padding: 7px 8px; letter-spacing: 0.04em; font-size: 11.5px; }
+@media (max-width: 640px) {
+  .sos-header__inner { padding-inline: 14px; column-gap: 6px; }
+  .sos-header__brand { --brand-size: 13px; }
+  .sos-header__brand .sos-emblem { width: 46px; margin-right: 7px; }
+  .sos-header__support { padding-inline: 8px; gap: 5px; }
+}
+@media (max-width: 519px) {
+  .search-launch { width: 44px; padding: 0; }
+  .search-launch span { display: none; }
+  .sos-header__inner { padding: 6px 10px 3px; gap: 5px 2px; }
+  .sos-header__link span { display: none; }
+  .sos-header__link .stage-mark { width: 24px; height: 24px; }
+  .sos-header__support { font-size: 13px; }
+}
+@media (max-width: 409px) {
+  .sos-header__inner { padding-inline: 4px; column-gap: 0; }
+  .sos-header__brand { --brand-size: 11px; }
+  .sos-header__brand .sos-emblem { width: 36px; margin-right: 5px; }
+  .sos-header__support { padding-inline: 3px; font-size: 12px; }
 }
 
 /* ---- SOS brand type/layout utilities (education "Open Floor" surface) ---- */
@@ -1443,12 +1442,6 @@ a.sos-card:hover {
   line-height: 1.5;
 }
 .sos-home__log-name {
-  font-family: var(--sos-sans);
-  font-weight: 750;
-  font-stretch: 88%;
-  font-size: 15px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
   color: var(--sos-text-hi);
 }
 .sos-home__log-note {
@@ -1481,10 +1474,10 @@ a.sos-card:hover {
 /* ======================================================================
    SKIN OVER STEEL — the engineered layer, made literal on the front door.
    Warm cream surfaces (the skin) hold machined STEEL instruments: the tool
-   panel, the four-step journey rail, and the Log readout. Steel is a fixed
+   panel and the Log readout. Steel is a fixed
    material from tokens.css, the same in every theme; copper (not terracotta)
    is the warm voice that reads on it. Decoration earns its place — brushed
-   grain, engraved numerals, corner register marks — never mood for its own
+   grain and engraved numerals — never mood for its own
    sake. All static; nothing here animates.
    ====================================================================== */
 
@@ -1496,30 +1489,6 @@ a.sos-card:hover {
   color: var(--sos-on-steel);
   box-shadow: var(--sos-steel-edge), var(--sos-steel-shadow);
 }
-/* machined corner register marks — copper tick-brackets on opposite corners */
-.sos-steel--reg::before,
-.sos-steel--reg::after {
-  content: "";
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  pointer-events: none;
-  opacity: 0.55;
-  z-index: 2;
-}
-.sos-steel--reg::before {
-  top: 9px;
-  left: 9px;
-  border-top: 1px solid var(--sos-copper-on-steel);
-  border-left: 1px solid var(--sos-copper-on-steel);
-}
-.sos-steel--reg::after {
-  bottom: 9px;
-  right: 9px;
-  border-bottom: 1px solid var(--sos-copper-on-steel);
-  border-right: 1px solid var(--sos-copper-on-steel);
-}
-
 /* measurement ruler: a fine tick strip (every fifth tick copper) that marks
    the transition from reading to measurement */
 .sos-ruler {
@@ -2062,11 +2031,6 @@ a.sos-card:hover {
   border-radius: 3px;
 }
 .sos-labs__name {
-  font-family: var(--sos-sans);
-  font-weight: 750;
-  font-stretch: 88%;
-  font-size: 17px;
-  line-height: 1.25;
   color: var(--sos-text-hi);
   margin: 0;
 }
@@ -2395,10 +2359,6 @@ a.sos-card:hover {
 main:has(> :is(.sos-paper, .sos-journal, .sos-journal-care)) {
   background: var(--journal-paper);
 }
-.sos-header__brand {
-  --sos-copper: var(--journal-bone);
-  --sos-text-hi: var(--journal-bone);
-}
 :is(.sos-paper, .sos-journal, .sos-journal-care) {
   color-scheme: light;
   width: 100%;
@@ -2548,17 +2508,7 @@ main:has(> :is(.sos-paper, .sos-journal, .sos-journal-care)) {
   font-variant-numeric: lining-nums tabular-nums;
 }
 :is(.sos-paper, .sos-journal) .sos-home__section { padding-block-start: var(--journal-section-gap); }
-.sos-header {
-  background: var(--journal-graphite);
-  --sos-text-hi: var(--journal-bone);
-  --sos-text-md: var(--journal-body-dark);
-  --sos-copper: var(--journal-accent-dark);
-  --sos-copper-glow: var(--journal-accent-dark);
-  --sos-emergency-hot: var(--journal-control-dark);
-
-}
-:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-btn, .sos-card, .sos-field, .sos-readout, .sos-home__panel, .sos-map-frame),
-.sos-header :is(.sos-header__link, .sos-header__support) { border-radius: var(--journal-radius); }
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-btn, .sos-card, .sos-field, .sos-readout, .sos-home__panel, .sos-map-frame) { border-radius: var(--journal-radius); }
 :is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-btn--ghost, .sos-opt) { border-color: var(--journal-control); }
 :is(.sos-paper, .sos-journal) .sos-home__panel--steel .sos-btn--primary {
   background: var(--journal-bone);
@@ -2601,7 +2551,7 @@ main:has(> :is(.sos-paper, .sos-journal, .sos-journal-care)) {
   border-inline-start: 3px solid var(--journal-ink);
 }
 .sos-home__routes .sos-home__tile:hover { transform: none; border-color: var(--journal-accent); }
-.sos-home__routes .situation-mark { color: var(--journal-muted); margin: 0 0 4px; }
+.sos-home__routes .situation-mark { margin: 0 0 8px; }
 .sos-home__routes .sos-home__tile-foot { padding-top: var(--sos-space-3); font-weight: 600; }
 .sos-home__sub-head { margin-top: var(--journal-section-gap); }
 .sos-home__list .sos-home__tile-meta { justify-content: flex-start; gap: var(--sos-space-3); }

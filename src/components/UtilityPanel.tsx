@@ -88,7 +88,7 @@ export function UtilityPanel({
   return (
     <aside
       className={
-        steel ? "sos-home__panel sos-home__panel--steel sos-steel--reg" : "sos-home__panel"
+        steel ? "sos-home__panel sos-home__panel--steel" : "sos-home__panel"
       }
       {...(headingHidden ? { "aria-label": heading } : { "aria-labelledby": headId })}
     >

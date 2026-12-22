@@ -92,16 +92,16 @@ export default function RootLayout({
           }}
         />
         <header className="sos-header">
-          <Link href="/" prefetch={false} className="sos-header__brand">
-            <span className="morse-o" aria-hidden="true" />
-            <Wordmark />
-          </Link>
-          <PrimaryNav />
-          {/* Hard line 4: the support path is a permanent nav item, never buried. */}
-          <a href="/support" className="sos-header__support">
-            <StageMark stage="urgent" />
-            Get support now
-          </a>
+          <div className="sos-header__inner">
+            <Link href="/" prefetch={false} className="sos-header__brand">
+              <Wordmark size="var(--brand-size)" />
+            </Link>
+            <PrimaryNav />
+            <a href="/support" className="sos-header__support">
+              <StageMark stage="urgent" />
+              Get support now
+            </a>
+          </div>
         </header>
         <main id="main" className="flex flex-1 flex-col">{children}</main>
         <footer className="sos-foot">
@@ -114,7 +114,7 @@ export default function RootLayout({
             </div>
             <div className="standard">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <a className="sos-header__support" href="/support">Get support now</a>
+                <a className="sos-header__support" href="/support"><StageMark stage="urgent" />Get support now</a>
                 <ThemeToggle />
               </div>
               <Rule />

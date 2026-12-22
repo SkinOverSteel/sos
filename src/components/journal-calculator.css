@@ -4,8 +4,6 @@
   border-radius: var(--journal-radius);
   box-shadow: none;
 }
-.journal-calculator .sos-frame::before,
-.journal-calculator .sos-frame::after { display: none; }
 .journal-calculator .sos-frame__head {
   padding: 14px clamp(16px, 4vw, 32px);
   background: var(--journal-paper);

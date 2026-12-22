@@ -1,5 +1,7 @@
 "use client";
 
+import { Icon } from "@/components/graphics/Icon";
+
 import { useEffect, useRef, useState } from "react";
 import type { Article } from "@/lib/articles";
 import { matchesArticle } from "@/lib/article-search";
@@ -52,9 +54,9 @@ export function ArticleSearch() {
     <>
       <a ref={launcher} className="search-launch" href="/learn" aria-label="Search articles"
         onClick={event => { event.preventDefault(); show(); }}>
-        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+        <Icon>
           <circle cx="10" cy="10" r="7" /><path d="M15 15l7 7" />
-        </svg>
+        </Icon>
         <span>Search</span>
       </a>
       <dialog ref={dialog} className="article-search" aria-label="Search articles" onClose={() => {

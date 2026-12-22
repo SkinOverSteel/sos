@@ -1,3 +1,5 @@
+import { Icon } from "./graphics/Icon";
+
 /**
  * Functional line icons for the tools rows on the homepage (and anywhere a
  * tool needs a mark). Single stroke weight, currentColor, 24px grid — per the
@@ -55,19 +57,5 @@ export function ToolIcon({ slug, className }: Props) {
       <path d="M8 12h8" />
     </>
   );
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      width="24" height="24" strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-    >
-      {body}
-    </svg>
-  );
+  return <Icon className={className}>{body}</Icon>;
 }

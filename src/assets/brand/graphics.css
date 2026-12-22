@@ -1,7 +1,14 @@
 /* Shared graphic treatments. Theme and print inks come from brand/tokens.css. */
-.sos-header__brand { display: inline-flex; align-items: center; gap: 9px; }
 .sos-badge.evidence-badge::before { content: none; }
-.evidence-badge svg { flex-shrink: 0; }
+.evidence-mark { flex-shrink: 0; }
+/* Match the original 16-unit badge weight in clinician summaries. */
+.sos-letterhead .evidence-mark g { stroke-width: 2; }
+@media screen {
+  .evidence-mark:not(.sos-letterhead *) { width: 16px; height: 16px; }
+}
+@media print {
+  .evidence-mark g { stroke-width: 2; }
+}
 .stage-mark, .instrument-mark { display: inline-block; vertical-align: middle; margin-inline-end: 9px; color: var(--sos-copper); }
 .instrument-mark { width: 24px; height: 24px; }
 .situation-mark { flex: none; margin-bottom: 8px; color: var(--sos-copper); }
@@ -14,17 +21,8 @@
 .cost-shares { width: min(100%, 32rem); color: var(--sos-text-md); font: 12px var(--sos-mono); }
 .material-section { display: block; width: 100%; height: auto; aspect-ratio: 620 / 530; color: var(--sos-skin); }
 .sos-lib__row .sos-seg { max-width: 100%; flex-wrap: wrap; }
-.sos-header__support { border-color: var(--sos-emergency-hot); }
 @media print {
   .material-section { display: none; }
-}
-@media (max-width: 640px) {
-  .sos-header { column-gap: 6px; }
-  .sos-header__support { margin-left: 0; }
-}
-@media (max-width: 360px) {
-  .sos-header__brand img { width: 18px; height: 18px; }
-  .sos-header__brand { gap: 4px; }
 }
 @page clinician { margin: 12mm; }
 @media print {
