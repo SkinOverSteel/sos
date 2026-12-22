@@ -154,7 +154,7 @@ export function NearMeTool() {
             Listings are businesses from public registries (NPI, CMS Open Payments, FDA and state
             pharmacy licensing, OpenStreetMap), matched by specialty or name. A listing here is not an
             endorsement, and a prescriber appearing here is not a recommendation to use one. See{" "}
-            <Link href="/near-me/methodology">how the map is built</Link>.
+            <Link prefetch={false} href="/near-me/methodology">how the map is built</Link>.
           </p>
         </div>
       )}
@@ -183,7 +183,7 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
     <section style={{ marginBottom: 30 }}>
       <h2 className="sos-h2" style={{ marginBottom: 4 }}><svg className="category-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={categoryPaths[kind]} /></svg>{KIND_LABELS[kind]}</h2>
       <p className="sos-note" style={{ marginBottom: 12 }}>
-        Published range ${pub.low}–${pub.high}{pub.unit} · <Link href={pub.href}>{pub.source}</Link>
+        Published range ${pub.low}–${pub.high}{pub.unit} · <Link prefetch={false} href={pub.href}>{pub.source}</Link>
       </p>
       {list.length === 0 ? (
         <EmptyState variant="inline">

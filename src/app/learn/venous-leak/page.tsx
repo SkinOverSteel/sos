@@ -75,7 +75,7 @@ export default function VenousLeakPage() {
         items={[
           <>A normal erection works by <strong>trapping</strong> blood, not just pumping it in. Venous leak is a failure of the trap.</>,
           <>Neither a quick loss of firmness nor a poor response to ED pills can diagnose a venous leak on its own.</>,
-          <>It&apos;s a real, recognized vascular cause of ED, diagnosed with a <Link href="/learn/penile-doppler-ultrasound">duplex Doppler</Link> and, when needed, <Link href="/learn/cavernosography">cavernosometry</Link>.</>,
+          <>It&apos;s a real, recognized vascular cause of ED, diagnosed with a <Link prefetch={false} href="/learn/penile-doppler-ultrasound">duplex Doppler</Link> and, when needed, <Link prefetch={false} href="/learn/cavernosography">cavernosometry</Link>.</>,
           <>The condition is <strong>well established</strong>. The surgical and embolization <em>fixes</em> are not &mdash; the evidence is thin and results often fade.</>,
         ]}
       />

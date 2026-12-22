@@ -97,6 +97,7 @@ export default async function LabCostGuidePage({
           Open the calculator with example values. It runs privately in your browser.
         </p>
         <Link
+          prefetch={false}
           href={guide.handoff.href}
           data-track="tool_launched"
           data-track-scenario={guide.handoff.scenario}

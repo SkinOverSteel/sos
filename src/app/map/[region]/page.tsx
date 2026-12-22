@@ -103,7 +103,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
     <div className="sos-container sos-journal-care sos-region-map" style={{ maxWidth: 1040 }}>
       <JsonLd data={jsonLd} />
       <nav aria-label="Breadcrumb" className="sos-note" style={{ marginBottom: 14 }}>
-        <Link href="/" style={{ color: "var(--sos-text-md)" }}>Home</Link> › <Link href="/map" style={{ color: "var(--sos-text-md)" }}>Map</Link> › {name}
+        <Link prefetch={false} href="/" style={{ color: "var(--sos-text-md)" }}>Home</Link> › <Link prefetch={false} href="/map" style={{ color: "var(--sos-text-md)" }}>Map</Link> › {name}
       </nav>
       <p className="sos-kicker" style={{ marginBottom: 14 }}>
         {r.metro ? "Metro" : "State"} · <b>MII {r.metro ? r.metro.mii_us : r.state!.mii_us}</b> · {miiBand(r.metro ? r.metro.mii_us : r.state!.mii_us)} at its core, scored nationally · {META.built}
@@ -145,7 +145,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
             <h2 className="sos-h2" style={{ marginBottom: 10 }}>TRT by city</h2>
             <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>
               {trtCities.map((c) => (
-                <Link key={`${c.state}-${c.slug}`} href={`/trt/${c.state.toLowerCase()}/${c.slug}`} style={{ color: "var(--sos-text-md)" }}>{c.city}{r.metro && r.metro.states.length > 1 ? `, ${c.state}` : ""}</Link>
+                <Link prefetch={false} key={`${c.state}-${c.slug}`} href={`/trt/${c.state.toLowerCase()}/${c.slug}`} style={{ color: "var(--sos-text-md)" }}>{c.city}{r.metro && r.metro.states.length > 1 ? `, ${c.state}` : ""}</Link>
               ))}
             </p>
           </div>
@@ -155,7 +155,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
             <h2 className="sos-h2" style={{ marginBottom: 10 }}>GLP-1 by city</h2>
             <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>
               {glpCities.map((c) => (
-                <Link key={`${c.state}-${c.slug}`} href={`/glp1/${c.state.toLowerCase()}/${c.slug}`} style={{ color: "var(--sos-text-md)" }}>{c.city}{r.metro && r.metro.states.length > 1 ? `, ${c.state}` : ""}</Link>
+                <Link prefetch={false} key={`${c.state}-${c.slug}`} href={`/glp1/${c.state.toLowerCase()}/${c.slug}`} style={{ color: "var(--sos-text-md)" }}>{c.city}{r.metro && r.metro.states.length > 1 ? `, ${c.state}` : ""}</Link>
               ))}
             </p>
           </div>
@@ -164,9 +164,9 @@ export default async function RegionMapPage({ params }: { params: Params }) {
 
       <p className="sos-note" style={{ marginTop: 28 }}>
         {r.state && r.state.metros.length > 0 && (
-          <>Street-scale metros in {name}: {r.state.metros.map((s, i) => <span key={s}>{i ? ", " : ""}<Link href={`/map/${s}`}>{metroBySlug(s)?.name ?? s}</Link></span>)}. </>
+          <>Street-scale metros in {name}: {r.state.metros.map((s, i) => <span key={s}>{i ? ", " : ""}<Link prefetch={false} href={`/map/${s}`}>{metroBySlug(s)?.name ?? s}</Link></span>)}. </>
         )}
-        <Link href="/near-me">Look up a zip</Link> · <Link href="/near-me/methodology">how the map is built</Link> · not for use in housing, lending, or insurance decisions.
+        <Link prefetch={false} href="/near-me">Look up a zip</Link> · <Link prefetch={false} href="/near-me/methodology">how the map is built</Link> · not for use in housing, lending, or insurance decisions.
       </p>
     </div>
   );

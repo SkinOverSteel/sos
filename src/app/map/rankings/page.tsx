@@ -57,7 +57,7 @@ export default function RankingsPage() {
       </h1>
       <Prose style={{ marginBottom: 20, maxWidth: "64ch" }}>
         The {ranked.length} metros we map at street scale, ranked by the{" "}
-        <Link href="/near-me/methodology">Metabolic Infrastructure Index</Link>: how much
+        <Link prefetch={false} href="/near-me/methodology">Metabolic Infrastructure Index</Link>: how much
         testosterone, GLP-1, licensed compounding, and strength-training infrastructure sits inside
         a cell and next to it, scored 0–100 on the national distribution. {leader.name} leads at MII{" "}
         {leader.mii_us}.
@@ -86,7 +86,7 @@ export default function RankingsPage() {
               <tr key={m.slug}>
                 <td style={td("mono", "lo")}>{String(i + 1).padStart(2, "0")}</td>
                 <th scope="row" style={{ ...td("serif", "hi"), fontWeight: 400 }}>
-                  <Link href={`/map/${m.slug}`} style={{ color: "var(--sos-text-hi)" }}>{m.name}</Link>
+                  <Link prefetch={false} href={`/map/${m.slug}`} style={{ color: "var(--sos-text-hi)" }}>{m.name}</Link>
                 </th>
                 <td style={td("mono", "hi", "right")}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 8, justifyContent: "flex-end" }}>
@@ -110,8 +110,8 @@ export default function RankingsPage() {
       <p className="sos-note" style={{ marginTop: 28, maxWidth: "70ch" }}>
         The index weights {KINDS.map((k) => `${KIND_SHORT[k]} ${Math.round(META.weights[k] * 100)}%`).join(" · ")}, and
         a log curve keeps one medical tower from flattening the rest. Read{" "}
-        <Link href="/near-me/methodology">how the map is built</Link>, see{" "}
-        <Link href="/map">the whole map</Link>, or <Link href="/near-me">look up a zip</Link>.
+        <Link prefetch={false} href="/near-me/methodology">how the map is built</Link>, see{" "}
+        <Link prefetch={false} href="/map">the whole map</Link>, or <Link prefetch={false} href="/near-me">look up a zip</Link>.
         Not for use in housing, lending, or insurance decisions.
       </p>
     </div>

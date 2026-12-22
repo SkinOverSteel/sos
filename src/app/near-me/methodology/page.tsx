@@ -88,7 +88,7 @@ export default function NearMeMethodologyPage() {
           <li>
             <strong>Not a referral.</strong> A listing means a public registry says the business
             exists under a relevant category. Reviewed providers live in the{" "}
-            <Link href="/directory">directory</Link>, where the trust criteria are published.
+            <Link prefetch={false} href="/directory">directory</Link>, where the trust criteria are published.
           </li>
           <li>
             <strong>Not a legal opinion.</strong> Compounding, telehealth, and controlled-substance
@@ -215,7 +215,7 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
         Current build: {KINDS.map((k) => `${KIND_SHORT[k]} ${META.counts[k].toLocaleString("en-US")}`).join(" · ")} ·{" "}
         {META.states} states · {META.metros} metros · {META.geocoded.toLocaleString("en-US")} rows at street level.
         Pipeline: standalone Python scripts in the repository&apos;s /etl directory. Hex layers: compact JSON
-        under /data/nearme/ (us, states, metros; one row per hex; CC BY-NC 4.0). <Link href="/near-me">Back to the lookup</Link> · <Link href="/map">the map</Link>.
+        under /data/nearme/ (us, states, metros; one row per hex; CC BY-NC 4.0). <Link prefetch={false} href="/near-me">Back to the lookup</Link> · <Link prefetch={false} href="/map">the map</Link>.
       </p>
     </div>
   );

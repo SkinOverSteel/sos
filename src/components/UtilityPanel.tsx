@@ -133,7 +133,7 @@ export function UtilityPanel({
             </p>
           </form>
         ) : (
-          <Link key={key} href={ROWS[key].href} className="sos-home__panel-row sos-home__panel-link">
+          <Link prefetch={false} key={key} href={ROWS[key].href} className="sos-home__panel-row sos-home__panel-link">
             <span className="sos-home__panel-title">{ROWS[key].title}</span>
             <span className="sos-note" style={{ lineHeight: 1.5 }}>
               {ROWS[key].note}

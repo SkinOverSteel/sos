@@ -85,13 +85,13 @@ export default async function Spotlight(props: Props) {
       }} />
       <header className="grid gap-4">
         <nav aria-label="Breadcrumb" className="sos-note">
-          <Link href="/learn">Learn</Link> › <Link href="/reputation-vs-label">Reputation vs. Label</Link>
+          <Link prefetch={false} href="/learn">Learn</Link> › <Link prefetch={false} href="/reputation-vs-label">Reputation vs. Label</Link>
         </nav>
         <h1 className="sos-h1">{title}</h1>
         <p className="sos-kicker">{entry.brand} · {entry.generic}</p>
         <EntryMeta entry={entry} />
         <p className="sos-note">
-          <Link href={editorialPath}>Non-clinical editorial review</Link> {reviewed} · Label verified {entry.lastVerified} · <Link href="/methodology">How we grade</Link>
+          <Link prefetch={false} href={editorialPath}>Non-clinical editorial review</Link> {reviewed} · Label verified {entry.lastVerified} · <Link prefetch={false} href="/methodology">How we grade</Link>
         </p>
       </header>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -116,7 +116,7 @@ export default async function Spotlight(props: Props) {
           {citation.map(({ name, url }, i) => <li key={url}><a href={url}>[{i + 1}] {name}</a></li>)}
         </ol>
       </section>
-      <Link className="sos-note" href="/reputation-vs-label#miami-after-hours">Read Miami After Hours →</Link>
+      <Link prefetch={false} className="sos-note" href="/reputation-vs-label#miami-after-hours">Read Miami After Hours →</Link>
     </article>
   );
 }

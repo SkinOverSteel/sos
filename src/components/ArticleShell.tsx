@@ -21,9 +21,12 @@ function headingText(node: ReactNode): string {
 function prepareBody(nodes: ReactNode, items?: TocItem[], slug?: string): ReactNode {
   return Children.map(nodes, node => {
     if (typeof node === "string") return citeText(node, slug);
-    if (!isValidElement<{children?: ReactNode; id?: string; title?: string}>(node)) return node;
+    if (!isValidElement<{children?: ReactNode; id?: string; title?: string; prefetch?: boolean}>(node)) return node;
     const { children } = node.props;
-    if (!children || node.type === "a" || node.type === Link) return node;
+    // Inline reading links can appear throughout a long article. Keep Next
+    // navigation, but don't download each destination as it scrolls into view.
+    if (node.type === Link) return cloneElement(node, { prefetch: false });
+    if (!children || node.type === "a") return node;
     if (node.type === SourceLink && typeof children === "string") return citeText(children, slug);
     if (items && node.type === Section && node.props.title) {
       const id = node.props.id ?? "topic-" + (items.length + 1);

@@ -71,7 +71,7 @@ export default function LearnHub() {
         </div>
         <div className="sos-lib__legend-link">
           <dd>
-            <Link href="/methodology">How we grade →</Link>
+            <Link prefetch={false} href="/methodology">How we grade →</Link>
           </dd>
         </div>
       </dl>
@@ -88,6 +88,7 @@ export default function LearnHub() {
         <div className="sos-routes">
           {ROUTES.map((r) => (
             <Link
+              prefetch={false}
               key={r.title}
               href={r.href}
               className={`sos-card sos-route${r.href === "/support" ? " sos-route--urgent" : ""}`}

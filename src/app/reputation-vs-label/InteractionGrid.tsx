@@ -31,7 +31,7 @@ export function InteractionGrid() {
               <p className="sos-prose">{claim.note}</p>
               {articleSlug && (
                 <p className="sos-note">
-                  <Link href={`/learn/${articleSlug}`}>Read the article</Link>
+                  <Link prefetch={false} href={`/learn/${articleSlug}`}>Read the article</Link>
                   {sources?.map(n => {
                     const source = SOURCES[articleSlug][n - 1];
                     return <a key={n} href={source.url} aria-label={`Source ${n}: ${source.title}`}> [{n}]</a>;

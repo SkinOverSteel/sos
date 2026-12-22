@@ -213,8 +213,8 @@ export default function HowAnErectionWorksPage() {
       <SourcesCard
         slug="how-an-erection-works"
         renderNote={(note) => note.split(/(workup|get support now)/).map((part) => {
-          if (part === "workup") return <Link key={part} href="/learn/ed-workup">{part}</Link>;
-          if (part === "get support now") return <Link key={part} href="/support">{part}</Link>;
+          if (part === "workup") return <Link key={part} prefetch={false} href="/learn/ed-workup">{part}</Link>;
+          if (part === "get support now") return <Link key={part} prefetch={false} href="/support">{part}</Link>;
           return part;
         })}
       />
