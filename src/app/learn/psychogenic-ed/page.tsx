@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function PsychogenicEdPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="psychogenic-ed" className="sos-container">
       <JsonLd data={withReview(jsonLd, "psychogenic-ed")} />
       <Breadcrumbs slug="psychogenic-ed" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -274,7 +275,7 @@ export default function PsychogenicEdPage() {
 
       <Faq slug="psychogenic-ed" />
       <RelatedArticles slug="psychogenic-ed" />
-    </article>
+    </ArticleShell>
   );
 }
 

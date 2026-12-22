@@ -39,7 +39,7 @@ export function AfterHoursArticle({ slug, series, gradeNote, children }: {
   const id = series ?? afterHoursSeries ?? "miami-after-hours";
   if (!Object.hasOwn(seriesLabels, id)) throw new Error(`Unknown After Hours series for ${slug}: ${id}`);
   return (
-    <ArticleShell>
+    <ArticleShell slug={slug}>
       <JsonLd data={withReview({
         "@context": "https://schema.org", "@type": "MedicalWebPage",
         name: title, description: summary, url: `${SITE.url}/learn/${slug}`,

@@ -30,7 +30,7 @@ export function SourcesCard({ slug, note, renderNote, annotations }: SourcesCard
             if (!annotation) throw new Error(`Missing annotation for ${slug}: ${url}`);
             return (
               <li id={annotation.anchor} key={url} style={{ scrollMarginTop: "100px" }}>
-                <a href={url} target="_blank" rel="noopener noreferrer">[{index + 1}] {title}</a>. {annotation.note}
+                <a id={"citation-"+(index+1)} href={url} target="_blank" rel="noopener noreferrer">[{index + 1}] {title}</a>. {annotation.note}
               </li>
             );
           })}
@@ -38,7 +38,7 @@ export function SourcesCard({ slug, note, renderNote, annotations }: SourcesCard
       ) : (
         <p className="sos-note">
           {SOURCES[slug].map(({ title, url }, index) => (
-            <span key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
+            <span key={url} id={"citation-"+(index+1)}><a href={url}>[{index + 1}] {title}</a><br /></span>
           ))}
         </p>
       )}

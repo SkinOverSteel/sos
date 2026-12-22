@@ -1,3 +1,4 @@
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -70,7 +71,7 @@ const QUESTIONS = [
 
 export default function TelemedicineVisitPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="telemedicine-visit" className="sos-container">
       <JsonLd data={withReview(jsonLd, "telemedicine-visit")} />
       <Breadcrumbs slug="telemedicine-visit" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -155,7 +156,7 @@ export default function TelemedicineVisitPage() {
       <SourcesCard slug="telemedicine-visit" />
       <Faq slug="telemedicine-visit" />
       <RelatedArticles slug="telemedicine-visit" />
-    </article>
+    </ArticleShell>
   );
 }
 
@@ -166,12 +167,3 @@ const flagList: React.CSSProperties = {
   gap: "14px",
   fontSize: "16px",
 };
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
-  );
-}

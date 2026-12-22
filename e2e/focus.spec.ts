@@ -17,7 +17,7 @@ test("inline prose links get the editorial focus ring", async ({ page }) => {
     const a = document.getElementById("__focus_target")!;
     a.focus();
     const cs = getComputedStyle(a);
-    const focusToken = cs.getPropertyValue("--journal-focus").trim().toLowerCase();
+    const focusToken = cs.getPropertyValue("--sos-signal").trim().toLowerCase();
     return { focusToken, fv: a.matches(":focus-visible"), width: parseFloat(cs.outlineWidth), color: cs.outlineColor };
   });
 

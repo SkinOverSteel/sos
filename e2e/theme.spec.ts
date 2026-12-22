@@ -1,38 +1,31 @@
 import { test, expect } from "@playwright/test";
 
-/**
- * color-scheme parity. The app's canonical theme is field (an obsidian
- * ground), so the document must declare `color-scheme: dark`; otherwise a
- * visitor whose OS is in light mode gets light native controls (scrollbars,
- * <select> menus, number spinners, autofill) on a dark page.
- * Guards the tokens.css declaration against being dropped in a refactor.
- */
-test("the canonical field theme declares a dark color-scheme", async ({ page }) => {
+test("dark reading persists while chrome stays steel", async ({ page }) => {
   await page.goto("/");
-  const { theme, colorScheme } = await page.evaluate(() => {
-    const h = document.documentElement;
-    return { theme: h.getAttribute("data-theme"), colorScheme: getComputedStyle(h).colorScheme };
-  });
-  expect(theme).toBe("field");
-  expect(colorScheme).toBe("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await page.getByLabel("Dark reading").check();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(page.locator("main")).toHaveCSS("color-scheme","dark");
+  await expect(page.locator(".sos-header")).toHaveCSS("background-color","rgb(9, 10, 12)");
 });
 
 test("Human Signal keeps editorial copper separate from functional cyan", async ({ page }) => {
   const copper = "rgb(217, 138, 82)";
-  const ink = "rgb(145, 68, 29)";
+  const ink = "rgb(144, 64, 24)";
   await page.goto("/");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(18, 16, 15)");
-  await expect(page.locator("h1 em")).toHaveCSS("color", copper);
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(9, 10, 12)");
+  await expect(page.locator("h1 em")).toHaveCSS("color", ink);
   await expect(page.locator(".portrait img")).toBeVisible();
   await expect(page.locator(".sos-home__hero .sos-btn--primary")).toHaveCSS("background-color", copper);
   await page.goto("/learn/erectile-function-signal");
-  await expect(page.locator(".reading-paper")).toHaveCSS("background-color", "rgb(245, 241, 232)");
+  await expect(page.locator(".reading-paper")).toHaveCSS("background-color", "rgb(250, 245, 238)");
   await expect(page.locator(".signal-opening em")).toHaveCSS("color", ink);
   await expect(page.locator(".signal-article > .sos-prose").first()).toHaveCSS("font-family", /newsreader/i);
   for (const href of ["/authors/editorial-desk", "/methodology"]) {
     await expect(page.locator(`.journal-byline__dates a[href="${href}"]`)).toHaveCSS("color", ink);
   }
-  await expect(page.locator(".article-review-band .evidence-badge")).toHaveCSS("color", "rgb(40, 96, 68)");
+  await expect(page.locator(".review-strip .evidence-badge")).toHaveCSS("color", "rgb(40, 96, 68)");
 });
 
 test("lab and cost guides keep one reading column and share their own card", async ({ page, request }) => {

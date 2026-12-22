@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -46,7 +47,7 @@ const jsonLd = {
 
 export default function LowDesirePage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="low-desire-vs-ed" className="sos-container">
       <JsonLd data={withReview(jsonLd, "low-desire-vs-ed")} />
       <Breadcrumbs slug="low-desire-vs-ed" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -187,6 +188,6 @@ export default function LowDesirePage() {
 
       <Faq slug="low-desire-vs-ed" />
       <RelatedArticles slug="low-desire-vs-ed" />
-    </article>
+    </ArticleShell>
   );
 }

@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
@@ -45,7 +46,7 @@ const jsonLd = {
 
 export default function PenileInjectionsPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="penile-injections" className="sos-container">
       <JsonLd data={withReview(jsonLd, "penile-injections")} />
       <EmergencyNotice />
       <Breadcrumbs slug="penile-injections" />
@@ -176,6 +177,6 @@ export default function PenileInjectionsPage() {
 
       <Faq slug="penile-injections" />
       <RelatedArticles slug="penile-injections" />
-    </article>
+    </ArticleShell>
   );
 }

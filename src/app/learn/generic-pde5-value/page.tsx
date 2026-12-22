@@ -1,3 +1,4 @@
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -43,7 +44,7 @@ const jsonLd = {
 
 export default function GenericPde5ValuePage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="generic-pde5-value" className="sos-container">
       <JsonLd data={withReview(jsonLd, "generic-pde5-value")} />
       <Breadcrumbs slug="generic-pde5-value" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -106,15 +107,6 @@ export default function GenericPde5ValuePage() {
       <SourcesCard slug="generic-pde5-value" />
       <Faq slug="generic-pde5-value" />
       <RelatedArticles slug="generic-pde5-value" />
-    </article>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
+    </ArticleShell>
   );
 }

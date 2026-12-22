@@ -42,7 +42,7 @@ export default function Home() {
   const featured = (featuredArticles.length ? featuredArticles : articles).slice(0, 4);
 
   return (
-    <div className="sos-journal">
+    <div className="sos-paper">
       <section className="sos-home__masthead" aria-labelledby="home-title">
         <div className="sos-home">
           <div className="sos-home__hero">
@@ -63,9 +63,6 @@ export default function Home() {
                 <Link href="#home-routes" className="sos-btn sos-btn--primary">
                   Find my starting point <span aria-hidden="true">→</span>
                 </Link>
-                <Link href="/support" className="sos-home__more">
-                  Get support now
-                </Link>
                 <Link href="/tools/appointment-sheet" className="sos-home__more">
                   Prepare for a visit
                 </Link>
@@ -75,6 +72,9 @@ export default function Home() {
             <EditorialFrame frame="window" hero />
           </div>
 
+          <a className="urgent-strip" href="/support">
+            <strong>Get support now →</strong> {ROUTES.find(r => r.href === "/support")?.bestFor}
+          </a>
           <div className="signal-rule"><MorseSOS /></div>
           <nav className="sos-home__journey" aria-label="On this page">
             <ol className="sos-home__spine sos-steel">
@@ -113,22 +113,20 @@ export default function Home() {
             to read first.
           </StepHeader>
           <div className="sos-home__routes">
-            {ROUTES.map((r) => {
-              const crisis = r.href === "/support";
+            {ROUTES.filter(r => r.href !== "/support").map((r) => {
               return (
                 <Link
                   key={r.title}
                   href={r.href}
-                  className={`sos-home__tile${crisis ? " sos-home__tile--alert" : ""}`}
+                  className="sos-home__tile"
                 >
                   <SituationMark kind={r.mark} />
                   <h3 className="sos-home__tile-title">{r.title}</h3>
                   <p className="sos-home__tile-body">{r.bestFor}</p>
                   <p
                     className="sos-home__tile-foot"
-                    style={crisis ? { color: "var(--sos-emergency-hot)" } : undefined}
                   >
-                    {crisis ? "Get support now →" : `Start: ${r.startWith} →`}
+                    {`Start: ${r.startWith} →`}
                   </p>
                 </Link>
               );

@@ -21,7 +21,7 @@ test("state, sort, disclosures and metro links work from the keyboard", async ({
   await expect(sort).toHaveValue("name");
   await sort.focus();
   const groups = list.locator(".sos-metros__group");
-  const states = new Set(metros.flatMap(m => m.states));
+  const states = new Set(metros.map(m => m.states[0]));
   await expect(groups).toHaveCount(states.size);
   await expect(list.locator('button[aria-expanded="true"]')).toHaveCount(1);
   for (const group of await groups.all()) {
@@ -32,18 +32,18 @@ test("state, sort, disclosures and metro links work from the keyboard", async ({
     await toggle.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     const code = (await toggle.getAttribute("aria-controls"))!.slice("metros-".length);
-    const expected = metros.filter(m => m.states.includes(code)).sort((a, b) => a.name.localeCompare(b.name));
+    const expected = metros.filter(m => m.states[0] === code).sort((a, b) => a.name.localeCompare(b.name));
     await expect(group.getByRole("link")).toHaveCount(expected.length);
     for (const metro of expected) {
       await page.keyboard.press("Tab");
       const link = group.locator(`a[href="/map/${metro.slug}"]`);
       await expect(link).toBeFocused();
-      await expect(link).toContainText(`MII ${metro.mii_us}`);
+      await expect(link).toContainText(`MII ${metro.mii_us * 10}`);
     }
   }
   await page.emulateMedia({ media: "print" });
   await page.reload();
-  await expect(list.locator(".sos-metros__row:visible")).toHaveCount(metros.flatMap(m => m.states).length);
+  await expect(list.locator(".sos-metros__row:visible")).toHaveCount(metros.length);
 });
 
 test("methodology targets and reading seam survive narrow screens and print", async ({ page }) => {

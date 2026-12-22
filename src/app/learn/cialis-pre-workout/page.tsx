@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function CialisPreWorkoutPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="cialis-pre-workout" className="sos-container">
       <JsonLd data={withReview(jsonLd, "cialis-pre-workout")} />
       <Breadcrumbs slug="cialis-pre-workout" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -245,7 +246,7 @@ export default function CialisPreWorkoutPage() {
 
       <Faq slug="cialis-pre-workout" />
       <RelatedArticles slug="cialis-pre-workout" />
-    </article>
+    </ArticleShell>
   );
 }
 

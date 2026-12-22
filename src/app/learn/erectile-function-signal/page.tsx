@@ -1,9 +1,10 @@
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import { MaterialSection } from "@/components/graphics/MaterialSection";
 import Link from "next/link";
-import { ArticleMeta } from "@/components/ArticleMeta";
+import { ArticleMeta, ReviewStrip } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SourcesCard } from "@/components/SourcesCard";
@@ -47,7 +48,7 @@ const jsonLd = {
 
 export default function SignalPage() {
   return (
-    <article className="sos-container signal-article">
+    <ArticleShell slug="erectile-function-signal" className="sos-container signal-article">
       <JsonLd data={withReview(jsonLd, "erectile-function-signal")} />
       <header className="signal-opening">
         <div className="signal-opening__title">
@@ -56,9 +57,10 @@ export default function SignalPage() {
           <h1 className="sos-h1">Erectile function <br />is a <em>signal</em></h1>
         </div>
         <MaterialSection />
-        <ArticleMeta slug="erectile-function-signal" />
+        <ArticleMeta separateStrip slug="erectile-function-signal" />
         <MorseSOS />
       </header>
+      <ReviewStrip slug="erectile-function-signal" />
 
       <Prose style={{ marginBottom: "40px" }}>
         A change that keeps happening is worth a visit. It can be related
@@ -172,7 +174,7 @@ export default function SignalPage() {
       <SourcesCard slug="erectile-function-signal" />
       <Faq slug="erectile-function-signal" />
       <RelatedArticles slug="erectile-function-signal" />
-    </article>
+    </ArticleShell>
   );
 }
 
@@ -182,12 +184,3 @@ const list: React.CSSProperties = {
   flexDirection: "column",
   gap: "12px",
 };
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
-  );
-}

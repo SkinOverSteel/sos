@@ -1,6 +1,6 @@
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -53,18 +53,10 @@ const jsonLd = {
   audience: { "@type": "Patient" },
 };
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "18px" }}>{title}</h2>
-      <div style={{ display: "grid", gap: "16px" }}>{children}</div>
-    </section>
-  );
-}
 
 export default function RetatrutidePage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="retatrutide" className="sos-container">
       <JsonLd data={withReview(jsonLd, slug)} />
       <Breadcrumbs slug={slug} />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}><b>Treatment &amp; pharmacology</b></p>
@@ -236,6 +228,6 @@ export default function RetatrutidePage() {
       <SourcesCard slug={slug} annotations={annotations} />
       <Faq slug={slug} />
       <RelatedArticles slug={slug} />
-    </article>
+    </ArticleShell>
   );
 }

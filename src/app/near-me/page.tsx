@@ -3,7 +3,6 @@ import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
 import { NearMeTool } from "@/components/nearme/NearMeTool";
 import { JsonLd } from "@/components/JsonLd";
-import { SignalRail } from "@/components/SignalRail";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_LABELS, META, STATES } from "@/lib/nearme";
 import { MetroList } from "@/components/nearme/MetroList";
@@ -53,7 +52,10 @@ export default function NearMePage() {
         licensed compounding pharmacies and strength gyms.
       </HubLead>
 
-      <NearMeTool />
+      <noscript>
+        <p>ZIP matching runs on your device with JavaScript. Without it, browse the metros below or open the <Link href="/map">state and metro index</Link>.</p>
+      </noscript>
+      <div className="requires-scripting"><NearMeTool /></div>
 
       <section className="care-data">
         <div className="care-data__head">
@@ -86,7 +88,6 @@ export default function NearMePage() {
         <Link href="/directory">provider directory</Link>, where the trust criteria are published.
         Not for use in housing, lending, or insurance decisions.
       </p>
-      <SignalRail className="sos-rail--close" />
     </div>
   );
 }

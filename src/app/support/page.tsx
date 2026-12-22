@@ -1,3 +1,4 @@
+import { SteelPanel } from "@/components/Surfaces";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -47,15 +48,28 @@ export default function SupportPage() {
   return (
     <div className="w-full">
       <JsonLd data={jsonLd} />
-      <div
-        style={{
-          maxWidth: "760px",
-          margin: "0 auto",
-          padding: "40px 24px 96px",
-        }}
-      >
+      <div className="support-layout">
         <EmergencyNotice />
+        <SteelPanel className="crisis">
+          <h2 className="sos-h2">Call 911 if…</h2>
+          <p>You have new chest pain, trouble breathing, or someone has collapsed or won’t wake up. In the US, <a href="tel:911">call 911</a> for immediate danger.</p>
+        {/* Mental-health / crisis, permanent */}
+        <Section title="If you're struggling beyond the physical">
+          <p style={pStyle}>
+            Sexual health and mental health are tied together, and reaching out
+            is the strong move. In the U.S., the{" "}
+            <strong style={strong}>988 Suicide &amp; Crisis Lifeline</strong>{" "}
+            is free and confidential, 24/7. Call or text{" "}
+            <a href="tel:988" style={link}>
+              988
+            </a>
+            . Outside the U.S., contact your local emergency number or a crisis
+            line in your country.
+          </p>
+        </Section>
 
+        </SteelPanel>
+        <div>
         {/* Header */}
         <p
           className="uppercase"
@@ -108,21 +122,6 @@ export default function SupportPage() {
           </p>
         </Section>
 
-        {/* Mental-health / crisis, permanent */}
-        <Section title="If you're struggling beyond the physical">
-          <p style={pStyle}>
-            Sexual health and mental health are tied together, and reaching out
-            is the strong move. In the U.S., the{" "}
-            <strong style={strong}>988 Suicide &amp; Crisis Lifeline</strong>{" "}
-            is free and confidential, 24/7. Call or text{" "}
-            <a href="tel:988" style={link}>
-              988
-            </a>
-            . Outside the U.S., contact your local emergency number or a crisis
-            line in your country.
-          </p>
-        </Section>
-
       <p className="sos-note" style={{ marginTop: "24px" }}>
         <strong>Safety correction</strong> · We removed a clinic-specific home treatment sequence. Individual instructions vary and must never delay emergency care.
       </p>
@@ -160,6 +159,7 @@ export default function SupportPage() {
             <a href="https://www.nhs.uk/conditions/priapism-painful-erections/">NHS guidance on priapism and sickle cell disease</a> and{" "}
             <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism">EAU guidance on priapism</a>.
           </p>
+        </div>
         </div>
       </div>
     </div>

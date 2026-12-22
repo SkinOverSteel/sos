@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function PeyroniesDiseasePage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="peyronies-disease" className="sos-container">
       <JsonLd data={withReview(jsonLd, "peyronies-disease")} />
       <Breadcrumbs slug="peyronies-disease" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -195,7 +196,7 @@ export default function PeyroniesDiseasePage() {
 
       <Faq slug="peyronies-disease" />
       <RelatedArticles slug="peyronies-disease" />
-    </article>
+    </ArticleShell>
   );
 }
 

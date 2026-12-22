@@ -33,6 +33,10 @@ export type Article = {
   reviewed: string;
   /** Named clinician reviewer, when one exists. null = editorial review only. */
   reviewer?: Reviewer | null;
+  changes?: ({ date: string } & (
+    | { kind: "correction"; note: string }
+    | { kind: "grade"; from: Grade; to: Grade }
+  ))[];
 };
 
 /** Open Floor education library: single source for the /learn hub + sitemap. */

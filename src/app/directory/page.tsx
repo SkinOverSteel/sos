@@ -17,7 +17,6 @@ import {
 } from "@/lib/providers";
 import { JsonLd } from "@/components/JsonLd";
 import { directoryHubJsonLd } from "@/lib/jsonld";
-import { SignalRail } from "@/components/SignalRail";
 import { Prose } from "@/components/Prose";
 
 // Indexed only once live; kept out of nav + sitemap while in draft.
@@ -110,6 +109,7 @@ export default function DirectoryPage() {
         to the seller&apos;s own page.
       </Prose>
 
+      <p className="sos-note my-5">✓ Met · – Not published · ✗ Not met. Last checked refers to the provider link.</p>
       {CATEGORY_ORDER.map((cat) => {
         const list = rankedByCategory(cat);
         if (list.length === 0) return null;
@@ -131,7 +131,6 @@ export default function DirectoryPage() {
         );
       })}
 
-      <SignalRail className="sos-rail--close" />
     </div>
   );
 }
@@ -198,7 +197,7 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
                 color: met ? "var(--sos-grade-established)" : "var(--sos-text-lo)",
               }}
             >
-              {met ? "✓" : "–"} {c.label}
+              {met ? "✓" : p.unmet?.includes(c.key) ? "✗" : "–"} {c.label}
             </span>
           );
         })}
@@ -243,12 +242,13 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
           color: "var(--sos-text-lo)",
         }}
       >
-        <Link
-          href="/tools/treatment-cost?scenario=ed-cash-vs-subscription"
+        {p.reading && <Link
+          href={"/learn/"+p.reading[0]}
           style={{ textDecoration: "underline", color: "var(--sos-text-md)" }}
         >
-          Compare cash vs. subscription cost →
-        </Link>
+          {p.reading[1]} →
+        </Link>}
+        {p.linkChecked && <span>Last checked <time dateTime={p.linkChecked}>{p.linkChecked}</time></span>}
       </div>
 
 

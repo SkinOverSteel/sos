@@ -113,10 +113,10 @@
 .ft-panel summary { cursor: pointer; font-weight: 600; }
 .ft-panel select.sos-field { background: var(--bg-panel-elevated); color: var(--ink-primary); min-height: 44px; }
 .ft-panel label { display: block; }
-.ft-panel input[type="checkbox"] { accent-color: var(--accent-cyan); }
+.ft-panel input[type="checkbox"] { accent-color: var(--sos-copper); }
 .ft-examples, .journal-calculator .ft-mode { display: flex; gap: 10px; flex-wrap: wrap; }
 section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
-.ft-comparison strong { color: var(--accent-cyan); }
+.ft-comparison strong { color: var(--sos-copper); }
 .ft-comparison:is([data-status="Below"], [data-status="Above"]) strong { color: var(--accent-amber); }
 .ft-scale {
   position: relative;

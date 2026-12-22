@@ -1,3 +1,4 @@
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function ProductFormsPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="product-forms" className="sos-container">
       <JsonLd data={withReview(jsonLd, "product-forms")} />
       <Breadcrumbs slug="product-forms" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -164,7 +165,7 @@ export default function ProductFormsPage() {
       <SourcesCard slug="product-forms" />
       <Faq slug="product-forms" />
       <RelatedArticles slug="product-forms" />
-    </article>
+    </ArticleShell>
   );
 }
 
@@ -177,22 +178,6 @@ const flagList: React.CSSProperties = {
   lineHeight: 1.5,
 };
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section style={{ marginTop: "40px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
 
 function FormCard({
   label,

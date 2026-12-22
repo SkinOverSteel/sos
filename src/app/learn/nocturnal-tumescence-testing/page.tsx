@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,7 +44,7 @@ const jsonLd = {
 
 export default function NptTestingPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="nocturnal-tumescence-testing" className="sos-container">
       <JsonLd data={withReview(jsonLd, "nocturnal-tumescence-testing")} />
       <Breadcrumbs slug="nocturnal-tumescence-testing" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -199,6 +200,6 @@ export default function NptTestingPage() {
 
       <Faq slug="nocturnal-tumescence-testing" />
       <RelatedArticles slug="nocturnal-tumescence-testing" />
-    </article>
+    </ArticleShell>
   );
 }

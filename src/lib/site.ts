@@ -1,6 +1,7 @@
 export const SITE = {
   name: "Skin Over Steel",
   url: "https://skinoversteel.com",
+  description: "Independent, evidence-graded men's sexual-health education, private self-assessment tools and a directory of licensed providers.",
   tagline: "The conversation your urologist doesn't have time for.",
 } as const;
 

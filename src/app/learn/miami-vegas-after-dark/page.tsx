@@ -43,7 +43,7 @@ const toc = [
 
 export default function MiamiVegasAfterDark() {
   return (
-    <ArticleShell toc={toc}>
+    <ArticleShell slug="miami-vegas-after-dark" toc={toc}>
       <JsonLd data={withReview({
         "@context": "https://schema.org", "@type": "MedicalWebPage",
         name: article.title, description: article.summary, url: SITE.url + canonical,
@@ -173,7 +173,7 @@ export default function MiamiVegasAfterDark() {
         <p className="sos-kicker">Sources</p>
         <p className="sos-note">
           {SOURCES[slug].map(({ title, url }, index) => (
-            <span key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
+            <span id={"citation-" + (index + 1)} key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
           ))}
         </p>
       </div>

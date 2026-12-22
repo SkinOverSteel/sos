@@ -6,7 +6,6 @@ import Link from "next/link";
 import { tools } from "@/lib/tools";
 import { JsonLd } from "@/components/JsonLd";
 import { toolsHubJsonLd } from "@/lib/jsonld";
-import { SignalRail } from "@/components/SignalRail";
 
 export const metadata: Metadata = {
   title: "Tools",
@@ -81,7 +80,6 @@ export default function ToolsHub() {
         </Link>{" "}
         list which blood tests belong to which conversation, and why.
       </p>
-      <SignalRail className="sos-rail--close" />
     </div>
   );
 }

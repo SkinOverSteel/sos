@@ -3,7 +3,7 @@
     position: relative;
     margin: 28px 0;
     background: var(--bg-panel);
-    border-radius: 5px;
+    border-radius: var(--sos-radius);
     height: clamp(185px, 31vw, 350px);
     overflow: hidden;
   }
@@ -44,14 +44,14 @@
     background: repeating-linear-gradient(115deg, currentColor 0 1px, transparent 1px 4px);
   }
   .editorial-frame[data-frame-treatment="duotone"] {
-    background: var(--journal-accent, var(--accent-cyan));
+    background: var(--journal-accent, var(--sos-copper));
   }
   .editorial-frame[data-frame-treatment="duotone"] img {
     filter: grayscale(1) contrast(1.15);
     mix-blend-mode: luminosity;
   }
   .editorial-frame[data-frame-treatment="duotone"]::after {
-    background: var(--journal-accent, var(--accent-cyan));
+    background: var(--journal-accent, var(--sos-copper));
   }
   .sos-home__hero .portrait {
     height: auto;
@@ -62,42 +62,6 @@
   }
   html body .sos-btn.sos-btn--primary { background: #d98a52; color: #12100f; }
   html body .sos-btn.sos-btn--primary:hover { background: #edab79; }
-  html .sos-journal:has(.sos-home__masthead) {
-    --journal-accent: var(--sos-skin);
-    --journal-accent-dark: var(--sos-skin);
-  }
-  html[data-theme] main .reading-paper {
-    color-scheme: light;
-    --journal-paper: var(--journal-skin-paper);
-    --journal-panel: #fffaf1;
-    --bg-canvas: var(--journal-paper);
-    --bg-panel: var(--journal-panel);
-    --bg-panel-elevated: #eee4d6;
-    --sos-copper-glow: rgb(145 68 29 / 8%);
-    --journal-ink: #261e19;
-    --journal-body: #40362f;
-    --journal-muted: #65574e;
-    --journal-control: #807268;
-    --journal-rule: #d2c5b6;
-    --journal-accent: #91441d;
-    --journal-radius: 5px;
-    --sos-radius: 5px;
-    --sos-skin: var(--journal-accent);
-    --sos-grade-established: #286044;
-    --sos-grade-emerging: #805009;
-    --sos-grade-anecdote: #505966;
-    --sos-emergency: #ac241a;
-    --sos-emergency-hot: #ac241a;
-    --ink-primary: var(--journal-ink);
-    --ink-secondary: var(--journal-muted);
-    --border-subtle: var(--journal-rule);
-    --border-instrument: var(--journal-rule);
-    --accent-cyan: var(--journal-accent);
-    --journal-focus: #006682;
-    background: var(--journal-paper);
-    color: var(--journal-body);
-    flex: 1;
-  }
   html main .reading-paper .sos-prose { font: 400 clamp(20px,1.7vw,23px)/1.55 var(--sos-serif); }
   /* Size modifiers must beat the reading-paper clamp the way inline fontSize did. */
   html main .reading-paper .sos-prose.sos-prose--sm { font-size: var(--sos-prose-sm); }
@@ -110,7 +74,7 @@
     color: inherit;
     margin: 0;
   }
-  html main .reading-paper .sos-card { border-radius: 5px; }
+  html main .reading-paper .sos-card { border-radius: var(--sos-radius); }
   html main .reading-paper :focus-visible { outline-color: #006682; }
   html main .reading-paper .journal-byline { min-width: 0; }
   @media (max-width: 900px) {

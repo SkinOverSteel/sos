@@ -1,0 +1,73 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { articles } from "@/lib/articles";
+import { matchesArticle } from "@/lib/article-search";
+import { evidence } from "@/assets/brand/signals";
+
+export function ArticleSearch() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
+  const needle = query.trim().toLowerCase();
+  const results = open ? articles.filter(a => matchesArticle(a, needle)) : [];
+
+  function show() {
+    setOpen(true);
+    dialog.current?.showModal();
+    input.current?.focus();
+    input.current?.select();
+  }
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey ||
+          document.querySelector("dialog[open]") ||
+          document.activeElement?.closest("input,textarea,select,[contenteditable]")) return;
+      event.preventDefault();
+      show();
+    }
+    document.addEventListener("keydown", shortcut);
+    return () => document.removeEventListener("keydown", shortcut);
+  }, []);
+
+  return (
+    <>
+      <a className="search-launch" href="/learn" aria-label="Search articles" aria-keyshortcuts="/"
+        onClick={event => { event.preventDefault(); show(); }}>
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="10" cy="10" r="7" /><path d="M15 15l7 7" />
+        </svg>
+      </a>
+      <dialog ref={dialog} className="article-search" aria-label="Search articles" onClose={() => setOpen(false)}>
+        <div className="flex gap-3">
+          <input type="search" className="min-w-0 flex-1" aria-label="Search the library" placeholder="Search the library"
+            role="combobox" aria-controls="matches" aria-expanded={open} aria-autocomplete="list"
+            aria-activedescendant={results.length ? "match-"+active : undefined}
+            ref={input} value={query} onChange={e => { setQuery(e.target.value); setActive(0); dialog.current?.querySelector("ul")?.scrollTo(0,0); }}
+            onKeyDown={e => {
+              if (e.key === "Escape") { e.preventDefault(); dialog.current?.close(); }
+              if (!results.length) return;
+              if (e.key === "Enter") window.location.assign("/learn/" + results[active].slug);
+              if (!["ArrowDown","ArrowUp"].includes(e.key)) return;
+              e.preventDefault();
+              const next = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+              setActive(next);
+              document.getElementById("match-"+next)?.scrollIntoView({block:"nearest"});
+            }} />
+          <button onClick={() => dialog.current?.close()}>Close</button>
+        </div>
+        <p role="status" className="my-3">{results.length} results</p>
+        <ul id="matches" role="listbox" aria-label="Matching articles">
+          {results.map((a,i) => <li key={a.slug} role="option" id={"match-"+i} aria-selected={i===active}>
+            <a href={"/learn/"+a.slug} tabIndex={-1}>{a.title}
+              <small className="block">{a.section} · {evidence[a.grade].label}</small>
+            </a>
+          </li>)}
+        </ul>
+      </dialog>
+    </>
+  );
+}

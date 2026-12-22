@@ -1,3 +1,4 @@
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function BremelanotidePde5Page() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="bremelanotide-pde5" className="sos-container">
       <JsonLd data={withReview(jsonLd, "bremelanotide-pde5")} />
       <Breadcrumbs slug="bremelanotide-pde5" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -184,15 +185,6 @@ export default function BremelanotidePde5Page() {
       <SourcesCard slug="bremelanotide-pde5" />
       <Faq slug="bremelanotide-pde5" />
       <RelatedArticles slug="bremelanotide-pde5" />
-    </article>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
+    </ArticleShell>
   );
 }

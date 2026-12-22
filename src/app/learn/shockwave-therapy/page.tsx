@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -52,7 +53,7 @@ const jsonLd = {
 
 export default function ShockwaveTherapyPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="shockwave-therapy" className="sos-container">
       <JsonLd data={withReview(jsonLd, "shockwave-therapy")} />
       <Breadcrumbs slug="shockwave-therapy" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -349,7 +350,7 @@ export default function ShockwaveTherapyPage() {
 
       <Faq slug="shockwave-therapy" />
       <RelatedArticles slug="shockwave-therapy" />
-    </article>
+    </ArticleShell>
   );
 }
 

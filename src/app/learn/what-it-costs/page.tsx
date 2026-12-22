@@ -1,3 +1,4 @@
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -45,7 +46,7 @@ export default function WhatItCostsPage() {
   const labRange = <>~$75–$250 self-pay [2]</>;
 
   return (
-    <article className="sos-container">
+    <ArticleShell slug="what-it-costs" className="sos-container">
       <JsonLd data={withReview(jsonLd, "what-it-costs")} />
       <Breadcrumbs slug="what-it-costs" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -214,7 +215,7 @@ export default function WhatItCostsPage() {
       <SourcesCard slug="what-it-costs" />
       <Faq slug="what-it-costs" />
       <RelatedArticles slug="what-it-costs" />
-    </article>
+    </ArticleShell>
   );
 }
 
@@ -226,14 +227,6 @@ const list: React.CSSProperties = {
   fontSize: "16px",
 };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function Step({
   n,

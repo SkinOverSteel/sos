@@ -8,7 +8,7 @@
 :root {
   --sos-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
   --sos-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
-  --sos-mono: var(--sos-sans);
+
 }
 
 @theme inline {
@@ -22,31 +22,13 @@
   --color-copper: var(--sos-copper);
 }
 
-/* Dark is the canonical app theme (tokens default :root to the dark scale). */
+/* Steel surrounds the reading surface. */
 body {
   background: var(--sos-e0);
   color: var(--sos-text-md);
   font-family: var(--sos-sans);
   font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-smoothing: antialiased;
-}
-
-/* ---- film grain: a near-invisible fractal-noise overlay over the whole
-   viewport. It gives the dark ground the "forge floor" texture the brand
-   language promises and, more practically, breaks up the banding the large
-   hero gradient shows on wide OLED panels. pointer-events:none keeps it
-   inert; it's hidden for print and carries no motion. ---- */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: var(--sos-grain);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@media print {
-  body::after { display: none; }
 }
 
 ::selection {
@@ -77,7 +59,7 @@ body::after {
   color: var(--sos-e0);
   background: var(--sos-copper);
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: var(--sos-radius);
   text-decoration: none;
 }
 .sos-skip:focus-visible {
@@ -123,7 +105,7 @@ body::after {
   text-transform: uppercase;
   text-decoration: none;
   padding: 7px 10px;
-  border-radius: 6px;
+  border-radius: var(--sos-radius);
   transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
 .sos-header__link,
@@ -289,7 +271,7 @@ body::after {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 13px 22px;
-  border-radius: 8px;
+  border-radius: var(--sos-radius);
   text-decoration: none;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
@@ -407,12 +389,12 @@ a.sos-card:hover {
 /* ---- horizontal comparison bars (e.g. drug duration at a glance) ---- */
 .sos-bar {
   height: 10px;
-  border-radius: 5px;
+  border-radius: var(--sos-radius);
   background: var(--sos-line);
 }
 .sos-bar__fill {
   height: 100%;
-  border-radius: 5px;
+  border-radius: var(--sos-radius);
   background: var(--sos-copper);
   transform-origin: left;
   animation: sos-bar-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -459,7 +441,7 @@ a.sos-card:hover {
   color: var(--sos-text-md);
   background: var(--sos-e2);
   border: 1px solid var(--sos-line);
-  border-radius: 8px;
+  border-radius: var(--sos-radius);
   padding: 12px 15px;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
@@ -546,7 +528,7 @@ a.sos-card:hover {
   display: inline-flex;
   flex: none;
   border: 1px solid var(--sos-line);
-  border-radius: 8px;
+  border-radius: var(--sos-radius);
   overflow: hidden;
 }
 .sos-seg button {
@@ -577,7 +559,7 @@ a.sos-card:hover {
   background: var(--sos-e2);
   color: var(--sos-text-hi);
   border: 1px solid var(--sos-line);
-  border-radius: 10px;
+  border-radius: var(--sos-radius);
   padding: 40px 44px;
   font-family: var(--sos-serif);
 }
@@ -621,7 +603,7 @@ a.sos-card:hover {
   margin-top: 24px;
   padding: 16px 18px;
   border: 1px solid var(--sos-line);
-  border-radius: 8px;
+  border-radius: var(--sos-radius);
   background: var(--sos-e1);
 }
 .sos-letterhead__legend-title {
@@ -704,7 +686,7 @@ a.sos-card:hover {
 .sos-figure__frame {
   background: var(--sos-e1);
   border: 1px solid var(--sos-line);
-  border-radius: 12px;
+  border-radius: var(--sos-radius);
   padding: 16px 12px 8px;
   overflow: hidden;
 }
@@ -861,7 +843,7 @@ a.sos-card:hover {
   padding: 16px 18px;
   background: var(--sos-e1);
   border: 1px solid var(--sos-line-soft);
-  border-radius: 10px;
+  border-radius: var(--sos-radius);
 }
 .sos-lib__legend > div {
   display: flex;
@@ -985,7 +967,7 @@ a.sos-card:hover {
   margin: 0 -10px;
   padding-left: 10px;
   padding-right: 10px;
-  border-radius: 8px;
+  border-radius: var(--sos-radius);
   transition: background 0.15s;
 }
 .sos-home__panel-link:hover {
@@ -1252,7 +1234,7 @@ a.sos-card:hover {
 .sos-home__entry:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--sos-copper-glow);
-  border-radius: 6px;
+  border-radius: var(--sos-radius);
 }
 .sos-home__tile:focus-visible {
   outline: none;
@@ -1315,7 +1297,7 @@ a.sos-card:hover {
   font-size: 12px;
   letter-spacing: 0.02em;
   padding: 7px 12px;
-  border-radius: 999px;
+  border-radius: var(--sos-radius);
   border: 1px solid var(--sos-line);
   background: transparent;
   color: var(--sos-text-md);
@@ -1413,7 +1395,7 @@ a.sos-card:hover {
   display: block;
   padding: 16px 12px 18px;
   margin: 0 -12px;
-  border-radius: 8px;
+  border-radius: var(--sos-radius);
   text-decoration: none;
   transition: background 0.15s;
 }
@@ -1490,7 +1472,7 @@ a.sos-card:hover {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--sos-line);
-  border-radius: 10px;
+  border-radius: var(--sos-radius);
   background: var(--sos-e1);
   text-decoration: none;
   transition: border-color 0.15s;
@@ -1873,7 +1855,7 @@ a.sos-card:hover {
 .sos-home__tool:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--sos-copper-glow);
-  border-radius: 8px;
+  border-radius: var(--sos-radius);
 }
 .sos-home__tool-ic {
   width: 42px;
@@ -1975,11 +1957,11 @@ a.sos-card:hover {
   text-decoration: none;
 }
 .sos-foot__link:hover, .sos-foot__link:focus-visible {
-  color: var(--accent-cyan);
+  color: var(--sos-copper);
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.sos-foot__link[href="/support"] { color: var(--accent-cyan); margin-left: auto; }
+.sos-foot__link[href="/support"] { color: var(--sos-copper); margin-left: auto; }
 .sos-foot__closing { border-top: 1px solid var(--border-instrument); padding-top: 22px; }
 .sos-foot__copy { font-size: 14px; line-height: 1.6; max-width: 100ch; margin: 0; }
 .sos-foot__copy strong { color: var(--ink-primary); font-weight: 600; }
@@ -2601,140 +2583,6 @@ a.sos-card:hover {
   }
 }
 
-/* ======================================================================
-   WARM THEME — welcoming overrides (homepage prototype)
-   The dark theme's display voice is deliberately industrial: uppercase,
-   condensed, heavy, letter-tight. The warm theme keeps the same Archivo
-   family but relaxes it into a friendly editorial voice — sentence case,
-   natural width, a touch lighter — and rounds the interactive shapes. Only
-   active under [data-theme="warm"], so the rest of the app is untouched.
-   ====================================================================== */
-
-/* display headings relax out of all-caps into a warm, human register */
-[data-theme="warm"] .sos-home__h1,
-[data-theme="warm"] .sos-home__title,
-[data-theme="warm"] .sos-home__entry-title,
-[data-theme="warm"] .sos-home__tile-title,
-[data-theme="warm"] .sos-home__map-title,
-[data-theme="warm"] .sos-home__tile-title,
-[data-theme="warm"] .sos-h1,
-[data-theme="warm"] .sos-h2 {
-  text-transform: none;
-  font-stretch: 100%;
-  letter-spacing: -0.012em;
-}
-[data-theme="warm"] .sos-home__h1 {
-  font-weight: 760;
-  line-height: 1.02;
-}
-[data-theme="warm"] .sos-home__title {
-  font-weight: 740;
-}
-[data-theme="warm"] .sos-h2 {
-  font-size: 16px;
-  font-weight: 720;
-  letter-spacing: 0;
-  color: var(--sos-copper);
-}
-[data-theme="warm"] .sos-home__entry-title,
-[data-theme="warm"] .sos-home__tile-title {
-  font-weight: 700;
-}
-/* the log phase names were uppercase instrument labels; warm them to title case */
-[data-theme="warm"] .sos-home__log-name {
-  text-transform: none;
-  font-stretch: 100%;
-  letter-spacing: 0;
-  font-weight: 720;
-  font-size: 16px;
-}
-
-/* the hero's serif italic sublede keeps its warmth but sits a touch larger */
-[data-theme="warm"] .sos-home__h1 em {
-  color: var(--sos-copper);
-}
-
-/* friendlier buttons: full pill, more breathing room, soft lift */
-[data-theme="warm"] .sos-btn {
-  border-radius: var(--sos-radius-pill);
-  padding: 14px 26px;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  font-size: 14px;
-  font-weight: 600;
-}
-[data-theme="warm"] .sos-btn--primary {
-  box-shadow: 0 2px 8px -2px rgba(176, 70, 42, 0.4);
-}
-[data-theme="warm"] .sos-btn--primary:hover {
-  box-shadow: 0 6px 18px -4px rgba(176, 70, 42, 0.45);
-  transform: translateY(-1px);
-}
-[data-theme="warm"] .sos-btn--ghost {
-  border-color: var(--sos-line);
-  background: var(--sos-e2);
-  color: var(--sos-copper);
-}
-[data-theme="warm"] .sos-btn--ghost:hover {
-  border-color: var(--sos-copper);
-  background: var(--sos-copper-glow);
-}
-
-/* cards soften: rounder, warmer hover that fills gently instead of only edging */
-[data-theme="warm"] .sos-home__tile {
-  border-radius: var(--sos-radius-lg);
-}
-[data-theme="warm"] .sos-home__tile:hover {
-  border-color: color-mix(in srgb, var(--sos-copper) 45%, var(--sos-line));
-  background: #FFFDFA;
-  box-shadow: var(--sos-shadow-2);
-}
-[data-theme="warm"] .sos-home__panel,
-[data-theme="warm"] .sos-home__map,
-[data-theme="warm"] .sos-home__log {
-  border-radius: var(--sos-radius-lg);
-}
-
-/* the kicker/eyebrow: keep the mono instrument voice but make it quieter and
-   warmer, so it reads as a friendly label rather than a readout */
-[data-theme="warm"] .sos-kicker {
-  letter-spacing: 0.1em;
-  color: var(--sos-text-lo);
-}
-[data-theme="warm"] .sos-home__step b,
-[data-theme="warm"] .sos-kicker b {
-  color: var(--sos-copper);
-}
-
-/* the signal rail numbers lose the condensed industrial squeeze */
-[data-theme="warm"] .sos-home__rail b {
-  font-stretch: 100%;
-  letter-spacing: -0.01em;
-}
-
-/* ---- warm theme, site-wide rollout: relax the inner-page display type too ----
-   The homepage block above de-capitalizes the home display classes; these are
-   the same relaxation applied to the reading surface, library, tools and route
-   cards so every page shares the warm, human heading voice. Mono labels,
-   kickers and evidence badges keep the instrument voice on purpose. The
-   clinician letterhead is excluded — it sets its own light print theme. */
-[data-theme="warm"] .sos-article h2:not([class]),
-[data-theme="warm"] .sos-article h3:not([class]),
-[data-theme="warm"] .sos-lib__title,
-[data-theme="warm"] .sos-route__title,
-[data-theme="warm"] .sos-step__title {
-  text-transform: none;
-  font-stretch: 100%;
-  letter-spacing: -0.012em;
-}
-/* the article section rule and library titles carry a touch less weight warm */
-[data-theme="warm"] .sos-article h2:not([class]) {
-  font-weight: 760;
-}
-[data-theme="warm"] .sos-lib__title {
-  font-weight: 700;
-}
-
 /* The Log */
 .sos-log-page { width: 100%; min-width: 0; max-width: 960px; }
 
@@ -2801,37 +2649,19 @@ a.sos-card:hover {
 }
 
 /* Shared Journal surfaces. */
-main:has(> :is(.sos-journal, .sos-journal-care)) {
+main:has(> :is(.sos-paper, .sos-journal, .sos-journal-care)) {
   background: var(--journal-paper);
 }
 .sos-header__brand {
   --sos-copper: var(--journal-bone);
   --sos-text-hi: var(--journal-bone);
 }
-:is(.sos-journal, .sos-journal-care) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) {
   color-scheme: light;
   --journal-focus: var(--journal-accent);
   width: 100%;
-  --sos-e0: var(--journal-paper);
-  --sos-e1: var(--journal-panel);
-  --sos-e2: var(--journal-paper);
-  --sos-text-hi: var(--journal-ink);
-  --sos-text-md: var(--journal-body);
-  --sos-text-lo: var(--journal-muted);
-  --sos-line: var(--journal-rule);
-  --sos-line-soft: var(--journal-rule);
-  --sos-line-control: var(--journal-control);
-  --sos-copper: var(--journal-accent);
-  --sos-copper-hot: var(--journal-accent);
-  --sos-signal: var(--journal-accent);
-  --sos-skin: inherit;
   --sos-copper-deep: var(--journal-accent);
-  --sos-copper-glow: rgb(51 95 91 / 9%);
-  --sos-grade-established: var(--journal-accent);
-  --sos-grade-emerging: var(--journal-accent);
-  --sos-grade-anecdote: var(--journal-accent);
-  --sos-emergency-hot: var(--journal-ink);
-  --sos-emergency: var(--journal-ink);
+  --sos-copper-glow: rgb(145 68 29 / 9%);
   --sos-emergency-glow: var(--journal-panel);
   --sos-steel: var(--journal-graphite);
   --sos-steel-2: var(--journal-steel);
@@ -2851,7 +2681,7 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   color: var(--sos-text-md);
   font-family: var(--sos-sans);
 }
-:is(.sos-journal, .sos-journal-care) :is(h1.sos-h1, .sos-page-head h1.sos-home__title, h2.sos-h2) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(h1.sos-h1, .sos-page-head h1.sos-home__title, h2.sos-h2) {
   font-family: var(--sos-serif);
   font-weight: 520;
   letter-spacing: -.04em;
@@ -2859,36 +2689,36 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   line-height: 1.08;
   text-wrap: balance;
 }
-:is(.sos-journal, .sos-journal-care) :is(h1.sos-h1, .sos-page-head h1.sos-home__title) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(h1.sos-h1, .sos-page-head h1.sos-home__title) {
   font-size: clamp(38px, 5.4vw, 60px);
 }
-:is(.sos-journal, .sos-journal-care) :is(.sos-prose, .sos-page-head p:not(.sos-home__step)) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-prose, .sos-page-head p:not(.sos-home__step)) {
   font: 400 17px/1.6 var(--sos-sans);
 }
 /* Size modifiers must beat the journal `font` shorthand the way inline fontSize did. */
-:is(.sos-journal, .sos-journal-care) .sos-prose.sos-prose--sm {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-prose.sos-prose--sm {
   font-size: var(--sos-prose-sm);
 }
-:is(.sos-journal, .sos-journal-care) .sos-prose.sos-prose--base {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-prose.sos-prose--base {
   font-size: var(--sos-prose-base);
 }
-:is(.sos-journal, .sos-journal-care) .sos-prose.sos-prose--lg {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-prose.sos-prose--lg {
   font-size: var(--sos-prose-lg);
 }
 /* Figure captions keep the 14.5px caption measure, not the journal body clamp. */
-:is(.sos-journal, .sos-journal-care) .sos-figure__cap .sos-prose.sos-figure__prose {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-figure__cap .sos-prose.sos-figure__prose {
   font: inherit;
   font-size: inherit;
   line-height: inherit;
   color: inherit;
   margin: 0;
 }
-:is(.sos-journal, .sos-journal-care) .sos-btn--primary {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-btn--primary {
   background: var(--journal-ink);
   color: var(--journal-panel);
   box-shadow: none;
 }
-:is(.sos-journal, .sos-journal-care) :is(.sos-field, .sos-btn, .sos-map-frame button) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-field, .sos-btn, .sos-map-frame button) {
   min-height: 44px;
 }
 .sos-journal-care .sos-map-frame button { min-width: 44px; }
@@ -2910,12 +2740,12 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   outline: var(--journal-focus-width) solid var(--journal-focus) !important;
   outline-offset: -3px;
 }
-:is(.sos-journal, .sos-journal-care) .sos-field {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-field {
   background: var(--journal-panel);
   color: var(--journal-ink);
   border-color: var(--journal-control);
 }
-:is(.sos-journal, .sos-journal-care) .sos-field:focus-visible {
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-field:focus-visible {
   outline: 2px solid var(--journal-accent);
   outline-offset: 2px;
 }
@@ -2923,61 +2753,61 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   .sos-journal-care .sos-map-frame .map-plot > svg { max-height: 370px; }
 }
 
-.sos-journal {
+:is(.sos-paper, .sos-journal) {
   background: var(--journal-paper);
   --sos-e3: var(--journal-panel);
   --sos-copper-on-steel: var(--journal-accent-dark);
   --sos-copper-on-steel-fill: var(--journal-accent-dark);
-  --sos-mono: var(--sos-sans);
+
 }
-.sos-journal .sos-home__masthead { background: var(--journal-paper); }
-.sos-journal :is(.sos-home__h1, .sos-home__section .sos-home__title) {
+:is(.sos-paper, .sos-journal) .sos-home__masthead { background: var(--journal-paper); }
+:is(.sos-paper, .sos-journal) :is(.sos-home__h1, .sos-home__section .sos-home__title) {
   font: 520 clamp(40px, 5vw, 64px)/1.04 var(--sos-serif);
   letter-spacing: -.04em;
   text-transform: none;
   text-wrap: balance;
   max-width: 24ch;
 }
-.sos-journal .sos-home__section .sos-home__title {
+:is(.sos-paper, .sos-journal) .sos-home__section .sos-home__title {
   font-size: clamp(29px, 3vw, 40px);
 }
-.sos-journal .sos-home__h1 em {
+:is(.sos-paper, .sos-journal) .sos-home__h1 em {
   display: inline;
   font: inherit;
   letter-spacing: inherit;
   color: inherit;
 }
 /* Article bodies only. Tool shells keep .sos-container at 760px. */
-.sos-journal article.sos-container:not(.signal-article) {
+:is(.sos-paper, .sos-journal) article.sos-container:not(.signal-article) {
   max-width: calc(858px + 48px);
 }
-.sos-journal article :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
+:is(.sos-paper, .sos-journal) article :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
 /* Takeaways and sources keep the column widths they had before the body measure. */
 .sos-reading--solo :is(.sos-takeaways, .journal-sources) { max-width: 760px; }
-.sos-journal article.sos-container :is(.sos-takeaways, .journal-sources) { max-width: 712px; }
+:is(.sos-paper, .sos-journal) article.sos-container :is(.sos-takeaways, .journal-sources) { max-width: 712px; }
 @media (min-width: 1080px) {
   .sos-reading:not(.sos-reading--solo) :is(.sos-takeaways, .journal-sources) { max-width: 740px; }
 }
-.sos-journal .sos-opt {
+:is(.sos-paper, .sos-journal) .sos-opt {
   min-height: 44px;
   color: var(--journal-ink);
   border-color: var(--journal-control);
 }
-.sos-journal .sos-opt--sel {
+:is(.sos-paper, .sos-journal) .sos-opt--sel {
   background: var(--sos-copper-glow);
   border-color: var(--journal-accent);
 }
-.sos-journal .sos-q { font: 600 19px/1.35 var(--sos-sans); }
+:is(.sos-paper, .sos-journal) .sos-q { font: 600 19px/1.35 var(--sos-sans); }
 
-.sos-journal .sos-readout { background: var(--journal-panel); }
+:is(.sos-paper, .sos-journal) .sos-readout { background: var(--journal-panel); }
 
-.sos-journal .sos-log-empty { background: var(--journal-panel); }
-.sos-journal .sos-packet__section,
-.sos-journal .sos-log-section {
+:is(.sos-paper, .sos-journal) .sos-log-empty { background: var(--journal-panel); }
+:is(.sos-paper, .sos-journal) .sos-packet__section,
+:is(.sos-paper, .sos-journal) .sos-log-section {
   box-shadow: none;
   border-color: var(--journal-rule);
 }
-.sos-journal .sos-packet__mini { min-height: 44px; }
+:is(.sos-paper, .sos-journal) .sos-packet__mini { min-height: 44px; }
 
 .sos-methodology-grades {
   display: grid;
@@ -2995,13 +2825,13 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
 }
 
 /* Keep the section number and its mark together across the index and headings. */
-.sos-journal :is(.sos-home__spine-n, .sos-home__step) {
+:is(.sos-paper, .sos-journal) :is(.sos-home__spine-n, .sos-home__step) {
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: .1em;
 }
-.sos-journal .sos-home__section { padding-block-start: var(--journal-section-gap); }
-.sos-journal .sos-ruler { height: var(--journal-hairline); background: var(--journal-rule); mask: none; }
-.sos-journal .sos-ruler::before { content: none; }
+:is(.sos-paper, .sos-journal) .sos-home__section { padding-block-start: var(--journal-section-gap); }
+:is(.sos-paper, .sos-journal) .sos-ruler { height: var(--journal-hairline); background: var(--journal-rule); mask: none; }
+:is(.sos-paper, .sos-journal) .sos-ruler::before { content: none; }
 .sos-header {
   background: var(--journal-graphite);
   --sos-text-hi: var(--journal-bone);
@@ -3009,44 +2839,44 @@ main:has(> :is(.sos-journal, .sos-journal-care)) {
   --sos-copper: var(--journal-accent-dark);
   --sos-copper-glow: var(--journal-accent-dark);
   --sos-emergency-hot: var(--journal-control-dark);
-  --sos-mono: var(--sos-sans);
+
 }
-:is(.sos-journal, .sos-journal-care) :is(.sos-btn, .sos-card, .sos-field, .sos-readout, .sos-home__panel, .sos-home__spine, .sos-map-frame),
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-btn, .sos-card, .sos-field, .sos-readout, .sos-home__panel, .sos-home__spine, .sos-map-frame),
 .sos-header :is(.sos-header__link, .sos-header__support) { border-radius: var(--journal-radius); }
-:is(.sos-journal, .sos-journal-care) :is(.sos-btn--ghost, .sos-opt) { border-color: var(--journal-control); }
-.sos-journal .sos-home__panel--steel .sos-btn--primary {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(.sos-btn--ghost, .sos-opt) { border-color: var(--journal-control); }
+:is(.sos-paper, .sos-journal) .sos-home__panel--steel .sos-btn--primary {
   background: var(--journal-bone);
   color: var(--journal-graphite);
 }
-.sos-journal .sos-home__panel--steel .sos-field {
+:is(.sos-paper, .sos-journal) .sos-home__panel--steel .sos-field {
   color: var(--journal-ink);
   background: var(--journal-panel);
   border-color: var(--journal-control);
 }
-.sos-journal .sos-home__panel--steel .sos-field::placeholder { color: var(--journal-muted); }
-.sos-journal .sos-home__panel--steel, .sos-journal .sos-home__spine {
+:is(.sos-paper, .sos-journal) .sos-home__panel--steel .sos-field::placeholder { color: var(--journal-muted); }
+:is(.sos-paper, .sos-journal) .sos-home__panel--steel, :is(.sos-paper, .sos-journal) .sos-home__spine {
   border-color: var(--journal-rule-dark);
   box-shadow: none;
 }
-:is(.sos-journal, .sos-journal-care) :is(td, output, .sos-num, .cost-shares, .clinical-plate, .score-scale) {
+:is(.sos-paper, .sos-journal, .sos-journal-care) :is(td, output, .sos-num, .cost-shares, .clinical-plate, .score-scale) {
   font-variant-numeric: lining-nums tabular-nums;
 }
-:is(.sos-journal, .sos-journal-care) :focus-visible { outline-offset: var(--journal-focus-offset); }
-.sos-journal .sos-home__panel--steel :focus-visible { outline: 2px solid var(--journal-accent-dark); }
+:is(.sos-paper, .sos-journal, .sos-journal-care) :focus-visible { outline-offset: var(--journal-focus-offset); }
+:is(.sos-paper, .sos-journal) .sos-home__panel--steel :focus-visible { outline: 2px solid var(--journal-accent-dark); }
 
-.sos-journal .sos-home__spine .stage-mark { color: var(--journal-muted-dark); }
-.sos-journal :is(.sos-home__step b, .sos-kicker, .stage-mark, .instrument-mark) { color: var(--sos-text-lo); }
-.sos-journal .sos-home__log .sos-home__step b { color: var(--journal-muted-dark); }
-.sos-journal :is(.sos-home__step b, .sos-home__spine-n) { font-weight: 600; }
-.sos-journal .sos-home__panel--steel { padding: var(--sos-space-6); }
-.sos-journal :is(.sos-readout, .sos-card) { box-shadow: var(--journal-shadow); }
-:is(.sos-journal, .sos-journal-care) .sos-kicker {
+:is(.sos-paper, .sos-journal) .sos-home__spine .stage-mark { color: var(--journal-muted-dark); }
+:is(.sos-paper, .sos-journal) :is(.sos-home__step b, .sos-kicker, .stage-mark, .instrument-mark) { color: var(--sos-text-lo); }
+:is(.sos-paper, .sos-journal) .sos-home__log .sos-home__step b { color: var(--journal-muted-dark); }
+:is(.sos-paper, .sos-journal) :is(.sos-home__step b, .sos-home__spine-n) { font-weight: 600; }
+:is(.sos-paper, .sos-journal) .sos-home__panel--steel { padding: var(--sos-space-6); }
+:is(.sos-paper, .sos-journal) :is(.sos-readout, .sos-card) { box-shadow: var(--journal-shadow); }
+:is(.sos-paper, .sos-journal, .sos-journal-care) .sos-kicker {
   font-family: var(--sos-sans);
   letter-spacing: var(--journal-eyebrow-tracking);
 }
 
 /* Journal front page: numbered lanes, situation cards, reading list and tools. */
-.sos-journal .sos-home__spine-n { letter-spacing: -.03em; font-weight: 500; }
+:is(.sos-paper, .sos-journal) .sos-home__spine-n { letter-spacing: -.03em; font-weight: 500; }
 .sos-home .sos-home__step b {
   font: 500 22px/1 var(--sos-serif);
   letter-spacing: -.03em;

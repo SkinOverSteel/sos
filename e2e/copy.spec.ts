@@ -31,7 +31,7 @@ const INSTRUMENT = [
 
 function isInstrumentSurface(path: string): boolean {
   if (path.startsWith("/trt/") || path.startsWith("/glp1/")) return false; // third-party business names are data
-  if (path.startsWith("/authors/")) return false; // the index prints article titles
+  if (path.startsWith("/authors/") || path === "/updates" || path === "/series") return false; // the index prints article titles
   return path !== "/learn" && !path.startsWith("/learn/") && path !== "/privacy";
 }
 

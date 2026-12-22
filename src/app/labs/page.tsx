@@ -5,7 +5,6 @@ import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { LabsCallout } from "@/components/LabsCallout";
 import { MorseSOS } from "@/components/MorseSOS";
-import { SignalRail } from "@/components/SignalRail";
 import { LAB_PANELS, LAB_SOURCES } from "@/lib/labs";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
@@ -169,7 +168,6 @@ export default function LabsPage() {
           are left out on purpose: those belong to your prescriber.
         </p>
       </div>
-      <SignalRail className="sos-rail--close" />
     </ArticleShell>
   );
 }

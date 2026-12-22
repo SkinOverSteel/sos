@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -46,7 +47,7 @@ const jsonLd = {
 
 export default function PenileDopplerPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="penile-doppler-ultrasound" className="sos-container">
       <JsonLd data={withReview(jsonLd, "penile-doppler-ultrasound")} />
       <Breadcrumbs slug="penile-doppler-ultrasound" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -333,6 +334,6 @@ export default function PenileDopplerPage() {
 
       <Faq slug="penile-doppler-ultrasound" />
       <RelatedArticles slug="penile-doppler-ultrasound" />
-    </article>
+    </ArticleShell>
   );
 }

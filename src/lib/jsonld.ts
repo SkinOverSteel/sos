@@ -42,8 +42,7 @@ export function siteJsonLd() {
         },
         image: { "@id": `${SITE.url}/#logo` },
         slogan: SITE.tagline,
-        description:
-          "Independent, evidence-graded men's sexual-health education. Every claim carries a visible evidence grade and cites primary sources. It bridges toward a clinician, not a pharmacy or a seller.",
+        description: SITE.description,
         knowsAbout: [
           "Erectile dysfunction",
           "Erectile function",
@@ -67,8 +66,8 @@ export function siteJsonLd() {
         name: SITE.name,
         alternateName: "SOS",
         url: SITE.url,
-        description:
-          "Evidence-graded men's sexual-health education and a pseudonymous community.",
+        slogan: SITE.tagline,
+        description: SITE.description,
         publisher: ORG_REF,
         inLanguage: "en-US",
       },
@@ -118,15 +117,25 @@ export function withReview<T extends Record<string, unknown>>(base: T, slug: str
     name: c.title,
     url: c.url,
   }));
-  return {
-    ...base,
-    inLanguage: "en-US",
+  const attribution = {
     datePublished: a.published,
     dateModified: a.reviewed,
-    lastReviewed: a.reviewed,
     reviewedBy: reviewedBy(a.reviewer),
     author: editorialEntity,
     publisher: ORG_REF,
+  };
+  return {
+    ...base,
+    ...attribution,
+    mainEntity: {
+      "@type": "Article",
+      "@id": SITE.url + "/learn/" + slug + "#article",
+      headline: a.title,
+      description: a.summary,
+      ...attribution,
+    },
+    inLanguage: "en-US",
+    lastReviewed: a.reviewed,
     isPartOf: { "@type": "CollectionPage", name: "Learn", url: `${SITE.url}/learn` },
     ...(related.length ? { relatedLink: related } : {}),
     ...(citation.length ? { citation } : {}),

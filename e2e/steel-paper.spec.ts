@@ -1,0 +1,40 @@
+import { expect, test } from "@playwright/test";
+import { articles } from "../src/lib/articles";
+
+test("search uses the full library and supports keyboard navigation", async ({page}) => {
+  await page.goto("/");
+  await page.keyboard.press("/");
+  const search = page.getByRole("combobox", {name:"Search the library"});
+  await expect(search).toBeFocused();
+  await expect(page.getByRole("option")).toHaveCount(articles.length);
+  await search.press("ArrowDown");
+  await expect(search).toHaveAttribute("aria-activedescendant", "match-1");
+  await search.press("ArrowUp");
+  await expect(search).toHaveAttribute("aria-activedescendant", "match-0");
+  await search.press("Escape");
+  await expect(search).toBeHidden();
+  await page.getByLabel("Search articles", {exact:true}).first().click();
+  await search.fill("vonoprazan");
+  await expect(page.getByRole("option").first()).toContainText("Treatment & pharmacology · Established");
+  await search.press("Enter");
+  await expect(page).toHaveURL(/learn\/acid-lineup$/);
+});
+
+test("article contents, citation cards, review record and questions work without scripts", async ({browser}) => {
+  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:1440,height:900}});
+  await page.goto("http://localhost:3111/learn/acid-lineup");
+  await expect(page.locator(".sos-toc a").first()).toBeVisible();
+  await expect(page.locator(".grade-key")).toHaveCount(1);
+  const marker = page.locator(".evidence-cite").first();
+  await marker.locator("a").first().focus();
+  await expect(marker.locator(".cite-card a").first()).toBeVisible();
+  await expect(marker.locator(".cite-card a").first()).toHaveAttribute("rel",/noopener/);
+  const question = page.locator("section[aria-label='Common questions'] details").first();
+  await question.locator("summary").click();
+  await expect(question.locator("p")).toBeVisible();
+  await expect(page.locator(".review-strip time")).toHaveAttribute("datetime","2026-12-21");
+  await page.goto("http://localhost:3111/near-me");
+  await expect(page.locator(".sos-metros__row:visible")).toHaveCount(20);
+  await expect(page.locator("a[href='/map/new-york'].sos-metros__row")).toContainText("spans NJ, CT");
+  await page.close();
+});

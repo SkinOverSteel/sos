@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -60,7 +61,7 @@ const ROWS = [
 
 export default function Pde5LineupPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="pde5-lineup" className="sos-container">
       <JsonLd data={withReview(jsonLd, "pde5-lineup")} />
       <Breadcrumbs slug="pde5-lineup" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -249,7 +250,7 @@ export default function Pde5LineupPage() {
 
       <Faq slug="pde5-lineup" />
       <RelatedArticles slug="pde5-lineup" />
-    </article>
+    </ArticleShell>
   );
 }
 

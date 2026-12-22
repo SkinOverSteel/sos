@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -106,7 +107,7 @@ const METHODS: { grade: Grade; name: string; what: string; verdict: React.ReactN
 
 export default function EnhancementPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="enhancement" className="sos-container">
       <JsonLd data={withReview(jsonLd, "enhancement")} />
       <Breadcrumbs slug="enhancement" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -238,6 +239,6 @@ export default function EnhancementPage() {
 
       <Faq slug="enhancement" />
       <RelatedArticles slug="enhancement" />
-    </article>
+    </ArticleShell>
   );
 }

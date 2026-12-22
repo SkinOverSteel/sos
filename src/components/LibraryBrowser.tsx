@@ -1,5 +1,6 @@
 "use client";
 
+import { matchesArticle } from "@/lib/article-search";
 import { useId, useMemo, useRef, useState } from "react";
 import { ArticleArt } from "@/components/EditorialFrame";
 import Link from "next/link";
@@ -47,6 +48,7 @@ function monthYear(iso: string) {
 }
 
 export function LibraryBrowser({ articles }: { articles: Article[] }) {
+  const [sort, setSort] = useState("reading");
   const [section, setSection] = useState<string>("all");
   const [grade, setGrade] = useState<Grade | "all">("all");
   const [series, setSeries] = useState<AfterHoursSeries | "all">("all");
@@ -71,31 +73,28 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         .filter((a) => section === "all" || a.section === section)
         .filter((a) => series === "all" || a.afterHoursSeries === series)
         .filter((a) => grade === "all" || a.grade === grade)
-        .filter(
-          (a) =>
-            !needle ||
-            a.title.toLowerCase().includes(needle) ||
-            a.deck.toLowerCase().includes(needle) ||
-            a.summary.toLowerCase().includes(needle),
-        )
+        .filter(a => matchesArticle(a, needle))
         .slice()
         .sort(
           (a, b) =>
+            sort === "review" ? b.reviewed.localeCompare(a.reviewed) :
+            sort === "grade" ? GRADES.findIndex(g => g.value === a.grade) - GRADES.findIndex(g => g.value === b.grade) :
             sectionRank(a.section) - sectionRank(b.section) ||
             b.published.localeCompare(a.published),
         ),
-    [articles, section, grade, series, needle],
+    [articles, section, grade, series, needle, sort],
   );
 
   const groups = useMemo(() => {
     const m = new Map<string, Article[]>();
     for (const a of filtered) {
-      const list = m.get(a.section);
+      const group = sort === "review" ? "Latest reviews" : sort === "grade" ? evidence[a.grade].label : a.section;
+      const list = m.get(group);
       if (list) list.push(a);
-      else m.set(a.section, [a]);
+      else m.set(group, [a]);
     }
     return [...m.entries()];
-  }, [filtered]);
+  }, [filtered, sort]);
 
   const isFiltered = section !== "all" || grade !== "all" || series !== "all" || needle !== "";
 
@@ -117,6 +116,13 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
   return (
     <div className="sos-lib" ref={library}>
       <div className="sos-lib__controls">
+        <label className="flex items-center justify-between gap-2 mb-3">Sort
+          <select value={sort} onChange={e => { showFirstResult(); setSort(e.target.value); }}>
+            <option value="reading">Reading order</option>
+            <option value="review">Review date</option>
+            <option value="grade">Grade</option>
+          </select>
+        </label>
         <div className="sos-lib__search">
           <label htmlFor={searchId} className="sos-label">
             Find an article
@@ -157,6 +163,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         </div>
 
         <div className="sos-lib__chips" role="group" aria-label="Filter by series">
+          <Link href="/series">Browse series</Link>
           {(["all", ...seriesIds] as const).map((id) => (
             <button
               key={id}
@@ -180,7 +187,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
                 onClick={() => { showFirstResult(); setGrade(g.value); }}
               >
                 {g.value !== "all" && <EvidenceMark grade={g.value} />}
-                {g.label}
+                {g.label} ({articles.filter(a => g.value === "all" || a.grade === g.value).length})
               </button>
             ))}
           </div>

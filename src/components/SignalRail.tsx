@@ -3,15 +3,10 @@ import { MorseSOS } from "@/components/MorseSOS";
 import { articleCount } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
 
-/**
- * The signal rail: what this site is, in instrument voice. Figures come from
- * the article and tool data at build time; the promise is copy. The homepage
- * shows it under the hero; the hub pages close with it so the trust line is
- * on the page a search visitor lands on.
- */
-export function SignalRail({ className }: { className?: string }) {
+/** Home only. The totals come from the published registries. */
+export function SignalRail() {
   return (
-    <div className={["sos-home__rail", className].filter(Boolean).join(" ")}>
+    <div className="sos-home__rail">
       <MorseSOS />
       <span>
         <b>{articleCount}</b>{" "}

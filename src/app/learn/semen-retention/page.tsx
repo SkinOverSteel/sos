@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function SemenRetentionPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="semen-retention" className="sos-container">
       <JsonLd data={withReview(jsonLd, "semen-retention")} />
       <Breadcrumbs slug="semen-retention" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -227,6 +228,6 @@ export default function SemenRetentionPage() {
 
       <Faq slug="semen-retention" />
       <RelatedArticles slug="semen-retention" />
-    </article>
+    </ArticleShell>
   );
 }

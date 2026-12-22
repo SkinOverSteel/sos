@@ -61,8 +61,9 @@ export function Figure(props: FigureProps) {
             alt={props.alt}
             width={props.width}
             height={props.height}
-            unoptimized
-            loading={props.loading}
+            sizes="(max-width: 900px) 95vw, 858px"
+            fetchPriority={props.loading === "eager" ? "high" : undefined}
+            loading={props.loading ?? "lazy"}
           />
         ) : (
           props.children

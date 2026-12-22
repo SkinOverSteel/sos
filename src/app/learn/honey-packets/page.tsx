@@ -1,3 +1,4 @@
+import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function HoneyPacketsPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="honey-packets" className="sos-container">
       <JsonLd data={withReview(jsonLd, "honey-packets")} />
       <Breadcrumbs slug="honey-packets" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -224,7 +225,7 @@ export default function HoneyPacketsPage() {
 
       <Faq slug="honey-packets" />
       <RelatedArticles slug="honey-packets" />
-    </article>
+    </ArticleShell>
   );
 }
 

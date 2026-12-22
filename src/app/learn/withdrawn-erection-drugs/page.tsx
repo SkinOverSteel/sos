@@ -1,3 +1,4 @@
+import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -44,7 +45,7 @@ const jsonLd = {
 
 export default function WithdrawnErectionDrugsPage() {
   return (
-    <article className="sos-container">
+    <ArticleShell slug="withdrawn-erection-drugs" className="sos-container">
       <JsonLd data={withReview(jsonLd, "withdrawn-erection-drugs")} />
       <Breadcrumbs slug="withdrawn-erection-drugs" />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}>
@@ -245,18 +246,10 @@ export default function WithdrawnErectionDrugsPage() {
       <SourcesCard slug="withdrawn-erection-drugs" />
       <Faq slug="withdrawn-erection-drugs" />
       <RelatedArticles slug="withdrawn-erection-drugs" />
-    </article>
+    </ArticleShell>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: "44px" }}>
-      <h2 className="sos-h2" style={{ marginBottom: "16px" }}>{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function renderEntry({
   what,
