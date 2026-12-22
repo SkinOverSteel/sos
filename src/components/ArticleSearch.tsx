@@ -6,6 +6,7 @@ import { matchesArticle } from "@/lib/article-search";
 import { evidence } from "@/assets/brand/signals";
 
 export function ArticleSearch() {
+  const launcher = useRef<HTMLAnchorElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -29,13 +30,19 @@ export function ArticleSearch() {
       event.preventDefault();
       show();
     }
+    // Before hydration the launcher is a plain library link with no shortcut.
+    const link = launcher.current;
     document.addEventListener("keydown", shortcut);
-    return () => document.removeEventListener("keydown", shortcut);
+    link?.setAttribute("aria-keyshortcuts", "/");
+    return () => {
+      document.removeEventListener("keydown", shortcut);
+      link?.removeAttribute("aria-keyshortcuts");
+    };
   }, []);
 
   return (
     <>
-      <a className="search-launch" href="/learn" aria-label="Search articles" aria-keyshortcuts="/"
+      <a ref={launcher} className="search-launch" href="/learn" aria-label="Search articles"
         onClick={event => { event.preventDefault(); show(); }}>
         <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="10" cy="10" r="7" /><path d="M15 15l7 7" />
