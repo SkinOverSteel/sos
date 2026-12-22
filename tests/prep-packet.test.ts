@@ -7,11 +7,41 @@ import {
   getSmartPrompts,
   isSiteStorageKey,
   packetToPlainText,
+  parsePacket,
   summarizeLog,
   type ClinicianPrepPacket,
 } from "../src/lib/prep-packet.ts";
 
 const base = (): ClinicianPrepPacket => createEmptyPacket();
+
+test("packet and Log readers agree on whole SHIM scores from 5 through 25", () => {
+  for (const score of [4, 5, 10.5, 25, 26, "15", null]) {
+    const symptomBaseline = { score, severity: "recorded", date: "2026-01-01" };
+    const packet = parsePacket(JSON.stringify({ ...base(), symptomBaseline }));
+    const log = summarizeLog({ baseline: { date: symptomBaseline.date, shim: score } });
+    const valid = score === 5 || score === 25;
+    assert.equal(packet !== null, valid, JSON.stringify(score));
+    // An empty Log score is allowed. A saved packet baseline needs a score.
+    assert.equal(log !== null, valid || score === null, JSON.stringify(score));
+  }
+});
+
+test("packet parsing distinguishes a new device from invalid or newer saved data", () => {
+  assert.equal(parsePacket(null)?.version, 1);
+  assert.equal(parsePacket(undefined), null);
+  assert.equal(parsePacket("{"), null);
+  const packet = { ...base(), labSnapshot: { date: "2026-01-01", totalT: 12, totalTUnit: "nmol/L" } };
+  assert.deepEqual(parsePacket(JSON.stringify(packet)), packet);
+  for (const invalid of [
+    { version: 2 },
+    { labSnapshot: { ...packet.labSnapshot, totalTUnit: "mg" } },
+    { labSnapshot: { ...packet.labSnapshot, totalT: "12" } },
+    { questions: [{ id: "1" }] },
+    { appointment: { situation: "", started: "", onset: "", morning: "", labsBringing: [false] } },
+  ]) {
+    assert.equal(parsePacket(JSON.stringify({ ...packet, ...invalid })), null);
+  }
+});
 
 // Language that would make a generated item diagnostic or prescriptive.
 const FORBIDDEN = /\byou have\b|\byou need\b|\bdiagnos(is|ed)\b(?! and)|\bhypogonad|\bstart (taking|trt)|\bdose of\b|\bmg\b|\bcure\b|\bperformance\b/i;

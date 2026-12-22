@@ -17,7 +17,7 @@ export function SignalRail() {
         tools that calculate or prepare documents in your browser
       </span>
       <span className="sos-home__rail-note">
-        <Link href="/methodology" className="sos-home__more">
+        <Link prefetch={false} href="/methodology" className="sos-home__more">
           The standard →
         </Link>
       </span>

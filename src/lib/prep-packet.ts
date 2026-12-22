@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const PREP_PACKET_STORAGE_KEY = "sos_clinician_packet_v1";
 const PACKET_EVENT = "sos:prep-packet-updated";
@@ -84,23 +84,53 @@ export function createEmptyPacket(): ClinicianPrepPacket {
 }
 
 // Never replace an unreadable or newer packet with a blank one on the next edit.
+// Shared by the calculators. Keep synchronous validation without bundling
+// the full chainable Zod API into every tool.
 const text = z.string();
-const value = z.number().optional();
+const value = z.optional(z.number());
+const shimScore = z.int().check(z.gte(5), z.lte(25));
+const optionalText = z.optional(text);
+const flag = z.optional(z.boolean());
 const packetSchema = z.object({
   version: z.literal(1),
   updatedAt: text,
   questions: z.array(z.object({ id: text, text })),
-  symptomBaseline: z.object({ score: z.number().int().min(5).max(25), severity: text, date: text }).optional(),
-  labSnapshot: z.object({
-    date: text, totalT: value, totalTUnit: z.enum(["ng/dL", "nmol/L"]).optional(),
-    shbg: value, albumin: value, albuminAssumed: z.boolean().optional(), freeT: value, bioavailableT: value, freeTPct: value, bioavailableTPct: value,
-    lh: text.optional(), fsh: text.optional(), hba1c: text.optional(), hsCrp: text.optional(), fastingInsulin: text.optional(),
-  }).optional(),
-  costEstimate: z.object({ example: z.boolean().optional(), mode: text, channel: text, annualTotal: z.number(), monthlyTotal: z.number(), date: text }).optional(),
-  medicationsHistory: z.object({ whatChanged: text, currentMeds: text, duration: text, updatedAt: text.optional() }).optional(),
-  appointment: z.object({
-    situation: text, started: text, onset: text, morning: text, labsBringing: z.array(text), updatedAt: text.optional(),
-  }).optional(),
+  symptomBaseline: z.optional(z.object({
+    score: shimScore,
+    severity: text,
+    date: text,
+  })),
+  labSnapshot: z.optional(z.object({
+    date: text,
+    totalT: value,
+    totalTUnit: z.optional(z.enum(["ng/dL", "nmol/L"])),
+    shbg: value,
+    albumin: value,
+    albuminAssumed: flag,
+    freeT: value,
+    bioavailableT: value,
+    freeTPct: value,
+    bioavailableTPct: value,
+    lh: optionalText,
+    fsh: optionalText,
+    hba1c: optionalText,
+    hsCrp: optionalText,
+    fastingInsulin: optionalText,
+  })),
+  costEstimate: z.optional(z.object({
+    example: flag,
+    mode: text,
+    channel: text,
+    annualTotal: z.number(),
+    monthlyTotal: z.number(),
+    date: text,
+  })),
+  medicationsHistory: z.optional(z.object({
+    whatChanged: text, currentMeds: text, duration: text, updatedAt: optionalText,
+  })),
+  appointment: z.optional(z.object({
+    situation: text, started: text, onset: text, morning: text, labsBringing: z.array(text), updatedAt: optionalText,
+  })),
 });
 
 // null means absent. undefined means storage could not be read.
@@ -410,15 +440,15 @@ export function compareLogScores(log: LogSummary | null) {
   };
 }
 
-const logScore = z.number().int().min(5).max(25).nullish();
+const logScore = z.nullish(shimScore);
 const summaryInput = z.object({
-  baseline: z.object({ date: text.optional(), shim: logScore }).nullish(),
-  intervention: z.object({ name: text.optional(), started: text.optional() }).nullish(),
-  checkins: z.array(z.object({
-    date: text.optional(), notes: text.optional(), sideEffects: text.optional(),
+  baseline: z.nullish(z.object({ date: optionalText, shim: logScore })),
+  intervention: z.nullish(z.object({ name: optionalText, started: optionalText })),
+  checkins: z.optional(z.array(z.object({
+    date: optionalText, notes: optionalText, sideEffects: optionalText,
     firmness: value, confidence: value,
-  })).optional(),
-  outcome: z.object({ result: text.optional(), date: text.optional(), shim: logScore }).nullish(),
+  }))),
+  outcome: z.nullish(z.object({ result: optionalText, date: optionalText, shim: logScore })),
 });
 
 /** Read only the fields needed for the packet, without trusting browser storage. */

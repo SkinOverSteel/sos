@@ -65,13 +65,13 @@ export function ToolShell({
           <nav aria-label="Breadcrumb" className="sos-tool-crumb">
             <ol className="sos-tool-crumb__list">
               <li>
-                <Link href="/" className="sos-tool-crumb__link">
+                <Link prefetch={false} href="/" className="sos-tool-crumb__link">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">›</li>
               <li>
-                <Link href="/tools" className="sos-tool-crumb__link">
+                <Link prefetch={false} href="/tools" className="sos-tool-crumb__link">
                   Tools
                 </Link>
               </li>
@@ -96,7 +96,7 @@ export function ToolShell({
         <p className="sos-kicker sos-tool-peers__label">All tools</p>
         <div className="sos-tool-peers__list">
           {peers.map((p) => (
-            <Link key={p.id} href={p.href} className="sos-chip">
+            <Link prefetch={false} key={p.id} href={p.href} className="sos-chip">
               {p.label}
             </Link>
           ))}
@@ -104,7 +104,7 @@ export function ToolShell({
       </nav>
 
       <p className="sos-tool-exit">
-        <Link href="/tools" className="sos-home__more">
+        <Link prefetch={false} href="/tools" className="sos-home__more">
           All tools →
         </Link>
       </p>

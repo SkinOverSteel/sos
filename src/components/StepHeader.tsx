@@ -49,7 +49,7 @@ export function StepHeader({
         {children ? <p>{children}</p> : null}
       </div>
       {more ? (
-        <Link href={more.href} className="sos-home__more">
+        <Link prefetch={false} href={more.href} className="sos-home__more">
           {more.label}
         </Link>
       ) : null}

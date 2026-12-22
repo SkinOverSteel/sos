@@ -325,7 +325,7 @@ export function TreatmentCostCalc() {
   return (
     <div className="journal-calculator">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
-        Start with <Link href="/learn/what-it-costs">illustrative US costs</Link> and
+        Start with <Link prefetch={false} href="/learn/what-it-costs">illustrative US costs</Link> and
         replace them with quotes. The calculation runs in your browser.
         Only “Save to Prep Packet” stores a summary here.
       </p>

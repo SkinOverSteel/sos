@@ -137,7 +137,7 @@ export function AppointmentSheet() {
           aria-describedby={`${uid}-shim-hint`}
         />
         <p id={`${uid}-shim-hint`} className="sos-note" style={{ marginTop: "6px", fontSize: "13px" }}>
-          Don&apos;t have one? <Link href="/tools/erectile-function-score">Take the two-minute self-check</Link>{" "}
+          Don&apos;t have one? <Link prefetch={false} href="/tools/erectile-function-score">Take the two-minute self-check</Link>{" "}
           in another tab, then come back.
         </p>
       </section>
@@ -163,7 +163,7 @@ export function AppointmentSheet() {
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}><span className="sos-index-n">04</span> Labs you are bringing</h2>
         <p className="sos-note" style={{ marginBottom: "14px", fontSize: "13px" }}>
           Tick the results you have and bring the report itself.{" "}
-          <Link href="/labs">The lab checklists</Link> say what each is for.
+          <Link prefetch={false} href="/labs">The lab checklists</Link> say what each is for.
         </p>
         <div className="sos-sheet__checks">
           {LABS.map((l) => (

@@ -53,14 +53,14 @@ export default function NearMePage() {
       </HubLead>
 
       <noscript>
-        <p>ZIP matching runs on your device with JavaScript. Without it, browse the metros below or open the <Link href="/map">state and metro index</Link>.</p>
+        <p>ZIP matching runs on your device with JavaScript. Without it, browse the metros below or open the <Link prefetch={false} href="/map">state and metro index</Link>.</p>
       </noscript>
       <div className="requires-scripting"><NearMeTool /></div>
 
       <section className="care-data">
         <div className="care-data__head">
           <h2 className="sos-h2">Map coverage</h2>
-          <Link href="/map/rankings">Metros ranked →</Link>
+          <Link prefetch={false} href="/map/rankings">Metros ranked →</Link>
         </div>
         <p className="sos-kicker">{includesDC ? `${META.states - 1} states + DC` : `${META.states} states`} · {META.metros} metros at street scale · Updated {META.built}</p>
         <ul>
@@ -75,8 +75,8 @@ export default function NearMePage() {
           Businesses only, from the NPI registry, CMS Open Payments, the FDA 503B registry, state
           pharmacy boards, and OpenStreetMap. {META.geocoded.toLocaleString("en-US")} placed at street
           level by the Census geocoder; the rest sit at their zip centroid and say so. Nothing about
-          residents, ever. <Link href="/near-me/methodology">How the map is built</Link> ·{" "}
-          <Link href="/map">The map</Link>
+          residents, ever. <Link prefetch={false} href="/near-me/methodology">How the map is built</Link> ·{" "}
+          <Link prefetch={false} href="/map">The map</Link>
         </p>
       </section>
 
@@ -85,7 +85,7 @@ export default function NearMePage() {
       <p className="sos-note" style={{ marginTop: 36 }}>
         Education and wayfinding, not a referral. A clinic on this map has
         not been reviewed by us unless it also appears in the{" "}
-        <Link href="/directory">provider directory</Link>, where the trust criteria are published.
+        <Link prefetch={false} href="/directory">provider directory</Link>, where the trust criteria are published.
         Not for use in housing, lending, or insurance decisions.
       </p>
     </div>
