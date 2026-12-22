@@ -152,6 +152,8 @@
   .review-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font: 400 13px/1.5 var(--sos-sans); background: var(--journal-paper); position: sticky; top: 0; z-index: 4; padding-block: 9px; border-block: 1px solid var(--journal-rule); margin-bottom: 24px; }
   .signal-opening .journal-byline .journal-byline__dates { grid-area: auto / 1 / auto / -1; }
   .sos-reading :is(h2,h3,[id]) { scroll-margin-top: 90px; }
+  /* Leave room for the review strip to collapse on a direct jump. */
+  .sos-reading #why-this-belongs-here { scroll-margin-top: 11rem; }
   @media (min-width: 1080px) {
     .sos-reading:not(.sos-reading--solo) { grid-template-columns: minmax(0,858px) minmax(0,210px); }
   }
