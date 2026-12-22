@@ -135,12 +135,12 @@
     .support-layout .crisis { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 20px; max-height: calc(100dvh - 40px); overflow: auto; }
     .sos-home__routes { grid-template-columns: repeat(4,minmax(0,1fr)); }
   }
-  html .sos-metros__row { grid-template-columns: 2fr 1fr auto auto; }
-  .metro-score small { display: block; }
+  html .sos-metros__row { grid-template-columns: 2fr auto auto; }
+  .metro-score { font-family: var(--sos-mono); font-variant-numeric: tabular-nums; }
+  .metro-dot { padding-inline: 6px; color: var(--sos-line); }
   @media (max-width: 720px) {
     html .sos-metros__row { grid-template-columns: 1fr auto; gap: 8px; }
     .sos-metros__row strong { grid-column: 1 / -1; }
-    .sos-metros__bar { grid-column: 1 / -1; }
   }
   @media (max-width: 935px) {
     .sos-lib .sos-lib__controls { position: sticky; top: 0; max-height: 34dvh; overflow-y: auto; z-index: 3; }

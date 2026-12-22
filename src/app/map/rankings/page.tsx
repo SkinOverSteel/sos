@@ -1,8 +1,9 @@
+import { MetroScale, MetroScore } from "@/components/nearme/MetroScore";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
-import { KINDS, KIND_SHORT, META, METROS, miiBand, miiOpacity } from "@/lib/nearme";
+import { KINDS, KIND_SHORT, META, METROS } from "@/lib/nearme";
 import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
@@ -27,14 +28,12 @@ export const metadata: Metadata = {
 };
 
 const ranked = [...METROS].sort((a, b) => b.mii_us - a.mii_us || b.total - a.total);
-const leader = ranked[0];
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "US metros ranked by the Metabolic Infrastructure Index",
   description:
-    "Twenty US metros ranked 0–100 by their density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Business locations only; no person-level data.",
+    "Twenty US metros ranked 0–1000 by their density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Business locations only; no person-level data.",
   url: `${SITE.url}/map/rankings`,
   numberOfItems: ranked.length,
   itemListElement: ranked.map((m, i) => ({
@@ -44,7 +43,6 @@ const jsonLd = {
     url: `${SITE.url}/map/${m.slug}`,
   })),
 };
-
 export default function RankingsPage() {
   return (
     <div className="sos-container" style={{ maxWidth: 1040 }}>
@@ -59,9 +57,9 @@ export default function RankingsPage() {
         The {ranked.length} metros we map at street scale, ranked by the{" "}
         <Link prefetch={false} href="/near-me/methodology">Metabolic Infrastructure Index</Link>: how much
         testosterone, GLP-1, licensed compounding, and strength-training infrastructure sits inside
-        a cell and next to it, scored 0–100 on the national distribution. {leader.name} leads at MII{" "}
-        {leader.mii_us}.
+        a cell and next to it.
       </Prose>
+      <MetroScale />
       <p className="sos-note" style={{ marginBottom: 28, maxWidth: "64ch" }}>
         Counts reflect the number of businesses in public registries within reach of each area. They tell you about access, not quality of care.
       </p>
@@ -89,14 +87,7 @@ export default function RankingsPage() {
                   <Link prefetch={false} href={`/map/${m.slug}`} style={{ color: "var(--sos-text-hi)" }}>{m.name}</Link>
                 </th>
                 <td style={td("mono", "hi", "right")}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, justifyContent: "flex-end" }}>
-                    <span
-                      aria-hidden="true"
-                      style={{ width: 12, height: 12, borderRadius: 3, background: "var(--sos-text-hi)", opacity: miiOpacity(m.mii_us), border: "1px solid var(--sos-line)" }}
-                    />
-                    {m.mii_us}
-                    <span style={{ color: "var(--sos-text-lo)", fontSize: 11, width: 52, textAlign: "left" }}>{miiBand(m.mii_us)}</span>
-                  </span>
+                  <MetroScore national={m.mii_us} />
                 </td>
                 {KINDS.map((k) => (
                   <td key={k} style={td("mono", "md", "right")}>{(m.counts[k] ?? 0).toLocaleString("en-US")}</td>

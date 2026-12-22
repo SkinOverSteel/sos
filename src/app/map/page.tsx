@@ -1,3 +1,4 @@
+import { MetroDot, MetroScale, MetroScore } from "@/components/nearme/MetroScore";
 import { StageMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -100,6 +101,7 @@ export default function MapPage() {
         </div>
         <div className="sos-frame sos-frame--pad">
           <h2 className="sos-h2" style={{ marginBottom: 4 }}>Metros at street scale</h2>
+          <MetroScale />
           <p className="sos-note" style={{ marginBottom: 10 }}>
             <Link prefetch={false} href="/map/rankings">Ranked by index →</Link>
           </p>
@@ -107,7 +109,7 @@ export default function MapPage() {
             {topMetros.map((m) => (
               <li key={m.slug}>
                 <Link prefetch={false} href={`/map/${m.slug}`} style={{ color: "var(--sos-text-md)" }}>{m.name}</Link>{" "}
-                <span style={{ color: "var(--sos-text-lo)" }}>· MII {m.mii_us}</span>
+                <MetroDot /><MetroScore national={m.mii_us} />
               </li>
             ))}
           </ol>

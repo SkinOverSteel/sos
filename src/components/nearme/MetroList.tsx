@@ -1,6 +1,6 @@
 "use client";
 
-import { Readout } from "../Surfaces";
+import { MetroDot, MetroScale, MetroScore } from "./MetroScore";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -32,11 +32,8 @@ function MetroGroup({ group, first, byName }: {
         {rows.slice(page * pageSize, (page + 1) * pageSize).map(row => (
           <Link className="sos-metros__row" key={row.slug} href={`/map/${row.slug}`} prefetch={false}>
             <strong>{row.name}{row.states.length > 1 && <small className="block">spans {row.states.slice(1).join(", ")}</small>}</strong>
-            <span className="sos-metros__bar" aria-hidden="true"><i style={{ width: row.mii + "%" }} /></span>
-            <Readout className="metro-score" title="Metabolic Infrastructure Index — density of mapped services, not a quality rating">
-              MII {row.mii * 10} <small>({row.mii}/100 on map)</small>
-            </Readout>
-            <span><span aria-hidden="true">· </span>{row.total.toLocaleString("en-US")} listings</span>
+            <MetroScore national={row.mii} />
+            <span><MetroDot />{row.total.toLocaleString("en-US")} listings</span>
           </Link>
         ))}
         {rows.length > pageSize && <div className="sos-metros__controls">
@@ -58,8 +55,8 @@ function List({ state = "", sort = "mii" }) {
   }
   return (
     <section aria-label="Metros at street scale" className="sos-metros">
-      <p className="sos-kicker">Metros at street scale · MII · 0–1000</p>
-      <p className="sos-note">Metabolic Infrastructure Index measures service density. This list shows ten times the map score. Each metro appears under its primary state.</p>
+      <p className="sos-kicker">Metros at street scale</p>
+      <MetroScale />
       <div className="sos-metros__controls">
         <label>State
           <select className="sos-field" value={state} onChange={e => change("state", e.target.value)}>
