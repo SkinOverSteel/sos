@@ -114,7 +114,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
   }
 
   return (
-    <div className="sos-lib" ref={library}>
+    <div id="library" className="sos-lib" ref={library}>
       <div className="sos-lib__controls">
         <label className="flex items-center justify-between gap-2 mb-3">Sort
           <select value={sort} onChange={e => { showFirstResult(); setSort(e.target.value); }}>

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
 import { MaterialSection } from "@/components/graphics/MaterialSection";
 import Link from "next/link";
-import { ArticleMeta, ReviewStrip } from "@/components/ArticleMeta";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { withReview } from "@/lib/jsonld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SourcesCard } from "@/components/SourcesCard";
@@ -57,10 +57,9 @@ export default function SignalPage() {
           <h1 className="sos-h1">Erectile function <br />is a <em>signal</em></h1>
         </div>
         <MaterialSection />
-        <ArticleMeta separateStrip slug="erectile-function-signal" />
-        <MorseSOS />
       </header>
-      <ReviewStrip slug="erectile-function-signal" />
+      <ArticleMeta slug="erectile-function-signal" />
+      <MorseSOS />
 
       <Prose style={{ marginBottom: "40px" }}>
         A change that keeps happening is worth a visit. It can be related

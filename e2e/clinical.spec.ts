@@ -68,7 +68,7 @@ test("the evidence note is readable by keyboard on a phone", async ({ page }) =>
   const context = page.locator(".grade-context");
   await context.locator("summary").press("Enter");
   await expect(context.getByText(/nitrate contraindication/)).toBeVisible();
-  await expect(context.getByText(/No clinician is credited/)).toBeVisible();
+  await expect(page.getByText("Editorial review, no clinician credited.")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 

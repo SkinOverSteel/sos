@@ -69,6 +69,17 @@ export default function AcidLineupPage() {
       </Prose>
 
       <section className="mt-10">
+        <h2 className="sos-h2 mb-3">Why this belongs here</h2>
+        <Prose>
+          Reflux after a late dinner can wake you up just as you’re settling into sleep. [1] If you
+          also take an <Link href="/learn/pde5-lineup">ED pill</Link> in the evening, indigestion
+          can be a side effect. Note when you ate, took the pill and lay down, and when the burning
+          started. That timeline can help your prescriber sort out what’s interrupting
+          your <Link href="/learn/sleep-and-erections">sleep</Link> before you change a medicine.
+        </Prose>
+      </section>
+
+      <section className="mt-10">
         <h2 className="sos-h2 mb-3">The ladder, and why order matters</h2>
         <EvidenceBadge grade="established" />
         <Prose>

@@ -1,3 +1,4 @@
+import { EvidenceCite } from "@/components/EvidenceCite";
 import { Figure } from "@/components/Figure";
 
 // The onset markers show orders of magnitude. Duration uses a linear 24-hour scale.
@@ -15,7 +16,7 @@ export function AcidOnsetDuration() {
       <>The fastest relief generally wears off first. Only PPIs and vonoprazan can cover a full day.
         The dots show roughly how soon action begins, from minutes to hours. The bars show duration
         on a 24-hour scale. The dotted extension shows how much longer an antacid can last after food.
-        Acid control doesn’t guarantee a symptom-free day. [1, 2, 9, 15]</>
+        Acid control doesn’t guarantee a symptom-free day. <EvidenceCite slug="acid-lineup" marker="[1, 2, 9, 15]" /></>
     }>
       <div className="grid gap-4 px-1 pb-2 text-sm" style={{ fontFamily: "var(--sos-mono)", color: "var(--journal-ink)" }}>
         {rows.map(row => (

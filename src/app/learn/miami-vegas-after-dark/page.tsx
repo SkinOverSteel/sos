@@ -1,3 +1,5 @@
+import { BackLink } from "@/components/SourcesCard";
+import { CitationLinks } from "@/components/CitationLinks";
 import { Callout } from "@/components/Callout";
 import { Faq } from "@/components/Faq";
 import Link from "next/link";
@@ -170,10 +172,11 @@ export default function MiamiVegasAfterDark() {
       </section>
 
       <div className="sos-card sos-card--deep journal-sources">
+        <CitationLinks />
         <p className="sos-kicker">Sources</p>
         <p className="sos-note">
           {SOURCES[slug].map(({ title, url }, index) => (
-            <span id={"citation-" + (index + 1)} key={url}><a href={url}>[{index + 1}] {title}</a><br /></span>
+            <span id={"citation-" + (index + 1)} key={url}><a href={url}>[{index + 1}] {title}</a> <BackLink number={index+1} /></span>
           ))}
         </p>
       </div>

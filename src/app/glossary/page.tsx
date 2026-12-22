@@ -1,3 +1,5 @@
+import { articles } from "@/lib/articles";
+import { Glossary } from "./Glossary";
 import { pageMetadata } from "@/lib/page-metadata";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
@@ -23,14 +25,18 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
+  const entries = terms.map(([name,description,slug]) => ({
+    name,description,slug,id:name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/, ""),
+    title:articles.find(a => a.slug === slug)!.title,
+  }));
   return (
     <article className="sos-container reference-index">
       <h1 className="sos-h1">Glossary</h1>
       <JsonLd data={{"@context":"https://schema.org","@type":"DefinedTermSet",name:"Glossary",
-        hasDefinedTerm: terms.map(([name,description,slug]) => ({"@type":"DefinedTerm",name,description,url:SITE.url+"/learn/"+slug}))}} />
-      <dl>{terms.map(([name,definition,slug]) => <div key={name}>
-        <dt><a href={"/learn/"+slug}>{name}</a></dt><dd>{definition}</dd>
-      </div>)}</dl>
+        url:SITE.url+"/glossary",
+        hasDefinedTerm: entries.map(({name,description,id}) => ({"@type":"DefinedTerm",name,description,url:SITE.url+"/glossary#"+id}))}} />
+      <Glossary entries={entries} />
+      <p><a href="/corrections">Missing a term?</a></p>
     </article>
   );
 }

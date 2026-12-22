@@ -200,10 +200,10 @@ export default function ReadYourLabsPage() {
         your clinician&apos;s job.
       </p>
 
-      <Section title="The hormones"><MarkerGroup markers={HORMONES} /></Section>
+      <Section title="The hormones">{markerGroup(HORMONES)}</Section>
       <BindingDiagram />
-      <Section title="The metabolism (the drivers underneath)"><MarkerGroup markers={METABOLIC} /></Section>
-      <Section title="Safety baselines (before & during treatment)"><MarkerGroup markers={SAFETY} /></Section>
+      <Section title="The metabolism (the drivers underneath)">{markerGroup(METABOLIC)}</Section>
+      <Section title="Safety baselines (before & during treatment)">{markerGroup(SAFETY)}</Section>
 
       <Figure
         num={1}
@@ -334,7 +334,7 @@ const list: React.CSSProperties = {
 };
 
 
-function MarkerGroup({ markers }: { markers: Marker[] }) {
+function markerGroup(markers: Marker[]) {
   return (
     <>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>

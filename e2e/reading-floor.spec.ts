@@ -81,3 +81,18 @@ test("each photographic treatment stays visible in print", async ({ page }) => {
     await expect(image).toHaveCSS("filter", "grayscale(1)");
   }
 });
+
+test("all 20 metro scores use the national source on both surfaces", async ({ page }) => {
+  expect(metros).toHaveLength(20);
+  for (const [path, selector] of [["/near-me", ".sos-metros__row"], ["/map", "ol li"]]) {
+    await page.goto(path);
+    await expect(page.locator(".metro-score")).toHaveCount(20);
+    for (const {slug, mii_us} of metros) {
+      const row = page.locator(selector);
+      const score = path === "/map"
+        ? row.filter({has: page.locator(`a[href="/map/${slug}"]`)})
+        : page.locator(`${selector}[href="/map/${slug}"]`);
+      await expect(score.locator(".metro-score")).toHaveText(`MII ${mii_us * 10}`);
+    }
+  }
+});

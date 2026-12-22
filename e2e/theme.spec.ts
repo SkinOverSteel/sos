@@ -22,9 +22,8 @@ test("Human Signal keeps editorial copper separate from functional cyan", async 
   await expect(page.locator(".reading-paper")).toHaveCSS("background-color", "rgb(250, 245, 238)");
   await expect(page.locator(".signal-opening em")).toHaveCSS("color", ink);
   await expect(page.locator(".signal-article > .sos-prose").first()).toHaveCSS("font-family", /newsreader/i);
-  for (const href of ["/authors/editorial-desk", "/methodology"]) {
-    await expect(page.locator(`.journal-byline__dates a[href="${href}"]`)).toHaveCSS("color", ink);
-  }
+  await expect(page.locator('.journal-byline__dates a[href="/authors/editorial-desk"]')).toHaveCSS("color", ink);
+  await expect(page.locator('.review-strip a[href="/methodology"]')).toContainText("Last reviewed");
   await expect(page.locator(".review-strip .evidence-badge")).toHaveCSS("color", "rgb(40, 96, 68)");
 });
 
