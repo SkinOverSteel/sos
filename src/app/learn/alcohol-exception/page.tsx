@@ -63,6 +63,15 @@ export default function Page() {
           The next time somebody at your table orders a soda, try asking if they want a lime.
         </Prose>
       </section>
+      <section>
+        <h2 id="why-this-belongs-here">Why this belongs here</h2>
+        <Prose>
+          If you’re having trouble keeping an erection, “two beers” leaves out a detail your
+          clinician can use. Two strong cans can add up to four standard drinks. [1] At an{" "}
+          <Link href="/learn/ed-workup">ED visit</Link>, describe what you drank, when you drank
+          it and whether the same thing happens on nights you skip alcohol.
+        </Prose>
+      </section>
     </AfterHoursArticle>
   );
 }

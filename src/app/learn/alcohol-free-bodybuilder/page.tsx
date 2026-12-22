@@ -53,6 +53,16 @@ export default function Page() {
           doesn’t treat withdrawal. [4, 5]
         </Prose>
       </section>
+      <section>
+        <h2 id="why-this-belongs-here">Why this belongs here</h2>
+        <Prose>
+          That 24% figure measured muscle protein synthesis. [1] It tells you nothing about
+          your chances of keeping an erection after dinner. If better sex is one reason you’re
+          skipping drinks, include that in <Link href="/learn/is-it-helping">what you track</Link>.
+          Did you want sex? Could you keep an erection when you wanted to? Your training log
+          alone can’t answer either question.
+        </Prose>
+      </section>
     </AfterHoursArticle>
   );
 }

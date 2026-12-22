@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AfterHoursArticle, afterHoursMetadata } from "@/components/AfterHoursArticle";
 import { Prose } from "@/components/Prose";
 
@@ -48,6 +49,15 @@ export default function Page() {
           If going without a drink brings on shaking, sweating or a racing heart, take that
           seriously. Alcohol withdrawal can be dangerous. Get medical help promptly. Treatment can
           include counseling, medication and peer support. [3, 4]
+        </Prose>
+      </section>
+      <section>
+        <h2 id="why-this-belongs-here">Why this belongs here</h2>
+        <Prose>
+          You can skip the drinks and still want to go home with someone. When you step outside
+          where you can hear each other, try asking, “What would you like to happen tonight?”
+          If you’re both interested in sex, that’s a good time to <Link href="/learn/afterparty-consent">talk about protection</Link>{" "}
+          and what each of you is comfortable with.
         </Prose>
       </section>
     </AfterHoursArticle>

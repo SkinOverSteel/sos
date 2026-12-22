@@ -62,6 +62,15 @@ export default function Page() {
           for what changed when the pharmacy took over.
         </Prose>
       </section>
+      <section>
+        <h2 id="why-this-belongs-here">Why this belongs here</h2>
+        <Prose>
+          The old GHB pitch is worth remembering when a gym friend sends you a link to a
+          “testosterone booster.” Ask what improved in the people who took it. Did they report
+          more interest in sex? Did their erections change? Those are <Link href="/learn/low-desire-vs-ed">two different questions</Link>,
+          and a study of daytime sleepiness answers neither. [3]
+        </Prose>
+      </section>
     </AfterHoursArticle>
   );
 }
