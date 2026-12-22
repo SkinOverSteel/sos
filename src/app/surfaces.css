@@ -293,3 +293,31 @@ html body main article .evidence-cite { font-size: .7em; vertical-align: super; 
   .term { scroll-margin-top: 115px; }
 }
 @media print { .term-index, .reference-index label, [aria-label="Filter updates"] { display: none; } }
+
+.compare-box, .compare-bar { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 14px/1.4 var(--sos-sans); }
+.compare-box input { width: 18px; height: 18px; accent-color: var(--sos-copper); }
+.compare-bar {
+  position: sticky; bottom: 0; z-index: 3; justify-content: space-between; flex-wrap: wrap;
+  padding: 12px; background: var(--sos-e1); border-top: 2px solid var(--sos-copper);
+}
+.compare-bar button, .comparison > a { text-decoration: underline; }
+html .comparison { max-width: 1040px; }
+.matrix { margin-top: 28px; overflow-x: auto; border-block: 1px solid var(--sos-line); }
+.matrix table { border-collapse: separate; border-spacing: 0; width: 100%; font: 16px/1.4 var(--sos-sans); }
+.matrix :is(th,td) { padding: 16px; text-align: center; border-bottom: 1px solid var(--sos-line); }
+.matrix th:first-child { text-align: left; }
+.matrix thead th { background: var(--sos-e1); color: var(--sos-text-hi); }
+.matrix small { display: block; color: var(--sos-text-lo); font: 13px/1.6 var(--sos-mono); }
+.matrix td { font-family: var(--sos-mono); white-space: nowrap; }
+.matrix [aria-label="Met"] { color: var(--sos-grade-established); }
+@media screen and (max-width: 719px) {
+  .matrix th { min-width: 164px; font-size: 14px; padding: 12px; }
+  .matrix th:first-child {
+    position: sticky; left: 0; min-width: 116px; max-width: 116px;
+    background: var(--sos-e1); border-right: 1px solid var(--sos-line);
+  }
+}
+@media print {
+  .compare-box, .compare-bar { display: none; }
+  .matrix :is(th,td) { padding: 5px; font-size: 10pt; }
+}

@@ -1,3 +1,4 @@
+import { CompareBox, CompareSelection } from "./Selection";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { SITE } from "@/lib/site";
 import Link from "next/link";
@@ -110,6 +111,7 @@ export default function DirectoryPage() {
       </Prose>
 
       <p className="sos-note my-5">✓ Met · – Not published · ✗ Not met. Last checked refers to the provider link.</p>
+      <CompareSelection>
       {CATEGORY_ORDER.map((cat) => {
         const list = rankedByCategory(cat);
         if (list.length === 0) return null;
@@ -130,6 +132,7 @@ export default function DirectoryPage() {
           </section>
         );
       })}
+      </CompareSelection>
 
     </div>
   );
@@ -176,6 +179,7 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         }}
       >
         <span className="sos-entry__name">{p.name}</span>
+        <CompareBox slug={p.slug} name={p.name} />
         <span className="sos-entry__score" title="Provider grade">
           {providerGrade(p)}
         </span>
