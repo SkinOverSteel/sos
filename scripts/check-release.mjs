@@ -4,18 +4,6 @@ import { chromium, expect } from "@playwright/test";
 
 const origin = process.env.LOCAL_SMOKE === "1" ? "http://localhost:3112" : "https://skinoversteel.com";
 const sha = process.env.EXPECTED_SHA?.slice(0,7);
-await expect.poll(async () => {
-  try {
-    const res = await fetch(origin + "/api/health", { signal: AbortSignal.timeout(10000) });
-    const health = await res.json();
-    return res.ok && health.status === "ok" && health.service === "skinoversteel" &&
-      (!sha || health.commit === sha);
-  } catch {
-    // Allow the poll to retry a timeout or HTML gateway response during rollout.
-    return false;
-  }
-}, { timeout: 100000, intervals: [5000], message: "Check production service and commit" }).toBe(true);
-
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 }, serviceWorkers: "block" });
@@ -25,6 +13,25 @@ try {
     return request.method() === "GET" && url.origin === origin && !url.pathname.startsWith("/_vercel/")
       ? route.continue() : route.abort();
   });
+  // Use the same browser and request restrictions for the entire check.
+  // Keep the last failure visible in CI without logging response bodies.
+  await expect.poll(async () => {
+    try {
+      const res = await page.goto(origin + "/api/health", {timeout:10000});
+      if (!res?.ok()) return "HTTP " + (res?.status() ?? "no response");
+      const health = await res.json().catch(() => null);
+      if (!health) return "Health response was not JSON";
+      if (health.status !== "ok" || health.service !== "skinoversteel") return "Unexpected service or status";
+      if (sha && health.commit !== sha) {
+        const actual = /^[a-f0-9]{7}$/.test(health.commit) ? health.commit : "unknown";
+        return "Expected " + sha + ", serving " + actual;
+      }
+      return "ready";
+    } catch (error) {
+      return error.message?.match(/net::[A-Z_]+/)?.[0] ?? error.name;
+    }
+  }, { timeout: 100000, intervals: [5000], message: "Check production service and commit" }).toBe("ready");
+
   const visit = async path => {
     const res = await page.goto(origin + path);
     assert.equal(res?.status(), 200, path);
