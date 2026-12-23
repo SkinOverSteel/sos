@@ -4,6 +4,7 @@ import { isKnownScenarioId } from "@/lib/scenarios";
 export type SafeAnalyticsEvent =
   | "tool_launched"
   | "calculator_calculated"
+  | "estimate_pinned"
   | "cost_compared"
   | "directory_filter_changed"
   | "partner_link_clicked";
@@ -11,6 +12,7 @@ export type SafeAnalyticsEvent =
 const ALLOWED_EVENTS = new Set<SafeAnalyticsEvent>([
   "tool_launched",
   "calculator_calculated",
+  "estimate_pinned",
   "cost_compared",
   "directory_filter_changed",
   "partner_link_clicked",

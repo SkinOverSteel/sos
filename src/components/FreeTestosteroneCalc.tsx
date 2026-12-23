@@ -430,7 +430,10 @@ export function FreeTestosteroneCalc() {
           )}
           <div className="calc-actions">
             <button type="button" className="sos-btn sos-btn--ghost" aria-pressed={Boolean(pinned)}
-              onClick={() => setPinned(pinned ? null : result)}>
+              onClick={() => {
+                if (!pinned) trackSafeEvent("estimate_pinned", { tool: "free-testosterone" });
+                setPinned(pinned ? null : result);
+              }}>
               {pinned ? "Clear comparison" : "Pin result"}
             </button>
             <button type="button" className="sos-btn sos-btn--ghost"
