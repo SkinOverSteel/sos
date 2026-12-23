@@ -9,7 +9,7 @@ export type Citation = { url: string; title: string };
 export const SOURCES: Record<string, Citation[]> = {
   "acid-lineup": [
     {
-      "url": "https://journals.lww.com/ajg/fulltext/10.14309/ajg.0000000000001538",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754510/",
       "title": "ACG Clinical Guideline for the Diagnosis and Management of GERD"
     },
     {

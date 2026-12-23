@@ -25,15 +25,18 @@ for investigation. It does not roll it back.
 For the same journey locally, run a production build, start Next on port
 3112 and run `LOCAL_SMOKE=1 node scripts/check-release.mjs` with the
 Playwright Chromium browser installed. A manual workflow run checks the
-production site without pinning an expected SHA and runs the link audit.
+production site without pinning an expected SHA and runs the link audit. The
+public health response still needs a seven-character commit ID. Redirects
+from the health endpoint or checked pages fail the release journey.
 
 ## Link maintenance
 
 On Tuesday at 10:23 UTC the workflow checks unique article citations, lab
 guide sources and canonical URLs of providers passing both publishing gates.
 Run `node --experimental-strip-types scripts/check-links.mjs --list` for
-an offline count or omit `--list` for network checks. A HEAD failure is
-rechecked with GET except for rate limits. After a 429, the audit marks
+an offline count or omit `--list` for network checks. Only HTTP 200 confirms direct reachability. Other HEAD statuses are
+rechecked with GET except for rate limits. HTTP 203 can be a cookie
+challenge and remains unverified, as does an empty HTTP 204 response. After a 429, the audit marks
 remaining links on that origin unverified and skips new probes there
 until the next run. A confirmed 404 or 410 fails
 the job. Review "Unverified" lines for access blocks, throttling, timeouts

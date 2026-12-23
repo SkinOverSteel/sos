@@ -16,3 +16,16 @@ test("a release requires the correct service and expected commit", async () => {
   assert.match(await checkHealth(response(health),"1234567"),/serving 123abcd/);
   assert.match(await checkHealth(response({...health,status:"down"})),/Unexpected/);
 });
+
+test("manual production checks require an identifiable deploy and a direct 200", async () => {
+  const response = (commit, code = 200) => ({
+    status: () => code,
+    json: async () => ({status:"ok", service:"skinoversteel", commit}),
+  });
+  for (const commit of [undefined, null, "local", "private", 1234567]) {
+    assert.equal(await checkHealth(response(commit)), "Missing or invalid deployment commit");
+  }
+  assert.equal(await checkHealth(response("123abcd")), "ready");
+  assert.equal(await checkHealth(response("local"), undefined, true), "ready");
+  assert.equal(await checkHealth(response("123abcd", 203)), "HTTP 203");
+});

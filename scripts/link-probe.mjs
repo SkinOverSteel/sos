@@ -21,10 +21,12 @@ export function createLinkProbe(request = fetch) {
     const origin = new URL(url).origin;
     if (throttled.has(origin)) return { result: "unverified", reason: "rate-limited origin" };
     let code = await status(url, "HEAD");
-    if (code !== 429 && (code < 200 || code >= 300)) code = await status(url, "GET");
+    // Some scholarly hosts return a cookie challenge with HTTP 203.
+    // Empty or transformed responses cannot confirm access to a citation.
+    if (code !== 429 && code !== 200) code = await status(url, "GET");
     if (code === 429) throttled.add(origin);
     if (code === 404 || code === 410) return { result: "missing", reason: code };
-    if (code < 200 || code >= 300) return { result: "unverified", reason: code || "network" };
+    if (code !== 200) return { result: "unverified", reason: code || "network" };
     return { result: "verified" };
   };
 }
