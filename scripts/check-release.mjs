@@ -5,10 +5,15 @@ import { chromium, expect } from "@playwright/test";
 const origin = process.env.LOCAL_SMOKE === "1" ? "http://localhost:3112" : "https://skinoversteel.com";
 const sha = process.env.EXPECTED_SHA?.slice(0,7);
 await expect.poll(async () => {
-  const res = await fetch(origin + "/api/health", { signal: AbortSignal.timeout(10000) });
-  const health = await res.json();
-  return res.ok && health.status === "ok" && health.service === "skinoversteel" &&
-    (!sha || health.commit === sha);
+  try {
+    const res = await fetch(origin + "/api/health", { signal: AbortSignal.timeout(10000) });
+    const health = await res.json();
+    return res.ok && health.status === "ok" && health.service === "skinoversteel" &&
+      (!sha || health.commit === sha);
+  } catch {
+    // Allow the poll to retry a timeout or HTML gateway response during rollout.
+    return false;
+  }
 }, { timeout: 100000, intervals: [5000], message: "Check production service and commit" }).toBe(true);
 
 const browser = await chromium.launch();
@@ -30,6 +35,8 @@ try {
   await expect(page.locator(".search-launch")).toHaveAttribute("aria-keyshortcuts","/");
   await page.keyboard.press("/");
   const input = page.getByRole("combobox");
+  await input.fill("sildenafil");
+  await expect(page.getByRole("option").first()).toHaveAttribute("href","/reputation-vs-label/viagra");
   await input.fill("free testosterone calculator");
   await expect(page.getByRole("option").first()).toHaveAttribute("href","/tools/free-testosterone");
   await input.press("Enter");

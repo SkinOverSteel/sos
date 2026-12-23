@@ -1,4 +1,15 @@
-# Production checks
+# Release checks
+
+## Before deployment
+
+After `npm run build`, CI runs `npm run seo:check -- --strict` and
+`node scripts/check-discovery.mjs`. Both work offline. The first checks
+titles and descriptions on indexable pages in the build. The second
+checks every search destination for duplicates, a sitemap entry, a
+matching canonical URL and any linked section ID. These checks do not
+measure indexing or traffic.
+
+## After deployment
 
 After a successful GitHub deployment to the Production environment,
 `.github/workflows/reliability.yml` checks the commit reported by
