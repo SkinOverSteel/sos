@@ -56,8 +56,16 @@ try {
   await page.fill("#tab","9");
   await expect(page.locator(".estimate-change")).toContainText("$96.00 less");
   await visit("/guides/trt-costs");
+  const prompt = await page.locator("article.topic ul li").first().innerText();
+  await page.getByRole("link", {name:"Choose these questions"}).click();
+  await expect(page.locator(".search-launch")).toHaveAttribute("aria-keyshortcuts","/");
+  const question = page.getByLabel(prompt, {exact:true});
+  await expect(question).toBeVisible();
+  await expect(question).not.toBeChecked();
+  await question.check();
+  await expect(page.locator(".sos-clinician-print")).toContainText(prompt);
   await visit("/support");
-  console.log("Passed health, search, lab handoff, Log, cost comparison, topic and support checks.");
+  console.log("Passed health, search, lab handoff, Log, cost comparison, guide questions, appointment sheet and support checks.");
 } finally {
   await browser.close();
 }

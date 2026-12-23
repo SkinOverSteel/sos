@@ -13,7 +13,10 @@ measure indexing or traffic.
 
 After a successful GitHub deployment to the Production environment,
 `.github/workflows/reliability.yml` checks the commit reported by
-`https://skinoversteel.com/api/health` and runs a narrow phone journey.
+`https://skinoversteel.com/api/health` and runs a phone journey through medication search, calculator results,
+the Log, cost comparison, a guide and the support page. It also checks
+that a guide question starts unchecked and appears on the appointment
+sheet once selected.
 It uses a fresh browser with synthetic values, blocks third-party requests,
 analytics and non-GET requests, and discards the context on exit. Check
 the **Production checks** run in GitHub Actions. A failure flags a release
@@ -30,7 +33,9 @@ On Tuesday at 10:23 UTC the workflow checks unique article citations, lab
 guide sources and canonical URLs of providers passing both publishing gates.
 Run `node --experimental-strip-types scripts/check-links.mjs --list` for
 an offline count or omit `--list` for network checks. A HEAD failure is
-rechecked with GET except for rate limits. A confirmed 404 or 410 fails
+rechecked with GET except for rate limits. After a 429, the audit marks
+remaining links on that origin unverified and skips new probes there
+until the next run. A confirmed 404 or 410 fails
 the job. Review "Unverified" lines for access blocks, throttling, timeouts
 or server errors. If everything is unverified the run fails. Validate a
 replacement against the cited claim before changing a source.
