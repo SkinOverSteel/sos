@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { ListingReport } from "@/components/nearme/SubmitReport";
 import { HexMap } from "@/components/nearme/HexMapLazy";
 import { SITE } from "@/lib/site";
 import {
@@ -234,9 +235,9 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
         <h2 className="sos-kicker">Before booking in {c.city}</h2>
         <p>Ask whether this location offers {kind === "trt" ? "testosterone evaluations" : "GLP-1 consultations"}, accepts new patients and includes labs in the written quote.</p>
         <Link prefetch={false} href={kind === "trt" ? "/guides/trt-costs" : "/guides/glp-1-sexual-health"}>
-          {kind === "trt" ? "Compare TRT costs and alternatives" : "GLP-1 medicines and sexual health"} →
+          {kind === "trt" ? "Compare TRT costs and alternatives" : "GLP-1 and sexual health"}&nbsp;→
         </Link>
-        <Link prefetch={false} href="/guides/finding-care">Check a clinician’s credentials →</Link>
+        <Link prefetch={false} href="/guides/finding-care">Check a clinician’s credentials&nbsp;→</Link>
       </aside>
 
       {/* ul, not ol: the mono ordinal span is the only counter. An <ol> still
@@ -245,10 +246,9 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
       <ul className="sos-entries">
         {pageRows.map((g, i) => {
           const p = g.primary;
-          const price = priceLabel(p);
           const multi = g.locations.length > 1;
           return (
-            <li key={g.key} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 10 }}>
+            <li key={g.key} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px minmax(0, 1fr)", gap: 10, overflowWrap: "anywhere" }}>
               <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(pageStart + i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="sos-entry__name" style={{ margin: 0 }}>
@@ -261,17 +261,18 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
                 </p>
                 {g.locations.map((loc) => {
                   const tip = locationLabel(loc);
+                  const price = priceLabel(loc);
                   return (
-                    <p key={loc.id} className="sos-note" style={{ margin: "2px 0 0" }}>
-                      {[loc.a && displayListingAddress(loc.a), loc.z].filter(Boolean).join(" · ")}
-                      {tip ? ` · ${tip}` : ""}
-                    </p>
+                    <div key={loc.id}>
+                      <p className="sos-note" style={{ margin: "2px 0 0" }}>
+                        {[loc.a && displayListingAddress(loc.a), loc.z].filter(Boolean).join(" · ")}
+                        {tip ? ` · ${tip}` : ""} · {sourceLabel(loc.s)} · {confidenceLabel(loc.cf)}
+                        {price.member ? ` · members report ${price.text}` : null}
+                      </p>
+                      <ListingReport poi={{id:loc.id, n:loc.n, c:loc.c, z:loc.z, k:loc.k}} />
+                    </div>
                   );
                 })}
-                <p className="sos-note" style={{ margin: "4px 0 0" }}>
-                  {sourceLabel(p.s)} · {confidenceLabel(p.cf)}
-                  {price.member ? ` · members report ${price.text}` : null}
-                </p>
               </div>
             </li>
           );

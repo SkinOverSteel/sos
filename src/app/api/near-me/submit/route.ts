@@ -61,6 +61,9 @@ export async function POST(request: Request) {
   if (reportType === "price" && (monthlyUsd === null || monthlyUsd < 0 || monthlyUsd >= 10000)) {
     return Response.json({ error: "Enter a monthly price under $10,000." }, { status: 400 });
   }
+  if (reportType === "correction" && !note) {
+    return Response.json({ error: "Describe the correction." }, { status: 400 });
+  }
   if (PII.test(`${note ?? ""} ${includes ?? ""} ${businessName ?? ""}`)) {
     return Response.json({ error: "Leave out emails and phone numbers." }, { status: 400 });
   }

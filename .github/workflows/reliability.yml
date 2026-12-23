@@ -40,4 +40,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --experimental-strip-types scripts/check-links.mjs
+      - run: node scripts/check-coverage.mjs
+        env:
+          NEXT_PUBLIC_NEARME_DATA_BASE: https://vkjdtmbzzqg4pfot.public.blob.vercel-storage.com/data/nearme
+      - if: ${{ !cancelled() }}
+        run: node --experimental-strip-types scripts/check-links.mjs

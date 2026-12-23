@@ -78,3 +78,10 @@ network. Times are milliseconds. shiftSum is cumulative movement during
 the sample window, not a field CLS percentile. Failures remain in the
 JSON. Run `node scripts/check-coverage.mjs` against a local data export
 or set NEXT_PUBLIC_NEARME_DATA_BASE to the published data root.
+
+The scheduled audit also compares each public state file with the national
+counts and every published city route. A missing file, wrong state, invalid
+coordinates or a count mismatch fails the check. Local checks use
+`public/data/nearme/pois` when the data URL is unset. A pass establishes
+internal consistency only. It cannot establish current licensing, practice
+availability or price. Provider link dates record successful URL checks.

@@ -8,9 +8,10 @@ import { HexMap } from "@/components/nearme/HexMapLazy";
 import { US_VIEW, type Bbox } from "@/components/nearme/view";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
-import { SubmitReport } from "@/components/nearme/SubmitReport";
+import { ListingReport } from "@/components/nearme/SubmitReport";
 import {
   KINDS,
+  META,
   KIND_LABELS,
   METROS,
   PUBLISHED_PRICE,
@@ -25,7 +26,6 @@ import {
   titleCase,
   type Kind,
   type Poi,
-  type Ranked,
   type ZipHit,
 } from "@/lib/nearme";
 
@@ -45,17 +45,16 @@ const METRO_LABELS = METROS.map((m) => ({
  * hash keeps the zip so a result can be shared.
  */
 
-const SHORT: Record<Kind, string> = { trt: "TRT", glp1: "GLP-1", pharmacy: "Rx", gym: "Gym" };
-
 export function NearMeTool() {
   const [zip, setZip] = useState("");
   const [hit, setHit] = useState<ZipHit | null>(null);
   const [pool, setPool] = useState<Poi[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const [report, setReport] = useState<Ranked | null>(null);
 
   async function run(z: string) {
+    setHit(null);
+    setPool([]);
     if (!/^\d{5}$/.test(z)) {
       setErr("Enter a 5-digit zip.");
       return;
@@ -66,7 +65,6 @@ export function NearMeTool() {
       const h = await fetchZip(z);
       if (!h) {
         setErr("We couldn’t look up that ZIP code. Check the number or try again later.");
-        setHit(null);
         return;
       }
       const p = await fetchPoolFor(h);
@@ -149,8 +147,11 @@ export function NearMeTool() {
           <p className="sos-kicker" style={{ marginBottom: 18 }}>
             Near {hit.zip} · <b>{hit.city}, {hit.state}</b>{metro ? ` · ${metro.name}` : ""} · within 25 mi
           </p>
+          <p className="sos-note" style={{marginBottom:18}}>
+            Registry dataset dated <time dateTime={META.built}>{META.built}</time>. Confirm services and fees directly with the location.
+          </p>
           {KINDS.map((k) => (
-            <KindList key={k} kind={k} pool={pool} lat={hit.lat} lon={hit.lon} inMetro={!!metro} onReport={setReport} />
+            <KindList key={k} kind={k} pool={pool} lat={hit.lat} lon={hit.lon} inMetro={!!metro} />
           ))}
           <p className="sos-note" style={{ marginTop: 24 }}>
             Listings are businesses from public registries (NPI, CMS Open Payments, FDA and state
@@ -161,7 +162,6 @@ export function NearMeTool() {
         </div>
       )}
 
-      {report && <SubmitReport poi={report} onClose={() => setReport(null)} />}
     </div>
   );
 }
@@ -178,7 +178,7 @@ const categoryPaths: Record<Kind, string> = {
   gym: "M3 8v8m4-11v14m0-7h10m0-7v14m4-11v8",
 };
 
-function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; pool: Poi[]; lat: number; lon: number; inMetro: boolean; onReport: (p: Ranked) => void }) {
+function KindList({ kind, pool, lat, lon, inMetro }: { kind: Kind; pool: Poi[]; lat: number; lon: number; inMetro: boolean }) {
   const list = nearest(pool, lat, lon, kind);
   const pub = PUBLISHED_PRICE[kind];
   return (
@@ -201,26 +201,25 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
             const price = priceLabel(p);
             const loc = locationLabel(p);
             return (
-              <li key={p.id} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr auto", gap: 10, alignItems: "start" }}>
+              <li key={p.id} className="sos-row" style={{ display: "grid", gridTemplateColumns: "24px minmax(0, 1fr) auto", overflowWrap: "anywhere", gap: 10, alignItems: "start" }}>
                 <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
                 <div style={{ minWidth: 0 }}>
                   <p className="sos-entry__name" style={{ margin: 0 }}>{titleCase(p.n)}</p>
                   <p className="sos-note" style={{ margin: "2px 0 0" }}>
                     {[p.a && titleCase(p.a), p.c, p.z].filter(Boolean).join(" · ")}{loc ? ` · ${loc}` : ""}
                   </p>
+                  <p className="sos-note" style={{ margin: "4px 0 0" }}>
+                    {sourceLabel(p.s)} · {confidenceLabel(p.cf)}
+                  </p>
                   <p className="sos-note" style={{ margin: "4px 0 0", color: price.member ? "var(--sos-text-md)" : "var(--sos-text-lo)" }}>
-                    {price.member ? "Members report " : "No member reports yet · "}
+                    {price.member ? "Members report " : "Published range · "}
                     {price.text}
-                    {" · "}
-                    <button type="button" onClick={() => onReport(p)} style={linkBtn}>report a price</button>
                   </p>
                 </div>
                 <div style={{ textAlign: "right", fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-md)", whiteSpace: "nowrap" }}>
                   <div className="sos-num" style={{ color: "var(--sos-text-hi)", fontSize: 14 }}>{p.miles < 10 ? p.miles.toFixed(1) : Math.round(p.miles)} mi</div>
-                  <div style={{ color: "var(--sos-text-lo)", fontSize: 11, letterSpacing: "0.04em" }} title={`${sourceLabel(p.s)} · confidence ${p.cf}`}>
-                    {SHORT[kind]} · {confidenceLabel(p.cf)}
-                  </div>
                 </div>
+                <ListingReport poi={p} showPrice />
               </li>
             );
           })}
@@ -229,13 +228,3 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
     </section>
   );
 }
-
-const linkBtn: React.CSSProperties = {
-  background: "none",
-  border: 0,
-  padding: 0,
-  font: "inherit",
-  color: "var(--sos-copper)",
-  cursor: "pointer",
-  textDecoration: "underline",
-};

@@ -1,7 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { Field } from "@/components/Field";
+import { useState, useSyncExternalStore } from "react";
 import type { TrustCriterion } from "@/lib/providers";
 
 const narrow = () => window.matchMedia("screen and (max-width: 719px)");
@@ -11,7 +12,7 @@ function subscribe(update: () => void) {
   return () => media.removeEventListener("change",update);
 }
 
-type Listing = {slug:string; name:string; marks:string[]; checked?:string};
+type Listing = {slug:string; name:string; marks:string[]; checked?:string; category:string; jurisdictions:string; referral:boolean};
 
 export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustCriterion[]}) {
   const params = useSearchParams();
@@ -25,7 +26,8 @@ export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustC
   const values = selected.map(({marks,checked}) => [...marks,checked ?? "Unknown"]);
   const columns = mobile ? labels : names;
   const rows = mobile ? names : labels;
-  return <div className="matrix" role="region" aria-label="Provider comparison" tabIndex={0}>
+  return <>
+  <div className="matrix" role="region" aria-label="Provider comparison" tabIndex={0}>
     <table>
       <thead><tr><th scope="col">{mobile ? "Provider" : "Criterion"}</th>
         {columns.map((column,i) => <th scope="col" key={i}>{column}</th>)}
@@ -39,5 +41,53 @@ export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustC
         })}
       </tr>)}</tbody>
     </table>
-  </div>;
+  </div>
+  <section className="quotes">
+    <h2 className="sos-h2">Compare written quotes</h2>
+    <p>Use the same services for each quote. Ask about medication, visits, labs and supplies. A pharmacy price may cover medication alone.</p>
+    <p className="sos-note">Year one includes 12 monthly payments plus one-time fees. Enter 0 for a waived fee. These amounts stay on this page and never affect rankings.</p>
+    <div className="quote-grid">
+      {selected.map(item => <Quote key={item.slug} item={item} criteria={criteria} />)}
+    </div>
+  </section>
+  </>;
+}
+
+const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
+
+function cents(value: string) {
+  if (!/^\d+(?:\.\d{1,2})?$/.test(value)) return null;
+  const amount = Math.round(Number(value) * 100);
+  return Number.isSafeInteger(amount * 13) ? amount : null;
+}
+
+function Quote({item, criteria}: {item: Listing; criteria: TrustCriterion[]}) {
+  const [monthly, setMonthly] = useState("");
+  const [fees, setFees] = useState("");
+  const recurring = cents(monthly);
+  const once = cents(fees);
+  return <fieldset className="quote">
+    <legend>{item.name}</legend>
+    <p className="sos-note">{item.category} · {item.jurisdictions}</p>
+    <p className="sos-note">{item.referral ? "Referral link" : "Direct link"} · Link checked <time dateTime={item.checked}>{item.checked ?? "Unknown"}</time></p>
+    <dl>
+      {criteria.map(({key}, i) => {
+        const label = {credentialVerified:"Clinician credentials", thirdPartyVerified:"Accreditation or verification", priceTransparent:"Upfront prices"}[key];
+        if (!label) return null;
+        const mark = item.marks[i];
+        return <div key={key}><dt>{label}</dt><dd>{mark === "✓" ? "Met" : mark === "✗" ? "Not met" : "Not published"}</dd></div>;
+      })}
+    </dl>
+    <Field label="Monthly cost (USD)">
+      <input className="sos-field" inputMode="decimal" autoComplete="off" value={monthly} onChange={e => setMonthly(e.target.value)} />
+    </Field>
+    <Field label="One-time fees (USD)">
+      <input className="sos-field" inputMode="decimal" autoComplete="off" value={fees} onChange={e => setFees(e.target.value)} />
+    </Field>
+    <output>{(monthly && recurring === null) || (fees && once === null)
+      ? "Enter a nonnegative amount like 125.50."
+      : recurring === null || once === null ? "Enter both amounts for a total."
+      : "Year one · " + dollars.format((recurring * 12 + once) / 100)}</output>
+    <button type="button" className="sos-btn sos-btn--ghost" onClick={() => {setFees(""); setMonthly("");}}>Clear quote</button>
+  </fieldset>;
 }

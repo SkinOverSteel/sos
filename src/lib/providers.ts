@@ -137,7 +137,7 @@ export const providers: Provider[] = [
   // ---- Telemedicine ----
   {
     slug: "defy-medical",
-    linkChecked: "2026-12-21",
+    linkChecked: "2026-12-23",
     reading: ["telemedicine-visit", "Prepare for a telemedicine visit"],
     name: "Defy Medical",
     category: "telemedicine",
@@ -159,7 +159,7 @@ export const providers: Provider[] = [
   },
   {
     slug: "marek-health",
-    linkChecked: "2026-12-21",
+    linkChecked: "2026-12-23",
     reading: ["read-your-labs", "Read your lab results"],
     name: "Marek Health",
     category: "telemedicine",
@@ -183,7 +183,7 @@ export const providers: Provider[] = [
   // ---- Compounding pharmacy ----
   {
     slug: "empower-pharmacy",
-    linkChecked: "2026-12-21",
+    linkChecked: "2026-12-23",
     reading: ["product-forms", "Check compounded product forms"],
     name: "Empower Pharmacy",
     category: "pharmacy",
@@ -205,7 +205,7 @@ export const providers: Provider[] = [
   },
   {
     slug: "cost-plus-drugs",
-    linkChecked: "2026-12-21",
+    linkChecked: "2026-12-23",
     reading: ["generic-pde5-value", "Compare generic ED pill prices"],
     name: "Mark Cuban Cost Plus Drugs",
     category: "pharmacy",

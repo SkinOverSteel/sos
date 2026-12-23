@@ -312,3 +312,32 @@ html .comparison { max-width: 1040px; }
 }
 .city-call p { margin-block: 10px; font: 16px/1.5 var(--sos-sans); }
 .city-call a { display: inline-block; padding-block: 10px; margin-right: 18px; text-decoration: underline; }
+
+.quotes { margin-block: 38px; }
+.quotes > p { max-width: 70ch; margin-top: 12px; }
+.quote-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:16px; margin-top:22px; }
+.quote { min-width:0; padding:16px; border:1px solid var(--sos-line); background:var(--sos-e1); }
+.quote legend { padding-inline:6px; font-size:20px; font-weight:600; }
+.quote dl { margin-block:16px; font-size:14px; }
+.quote dl div { display:flex; gap:10px; justify-content:space-between; padding-block:8px; border-bottom:1px solid var(--sos-line); }
+.quote dd { white-space:nowrap; font-weight:600; }
+.quote output { display:block; padding-block:14px; color:var(--sos-copper-hot); overflow-wrap:anywhere; }
+.listing-correction summary, .listing-actions button, .listing-correction a {
+  color:var(--sos-copper-hot); cursor:pointer; text-decoration:underline; min-height:44px; padding-block:10px;
+}
+.listing-correction { margin-top:8px; }
+.listing-actions { grid-column:1/-1; min-width:0; overflow-wrap:anywhere; }
+.listing-actions button { margin-right:16px; font-size:14px; }
+.listing-report { grid-column:1/-1; min-width:0; overflow-wrap:anywhere; }
+.listing-report .sos-seg { display:flex; flex-wrap:wrap; width:100%; }
+.listing-report form, .listing-report form * { min-width:0; }
+.listing-report-title { display:flex; flex-wrap:wrap-reverse; align-items:baseline; justify-content:space-between; gap:10px; }
+.listing-report-title p { flex:1 1 165px; }
+.listing-report-title button { flex:none; white-space:nowrap; min-height:44px; }
+.listing-report .sos-seg button { flex:auto; min-height:44px; }
+.quote time { white-space:nowrap; }
+@media (max-width:480px) {
+  .listing-report.sos-card { padding:14px; }
+  .listing-report .sos-seg { display:grid; grid-template-columns:1fr; }
+  .listing-report .sos-seg button + button { border-left:0; border-top:1px solid var(--sos-line); }
+}

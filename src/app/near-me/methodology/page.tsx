@@ -137,7 +137,7 @@ export default function NearMeMethodologyPage() {
 
       <Section title="Confidence">
         <ul className="sos-note" style={{ ...ul, gap: 6 }}>
-          <li><b style={{ color: "var(--sos-text-hi)" }}>0.85 and up</b> · licensed or verified: a TSBP/FDA license, or a specialty match plus a name keyword.</li>
+          <li><b style={{ color: "var(--sos-text-hi)" }}>0.85 and up</b> · strong match based on a licensing record or a specialty combined with a name keyword. Confirm current licensing directly with the relevant board.</li>
           <li><b style={{ color: "var(--sos-text-hi)" }}>0.6 to 0.85</b> · specialty match: the registry taxonomy alone.</li>
           <li><b style={{ color: "var(--sos-text-hi)" }}>0.3 to 0.6</b> · keyword match: a generalist whose name says hormones or weight loss, or an unlicensed pharmacy candidate.</li>
         </ul>
@@ -177,14 +177,14 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
         <Prose size="base">
           A listing shows a member price range only once three or more approved reports exist, as
           the interquartile range so one outlier cannot move it. Below three, the published range
-          for the category is shown and attributed. Reports never include names, emails, or phone
-          numbers; the API rejects them.
+          for the category is shown and attributed. Leave out personal names, medical details and contact information.
+          The submission form checks for email addresses and phone numbers.
         </Prose>
       </Section>
 
       <Section title="Submissions and moderation">
         <Prose size="base">
-          Members can report a price, a correction, a closure, or a missing business. Every report
+          Members can report a price, a correction or a closure from a listing. Every report
           is created as pending and reaches the site only after a moderator approves it and the
           dataset is rebuilt. A report stores an account id and the form fields. IP addresses and
           user agents are never read or stored. Share your experience, don&apos;t prescribe to others.

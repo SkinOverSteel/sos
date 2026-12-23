@@ -162,7 +162,7 @@ export function nearest(pool: Poi[], lat: number, lon: number, kind: Kind, limit
 }
 
 export function priceLabel(p: Poi): { text: string; member: boolean } {
-  if (p.pr) return { text: `$${p.pr.low}–$${p.pr.high}/mo · ${p.pr.n} reports`, member: true };
+  if (p.pr && p.pr.n >= 3) return { text: `$${p.pr.low}–$${p.pr.high}/mo · ${p.pr.n} reports`, member: true };
   const d = PUBLISHED_PRICE[p.k];
   return { text: `$${d.low}–$${d.high}${d.unit}`, member: false };
 }
@@ -195,7 +195,7 @@ export function miiOpacity(mii: number): number {
 }
 
 export function confidenceLabel(cf: number): string {
-  if (cf >= 0.85) return "licensed / verified";
+  if (cf >= 0.85) return "strong match";
   if (cf >= 0.6) return "specialty match";
   return "keyword match";
 }
@@ -549,7 +549,17 @@ export function fetchStatePois(state: string): Promise<Poi[]> {
   const st = state.toUpperCase();
   let p = poiCache.get(st);
   if (!p) {
-    p = fetch(dataUrl(`pois/${st}.json`)).then((r) => (r.ok ? (r.json() as Promise<Poi[]>) : []));
+    p = fetch(dataUrl(`pois/${st}.json`)).then(async (r) => {
+      if (!r.ok) throw new Error("Location data unavailable");
+      const rows: unknown = await r.json();
+      if (!Array.isArray(rows) || rows.some(row =>
+        !row?.id || row.st !== st || !KINDS.includes(row.k) || !Number.isFinite(row.lat) || !Number.isFinite(row.lon)
+      )) throw new Error("Invalid location data");
+      return rows as Poi[];
+    }).catch(error => {
+      poiCache.delete(st);
+      throw error;
+    });
     poiCache.set(st, p);
   }
   return p;
