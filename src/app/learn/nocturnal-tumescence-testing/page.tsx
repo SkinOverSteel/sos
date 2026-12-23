@@ -15,7 +15,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("nocturnal-tumescence-testing");
 
 export const metadata: Metadata = {
-  title: "Overnight erection testing (NPT), explained",
+  title: "Overnight erection testing (NPT)",
   description: articleDescription,
   alternates: { canonical: "/learn/nocturnal-tumescence-testing" },
   openGraph: {

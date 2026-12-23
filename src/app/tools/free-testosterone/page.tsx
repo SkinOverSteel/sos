@@ -12,9 +12,8 @@ import { Prose } from "@/components/Prose";
 const URL = `${SITE.url}/tools/free-testosterone`;
 
 export const metadata: Metadata = {
-  title: "Bioavailable testosterone calculator (Vermeulen)",
-  description:
-    "Bioavailable testosterone calculator: estimate free and bioavailable T from total T, SHBG, and albumin using the Vermeulen equation. Private, in-browser, built to take to your clinician.",
+  title: "Free testosterone calculator (Vermeulen)",
+  description: "Estimate free and bioavailable testosterone from total T, SHBG and albumin using the Vermeulen method. Compare results privately in your browser.",
   alternates: { canonical: "/tools/free-testosterone" },
   openGraph: {
     title: "Bioavailable testosterone calculator (Vermeulen)",

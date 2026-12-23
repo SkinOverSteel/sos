@@ -7,6 +7,7 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
+import { topics } from "@/lib/topics";
 import { updatePacket } from "@/lib/prep-packet";
 
 /**
@@ -66,9 +67,19 @@ export function AppointmentSheet() {
   const shimValid = shim !== "" && Number.isInteger(shimNum) && shimNum >= 5 && shimNum <= 25;
   const stamp = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
   const own = ownQuestions.split("\n").map((q) => q.trim()).filter(Boolean);
-  const allQuestions = [...QUESTIONS.filter((q) => questions.includes(q)), ...own];
+  const allQuestions = [...new Set([...questions, ...own])];
   const empty =
     !situation && !started && !onset && !morning && !shimValid && !taking && labs.length === 0 && allQuestions.length === 0;
+
+  function questionChoice(q: string) {
+    return (
+      <label key={q} className="sos-sheet__check">
+        <input type="checkbox" checked={questions.includes(q)}
+          onChange={() => setQuestions((v) => toggle(v, q))} />
+        <span>{q}</span>
+      </label>
+    );
+  }
 
   return (
     <div className="journal-calculator appointment-sheet" onChange={() => setSaved("idle")}>
@@ -178,17 +189,20 @@ export function AppointmentSheet() {
       <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "14px" }}><span className="sos-index-n">05</span> Questions to ask</h2>
         <div className="sos-sheet__checks sos-sheet__checks--wide">
-          {QUESTIONS.map((q) => (
-            <label key={q} className="sos-sheet__check">
-              <input
-                type="checkbox"
-                checked={questions.includes(q)}
-                onChange={() => setQuestions((v) => toggle(v, q))}
-              />
-              <span>{q}</span>
-            </label>
-          ))}
+          {QUESTIONS.map(questionChoice)}
         </div>
+        <h3 className="sos-label topic-choices-title">Questions from the guides</h3>
+        {topics.map(({ slug, title, prompts }) => {
+          const count = prompts.filter(q => questions.includes(q)).length;
+          return (
+            <details key={slug} className="topic-choices">
+              <summary>{title}{count > 0 && <span> · {count} selected</span>}</summary>
+              <div id={"questions-" + slug} role="group" aria-label={title} tabIndex={-1}>
+                {prompts.map(questionChoice)}
+              </div>
+            </details>
+          );
+        })}
         <label className="sos-label" htmlFor={`${uid}-own`} style={{ marginTop: "18px" }}>
           Your own, one per line
         </label>

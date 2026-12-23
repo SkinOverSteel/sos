@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("honey-packets");
 
 export const metadata: Metadata = {
-  title: "That $5 'horny honey' packet is unregulated Viagra",
+  title: "Hidden drugs in honey packets",
   description: articleDescription,
   alternates: { canonical: "/learn/honey-packets" },
   openGraph: {

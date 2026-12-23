@@ -9,8 +9,7 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "How we review",
-  description:
-    "How we grade evidence, check sources, credit reviewers, and correct errors.",
+  description: "See how Skin Over Steel grades evidence, checks sources, credits reviewers and corrects errors in its sexual health articles.",
   alternates: { canonical: "/methodology" },
   openGraph: {
     title: "How we review",

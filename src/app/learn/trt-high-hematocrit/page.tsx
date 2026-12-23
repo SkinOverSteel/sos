@@ -17,8 +17,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("trt-high-hematocrit");
 
 export const metadata: Metadata = {
-  title:
-    "High hematocrit on TRT: what to ask your prescriber",
+  title: "High hematocrit on TRT",
   description: articleDescription,
   alternates: { canonical: "/learn/trt-high-hematocrit" },
   openGraph: {

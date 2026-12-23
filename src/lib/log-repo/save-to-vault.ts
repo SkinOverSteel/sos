@@ -1,13 +1,15 @@
+import { parseImport } from "@/lib/log";
+
 /**
  * "Save to Vault": move this browser's log into the member's account.
  *
  * Order matters, and is the whole point of this module:
  *   1. read the browser copy as-is;
- *   2. send it to the server, which validates it and writes it in one
+ *   2. exclude browser-only lab history and send the protocol to the server, which validates it and writes it in one
  *      transaction (importLocalLog → DbLogRepo.importPlan);
  *   3. only if the server says the write succeeded, AND the browser copy is
  *      still byte-for-byte what was sent (no other tab edited it meanwhile),
- *      delete the browser copy.
+ *      delete the browser copy unless it contains local lab history.
  * Any failure, thrown or returned, leaves the browser copy untouched.
  *
  * Plain functions with the storage and the server call injected, so the
@@ -27,13 +29,22 @@ export async function saveLocalToVault(
   if (raw === undefined) return { ok: false, error: "Browser storage is unavailable. Check your privacy settings.", cleared: false };
   if (!raw) return { ok: false, error: "No log found in this browser.", cleared: false };
 
+  // The Vault protocol has no destination for a longitudinal lab history.
+  // Keep the original local record intact, including edits from another tab.
+  const record = parseImport(raw);
+  if (!record) {
+    return { ok: false, error: "This Log could not be read. No data was sent. Keep your browser copy and check your backup.", cleared: false };
+  }
+  const { labHistory, ...protocol } = record;
+  const keepLocal = Boolean(labHistory?.length);
+  const payload = labHistory ? JSON.stringify(protocol) : raw;
   let result: ImportResult;
   try {
-    result = await send(raw);
+    result = await send(payload);
   } catch {
     return { ok: false, error: "We could not confirm the save. Your browser copy is untouched. Check your Vault before retrying.", cleared: false };
   }
-  if (!result.ok) return { ...result, cleared: false };
+  if (!result.ok || keepLocal) return { ...result, cleared: false };
 
   try {
     if (local.readRaw() !== raw) return { ...result, cleared: false };

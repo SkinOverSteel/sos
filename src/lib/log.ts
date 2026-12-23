@@ -134,7 +134,29 @@ export type Outcome = {
   summary: string;
 };
 
+export const labMeasures = {
+  total: "Total testosterone · ng/dL",
+  totalSI: "Total testosterone · nmol/L",
+  free: "Free testosterone · pg/mL",
+  freeNg: "Free testosterone · ng/dL",
+  freeSI: "Free testosterone · pmol/L",
+  shbg: "SHBG · nmol/L",
+  hematocrit: "Hematocrit · %",
+  psa: "PSA · ng/mL",
+} as const;
+export type LabReading = { id: string; measure: keyof typeof labMeasures; day: string; value: string };
+
+export function validReading(row: unknown): row is LabReading {
+  if (!isObject(row) || typeof row.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.day)) return false;
+  const date = new Date(row.day + "T00:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === row.day
+    && typeof row.measure === "string" && Object.hasOwn(labMeasures, row.measure)
+    && typeof row.value === "string" && /^\d{1,7}(\.\d{1,6})?$/.test(row.value)
+    && typeof row.id === "string" && row.id.length > 0;
+}
+
 export type Log = {
+  labHistory?: LabReading[];
   version: 1;
   createdAt: string;
   updatedAt: string;
@@ -265,6 +287,8 @@ function isLog(v: unknown): v is Log {
   if (!isObject(v)) return false;
   return (
     v.version === 1 &&
+    (v.labHistory === undefined || (Array.isArray(v.labHistory) && v.labHistory.every(validReading)
+      && new Set(v.labHistory.map(row => row.id)).size === v.labHistory.length)) &&
     typeof v.createdAt === "string" &&
     typeof v.updatedAt === "string" &&
     isBaseline(v.baseline) &&

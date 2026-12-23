@@ -17,7 +17,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("product-forms");
 
 export const metadata: Metadata = {
-  title: "What you're actually buying: forms, quality & red flags",
+  title: "Medication forms and quality checks",
   description: articleDescription,
   alternates: { canonical: "/learn/product-forms" },
   openGraph: {

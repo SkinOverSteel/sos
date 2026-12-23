@@ -17,7 +17,7 @@ import { Prose } from "@/components/Prose";
 const summary = articleSummary("penile-injections");
 
 export const metadata: Metadata = {
-  title: "Penile injections, when pills aren't enough",
+  title: "Penile injections for ED",
   description: summary,
   alternates: { canonical: "/learn/penile-injections" },
   openGraph: {

@@ -313,3 +313,46 @@ test("same-day check-ins stay individually selectable", async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("slider")).toHaveCount(0);
 });
+
+test("a stale tab can keep a draft without overwriting another tab's Log", async ({page, context}) => {
+  await page.goto("/log");
+  await page.getByRole("button",{name:"Start a log"}).click();
+  const other = await context.newPage();
+  await other.goto("/log");
+  await expect(other.getByLabel("Notes").first()).toBeVisible();
+  await page.getByLabel("Notes").first().fill("New browser copy");
+  await expect(other.locator('main').getByRole("alert")).toContainText("another tab");
+  await other.getByLabel("Notes").first().fill("Separate local draft");
+  await expect(other.getByRole("button",{name:"Delete log"})).toHaveCount(0);
+  const file = other.waitForEvent("download");
+  await other.getByRole("button",{name:"Download backup"}).click();
+  const {readFile} = await import("node:fs/promises");
+  expect(JSON.parse(await readFile(await (await file).path(),"utf8")).baseline.notes).toBe("Separate local draft");
+  await other.getByRole("button",{name:"Reload saved Log"}).click();
+  await expect(other.getByLabel("Notes").first()).toHaveValue("New browser copy");
+  await page.getByRole("button",{name:"Delete log"}).click();
+  await page.getByRole("button",{name:"Yes, delete it"}).click();
+  await expect(other.locator('main').getByRole("alert")).toContainText("another tab");
+  await other.getByLabel("Notes").first().fill("Stay deleted");
+  expect(await page.evaluate(() => localStorage.getItem("sos.log.v1"))).toBeNull();
+});
+
+test("unreadable Log data can be recovered and failed deletion keeps the original", async ({page}) => {
+  await page.goto("/log");
+  await page.evaluate(() => localStorage.setItem("sos.log.v1",'{"unreadable":'));
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Start a log"})).toHaveCount(0);
+  const file = page.waitForEvent("download");
+  await page.getByRole("button",{name:"Download original file"}).click();
+  const {readFile} = await import("node:fs/promises");
+  expect(await readFile(await (await file).path(),"utf8")).toBe('{"unreadable":');
+  await page.evaluate(() => {Storage.prototype.removeItem = () => {throw new Error("blocked")};});
+  await page.getByRole("button",{name:"Delete log"}).click();
+  await page.getByRole("button",{name:"Yes, delete it"}).click();
+  await expect(page.locator('main').getByRole("alert")).toContainText("Deletion could not be verified");
+  expect(await page.evaluate(() => localStorage.getItem("sos.log.v1"))).toBe('{"unreadable":');
+  await page.reload();
+  await page.getByRole("button",{name:"Delete log"}).click();
+  await page.getByRole("button",{name:"Yes, delete it"}).click();
+  await expect(page.getByRole("button",{name:"Start a log"})).toBeVisible();
+});

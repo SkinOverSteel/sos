@@ -11,6 +11,8 @@ export const categories = {
 export type Entry = {
   slug: string;
   brand: string;
+  searchTitle?: string;
+  searchDescription?: string;
   generic: string;
   schedule: "CII" | "CIII" | "CIV" | "CV" | "Rx";
   category: keyof typeof categories;
@@ -25,6 +27,7 @@ export type Entry = {
 const entries = [
   {
     slug: "cabergoline",
+    searchTitle: "Cabergoline and prolactin claims",
     brand: "Cabergoline",
     generic: "cabergoline tablets",
     schedule: "Rx",
@@ -37,6 +40,7 @@ const entries = [
   },
   {
     slug: "arimidex",
+    searchTitle: "Arimidex and estradiol suppression",
     brand: "Arimidex",
     generic: "anastrozole",
     schedule: "Rx",
@@ -49,6 +53,7 @@ const entries = [
   },
   {
     slug: "clomid",
+    searchTitle: "Clomid after steroid use",
     brand: "Clomid",
     generic: "clomiphene citrate",
     schedule: "Rx",
@@ -73,6 +78,7 @@ const entries = [
   },
   {
     slug: "viagra",
+    searchDescription: "Does Viagra increase sexual desire? Compare common claims about sildenafil with its approved use for erectile dysfunction and the need for stimulation.",
     brand: "Viagra",
     generic: "sildenafil citrate",
     schedule: "Rx",
@@ -97,6 +103,7 @@ const entries = [
   },
   {
     slug: "methamphetamine",
+    searchTitle: "Prescription methamphetamine uses",
     brand: "Prescription methamphetamine",
     generic: "methamphetamine hydrochloride",
     schedule: "CII",
@@ -109,6 +116,7 @@ const entries = [
   },
   {
     slug: "spravato",
+    searchTitle: "Spravato and ketamine therapy",
     brand: "Spravato",
     generic: "esketamine hydrochloride",
     schedule: "CIII",
@@ -121,6 +129,7 @@ const entries = [
   },
   {
     slug: "marinol",
+    searchTitle: "Marinol and cannabis claims",
     brand: "Marinol",
     generic: "dronabinol",
     schedule: "CIII",
@@ -133,6 +142,8 @@ const entries = [
   },
   {
     slug: "epidiolex",
+    searchTitle: "Epidiolex and consumer CBD products",
+    searchDescription: "Compare the FDA label for Epidiolex with marketing claims for CBD gummies. See which seizure disorders the prescription covers.",
     brand: "Epidiolex",
     generic: "cannabidiol",
     schedule: "Rx",
@@ -145,6 +156,7 @@ const entries = [
   },
   {
     slug: "provigil",
+    searchTitle: "Provigil and sleep loss",
     brand: "Provigil",
     generic: "modafinil",
     schedule: "CIV",
@@ -157,6 +169,7 @@ const entries = [
   },
   {
     slug: "lyrica",
+    searchTitle: "Lyrica uses and risks",
     brand: "Lyrica",
     generic: "pregabalin",
     schedule: "CV",
@@ -169,6 +182,7 @@ const entries = [
   },
   {
     slug: "xanax",
+    searchTitle: "Xanax for anxiety and panic",
     brand: "Xanax",
     generic: "alprazolam",
     schedule: "CIV",
@@ -193,6 +207,7 @@ const entries = [
   },
   {
     slug: "depo-testosterone",
+    searchTitle: "Depo-Testosterone and low T claims",
     brand: "Depo-Testosterone",
     generic: "testosterone cypionate",
     schedule: "CIII",
@@ -205,6 +220,7 @@ const entries = [
   },
   {
     slug: "genotropin",
+    searchTitle: "Genotropin and strength claims",
     brand: "Genotropin",
     generic: "somatropin",
     schedule: "Rx",
@@ -229,6 +245,7 @@ const entries = [
   },
   {
     slug: "vyleesi",
+    searchTitle: "Vyleesi (PT-141) and sexual desire",
     brand: "Vyleesi",
     generic: "bremelanotide",
     schedule: "Rx",
@@ -241,6 +258,7 @@ const entries = [
   },
   {
     slug: "suboxone",
+    searchDescription: "What does recovery mean for a person taking Suboxone? Read how the prescribing information describes its role in treating opioid dependence.",
     brand: "Suboxone",
     generic: "buprenorphine and naloxone",
     schedule: "CIII",

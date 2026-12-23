@@ -1,4 +1,5 @@
 "use client";
+import { ReadyForm } from "./ReadyForm";
 
 import "./journal-calculator.css";
 
@@ -248,7 +249,7 @@ export function FreeTestosteroneCalc() {
         <span>Free T · bioavailable T</span>
         <span>Vermeulen 1999 · local only</span>
       </div>
-      <form
+      <ReadyForm
         className="sos-frame__body"
         autoComplete="off"
         onChange={() => { setSaved("idle"); setStamp(""); }}
@@ -378,7 +379,7 @@ export function FreeTestosteroneCalc() {
               : !totalT ? "Enter total testosterone" : "Enter SHBG"}</span>
           )}
         </div>
-      </form>
+      </ReadyForm>
       </div>
 
       {(shown || research) && result && (

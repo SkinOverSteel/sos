@@ -40,6 +40,8 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm test
       - run: npm run build
+      - run: npm run seo:check -- --strict
+      - run: node scripts/check-discovery.mjs
 
   e2e:
     name: Browser tests

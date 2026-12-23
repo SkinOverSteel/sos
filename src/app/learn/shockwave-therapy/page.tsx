@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("shockwave-therapy");
 
 export const metadata: Metadata = {
-  title: "Shockwave therapy: the regenerative promise, graded",
+  title: "Shockwave therapy for ED and the evidence",
   description: articleDescription,
   alternates: { canonical: "/learn/shockwave-therapy" },
   openGraph: {

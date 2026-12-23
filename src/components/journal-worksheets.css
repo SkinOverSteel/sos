@@ -78,3 +78,18 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+.appointment-sheet .topic-choices-title { margin-block: 24px 12px; }
+.topic-choices { border-top: 1px solid var(--journal-rule); }
+.topic-choices summary {
+  min-height: 48px;
+  padding-block: 12px;
+  font: 600 17px/1.45 var(--sos-sans);
+  cursor: pointer;
+}
+.topic-choices summary span { font-size: 14px; }
+.topic-choices [role="group"] { scroll-margin-block-start: 10rem; }
+.topic-choices [role="group"]:target {
+  border-inline-start: 3px solid var(--sos-copper);
+  padding-inline-start: 12px;
+}

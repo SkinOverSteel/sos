@@ -24,7 +24,7 @@ export async function generateMetadata({
   if (!guide) return {};
   const canonical = `/guides/labs-and-cost/${guide.slug}`;
   return {
-    title: guide.title,
+    title: guide.searchTitle,
     description: guide.description,
     alternates: { canonical },
     openGraph: {

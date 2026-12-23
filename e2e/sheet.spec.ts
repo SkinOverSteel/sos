@@ -57,3 +57,28 @@ test("print media drops the tool UI and keeps the summary", async ({ page }) => 
   // Nothing else contributes height.
   expect(doc - summary).toBeLessThan(40);
 });
+
+test("each guide opens its two optional prompts and only selected questions print", async ({page}) => {
+  await page.setViewportSize({width:320,height:720});
+  await page.goto("/learn");
+  const paths = await page.locator("#topics a").evaluateAll(list => list.map(a => a.getAttribute("href")!));
+  expect(paths).toHaveLength(5);
+  for (const path of paths) {
+    await page.goto(path);
+    const prompts = await page.locator("article.topic ul li").allTextContents();
+    expect(prompts).toHaveLength(2);
+    await page.getByRole("link",{name:"Choose these questions"}).click();
+    const first = page.getByLabel(prompts[0], {exact:true});
+    await expect(first).toBeInViewport();
+    await expect(first).not.toBeChecked();
+    await expect(page.getByRole("button",{name:"Print / save as PDF"})).toBeDisabled();
+    await first.check();
+    const sheet = page.locator(".sos-clinician-print");
+    await expect(sheet).toContainText(prompts[0]);
+    await expect(sheet).not.toContainText(prompts[1]);
+    await page.getByLabel("Your own, one per line").fill(prompts[0]);
+    await expect(sheet.locator("li")).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+  }
+});

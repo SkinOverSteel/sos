@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("semen-retention");
 
 export const metadata: Metadata = {
-  title: "Semen retention: where the 7-day testosterone claim came from",
+  title: "Semen retention and testosterone",
   description: articleDescription,
   alternates: { canonical: "/learn/semen-retention" },
   openGraph: {

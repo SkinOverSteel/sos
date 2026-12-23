@@ -7,8 +7,7 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Near me: how the map is built",
-  description:
-    "Sources, confidence rules, the Metabolic Infrastructure Index formula, price aggregation, moderation, snapshots, and the uses we forbid. Businesses only, never residents.",
+  description: "Learn how the care map uses public registries, location confidence, price reports and scoring rules to measure access to local services.",
   alternates: { canonical: "/near-me/methodology" },
   openGraph: {
     title: "Near me: how the map is built",

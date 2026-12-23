@@ -11,8 +11,7 @@ const URL = `${SITE.url}/log`;
 
 export const metadata: Metadata = {
   title: "The Log: a private protocol tracker",
-  description:
-    "Track one supervised ED or testosterone protocol from baseline through weekly check-ins to outcome, entirely in your browser, and print a one-page summary for your clinician.",
+  description: "Track a supervised protocol in your browser, compare lab readings, review weekly check-ins and print a summary for your clinician.",
   alternates: { canonical: "/log" },
   openGraph: {
     title: "The Log: a private protocol tracker",

@@ -45,7 +45,8 @@ describe("saveLocalToVault: clear the browser copy only after the write succeeds
     seed();
     vi.spyOn(local, "clear").mockImplementation(() => {});
     expect(await saveLocalToVault(local, async () => ok)).toEqual({ ...ok, cleared: false });
-    vi.spyOn(local, "readRaw").mockReturnValueOnce("raw").mockReturnValueOnce("raw").mockReturnValue(undefined);
+    const snapshot = local.readRaw();
+    vi.spyOn(local, "readRaw").mockReturnValueOnce(snapshot).mockReturnValueOnce(snapshot).mockReturnValue(undefined);
     expect(await saveLocalToVault(local, async () => ok)).toEqual({ ...ok, cleared: false });
   });
 
@@ -150,4 +151,25 @@ describe("Save to Vault end to end: browser log → Postgres", () => {
     expect(store.get(LOG_STORAGE_KEY)).toBe("{not json");
     expect(await vault.list()).toEqual([]);
   });
+});
+
+it("keeps structured lab history local when saving a protocol to Vault", async () => {
+  const log = seed();
+  const row = {id:"one", measure:"total" as const, day:"2026-01-01", value:"512"};
+  local.save({...log, labHistory:[row]});
+  const send = vi.fn(async (_raw:string) => ok);
+  const result = await saveLocalToVault(local,send);
+  expect(result.cleared).toBe(false);
+  expect(JSON.parse(send.mock.calls[0][0])).not.toHaveProperty("labHistory");
+  expect(local.load()?.labHistory).toEqual([row]);
+});
+
+it("stops unreadable local history before any Vault request",async () => {
+  const send = vi.fn();
+  for (const raw of ['{"labHistory":[',JSON.stringify({...seed(),labHistory:[{value:"broken"}]})]) {
+    store.set(LOG_STORAGE_KEY,raw);
+    expect(await saveLocalToVault(local,send)).toMatchObject({ok:false,cleared:false});
+    expect(store.get(LOG_STORAGE_KEY)).toBe(raw);
+  }
+  expect(send).not.toHaveBeenCalled();
 });

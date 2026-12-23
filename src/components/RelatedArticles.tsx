@@ -1,3 +1,4 @@
+import { topics, topicPath } from "@/lib/topics";
 import { ArticleArt } from "@/components/EditorialFrame";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
@@ -23,6 +24,8 @@ export function RelatedArticles({ slug, max = 3 }: { slug: string; max?: number 
       <footer className="sos-note" style={{ marginTop: "32px" }}>
         <Link prefetch={false} href="/methodology#corrections">Report a correction</Link>
       </footer>
+      {topics.filter(t => t.articles.includes(slug)).map(t =>
+        <p className="mt-4" key={t.slug}><Link prefetch={false} href={topicPath(t)}>Topic guide · {t.title} →</Link></p>)}
       {!urgent && <div style={{ marginTop: "48px" }}>
         <ArticleEndPanel slug={slug} section={current.section} cta={current.cta} />
       </div>}

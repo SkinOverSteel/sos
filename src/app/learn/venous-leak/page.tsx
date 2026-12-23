@@ -18,7 +18,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("venous-leak");
 
 export const metadata: Metadata = {
-  title: "Venous leak: when the problem is holding, not getting",
+  title: "Venous leak and erection loss",
   description: articleDescription,
   alternates: { canonical: "/learn/venous-leak" },
   openGraph: {

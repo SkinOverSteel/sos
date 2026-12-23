@@ -1,4 +1,5 @@
 "use client";
+import { ReadyForm } from "./ReadyForm";
 
 import "./journal-calculator.css";
 
@@ -338,7 +339,7 @@ export function TreatmentCostCalc() {
         <span>Treatment cost estimator</span>
         <span>USD · cash-price market ranges</span>
       </div>
-      <form
+      <ReadyForm
         ref={formRef}
         className="sos-frame__body"
         onChange={() => setSavedToPacket("idle")}
@@ -526,7 +527,7 @@ export function TreatmentCostCalc() {
             Estimate the year
           </button>
         </div>
-      </form>
+      </ReadyForm>
       </div>
 
       {shown && !invalidDiscount && (

@@ -13,8 +13,7 @@ import { Prose } from "@/components/Prose";
 // directory, and points its canonical at that render path.
 export const metadata: Metadata = {
   title: "US metabolic infrastructure map",
-  description:
-    "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
+  description: "Explore access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and gyms across US states and 20 metro areas.",
   alternates: { canonical: "/near-me" },
   openGraph: {
     title: "US metabolic infrastructure map",

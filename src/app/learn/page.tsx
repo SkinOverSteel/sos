@@ -1,3 +1,4 @@
+import { topics, topicPath } from "@/lib/topics";
 import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { SITE } from "@/lib/site";
@@ -106,6 +107,11 @@ export default function LearnHub() {
           ))}
         </div>
       </section>
+
+      <nav id="topics" aria-label="Topic guides" className="mt-10 grid gap-3">
+        <h2 className="sos-h2">Explore by topic</h2>
+        {topics.map(t => <Link key={t.slug} className="border-t py-3" prefetch={false} href={topicPath(t)}>{t.title} →</Link>)}
+      </nav>
 
       <section id="library" aria-labelledby="library-heading" style={{ marginTop: "56px" }}>
         <h2 id="library-heading" className="sos-h2" style={{ marginBottom: "6px" }}>

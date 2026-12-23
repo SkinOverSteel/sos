@@ -6,8 +6,7 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description:
-    "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+  description: "Learn what stays in your browser, what happens when you save a Log to Vault, how site analytics work and how to delete your data.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     title: "Privacy",
@@ -59,6 +58,8 @@ export default function PrivacyPage() {
           select Save to Prep Packet. All three use this browser’s Clinician Prep Packet.
           Open the packet and choose Clear All Saved Data to remove it.
           The Log stores its entries separately and has its own delete control.
+          Lab history is included in your downloaded Log backup. You can choose
+          to show recent readings on the clinician sheet.
           On a shared device, anyone who can open the same browser profile may
           be able to see saved entries. Printed and downloaded copies are
           separate from browser storage.
@@ -127,9 +128,11 @@ export default function PrivacyPage() {
             deleting it.
           </Prose>
           <Prose style={{ marginTop: "16px" }}>
-            The free Log at /log is unchanged: it stays in your browser and is
+            The free Log at /log stays in your browser and is
             only moved into an account if you choose Save to Vault. Once your
             account has it, we try to delete the unchanged browser copy.
+            If you have lab history, we keep the browser copy and exclude those
+            readings from the transfer. Any values typed into notes go with the notes.
             If storage is blocked or the copy changed, check the Log on that
             device. Signing out does not erase local logs or downloads.
           </Prose>
@@ -144,7 +147,10 @@ export default function PrivacyPage() {
           and outbound links to hormonepanel.com and directory providers. Those counts record
           which link was used and on which page. We also count actions such as
           running the testosterone calculator or pinning a lab or cost estimate for comparison.
-          Those events exclude lab values, results and prices. We exclude the Log, Vault, appointment sheet,
+          Those events exclude lab values, results and prices. On the home,
+          library and tools landing pages, we also count broad ratings for
+          loading speed, responsiveness and layout stability. These ratings
+          exclude input values and clicked elements. We exclude the Log, Vault, appointment sheet,
           prep packet, support, location tools and erectile function score
           from page and event tracking. We strip query strings and fragments
           from analytics page URLs. Vercel Analytics is

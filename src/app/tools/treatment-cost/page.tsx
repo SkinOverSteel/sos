@@ -11,9 +11,8 @@ import { Prose } from "@/components/Prose";
 const URL = `${SITE.url}/tools/treatment-cost`;
 
 export const metadata: Metadata = {
-  title: "ED & TRT treatment-cost estimator",
-  description:
-    "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
+  title: "ED and TRT cost calculator",
+  description: "Compare annual costs for ED medication or testosterone therapy, including visits, lab work and supplies. Pin a quote to compare prices.",
   alternates: { canonical: "/tools/treatment-cost" },
   openGraph: {
     title: "ED & TRT treatment-cost estimator",

@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("lying-to-your-urologist");
 
 export const metadata: Metadata = {
-  title: "A brief history of men lying to their urologist",
+  title: "Why men lie to their urologist",
   description: articleDescription,
   alternates: { canonical: "/learn/lying-to-your-urologist" },
   openGraph: {

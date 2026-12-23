@@ -16,7 +16,7 @@ const slug = "is-it-helping";
 const article = articles.find(item => item.slug === slug)!;
 const canonical = "/learn/" + slug;
 export const metadata = {
-  title: article.title,
+  title: "Is my ED treatment helping?",
   description: article.summary,
   alternates: { canonical },
   openGraph: {

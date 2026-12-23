@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { LogDashboard, summarize, VisitSnapshot } from "./LogDashboard";
 import { BaselineReview, LogGuide } from "./LogGuide";
 import { LogTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
@@ -14,6 +15,7 @@ import {
   CONFIDENCE_ANCHORS,
   FIRMNESS_ANCHORS,
   INTERVENTIONS,
+  LOG_STORAGE_KEY,
   OUTCOME_LABELS,
   formatDate,
   newId,
@@ -140,11 +142,24 @@ function shimOrNull(s: string): number | null {
 const noop = () => () => {};
 const isClient = () => typeof window !== "undefined";
 
+function downloadCopy(contents: string, name: string) {
+  const url = URL.createObjectURL(new Blob([contents], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   // Server render and the hydration pass both show the placeholder; the first
   // client render after hydration reads the browser's copy. No effect needed.
   const ready = useSyncExternalStore(noop, () => true, () => false);
-  const [log, setLog] = useState<Log | null>(() => (isClient() ? localLogRepo.load() : null));
+  // Parse the very same snapshot used to check for intervening writes.
+  const [snapshot, setSnapshot] = useState(() => isClient() ? localLogRepo.readRaw() : null);
+  const [log, setLog] = useState<Log | null>(() => snapshot ? parseImport(snapshot) : null);
+  const [changed, setChanged] = useState(false);
+  const [deleteFailed, setDeleteFailed] = useState(false);
   const [stamp] = useState(() =>
     isClient()
       ? new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
@@ -155,18 +170,62 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   const [importError, setImportError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    function checkCopy(event: StorageEvent) {
+      if (event.key !== LOG_STORAGE_KEY && event.key !== null) return;
+      setChanged(localLogRepo.readRaw() !== snapshot);
+    }
+    window.addEventListener("storage", checkCopy);
+    return () => window.removeEventListener("storage", checkCopy);
+  }, [snapshot]);
+
+  // Also compare immediately before a write in case the storage event
+  // hasn't arrived yet. An older tab can still download its own draft.
+  function canWrite() {
+    const current = localLogRepo.readRaw();
+    const conflict = current !== undefined && current !== (snapshot ?? null);
+    setChanged(conflict);
+    return current !== undefined && !conflict;
+  }
+
   function commit(next: Log) {
-    const result = localLogRepo.save(next);
+    const result = canWrite() ? localLogRepo.save(next) : { log: next, saved: false };
+    if (result.saved) setSnapshot(JSON.stringify(result.log));
     setLog(result.log);
     setSaved(result.saved);
   }
 
   // Drafts for the add-a-check-in form.
+  const [days, setDays] = useState(30);
+  const [includeLabs, setIncludeLabs] = useState(false);
   const [ciDate, setCiDate] = useState("");
   const [ciFirm, setCiFirm] = useState(0);
   const [ciConf, setCiConf] = useState(0);
   const [ciSide, setCiSide] = useState("");
   const [ciNotes, setCiNotes] = useState("");
+
+  function deleteCopy() {
+    if (canWrite()) {
+      localLogRepo.clear();
+      if (localLogRepo.readRaw() === null) {
+        setSnapshot(null);
+        setLog(null);
+        setIncludeLabs(false);
+        setDays(30);
+        setCiDate("");
+        setCiFirm(0);
+        setCiConf(0);
+        setCiSide("");
+        setCiNotes("");
+        setImportError("");
+        setConfirmDelete(false);
+        setDeleteFailed(false);
+        return;
+      }
+    }
+    setDeleteFailed(true);
+    setConfirmDelete(false);
+  }
 
   if (!ready) {
     return (
@@ -174,6 +233,45 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
         Loading your log from this browser…
       </p>
     );
+  }
+
+  const deleteActions = confirmDelete ? (
+    <>
+      <button type="button" className="sos-btn sos-btn--ghost"
+        style={{ ...ghostBtn, color: "var(--sos-emergency)" }} onClick={deleteCopy}>
+        Yes, delete it
+      </button>
+      <button type="button" className="sos-btn sos-btn--ghost" style={ghostBtn}
+        onClick={() => setConfirmDelete(false)}>Keep it</button>
+    </>
+  ) : (
+    <button type="button" className="sos-btn sos-btn--ghost" style={ghostBtn}
+      onClick={() => setConfirmDelete(true)}>Delete log</button>
+  );
+  const warning = changed ? (
+    <ErrorState tone="storage" as="div">
+      The saved Log changed or was removed in another tab. This tab cannot overwrite it.
+      {log && " Download a backup to keep this version before reloading."}{" "}
+      <button type="button" className="underline" onClick={() => window.location.reload()}>Reload saved Log</button>
+    </ErrorState>
+  ) : deleteFailed ? (
+    <ErrorState tone="storage">Deletion could not be verified. Check browser storage before trying again.</ErrorState>
+  ) : null;
+
+  if (!log && changed) return warning;
+
+  if (!log && typeof snapshot === "string") {
+    return <EmptyState className="sos-log-empty" title="This Log could not be read"
+      alert={warning}
+      actions={<div className="sos-log-actions">
+        <button className="sos-btn sos-btn--primary" type="button"
+          onClick={() => downloadCopy(snapshot, "sos-log-unreadable-" + todayIso() + ".json")}>
+          Download original file
+        </button>
+        {deleteActions}
+      </div>}>
+      <p>Your browser still holds the original file. Keep a private copy before deleting it to start over or restore a backup.</p>
+    </EmptyState>;
   }
 
   if (!log) {
@@ -240,6 +338,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   const iv = log.intervention;
   const info = iv ? INTERVENTIONS[iv.category] : null;
   const checkpoints = iv?.category === "trt" ? trtCheckpoints(iv.started, todayIso()) : [];
+  const summary = summarize(log, days, todayIso(), checkpoints);
   const stage = log.outcome ? "Closed" : iv ? "Active" : "Baseline";
   const sorted = [...log.checkins].sort((a, b) => a.date.localeCompare(b.date));
   const trend = (pick: (c: CheckIn) => number): TrendPoint[] =>
@@ -316,13 +415,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   }
 
   function download() {
-    const blob = new Blob([JSON.stringify(log, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `sos-log-${todayIso()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadCopy(JSON.stringify(log, null, 2), `sos-log-${todayIso()}.json`);
   }
 
   function downloadCalendar() {
@@ -344,59 +437,34 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           Stage · <strong>{stage}</strong>
           {" · "}
           {log.checkins.length} check-in{log.checkins.length === 1 ? "" : "s"}
-          {saved && " · saved in this browser"}
+          {saved && !changed && " · saved in this browser"}
         </p>
         <div className="sos-log-actions">
           <button type="button" className="sos-btn sos-btn--ghost" style={ghostBtn} onClick={download}>
             Download backup
           </button>
-          {vault && (
+          {vault && saved && !changed && (
             <Link href="/vault/import" className="sos-btn sos-btn--ghost" style={ghostBtn}>
               Save to Vault
             </Link>
           )}
-          {confirmDelete ? (
-            <>
-              <button
-                type="button"
-                className="sos-btn sos-btn--ghost"
-                style={{ ...ghostBtn, color: "var(--sos-emergency)" }}
-                onClick={() => {
-                  localLogRepo.clear();
-                  setLog(null);
-                  setConfirmDelete(false);
-                }}
-              >
-                Yes, delete it
-              </button>
-              <button
-                type="button"
-                className="sos-btn sos-btn--ghost"
-                style={ghostBtn}
-                onClick={() => setConfirmDelete(false)}
-              >
-                Keep it
-              </button>
-            </>
-          ) : (
-            <button
-              type="button"
-              className="sos-btn sos-btn--ghost"
-              style={ghostBtn}
-              onClick={() => setConfirmDelete(true)}
-            >
-              Delete log
-            </button>
-          )}
+          {!changed && deleteActions}
         </div>
       </div>
 
-      {!saved && (
+      {warning}
+      {!saved && !changed && (
         <ErrorState tone="storage">
           This browser couldn&apos;t save your changes. Download a backup before closing or reloading this page.
         </ErrorState>
       )}
       <LogGuide log={log} sorted={sorted} />
+      <LogDashboard summary={summary} today={todayIso()} readings={log.labHistory ?? []}
+        changeDays={setDays} includeLabs={includeLabs} onInclude={setIncludeLabs}
+        save={labHistory => {
+          setIncludeLabs(false);
+          commit({ ...log, labHistory });
+        }} />
       <nav className="sos-log-steps" aria-label="Log sections">
         <a href="#log-step-1">Baseline</a>
         <a href="#log-step-2">Intervention</a>
@@ -815,6 +883,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               one.
             </p>
 
+            <VisitSnapshot summary={summary} includeLabs={includeLabs} />
             <p className="sos-letterhead__legend-title" style={{ margin: "16px 0 8px" }}>
               Baseline · {formatDate(log.baseline.date)}
             </p>

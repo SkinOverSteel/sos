@@ -4,9 +4,8 @@ import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
-  title: "Clinician Prep Packet | Patient Visit Summary",
-  description:
-    "Combine your SHIM score, calculated Free/Bioavailable Testosterone, medications, and clinician questions into a private, printable 1-page summary.",
+  title: "Clinician Prep Packet for your visit",
+  description: "Gather your SHIM score, testosterone estimates, medications and questions in a private, printable summary for your next appointment.",
   alternates: { canonical: `${SITE.url}/prep-packet` },
   openGraph: {
     title: "Clinician Prep Packet | Patient Visit Summary",

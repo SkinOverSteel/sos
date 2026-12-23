@@ -18,7 +18,7 @@ const TITLE = "What a testosterone blood test costs without insurance";
 const DESCRIPTION = articleSummary("testosterone-test-cost");
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: "Testosterone test cost without insurance",
   description: DESCRIPTION,
   alternates: { canonical: `/learn/${SLUG}` },
   openGraph: {

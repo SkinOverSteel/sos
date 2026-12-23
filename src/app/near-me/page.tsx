@@ -8,9 +8,8 @@ import { KINDS, KIND_LABELS, META, STATES } from "@/lib/nearme";
 import { MetroList } from "@/components/nearme/MetroList";
 
 export const metadata: Metadata = {
-  title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
-  description:
-    "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+  title: "TRT clinics and GLP-1 care near me",
+  description: "Search a US ZIP code for nearby TRT clinics, GLP-1 prescribers, compounding pharmacies and gyms. Compare distances and reported prices.",
   alternates: { canonical: "/near-me" },
   openGraph: {
     title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",

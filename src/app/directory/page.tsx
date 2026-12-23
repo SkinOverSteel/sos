@@ -22,9 +22,8 @@ import { Prose } from "@/components/Prose";
 
 // Indexed only once live; kept out of nav + sitemap while in draft.
 export const metadata: Metadata = {
-  title: "Find a provider",
-  description:
-    "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
+  title: "Compare telehealth and pharmacy providers",
+  description: "Compare telemedicine providers and compounding pharmacies by published criteria, review disclosures and check provider links.",
   robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
   alternates: { canonical: "/directory" },
   openGraph: {
