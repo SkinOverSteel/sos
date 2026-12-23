@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("what-it-costs");
 
 export const metadata: Metadata = {
-  title: "What ED and testosterone treatment cost, from tests to refills",
+  title: "ED and testosterone treatment costs",
   description: articleDescription,
   alternates: { canonical: "/learn/what-it-costs" },
   openGraph: {

@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("trt-fertility");
 
 export const metadata: Metadata = {
-  title: "TRT and fertility: what to discuss before starting",
+  title: "TRT and fertility before treatment",
   description: articleDescription,
   alternates: { canonical: "/learn/trt-fertility" },
   openGraph: {

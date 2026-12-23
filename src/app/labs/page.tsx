@@ -16,8 +16,8 @@ const DESCRIPTION =
   "Which blood tests belong to a testosterone baseline, to monitoring on testosterone therapy, and to an ED workup, each with a one-line reason and its source. A checklist to take to a clinician.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: "Testosterone and ED lab checklists",
+  description: "Review lab checklists for testosterone testing, treatment monitoring and ED evaluation. Bring questions and cited sources to your visit.",
   alternates: { canonical: "/labs" },
   openGraph: {
     title: TITLE,

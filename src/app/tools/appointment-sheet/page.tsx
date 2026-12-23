@@ -13,8 +13,8 @@ const DESCRIPTION =
   "Put what changed, your SHIM score, everything you take, the labs you have and your questions on one printed page before an erectile-function or testosterone appointment. Private: nothing is saved or sent.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: "Urology appointment preparation sheet",
+  description: "Prepare a printable sheet with symptoms, medications and questions for a urology visit. Your entries stay in your browser.",
   alternates: { canonical: "/tools/appointment-sheet" },
   openGraph: {
     title: TITLE,

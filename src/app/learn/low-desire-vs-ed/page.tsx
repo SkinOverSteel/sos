@@ -18,7 +18,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("low-desire-vs-ed");
 
 export const metadata: Metadata = {
-  title: "Low desire vs. ED: wanting to, and being able to",
+  title: "Low desire vs. erectile dysfunction",
   description: articleDescription,
   alternates: { canonical: "/learn/low-desire-vs-ed" },
   openGraph: {
