@@ -76,8 +76,6 @@ export default function ErectileFunctionScorePage() {
 
       <MorseSOS style={{ margin: "28px 0 34px" }} />
 
-      <p className="sos-note mb-5">After scoring, choose <strong>Print / save as PDF</strong> for a copy of your result.
-        On a shared device, check where the file will be saved.</p>
       <ShimTool />
 
       <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>

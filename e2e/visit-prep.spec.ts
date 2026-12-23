@@ -16,4 +16,8 @@ test("the SHIM search snippet describes the printable result", async ({ page }) 
   await page.goto("/tools/erectile-function-score");
   await expect(page).toHaveTitle(/SHIM questionnaire/);
   await expect(page.locator("meta[name=description]")).toHaveAttribute("content", /score or save a PDF/);
+  for (const group of await page.locator(".shim-options").all()) await group.locator("label").nth(2).click();
+  await page.getByRole("button", {name:"Read my score"}).click();
+  await expect(page.getByRole("button", {name:"Print / save as PDF"})).toBeVisible();
+  await expect(page.getByText(/Choose Save as PDF/)).toBeVisible();
 });

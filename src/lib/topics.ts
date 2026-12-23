@@ -19,7 +19,7 @@ export const topics = [
     title: "Testosterone tests and lab results",
     description: "Learn how to read total and free testosterone, check units and assay methods, and prepare questions about SHBG and repeat testing.",
     question: "How do I compare two testosterone reports?",
-    intro: "Put the original reports side by side. Mark the units, reference ranges, collection times and measurement methods. Keep calculated values separate from the laboratory’s measurements.",
+    intro: "Bring both complete reports to your appointment. A patient portal may show two numbers side by side while hiding differences in how the labs measured them.",
     articles: ["read-your-labs", "testosterone-test-cost", "high-testosterone-low-desire"],
     prompts: ["Were these tests performed using comparable methods?", "How do my symptoms and SHBG affect your interpretation?"],
     action: "Calculate free testosterone", href: "/tools/free-testosterone",
@@ -27,7 +27,7 @@ export const topics = [
   },
   {
     slug: "trt-costs",
-    preparation: ["Check what the quote covers", "Ask for the first visit, repeat visits, labs, medication and supplies as separate amounts. Record any cancellation fee and whether a prescription can go to your pharmacy.", "/directory", "Compare providers"],
+    preparation: ["Estimate the first year", "Multiply the monthly fee by 12. Add one-time charges and the cost of any visits or labs billed separately. Ask when introductory pricing ends and what cancellation costs.", "/directory", "Compare providers"],
     title: "TRT costs and alternatives",
     description: "Compare testosterone replacement therapy costs, lab fees and follow-up visits. Bring questions about alternatives and fertility to your clinician.",
     question: "What would a full year of care cost?",
@@ -51,7 +51,7 @@ export const topics = [
   },
   {
     slug: "finding-care",
-    preparation: ["Verify the office and clinician", "Call the listed address to confirm the service. Ask for the treating clinician’s full name and license number. Match both against the relevant state board before paying.", "/directory", "Compare published criteria"],
+    preparation: ["Verify the office and clinician", "Call the office to confirm the service. Ask for the treating clinician’s full name and license number. Match both against the relevant state board before paying.", "/directory", "Compare published criteria"],
     title: "Finding a sexual health clinician",
     description: "Compare in-person and telehealth visits, check credentials and costs, and prepare questions before choosing a sexual health provider.",
     question: "Who will handle my care after the first appointment?",
