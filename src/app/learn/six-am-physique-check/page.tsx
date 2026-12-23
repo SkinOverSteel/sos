@@ -3,10 +3,7 @@ import { AfterHoursArticle, afterHoursMetadata } from "@/components/AfterHoursAr
 import { Prose } from "@/components/Prose";
 
 const slug = "six-am-physique-check";
-export const metadata = {
-  ...afterHoursMetadata(slug),
-  description: "Explore how fluid shifts, sleep loss and appetite affect a bodybuilding check-in after a late night and what an A1C test measures.",
-};
+export const metadata = afterHoursMetadata(slug);
 
 export default function Page() {
   return (

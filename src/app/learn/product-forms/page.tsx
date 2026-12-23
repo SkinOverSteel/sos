@@ -18,7 +18,7 @@ const articleDescription = articleSummary("product-forms");
 
 export const metadata: Metadata = {
   title: "Medication forms and quality checks",
-  description: "Learn why a tablet, troche or vial can carry different risks and how to check the label and source of a medicine before a visit.",
+  description: articleDescription,
   alternates: { canonical: "/learn/product-forms" },
   openGraph: {
     title: "What you're actually buying",

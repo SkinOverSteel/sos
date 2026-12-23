@@ -4,10 +4,7 @@ import { Callout } from "@/components/Callout";
 import { Prose } from "@/components/Prose";
 
 const slug = "what-is-chemsex";
-export const metadata = {
-  ...afterHoursMetadata(slug),
-  description: "Learn what chemsex means, how to check for consent when drugs are involved and when someone needs emergency medical help.",
-};
+export const metadata = afterHoursMetadata(slug);
 
 export default function Page() {
   return (

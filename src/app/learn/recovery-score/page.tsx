@@ -3,10 +3,7 @@ import { AfterHoursArticle, afterHoursMetadata } from "@/components/AfterHoursAr
 import { Prose } from "@/components/Prose";
 
 const slug = "recovery-score";
-export const metadata = {
-  ...afterHoursMetadata(slug),
-  description: "Learn how to interpret sleep tracker scores and heart rate variability, recognize possible sleep apnea symptoms and prepare for a sleep evaluation.",
-};
+export const metadata = afterHoursMetadata(slug);
 
 export default function Page() {
   return (
