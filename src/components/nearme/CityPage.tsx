@@ -103,7 +103,16 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
   if (!c || !c.pages.includes(kind)) notFound();
   const st = c.state;
   const stateName = stateByCode(st)?.name ?? st;
-  const all = await poisInCity(st, c.city, kind);
+  const all = await poisInCity(st, c.city, kind).catch(() => null);
+  if (!all || all.length !== c.counts[kind]) {
+    console.error("[near-me] Registry file unavailable or inconsistent for", st, slug, kind);
+    return <article className="sos-container my-10">
+      <h1 className="sos-h1">{KIND_LABELS[kind]} in {c.city}, {st}</h1>
+      <p className="my-6" role="alert">We couldn’t load the listings for this city. Try again or search by ZIP code.</p>
+      <a className="sos-btn sos-btn--primary" href={cityListPageHref(`/${kind}/${st.toLowerCase()}/${slug}`, page)}>Retry listings</a>{" "}
+      <Link prefetch={false} className="sos-btn sos-btn--ghost" href="/near-me">Search by ZIP code</Link>
+    </article>;
+  }
   const namedRows = all.filter((p) => !isSpecialtyOnlyName(p.n));
   const list = groupPoisByOrg(namedRows);
   const pageCount = cityListPageCount(list.length);

@@ -542,6 +542,18 @@ export async function fetchZip(zip: string): Promise<ZipHit | null> {
   return hit ? { zip: z, lat: hit[0], lon: hit[1], city: hit[2], state: hit[3] } : null;
 }
 
+/** Reject unusable data before it reaches the list, map or session cache. */
+export function parseStatePois(rows: unknown, state: string): Poi[] {
+  if (!Array.isArray(rows) || rows.some(row =>
+    !row?.id || row.st !== state || !KINDS.includes(row.k) ||
+    !Number.isFinite(row.lat) || Math.abs(row.lat) > 90 ||
+    !Number.isFinite(row.lon) || Math.abs(row.lon) > 180 ||
+    !Number.isFinite(row.cf) || !Array.isArray(row.t) ||
+    [row.n, row.a, row.z, row.c, row.s].some(value => typeof value !== "string")
+  )) throw new Error("Invalid location data");
+  return rows;
+}
+
 const poiCache = new Map<string, Promise<Poi[]>>();
 
 /** POIs for one state, cached for the session. */
@@ -550,12 +562,8 @@ export function fetchStatePois(state: string): Promise<Poi[]> {
   let p = poiCache.get(st);
   if (!p) {
     p = fetch(dataUrl(`pois/${st}.json`)).then(async (r) => {
-      if (!r.ok) throw new Error("Location data unavailable");
-      const rows: unknown = await r.json();
-      if (!Array.isArray(rows) || rows.some(row =>
-        !row?.id || row.st !== st || !KINDS.includes(row.k) || !Number.isFinite(row.lat) || !Number.isFinite(row.lon)
-      )) throw new Error("Invalid location data");
-      return rows as Poi[];
+      if (r.status !== 200) throw new Error("Location data unavailable");
+      return parseStatePois(await r.json(), st);
     }).catch(error => {
       poiCache.delete(st);
       throw error;

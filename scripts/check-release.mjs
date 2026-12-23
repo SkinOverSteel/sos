@@ -70,8 +70,10 @@ try {
   await expect(question).not.toBeChecked();
   await question.check();
   await expect(page.locator(".sos-clinician-print")).toContainText(prompt);
+  await visit("/glp1/sc/anderson");
+  await expect(page.locator("main .sos-entries .sos-entry__name").first()).toBeVisible();
   await visit("/support");
-  console.log("Passed health, search, lab handoff, Log, cost comparison, guide questions, appointment sheet and support checks.");
+  console.log("Passed health, search, lab handoff, Log, cost comparison, guide questions, appointment sheet, city listings and support checks.");
 } finally {
   await browser.close();
 }
