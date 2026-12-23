@@ -71,3 +71,22 @@ test("analytics filters private pages and removes URL details before sending", a
     })).toBe(path === "/log" ? null : new URL("/learn", page.url()).href);
   }
 });
+
+test("pinning estimates sends no user-entered details", async ({ page }) => {
+  await page.route(/(vercel-scripts\.com|\/_vercel\/insights\/)/, route => route.abort());
+  await page.goto("/tools/free-testosterone");
+  await page.locator("#totalT").fill("547");
+  await page.locator("#shbg").fill("35");
+  await page.getByRole("button", { name: "Calculate free T" }).click();
+  await page.getByRole("button", { name: "Pin result" }).click();
+  expect((await events(page)).filter(e => e.name === "estimate_pinned")).toEqual([
+    { name: "estimate_pinned", data: { tool: "free-testosterone" } },
+  ]);
+  await page.goto("/tools/treatment-cost");
+  await page.locator("#tab").fill("3.45");
+  await page.getByRole("button", { name: "Estimate the year" }).click();
+  await page.getByRole("button", { name: "Pin estimate" }).click();
+  const compared = (await events(page)).filter(e => e.name === "cost_compared");
+  expect(compared).toHaveLength(1);
+  expect(Object.keys(compared[0].data ?? {})).toHaveLength(0);
+});

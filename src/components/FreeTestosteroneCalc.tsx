@@ -113,6 +113,7 @@ export function FreeTestosteroneCalc() {
   const [shbg, setShbg] = useState("");
   const [albumin, setAlbumin] = useState("");
   const [aUnit, setAUnit] = useState<AUnit>("g/dL");
+  const [pinned, setPinned] = useState<Result | null>(null);
   const [shown, setShown] = useState(false);
   // True only after the member presses Calculate: a preset is shown but never saved.
   const [saved, setSaved] = useState<SaveStatus>("idle");
@@ -194,6 +195,7 @@ export function FreeTestosteroneCalc() {
     requestAnimationFrame(() => resultRef.current?.focus());
   }
   function clear() {
+    setPinned(null);
     setInterval(emptyInterval);
     setStamp("");
     setTotalT("");
@@ -209,11 +211,9 @@ export function FreeTestosteroneCalc() {
   return (
     <div className="journal-calculator">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
-        You&apos;ll need three numbers from a blood test:{" "}
-        <strong style={{ color: "var(--sos-text-md)" }}>total testosterone</strong>,{" "}
-        <strong style={{ color: "var(--sos-text-md)" }}>SHBG</strong>, and (optionally){" "}
-        <strong style={{ color: "var(--sos-text-md)" }}>albumin</strong>. Everything runs in
-        your browser. Lab entries stay on this device.
+        Enter <strong>total testosterone</strong> and <strong>SHBG</strong> from the same blood draw.
+        Albumin is optional. If you leave it blank, the estimate assumes 4.3 g/dL.
+        Your entries stay in this browser.
       </p>
 
       <div className="ft-mode sos-seg" role="group" aria-label="Calculator mode">
@@ -251,7 +251,7 @@ export function FreeTestosteroneCalc() {
       <form
         className="sos-frame__body"
         autoComplete="off"
-        onChange={() => setSaved("idle")}
+        onChange={() => { setSaved("idle"); setStamp(""); }}
         onSubmit={(e) => {
           e.preventDefault();
           calculate();
@@ -371,7 +371,11 @@ export function FreeTestosteroneCalc() {
           </button>
           {valid && !result && <span role="alert">Cannot estimate these values. Check the numbers and units.</span>}
           {!valid && (
-            <span className="sos-q-num">Enter total testosterone and SHBG</span>
+            <span className="sos-q-num">{totalT && !(tt > 0) ? "Total testosterone must be greater than zero."
+              : shbg && !(sh > 0) ? "SHBG must be greater than zero."
+              : albumin && !(albRaw > 0) ? "Albumin must be positive or blank."
+              : !totalT && !shbg ? "Enter total testosterone and SHBG"
+              : !totalT ? "Enter total testosterone" : "Enter SHBG"}</span>
           )}
         </div>
       </form>
@@ -386,9 +390,9 @@ export function FreeTestosteroneCalc() {
           aria-live="polite"
           className="sos-readout"
         >
-          <p className="sos-kicker" style={{ marginBottom: "18px" }}>
+          <h2 className="sos-kicker" style={{ marginBottom: "18px" }}>
             {research ? "Hypothetical result · Research beta" : scenario.active ? "Example result" : "Your result"}
-          </p>
+          </h2>
 
           <div className="calculator-totals ft-totals">
             <div>
@@ -421,8 +425,40 @@ export function FreeTestosteroneCalc() {
             </div>
           </div>
 
+          {!research && !scenario.active && saved === "idle" && (
+            <p className="calculator-hint">Live preview. Select Calculate free T again to update your saved packet.</p>
+          )}
+          <div className="calc-actions">
+            <button type="button" className="sos-btn sos-btn--ghost" aria-pressed={Boolean(pinned)}
+              onClick={() => {
+                if (!pinned) trackSafeEvent("estimate_pinned", { tool: "free-testosterone" });
+                setPinned(pinned ? null : result);
+              }}>
+              {pinned ? "Clear comparison" : "Pin result"}
+            </button>
+            <button type="button" className="sos-btn sos-btn--ghost"
+              onClick={() => document.getElementById("totalT")?.focus()}>Edit inputs</button>
+          </div>
+          {pinned && (
+            <section className="estimate-change" aria-label="Compare testosterone estimates">
+              <h3>What changed</h3>
+              <p>Change an input above. The pinned estimate stays on this page only.</p>
+              <table>
+                <thead><tr><th>ng/dL</th><th>Pinned</th><th>Current</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Free</th><td>{fmt(pinned.freeNgdl)}</td><td>{fmt(result.freeNgdl)}</td></tr>
+                  <tr><th scope="row">Bioavailable</th><td>{fmt(pinned.bioNgdl)}</td><td>{fmt(result.bioNgdl)}</td></tr>
+                </tbody>
+              </table>
+            </section>
+          )}
           <figure className="ft-panel ft-binding">
             <figcaption>Estimated shares of total testosterone</figcaption>
+            <div className="binding-total" aria-hidden="true">
+              <i style={{ width: result.freePct + "%" }} />
+              <i style={{ width: (result.bioPct - result.freePct) + "%" }} />
+              <i style={{ width: (100 - result.bioPct) + "%" }} />
+            </div>
             {[
               ["Free", result.freePct],
               ["Albumin-bound", result.bioPct - result.freePct],
@@ -431,7 +467,7 @@ export function FreeTestosteroneCalc() {
               <div key={label}>
                 <span>{label}</span>
                 <strong>{Number(pct) > 0 && Number(pct) < 0.05 ? "<0.1" : fmt(Number(pct), 1)}%</strong>
-                <div aria-hidden="true"><i style={{ width: pct + "%" }} /></div>
+
               </div>
             ))}
             <p className="sos-note">The Vermeulen model estimates these shares from your inputs. Free and albumin-bound testosterone together make up the bioavailable estimate. Rounding may affect the sum.</p>
@@ -482,7 +518,7 @@ export function FreeTestosteroneCalc() {
             </Link>
           </div>
 
-          <PrepPacketBanner
+          <PrepPacketBanner logBaseline
             status={saved}
             label="Lab snapshot added to your Clinician Prep Packet"
           />
@@ -536,14 +572,7 @@ export function FreeTestosteroneCalc() {
                   ? "Hypothetical values for discussion. These are not patient lab results."
                   : "Estimated from lab values using the Vermeulen method. Review the result alongside symptoms and the lab’s reference range."}
               </p>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: "24px",
-                  margin: "18px 0",
-                }}
-              >
+              <div className="lab-report-columns">
                 <div>
                   <p className="sos-letterhead__legend-title" style={{ margin: "0 0 8px" }}>
                     Inputs
@@ -576,8 +605,9 @@ export function FreeTestosteroneCalc() {
                   </table>
                 </div>
               </div>
+              <p><strong>For discussion</strong> · Would the draw timing{!albumin.trim() && " or assumed albumin"} affect how you interpret this estimate?</p>
               {comparison && <p>Free T · {comparison.text} · user-supplied Vermeulen interval</p>}
-              <p style={{ display: "flex", alignItems: "center", gap: "10px", margin: 0 }}>
+              <p className="calc-report-evidence">
                 <EvidenceBadge grade="established" />
                 <span>
                   The Vermeulen calculation is a validated estimate of free

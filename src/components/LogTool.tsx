@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { BaselineReview, LogGuide } from "./LogGuide";
 import { LogTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { EmptyState } from "@/components/EmptyState";
@@ -64,7 +65,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="sos-frame sos-frame--pad sos-log-section" id={`log-step-${num}`} aria-labelledby={`log-title-${num}`}>
+    <section className="sos-frame sos-frame--pad sos-log-section" tabIndex={-1} id={`log-step-${num}`} aria-labelledby={`log-title-${num}`}>
       <div className="sos-log-section-head">
         <h2 id={`log-title-${num}`}>
           <span aria-hidden="true">{num.padStart(2, "0")}</span>
@@ -176,7 +177,13 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   }
 
   if (!log) {
+    function start(patch: Partial<Log["baseline"]> = {}) {
+      const blank = newLog();
+      commit({ ...blank, baseline: { ...blank.baseline, ...patch } });
+      requestAnimationFrame(() => document.getElementById("log-step-1")?.focus());
+    }
     return (
+      <>
       <EmptyState
         className="sos-log-empty"
         title="Start your log"
@@ -186,7 +193,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               type="button"
               className="sos-btn sos-btn--primary"
               style={{ border: "none", cursor: "pointer" }}
-              onClick={() => commit(newLog())}
+              onClick={() => start()}
             >
               Start a log
             </button>
@@ -225,6 +232,8 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           ) : null
         }
       />
+      <BaselineReview copy={start} />
+      </>
     );
   }
 
@@ -387,6 +396,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           This browser couldn&apos;t save your changes. Download a backup before closing or reloading this page.
         </ErrorState>
       )}
+      <LogGuide log={log} sorted={sorted} />
       <nav className="sos-log-steps" aria-label="Log sections">
         <a href="#log-step-1">Baseline</a>
         <a href="#log-step-2">Intervention</a>
@@ -402,6 +412,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           <Link href="/tools/erectile-function-score">the self-check</Link> and
           record the score.
         </p>
+        <BaselineReview baseline={log.baseline} copy={setBaseline} />
         <div style={{ display: "grid", gap: "0 16px", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
           <Field label="Date">
             <input
@@ -771,7 +782,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
       <LogTimeline log={log} />
 
       {/* clinician export */}
-      <div className="sos-clinician" style={{ marginTop: "30px" }}>
+      <div id="log-report" tabIndex={-1} className="sos-clinician" style={{ marginTop: "30px" }}>
         <div
           style={{
             display: "flex",

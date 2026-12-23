@@ -377,7 +377,7 @@ export function ShimTool() {
           </button>
         </div>
 
-        <PrepPacketBanner
+        <PrepPacketBanner logBaseline
           status={saved}
           label="SHIM score added to your Clinician Prep Packet"
         />

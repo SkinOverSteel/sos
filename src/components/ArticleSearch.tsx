@@ -3,8 +3,7 @@
 import { Icon } from "@/components/graphics/Icon";
 
 import { useEffect, useRef, useState } from "react";
-import type { Article } from "@/lib/articles";
-import { matchesArticle } from "@/lib/article-search";
+import { matchesArticle, type SearchArticle } from "@/lib/article-search";
 import { seriesLabels } from "@/lib/after-hours";
 import { evidence } from "@/assets/brand/signals";
 
@@ -15,7 +14,7 @@ export function ArticleSearch() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
-  const [articles, setArticles] = useState<Article[] | null>(null);
+  const [articles, setArticles] = useState<SearchArticle[] | null>(null);
   const [failed, setFailed] = useState(false);
   const needle = query.trim().toLowerCase();
   const results = open && articles ? articles.filter(a => matchesArticle(a, needle)) : [];
@@ -25,10 +24,14 @@ export function ArticleSearch() {
     dialog.current?.showModal();
     input.current?.focus();
     input.current?.select();
-    // Keep the launcher and input immediate. The module is cached across opens.
+    if (articles) return;
     setFailed(false);
-    import("@/lib/articles")
-      .then(library => setArticles(library.articles))
+    fetch("/article-index.json")
+      .then(response => {
+        if (!response.ok) throw new Error("Search unavailable");
+        return response.json();
+      })
+      .then(setArticles)
       .catch(() => setFailed(true));
   }
 

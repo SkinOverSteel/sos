@@ -113,3 +113,31 @@ test("map and article links navigate on demand, including series fragments", asy
   await expect(page).toHaveURL(/\/reputation-vs-label#miami-after-hours$/);
   await expect(page.locator("#miami-after-hours")).toBeInViewport();
 });
+
+for (const width of [390, 1440]) {
+  test(`homepage images, fonts and on-demand search stay lean at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const indexes: string[] = [];
+    page.on("request", req => {
+      if (req.url().includes("/article-index.json")) indexes.push(req.url());
+    });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const sizes = await page.evaluate(() => {
+      const entries = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
+      const total = (pattern: RegExp) => entries.filter(e => pattern.test(e.name))
+        .reduce((sum, entry) => sum + entry.decodedBodySize, 0);
+      return { fonts: total(/\.woff2$/), plate: total(/heart-steel/), css: total(/\.css$/) };
+    });
+    expect(sizes.fonts).toBeGreaterThan(0);
+    expect(sizes.fonts).toBeLessThan(290 * 1024);
+    expect(sizes.plate).toBeGreaterThan(0);
+    expect(sizes.plate).toBeLessThan(32 * 1024);
+    expect(sizes.css).toBeLessThan(155 * 1024);
+    expect(indexes).toHaveLength(0);
+    await page.getByRole("link", { name: "Search articles" }).click();
+    await page.getByRole("combobox").fill("testosterone");
+    await expect(page.getByRole("option").first()).toBeVisible();
+    expect(indexes).toEqual(["http://localhost:3111/article-index.json"]);
+  });
+}

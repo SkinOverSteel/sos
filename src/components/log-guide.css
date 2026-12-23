@@ -1,0 +1,31 @@
+.log-review, .log-guide {
+  margin-block: 16px;
+  border-block: 1px solid var(--journal-rule);
+  color: var(--journal-body);
+  font: 16px/1.5 var(--sos-sans);
+  overflow-wrap: anywhere;
+}
+.log-review summary {
+  cursor: pointer;
+  padding-block: 14px;
+  color: var(--journal-ink);
+  font-weight: 600;
+}
+.log-review > :is(p, div, a) { display: block; margin-bottom: 16px; }
+.log-review > div { padding: 16px; background: var(--journal-paper); border-left: 3px solid var(--sos-copper); }
+.log-review button { margin-top: 12px; }
+.log-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 24px;
+  padding-block: 20px;
+}
+.log-guide h3 { margin-block: 8px; }
+.log-guide h3 a { color: var(--journal-ink); }
+.log-guide a, .log-review a { text-decoration: underline; text-underline-offset: 3px; }
+.log-guide p + p { margin-top: 12px; }
+.log-guide table { width: 100%; margin-top: 12px; text-align: right; }
+.log-guide th { font: 500 14px/1.4 var(--sos-sans); }
+.log-guide th:first-child { text-align: left; }
+.log-guide :is(td, th) { padding: 7px 3px; border-block-end: 1px solid var(--journal-rule); }
+.log-guide td { font: 600 18px/1.3 var(--sos-mono); color: var(--journal-ink); }

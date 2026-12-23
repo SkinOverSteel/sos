@@ -55,16 +55,23 @@ export default function Home() {
                 <span>{sourceCount} cited sources</span>
               </Link>
             </div>
-            <Image
-              className="sos-home__plate"
-              src="/editorial/heart-steel.webp"
-              alt="Engraved human heart with the branching coronary arteries traced in copper."
-              width={1000}
-              height={800}
-              unoptimized
-              fetchPriority="high"
-              loading="eager"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/editorial/heart-steel-520.avif 520w, /editorial/heart-steel-800.avif 800w, /editorial/heart-steel-1000.avif 1000w"
+                sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1240px) 42vw, 501px"
+              />
+              <Image
+                className="sos-home__plate"
+                src="/editorial/heart-steel.webp"
+                alt="Engraved human heart with the branching coronary arteries traced in copper."
+                width={1000}
+                height={800}
+                unoptimized
+                fetchPriority="high"
+                loading="eager"
+              />
+            </picture>
           </div>
           <div className="signal-rule"><MorseSOS /></div>
         </div>
