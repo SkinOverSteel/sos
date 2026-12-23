@@ -173,6 +173,6 @@ section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
 @media screen and (max-width: 640px) {
   .lab-report-columns { grid-template-columns: 1fr; gap: 12px; }
 }
-.calc-report-evidence { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
+.calc-report-evidence { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 0; }
 .calc-report-evidence .evidence-badge { flex: none; }
 .calc-report-evidence > span:last-child { flex: 1 1 240px; }

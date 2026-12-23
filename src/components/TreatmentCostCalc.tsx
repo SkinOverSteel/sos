@@ -168,7 +168,7 @@ function ExportRow({ k, v }: { k: string; v: string }) {
   return (
     <tr style={{ borderBottom: "1px solid var(--sos-line)" }}>
       <td style={{ padding: "6px 0", color: "var(--sos-text-lo)" }}>{k}</td>
-      <td style={{ padding: "6px 0", textAlign: "right", fontWeight: 700, color: "var(--sos-text-hi)" }}>{v}</td>
+      <td style={{ padding: "6px 0 6px 6px", width: "44%", textAlign: "right", fontWeight: 700, color: "var(--sos-text-hi)" }}>{v}</td>
     </tr>
   );
 }
