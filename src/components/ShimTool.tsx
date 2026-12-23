@@ -1,4 +1,5 @@
 "use client";
+import { ReadyForm } from "./ReadyForm";
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -219,7 +220,7 @@ export function ShimTool() {
         <span>IIEF-5 / SHIM · 5 items</span>
         <span>Rosen 1999 · local only</span>
       </div>
-      <form
+      <ReadyForm
         className="sos-frame__body"
         onSubmit={(e) => {
           e.preventDefault();
@@ -272,7 +273,7 @@ export function ShimTool() {
             {answeredCount} of {QUESTIONS.length} answered
           </span>
         </div>
-      </form>
+      </ReadyForm>
       </div>
 
       {shown && band && (

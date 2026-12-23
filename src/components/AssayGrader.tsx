@@ -1,4 +1,5 @@
 "use client";
+import { ReadyForm } from "./ReadyForm";
 
 import "./journal-calculator.css";
 import "./journal-worksheets.css";
@@ -131,7 +132,7 @@ export function AssayGrader() {
         <span>Androgen assay grader</span>
         <span>Endocrine Society 2018 · local only</span>
       </div>
-      <form
+      <ReadyForm
         className="sos-frame__body"
         onSubmit={(e) => {
           e.preventDefault();
@@ -180,7 +181,7 @@ export function AssayGrader() {
             Grade this panel
           </button>
         </div>
-      </form>
+      </ReadyForm>
       </div>
 
       {result ? (

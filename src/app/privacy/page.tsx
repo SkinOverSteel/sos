@@ -148,7 +148,10 @@ export default function PrivacyPage() {
           and outbound links to hormonepanel.com and directory providers. Those counts record
           which link was used and on which page. We also count actions such as
           running the testosterone calculator or pinning a lab or cost estimate for comparison.
-          Those events exclude lab values, results and prices. We exclude the Log, Vault, appointment sheet,
+          Those events exclude lab values, results and prices. On the home,
+          library and tools landing pages, we also count broad ratings for
+          loading speed, responsiveness and layout stability. These ratings
+          exclude input values and clicked elements. We exclude the Log, Vault, appointment sheet,
           prep packet, support, location tools and erectile function score
           from page and event tracking. We strip query strings and fragments
           from analytics page URLs. Vercel Analytics is
