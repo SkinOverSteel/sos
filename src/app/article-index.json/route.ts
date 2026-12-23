@@ -1,10 +1,31 @@
 import { articles } from "@/lib/articles";
-import type { SearchArticle } from "@/lib/article-search";
+import { liveTools } from "@/lib/tools";
+import { labCostGuides } from "@/lib/lab-cost-guides";
+import { LAB_PANELS } from "@/lib/labs";
+import type { SearchArticle, SearchResource } from "@/lib/article-search";
 
-// One cacheable index for all searches. Queries never leave the browser.
 export const dynamic = "force-static";
 
+const aliases: Record<string, string> = {
+  "erectile-function-score": "SHIM IIEF 5 erection score ED self check",
+  "free-testosterone": "free testosterone calculator SHBG",
+  "treatment-cost": "TRT cost calculator treatment ED viagra sildenafil cialis tadalafil",
+  "appointment-sheet": "visit prep questions",
+};
+
 export function GET() {
-  return Response.json(articles.map(({ slug, title, deck, summary, section, grade, afterHoursSeries }): SearchArticle =>
-    ({ slug, title, deck, summary, section, grade, afterHoursSeries })));
+  const library = articles.map(({ slug, title, deck, summary, section, grade, afterHoursSeries }): SearchArticle =>
+    ({ slug, title, deck, summary, section, grade, afterHoursSeries }));
+  const resources: SearchResource[] = [
+    ...liveTools.map(({slug, title, blurb}): SearchResource => ({
+      href: "/tools/" + slug, title, deck: blurb, keywords: aliases[slug], section: "Tool",
+    })),
+    ...labCostGuides.map(({slug, title, description}): SearchResource => ({
+      href: "/guides/labs-and-cost/" + slug, title, deck: description, section: "Guide",
+    })),
+    ...LAB_PANELS.map(({id, title, lede}): SearchResource => ({
+      href: "/labs#" + id, title, deck: lede, section: "Checklist", keywords: "lab checklist",
+    })),
+  ];
+  return Response.json([...library, ...resources]);
 }

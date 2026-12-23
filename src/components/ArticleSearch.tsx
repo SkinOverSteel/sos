@@ -3,7 +3,7 @@
 import { Icon } from "@/components/graphics/Icon";
 
 import { useEffect, useRef, useState } from "react";
-import { matchesArticle, type SearchArticle } from "@/lib/article-search";
+import { destination, searchIndex, type SearchItem } from "@/lib/article-search";
 import { seriesLabels } from "@/lib/after-hours";
 import { evidence } from "@/assets/brand/signals";
 
@@ -14,13 +14,14 @@ export function ArticleSearch() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
-  const [articles, setArticles] = useState<SearchArticle[] | null>(null);
+  const [articles, setArticles] = useState<SearchItem[] | null>(null);
   const [failed, setFailed] = useState(false);
   const needle = query.trim().toLowerCase();
-  const results = open && articles ? articles.filter(a => matchesArticle(a, needle)) : [];
+  const results = open && articles ? searchIndex(articles, needle) : [];
 
   function show() {
     setOpen(true);
+    setActive(0);
     dialog.current?.showModal();
     input.current?.focus();
     input.current?.select();
@@ -51,18 +52,18 @@ export function ArticleSearch() {
       document.removeEventListener("keydown", shortcut);
       link?.removeAttribute("aria-keyshortcuts");
     };
-  }, []);
+  }, [articles]);
 
   return (
     <>
-      <a ref={launcher} className="search-launch" href="/learn" aria-label="Search articles"
+      <a ref={launcher} className="search-launch" href="/learn" aria-label="Search articles, tools and guides"
         onClick={event => { event.preventDefault(); show(); }}>
         <Icon>
           <circle cx="10" cy="10" r="7" /><path d="M15 15l7 7" />
         </Icon>
         <span>Search</span>
       </a>
-      <dialog ref={dialog} className="article-search" aria-label="Search articles" onClose={() => {
+      <dialog ref={dialog} className="article-search" aria-label="Search articles, tools and guides" onClose={() => {
         setOpen(false);
         launcher.current?.focus();
       }} onKeyDown={event => {
@@ -75,14 +76,14 @@ export function ArticleSearch() {
         }
       }}>
         <div className="flex gap-3">
-          <input type="search" className="min-w-0 flex-1" aria-label="Search the library" placeholder="Search the library"
+          <input type="search" className="min-w-0 flex-1" aria-label="Search the library" placeholder="Articles, tools and guides"
             role="combobox" aria-controls="matches" aria-expanded={open} aria-autocomplete="list"
             aria-activedescendant={results.length ? "match-"+active : undefined}
             ref={input} value={query} onChange={e => { setQuery(e.target.value); setActive(0); dialog.current?.querySelector("ul")?.scrollTo(0,0); }}
             onKeyDown={e => {
               if (e.key === "Escape") { e.preventDefault(); dialog.current?.close(); }
               if (!results.length) return;
-              if (e.key === "Enter") window.location.assign("/learn/" + results[active].slug);
+              if (e.key === "Enter") window.location.assign(destination(results[active]));
               if (!["ArrowDown","ArrowUp"].includes(e.key)) return;
               e.preventDefault();
               const next = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
@@ -94,12 +95,23 @@ export function ArticleSearch() {
         <p role="status" className="my-3">
           {failed ? <>Search unavailable. <a href="/learn">Browse the library</a></>
             : articles && !results.length ? <>No results. <a href="/learn">Browse the library</a> or <a href="/glossary">check the glossary</a>.</>
-            : articles ? `${results.length} results` : "Loading articles…"}
+            : articles ? `${results.length} results` : "Loading search…"}
         </p>
-        <ul id="matches" role="listbox" aria-label="Matching articles">
-          {results.map((a,i) => <li key={a.slug} role="option" id={"match-"+i} aria-selected={i===active}>
-            <a href={"/learn/"+a.slug} tabIndex={-1}>{a.title}
-              <small className="block">{a.section} · {evidence[a.grade].label} · {a.afterHoursSeries ? seriesLabels[a.afterHoursSeries] : "Standalone"}</small>
+        {articles && (!needle || !results.length) && (
+          <div className="search-ideas" aria-label="Suggested searches" role="group">
+            {["ED", "Blood work", "Free T", "TRT cost"].map(term =>
+              <button type="button" key={term} onClick={() => {
+                setActive(0);
+                setQuery(term);
+                input.current?.focus();
+                dialog.current?.querySelector("ul")?.scrollTo(0,0);
+              }}>{term}</button>)}
+          </div>
+        )}
+        <ul id="matches" role="listbox" aria-label="Matching articles and resources">
+          {results.map((a,i) => <li key={destination(a)} role="option" id={"match-"+i} aria-selected={i===active}>
+            <a href={destination(a)} tabIndex={-1}>{a.title}
+              <small className="block">{a.section}{"grade" in a && <> · {evidence[a.grade].label} · {a.afterHoursSeries ? seriesLabels[a.afterHoursSeries] : "Standalone"}</>}</small>
             </a>
           </li>)}
         </ul>

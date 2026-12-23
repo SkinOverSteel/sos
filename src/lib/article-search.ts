@@ -1,9 +1,61 @@
 import type { Article } from "./articles";
 
 export type SearchArticle = Pick<Article, "slug" | "title" | "deck" | "summary" | "section" | "grade" | "afterHoursSeries">;
+export type SearchResource = {
+  href: string;
+  title: string;
+  deck: string;
+  section: "Tool" | "Checklist" | "Guide" | "Topic";
+  keywords?: string;
+};
+export type SearchItem = SearchArticle | SearchResource;
+
+export const destination = (item: SearchItem) =>
+  "href" in item ? item.href : "/learn/" + item.slug;
+
+// Apply the same vocabulary on both sides. In particular ED must never
+// match the last two letters of an unrelated word.
+function terms(value: string) {
+  return value.toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\berectile (dysfunction|function)\b/g, "ed")
+    .replace(/\btestosterone (replacement )?therapy\b/g, "trt")
+    .replace(/\b(low|free|total) t\b/g, "$1 testosterone")
+    .replace(/\b(blood ?work|blood tests?|lab tests?|labs?|blood panels?)\b/g, "lab")
+    .replace(/\b(glp 1|glp1)\b/g, "glp1")
+    .replace(/\b(costs?|prices?|pricing|how much)\b/g, "cost")
+    .replace(/\b(estimate|estimator|calculate)\b/g, "calculator")
+    .replace(/\b(what|how|is|are|a|an|the|of|do|does|i|to|need|for|my)\b/g, " ")
+    .split(/\s+/).filter(Boolean);
+}
+
+function rank(item: SearchItem, tokens: string[]) {
+  const title = terms(item.title);
+  const keywords = terms("keywords" in item ? item.keywords ?? "" : "");
+  const body = terms([item.deck, "summary" in item ? item.summary : item.section].join(" "));
+  let score = 0;
+  for (const token of tokens) {
+    const match = (word: string) => word === token || (token.length >= 4 && word.startsWith(token));
+    if (title.includes(token)) score += 10;
+    else if (keywords.some(match)) score += 8;
+    else if (title.some(match)) score += 6;
+    else if (body.some(match)) score += 2;
+    else return 0;
+  }
+  return score + (title.join(" ") === tokens.join(" ") ? 20 : 0);
+}
+
+export function searchIndex(items: SearchItem[], query: string) {
+  if (!query.trim()) return items.filter(item => "slug" in item);
+  const tokens = [...new Set(terms(query))];
+  if (!tokens.length) return [];
+  return items.map(item => ({ item, score: rank(item, tokens) }))
+    .filter(row => row.score > 0)
+    .sort((a,b) => b.score - a.score)
+    .map(row => row.item);
+}
 
 export function matchesArticle(article: SearchArticle, needle: string) {
-  return !needle || [article.title, article.deck, article.summary].some(
-    text => text.toLowerCase().includes(needle),
-  );
+  const tokens = terms(needle);
+  return !needle || (tokens.length > 0 && rank(article, tokens) > 0);
 }

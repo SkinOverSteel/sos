@@ -282,3 +282,14 @@ html .comparison { max-width: 1040px; }
   .compare-box, .compare-bar { display: none; }
   .matrix :is(th,td) { padding: 5px; font-size: 10pt; }
 }
+
+.search-ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.search-ideas button {
+  padding: 8px 12px;
+  min-height: 42px;
+  border: 1px solid var(--sos-line);
+  background: var(--sos-e2);
+  color: var(--sos-text-hi);
+  cursor: pointer;
+}
+.search-ideas button:hover { border-color: var(--sos-copper); }
