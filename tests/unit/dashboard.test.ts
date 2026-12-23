@@ -22,3 +22,14 @@ describe("progress review", () => {
     }
   });
 });
+
+it("compares adjacent periods without counting any day twice", () => {
+  const log = newLog();
+  log.checkins = ["2024-01-30","2024-01-31","2024-02-29","2024-03-01","2024-03-30","2024-03-31"].map((date,i) => ({
+    id:String(i), date, firmness:i<3 ? 2 : 4, confidence:3, notes:"", sideEffects:"",
+  }));
+  const result = summarize(log,30,"2024-03-30",[]);
+  expect(result).toMatchObject({start:"2024-03-01",end:"2024-03-30",count:2,firmness:"4.0"});
+  expect(result.previous).toMatchObject({start:"2024-01-31",end:"2024-02-29",count:2,firmness:"2.0"});
+  expect(summarize(newLog(),30,"2024-03-30",[]).previous.firmness).toBe("—");
+});

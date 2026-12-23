@@ -1,3 +1,5 @@
+import { parseImport } from "@/lib/log";
+
 /**
  * "Save to Vault": move this browser's log into the member's account.
  *
@@ -29,18 +31,13 @@ export async function saveLocalToVault(
 
   // The Vault protocol has no destination for a longitudinal lab history.
   // Keep the original local record intact, including edits from another tab.
-  let payload = raw;
-  let keepLocal = false;
-  try {
-    const record = JSON.parse(raw);
-    if (record && Object.hasOwn(record, "labHistory")) {
-      keepLocal = record.labHistory?.length !== 0;
-      delete record.labHistory;
-      payload = JSON.stringify(record);
-    }
-  } catch {
-    // Preserve the original server-side validation for legacy input.
+  const record = parseImport(raw);
+  if (!record) {
+    return { ok: false, error: "This Log could not be read. No data was sent. Keep your browser copy and check your backup.", cleared: false };
   }
+  const { labHistory, ...protocol } = record;
+  const keepLocal = Boolean(labHistory?.length);
+  const payload = labHistory ? JSON.stringify(protocol) : raw;
   let result: ImportResult;
   try {
     result = await send(payload);

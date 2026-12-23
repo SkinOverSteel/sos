@@ -61,3 +61,19 @@
 .log-visit { margin-block: 18px; }
 .log-pairs span { display: inline-block; }
 .log-dashboard input[type="checkbox"] { accent-color: var(--journal-ink); width: 18px; height: 18px; vertical-align: middle; }
+
+.rating-comparison { width: 100%; break-inside: avoid; border-collapse: collapse; text-align: right; }
+.rating-comparison caption { text-align: left; font-weight: 600; padding-block: 8px; }
+.rating-comparison :is(th,td) { padding: 10px 4px; border-bottom: 1px solid var(--journal-rule); }
+.rating-comparison th { font: 500 14px/1.4 var(--sos-sans); }
+.rating-comparison th:first-child { text-align: left; }
+.rating-comparison span { display: block; font-weight: 400; }
+.rating-comparison td { font: 600 18px/1.3 var(--sos-mono); }
+.lab-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--journal-rule); padding-block: 12px; }
+.lab-row span { flex: 1 0 min(100%, 250px); }
+@media screen and (max-width: 520px) {
+  .rating-comparison :is(th,td) { padding: 8px 2px; }
+  .rating-comparison th { font-size: 13px; }
+  .rating-comparison th:first-child { width: 41%; }
+  .rating-comparison td { font-size: 16px; }
+}

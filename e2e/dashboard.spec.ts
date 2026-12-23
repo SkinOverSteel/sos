@@ -28,3 +28,29 @@ test("lab comparisons group units, persist and require consent for the sheet",as
   await panel.getByRole("button",{name:"Remove reading"}).first().click();
   await expect(panel.locator(".log-pairs b")).toHaveText(["450","520"]);
 });
+
+test("a correction can be cancelled and saving clears report consent",async ({page})=>{
+  await page.goto("/log");
+  await page.getByRole("button",{name:"Start a log"}).click();
+  const panel = page.locator(".log-dashboard");
+  const press = (name:string) => panel.getByRole("button",{name,exact:true}).click();
+  await panel.getByText(/Lab history/).first().click();
+  await panel.getByLabel("Day on report").fill("2025-02-02");
+  const field = panel.getByLabel("Lab value");
+  await field.fill("512");
+  await press("Add reading");
+  await panel.getByRole("checkbox").check();
+  await panel.getByText("All readings and corrections").click();
+  await press("Edit reading");
+  await expect(field).toBeFocused();
+  await field.fill("521");
+  await press("Cancel edit");
+  await expect(panel.locator(".log-pairs b")).toHaveText("512");
+  await press("Edit reading");
+  await field.fill("521");
+  await press("Save correction");
+  await expect(panel.getByRole("checkbox")).not.toBeChecked();
+  await expect(page.locator("#log-report .log-pairs")).toHaveCount(0);
+  await page.reload();
+  await expect(panel.locator(".log-pairs b")).toHaveText(["521"]);
+});
