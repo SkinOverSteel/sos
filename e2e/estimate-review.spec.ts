@@ -16,6 +16,9 @@ test("pinning a lab estimate keeps the first result local and the report current
   await expect(row.locator("td").last()).not.toHaveText(pinned);
   await expect(page.locator(".sos-clinician-print")).toContainText("400 ng/dL");
   await expect(page.locator(".sos-clinician-print")).toContainText("assumed albumin");
+  const badge = page.locator(".calc-report-evidence .evidence-badge");
+  await expect(badge).toBeVisible();
+  expect(await badge.evaluate(el => el.clientHeight)).toBeLessThan(45);
   await expect(page.getByText(/Live preview/)).toBeVisible();
   expect(await page.evaluate(() => JSON.parse(localStorage.sos_clinician_packet_v1).labSnapshot.totalT)).toBe(520);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

@@ -390,9 +390,9 @@ export function FreeTestosteroneCalc() {
           aria-live="polite"
           className="sos-readout"
         >
-          <p className="sos-kicker" style={{ marginBottom: "18px" }}>
+          <h2 className="sos-kicker" style={{ marginBottom: "18px" }}>
             {research ? "Hypothetical result · Research beta" : scenario.active ? "Example result" : "Your result"}
-          </p>
+          </h2>
 
           <div className="calculator-totals ft-totals">
             <div>
@@ -607,7 +607,7 @@ export function FreeTestosteroneCalc() {
               </div>
               <p><strong>For discussion</strong> · Would the draw timing{!albumin.trim() && " or assumed albumin"} affect how you interpret this estimate?</p>
               {comparison && <p>Free T · {comparison.text} · user-supplied Vermeulen interval</p>}
-              <p style={{ display: "flex", alignItems: "center", gap: "10px", margin: 0 }}>
+              <p className="calc-report-evidence">
                 <EvidenceBadge grade="established" />
                 <span>
                   The Vermeulen calculation is a validated estimate of free

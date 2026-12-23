@@ -538,9 +538,9 @@ export function TreatmentCostCalc() {
             aria-live="polite"
             className="sos-readout"
           >
-            <p className="sos-kicker" style={{ marginBottom: "18px" }}>
+            <h2 className="sos-kicker" style={{ marginBottom: "18px" }}>
               {scenario.active ? "Example estimate" : "Your estimate"}
-            </p>
+            </h2>
 
             <div className="calculator-totals">
               <div>
@@ -699,7 +699,7 @@ export function TreatmentCostCalc() {
                   </tbody>
                 </table>
                 {calc.total > 0 && <p><strong>Largest annual cost · {largest.k}</strong> {quoteQuestions[largest.k]}</p>}
-                <p style={{ display: "flex", alignItems: "center", gap: "10px", margin: 0 }}>
+                <p className="calc-report-evidence">
                   <EvidenceBadge grade="established" />
                   <span>
                     Costs are market estimates, not clinical evidence. Drug, dose, and channel
