@@ -1,46 +1,54 @@
 import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { Kind, Poi } from "@/lib/nearme";
+import { parseStatePois, stateByCode, type City, type Kind, type Poi } from "@/lib/nearme";
 import { DATA_BASE, dataUrl } from "@/lib/nearme-data";
 
-/**
- * Build-time access to the per-state POI shards for the programmatic pages.
- * Reads the local file when the ETL output is present, otherwise the same
- * shard the browser would fetch from the data store, so the two can never
- * disagree.
- */
+// Share one validated state file across its cities. Never retain a failed
+// request or a partial export as the permanent result for a state.
 const cache = new Map<string, Promise<Poi[]>>();
-let warned = false;
 
 export function statePois(state: string): Promise<Poi[]> {
   const st = state.toUpperCase();
-  let p = cache.get(st);
-  if (!p) {
-    p = load(st);
-    cache.set(st, p);
+  let pending = cache.get(st);
+  if (!pending) {
+    pending = load(st).catch(error => {
+      cache.delete(st);
+      throw error;
+    });
+    cache.set(st, pending);
   }
-  return p;
+  return pending;
 }
 
 async function load(st: string): Promise<Poi[]> {
-  const local = path.join(process.cwd(), "public", "data", "nearme", "pois", `${st}.json`);
+  const summary = stateByCode(st);
+  if (!summary) throw new Error("Unknown state");
+  const local = path.join(process.cwd(), "public", "data", "nearme", "pois", st + ".json");
+  let data: unknown;
   if (existsSync(local)) {
-    return JSON.parse(readFileSync(local, "utf8")) as Poi[];
+    data = JSON.parse(readFileSync(local, "utf8"));
+  } else if (DATA_BASE.startsWith("http")) {
+    // Cache only after validation, so even malformed HTTP 200s can recover.
+    const r = await fetch(dataUrl("pois/" + st + ".json"), {signal: AbortSignal.timeout(15000)});
+    if (r.status !== 200) throw new Error("State file HTTP " + r.status);
+    data = await r.json();
+  } else {
+    throw new Error("Missing local file. Run the ETL or set NEXT_PUBLIC_NEARME_DATA_BASE.");
   }
-  if (DATA_BASE.startsWith("http")) {
-    const r = await fetch(dataUrl(`pois/${st}.json`), { cache: "force-cache" });
-    if (r.ok) return (await r.json()) as Poi[];
-  }
-  if (!warned) {
-    warned = true;
-    console.warn(`[near-me] no POI shards: run the ETL or set NEXT_PUBLIC_NEARME_DATA_BASE (looked for ${local})`);
-  }
-  return [];
+  const rows = parseStatePois(data, st);
+  if (rows.length !== summary.total) throw new Error("State file and summary counts differ");
+  return rows;
 }
 
-export async function poisInCity(state: string, city: string, kind: Kind): Promise<Poi[]> {
-  return (await statePois(state))
-    .filter((p) => p.c === city && p.k === kind)
-    .sort((a, b) => b.cf - a.cf || a.n.localeCompare(b.n));
+export async function poisInCity(city: City, kind: Kind): Promise<Poi[]> {
+  const pending = statePois(city.state);
+  const rows = (await pending).filter(p => p.c === city.city && p.k === kind);
+  // A partial refresh can move a record between cities without changing
+  // the state total. Drop only the bad promise so a reload can recover.
+  if (rows.length !== city.counts[kind]) {
+    if (cache.get(city.state) === pending) cache.delete(city.state);
+    throw new Error("City file and summary counts differ");
+  }
+  return rows.sort((a, b) => b.cf - a.cf || a.n.localeCompare(b.n));
 }

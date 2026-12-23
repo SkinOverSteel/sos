@@ -37,3 +37,11 @@ test("a timeout or temporary outage never marks a source missing", async () => {
   assert.deepEqual(await probe(source), {result:"unverified", reason:"network"});
   assert.deepEqual(await probe(source), {result:"unverified", reason:503});
 });
+
+test("transformed and empty responses require confirmation before counting a link", async () => {
+  const {probe, methods} = simulate(203, 203, 204, 204, 203, 200);
+  assert.deepEqual(await probe(source), {result:"unverified", reason:203});
+  assert.deepEqual(await probe(source), {result:"unverified", reason:204});
+  assert.equal((await probe(source)).result, "verified");
+  assert.deepEqual(methods, ["HEAD", "GET", "HEAD", "GET", "HEAD", "GET"]);
+});

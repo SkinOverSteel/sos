@@ -12,7 +12,8 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.deployment_status.state == 'success' &&
       github.event.deployment.environment == 'Production')
-    runs-on: ubuntu-latest
+    # Optional approved egress for the public-domain check only.
+    runs-on: ${{ vars.PRODUCTION_CHECK_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -39,4 +40,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --experimental-strip-types scripts/check-links.mjs
+      - run: node scripts/check-coverage.mjs
+        env:
+          NEXT_PUBLIC_NEARME_DATA_BASE: https://vkjdtmbzzqg4pfot.public.blob.vercel-storage.com/data/nearme
+      - if: ${{ !cancelled() }}
+        run: node --experimental-strip-types scripts/check-links.mjs

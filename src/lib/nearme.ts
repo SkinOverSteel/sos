@@ -162,7 +162,7 @@ export function nearest(pool: Poi[], lat: number, lon: number, kind: Kind, limit
 }
 
 export function priceLabel(p: Poi): { text: string; member: boolean } {
-  if (p.pr) return { text: `$${p.pr.low}–$${p.pr.high}/mo · ${p.pr.n} reports`, member: true };
+  if (p.pr && p.pr.n >= 3) return { text: `$${p.pr.low}–$${p.pr.high}/mo · ${p.pr.n} reports`, member: true };
   const d = PUBLISHED_PRICE[p.k];
   return { text: `$${d.low}–$${d.high}${d.unit}`, member: false };
 }
@@ -195,7 +195,7 @@ export function miiOpacity(mii: number): number {
 }
 
 export function confidenceLabel(cf: number): string {
-  if (cf >= 0.85) return "licensed / verified";
+  if (cf >= 0.85) return "strong match";
   if (cf >= 0.6) return "specialty match";
   return "keyword match";
 }
@@ -533,13 +533,28 @@ export type ZipHit = { zip: string; lat: number; lon: number; city: string; stat
 
 /** Resolve a zip from the sharded table (zips/<zip3>.json in the data store). */
 export async function fetchZip(zip: string): Promise<ZipHit | null> {
-  const z = zip.trim().slice(0, 5);
+  const z = zip.trim();
   if (!/^\d{5}$/.test(z)) return null;
   const r = await fetch(dataUrl(`zips/${z.slice(0, 3)}.json`));
-  if (!r.ok) return null;
-  const shard = (await r.json()) as Record<string, [number, number, string, string]>;
-  const hit = shard[z];
-  return hit ? { zip: z, lat: hit[0], lon: hit[1], city: hit[2], state: hit[3] } : null;
+  if (r.status !== 200) throw new Error("ZIP data unavailable");
+  const hit: unknown = (await r.json())?.[z];
+  if (!hit) return null;
+  if (!Array.isArray(hit) || !Number.isFinite(hit[0]) || Math.abs(hit[0]) > 90 ||
+      !Number.isFinite(hit[1]) || Math.abs(hit[1]) > 180 || typeof hit[2] !== "string" ||
+      typeof hit[3] !== "string" || !stateByCode(hit[3])) throw new Error("Invalid ZIP record");
+  return { zip: z, lat: hit[0], lon: hit[1], city: hit[2], state: hit[3].toUpperCase() };
+}
+
+/** Reject unusable data before it reaches the list, map or session cache. */
+export function parseStatePois(rows: unknown, state: string): Poi[] {
+  if (!Array.isArray(rows) || rows.some(row =>
+    !row?.id || row.st !== state || !KINDS.includes(row.k) ||
+    !Number.isFinite(row.lat) || Math.abs(row.lat) > 90 ||
+    !Number.isFinite(row.lon) || Math.abs(row.lon) > 180 ||
+    !Number.isFinite(row.cf) || !Array.isArray(row.t) ||
+    [row.n, row.a, row.z, row.c, row.s].some(value => typeof value !== "string")
+  )) throw new Error("Invalid location data");
+  return rows;
 }
 
 const poiCache = new Map<string, Promise<Poi[]>>();
@@ -549,7 +564,13 @@ export function fetchStatePois(state: string): Promise<Poi[]> {
   const st = state.toUpperCase();
   let p = poiCache.get(st);
   if (!p) {
-    p = fetch(dataUrl(`pois/${st}.json`)).then((r) => (r.ok ? (r.json() as Promise<Poi[]>) : []));
+    p = fetch(dataUrl(`pois/${st}.json`)).then(async (r) => {
+      if (r.status !== 200) throw new Error("Location data unavailable");
+      return parseStatePois(await r.json(), st);
+    }).catch(error => {
+      poiCache.delete(st);
+      throw error;
+    });
     poiCache.set(st, p);
   }
   return p;

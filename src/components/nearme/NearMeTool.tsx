@@ -2,15 +2,16 @@
 
 import { Icon } from "@/components/graphics/Icon";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { HexMap } from "@/components/nearme/HexMapLazy";
 import { US_VIEW, type Bbox } from "@/components/nearme/view";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
-import { SubmitReport } from "@/components/nearme/SubmitReport";
+import { ListingReport } from "@/components/nearme/SubmitReport";
 import {
   KINDS,
+  META,
   KIND_LABELS,
   METROS,
   PUBLISHED_PRICE,
@@ -25,7 +26,6 @@ import {
   titleCase,
   type Kind,
   type Poi,
-  type Ranked,
   type ZipHit,
 } from "@/lib/nearme";
 
@@ -45,17 +45,37 @@ const METRO_LABELS = METROS.map((m) => ({
  * hash keeps the zip so a result can be shared.
  */
 
-const SHORT: Record<Kind, string> = { trt: "TRT", glp1: "GLP-1", pharmacy: "Rx", gym: "Gym" };
+function replaceZip(zip: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("zip");
+  if (zip || url.hash.startsWith("#zip=")) url.hash = zip ? "zip=" + zip : "";
+  if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+}
 
 export function NearMeTool() {
+  const request = useRef(0);
+  const input = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLDivElement>(null);
   const [zip, setZip] = useState("");
   const [hit, setHit] = useState<ZipHit | null>(null);
   const [pool, setPool] = useState<Poi[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const [report, setReport] = useState<Ranked | null>(null);
+
+  function edit(value: string) {
+    request.current++;
+    setZip(value);
+    setHit(null);
+    setPool([]);
+    setErr("");
+    setBusy(false);
+    replaceZip("");
+  }
 
   async function run(z: string) {
+    const id = ++request.current;
+    setHit(null);
+    setPool([]);
     if (!/^\d{5}$/.test(z)) {
       setErr("Enter a 5-digit zip.");
       return;
@@ -64,32 +84,47 @@ export function NearMeTool() {
     setErr("");
     try {
       const h = await fetchZip(z);
+      if (request.current !== id) return;
       if (!h) {
         setErr("We couldn’t look up that ZIP code. Check the number or try again later.");
-        setHit(null);
         return;
       }
       const p = await fetchPoolFor(h);
+      if (request.current !== id) return;
       setHit(h);
       setPool(p);
-      window.history.replaceState(null, "", `#zip=${z}`);
+      replaceZip(z);
     } catch {
-      setErr("Couldn't load the dataset. Try again.");
+      if (request.current === id) setErr("Couldn't load the dataset. Try again.");
     } finally {
-      setBusy(false);
+      if (request.current === id) setBusy(false);
     }
   }
 
-  // Pick up ?zip= (home-page form) or #zip= (shared link) once mounted.
+  // A shared fragment wins over a stale legacy query. Only accept an
+  // exact five-digit ZIP and remove the old query from the address bar.
   useEffect(() => {
+    const atMount = request.current;
     const id = requestAnimationFrame(() => {
-      const m = (window.location.search + window.location.hash).match(/zip=(\d{5})/);
-      if (m) {
-        setZip(m[1]);
-        run(m[1]);
+      if (request.current !== atMount) return;
+      const url = new URL(window.location.href);
+      const initial = new URLSearchParams(url.hash.slice(1)).get("zip") ?? url.searchParams.get("zip");
+      if (initial !== null) {
+        replaceZip("");
+        if (/^\d{5}$/.test(initial)) {
+          setZip(initial);
+          run(initial);
+        } else {
+          setErr("Enter a 5-digit zip.");
+        }
+      } else if (url.hash === "#nm-zip") {
+        input.current?.focus();
       }
     });
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      request.current++;
+    };
   }, []);
 
   const metro = hit ? metroFor(hit.lat, hit.lon) : undefined;
@@ -109,6 +144,7 @@ export function NearMeTool() {
         <div>
           <label className="sos-label" htmlFor="nm-zip">US ZIP code</label>
           <input
+            ref={input}
             id="nm-zip"
             className="sos-field"
             inputMode="numeric"
@@ -117,13 +153,24 @@ export function NearMeTool() {
             placeholder="75201"
             autoComplete="postal-code"
             value={zip}
-            onChange={(e) => setZip(e.target.value.replace(/\D/g, ""))}
+            onChange={(e) => edit(e.target.value.replace(/\D/g, ""))}
           />
         </div>
         <button type="submit" className="sos-btn sos-btn--primary" disabled={busy} style={{ border: 0, cursor: "pointer" }}>
           {busy ? "Loading" : "Find"}
         </button>
         <p className="sos-note">Distances start at the center of your ZIP code. Prices use published ranges until three members report what they paid.</p>
+        {(hit || busy || err) && <div className="care-actions">
+          {hit && <button type="button" onClick={() => {
+            results.current?.focus({preventScroll:true});
+            results.current?.scrollIntoView({block:"start"});
+          }}>Skip map to listings ↓</button>}
+          <button type="button" onClick={() => {
+            edit("");
+            input.current?.focus();
+          }}>Clear search</button>
+          {hit && <span>The link includes ZIP {hit.zip}.</span>}
+        </div>}
         {err && (
           <ErrorState tone="signal" className="sos-note" style={{ flexBasis: "100%" }}>
             {err}
@@ -145,12 +192,15 @@ export function NearMeTool() {
       />
 
       {hit && (
-        <div style={{ marginTop: 28 }}>
-          <p className="sos-kicker" style={{ marginBottom: 18 }}>
+        <div ref={results} tabIndex={-1} className="care-results" style={{ marginTop: 28 }}>
+          <p role="status" className="sos-kicker" style={{ marginBottom: 18 }}>
             Near {hit.zip} · <b>{hit.city}, {hit.state}</b>{metro ? ` · ${metro.name}` : ""} · within 25 mi
           </p>
+          <p className="sos-note" style={{marginBottom:18}}>
+            Registry dataset dated <time dateTime={META.built}>{META.built}</time>. Confirm services and fees directly with the location.
+          </p>
           {KINDS.map((k) => (
-            <KindList key={k} kind={k} pool={pool} lat={hit.lat} lon={hit.lon} inMetro={!!metro} onReport={setReport} />
+            <KindList key={k} kind={k} pool={pool} lat={hit.lat} lon={hit.lon} inMetro={!!metro} />
           ))}
           <p className="sos-note" style={{ marginTop: 24 }}>
             Listings are businesses from public registries (NPI, CMS Open Payments, FDA and state
@@ -161,7 +211,6 @@ export function NearMeTool() {
         </div>
       )}
 
-      {report && <SubmitReport poi={report} onClose={() => setReport(null)} />}
     </div>
   );
 }
@@ -178,7 +227,7 @@ const categoryPaths: Record<Kind, string> = {
   gym: "M3 8v8m4-11v14m0-7h10m0-7v14m4-11v8",
 };
 
-function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; pool: Poi[]; lat: number; lon: number; inMetro: boolean; onReport: (p: Ranked) => void }) {
+function KindList({ kind, pool, lat, lon, inMetro }: { kind: Kind; pool: Poi[]; lat: number; lon: number; inMetro: boolean }) {
   const list = nearest(pool, lat, lon, kind);
   const pub = PUBLISHED_PRICE[kind];
   return (
@@ -201,26 +250,25 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
             const price = priceLabel(p);
             const loc = locationLabel(p);
             return (
-              <li key={p.id} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr auto", gap: 10, alignItems: "start" }}>
+              <li key={p.id} className="sos-row" style={{ display: "grid", gridTemplateColumns: "24px minmax(0, 1fr) auto", overflowWrap: "anywhere", gap: 10, alignItems: "start" }}>
                 <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
                 <div style={{ minWidth: 0 }}>
                   <p className="sos-entry__name" style={{ margin: 0 }}>{titleCase(p.n)}</p>
                   <p className="sos-note" style={{ margin: "2px 0 0" }}>
                     {[p.a && titleCase(p.a), p.c, p.z].filter(Boolean).join(" · ")}{loc ? ` · ${loc}` : ""}
                   </p>
+                  <p className="sos-note" style={{ margin: "4px 0 0" }}>
+                    {sourceLabel(p.s)} · {confidenceLabel(p.cf)}
+                  </p>
                   <p className="sos-note" style={{ margin: "4px 0 0", color: price.member ? "var(--sos-text-md)" : "var(--sos-text-lo)" }}>
-                    {price.member ? "Members report " : "No member reports yet · "}
+                    {price.member ? "Members report " : "Published range · "}
                     {price.text}
-                    {" · "}
-                    <button type="button" onClick={() => onReport(p)} style={linkBtn}>report a price</button>
                   </p>
                 </div>
                 <div style={{ textAlign: "right", fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-md)", whiteSpace: "nowrap" }}>
                   <div className="sos-num" style={{ color: "var(--sos-text-hi)", fontSize: 14 }}>{p.miles < 10 ? p.miles.toFixed(1) : Math.round(p.miles)} mi</div>
-                  <div style={{ color: "var(--sos-text-lo)", fontSize: 11, letterSpacing: "0.04em" }} title={`${sourceLabel(p.s)} · confidence ${p.cf}`}>
-                    {SHORT[kind]} · {confidenceLabel(p.cf)}
-                  </div>
                 </div>
+                <ListingReport poi={p} showPrice />
               </li>
             );
           })}
@@ -229,13 +277,3 @@ function KindList({ kind, pool, lat, lon, inMetro, onReport }: { kind: Kind; poo
     </section>
   );
 }
-
-const linkBtn: React.CSSProperties = {
-  background: "none",
-  border: 0,
-  padding: 0,
-  font: "inherit",
-  color: "var(--sos-copper)",
-  cursor: "pointer",
-  textDecoration: "underline",
-};

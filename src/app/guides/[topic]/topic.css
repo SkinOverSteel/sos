@@ -10,3 +10,11 @@
 .topic li + li { margin-top: 8px; }
 .topic-actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 28px; gap: 18px; }
 .topic-actions .sos-btn { white-space: normal; }
+.topic-prep {
+  border-left: 3px solid var(--sos-copper);
+  margin-top: 26px;
+  background: var(--journal-panel);
+  padding: clamp(16px, 3vw, 26px);
+}
+.topic .topic-prep h2 { margin-top: 0; }
+.topic-prep a { display: inline-block; padding-top: 14px; font-weight: 600; }

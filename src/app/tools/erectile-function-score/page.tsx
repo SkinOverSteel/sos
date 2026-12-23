@@ -11,14 +11,14 @@ import { Prose } from "@/components/Prose";
 const URL = `${SITE.url}/tools/erectile-function-score`;
 
 export const metadata: Metadata = {
-  title: "SHIM score (IIEF-5) self-check",
+  title: "SHIM questionnaire (IIEF-5) and PDF score",
   description:
-    "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
+    "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
   alternates: { canonical: "/tools/erectile-function-score" },
   openGraph: {
     title: "SHIM score (IIEF-5): erectile function self-check",
     description:
-      "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
+      "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
     url: `${SITE.url}/tools/erectile-function-score`,
     siteName: SITE.name,
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SHIM score (IIEF-5): erectile function self-check",
     description:
-      "SHIM score (IIEF-5): the validated 5-item International Index of Erectile Function, scored privately in two minutes. Your answers never leave your device.",
+      "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
   },
 };
 

@@ -1,8 +1,10 @@
 // Production smoke test. Only read public pages. All form state is disposable.
+import { checkHealth } from "./production-health.mjs";
 import assert from "node:assert/strict";
 import { chromium, expect } from "@playwright/test";
 
-const origin = process.env.LOCAL_SMOKE === "1" ? "http://localhost:3112" : "https://skinoversteel.com";
+const local = process.env.LOCAL_SMOKE === "1";
+const origin = local ? "http://localhost:3112" : "https://skinoversteel.com";
 const sha = process.env.EXPECTED_SHA?.slice(0,7);
 const browser = await chromium.launch();
 try {
@@ -18,15 +20,10 @@ try {
   await expect.poll(async () => {
     try {
       const res = await page.goto(origin + "/api/health", {timeout:10000});
-      if (!res?.ok()) return "HTTP " + (res?.status() ?? "no response");
-      const health = await res.json().catch(() => null);
-      if (!health) return "Health response was not JSON";
-      if (health.status !== "ok" || health.service !== "skinoversteel") return "Unexpected service or status";
-      if (sha && health.commit !== sha) {
-        const actual = /^[a-f0-9]{7}$/.test(health.commit) ? health.commit : "unknown";
-        return "Expected " + sha + ", serving " + actual;
-      }
-      return "ready";
+      if (res?.url() !== origin + "/api/health") return "Unexpected health redirect";
+      const result = await checkHealth(res, sha, local);
+      if (result.startsWith("Monitor blocked")) console.warn(result);
+      return result;
     } catch (error) {
       return error.message?.match(/net::[A-Z_]+/)?.[0] ?? error.name;
     }
@@ -34,6 +31,8 @@ try {
 
   const visit = async path => {
     const res = await page.goto(origin + path);
+    assert.equal(page.url(), origin + path, "Unexpected redirect on " + path);
+    if (res?.status() === 403) throw new Error(path + " · " + await checkHealth(res));
     assert.equal(res?.status(), 200, path);
     await expect(page.locator("main h1").first()).toBeVisible();
   };
@@ -71,8 +70,10 @@ try {
   await expect(question).not.toBeChecked();
   await question.check();
   await expect(page.locator(".sos-clinician-print")).toContainText(prompt);
+  await visit("/glp1/sc/anderson");
+  await expect(page.locator("main .sos-entries .sos-entry__name").first()).toBeVisible();
   await visit("/support");
-  console.log("Passed health, search, lab handoff, Log, cost comparison, guide questions, appointment sheet and support checks.");
+  console.log("Passed health, search, lab handoff, Log, cost comparison, guide questions, appointment sheet, city listings and support checks.");
 } finally {
   await browser.close();
 }

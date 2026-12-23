@@ -407,6 +407,9 @@ export function ShimTool() {
             </button>
           </div>
 
+          <p className="sos-note mb-5 print:hidden">
+            Choose Save as PDF in the print dialog if available. On a shared device, check where the file will be saved.
+          </p>
           <div className="sos-clinician-print">
             <ClinicianLetterhead title="SHIM score (IIEF-5)" date={stamp}>
               <p style={{ marginTop: 0 }}>

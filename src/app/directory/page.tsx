@@ -109,7 +109,7 @@ export default function DirectoryPage() {
         to the seller&apos;s own page.
       </Prose>
 
-      <p className="sos-note my-5">✓ Met · – Not published · ✗ Not met. Last checked refers to the provider link.</p>
+      <p className="sos-note my-5">✓ Met · – Not published · ✗ Not met. Dates show when we last checked each provider link.</p>
       <CompareSelection>
       {CATEGORY_ORDER.map((cat) => {
         const list = rankedByCategory(cat);
@@ -251,9 +251,18 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         >
           {p.reading[1]} →
         </Link>}
-        {p.linkChecked && <span>Last checked <time dateTime={p.linkChecked}>{p.linkChecked}</time></span>}
+        {p.linkChecked && <span>Link checked <time dateTime={p.linkChecked}>{p.linkChecked}</time></span>}
       </div>
 
+
+      <details className="listing-correction sos-note">
+        <summary>Report a listing error</summary>
+        <p>GitHub issues are public. Include a source for the correction and leave out personal and medical details.</p>
+        <a href={"https://github.com/SkinOverSteel/sos/issues/new?" + new URLSearchParams({
+          title: "Directory correction for " + p.name,
+          body: "Listing on https://skinoversteel.com/directory — " + p.name + "\n\nCorrection and public source\n",
+        })}>Open public issue form →</a>
+      </details>
 
       {!DIRECTORY_LIVE && p.sourceNote && (
         <p

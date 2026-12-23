@@ -56,6 +56,12 @@ jobs:
       - run: npm run articles:check
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - name: Exercise the release journey on the built site
+        run: |
+          node_modules/.bin/next start -H 127.0.0.1 -p 3112 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          LOCAL_SMOKE=1 node scripts/check-release.mjs
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()

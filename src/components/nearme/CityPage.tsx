@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { ListingReport } from "@/components/nearme/SubmitReport";
 import { HexMap } from "@/components/nearme/HexMapLazy";
 import { SITE } from "@/lib/site";
 import {
@@ -16,7 +17,6 @@ import {
   densityBandLabel,
   displayListingAddress,
   displayListingName,
-  cityListingCounts,
   groupPoisByOrg,
   groupSpecialtyOnlyByZip,
   honestListingCount,
@@ -83,15 +83,12 @@ export function cityStaticParams(kind: PageKind) {
 
 export async function cityMetadata(kind: PageKind, state: string, slug: string, page = 1): Promise<Metadata> {
   const c = cityBySlug(state, slug);
-  if (!c) return {};
-  const all = await poisInCity(c.state, c.city, kind);
-  const { clinics, specialists } = cityListingCounts(all);
-  const count = honestListingCount(clinics, specialists);
-  const label = kind === "trt" ? "TRT clinics" : "GLP-1 prescribers";
+  if (!c || !c.pages.includes(kind)) return {};
+  const label = kind === "trt" ? "TRT clinics" : "GLP-1 care";
   const pageBit = page > 1 ? ` · page ${page}` : "";
   const meta: Metadata = {
-    title: `${label} in ${c.city}, ${c.state} (${count})${pageBit}`,
-    description: `${count} in ${c.city}, ${stateByCode(c.state)?.name ?? c.state} from public registries, with source, confidence tier, and member-reported price ranges. Metabolic Infrastructure Index ${c.mii}/100.`,
+    title: `${label} in ${c.city}, ${c.state}${pageBit}`,
+    description: `Explore ${label} in ${c.city}, ${c.state}. Check registry sources, compare listings and confirm services and fees before you book a visit.`,
   };
   // Canonical belongs on page 1 only. Later pages must not inherit the root
   // layout's homepage canonical, and must not claim to be the city URL.
@@ -106,7 +103,18 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
   if (!c || !c.pages.includes(kind)) notFound();
   const st = c.state;
   const stateName = stateByCode(st)?.name ?? st;
-  const all = await poisInCity(st, c.city, kind);
+  const all = await poisInCity(c, kind).catch(() => null);
+  if (!all) {
+    console.error("[near-me] Registry file unavailable or inconsistent for", st, slug, kind);
+    return <article className="sos-container my-10">
+      <h1 className="sos-h1">{KIND_LABELS[kind]} in {c.city}, {st}</h1>
+      <p className="my-6" role="alert">We couldn’t load the listings for this city. Try again or search by ZIP code.</p>
+      <div className="flex flex-wrap gap-3">
+        <a className="sos-btn sos-btn--primary" href={cityListPageHref(`/${kind}/${st.toLowerCase()}/${slug}`, page)}>Retry listings</a>
+        <Link prefetch={false} className="sos-btn sos-btn--ghost" href="/near-me#nm-zip">Search by ZIP code</Link>
+      </div>
+    </article>;
+  }
   const namedRows = all.filter((p) => !isSpecialtyOnlyName(p.n));
   const list = groupPoisByOrg(namedRows);
   const pageCount = cityListPageCount(list.length);
@@ -197,7 +205,7 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 26 }}>
         <Link href={copy.article.href} className="sos-btn sos-btn--ghost">Read the evidence first</Link>
-        <Link href={`/near-me#zip=${anchor?.z ?? ""}`} className="sos-btn sos-btn--ghost">Rank by distance from your zip</Link>
+        <Link prefetch={false} href="/near-me#nm-zip" className="sos-btn sos-btn--ghost">Search by your ZIP code</Link>
       </div>
 
       {anchor && (
@@ -228,11 +236,20 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
           published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>)
         </p>
         <p className="sos-note" style={{ margin: "6px 0 0" }}>{densityBandLabel(c.mii)}</p>
-        <p className="sos-note" style={{ margin: "6px 0 0" }}>updated {META.built}</p>
+        <p className="sos-note" style={{ margin: "6px 0 0" }}>Registry dataset dated <time dateTime={META.built}>{META.built}</time>. Confirm current services and fees directly.</p>
       </section>
       <p className="sos-note" style={{ margin: "0 0 12px" }}>
-        no member reports yet — the published range above applies until three members report what they paid; rows with reports show that range instead.
+        The published range is general background. A listing shows its own range once three members have reported a price.
       </p>
+
+      <aside className="city-call" aria-label="Before booking">
+        <h2 className="sos-kicker">Before booking in {c.city}</h2>
+        <p>Ask whether this location offers {kind === "trt" ? "testosterone evaluations" : "GLP-1 consultations"}, accepts new patients and includes labs in the written quote.</p>
+        <Link prefetch={false} href={kind === "trt" ? "/guides/trt-costs" : "/guides/glp-1-sexual-health"}>
+          {kind === "trt" ? "Compare TRT costs and alternatives" : "GLP-1 and sexual health"}&nbsp;→
+        </Link>
+        <Link prefetch={false} href="/guides/finding-care">Check a clinician’s credentials&nbsp;→</Link>
+      </aside>
 
       {/* ul, not ol: the mono ordinal span is the only counter. An <ol> still
           exposes a native list marker (and UA padding) whenever list-style
@@ -240,10 +257,9 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
       <ul className="sos-entries">
         {pageRows.map((g, i) => {
           const p = g.primary;
-          const price = priceLabel(p);
           const multi = g.locations.length > 1;
           return (
-            <li key={g.key} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 10 }}>
+            <li key={g.key} className="sos-row" style={{ display: "grid", gridTemplateColumns: "28px minmax(0, 1fr)", gap: 10, overflowWrap: "anywhere" }}>
               <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(pageStart + i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="sos-entry__name" style={{ margin: 0 }}>
@@ -256,17 +272,18 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
                 </p>
                 {g.locations.map((loc) => {
                   const tip = locationLabel(loc);
+                  const price = priceLabel(loc);
                   return (
-                    <p key={loc.id} className="sos-note" style={{ margin: "2px 0 0" }}>
-                      {[loc.a && displayListingAddress(loc.a), loc.z].filter(Boolean).join(" · ")}
-                      {tip ? ` · ${tip}` : ""}
-                    </p>
+                    <div key={loc.id}>
+                      <p className="sos-note" style={{ margin: "2px 0 0" }}>
+                        {[loc.a && displayListingAddress(loc.a), loc.z].filter(Boolean).join(" · ")}
+                        {tip ? ` · ${tip}` : ""} · {sourceLabel(loc.s)} · {confidenceLabel(loc.cf)}
+                        {price.member ? ` · members report ${price.text}` : null}
+                      </p>
+                      <ListingReport poi={{id:loc.id, n:loc.n, c:loc.c, z:loc.z, k:loc.k}} />
+                    </div>
                   );
                 })}
-                <p className="sos-note" style={{ margin: "4px 0 0" }}>
-                  {sourceLabel(p.s)} · {confidenceLabel(p.cf)}
-                  {price.member ? ` · members report ${price.text}` : null}
-                </p>
               </div>
             </li>
           );
@@ -342,9 +359,8 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
 
       <p className="sos-note" style={{ marginTop: 36 }}>
         Wayfinding, not a referral and not an endorsement. A business here has not been reviewed by
-        us unless it also appears in the <Link href="/directory">provider directory</Link>. Spot an
-        error or a closure? Report it from <Link href="/near-me">the lookup</Link>. How this page is
-        built: <Link href="/near-me/methodology">methodology</Link>.
+        us unless it also appears in the <Link href="/directory">provider directory</Link>. Use Correct listing at the affected address to report an error or closure.
+        <Link prefetch={false} href="/near-me/methodology">How we build this list</Link>.
       </p>
     </div>
   );

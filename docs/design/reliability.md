@@ -25,15 +25,18 @@ for investigation. It does not roll it back.
 For the same journey locally, run a production build, start Next on port
 3112 and run `LOCAL_SMOKE=1 node scripts/check-release.mjs` with the
 Playwright Chromium browser installed. A manual workflow run checks the
-production site without pinning an expected SHA and runs the link audit.
+production site without pinning an expected SHA and runs the link audit. The
+public health response still needs a seven-character commit ID. Redirects
+from the health endpoint or checked pages fail the release journey.
 
 ## Link maintenance
 
 On Tuesday at 10:23 UTC the workflow checks unique article citations, lab
 guide sources and canonical URLs of providers passing both publishing gates.
 Run `node --experimental-strip-types scripts/check-links.mjs --list` for
-an offline count or omit `--list` for network checks. A HEAD failure is
-rechecked with GET except for rate limits. After a 429, the audit marks
+an offline count or omit `--list` for network checks. Only HTTP 200 confirms direct reachability. Other HEAD statuses are
+rechecked with GET except for rate limits. HTTP 203 can be a cookie
+challenge and remains unverified, as does an empty HTTP 204 response. After a 429, the audit marks
 remaining links on that origin unverified and skips new probes there
 until the next run. A confirmed 404 or 410 fails
 the job. Review "Unverified" lines for access blocks, throttling, timeouts
@@ -54,3 +57,34 @@ input is included. These buckets do not provide exact percentiles.
 | LCP | ≤ 2.5 s | > 2.5–4 s | > 4 s |
 | INP | ≤ 200 ms | > 200–500 ms | > 500 ms |
 | CLS | ≤ 0.10 | > 0.10–0.25 | > 0.25 |
+
+## When the public check returns HTTP 403
+
+CI runs the same phone journey locally on the built application before
+the full browser suite. The public check remains separate and must pass
+on the live domain. Compare the monitor time and any request IDs with the
+edge access logs. A 403 alone does not identify the denying service.
+
+Run `EXPECTED_SHA=$(git rev-parse HEAD) node scripts/check-release.mjs`
+from an approved network with Chromium installed and the deployed commit
+checked out. For repeat checks set the repository Actions variable
+`PRODUCTION_CHECK_RUNNER` to a dedicated GitHub runner label with
+approved outbound access and the Ubuntu Playwright prerequisites.
+Leave it unset for ubuntu-latest. Restrict that runner to trusted jobs.
+Do not allow the entire GitHub address range or disable access controls.
+A successful check requires the public site, matching commit and full
+journey. Confirm with the next successful production deployment.
+
+Run `node scripts/mobile-baseline.mjs` for three fresh mobile browser
+samples of health and four public pages. Compare medians on the same
+network. Times are milliseconds. shiftSum is cumulative movement during
+the sample window, not a field CLS percentile. Failures remain in the
+JSON. Run `node scripts/check-coverage.mjs` against a local data export
+or set NEXT_PUBLIC_NEARME_DATA_BASE to the published data root.
+
+The scheduled audit also compares each public state file with the national
+counts and every published city route. A missing file, wrong state, invalid
+coordinates or a count mismatch fails the check. Local checks use
+`public/data/nearme/pois` when the data URL is unset. A pass establishes
+internal consistency only. It cannot establish current licensing, practice
+availability or price. Provider link dates record successful URL checks.
