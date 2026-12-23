@@ -2,6 +2,11 @@ import { test, expect } from "@playwright/test";
 import metros from "../src/data/nearme/metros.json";
 
 test("state, sort, disclosures and metro links work from the keyboard", async ({ page }) => {
+  // Keep the map mounted without tracing thousands of unrelated SVG paths
+  // on every Tab. near-me-map.spec.ts covers batched rendering and zoom.
+  await page.route("**/us/hex-r4.json", route => route.fulfill({
+    json: { rows: [["8426c81ffffffff", 100, 100, 9.9, 80.25, 7, 5.1, 168, 0]] },
+  }));
   await page.goto("/near-me?ref=check#coverage");
   const list = page.locator(".sos-metros");
   const [state, sort] = await list.getByRole("combobox").all();
@@ -19,6 +24,7 @@ test("state, sort, disclosures and metro links work from the keyboard", async ({
   await expect(page).toHaveURL(/ref=check&sort=name#coverage/);
   await page.reload();
   await expect(sort).toHaveValue("name");
+  await expect(page.locator(".map-plot [data-cell]")).toHaveCount(1);
   await sort.focus();
   const groups = list.locator(".sos-metros__group");
   const states = new Set(metros.map(m => m.states[0]));
