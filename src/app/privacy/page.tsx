@@ -59,6 +59,8 @@ export default function PrivacyPage() {
           select Save to Prep Packet. All three use this browser’s Clinician Prep Packet.
           Open the packet and choose Clear All Saved Data to remove it.
           The Log stores its entries separately and has its own delete control.
+          Lab history is included in your downloaded Log backup. You can choose
+          to show recent readings on the clinician sheet.
           On a shared device, anyone who can open the same browser profile may
           be able to see saved entries. Printed and downloaded copies are
           separate from browser storage.
@@ -127,9 +129,11 @@ export default function PrivacyPage() {
             deleting it.
           </Prose>
           <Prose style={{ marginTop: "16px" }}>
-            The free Log at /log is unchanged: it stays in your browser and is
+            The free Log at /log stays in your browser and is
             only moved into an account if you choose Save to Vault. Once your
             account has it, we try to delete the unchanged browser copy.
+            If you have lab history, we keep the browser copy and exclude those
+            readings from the transfer. Any values typed into notes go with the notes.
             If storage is blocked or the copy changed, check the Log on that
             device. Signing out does not erase local logs or downloads.
           </Prose>

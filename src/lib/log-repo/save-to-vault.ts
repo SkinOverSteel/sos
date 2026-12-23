@@ -3,11 +3,11 @@
  *
  * Order matters, and is the whole point of this module:
  *   1. read the browser copy as-is;
- *   2. send it to the server, which validates it and writes it in one
+ *   2. exclude browser-only lab history and send the protocol to the server, which validates it and writes it in one
  *      transaction (importLocalLog → DbLogRepo.importPlan);
  *   3. only if the server says the write succeeded, AND the browser copy is
  *      still byte-for-byte what was sent (no other tab edited it meanwhile),
- *      delete the browser copy.
+ *      delete the browser copy unless it contains local lab history.
  * Any failure, thrown or returned, leaves the browser copy untouched.
  *
  * Plain functions with the storage and the server call injected, so the
@@ -27,13 +27,27 @@ export async function saveLocalToVault(
   if (raw === undefined) return { ok: false, error: "Browser storage is unavailable. Check your privacy settings.", cleared: false };
   if (!raw) return { ok: false, error: "No log found in this browser.", cleared: false };
 
+  // The Vault protocol has no destination for a longitudinal lab history.
+  // Keep the original local record intact, including edits from another tab.
+  let payload = raw;
+  let keepLocal = false;
+  try {
+    const record = JSON.parse(raw);
+    if (record && Object.hasOwn(record, "labHistory")) {
+      keepLocal = record.labHistory?.length !== 0;
+      delete record.labHistory;
+      payload = JSON.stringify(record);
+    }
+  } catch {
+    // Preserve the original server-side validation for legacy input.
+  }
   let result: ImportResult;
   try {
-    result = await send(raw);
+    result = await send(payload);
   } catch {
     return { ok: false, error: "We could not confirm the save. Your browser copy is untouched. Check your Vault before retrying.", cleared: false };
   }
-  if (!result.ok) return { ...result, cleared: false };
+  if (!result.ok || keepLocal) return { ...result, cleared: false };
 
   try {
     if (local.readRaw() !== raw) return { ...result, cleared: false };

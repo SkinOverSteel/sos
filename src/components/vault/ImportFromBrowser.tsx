@@ -78,8 +78,9 @@ export function ImportFromBrowser({ scope, compact = false }: { scope: string; c
       <p className="sos-note">
         Save it to your account as a new protocol. Your intervention name, the
         regimen you recorded, and the prescriber are combined into one
-        free-text field, exactly as you typed them. Once your account has it,
-        we try to remove the unchanged browser copy.
+        free-text field, exactly as you typed them. {log.labHistory?.length
+          ? "Lab history stays on this device. We keep the browser copy so you can still access it. Notes are included in the transfer."
+          : "Once your account has it, we try to remove the unchanged browser copy."}
       </p>
       <button
         type="button"

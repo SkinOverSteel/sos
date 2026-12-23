@@ -151,3 +151,14 @@ describe("Save to Vault end to end: browser log → Postgres", () => {
     expect(await vault.list()).toEqual([]);
   });
 });
+
+it("keeps structured lab history local when saving a protocol to Vault", async () => {
+  const log = seed();
+  const row = {id:"one", measure:"total" as const, day:"2026-01-01", value:"512"};
+  local.save({...log, labHistory:[row]});
+  const send = vi.fn(async (_raw:string) => ok);
+  const result = await saveLocalToVault(local,send);
+  expect(result.cleared).toBe(false);
+  expect(JSON.parse(send.mock.calls[0][0])).not.toHaveProperty("labHistory");
+  expect(local.load()?.labHistory).toEqual([row]);
+});

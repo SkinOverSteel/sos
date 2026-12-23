@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { LogDashboard, summarize, VisitSnapshot } from "./LogDashboard";
 import { BaselineReview, LogGuide } from "./LogGuide";
 import { LogTimeline } from "./VisitTimeline";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
@@ -162,6 +163,8 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   }
 
   // Drafts for the add-a-check-in form.
+  const [days, setDays] = useState(30);
+  const [includeLabs, setIncludeLabs] = useState(false);
   const [ciDate, setCiDate] = useState("");
   const [ciFirm, setCiFirm] = useState(0);
   const [ciConf, setCiConf] = useState(0);
@@ -240,6 +243,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
   const iv = log.intervention;
   const info = iv ? INTERVENTIONS[iv.category] : null;
   const checkpoints = iv?.category === "trt" ? trtCheckpoints(iv.started, todayIso()) : [];
+  const summary = summarize(log, days, todayIso(), checkpoints);
   const stage = log.outcome ? "Closed" : iv ? "Active" : "Baseline";
   const sorted = [...log.checkins].sort((a, b) => a.date.localeCompare(b.date));
   const trend = (pick: (c: CheckIn) => number): TrendPoint[] =>
@@ -364,6 +368,8 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
                 onClick={() => {
                   localLogRepo.clear();
                   setLog(null);
+                  setIncludeLabs(false);
+                  setDays(30);
                   setConfirmDelete(false);
                 }}
               >
@@ -397,6 +403,12 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
         </ErrorState>
       )}
       <LogGuide log={log} sorted={sorted} />
+      <LogDashboard summary={summary} today={todayIso()} readings={log.labHistory ?? []}
+        changeDays={setDays} includeLabs={includeLabs} onInclude={setIncludeLabs}
+        save={labHistory => {
+          setIncludeLabs(false);
+          commit({ ...log, labHistory });
+        }} />
       <nav className="sos-log-steps" aria-label="Log sections">
         <a href="#log-step-1">Baseline</a>
         <a href="#log-step-2">Intervention</a>
@@ -815,6 +827,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               one.
             </p>
 
+            <VisitSnapshot summary={summary} includeLabs={includeLabs} />
             <p className="sos-letterhead__legend-title" style={{ margin: "16px 0 8px" }}>
               Baseline · {formatDate(log.baseline.date)}
             </p>
