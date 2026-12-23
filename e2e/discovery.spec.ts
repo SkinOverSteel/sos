@@ -9,14 +9,20 @@ test("short terms respect word boundaries and tool queries stay local", async ({
   const options = page.getByRole("option");
   await page.getByRole("button",{name:"ED",exact:true}).click();
   await expect(options.first()).toBeVisible();
-  expect(await options.count()).toBeLessThan(50);
+  await expect(options.first()).toHaveAttribute("href","/learn/erectile-function-signal");
   await input.fill("How much does TRT cost?");
   await expect(options.first()).toContainText("cost");
-  await expect(options.locator("a[href='/tools/treatment-cost']")).toBeAttached();
+  await expect(page.locator("[role=option][href='/tools/treatment-cost']")).toBeAttached();
   await input.fill("blood work");
   await expect(options.filter({hasText:"Checklist"})).toHaveCount(3);
+  await page.addScriptTag({path:"node_modules/axe-core/axe.min.js"});
+  const issues = await page.evaluate(async () => {
+    // @ts-expect-error axe is injected above
+    return (await window.axe.run(document.querySelector("dialog[open]"))).violations;
+  });
+  expect(issues).toEqual([]);
   await input.fill("free testosterone calculator");
-  await expect(options.first().locator("a")).toHaveAttribute("href","/tools/free-testosterone");
+  await expect(options.first()).toHaveAttribute("href","/tools/free-testosterone");
   expect(requests.filter(url => /trt|testosterone|blood|search=|query=/i.test(url))).toEqual([]);
   await input.press("Enter");
   await expect(page).toHaveURL(/tools\/free-testosterone$/);

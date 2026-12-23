@@ -46,8 +46,10 @@
 .log-dashboard form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px; align-items: end; }
 .log-dashboard form > *, .log-dashboard .sos-field { min-width: 0; max-width: 100%; }
 .log-dashboard .periods { display: flex; gap: 6px; flex-wrap: wrap; margin-block: 16px; }
-.periods button { flex: 0 1 100px; padding: 10px 6px; min-height: 44px; border: 1px solid currentColor; font: 14px var(--sos-mono); cursor: pointer; }
-.periods button[aria-pressed=true] { background: var(--journal-ink); color: var(--journal-paper); }
+.log-dashboard .periods button { flex: 1 1 72px; max-width: 130px; padding: 10px 6px; min-height: 44px; border: 1px solid currentColor; font: 14px var(--sos-mono); cursor: pointer; }
+.log-dashboard .periods button[aria-pressed=true] { background: var(--journal-ink); color: var(--journal-paper); }
 .log-pairs > div { border-inline-start: 3px solid var(--sos-copper); padding-inline-start: 14px; margin-block: 14px; break-inside: avoid; }
 .log-pairs b { font-family: var(--sos-mono); }
 .log-visit { margin-block: 18px; }
+.log-pairs span { display: inline-block; }
+.log-dashboard input[type="checkbox"] { accent-color: var(--journal-ink); width: 18px; height: 18px; vertical-align: middle; }

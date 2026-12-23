@@ -31,7 +31,7 @@ try {
   await page.keyboard.press("/");
   const input = page.getByRole("combobox");
   await input.fill("free testosterone calculator");
-  await expect(page.getByRole("option").first().locator("a")).toHaveAttribute("href","/tools/free-testosterone");
+  await expect(page.getByRole("option").first()).toHaveAttribute("href","/tools/free-testosterone");
   await input.press("Enter");
   await page.locator("#totalT").fill("520");
   await page.locator("#shbg").fill("38");

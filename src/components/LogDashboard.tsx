@@ -35,8 +35,8 @@ function LabPairs({summary}: {summary: Summary}) {
   return <div className="log-pairs">
     {summary.pairs.map(([current, previous]) => <div key={current.measure}>
       <strong>{labMeasures[current.measure]}</strong>
-      <p>{previous && <>{formatDate(previous.day)} · <b>{previous.value}</b> → </>}
-        {formatDate(current.day)} · <b>{current.value}</b></p>
+      <p>{previous && <span>{formatDate(previous.day)} · <b>{previous.value}</b> → </span>}
+        <span>{formatDate(current.day)} · <b>{current.value}</b></span></p>
     </div>)}
   </div>;
 }

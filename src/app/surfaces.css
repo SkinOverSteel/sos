@@ -95,7 +95,7 @@
   .article-search::backdrop { background: rgb(0 0 0 / 65%); }
   .article-search ul { overflow: auto; max-height: 52dvh; }
   .article-search li a { display: block; padding: 10px; color: inherit; }
-  .article-search li:is([aria-selected=true],:hover) { background: var(--sos-e3); box-shadow: inset 3px 0 var(--sos-copper); }
+  .article-search li a:is([aria-selected=true],:hover) { background: var(--sos-e3); box-shadow: inset 3px 0 var(--sos-copper); }
   .article-search small { color: var(--sos-text-md); }
   .reference-index :is(section,li,dl div) { border-top: 1px solid var(--journal-rule); padding-block: 16px; }
   .reference-index dt { font-weight: 600; }

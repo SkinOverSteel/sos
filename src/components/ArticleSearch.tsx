@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/graphics/Icon";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { destination, searchIndex, type SearchItem } from "@/lib/article-search";
 import { seriesLabels } from "@/lib/after-hours";
 import { evidence } from "@/assets/brand/signals";
@@ -19,7 +19,7 @@ export function ArticleSearch() {
   const needle = query.trim().toLowerCase();
   const results = open && articles ? searchIndex(articles, needle) : [];
 
-  function show() {
+  const show = useCallback(() => {
     setOpen(true);
     setActive(0);
     dialog.current?.showModal();
@@ -34,7 +34,7 @@ export function ArticleSearch() {
       })
       .then(setArticles)
       .catch(() => setFailed(true));
-  }
+  }, [articles]);
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -52,7 +52,7 @@ export function ArticleSearch() {
       document.removeEventListener("keydown", shortcut);
       link?.removeAttribute("aria-keyshortcuts");
     };
-  }, [articles]);
+  }, [show]);
 
   return (
     <>
@@ -109,8 +109,8 @@ export function ArticleSearch() {
           </div>
         )}
         <ul id="matches" role="listbox" aria-label="Matching articles and resources">
-          {results.map((a,i) => <li key={destination(a)} role="option" id={"match-"+i} aria-selected={i===active}>
-            <a href={destination(a)} tabIndex={-1}>{a.title}
+          {results.map((a,i) => <li key={destination(a)} role="presentation">
+            <a role="option" id={"match-"+i} aria-selected={i===active} href={destination(a)} tabIndex={-1}>{a.title}
               <small className="block">{a.section}{"grade" in a && <> · {evidence[a.grade].label} · {a.afterHoursSeries ? seriesLabels[a.afterHoursSeries] : "Standalone"}</>}</small>
             </a>
           </li>)}

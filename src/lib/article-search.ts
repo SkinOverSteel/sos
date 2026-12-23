@@ -20,6 +20,7 @@ function terms(value: string) {
     .replace(/[^a-z0-9]+/g, " ")
     .replace(/\berectile (dysfunction|function)\b/g, "ed")
     .replace(/\btestosterone (replacement )?therapy\b/g, "trt")
+    .replace(/\b(iief 5|iief5)\b/g, "shim")
     .replace(/\b(low|free|total) t\b/g, "$1 testosterone")
     .replace(/\b(blood ?work|blood tests?|lab tests?|labs?|blood panels?)\b/g, "lab")
     .replace(/\b(glp 1|glp1)\b/g, "glp1")
@@ -29,7 +30,20 @@ function terms(value: string) {
     .split(/\s+/).filter(Boolean);
 }
 
+// For broad questions lead with the introductory reading or checklist.
+const startingPoints = new Map([
+  ["ed", "/learn/erectile-function-signal"],
+  ["lab", "/labs#baseline"],
+  ["testosterone", "/guides/testosterone-testing"],
+  ["low testosterone", "/learn/testosterone-therapy"],
+  ["free testosterone", "/tools/free-testosterone"],
+  ["trt", "/learn/testosterone-therapy"],
+  ["shim", "/tools/erectile-function-score"],
+]);
+
 function rank(item: SearchItem, tokens: string[]) {
+  const phrase = tokens.join(" ");
+  if (startingPoints.get(phrase) === destination(item)) return 50;
   const title = terms(item.title);
   const keywords = terms("keywords" in item ? item.keywords ?? "" : "");
   const body = terms([item.deck, "summary" in item ? item.summary : item.section].join(" "));
@@ -42,7 +56,7 @@ function rank(item: SearchItem, tokens: string[]) {
     else if (body.some(match)) score += 2;
     else return 0;
   }
-  return score + (title.join(" ") === tokens.join(" ") ? 20 : 0);
+  return score + (title.join(" ") === phrase ? 20 : 0);
 }
 
 export function searchIndex(items: SearchItem[], query: string) {
