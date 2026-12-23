@@ -21,3 +21,19 @@ test("short terms respect word boundaries and tool queries stay local", async ({
   await input.press("Enter");
   await expect(page).toHaveURL(/tools\/free-testosterone$/);
 });
+
+test("topic collections link back from the library and every listed article", async ({page}) => {
+  await page.goto("/learn");
+  const topics = await page.locator("#topics a").evaluateAll(links => links.map(a => a.getAttribute("href")!));
+  expect(topics).toHaveLength(5);
+  for (const path of topics) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://skinoversteel.com"+path);
+    const links = await page.locator(".topic ol a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")!));
+    expect(links.length).toBeGreaterThanOrEqual(3);
+    for (const url of links) {
+      await page.goto(url);
+      await expect(page.locator('a[href="'+path+'"]').first()).toBeVisible();
+    }
+  }
+});

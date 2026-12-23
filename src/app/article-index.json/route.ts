@@ -1,3 +1,4 @@
+import { topics, topicPath } from "@/lib/topics";
 import { articles } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
 import { labCostGuides } from "@/lib/lab-cost-guides";
@@ -19,6 +20,9 @@ export function GET() {
   const resources: SearchResource[] = [
     ...liveTools.map(({slug, title, blurb}): SearchResource => ({
       href: "/tools/" + slug, title, deck: blurb, keywords: aliases[slug], section: "Tool",
+    })),
+    ...topics.map((t): SearchResource => ({
+      href: topicPath(t), title: t.title, deck: t.description, section: "Topic",
     })),
     ...labCostGuides.map(({slug, title, description}): SearchResource => ({
       href: "/guides/labs-and-cost/" + slug, title, deck: description, section: "Guide",

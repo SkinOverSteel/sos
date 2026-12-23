@@ -1,0 +1,12 @@
+.topic { padding-block: clamp(30px, 5vw, 72px); overflow-wrap: anywhere; }
+.topic h1 { margin-block: 28px; }
+.topic h2 { margin: 36px 0 14px; }
+.topic h2:not(.sos-kicker), .topic h3 { font: 520 clamp(24px, 3vw, 32px)/1.15 var(--sos-serif); text-transform: none; }
+.topic h3 { margin: 12px 0 6px; }
+.topic p, .topic ul { font: 18px/1.55 var(--sos-sans); color: var(--journal-body); }
+.topic ol a { display: block; border-block-start: 1px solid var(--journal-rule); padding: 22px 0; text-decoration: none; color: var(--journal-ink); }
+.topic ol a:hover h3 { text-decoration: underline; }
+.topic ul { list-style: disc; padding-inline-start: 22px; }
+.topic li + li { margin-top: 8px; }
+.topic-actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 28px; gap: 18px; }
+.topic-actions .sos-btn { white-space: normal; }

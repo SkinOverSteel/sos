@@ -1,0 +1,61 @@
+// Navigation and visit prompts only. Clinical explanations and their evidence
+// grades live with the source articles.
+export const topics = [
+  {
+    slug: "ed-heart-health",
+    title: "ED and heart health",
+    description: "Explore erectile dysfunction and cardiovascular health, prepare for an evaluation and bring a private SHIM score to your appointment.",
+    question: "My erections have changed. What should I ask about my heart health?",
+    intro: "Write down when the change began, whether it varies by situation and which medicines you take. Bring any recent blood pressure or cholesterol results you already have.",
+    articles: ["erectile-function-signal", "ed-workup", "training-for-erections"],
+    prompts: ["Which cardiovascular risk factors should we review together?", "Would any of my current medicines affect the options we discuss?"],
+    action: "Complete the SHIM self-check", href: "/tools/erectile-function-score",
+    extra: "Review the ED workup checklist", more: "/labs#ed-workup",
+  },
+  {
+    slug: "testosterone-testing",
+    title: "Testosterone tests and lab results",
+    description: "Learn how to read total and free testosterone, check units and assay methods, and prepare questions about SHBG and repeat testing.",
+    question: "How do I compare two testosterone reports?",
+    intro: "Put the original reports side by side. Mark the units, reference ranges, collection times and measurement methods. Keep calculated values separate from the laboratory’s measurements.",
+    articles: ["read-your-labs", "testosterone-test-cost", "high-testosterone-low-desire"],
+    prompts: ["Were these tests performed using comparable methods?", "How do my symptoms and SHBG affect your interpretation?"],
+    action: "Calculate free testosterone", href: "/tools/free-testosterone",
+    extra: "Read about normal total T and low free T", more: "/guides/labs-and-cost/normal-total-t-low-free-t",
+  },
+  {
+    slug: "trt-costs",
+    title: "TRT costs and alternatives",
+    description: "Compare testosterone replacement therapy costs, lab fees and follow-up visits. Bring questions about alternatives and fertility to your clinician.",
+    question: "What would a full year of care cost?",
+    intro: "Ask for a written quote that separates medication, visits, supplies and lab fees. Check which services the subscription covers before comparing it with a pharmacy price.",
+    articles: ["what-it-costs", "testosterone-therapy", "trt-fertility", "trt-high-hematocrit"],
+    prompts: ["What other options fit my symptoms and fertility goals?", "Which follow-up tests and visits would I pay for separately?"],
+    action: "Compare treatment costs", href: "/tools/treatment-cost",
+    extra: "See the monitoring checklist", more: "/labs#on-therapy",
+  },
+  {
+    slug: "glp-1-sexual-health",
+    title: "GLP-1 medicines and sexual health",
+    description: "Prepare for a visit about changes in desire or erections while taking a GLP-1 medicine. Organize timing, other medications and questions.",
+    question: "Did the change begin before or after I started treatment?",
+    intro: "Describe the change in your own words. Separate desire from erection quality and record when you noticed each change. A timeline alone cannot establish what caused it.",
+    articles: ["low-desire-vs-ed", "is-it-helping", "telemedicine-visit"],
+    prompts: ["What else should we consider alongside my GLP-1 medicine?", "What should I record before our next visit?"],
+    action: "Prepare an appointment sheet", href: "/tools/appointment-sheet",
+    extra: "Find care near you", more: "/near-me",
+  },
+  {
+    slug: "finding-care",
+    title: "Finding a sexual health clinician",
+    description: "Compare in-person and telehealth visits, check credentials and costs, and prepare questions before choosing a sexual health provider.",
+    question: "Who will handle my care after the first appointment?",
+    intro: "Check the clinician’s name and license with your state board. Ask who reviews results, how to reach the practice between visits and what an in-person referral would cost.",
+    articles: ["urologist-visit", "telemedicine-visit", "lying-to-your-urologist"],
+    prompts: ["Who reviews my results and when will I hear from them?", "What happens if I need an in-person exam?"],
+    action: "Find nearby care", href: "/near-me",
+    extra: "Compare providers and review disclosures", more: "/directory",
+  },
+];
+
+export const topicPath = (topic: { slug: string }) => "/guides/" + topic.slug;
