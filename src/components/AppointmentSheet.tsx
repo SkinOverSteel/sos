@@ -3,7 +3,7 @@
 import "./journal-calculator.css";
 import "./journal-worksheets.css";
 
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
@@ -50,6 +50,13 @@ function toggle(list: string[], item: string): string[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 }
 
+// Keep the static letterhead undated through hydration. A mismatched date
+// remounts the form and closes the guide disclosure opened by the URL.
+const subscribe = () => () => {};
+const localDate = () => new Date().toLocaleDateString("en-US", {
+  year: "numeric", month: "short", day: "numeric",
+});
+
 export function AppointmentSheet() {
   const uid = useId();
   const [situation, setSituation] = useState("");
@@ -65,7 +72,7 @@ export function AppointmentSheet() {
 
   const shimNum = Number(shim);
   const shimValid = shim !== "" && Number.isInteger(shimNum) && shimNum >= 5 && shimNum <= 25;
-  const stamp = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  const stamp = useSyncExternalStore(subscribe, localDate, () => "");
   const own = ownQuestions.split("\n").map((q) => q.trim()).filter(Boolean);
   const allQuestions = [...new Set([...questions, ...own])];
   const empty =

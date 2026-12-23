@@ -82,3 +82,24 @@ test("each guide opens its two optional prompts and only selected questions prin
     expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
   }
 });
+
+for (const [zone, date] of [["America/Los_Angeles", "Mar 8, 2030"], ["Asia/Tokyo", "Mar 9, 2030"]]) {
+  test(`guide questions stay open with the visitor's date in ${zone}`, async ({browser, baseURL}) => {
+    const context = await browser.newContext({baseURL, timezoneId:zone});
+    try {
+      const page = await context.newPage();
+      await page.clock.setFixedTime(new Date("2030-03-09T03:30:00Z"));
+      const errors: string[] = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.goto("/tools/appointment-sheet#questions-trt-costs");
+      await expect(page.locator(".sos-letterhead__sub")).toContainText(date);
+      const choice = page.locator("#questions-trt-costs input").first();
+      await expect(choice).toBeInViewport();
+      await choice.check();
+      await expect(page.locator(".sos-clinician-print")).toContainText("fertility goals");
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+}
