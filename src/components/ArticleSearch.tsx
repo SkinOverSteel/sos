@@ -3,7 +3,7 @@
 import { Icon } from "@/components/graphics/Icon";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { destination, searchIndex, type SearchItem } from "@/lib/article-search";
+import { category, destination, searchIndex, type SearchItem } from "@/lib/article-search";
 import { seriesLabels } from "@/lib/after-hours";
 import { evidence } from "@/assets/brand/signals";
 
@@ -17,7 +17,17 @@ export function ArticleSearch() {
   const [articles, setArticles] = useState<SearchItem[] | null>(null);
   const [failed, setFailed] = useState(false);
   const needle = query.trim().toLowerCase();
-  const results = open && articles ? searchIndex(articles, needle) : [];
+  const [filter, setFilter] = useState("All");
+  const matches = open && articles ? searchIndex(articles, needle) : [];
+  const groups = [...new Set(matches.map(category))];
+  const results = filter === "All" ? matches : matches.filter(item => category(item) === filter);
+
+  function refine(value: string, group = "All") {
+    setQuery(value);
+    setFilter(group);
+    setActive(0);
+    dialog.current?.querySelector("ul")?.scrollTo(0, 0);
+  }
 
   const show = useCallback(() => {
     setOpen(true);
@@ -65,6 +75,7 @@ export function ArticleSearch() {
       </a>
       <dialog ref={dialog} className="article-search" aria-label="Search articles, tools and guides" onClose={() => {
         setOpen(false);
+        refine("");
         launcher.current?.focus();
       }} onKeyDown={event => {
         if (event.key !== "Tab") return;
@@ -79,11 +90,11 @@ export function ArticleSearch() {
           <input type="search" className="min-w-0 flex-1" aria-label="Search the library" placeholder="Articles, tools and guides"
             role="combobox" aria-controls="matches" aria-expanded={open} aria-autocomplete="list"
             aria-activedescendant={results.length ? "match-"+active : undefined}
-            ref={input} value={query} onChange={e => { setQuery(e.target.value); setActive(0); dialog.current?.querySelector("ul")?.scrollTo(0,0); }}
+            ref={input} value={query} onChange={e => refine(e.target.value)}
             onKeyDown={e => {
               if (e.key === "Escape") { e.preventDefault(); dialog.current?.close(); }
               if (!results.length) return;
-              if (e.key === "Enter") window.location.assign(destination(results[active]));
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) window.location.assign(destination(results[active]));
               if (!["ArrowDown","ArrowUp"].includes(e.key)) return;
               e.preventDefault();
               const next = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
@@ -95,17 +106,25 @@ export function ArticleSearch() {
         <p role="status" className="my-3">
           {failed ? <>Search unavailable. <a href="/learn">Browse the library</a></>
             : articles && !results.length ? <>No results. <a href="/learn">Browse the library</a> or <a href="/glossary">check the glossary</a>.</>
-            : articles ? `${results.length} results` : "Loading search…"}
+            : articles ? `${results.length} ${results.length === 1 ? "result" : "results"}` : "Loading search…"}
         </p>
         {articles && (!needle || !results.length) && (
           <div className="search-ideas" aria-label="Suggested searches" role="group">
             {["ED", "Blood work", "Free T", "TRT cost"].map(term =>
               <button type="button" key={term} onClick={() => {
-                setActive(0);
-                setQuery(term);
+                refine(term);
                 input.current?.focus();
-                dialog.current?.querySelector("ul")?.scrollTo(0,0);
               }}>{term}</button>)}
+          </div>
+        )}
+        {groups.length > 1 && (
+          <div className="search-ideas" role="group" aria-label="Filter results">
+            {["All", ...groups].map(group =>
+              <button key={group} type="button" aria-pressed={filter === group}
+                onClick={() => {
+                  refine(query, group);
+                  input.current?.focus();
+                }}>{group}</button>)}
           </div>
         )}
         <ul id="matches" role="listbox" aria-label="Matching articles and resources">

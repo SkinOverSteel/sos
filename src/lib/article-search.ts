@@ -5,10 +5,17 @@ export type SearchResource = {
   href: string;
   title: string;
   deck: string;
-  section: "Tool" | "Checklist" | "Guide" | "Topic";
+  section: "Tool" | "Checklist" | "Guide" | "Topic" | "Medication";
   keywords?: string;
 };
 export type SearchItem = SearchArticle | SearchResource;
+
+export function category(item: SearchItem) {
+  if ("slug" in item) return "Articles";
+  if (item.section === "Medication") return "Medications";
+  if (item.section === "Tool") return "Tools";
+  return "Guides";
+}
 
 export const destination = (item: SearchItem) =>
   "href" in item ? item.href : "/learn/" + item.slug;
@@ -19,13 +26,16 @@ function terms(value: string) {
   return value.toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .replace(/\berectile (dysfunction|function)\b/g, "ed")
-    .replace(/\btestosterone (replacement )?therapy\b/g, "trt")
+    .replace(/\btestosterone replacement( therapy)?\b/g, "trt")
+    .replace(/\btestosterone therapy\b/g, "trt")
+    .replace(/\b(sex hormone binding globulin)\b/g, "shbg")
     .replace(/\b(iief 5|iief5)\b/g, "shim")
     .replace(/\b(low|free|total) t\b/g, "$1 testosterone")
     .replace(/\b(blood ?work|blood tests?|lab tests?|labs?|blood panels?)\b/g, "lab")
     .replace(/\b(glp 1|glp1)\b/g, "glp1")
     .replace(/\b(costs?|prices?|pricing|how much)\b/g, "cost")
     .replace(/\b(estimate|estimator|calculate)\b/g, "calculator")
+    .replace(/\b(checklists|calculators|guides|scores|medications)\b/g, word => word.slice(0,-1))
     .replace(/\b(what|how|is|are|a|an|the|of|do|does|i|to|need|for|my)\b/g, " ")
     .split(/\s+/).filter(Boolean);
 }
@@ -56,6 +66,8 @@ function rank(item: SearchItem, tokens: string[]) {
     else if (body.some(match)) score += 2;
     else return 0;
   }
+  // Exact brand or generic matches take precedence over incidental mentions.
+  if (item.section === "Medication" && tokens.every(token => title.includes(token))) score += 12;
   return score + (title.join(" ") === phrase ? 20 : 0);
 }
 

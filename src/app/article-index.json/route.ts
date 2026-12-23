@@ -1,4 +1,5 @@
 import { topics, topicPath } from "@/lib/topics";
+import { published } from "@/lib/reputation-vs-label/registry";
 import { articles } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
 import { labCostGuides } from "@/lib/lab-cost-guides";
@@ -18,6 +19,10 @@ export function GET() {
   const library = articles.map(({ slug, title, deck, summary, section, grade, afterHoursSeries }): SearchArticle =>
     ({ slug, title, deck, summary, section, grade, afterHoursSeries }));
   const resources: SearchResource[] = [
+    ...published.map(({slug, brand, generic, labelTruth}): SearchResource => ({
+      href: "/reputation-vs-label/" + slug, title: brand + " · " + generic,
+      deck: labelTruth, section: "Medication", keywords: "label",
+    })),
     ...liveTools.map(({slug, title, blurb}): SearchResource => ({
       href: "/tools/" + slug, title, deck: blurb, keywords: aliases[slug], section: "Tool",
     })),
@@ -28,7 +33,8 @@ export function GET() {
       href: "/guides/labs-and-cost/" + slug, title, deck: description, section: "Guide",
     })),
     ...LAB_PANELS.map(({id, title, lede}): SearchResource => ({
-      href: "/labs#" + id, title, deck: lede, section: "Checklist", keywords: "lab checklist",
+      href: "/labs#" + id, title, deck: lede, section: "Checklist", keywords: "lab checklist " + (id === "baseline" ? "low testosterone before TRT" :
+        id === "ed-workup" ? "ED" : "monitoring during TRT"),
     })),
   ];
   return Response.json([...library, ...resources]);

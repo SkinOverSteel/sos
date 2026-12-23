@@ -43,3 +43,27 @@ test("topic collections link back from the library and every listed article", as
     }
   }
 });
+
+test("brand and generic names find the same label and closing clears private terms", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await page.goto("/");
+  const open = page.getByRole("link",{name:"Search articles"});
+  await open.click();
+  const box = page.getByRole("combobox");
+  const first = page.getByRole("option").first();
+  for (const name of ["Viagra","sildenafil"]) {
+    await box.fill(name);
+    await expect(first).toHaveAttribute("href","/reputation-vs-label/viagra");
+  }
+  await page.getByRole("button",{name:"Medications",exact:true}).click();
+  await expect(box).toBeFocused();
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await box.press("Escape");
+  await expect(open).toBeFocused();
+  await open.click();
+  await expect(box).toHaveValue("");
+  await box.fill("what blood work do I need for low T");
+  await expect(first).toHaveAttribute("href","/labs#baseline");
+  await box.fill("sex hormone binding globulin");
+  await expect(page.locator('[role=option][href="/tools/free-testosterone"]')).toBeAttached();
+});
