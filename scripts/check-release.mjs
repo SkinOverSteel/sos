@@ -1,4 +1,5 @@
 // Production smoke test. Only read public pages. All form state is disposable.
+import { checkHealth } from "./production-health.mjs";
 import assert from "node:assert/strict";
 import { chromium, expect } from "@playwright/test";
 
@@ -18,15 +19,9 @@ try {
   await expect.poll(async () => {
     try {
       const res = await page.goto(origin + "/api/health", {timeout:10000});
-      if (!res?.ok()) return "HTTP " + (res?.status() ?? "no response");
-      const health = await res.json().catch(() => null);
-      if (!health) return "Health response was not JSON";
-      if (health.status !== "ok" || health.service !== "skinoversteel") return "Unexpected service or status";
-      if (sha && health.commit !== sha) {
-        const actual = /^[a-f0-9]{7}$/.test(health.commit) ? health.commit : "unknown";
-        return "Expected " + sha + ", serving " + actual;
-      }
-      return "ready";
+      const result = await checkHealth(res, sha);
+      if (result.startsWith("Monitor blocked")) console.warn(result);
+      return result;
     } catch (error) {
       return error.message?.match(/net::[A-Z_]+/)?.[0] ?? error.name;
     }
