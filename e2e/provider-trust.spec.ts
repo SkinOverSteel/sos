@@ -90,7 +90,9 @@ test("the first-year summary accounts for extras and preserves provider order", 
   await page.setViewportSize({width:320,height:800});
   await page.goto("/directory/compare?a=defy-medical&b=marek-health");
   const summary = page.getByRole("region", {name:"First-year totals"});
-  for (const quote of await page.locator(".quote").all()) {
+  const cards = page.locator(".quote");
+  await expect(cards).toHaveCount(2);
+  for (const quote of await cards.all()) {
     await quote.getByLabel("Monthly cost (USD)").fill("$100.01");
     await quote.getByLabel("One-time fees (USD)").fill("0");
   }
