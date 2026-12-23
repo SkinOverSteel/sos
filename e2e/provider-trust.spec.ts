@@ -43,7 +43,7 @@ test("a failed state file can be retried and a correction needs explicit submiss
   await page.goto("/near-me#zip=29621");
   await expect(page.getByText("Couldn't load the dataset. Try again.")).toBeVisible();
   await expect(page.getByText(/Nothing within 25 miles/)).toHaveCount(0);
-  await page.locator(".care-lookup button").click();
+  await page.getByRole("button", {name:"Find",exact:true}).click();
   const open = page.getByRole("button", {name:"Correct listing"});
   await expect(open).toBeVisible();
   await expect(page.getByText(/2 reports/)).toHaveCount(0);
@@ -108,4 +108,75 @@ test("the first-year summary accounts for extras and preserves provider order", 
   await summary.getByRole("button", {name:"Clear all quotes"}).click();
   await expect(summary.locator("dd")).toHaveText(["Incomplete","Incomplete"]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("a city link asks for the visitor's ZIP instead of using an office address", async ({page}) => {
+  const lookups: string[] = [];
+  await page.route("**/zips/*.json", route => {
+    lookups.push(route.request().url());
+    return route.fulfill({json:{}});
+  });
+  await page.goto("/glp1/sc/anderson");
+  await page.getByRole("link",{name:"Search by your ZIP code"}).click();
+  await expect(page).toHaveURL("/near-me#nm-zip");
+  const zip = page.getByLabel("US ZIP code");
+  await expect(zip).toBeFocused();
+  await expect(zip).toHaveValue("");
+  expect(lookups).toEqual([]);
+});
+
+test("a later ZIP wins even when the previous lookup finishes last", async ({page}) => {
+  let finish!: () => void;
+  const delay = new Promise<void>(resolve => { finish = resolve; });
+  await page.route("**/zips/752.json", async route => {
+    await delay;
+    await route.fulfill({json:{"75201":[32.79,-96.8,"Dallas","TX"]}});
+  });
+  await page.route("**/zips/296.json", route => route.fulfill({
+    json:{"29621":[34.52,-82.64,"Anderson","SC"]},
+  }));
+  await page.route("**/pois/*.json", route => route.fulfill({json:[]}));
+  const old = page.waitForRequest("**/zips/752.json");
+  await page.goto("/near-me?zip=75201");
+  await old;
+  const zip = page.getByLabel("US ZIP code");
+  await zip.fill("29621");
+  await zip.press("Enter");
+  await expect(page).toHaveURL("/near-me#zip=29621");
+  const done = page.waitForResponse("**/zips/752.json");
+  finish();
+  await (await done).finished();
+  await page.getByRole("button",{name:/Skip map to listings/}).click();
+  await expect(page.locator(".care-results")).toBeFocused();
+  await expect(page.locator(".care-results")).toContainText("Anderson, SC");
+  await expect(page).toHaveURL("/near-me#zip=29621");
+  await page.getByRole("button",{name:"Clear search"}).click();
+  await expect(page).toHaveURL("/near-me");
+  await expect(zip).toHaveValue("");
+  await expect(zip).toBeFocused();
+  await expect(page.locator(".care-results")).toHaveCount(0);
+});
+
+test("the print worksheet uses validated amounts and flags incomplete quotes", async ({page}) => {
+  await page.goto("/directory/compare?a=defy-medical&b=marek-health&c=empower-pharmacy");
+  const cards = page.locator(".quote");
+  await expect(cards).toHaveCount(3);
+  await cards.first().getByLabel("Monthly cost (USD)").fill("$105.00");
+  await cards.first().getByLabel("One-time fees (USD)").fill("75");
+  await cards.first().getByLabel(/Yearly extras/).fill("160");
+  await cards.nth(1).getByLabel("Monthly cost (USD)").fill("invalid private text");
+  await cards.last().getByLabel("Monthly cost (USD)").fill("0");
+  await cards.last().getByLabel("One-time fees (USD)").fill("0");
+  const sheet = page.locator(".quote-print");
+  await expect(sheet).toBeHidden();
+  await page.emulateMedia({media:"print"});
+  await expect(sheet).toBeVisible();
+  await expect(page.locator(".quote-grid")).toBeHidden();
+  await expect(sheet.locator(".quote-costs tr").last().locator("td")).toHaveText(["$1,495.00","Incomplete","$0.00"]);
+  await expect(sheet).toContainText("Check amount");
+  await expect(sheet).not.toContainText("invalid private text");
+  await expect(sheet).toContainText("A pharmacy quote may cover medication alone");
+  await expect(sheet).not.toContainText("separates");
+  await page.emulateMedia({media:"screen"});
+  await expect(cards.first().getByLabel("Monthly cost (USD)")).toHaveValue("$105.00");
 });

@@ -533,13 +533,16 @@ export type ZipHit = { zip: string; lat: number; lon: number; city: string; stat
 
 /** Resolve a zip from the sharded table (zips/<zip3>.json in the data store). */
 export async function fetchZip(zip: string): Promise<ZipHit | null> {
-  const z = zip.trim().slice(0, 5);
+  const z = zip.trim();
   if (!/^\d{5}$/.test(z)) return null;
   const r = await fetch(dataUrl(`zips/${z.slice(0, 3)}.json`));
-  if (!r.ok) return null;
-  const shard = (await r.json()) as Record<string, [number, number, string, string]>;
-  const hit = shard[z];
-  return hit ? { zip: z, lat: hit[0], lon: hit[1], city: hit[2], state: hit[3] } : null;
+  if (r.status !== 200) throw new Error("ZIP data unavailable");
+  const hit: unknown = (await r.json())?.[z];
+  if (!hit) return null;
+  if (!Array.isArray(hit) || !Number.isFinite(hit[0]) || Math.abs(hit[0]) > 90 ||
+      !Number.isFinite(hit[1]) || Math.abs(hit[1]) > 180 || typeof hit[2] !== "string" ||
+      typeof hit[3] !== "string" || !stateByCode(hit[3])) throw new Error("Invalid ZIP record");
+  return { zip: z, lat: hit[0], lon: hit[1], city: hit[2], state: hit[3].toUpperCase() };
 }
 
 /** Reject unusable data before it reaches the list, map or session cache. */

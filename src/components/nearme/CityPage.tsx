@@ -103,14 +103,16 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
   if (!c || !c.pages.includes(kind)) notFound();
   const st = c.state;
   const stateName = stateByCode(st)?.name ?? st;
-  const all = await poisInCity(st, c.city, kind).catch(() => null);
-  if (!all || all.length !== c.counts[kind]) {
+  const all = await poisInCity(c, kind).catch(() => null);
+  if (!all) {
     console.error("[near-me] Registry file unavailable or inconsistent for", st, slug, kind);
     return <article className="sos-container my-10">
       <h1 className="sos-h1">{KIND_LABELS[kind]} in {c.city}, {st}</h1>
       <p className="my-6" role="alert">We couldn’t load the listings for this city. Try again or search by ZIP code.</p>
-      <a className="sos-btn sos-btn--primary" href={cityListPageHref(`/${kind}/${st.toLowerCase()}/${slug}`, page)}>Retry listings</a>{" "}
-      <Link prefetch={false} className="sos-btn sos-btn--ghost" href="/near-me">Search by ZIP code</Link>
+      <div className="flex flex-wrap gap-3">
+        <a className="sos-btn sos-btn--primary" href={cityListPageHref(`/${kind}/${st.toLowerCase()}/${slug}`, page)}>Retry listings</a>
+        <Link prefetch={false} className="sos-btn sos-btn--ghost" href="/near-me#nm-zip">Search by ZIP code</Link>
+      </div>
     </article>;
   }
   const namedRows = all.filter((p) => !isSpecialtyOnlyName(p.n));
@@ -203,7 +205,7 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 26 }}>
         <Link href={copy.article.href} className="sos-btn sos-btn--ghost">Read the evidence first</Link>
-        <Link href={`/near-me#zip=${anchor?.z ?? ""}`} className="sos-btn sos-btn--ghost">Rank by distance from your zip</Link>
+        <Link prefetch={false} href="/near-me#nm-zip" className="sos-btn sos-btn--ghost">Search by your ZIP code</Link>
       </div>
 
       {anchor && (
@@ -357,9 +359,8 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
 
       <p className="sos-note" style={{ marginTop: 36 }}>
         Wayfinding, not a referral and not an endorsement. A business here has not been reviewed by
-        us unless it also appears in the <Link href="/directory">provider directory</Link>. Spot an
-        error or a closure? Report it from <Link href="/near-me">the lookup</Link>. How this page is
-        built: <Link href="/near-me/methodology">methodology</Link>.
+        us unless it also appears in the <Link href="/directory">provider directory</Link>. Use Correct listing at the affected address to report an error or closure.
+        <Link prefetch={false} href="/near-me/methodology">How we build this list</Link>.
       </p>
     </div>
   );

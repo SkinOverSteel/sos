@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
     description:
-      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
     url: `${SITE.url}/near-me`,
     siteName: SITE.name,
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
     description:
-      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
   },
 };
 
@@ -48,7 +48,7 @@ export default function NearMePage() {
       <JsonLd data={jsonLd} />
       <HubLead step="care" title={<>Find care <em>near you</em></>}>
         Search by US ZIP code for testosterone clinics, GLP-1 prescribers,
-        licensed compounding pharmacies and strength gyms.
+        compounding pharmacies and strength gyms.
       </HubLead>
 
       <noscript>
@@ -90,7 +90,7 @@ export default function NearMePage() {
               height={468}
               loading="lazy"
               decoding="async"
-              alt="Map of the United States, hex by hex, shaded by the density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies and strength gyms"
+              alt="Map of the United States, hex by hex, shaded by the density of testosterone clinics, GLP-1 prescribers, compounding pharmacies and strength gyms"
             />
             <span className="sos-home__map-cap">
               <span className="sos-kicker">The map · every US zip</span>

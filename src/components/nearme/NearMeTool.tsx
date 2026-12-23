@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/graphics/Icon";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { HexMap } from "@/components/nearme/HexMapLazy";
 import { US_VIEW, type Bbox } from "@/components/nearme/view";
@@ -45,14 +45,35 @@ const METRO_LABELS = METROS.map((m) => ({
  * hash keeps the zip so a result can be shared.
  */
 
+function replaceZip(zip: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("zip");
+  if (zip || url.hash.startsWith("#zip=")) url.hash = zip ? "zip=" + zip : "";
+  if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+}
+
 export function NearMeTool() {
+  const request = useRef(0);
+  const input = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLDivElement>(null);
   const [zip, setZip] = useState("");
   const [hit, setHit] = useState<ZipHit | null>(null);
   const [pool, setPool] = useState<Poi[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
+  function edit(value: string) {
+    request.current++;
+    setZip(value);
+    setHit(null);
+    setPool([]);
+    setErr("");
+    setBusy(false);
+    replaceZip("");
+  }
+
   async function run(z: string) {
+    const id = ++request.current;
     setHit(null);
     setPool([]);
     if (!/^\d{5}$/.test(z)) {
@@ -63,31 +84,47 @@ export function NearMeTool() {
     setErr("");
     try {
       const h = await fetchZip(z);
+      if (request.current !== id) return;
       if (!h) {
         setErr("We couldn’t look up that ZIP code. Check the number or try again later.");
         return;
       }
       const p = await fetchPoolFor(h);
+      if (request.current !== id) return;
       setHit(h);
       setPool(p);
-      window.history.replaceState(null, "", `#zip=${z}`);
+      replaceZip(z);
     } catch {
-      setErr("Couldn't load the dataset. Try again.");
+      if (request.current === id) setErr("Couldn't load the dataset. Try again.");
     } finally {
-      setBusy(false);
+      if (request.current === id) setBusy(false);
     }
   }
 
-  // Pick up ?zip= (home-page form) or #zip= (shared link) once mounted.
+  // A shared fragment wins over a stale legacy query. Only accept an
+  // exact five-digit ZIP and remove the old query from the address bar.
   useEffect(() => {
+    const atMount = request.current;
     const id = requestAnimationFrame(() => {
-      const m = (window.location.search + window.location.hash).match(/zip=(\d{5})/);
-      if (m) {
-        setZip(m[1]);
-        run(m[1]);
+      if (request.current !== atMount) return;
+      const url = new URL(window.location.href);
+      const initial = new URLSearchParams(url.hash.slice(1)).get("zip") ?? url.searchParams.get("zip");
+      if (initial !== null) {
+        replaceZip("");
+        if (/^\d{5}$/.test(initial)) {
+          setZip(initial);
+          run(initial);
+        } else {
+          setErr("Enter a 5-digit zip.");
+        }
+      } else if (url.hash === "#nm-zip") {
+        input.current?.focus();
       }
     });
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      request.current++;
+    };
   }, []);
 
   const metro = hit ? metroFor(hit.lat, hit.lon) : undefined;
@@ -107,6 +144,7 @@ export function NearMeTool() {
         <div>
           <label className="sos-label" htmlFor="nm-zip">US ZIP code</label>
           <input
+            ref={input}
             id="nm-zip"
             className="sos-field"
             inputMode="numeric"
@@ -115,13 +153,24 @@ export function NearMeTool() {
             placeholder="75201"
             autoComplete="postal-code"
             value={zip}
-            onChange={(e) => setZip(e.target.value.replace(/\D/g, ""))}
+            onChange={(e) => edit(e.target.value.replace(/\D/g, ""))}
           />
         </div>
         <button type="submit" className="sos-btn sos-btn--primary" disabled={busy} style={{ border: 0, cursor: "pointer" }}>
           {busy ? "Loading" : "Find"}
         </button>
         <p className="sos-note">Distances start at the center of your ZIP code. Prices use published ranges until three members report what they paid.</p>
+        {(hit || busy || err) && <div className="care-actions">
+          {hit && <button type="button" onClick={() => {
+            results.current?.focus({preventScroll:true});
+            results.current?.scrollIntoView({block:"start"});
+          }}>Skip map to listings ↓</button>}
+          <button type="button" onClick={() => {
+            edit("");
+            input.current?.focus();
+          }}>Clear search</button>
+          {hit && <span>The link includes ZIP {hit.zip}.</span>}
+        </div>}
         {err && (
           <ErrorState tone="signal" className="sos-note" style={{ flexBasis: "100%" }}>
             {err}
@@ -143,8 +192,8 @@ export function NearMeTool() {
       />
 
       {hit && (
-        <div style={{ marginTop: 28 }}>
-          <p className="sos-kicker" style={{ marginBottom: 18 }}>
+        <div ref={results} tabIndex={-1} className="care-results" style={{ marginTop: 28 }}>
+          <p role="status" className="sos-kicker" style={{ marginBottom: 18 }}>
             Near {hit.zip} · <b>{hit.city}, {hit.state}</b>{metro ? ` · ${metro.name}` : ""} · within 25 mi
           </p>
           <p className="sos-note" style={{marginBottom:18}}>

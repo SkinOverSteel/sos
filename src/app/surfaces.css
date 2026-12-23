@@ -352,3 +352,33 @@ html .comparison { max-width: 1040px; }
 .quote-summary dd { font:600 16px/1.5 var(--sos-mono); overflow-wrap:anywhere; }
 .quote-summary button { margin-top:16px; }
 .quote input[aria-invalid=true] { border:2px solid var(--sos-copper-hot); }
+
+.care-actions {
+  grid-column:1/-1;
+  display:flex;
+  gap:4px 20px;
+  align-items:center;
+  flex-wrap:wrap;
+  font-size:15px;
+}
+.care-actions button { cursor:pointer; min-height:44px; text-decoration:underline; color:var(--sos-copper-hot); }
+.care-actions span { font-size:14px; }
+.care-results, #nm-zip { scroll-margin-top:120px; }
+
+.quote-actions { margin-top:22px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+.quote-actions .sos-btn { padding-inline:14px; white-space:normal; cursor:pointer; }
+.quote-actions p { flex:1 1 280px; }
+.quote-print { display:none; }
+@media print {
+  .quote-print { display:block; background:white; font:10pt/1.35 var(--sos-sans); }
+  .quote-print, .quote-print * { color:#171a20 !important; }
+  .quote-print .quote-masthead { font:600 9pt var(--sos-mono); text-transform:uppercase; letter-spacing:.08em; border-bottom:2pt solid #984819; padding-bottom:6pt; }
+  .quote-print h2 { font:600 23pt/1.15 var(--sos-sans); margin:10pt 0 4pt; }
+  .quote-print h3 { font:600 13pt var(--sos-sans); margin:10pt 0 2pt; }
+  .quote-print table { table-layout:fixed; width:100%; margin:12pt 0 8pt; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  .quote-print :is(th,td) { font-size:9.5pt; border-bottom:1px solid #aaa; padding:5pt 4pt; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  .quote-print th:first-child { width:29%; }
+  .quote-print thead, .quote-print .quote-costs, .quote-print .quote-costs tr:last-child { border-block:1.3pt solid #222; }
+  .quote-print .quote-costs tr:last-child { font-weight:700; }
+  .quote-notes { height:32pt; border-bottom:1px solid #999; margin-top:9pt; }
+}

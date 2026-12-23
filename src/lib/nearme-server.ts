@@ -1,7 +1,7 @@
 import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { parseStatePois, stateByCode, type Kind, type Poi } from "@/lib/nearme";
+import { parseStatePois, stateByCode, type City, type Kind, type Poi } from "@/lib/nearme";
 import { DATA_BASE, dataUrl } from "@/lib/nearme-data";
 
 // Share one validated state file across its cities. Never retain a failed
@@ -41,8 +41,14 @@ async function load(st: string): Promise<Poi[]> {
   return rows;
 }
 
-export async function poisInCity(state: string, city: string, kind: Kind): Promise<Poi[]> {
-  return (await statePois(state))
-    .filter(p => p.c === city && p.k === kind)
-    .sort((a, b) => b.cf - a.cf || a.n.localeCompare(b.n));
+export async function poisInCity(city: City, kind: Kind): Promise<Poi[]> {
+  const pending = statePois(city.state);
+  const rows = (await pending).filter(p => p.c === city.city && p.k === kind);
+  // A partial refresh can move a record between cities without changing
+  // the state total. Drop only the bad promise so a reload can recover.
+  if (rows.length !== city.counts[kind]) {
+    if (cache.get(city.state) === pending) cache.delete(city.state);
+    throw new Error("City file and summary counts differ");
+  }
+  return rows.sort((a, b) => b.cf - a.cf || a.n.localeCompare(b.n));
 }

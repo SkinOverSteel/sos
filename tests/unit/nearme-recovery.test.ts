@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { parseStatePois, stateByCode } from "@/lib/nearme";
-import { statePois } from "@/lib/nearme-server";
+import { fetchZip, parseStatePois, stateByCode } from "@/lib/nearme";
+import { poisInCity, statePois } from "@/lib/nearme-server";
 
 vi.mock("server-only", () => ({}));
 vi.mock("node:fs", () => ({existsSync: () => false}));
@@ -36,4 +36,30 @@ it("shares a state request and retries after errors, malformed data and partial 
   await expect(statePois("DC")).resolves.toHaveLength(rows.length);
   await expect(statePois("DC")).resolves.toHaveLength(rows.length);
   expect(fetcher).toHaveBeenCalledTimes(4);
+});
+
+it("evicts a state file when the total is correct but the city's count changed", async () => {
+  const city = {state:"WY", city:"Cheyenne", slug:"cheyenne", counts:{trt:1}, pages:[], total:1, mii:50};
+  const rows = Array.from({length:stateByCode("WY")!.total}, (_,i) =>
+    ({...row, id:String(i), st:"WY", c:"Casper"}));
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json(rows));
+  rows[0].c = city.city;
+  fetcher.mockResolvedValueOnce(Response.json(rows));
+  vi.stubGlobal("fetch", fetcher);
+  await expect(poisInCity(city, "trt")).rejects.toThrow("City file and summary counts differ");
+  await expect(poisInCity(city, "trt")).resolves.toEqual([rows[0]]);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+});
+
+it("rejects malformed ZIP records and never truncates an invalid ZIP into a real one", async () => {
+  const fetcher = vi.fn()
+    .mockResolvedValueOnce(Response.json({"02108":[91, -71,"Boston","MA"]}))
+    .mockResolvedValueOnce(Response.json({"02108":[42, -71,"Boston","XX"]}))
+    .mockResolvedValueOnce(Response.json({"02108":[42, -71,"Boston","MA"]}));
+  vi.stubGlobal("fetch", fetcher);
+  await expect(fetchZip("021080")).resolves.toBeNull();
+  expect(fetcher).not.toHaveBeenCalled();
+  await expect(fetchZip("02108")).rejects.toThrow("Invalid ZIP record");
+  await expect(fetchZip("02108")).rejects.toThrow("Invalid ZIP record");
+  await expect(fetchZip("02108")).resolves.toMatchObject({zip:"02108", city:"Boston",state:"MA"});
 });

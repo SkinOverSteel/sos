@@ -22,5 +22,5 @@ export function annualQuote(quote: QuoteAmounts) {
   };
   const total = monthly === null || fees === null || extras === null
     ? null : monthly * 12 + fees + extras;
-  return { total, invalid };
+  return { total, invalid, amountsInCents: { monthly, fees, extras } };
 }
