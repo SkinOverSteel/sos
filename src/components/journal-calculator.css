@@ -150,8 +150,26 @@ section.ft-panel, .sos-readout .ft-panel, .ft-comparison { margin-block: 20px; }
 .ft-binding figcaption { font: 480 24px/1.15 var(--sos-serif); color: var(--ink-primary); }
 .ft-binding > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 15px; }
 .ft-binding strong, .ft-limits { font: 14px var(--sos-mono); color: var(--ink-primary); }
-.ft-binding > div > div { width: 100%; background: var(--border-instrument); }
-.ft-binding i { display: block; height: 7px; background: var(--sos-copper); }
 .ft-comparison .ft-limits { display: flex; justify-content: space-between; margin: 0 8px 12px; }
 .ft-limits span { width: 40%; text-align: center; overflow-wrap: anywhere; }
 .ft-comparison { overflow-wrap: anywhere; }
+
+.calc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 12px; }
+.estimate-change { padding-block: 16px; border-block: 1px solid var(--border-instrument); overflow-wrap: anywhere; }
+.estimate-change p { font: 15px/1.5 var(--sos-sans); margin-top: 6px; }
+.estimate-change table { width: 100%; font: 14px/1.4 var(--sos-sans); text-align: right; margin-top: 12px; }
+.estimate-change :is(td, th) { padding-block: 6px; border-top: 1px solid var(--border-instrument); }
+.estimate-change th:first-child { text-align: left; }
+.estimate-change td { font-family: var(--sos-mono); }
+.ft-binding .binding-total { flex-wrap: nowrap; gap: 0; }
+.binding-total i { height: 14px; }
+.binding-total i:first-child, .ft-binding > div:nth-of-type(2) span::before { background: var(--sos-copper); }
+.binding-total i:nth-child(2), .ft-binding > div:nth-of-type(3) span::before {
+  background: repeating-linear-gradient(120deg, var(--ink-primary) 0 2px, transparent 2px 4px);
+}
+.binding-total i:last-child, .ft-binding > div:nth-of-type(4) span::before { background: var(--ink-primary); }
+.ft-binding span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; }
+.lab-report-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 18px 0; }
+@media screen and (max-width: 640px) {
+  .lab-report-columns { grid-template-columns: 1fr; gap: 12px; }
+}

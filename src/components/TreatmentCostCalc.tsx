@@ -249,6 +249,7 @@ export function TreatmentCostCalc() {
     resetInputs();
     scenario.dismiss();
   }
+  const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const invalidDiscount = track === "trt" && trtChannel === "compounding" && num(compDiscount) > 100;
@@ -338,6 +339,7 @@ export function TreatmentCostCalc() {
         <span>USD · cash-price market ranges</span>
       </div>
       <form
+        ref={formRef}
         className="sos-frame__body"
         onChange={() => setSavedToPacket("idle")}
         onClick={event => {
@@ -571,7 +573,14 @@ export function TreatmentCostCalc() {
               ) : "The entered costs add up to zero. Check that each charge is covered or waived."}{" "}
               Default prices are examples. Replace them with your own quotes.
             </p>
-            <CostComparison lines={calc.lines} pinned={pinned} onPin={setPinned} />
+            <CostComparison lines={calc.lines} pinned={pinned} onPin={next => {
+              setPinned(next);
+              if (next) trackSafeEvent("cost_compared");
+            }} />
+            <button type="button" className="sos-btn sos-btn--ghost"
+              onClick={() => formRef.current?.querySelector<HTMLElement>("input:not([disabled])")?.focus()}>
+              Edit costs
+            </button>
 
             <table className="sos-ledger" style={{ margin: "14px 0 18px" }}>
               <caption>Annual cost stack</caption>
@@ -689,6 +698,7 @@ export function TreatmentCostCalc() {
                     <ExportRow k="Total" v={`${money(calc.total)}/yr · ${money(calc.total / 12)}/mo`} />
                   </tbody>
                 </table>
+                {calc.total > 0 && <p><strong>Largest annual cost · {largest.k}</strong> {quoteQuestions[largest.k]}</p>}
                 <p style={{ display: "flex", alignItems: "center", gap: "10px", margin: 0 }}>
                   <EvidenceBadge grade="established" />
                   <span>
@@ -715,6 +725,10 @@ function CostComparison({ lines, pinned, onPin }: {
   const previous = pinned ? sum(pinned) : 0;
   const difference = Math.round(current * 100) - Math.round(previous * 100);
   const scale = Math.max(previous, current, 1);
+  const changes = pinned ? [...new Set([...pinned, ...lines].map(line => line.k))].map(key => {
+    const amount = (items: Line[]) => Math.round((items.find(line => line.k === key)?.annual ?? 0) * 100);
+    return { key, cents: amount(lines) - amount(pinned) };
+  }).filter(change => change.cents !== 0) : [];
 
   return (
     <section className="cost-compare" aria-label="Compare annual estimates">
@@ -731,6 +745,14 @@ function CostComparison({ lines, pinned, onPin }: {
               <div aria-hidden="true"><i style={{ width: `${100 * total / scale}%` }} /></div>
             </div>
           ))}
+          {changes.length > 0 && (
+            <div className="estimate-change">
+              <h4>Annual change by item</h4>
+              {changes.map(({ key, cents }) => (
+                <p key={key}><strong>{key}</strong> · {price(Math.abs(cents) / 100)} {cents > 0 ? "more" : "less"}</p>
+              ))}
+            </div>
+          )}
           <details>
             <summary>Review pinned costs</summary>
             {pinned.map(line => (

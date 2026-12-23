@@ -8,10 +8,12 @@ export type SaveStatus = "idle" | "saved" | "failed";
 type Props = {
   status: SaveStatus;
   label?: string;
+  logBaseline?: boolean;
 };
 
 export function PrepPacketBanner({
   status,
+  logBaseline,
   label = "Added to your Clinician Prep Packet",
 }: Props) {
   if (status === "idle") return null;
@@ -45,6 +47,11 @@ export function PrepPacketBanner({
       >
         Review or add more items →
       </Link>
+      {logBaseline && (
+        <Link prefetch={false} href="/log" className="text-copper font-semibold underline underline-offset-4">
+          Review for a Log baseline →
+        </Link>
+      )}
     </div>
   );
 }
