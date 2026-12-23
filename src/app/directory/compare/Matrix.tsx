@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Field } from "@/components/Field";
 import { useState, useSyncExternalStore } from "react";
+import { annualQuote, emptyQuote, type QuoteAmounts } from "@/lib/provider-quote";
 import type { TrustCriterion } from "@/lib/providers";
 
 const narrow = () => window.matchMedia("screen and (max-width: 719px)");
@@ -42,30 +43,63 @@ export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustC
       </tr>)}</tbody>
     </table>
   </div>
-  <section className="quotes">
-    <h2 className="sos-h2">Compare written quotes</h2>
-    <p>Use the same services for each quote. Ask about medication, visits, labs and supplies. A pharmacy price may cover medication alone.</p>
-    <p className="sos-note">Year one includes 12 monthly payments plus one-time fees. Enter 0 for a waived fee. These amounts stay on this page and never affect rankings.</p>
-    <div className="quote-grid">
-      {selected.map(item => <Quote key={item.slug} item={item} criteria={criteria} />)}
-    </div>
-  </section>
+  <QuoteComparison key={selected.map(item => item.slug).join("/")} selected={selected} criteria={criteria} />
   </>;
 }
 
 const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
 
-function cents(value: string) {
-  if (!/^\d+(?:\.\d{1,2})?$/.test(value)) return null;
-  const amount = Math.round(Number(value) * 100);
-  return Number.isSafeInteger(amount * 13) ? amount : null;
+function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: TrustCriterion[]}) {
+  const [quotes, setQuotes] = useState<Record<string, QuoteAmounts>>({});
+  const entries = selected.map(item => {
+    const amounts = quotes[item.slug] ?? emptyQuote;
+    return {item, amounts, ...annualQuote(amounts)};
+  });
+  const mixed = selected.some(item => item.category !== selected[0].category);
+  const totals = entries.flatMap(({total}) => total === null ? [] : [total]);
+  const difference = Math.max(...totals) - Math.min(...totals);
+  return <section className="quotes">
+    <h2 className="sos-h2">Compare written quotes</h2>
+    <p>Use the same services for each quote. Ask about medication, visits, labs and supplies.</p>
+    <p className="sos-note">Year one includes 12 monthly payments and one-time fees. Enter 0 for a waived fee. Add any separately billed care for the year once. A blank extras field leaves those costs out.</p>
+    <p className="sos-note">Amounts stay on this page and never affect rankings.</p>
+    <div className="quote-grid">
+      {entries.map(({item, amounts, invalid, total}) =>
+        <Quote key={item.slug} item={item} criteria={criteria} amounts={amounts} invalid={invalid} total={total}
+          update={next => setQuotes(previous => ({...previous, [item.slug]:next}))} />
+      )}
+    </div>
+    {entries.length > 1 && <section className="quote-summary" aria-label="First-year totals">
+      <h3 className="sos-kicker">First-year totals</h3>
+      <dl>{entries.map(({item, total, invalid}) =>
+        <div key={item.slug}>
+          <dt>{item.name}</dt>
+          <dd>{total === null ? (Object.values(invalid).some(Boolean) ? "Check amount" : "Incomplete") : dollars.format(total / 100)}</dd>
+        </div>
+      )}</dl>
+      {mixed ? <p>A pharmacy quote may cover medication alone. Compare visits and labs separately.</p>
+        : <p aria-live="polite">{totals.length !== entries.length ? "Complete each quote to compare totals."
+          : difference === 0 ? "The entered totals are equal."
+          : dollars.format(difference / 100) + " separates the highest and lowest totals."}</p>}
+      <button type="button" className="sos-btn sos-btn--ghost" onClick={() => setQuotes({})}>Clear all quotes</button>
+    </section>}
+  </section>;
 }
 
-function Quote({item, criteria}: {item: Listing; criteria: TrustCriterion[]}) {
-  const [monthly, setMonthly] = useState("");
-  const [fees, setFees] = useState("");
-  const recurring = cents(monthly);
-  const once = cents(fees);
+type QuoteProps = ReturnType<typeof annualQuote> & {
+  item: Listing;
+  criteria: TrustCriterion[];
+  amounts: QuoteAmounts;
+  update: (next: QuoteAmounts) => void;
+};
+
+function Quote({item, criteria, amounts, invalid, total, update}: QuoteProps) {
+  const field = (key: keyof QuoteAmounts, label: string) => (
+    <Field label={label}>
+      <input className="sos-field" inputMode="decimal" autoComplete="off" value={amounts[key]}
+        aria-invalid={invalid[key]} onChange={e => update({...amounts, [key]:e.target.value})} />
+    </Field>
+  );
   return <fieldset className="quote">
     <legend>{item.name}</legend>
     <p className="sos-note">{item.category} · {item.jurisdictions}</p>
@@ -78,16 +112,12 @@ function Quote({item, criteria}: {item: Listing; criteria: TrustCriterion[]}) {
         return <div key={key}><dt>{label}</dt><dd>{mark === "✓" ? "Met" : mark === "✗" ? "Not met" : "Not published"}</dd></div>;
       })}
     </dl>
-    <Field label="Monthly cost (USD)">
-      <input className="sos-field" inputMode="decimal" autoComplete="off" value={monthly} onChange={e => setMonthly(e.target.value)} />
-    </Field>
-    <Field label="One-time fees (USD)">
-      <input className="sos-field" inputMode="decimal" autoComplete="off" value={fees} onChange={e => setFees(e.target.value)} />
-    </Field>
-    <output>{(monthly && recurring === null) || (fees && once === null)
-      ? "Enter a nonnegative amount like 125.50."
-      : recurring === null || once === null ? "Enter both amounts for a total."
-      : "Year one · " + dollars.format((recurring * 12 + once) / 100)}</output>
-    <button type="button" className="sos-btn sos-btn--ghost" onClick={() => {setFees(""); setMonthly("");}}>Clear quote</button>
+    {field("monthly", "Monthly cost (USD)")}
+    {field("fees", "One-time fees (USD)")}
+    {field("extras", "Yearly extras (USD, optional)")}
+    <output>{Object.values(invalid).some(Boolean) ? "Enter a nonnegative amount like 125.50."
+      : total === null ? "Enter both monthly cost and one-time fees."
+      : "Year one · " + dollars.format(total / 100)}</output>
+    <button type="button" className="sos-btn sos-btn--ghost" onClick={() => update(emptyQuote)}>Clear quote</button>
   </fieldset>;
 }

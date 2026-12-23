@@ -341,3 +341,14 @@ html .comparison { max-width: 1040px; }
   .listing-report .sos-seg { display:grid; grid-template-columns:1fr; }
   .listing-report .sos-seg button + button { border-left:0; border-top:1px solid var(--sos-line); }
 }
+.quote-summary {
+  padding:clamp(16px, 3vw, 26px);
+  border-inline-start:3px solid var(--sos-copper);
+  margin-top:24px;
+  background:var(--sos-e1);
+}
+.quote-summary dl { margin-block:14px; }
+.quote-summary dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 18px; padding-block:12px; border-bottom:1px solid var(--sos-line); }
+.quote-summary dd { font:600 16px/1.5 var(--sos-mono); overflow-wrap:anywhere; }
+.quote-summary button { margin-top:16px; }
+.quote input[aria-invalid=true] { border:2px solid var(--sos-copper-hot); }

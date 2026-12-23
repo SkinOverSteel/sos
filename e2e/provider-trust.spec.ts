@@ -85,3 +85,25 @@ test("city visitors can review freshness and correct an individual address", asy
   await expect(dialog).not.toContainText("Reports are temporarily unavailable.");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
+
+test("the first-year summary accounts for extras and preserves provider order", async ({page}) => {
+  await page.setViewportSize({width:320,height:800});
+  await page.goto("/directory/compare?a=defy-medical&b=marek-health");
+  const summary = page.getByRole("region", {name:"First-year totals"});
+  for (const quote of await page.locator(".quote").all()) {
+    await quote.getByLabel("Monthly cost (USD)").fill("$100.01");
+    await quote.getByLabel("One-time fees (USD)").fill("0");
+  }
+  await expect(summary).toContainText("totals are equal");
+  const extras = page.getByLabel(/Yearly extras/).first();
+  await extras.fill("185.75");
+  await expect(summary.locator("dt").first()).toHaveText("Defy Medical");
+  await expect(summary.locator("dd").first()).toHaveText("$1,385.87");
+  await expect(summary).toContainText("$185.75 separates");
+  await extras.fill("12,30");
+  await expect(extras).toHaveAttribute("aria-invalid","true");
+  await expect(summary).not.toContainText("separates");
+  await summary.getByRole("button", {name:"Clear all quotes"}).click();
+  await expect(summary.locator("dd")).toHaveText(["Incomplete","Incomplete"]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
