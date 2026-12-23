@@ -9,7 +9,7 @@ import type { SearchArticle, SearchResource } from "@/lib/article-search";
 export const dynamic = "force-static";
 
 const aliases: Record<string, string> = {
-  "erectile-function-score": "SHIM IIEF 5 erection score ED self check",
+  "erectile-function-score": "SHIM IIEF 5 erection score ED self check questionnaire printable PDF",
   "free-testosterone": "free testosterone calculator SHBG",
   "treatment-cost": "TRT cost calculator treatment ED viagra sildenafil cialis tadalafil",
   "appointment-sheet": "visit prep questions",

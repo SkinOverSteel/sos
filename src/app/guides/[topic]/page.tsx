@@ -24,6 +24,7 @@ export async function generateMetadata({params}: Props) {
 
 export default async function TopicPage({params}: Props) {
   const t = await readTopic(params);
+  const [heading, detail, path, label] = t.preparation;
   const reading = t.articles.map(slug => {
     const entry = articles.find(a => a.slug === slug);
     if (!entry) throw new Error("Missing topic article " + slug);
@@ -41,6 +42,11 @@ export default async function TopicPage({params}: Props) {
     <h1 className="sos-h1">{t.title}</h1>
     <h2>{t.question}</h2>
     <p>{t.intro}</p>
+    <aside className="topic-prep">
+      <h2>{heading}</h2>
+      <p>{detail}</p>
+      <Link prefetch={false} href={path}>{label} →</Link>
+    </aside>
     <h2 className="sos-kicker">Reading list</h2>
     <ol>{reading.map(a => <li key={a.slug}>
       <Link prefetch={false} href={"/learn/"+a.slug}>

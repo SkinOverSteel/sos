@@ -304,3 +304,11 @@ html .comparison { max-width: 1040px; }
   .search-ideas button { font-size: 14px; padding-inline: 9px; }
   .article-search ul { max-height: 44dvh; }
 }
+.city-call {
+  margin-block: 22px;
+  padding: 18px;
+  border-inline-start: 3px solid var(--sos-copper);
+  background: var(--sos-e1);
+}
+.city-call p { margin-block: 10px; font: 16px/1.5 var(--sos-sans); }
+.city-call a { display: inline-block; padding-block: 10px; margin-right: 18px; text-decoration: underline; }

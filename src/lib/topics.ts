@@ -3,6 +3,7 @@
 export const topics = [
   {
     slug: "ed-heart-health",
+    preparation: ["Bring your SHIM score", "Complete the five questions and choose Print / save as PDF. Bring the result with a list of current medicines and any questions about recent changes.", "/tools/erectile-function-score", "Open the SHIM questionnaire"],
     title: "ED and heart health",
     description: "Explore erectile dysfunction and cardiovascular health, prepare for an evaluation and bring a private SHIM score to your appointment.",
     question: "My erections have changed. What should I ask about my heart health?",
@@ -14,6 +15,7 @@ export const topics = [
   },
   {
     slug: "testosterone-testing",
+    preparation: ["Compare the original reports", "For each result, note the draw date, collection time, test name, unit and lab reference range. Check whether each free testosterone value was measured or calculated.", "/labs#baseline", "Review the baseline checklist"],
     title: "Testosterone tests and lab results",
     description: "Learn how to read total and free testosterone, check units and assay methods, and prepare questions about SHBG and repeat testing.",
     question: "How do I compare two testosterone reports?",
@@ -25,6 +27,7 @@ export const topics = [
   },
   {
     slug: "trt-costs",
+    preparation: ["Check what the quote covers", "Ask for the first visit, repeat visits, labs, medication and supplies as separate amounts. Record any cancellation fee and whether a prescription can go to your pharmacy.", "/directory", "Compare providers"],
     title: "TRT costs and alternatives",
     description: "Compare testosterone replacement therapy costs, lab fees and follow-up visits. Bring questions about alternatives and fertility to your clinician.",
     question: "What would a full year of care cost?",
@@ -36,6 +39,7 @@ export const topics = [
   },
   {
     slug: "glp-1-sexual-health",
+    preparation: ["Call the practice first", "A registry entry can reflect a manufacturer payment. Ask whether this office offers GLP-1 visits, who handles follow-up and whether the quoted fee includes medication.", "/near-me", "Look up nearby practices"],
     title: "GLP-1 medicines and sexual health",
     description: "Prepare for a visit about changes in desire or erections while taking a GLP-1 medicine. Organize timing, other medications and questions.",
     question: "Did the change begin before or after I started treatment?",
@@ -47,6 +51,7 @@ export const topics = [
   },
   {
     slug: "finding-care",
+    preparation: ["Verify the office and clinician", "Call the listed address to confirm the service. Ask for the treating clinician’s full name and license number. Match both against the relevant state board before paying.", "/directory", "Compare published criteria"],
     title: "Finding a sexual health clinician",
     description: "Compare in-person and telehealth visits, check credentials and costs, and prepare questions before choosing a sexual health provider.",
     question: "Who will handle my care after the first appointment?",

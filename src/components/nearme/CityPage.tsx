@@ -16,7 +16,6 @@ import {
   densityBandLabel,
   displayListingAddress,
   displayListingName,
-  cityListingCounts,
   groupPoisByOrg,
   groupSpecialtyOnlyByZip,
   honestListingCount,
@@ -83,15 +82,12 @@ export function cityStaticParams(kind: PageKind) {
 
 export async function cityMetadata(kind: PageKind, state: string, slug: string, page = 1): Promise<Metadata> {
   const c = cityBySlug(state, slug);
-  if (!c) return {};
-  const all = await poisInCity(c.state, c.city, kind);
-  const { clinics, specialists } = cityListingCounts(all);
-  const count = honestListingCount(clinics, specialists);
-  const label = kind === "trt" ? "TRT clinics" : "GLP-1 prescribers";
+  if (!c || !c.pages.includes(kind)) return {};
+  const label = kind === "trt" ? "TRT clinics" : "GLP-1 care";
   const pageBit = page > 1 ? ` · page ${page}` : "";
   const meta: Metadata = {
-    title: `${label} in ${c.city}, ${c.state} (${count})${pageBit}`,
-    description: `${count} in ${c.city}, ${stateByCode(c.state)?.name ?? c.state} from public registries, with source, confidence tier, and member-reported price ranges. Metabolic Infrastructure Index ${c.mii}/100.`,
+    title: `${label} in ${c.city}, ${c.state}${pageBit}`,
+    description: `Explore ${label} in ${c.city}, ${c.state}. Check registry sources, compare listings and confirm services and fees before you book a visit.`,
   };
   // Canonical belongs on page 1 only. Later pages must not inherit the root
   // layout's homepage canonical, and must not claim to be the city URL.
@@ -228,11 +224,20 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
           published price range ${pub.low}–${pub.high}{pub.unit} (<Link href={pub.href}>source</Link>)
         </p>
         <p className="sos-note" style={{ margin: "6px 0 0" }}>{densityBandLabel(c.mii)}</p>
-        <p className="sos-note" style={{ margin: "6px 0 0" }}>updated {META.built}</p>
+        <p className="sos-note" style={{ margin: "6px 0 0" }}>Registry dataset dated <time dateTime={META.built}>{META.built}</time>. Confirm current services and fees directly.</p>
       </section>
       <p className="sos-note" style={{ margin: "0 0 12px" }}>
-        no member reports yet — the published range above applies until three members report what they paid; rows with reports show that range instead.
+        The published range is general background. A listing shows its own range once three members have reported a price.
       </p>
+
+      <aside className="city-call" aria-label="Before booking">
+        <h2 className="sos-kicker">Before booking in {c.city}</h2>
+        <p>Ask whether this location offers {kind === "trt" ? "testosterone evaluations" : "GLP-1 consultations"}, accepts new patients and includes labs in the written quote.</p>
+        <Link prefetch={false} href={kind === "trt" ? "/guides/trt-costs" : "/guides/glp-1-sexual-health"}>
+          {kind === "trt" ? "Compare TRT costs and alternatives" : "GLP-1 medicines and sexual health"} →
+        </Link>
+        <Link prefetch={false} href="/guides/finding-care">Check a clinician’s credentials →</Link>
+      </aside>
 
       {/* ul, not ol: the mono ordinal span is the only counter. An <ol> still
           exposes a native list marker (and UA padding) whenever list-style
