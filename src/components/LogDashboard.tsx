@@ -93,7 +93,7 @@ export function LogDashboard({summary, today, readings, changeDays, save, includ
           {Object.entries(labMeasures).map(([key,label])=><option key={key} value={key}>{label}</option>)}
         </select></Field>
         <Field label="Day on report"><input className="sos-field" type="date" required max={today} value={day} onChange={e=>setDay(e.target.value)} /></Field>
-        <Field label="Lab value"><input className="sos-field" required inputMode="decimal" maxLength={14} value={value} onChange={e=>setValue(e.target.value)} /></Field>
+        <Field label={<>Lab value · <span>{labMeasures[measure].split(" · ")[1]}</span></>}><input className="sos-field" required inputMode="decimal" maxLength={14} value={value} onChange={e=>setValue(e.target.value)} /></Field>
         <button type="submit" className="sos-btn sos-btn--ghost">Add reading</button>
       </form>
       <p role="status">{status}</p>

@@ -43,7 +43,15 @@
 .log-dashboard :is(p, details, label, a) { display: block; margin-block: 10px; }
 .log-dashboard details { border-block-start: 1px solid var(--journal-rule); }
 .log-dashboard summary { padding-block: 12px; cursor: pointer; font-weight: 600; }
-.log-dashboard form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px; align-items: end; }
+.log-dashboard form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-block: 18px; }
+.log-dashboard .sos-field-stack { flex: 1 1 185px; margin-bottom: 0; }
+.log-dashboard .sos-field-stack:first-child { flex-basis: 290px; }
+.log-dashboard form select { font: 16px var(--sos-sans); padding-inline: 8px; }
+.log-dashboard form .sos-field, .log-dashboard form button { min-height: 48px; }
+.log-dashboard .sos-label span { text-transform: none; }
+@media (max-width: 640px) {
+  .log-dashboard .sos-field-stack, .log-dashboard form button { flex-basis: 100%; }
+}
 .log-dashboard form > *, .log-dashboard .sos-field { min-width: 0; max-width: 100%; }
 .log-dashboard .periods { display: flex; gap: 6px; flex-wrap: wrap; margin-block: 16px; }
 .log-dashboard .periods button { flex: 1 1 72px; max-width: 130px; padding: 10px 6px; min-height: 44px; border: 1px solid currentColor; font: 14px var(--sos-mono); cursor: pointer; }
