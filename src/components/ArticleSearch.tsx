@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/graphics/Icon";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { category, destination, searchIndex, type SearchItem } from "@/lib/article-search";
 import { seriesLabels } from "@/lib/after-hours";
 import { evidence } from "@/assets/brand/signals";
@@ -18,7 +18,8 @@ export function ArticleSearch() {
   const [failed, setFailed] = useState(false);
   const needle = query.trim().toLowerCase();
   const [filter, setFilter] = useState("All");
-  const matches = open && articles ? searchIndex(articles, needle) : [];
+  const matches = useMemo(() => open && articles ? searchIndex(articles, needle) : [], [open, articles, needle]);
+  const loading = useRef(false);
   const groups = [...new Set(matches.map(category))];
   const results = filter === "All" ? matches : matches.filter(item => category(item) === filter);
 
@@ -35,15 +36,26 @@ export function ArticleSearch() {
     dialog.current?.showModal();
     input.current?.focus();
     input.current?.select();
-    if (articles) return;
+    if (articles || loading.current) return;
+    loading.current = true;
     setFailed(false);
-    fetch("/article-index.json")
+    fetch("/article-index.json", { signal: AbortSignal.timeout?.(12000) })
       .then(response => {
         if (!response.ok) throw new Error("Search unavailable");
         return response.json();
       })
-      .then(setArticles)
-      .catch(() => setFailed(true));
+      .then(data => {
+        if (!Array.isArray(data) || !data.length || !data.every(item =>
+          item && typeof item.title === "string" && typeof item.deck === "string" &&
+          typeof item.section === "string" && (item.keywords == null || typeof item.keywords === "string") &&
+          ("slug" in item
+            ? !("href" in item) && typeof item.slug === "string" && Object.hasOwn(evidence, item.grade)
+            : typeof item.href === "string" && /^\/[a-z][a-z0-9/#-]*$/.test(item.href))
+        )) throw new Error("Invalid search index");
+        setArticles(data);
+      })
+      .catch(() => setFailed(true))
+      .finally(() => { loading.current = false; });
   }, [articles]);
 
   useEffect(() => {
@@ -88,6 +100,7 @@ export function ArticleSearch() {
       }}>
         <div className="flex gap-3">
           <input type="search" className="min-w-0 flex-1" aria-label="Search the library" placeholder="Articles, tools and guides"
+            autoComplete="off" spellCheck={false} maxLength={160}
             role="combobox" aria-controls="matches" aria-expanded={open} aria-autocomplete="list"
             aria-activedescendant={results.length ? "match-"+active : undefined}
             ref={input} value={query} onChange={e => refine(e.target.value)}
@@ -108,6 +121,9 @@ export function ArticleSearch() {
             : articles && !results.length ? <>No results. <a href="/learn">Browse the library</a> or <a href="/glossary">check the glossary</a>.</>
             : articles ? `${results.length} ${results.length === 1 ? "result" : "results"}` : "Loading search…"}
         </p>
+        {failed && <div className="search-ideas">
+          <button type="button" onClick={show}>Retry search</button>
+        </div>}
         {articles && (!needle || !results.length) && (
           <div className="search-ideas" aria-label="Suggested searches" role="group">
             {["ED", "Blood work", "Free T", "TRT cost"].map(term =>

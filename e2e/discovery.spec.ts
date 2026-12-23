@@ -67,3 +67,27 @@ test("brand and generic names find the same label and closing clears private ter
   await box.fill("sex hormone binding globulin");
   await expect(page.locator('[role=option][href="/tools/free-testosterone"]')).toBeAttached();
 });
+
+test("retry keeps the query in the dialog and recovers from a broken index", async ({page}) => {
+  let calls = 0;
+  await page.route("**/article-index.json", route => {
+    calls++;
+    if (calls === 1) return route.fulfill({status:503});
+    if (calls === 2) return route.fulfill({json:[{title:"Incomplete"}]});
+    return route.continue();
+  });
+  await page.goto("/");
+  await page.getByRole("link",{name:"Search articles"}).click();
+  const input = page.getByRole("combobox");
+  const retry = page.getByRole("button", {name:"Retry search"});
+  await input.fill("fertility goals");
+  await retry.click();
+  await retry.click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("fertility goals");
+  await expect(page.getByRole("option").first()).toHaveAttribute("href","/guides/trt-costs");
+  await input.press("Escape");
+  await page.keyboard.press("/");
+  await expect(input).toHaveValue("");
+  expect(calls).toBe(3);
+});

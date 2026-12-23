@@ -28,6 +28,7 @@ export function GET() {
     })),
     ...topics.map((t): SearchResource => ({
       href: topicPath(t), title: t.title, deck: t.description, section: "Topic",
+      keywords: [t.question, ...t.prompts].join(" "),
     })),
     ...labCostGuides.map(({slug, title, description}): SearchResource => ({
       href: "/guides/labs-and-cost/" + slug, title, deck: description, section: "Guide",

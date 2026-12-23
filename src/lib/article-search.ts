@@ -51,12 +51,24 @@ const startingPoints = new Map([
   ["shim", "/tools/erectile-function-score"],
 ]);
 
-function rank(item: SearchItem, tokens: string[]) {
-  const phrase = tokens.join(" ");
-  if (startingPoints.get(phrase) === destination(item)) return 50;
+// Reuse only the published vocabulary, never a visitor's search terms.
+const vocabulary = new WeakMap<SearchItem, { title: string[]; keywords: string[]; body: string[] }>();
+
+function indexedTerms(item: SearchItem) {
+  const cached = vocabulary.get(item);
+  if (cached) return cached;
   const title = terms(item.title);
   const keywords = terms("keywords" in item ? item.keywords ?? "" : "");
   const body = terms([item.deck, "summary" in item ? item.summary : item.section].join(" "));
+  const fields = { title, keywords, body };
+  vocabulary.set(item, fields);
+  return fields;
+}
+
+function rank(item: SearchItem, tokens: string[]) {
+  const phrase = tokens.join(" ");
+  if (startingPoints.get(phrase) === destination(item)) return 50;
+  const { title, keywords, body } = indexedTerms(item);
   let score = 0;
   for (const token of tokens) {
     const match = (word: string) => word === token || (token.length >= 4 && word.startsWith(token));
