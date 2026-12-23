@@ -17,7 +17,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("post-prostatectomy-rehabilitation");
 
 export const metadata: Metadata = {
-  title: "After prostatectomy: erectile recovery and treatment options",
+  title: "Erectile recovery after prostatectomy",
   description: articleDescription,
   alternates: { canonical: "/learn/post-prostatectomy-rehabilitation" },
   openGraph: {

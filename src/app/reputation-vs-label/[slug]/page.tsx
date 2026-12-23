@@ -62,8 +62,8 @@ async function lookup({ params }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { entry, article, path } = await lookup(props);
   return {
-    title: article.title,
-    description: entry.labelTruth,
+    title: entry.searchTitle ?? article.title,
+    description: entry.searchDescription ?? entry.labelTruth,
     alternates: { canonical: path },
     openGraph: { title: article.title, description: entry.labelTruth, url: SITE.url + path, type: "article" },
   };

@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("cialis-pre-workout");
 
 export const metadata: Metadata = {
-  title: "Why bodybuilders take Cialis as a pre-workout",
+  title: "Cialis before a workout and the risks",
   description: articleDescription,
   alternates: { canonical: "/learn/cialis-pre-workout" },
   openGraph: {

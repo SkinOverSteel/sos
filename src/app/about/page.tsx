@@ -8,8 +8,7 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects.",
+  description: "Learn how Skin Over Steel helps men prepare for clinical visits about erections, testosterone and side effects with articles and private tools.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About",

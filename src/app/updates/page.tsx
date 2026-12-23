@@ -5,7 +5,7 @@ import { UpdateFeed } from "./UpdateFeed";
 export const metadata = pageMetadata({
   title: "Editorial updates",
   path: "/updates",
-  description: "Latest review per article and recorded grade changes in the Skin Over Steel library.",
+  description: "Browse the latest review dates and recorded changes to evidence grades for articles in the Skin Over Steel library.",
 });
 
 export default function Page() {

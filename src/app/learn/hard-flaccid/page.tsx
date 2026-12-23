@@ -18,7 +18,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("hard-flaccid");
 
 export const metadata: Metadata = {
-  title: "Hard flaccid syndrome: what's known, what isn't",
+  title: "Hard flaccid syndrome and the evidence",
   description: articleDescription,
   alternates: { canonical: "/learn/hard-flaccid" },
   openGraph: {

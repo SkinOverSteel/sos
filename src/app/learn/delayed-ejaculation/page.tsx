@@ -18,7 +18,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("delayed-ejaculation");
 
 export const metadata: Metadata = {
-  title: "Delayed ejaculation: when the finish line keeps moving",
+  title: "Delayed ejaculation and its causes",
   description: articleDescription,
   alternates: { canonical: "/learn/delayed-ejaculation" },
   openGraph: {

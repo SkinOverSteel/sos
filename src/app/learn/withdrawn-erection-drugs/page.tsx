@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("withdrawn-erection-drugs");
 
 export const metadata: Metadata = {
-  title: "What happened to these nine ED treatments and products?",
+  title: "What happened to nine ED products?",
   description: articleDescription,
   alternates: { canonical: "/learn/withdrawn-erection-drugs" },
   openGraph: {

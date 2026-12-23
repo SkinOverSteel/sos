@@ -7,9 +7,8 @@ import { KINDS, KIND_SHORT, META, METROS } from "@/lib/nearme";
 import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
-  title: "Best US metros for men's metabolic health access, ranked",
-  description:
-    "The 20 street-scale metros ranked by the Metabolic Infrastructure Index: how much testosterone, GLP-1, compounding-pharmacy, and strength-gym access is actually within reach. A measure of infrastructure, not of the people who live there. Public sources; published methodology.",
+  title: "US metro rankings for health access",
+  description: "Compare access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and strength gyms across 20 US metro areas using public data.",
   alternates: { canonical: "/map/rankings" },
   openGraph: {
     title: "Best US metros for men's metabolic health access, ranked",

@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 const modified = "2026-12-15";
 export const metadata = {
   title: "How Skin Over Steel is funded",
-  description: "See how referral fees from Hormone Panel fund Skin Over Steel and how we disclose financial relationships.",
+  description: "See how referral fees from Hormone Panel fund Skin Over Steel, where we disclose financial relationships and what happens when you follow a link.",
   openGraph: {
     title: "How Skin Over Steel is funded",
     description: "See how referral fees from Hormone Panel fund Skin Over Steel and how we disclose financial relationships.",

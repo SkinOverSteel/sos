@@ -6,8 +6,7 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description:
-    "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+  description: "Learn what stays in your browser, what happens when you save a Log to Vault, how site analytics work and how to delete your data.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     title: "Privacy",

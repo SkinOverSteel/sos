@@ -16,7 +16,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("death-grip");
 
 export const metadata: Metadata = {
-  title: "Death grip and delayed orgasm: what the evidence says",
+  title: "Death grip and delayed orgasm",
   description: articleDescription,
   alternates: { canonical: "/learn/death-grip" },
   openGraph: {

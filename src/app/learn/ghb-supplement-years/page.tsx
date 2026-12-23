@@ -4,7 +4,10 @@ import Link from "next/link";
 import { Callout } from "@/components/Callout";
 
 const slug = "ghb-supplement-years";
-export const metadata = afterHoursMetadata(slug);
+export const metadata = {
+  ...afterHoursMetadata(slug),
+  title: "GHB’s history as a supplement",
+};
 
 export default function Page() {
   return (

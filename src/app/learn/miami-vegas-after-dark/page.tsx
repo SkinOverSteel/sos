@@ -19,7 +19,7 @@ const slug = "miami-vegas-after-dark";
 const article = articles.find(item => item.slug === slug)!;
 const canonical = "/learn/" + slug;
 export const metadata = {
-  title: article.title,
+  title: "Miami and Vegas nightlife for lifters",
   description: article.summary,
   alternates: { canonical },
   openGraph: {

@@ -18,7 +18,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("sleep-and-erections");
 
 export const metadata: Metadata = {
-  title: "Sleep and erections: the overnight connection",
+  title: "How sleep affects erections",
   description: articleDescription,
   alternates: { canonical: "/learn/sleep-and-erections" },
   openGraph: {
