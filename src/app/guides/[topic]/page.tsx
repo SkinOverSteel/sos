@@ -52,7 +52,13 @@ export default async function TopicPage({params}: Props) {
     <h2>Questions for your visit</h2>
     <ul>{t.prompts.map(q => <li key={q}>{q}</li>)}</ul>
     <div className="topic-actions">
-      <Link className="sos-btn sos-btn--primary" prefetch={false} href={t.href}>{t.action} →</Link>
+      {t.href !== "/tools/appointment-sheet" && (
+        <Link className="sos-btn sos-btn--primary" prefetch={false} href={t.href}>{t.action} →</Link>
+      )}
+      <a href={"/tools/appointment-sheet#questions-" + t.slug}
+        className={t.href === "/tools/appointment-sheet" ? "sos-btn sos-btn--primary" : undefined}>
+        Choose these questions on the appointment sheet →
+      </a>
       <Link prefetch={false} href={t.more}>{t.extra} →</Link>
     </div>
   </article>;
