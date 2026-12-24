@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { evidence } from "@/assets/brand/signals";
 import { articles } from "@/lib/articles";
+import { clinicianReview } from "@/lib/review";
 import { SOURCES } from "@/lib/sources";
 
 test("each article has a unique identity and citations belong to known articles", () => {
@@ -11,14 +12,14 @@ test("each article has a unique identity and citations belong to known articles"
 
 test.each(articles)("$slug has valid editorial metadata and sources", article => {
   expect(Object.hasOwn(evidence, article.grade)).toBe(true);
-  for (const date of [article.published, article.reviewed]) {
+  for (const date of [article.published, article.reviewed, article.updated, article.clinicianReview?.date]) {
+    if (!date) continue;
     expect(new Date(date).toISOString().slice(0, 10)).toBe(date);
   }
   expect(article.reviewed >= article.published).toBe(true);
-  if (article.reviewer) {
-    expect(article.reviewer.name.trim()).toBeTruthy();
-    expect(article.reviewer.credentials.trim()).toBeTruthy();
-  }
+  // `updated` exists only to show an edit the last review didn't cover.
+  if (article.updated) expect(article.updated > article.reviewed).toBe(true);
+  expect(() => clinicianReview(article)).not.toThrow();
   const sources = SOURCES[article.slug] ?? [];
   expect(sources.length).toBeGreaterThan(0);
   for (const source of sources) {

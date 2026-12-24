@@ -5,25 +5,16 @@ import { Figure } from "@/components/Figure";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
+import { isoDate } from "@/lib/dates";
+import { clinicianReview, lastChanged } from "@/lib/review";
+import { ReviewStatus } from "@/components/ReviewStatus";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
 import { plateFigures, plates } from "@/assets/brand/editorial";
 
-const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-
-/** Format an ISO date (YYYY-MM-DD) as "Jul 20, 2026", no timezone surprises. */
-function fmt(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
-}
-
 /**
  * Instrument-voice byline under an article H1: evidence grade, who reviewed it,
- * and honest publish/review dates linking to the public standard. When a named
- * clinician has reviewed, it says so; otherwise it reads "Editorial review":
- * we never imply medical review that didn't happen.
+ * and honest publish, review and edit dates linking to the public standard. An
+ * edit after the last review shows as its own date; it never moves the review.
  */
 export function ArticleMeta({
   slug,
@@ -36,10 +27,7 @@ export function ArticleMeta({
   const a = articles.find((x) => x.slug === slug);
   if (!a) throw new Error(`Missing article byline: ${slug}`);
 
-  const reviewLabel = a.reviewer
-    ? `Medically reviewed by ${a.reviewer.name}, ${a.reviewer.credentials}`
-    : "Editorial review, no clinician credited.";
-
+  const changed = lastChanged(a);
   const plate = plates[slug];
   const plateFig = plate
     ? plateFigures[slug as keyof typeof plateFigures]
@@ -53,13 +41,12 @@ export function ArticleMeta({
       <div className="review-strip">
         <GradeChip grade={a.grade} note={gradeNote} />
         <Link prefetch={false} href="/methodology">
-          Last reviewed <time dateTime={a.reviewed}>{fmt(a.reviewed)}</time>
+          Last reviewed <time dateTime={a.reviewed}>{isoDate(a.reviewed)}</time>
         </Link>
-        <small>Published <time dateTime={a.published}>{fmt(a.published)}</time></small>
+        <small>Published <time dateTime={a.published}>{isoDate(a.published)}</time>
+          {changed > a.reviewed && <> · Edited <time dateTime={changed}>{isoDate(changed)}</time></>}</small>
       </div>
-      <p className="review-status">
-        {a.reviewer?.url ? <a href={a.reviewer.url}>{reviewLabel}</a> : reviewLabel}
-      </p>
+      <ReviewStatus review={clinicianReview(a)} />
       {plate && plateFig ? (
         <Figure
           src={`/editorial/${plate[0]}.webp`}

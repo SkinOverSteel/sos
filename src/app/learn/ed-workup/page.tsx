@@ -217,13 +217,15 @@ export default function EdWorkupPage() {
           The workup is the part actually worth paying for. Skipping it to buy
           pills from a checkout screen doesn&apos;t just risk treating the wrong
           thing. It skips the one evaluation that can catch diabetes or heart
-          disease years before they announce themselves. Get the workup. If you
+          disease years before they announce themselves. Get the workup. You can{" "}
+          <Link href="/near-me">look for a clinic nearby</Link>{" "}or{" "}
+          <Link href="/directory">compare telemedicine providers</Link>. If you
           still need the pills afterward, that part is easy, and{" "}
           <Link href="/learn/what-it-costs">cheaper than you&apos;d think</Link>.
         </Prose>
       </section>
 
-      <LabsCallout />
+      <LabsCallout variant="ed" />
 
       <SourcesCard slug="ed-workup" />
 

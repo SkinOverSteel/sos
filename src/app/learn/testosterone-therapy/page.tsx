@@ -81,7 +81,7 @@ export default function TestosteroneTherapyPage() {
         <Prose size="base">
           A proper diagnosis rests on <strong>two low early-morning</strong>{" "}total
           testosterone measurements plus real symptoms. Not a single number, and
-          not symptoms alone. Baseline labs before starting typically include free
+          not symptoms alone. <Link href="/labs#baseline">Baseline labs</Link>{" "}before starting typically include free
           and total testosterone, estradiol, hematocrit, and PSA. If you want to
           understand what those mean, that&apos;s exactly what{" "}
           <Link href="/learn/read-your-labs">read your labs</Link>{" "}is for, and{" "}
@@ -140,7 +140,8 @@ export default function TestosteroneTherapyPage() {
           <li>
             <strong>Compounding pharmacies</strong>{" "}are a legitimate route for
             specific formulations a prescriber orders: certain concentrations,
-            creams, or pellets.
+            creams, or pellets. The <Link href="/directory">directory</Link>{" "}
+            shows which licensing and testing criteria each one meets.
           </li>
         </ul>
         <p className="sos-note" style={{ marginTop: "14px" }}>
@@ -190,7 +191,9 @@ export default function TestosteroneTherapyPage() {
         <Prose>
           TRT done right is unglamorous: a real diagnosis, a prescription, and
           steady monitoring, made affordable through legitimate coverage and
-          honest cash pricing. The moment it turns into &quot;add some nandrolone
+          honest cash pricing. Put your symptoms, results and questions on an{" "}
+          <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}before the
+          first visit. The moment it turns into &quot;add some nandrolone
           to the order,&quot; it stops being replacement and becomes a different,
           riskier game. Keep it replacement.
         </Prose>

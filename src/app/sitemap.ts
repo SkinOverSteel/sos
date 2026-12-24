@@ -3,6 +3,8 @@ import { published } from "@/lib/reputation-vs-label/registry";
 import type { MetadataRoute } from "next";
 import { SITE, editorialPath } from "@/lib/site";
 import { articles } from "@/lib/articles";
+import { lastChanged } from "@/lib/review";
+import { reviewers } from "@/lib/reviewers";
 import { labCostGuides } from "@/lib/lab-cost-guides";
 import { liveTools } from "@/lib/tools";
 import { METROS, STATES } from "@/lib/nearme";
@@ -29,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.5 },
     ...["series","glossary","updates","authors","accessibility"].map(name => ({path: "/"+name, priority: 0.5})),
     { path: editorialPath, priority: 0.5 },
+    ...reviewers.map(r => ({ path: `/authors/${r.slug}`, priority: 0.5 })),
     { path: "/disclosure", priority: 0.5 },
     { path: "/privacy", priority: 0.3 },
   ];
@@ -41,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const articleEntries = articles.map((a) => ({
     url: `${SITE.url}/learn/${a.slug}`,
-    lastModified: new Date(a.reviewed),
+    lastModified: new Date(lastChanged(a)),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

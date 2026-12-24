@@ -14,8 +14,8 @@ async function events(page: Page) {
 
 test("the labs note reports which link was used", async ({ page }) => {
   await page.goto("/learn/read-your-labs");
-  await page.locator("aside.sos-callout a[href='/labs']").click();
-  await expect(page).toHaveURL(/\/labs$/);
+  await page.locator("aside.sos-callout a[href='/labs#baseline']").click();
+  await expect(page).toHaveURL(/\/labs#baseline$/);
   const ev = await events(page);
   expect(ev).toContainEqual({
     name: "labs_callout",

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { JsonLd } from "@/components/JsonLd";
+import { articles } from "@/lib/articles";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
@@ -35,9 +36,11 @@ const jsonLd = {
   description:
     "How Skin Over Steel grades evidence, sources claims, reviews content, discloses money, and issues corrections.",
   datePublished: "2026-08-04",
-  dateModified: "2026-12-15",
+  dateModified: "2026-12-24",
   publisher: { "@id": `${SITE.url}/#org` },
 };
+
+const signedOff = articles.filter(a => a.clinicianReview).length;
 
 export default function MethodologyPage() {
   return (
@@ -88,11 +91,22 @@ export default function MethodologyPage() {
         </Prose>
       </Section>
 
-      <Section title="Who reviews it">
+      <Section id="who-reviews" title="Who reviews it">
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          The editorial desk checks claims against the cited sources and
-          dates each review. A medical review carries the clinician’s name
-          and credentials.
+          <strong>Editorial review.</strong> The editorial desk checks claims
+          against the cited sources and dates each review. When we edit an
+          article after that, the byline shows the edit as a separate date.
+        </Prose>
+        <Prose size="base" style={{ marginBottom: "12px" }}>
+          <strong>Clinician review.</strong> A medical review carries the
+          clinician’s name and credentials and the day they approved the text.
+          Their profile links to a public license record and lists financial
+          relationships. If the text changes later, the byline says so.
+        </Prose>
+        <Prose size="base">
+          {signedOff
+            ? `Clinicians have reviewed ${signedOff} of ${articles.length} articles. The rest have editorial review only.`
+            : "No clinician has signed off on an article yet. Every article has editorial review only."}
         </Prose>
       </Section>
 

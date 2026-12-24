@@ -282,6 +282,8 @@ export default function ReadYourLabsPage() {
           <li>
             <strong>Read the test name, not just the price.</strong>{" "}If the
             product page won&apos;t tell you the method, that is information too.{" "}
+            <Link href="/tools/assay-grader">Check a panel&apos;s assays</Link>{" "}before
+            you pay for it.{" "}
             <Link href="/learn/testosterone-test-cost">What a test costs</Link>{" "}
             lists which labs name their assay.
           </li>
@@ -312,7 +314,9 @@ export default function ReadYourLabsPage() {
           Your labs are a map, not a diagnosis. Knowing what each marker measures
           turns a passive handoff into a real conversation. You can ask better
           questions, catch the metabolic story early, and make decisions with your
-          clinician instead of around them.
+          clinician instead of around them. Copy your results onto an{" "}
+          <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}and bring it
+          with the original report.
         </Prose>
       </Section>
 

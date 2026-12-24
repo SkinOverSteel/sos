@@ -10,7 +10,7 @@ import Link from "next/link";
  * accessible name but drops the competing visible title, leaving only the quiet
  * "Tools and care finder" instrument tag.
  */
-export type UtilityKey = "zip" | "selfcheck" | "freet" | "cost" | "log" | "directory";
+export type UtilityKey = "zip" | "selfcheck" | "freet" | "cost" | "log" | "directory" | "visit";
 
 const ROWS: Record<Exclude<UtilityKey, "zip">, { href: string; title: string; note: string; cta: string }> = {
   selfcheck: {
@@ -43,21 +43,28 @@ const ROWS: Record<Exclude<UtilityKey, "zip">, { href: string; title: string; no
     note: "Compare telemedicine providers and compounding pharmacies.",
     cta: "See the directory →",
   },
+  visit: {
+    href: "/tools/appointment-sheet",
+    title: "Prepare for a visit",
+    note: "Symptoms, medicines, results and questions on one printed page.",
+    cta: "Open the appointment sheet →",
+  },
 };
 
 /** Which rows an article's section earns. The zip finder is on every panel. */
 export function utilitiesForSection(section: string): UtilityKey[] {
   switch (section) {
     case "The workup":
-      return ["zip", "freet", "selfcheck"];
+      return ["zip", "freet", "selfcheck", "visit"];
     case "Money & value":
       return ["zip", "cost", "directory"];
-    case "Treatment & pharmacology":
     case "Choosing care":
+      return ["zip", "cost", "log", "directory"];
+    case "Treatment & pharmacology":
     case "Quality & safety":
       return ["zip", "cost", "log"];
     default:
-      return ["zip", "selfcheck", "log"];
+      return ["zip", "selfcheck", "log", "visit"];
   }
 }
 
