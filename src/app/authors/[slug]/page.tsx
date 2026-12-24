@@ -1,14 +1,17 @@
 import Link from "next/link";
+import { ReviewerProfile } from "@/components/ReviewerProfile";
+import { pageMetadata } from "@/lib/page-metadata";
+import { reviewers } from "@/lib/reviewers";
 import { JsonLd } from "@/components/JsonLd";
 import { articles } from "@/lib/articles";
 import { EDITORIAL, editorialEntity, editorialPath } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [{ slug: EDITORIAL.slug }];
+  return [EDITORIAL, ...reviewers].map(({ slug }) => ({ slug }));
 }
 
-export const metadata = {
+const deskMetadata = {
   title: "Editorial desk",
   description: "How the Skin Over Steel editorial desk checks sources, grades evidence and credits reviewers. Browse articles by the editorial team.",
   openGraph: {
@@ -21,7 +24,26 @@ export const metadata = {
   alternates: { canonical: editorialPath },
 };
 
-export default function EditorialProfile() {
+type Params = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Params) {
+  const { slug } = await params;
+  const reviewer = reviewers.find(r => r.slug === slug);
+  if (!reviewer) return deskMetadata;
+  const title = `${reviewer.name}, ${reviewer.credentials}`;
+  return pageMetadata({
+    title,
+    path: `/authors/${slug}`,
+    description: `${title}, reviews sexual health articles for Skin Over Steel. See the public license record, disclosures and reviewed articles.`,
+  });
+}
+
+export default async function AuthorPage({ params }: Params) {
+  const { slug } = await params;
+  const reviewer = reviewers.find(r => r.slug === slug);
+  if (reviewer) {
+    return <ReviewerProfile reviewer={reviewer} articles={articles.filter(a => a.clinicianReview?.by === slug)} />;
+  }
   return (
     <article className="sos-container">
       <JsonLd data={{

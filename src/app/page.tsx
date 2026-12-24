@@ -7,12 +7,13 @@ import { StepHeader } from "@/components/StepHeader";
 import { ToolIcon } from "@/components/ToolIcon";
 import { SituationMark } from "@/components/graphics/Signals";
 import { articleCount, articles } from "@/lib/articles";
+import { lastChanged } from "@/lib/review";
 import { ROUTES } from "@/lib/routes";
 import { SOURCES } from "@/lib/sources";
 import { liveTools } from "@/lib/tools";
 
 // Library-wide editorial checks. No clinician has reviewed the entire library.
-const updated = articles.map(a => a.reviewed).sort().at(-1)!;
+const updated = articles.map(lastChanged).sort().at(-1)!;
 const reviewDate = new Date(updated).toLocaleDateString("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });

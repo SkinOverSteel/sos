@@ -240,7 +240,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
                       <div className="sos-lib__meta">
                         <EvidenceBadge grade={a.grade} />
                         <span className="sos-note">Reviewed {monthYear(a.reviewed)}</span>
-                        {a.reviewer && <span className="sos-note">· {a.reviewer.credentials}</span>}
+                        {a.clinicianReview && <span className="sos-note">· Clinician reviewed</span>}
                       </div>
                       <span className="sos-lib__title">{a.title}</span>
                       <span className="sos-lib__deck">{a.deck}</span>

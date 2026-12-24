@@ -1,5 +1,8 @@
 import { SITE, editorialEntity } from "@/lib/site";
-import { articleCount, articles, type Reviewer } from "@/lib/articles";
+import { articleCount, articles } from "@/lib/articles";
+import { related } from "@/lib/related";
+import { clinicianReview, lastChanged } from "@/lib/review";
+import type { Reviewer } from "@/lib/reviewers";
 import { SOURCES } from "@/lib/sources";
 import { liveTools } from "@/lib/tools";
 import { CATEGORY_LABELS, CATEGORY_ORDER, rankedByCategory } from "@/lib/providers";
@@ -75,21 +78,18 @@ export function siteJsonLd() {
   };
 }
 
-/**
- * Who reviewed the piece. A named clinician when one exists; otherwise an
- * honest org-level editorial review pointing at the public standard.
- * We never synthesize a fake individual reviewer.
- */
-function reviewedBy(reviewer?: Reviewer | null) {
-  if (reviewer) {
-    return {
-      "@type": "Person",
-      name: reviewer.name,
-      jobTitle: reviewer.credentials,
-      ...(reviewer.url ? { url: reviewer.url } : {}),
-    };
-  }
-  return editorialEntity;
+/** A clinician reviewer as a Person whose @id is their public profile page. */
+export function reviewerEntity(reviewer: Reviewer) {
+  const url = `${SITE.url}/authors/${reviewer.slug}`;
+  return {
+    "@type": "Person",
+    "@id": `${url}#person`,
+    name: reviewer.name,
+    honorificSuffix: reviewer.credentials,
+    jobTitle: reviewer.specialty,
+    url,
+    sameAs: [reviewer.licenseUrl, ...(reviewer.profileUrl ? [reviewer.profileUrl] : [])],
+  };
 }
 
 /**
@@ -104,10 +104,11 @@ function reviewedBy(reviewer?: Reviewer | null) {
 export function withReview<T extends Record<string, unknown>>(base: T, slug: string) {
   const a = articles.find((x) => x.slug === slug);
   if (!a) return base;
-  const related = articles
-    .filter((x) => x.slug !== a.slug && x.section === a.section)
-    .slice(0, 4)
-    .map((x) => `${SITE.url}/learn/${x.slug}`);
+  // The same curated list the reader sees under "Continue reading".
+  const relatedLink = (related[slug] ?? []).map((target) => `${SITE.url}/learn/${target}`);
+  // Who reviewed it: a named clinician when one has signed off, otherwise the
+  // editorial desk. lastReviewed is always the date of that same review.
+  const clinician = clinicianReview(a);
   // The article's own Sources section, mirrored into schema.org `citation` so
   // the evidence base is machine-readable for search and AI agents (YMYL
   // E-E-A-T). Sourced from src/lib/sources.ts; e2e/citations.spec.ts asserts
@@ -119,8 +120,8 @@ export function withReview<T extends Record<string, unknown>>(base: T, slug: str
   }));
   const attribution = {
     datePublished: a.published,
-    dateModified: a.reviewed,
-    reviewedBy: reviewedBy(a.reviewer),
+    dateModified: lastChanged(a),
+    reviewedBy: clinician ? reviewerEntity(clinician.reviewer) : editorialEntity,
     author: editorialEntity,
     publisher: ORG_REF,
   };
@@ -135,9 +136,9 @@ export function withReview<T extends Record<string, unknown>>(base: T, slug: str
       ...attribution,
     },
     inLanguage: "en-US",
-    lastReviewed: a.reviewed,
+    lastReviewed: clinician?.date ?? a.reviewed,
     isPartOf: { "@type": "CollectionPage", name: "Learn", url: `${SITE.url}/learn` },
-    ...(related.length ? { relatedLink: related } : {}),
+    ...(relatedLink.length ? { relatedLink } : {}),
     ...(citation.length ? { citation } : {}),
   };
 }

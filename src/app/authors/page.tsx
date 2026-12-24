@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/page-metadata";
+import { reviewers } from "@/lib/reviewers";
 import { EDITORIAL, editorialPath } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Authors",
@@ -13,8 +14,14 @@ export default function Page() {
       <section>
         <h2><a href={editorialPath}>{EDITORIAL.name}</a></h2>
         <p>The desk writes and checks the library. You’ll find a clinician’s name and credentials in the byline when a clinician has reviewed an article.</p>
-        <a href="/methodology">How review works</a>
+        <a href="/methodology#who-reviews">How review works</a>
       </section>
+      {reviewers.length > 0 && <section>
+        <h2>Clinician reviewers</h2>
+        <ul>{reviewers.map(r => <li key={r.slug}>
+          <a href={`/authors/${r.slug}`}>{r.name}, {r.credentials}</a> · {r.specialty}
+        </li>)}</ul>
+      </section>}
     </article>
   );
 }

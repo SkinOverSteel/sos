@@ -13,6 +13,7 @@ Everything you need to run, configure and ship skinoversteel.com. The short vers
 | `npm test`                   | Unit tests: the `node:test` suites in `tests/*.test.*`, then Vitest (`tests/unit/`, in-memory Postgres) |
 | `npm run test:unit`          | Vitest only: The Log's repositories, Save to Vault, member isolation                              |
 | `npm run test:e2e`           | Playwright browser tests against the production build (`e2e/`)                                    |
+| `npm run articles:dates`     | Compare each article's `updated` date with the last wording change in git (needs full history: `git fetch --unshallow`) |
 | `npm run citations:build`    | Regenerate `src/lib/sources.ts` from each `/learn` article's Sources section (`build-citations.mjs`) |
 | `npm run gsc`                | Google Search Console report (`gsc-report.mjs`)                                                   |
 | `npm run gsc:index`          | Request Google indexing for new/updated sitemap URLs (`gsc-request-indexing.mjs`)                 |

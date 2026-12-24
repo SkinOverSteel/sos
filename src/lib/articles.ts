@@ -1,17 +1,6 @@
 import type { ArticleCta } from "./content/schema";
 import type { Grade } from "@/components/EvidenceBadge";
 
-/**
- * A named clinician who has reviewed a piece for medical accuracy.
- * Left null until a real credentialed reviewer signs on. We never
- * fabricate a byline or a credential.
- */
-export type Reviewer = {
-  name: string;
-  credentials: string; // e.g. "MD, Urology"
-  url?: string;
-};
-
 export type Article = {
   cta?: ArticleCta;
   slug: string;
@@ -29,10 +18,12 @@ export type Article = {
   afterHoursSeries?: "miami-after-hours" | "chemsex";
   /** First published (ISO date). */
   published: string;
-  /** Last reviewed against the editorial standard (ISO date). */
+  /** Last reviewed against the editorial standard (ISO date). Move it only for a real review. */
   reviewed: string;
-  /** Named clinician reviewer, when one exists. null = editorial review only. */
-  reviewer?: Reviewer | null;
+  /** Last day the wording, FAQ or grade changed, when later than `reviewed`. See `npm run articles:dates`. */
+  updated?: string;
+  /** Named clinician sign-off: a slug from reviewers.ts and the day they approved the text. */
+  clinicianReview?: { by: string; date: string };
   changes?: ({ date: string } & (
     | { kind: "correction"; note: string }
     | { kind: "grade"; from: Grade; to: Grade; reason: string }
@@ -52,7 +43,6 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-12-17",
     reviewed: "2026-12-17",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -65,7 +55,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-17",
     reviewed: "2026-12-17",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     afterHours: true,
@@ -78,7 +68,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-12-17",
     reviewed: "2026-12-17",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     afterHours: true,
@@ -91,7 +81,6 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -104,7 +93,6 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -117,7 +105,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -130,7 +117,8 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-17",
-    reviewer: null,
+    updated: "2026-12-22",
+    changes: [{ date: "2026-12-17", kind: "grade", from: "high-risk", to: "anecdote", reason: "The grade covers how gym lore travels, which rests on individual reports." }],
   },
   {
     afterHours: true,
@@ -143,7 +131,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
+    updated: "2026-12-17",
   },
   {
     afterHours: true,
@@ -156,7 +144,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -169,7 +156,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     afterHours: true,
@@ -182,7 +169,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     afterHours: true,
@@ -195,7 +182,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     slug: "acid-lineup",
@@ -209,7 +196,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-12-21",
     reviewed: "2026-12-21",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     afterHours: true,
@@ -222,7 +209,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -235,7 +221,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -248,7 +233,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     afterHours: true,
@@ -261,7 +246,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -274,7 +258,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -287,7 +270,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     afterHours: true,
@@ -300,7 +283,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
+    updated: "2026-12-22",
   },
   {
     slug: "atx-304",
@@ -314,7 +297,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-16",
     reviewed: "2026-09-16",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "retatrutide",
@@ -328,7 +311,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-11-10",
     reviewed: "2026-11-10",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "erectile-function-signal",
@@ -343,6 +326,7 @@ export const articles: Article[] = [
     section: "Why it matters",
     published: "2026-07-20",
     reviewed: "2026-09-01",
+    updated: "2026-12-16",
   },
   {
     slug: "training-for-erections",
@@ -356,6 +340,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-08-04",
     reviewed: "2026-09-16",
+    updated: "2026-12-20",
   },
   {
     slug: "how-an-erection-works",
@@ -369,7 +354,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "morning-erections",
@@ -383,7 +368,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "pelvic-floor-and-erections",
@@ -397,7 +382,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "sleep-and-erections",
@@ -411,7 +396,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    reviewer: null,
+    updated: "2026-12-20",
   },
   {
     slug: "premature-ejaculation",
@@ -425,6 +410,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-04",
     reviewed: "2026-08-30",
+    updated: "2026-12-20",
   },
   {
     slug: "psychogenic-ed",
@@ -438,6 +424,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-23",
     reviewed: "2026-08-23",
+    updated: "2026-12-20",
   },
   {
     slug: "peyronies-disease",
@@ -451,6 +438,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-04",
     reviewed: "2026-08-04",
+    updated: "2026-12-16",
   },
   {
     slug: "venous-leak",
@@ -464,7 +452,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "low-desire-vs-ed",
@@ -478,7 +466,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "delayed-ejaculation",
@@ -492,7 +480,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "hard-flaccid",
@@ -506,7 +494,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "ed-workup",
@@ -521,6 +509,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-04",
     reviewed: "2026-09-01",
+    updated: "2026-12-24",
   },
   {
     slug: "nocturnal-tumescence-testing",
@@ -534,6 +523,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-08-22",
+    updated: "2026-12-16",
   },
   {
     slug: "penile-doppler-ultrasound",
@@ -547,6 +537,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-09-01",
+    updated: "2026-12-16",
   },
   {
     slug: "cavernosography",
@@ -560,6 +551,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-09-01",
+    updated: "2026-12-16",
   },
   {
     slug: "read-your-labs",
@@ -574,6 +566,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-07-20",
     reviewed: "2026-09-05",
+    updated: "2026-12-24",
   },
   {
     slug: "testosterone-therapy",
@@ -587,6 +580,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-09-05",
+    updated: "2026-12-24",
   },
   {
     slug: "pde5-long-term",
@@ -600,6 +594,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-08-04",
+    updated: "2026-12-16",
   },
   {
     slug: "pde5-lineup",
@@ -614,6 +609,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-04",
     reviewed: "2026-09-01",
+    updated: "2026-12-24",
   },
   {
     slug: "trt-fertility",
@@ -627,6 +623,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-04",
     reviewed: "2026-08-04",
+    updated: "2026-12-16",
   },
   {
     slug: "shockwave-therapy",
@@ -640,7 +637,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-25",
     reviewed: "2026-09-25",
-    reviewer: null,
+    updated: "2026-12-20",
   },
   {
     slug: "post-prostatectomy-rehabilitation",
@@ -654,7 +651,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-24",
     reviewed: "2026-09-24",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "xiaflex-collagenase",
@@ -668,7 +665,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-24",
     reviewed: "2026-09-24",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "penile-injections",
@@ -682,6 +679,8 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-04",
     reviewed: "2026-09-01",
+    updated: "2026-12-16",
+    changes: [{ date: "2026-12-15", kind: "correction", note: "We removed example dose steps that could be mistaken for instructions for a different prescription." }],
   },
   {
     slug: "apomorphine-troches",
@@ -695,6 +694,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-26",
     reviewed: "2026-08-26",
+    updated: "2026-12-16",
   },
   {
     slug: "bremelanotide-pde5",
@@ -708,6 +708,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-08-04",
+    updated: "2026-12-16",
   },
   {
     slug: "urologist-visit",
@@ -721,6 +722,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-08-27",
     reviewed: "2026-08-30",
+    updated: "2026-12-20",
   },
   {
     slug: "telemedicine-visit",
@@ -734,6 +736,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-07-20",
     reviewed: "2026-08-04",
+    updated: "2026-12-16",
   },
   {
     slug: "testosterone-test-cost",
@@ -747,7 +750,7 @@ export const articles: Article[] = [
     section: "Money & value",
     published: "2026-11-15",
     reviewed: "2026-11-15",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     slug: "what-it-costs",
@@ -761,6 +764,7 @@ export const articles: Article[] = [
     section: "Money & value",
     published: "2026-07-20",
     reviewed: "2026-08-04",
+    updated: "2026-12-20",
   },
   {
     slug: "generic-pde5-value",
@@ -774,6 +778,7 @@ export const articles: Article[] = [
     section: "Money & value",
     published: "2026-07-20",
     reviewed: "2026-08-04",
+    updated: "2026-12-16",
   },
   {
     slug: "enhancement",
@@ -787,6 +792,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-04",
     reviewed: "2026-09-01",
+    updated: "2026-12-16",
   },
   {
     slug: "product-forms",
@@ -800,6 +806,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-07-20",
     reviewed: "2026-08-30",
+    updated: "2026-12-16",
   },
   {
     slug: "priapism-clock",
@@ -813,6 +820,8 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-30",
     reviewed: "2026-09-01",
+    updated: "2026-12-16",
+    changes: [{ date: "2026-12-15", kind: "correction", note: "The earlier timeline implied that loss of blood flow began at four hours. It can begin sooner. We removed the fixed timetable for injury." }],
   },
   {
     slug: "cialis-pre-workout",
@@ -826,6 +835,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-30",
     reviewed: "2026-08-30",
+    updated: "2026-12-20",
   },
   {
     slug: "death-grip",
@@ -839,6 +849,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-30",
     reviewed: "2026-08-30",
+    updated: "2026-12-20",
   },
   {
     slug: "stuck-cock-ring",
@@ -852,6 +863,11 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-30",
     reviewed: "2026-08-30",
+    updated: "2026-12-20",
+    changes: [
+      { date: "2026-12-15", kind: "correction", note: "We removed the comparison with the four-hour threshold for priapism. A trapped ring needs immediate care." },
+      { date: "2026-12-20", kind: "grade", from: "established", to: "high-risk", reason: "The main finding is potential harm: a trapped ring needs immediate care." },
+    ],
   },
   {
     slug: "semen-retention",
@@ -865,6 +881,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-08-30",
     reviewed: "2026-08-30",
+    updated: "2026-12-16",
   },
   {
     slug: "honey-packets",
@@ -878,6 +895,8 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-30",
     reviewed: "2026-08-30",
+    updated: "2026-12-20",
+    changes: [{ date: "2026-12-20", kind: "grade", from: "established", to: "high-risk", reason: "The main finding is potential harm: packets sold as food have contained undeclared prescription drugs." }],
   },
   {
     slug: "trt-high-hematocrit",
@@ -892,6 +911,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-05",
     reviewed: "2026-09-05",
+    updated: "2026-12-16",
   },
   {
     slug: "lying-to-your-urologist",
@@ -905,6 +925,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-09-14",
     reviewed: "2026-09-14",
+    updated: "2026-12-16",
   },
   {
     slug: "withdrawn-erection-drugs",
@@ -918,6 +939,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-14",
     reviewed: "2026-09-14",
+    updated: "2026-12-16",
   },
   {
     slug: "proviron-underground",
@@ -931,6 +953,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-14",
     reviewed: "2026-09-14",
+    updated: "2026-12-20",
   },
   {
     slug: "wolverine-blend",
@@ -944,6 +967,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-09-14",
     reviewed: "2026-09-14",
+    updated: "2026-12-16",
   },
   {
     slug: "pegym-decade",
@@ -957,6 +981,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-09-14",
     reviewed: "2026-09-14",
+    updated: "2026-12-16",
   },
   {
     afterHours: true,
@@ -971,7 +996,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-16",
     reviewed: "2026-12-16",
-    reviewer: null,
   },
   {
     slug: "is-it-helping",
@@ -985,7 +1009,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-12-14",
     reviewed: "2026-12-14",
-    reviewer: null,
+    updated: "2026-12-16",
   },
   {
     afterHours: true,
@@ -998,7 +1022,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-17",
     reviewed: "2026-12-17",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -1011,7 +1034,6 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-12-17",
     reviewed: "2026-12-17",
-    reviewer: null,
   },
   {
     afterHours: true,
@@ -1024,7 +1046,6 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-12-17",
     reviewed: "2026-12-17",
-    reviewer: null,
   },
 ];
 

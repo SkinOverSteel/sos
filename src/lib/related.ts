@@ -31,7 +31,7 @@ export const related: Record<string, string[]> = {
   "how-an-erection-works": ["morning-erections", "venous-leak", "ed-workup"],
   "morning-erections": ["sleep-and-erections", "nocturnal-tumescence-testing", "psychogenic-ed"],
   "pelvic-floor-and-erections": ["post-prostatectomy-rehabilitation", "premature-ejaculation", "hard-flaccid"],
-  "sleep-and-erections": ["morning-erections", "erectile-function-signal", "south-beach-at-35"],
+  "sleep-and-erections": ["morning-erections", "erectile-function-signal", "acid-lineup"],
   "premature-ejaculation": ["pelvic-floor-and-erections", "delayed-ejaculation", "urologist-visit"],
   "psychogenic-ed": ["morning-erections", "low-desire-vs-ed", "urologist-visit"],
   "peyronies-disease": ["xiaflex-collagenase", "urologist-visit", "penile-doppler-ultrasound"],

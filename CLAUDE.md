@@ -136,7 +136,8 @@ Phase 2 (built): the Vault launches FREE (`VAULT_BILLING_ENABLED` off);
 joiners get a permanent "founding" entitlement. Stripe is wired and tested
 but dormant. Lapsed members keep read-only access to their own records.
 Server-rendered clinician PDF. Magic-link throttle.
-Next: a named clinician reviewer on every article; turn billing on when the
+Next: a named clinician reviewer on every article (the system is built, the
+registry is empty: docs/review/clinician-review.md); turn billing on when the
 community earns it.
 
 ## Repo conventions
@@ -152,6 +153,12 @@ community earns it.
 - Access rule: WRITES require `requireMember()`; READING your own records
   requires only `requireViewer()`. Never lock a member out of their own record
   for a lapsed payment. Never downgrade a `founding` entitlement.
+- Review dates are claims. `reviewed` moves only when someone re-checks the
+  article against its sources; `updated` records any later edit to its words,
+  FAQ or grade (`npm run articles:dates` compares both with git). Log grade
+  changes and corrections in `changes`, which feeds /updates.
+- A clinician byline needs a real, licensed person in src/lib/reviewers.ts who
+  approved the current text. Never add a placeholder reviewer.
 - The Vault is flag-gated: with `VAULT_ENABLED` unset, no Vault route answers
   and public pages carry no Vault markup. New Vault UI must keep that true.
 - Tests: `npm test` (node:test suites + Vitest with PGlite, in-memory

@@ -238,8 +238,11 @@ export default function Pde5LineupPage() {
           The four are close cousins. The choice usually isn&apos;t about which is
           &quot;strongest&quot;: it&apos;s speed vs. a long window, whether food
           gets in the way, and on-demand vs. daily, matched to how you actually
-          live. That&apos;s a five-minute prescriber conversation, and once
-          it&apos;s settled the drug is cheap and legitimate, which is exactly why
+          live. If nobody has looked for the cause yet, start with{" "}
+          <Link href="/learn/ed-workup">the ED workup</Link>. Then list your
+          medicines on an <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}
+          and take it to your prescriber. Once
+          the choice is settled the drug is cheap and legitimate, which is exactly why
           there&apos;s no reason to gamble on a{" "}
           <Link href="/learn/product-forms">gas-station or gray-market version</Link>{" "}
           of a pill you can get, real, for pennies.

@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <article className="sos-container reference-index">
       <h1 className="sos-h1">Editorial updates</h1>
-      <p>Latest review per article and recorded grade changes. <a href="/corrections">Report an error</a>.</p>
+      <p>Latest review per article, with recorded grade changes and corrections. <a href="/corrections">Report an error</a>.</p>
       <UpdateFeed entries={entries} />
     </article>
   );
