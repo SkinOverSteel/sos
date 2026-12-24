@@ -33,6 +33,17 @@ export type Article = {
 /** Open Floor education library: single source for the /learn hub + sitemap. */
 export const articles: Article[] = [
   {
+    slug: "how-to-shave-beard-back",
+    sourceNote: "Shaving advice here comes largely from professional dermatology guidance. We found no trial comparing tools for back hair. The British Association of Dermatologists leaflet was last updated in January 2021 and is past its listed review date. We name no brands and link to no products.",
+    title: "How to shave your beard, mustache and back",
+    deck: "The right tools, the right direction and a little length left behind. Your skin will tell you if you went too close.",
+    summary: "Which tools to use for your beard, mustache and back, how to shave without razor bumps, and when a rash or a changing spot needs a dermatologist.",
+    grade: "emerging",
+    section: "Foundations",
+    published: "2026-12-24",
+    reviewed: "2026-12-24",
+  },
+  {
     afterHours: true,
     afterHoursSeries: "miami-after-hours",
     slug: "high-testosterone-low-desire",

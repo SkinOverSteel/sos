@@ -1,5 +1,6 @@
 // Ordered by the next question a reader is likely to ask. No catalog fallback.
 export const related: Record<string, string[]> = {
+  "how-to-shave-beard-back": ["testosterone-therapy", "telemedicine-visit"],
   "acid-lineup": ["other-side-of-the-pump", "sleep-and-erections", "what-it-costs"],
   "what-is-chemsex": ["after-chemsex", "chemsex-and-your-clinician", "overdose-on-a-night-out"],
   "after-chemsex": ["what-is-chemsex", "chemsex-and-your-clinician", "afterparty-consent"],

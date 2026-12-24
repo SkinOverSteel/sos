@@ -3,6 +3,7 @@ export type Frame = "window" | "hands" | "profile" | "skin" | "neck" | "linen" |
 
 // Choose by subject, independent of the evidence grade or the active library filter.
 export const frames: Record<string, Frame> = {
+  "how-to-shave-beard-back": "neck",
   "high-testosterone-low-desire": "profile",
   "alcohol-exception": "amber",
   "south-beach-at-35": "dawn",

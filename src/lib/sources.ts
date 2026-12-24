@@ -81,6 +81,92 @@ export const SOURCES: Record<string, Citation[]> = {
       "title": "Sexual dysfunction reports associated with proton pump inhibitors in VigiBase"
     }
   ],
+  "how-to-shave-beard-back": [
+    {
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/hair/how-to-shave",
+      "title": "American Academy of Dermatology: How to shave"
+    },
+    {
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/hair/razor-bump-remedies",
+      "title": "American Academy of Dermatology: Razor bump remedies for men with darker skin tones"
+    },
+    {
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/hair/razor-bump-prevention",
+      "title": "American Academy of Dermatology: 6 razor bump prevention tips"
+    },
+    {
+      "url": "https://www.skinhealthinfo.org.uk/wp-content/uploads/2018/11/Pseudofolliculitis-PIL-Dec-2021.pdf",
+      "title": "British Association of Dermatologists: Pseudofolliculitis patient leaflet"
+    },
+    {
+      "url": "https://www.pcds.org.uk/files/pils/Pseudofolliculitis-barbae-PIL-Final-04-25-2.pdf",
+      "title": "Primary Care Dermatology Society: Pseudofolliculitis patient leaflet"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6585396/",
+      "title": "Pseudofolliculitis barbae: current treatment options, 2019 review"
+    },
+    {
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/face/healthy-beard",
+      "title": "American Academy of Dermatology: Top tips for a healthy beard"
+    },
+    {
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/face/diy-treatment-common-beard-problems",
+      "title": "American Academy of Dermatology: Treating common beard problems"
+    },
+    {
+      "url": "https://dermnetnz.org/topics/folliculitis",
+      "title": "DermNet: Folliculitis"
+    },
+    {
+      "url": "https://www.aad.org/public/diseases/skin-cancer/find/check-skin",
+      "title": "American Academy of Dermatology: How to check your skin"
+    },
+    {
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/remove-unwanted-hair",
+      "title": "American Academy of Dermatology: 6 ways to remove unwanted hair"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38585494/",
+      "title": "Cannarozzo et al., diode laser for trunk hair in men, Dermatol Reports 2024"
+    },
+    {
+      "url": "https://www.aad.org/public/cosmetic/hair-removal/laser-hair-removal-faqs",
+      "title": "American Academy of Dermatology: Laser hair removal FAQs"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23652888/",
+      "title": "Daniel et al., shave frequency and pseudofolliculitis barbae, J Drugs Dermatol 2013"
+    },
+    {
+      "url": "https://www.mdedge.com/cutis/article/259962/hair-nails/new-razor-technology-improves-appearance-and-quality-life-men",
+      "title": "Moran et al., guarded two-blade razor in men with razor bumps, Cutis 2022"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e2f2ed8-7a1c-4d89-aa00-d8a422c8e70b",
+      "title": "Testosterone cypionate injection prescribing information"
+    },
+    {
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/hair/trimming-pubic-hair",
+      "title": "American Academy of Dermatology: 7 ways to prevent injuries while trimming pubic hair"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28813560/",
+      "title": "Truesdale et al., pubic hair grooming injuries in the United States, JAMA Dermatol 2017"
+    },
+    {
+      "url": "https://www.niddk.nih.gov/health-information/liver-disease/viral-hepatitis/hepatitis-b",
+      "title": "NIDDK: Hepatitis B"
+    },
+    {
+      "url": "https://www.aad.org/public/diseases/a-z/acne-keloidalis-nuchae-treatment",
+      "title": "American Academy of Dermatology: Acne keloidalis nuchae, diagnosis and treatment"
+    },
+    {
+      "url": "https://medlineplus.gov/ency/article/000855.htm",
+      "title": "MedlinePlus: Cellulitis"
+    }
+  ],
   "what-is-chemsex": [
     {"url": "https://www.bmj.com/content/351/bmj.h5790", "title": "McCall et al. · What is chemsex and why does it matter? BMJ, 2015"},
     {"url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust/", "title": "RAINN · Consent 101"},
