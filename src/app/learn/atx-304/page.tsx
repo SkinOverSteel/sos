@@ -163,7 +163,7 @@ export default function Atx304Page() {
           For chest pain, fainting, severe breathlessness, confusion, or a severe allergic reaction, seek emergency care rather than trying to identify the ingredient yourself. These are general emergency warning signs, not a list of proven ATX-304 adverse effects. The <Link href="/support">support page</Link>{" "}keeps urgent-care routes close.
         </Prose>
         <Prose>
-          ATX-304 deserves a place on the research watchlist. It has not earned a place in your supplement organizer. Bring the goal you were trying to solve, whether that is weight, glucose, fatigue, or erections, to a <Link href="/directory">licensed clinician</Link>. That conversation is useful now, even while the drug&apos;s story is unfinished.
+          ATX-304 deserves a place on the research watchlist. It has not earned a place in your supplement organizer. Bring the goal you were trying to solve, whether that is weight, glucose, fatigue, or erections, to a <Link href="/guides/finding-care">licensed clinician</Link>. That conversation is useful now, even while the drug&apos;s story is unfinished.
         </Prose>
       </Section>
 

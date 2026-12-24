@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Callout } from "@/components/Callout";
+import { PanelDisclosure } from "@/components/PanelDisclosure";
 import { Prose } from "@/components/Prose";
 
 type Variant = "baseline" | "monitoring" | "inputs" | "ed";
@@ -59,6 +60,7 @@ export function LabsCallout({ variant = "baseline" }: { variant?: Variant }) {
             See the checklist →
           </Link>
         </span>
+        <PanelDisclosure />
       </p>
     </Callout>
   );

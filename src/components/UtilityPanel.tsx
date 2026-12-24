@@ -40,7 +40,7 @@ const ROWS: Record<Exclude<UtilityKey, "zip">, { href: string; title: string; no
   directory: {
     href: "/directory",
     title: "Find a licensed provider",
-    note: "Compare telemedicine providers and compounding pharmacies.",
+    note: "Compare telemedicine providers and pharmacies.",
     cta: "See the directory →",
   },
   visit: {

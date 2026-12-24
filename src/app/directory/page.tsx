@@ -13,12 +13,19 @@ import {
   type ProviderCategory,
   providerLink,
   rankedByCategory,
-  STRONG_THRESHOLD,
+  STRONG_POINTS,
+  TOTAL_POINTS,
+  hasReferralListings,
+  placeIn,
+  trustPoints,
   providerGrade,
 } from "@/lib/providers";
 import { JsonLd } from "@/components/JsonLd";
 import { directoryHubJsonLd } from "@/lib/jsonld";
 import { Prose } from "@/components/Prose";
+import { PanelDisclosure } from "@/components/PanelDisclosure";
+import { ProviderRecord } from "./ProviderRecord";
+import { formatDate } from "@/lib/log";
 
 // Indexed only once live; kept out of nav + sitemap while in draft.
 export const metadata: Metadata = {
@@ -29,14 +36,33 @@ export const metadata: Metadata = {
     shareTitle: "Find a provider",
   }),
   robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
+  title: "Compare telehealth and pharmacy providers",
+  description: "Compare telemedicine providers and pharmacies by published criteria, see regulator records and check who pays us before you choose.",
+  robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
+  alternates: { canonical: "/directory" },
+  openGraph: {
+    title: "Find a provider",
+    description:
+      "Compare licensed telemedicine providers and pharmacies by published criteria.",
+    url: `${SITE.url}/directory`,
+    siteName: SITE.name,
+    images: [SITE_CARD],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Find a provider",
+    description:
+      "Compare licensed telemedicine providers and pharmacies by published criteria.",
+  },
 };
 
 export default function DirectoryPage() {
   return (
     <div className="sos-container">
       <JsonLd data={directoryHubJsonLd()} />
-      <StepHeader as="h1" step="care" title={<>Find a <em>provider</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Who treats this near you →" }}>
-        Compare telemedicine providers and compounding pharmacies by licensing, pricing, privacy, and access.
+      <StepHeader as="h1" step="care" title={<>Find a <em>provider</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Find an office near you →" }}>
+        Compare telemedicine providers and pharmacies by licensing, pricing, privacy, and access.
       </StepHeader>
 
       {!DIRECTORY_LIVE && (
@@ -75,30 +101,50 @@ export default function DirectoryPage() {
           How we rank providers
         </h2>
         <p className="sos-note" style={{ marginBottom: "16px" }}>
-          A · Strong means a provider earns at least {STRONG_THRESHOLD}% of the
-          available points. B · Moderate falls below that mark. We rank by
-          percentage within each category and break ties alphabetically.
-          These grades describe provider criteria, not treatment outcomes.
+          Each criterion met earns its points, {TOTAL_POINTS} in all. A · Strong
+          takes {STRONG_POINTS} or more. B · Moderate is anything below. We rank
+          by points within each category. Tied providers share a place and
+          appear alphabetically. The grade covers these criteria only. It does
+          not measure treatment results or regulator actions, which we show
+          beside the listing.
         </p>
         <ul className="sos-prose" style={listStyle}>
           {TRUST_CRITERIA.map((c) => (
             <li key={c.key}>
               {c.label}{" "}
               <span style={{ fontFamily: "var(--sos-mono)", color: "var(--sos-text-lo)", fontSize: "13px" }}>
-                (weight {c.weight})
+                ({c.weight} {c.weight === 1 ? "point" : "points"})
               </span>
             </li>
           ))}
         </ul>
+        <h2 className="sos-h2" style={{ margin: "22px 0 12px" }}>
+          Who pays us
+        </h2>
+        <p className="sos-note">
+          {hasReferralListings()
+            ? "Some links here pay us a fee. Each one is marked “referral link.” "
+            : "No provider here pays us, and every link goes straight to the provider. "}
+          A fee never changes a grade or a rank.{" "}
+          <Link prefetch={false} href="/disclosure">How we&apos;re funded</Link>
+        </p>
       </div>
 
+      <Prose style={{ marginBottom: "12px" }}>
+        This list covers care by video and prescriptions by mail. For an office
+        you can visit, <Link prefetch={false} href="/near-me">search Near me</Link>. It lists
+        businesses from public registries that we have not reviewed.
+      </Prose>
       <Prose style={{ marginBottom: "32px" }}>
-        Blood panels are compared on <a href="https://hormonepanel.com">hormonepanel.com</a> — markers, collection
-        method, and listed price including fees, with every listing linking
-        to the seller&apos;s own page.
+        Shopping for blood work? <a href="https://hormonepanel.com">hormonepanel.com</a> compares
+        markers, collection method and listed price, fees included. <PanelDisclosure />
       </Prose>
 
-      <p className="sos-note my-5">✓ Met · – Not published · ✗ Not met. Dates show when we last checked each provider link.</p>
+      <p className="sos-note my-5">
+        ✓ Met · – Not published · ✗ Not met. “Link checked” is the day we last opened the
+        provider&apos;s site. It is not a review of the criteria, so confirm licensing, price and
+        cancellation terms before you book.
+      </p>
       <CompareSelection>
       {CATEGORY_ORDER.map((cat) => {
         const list = rankedByCategory(cat);
@@ -113,8 +159,8 @@ export default function DirectoryPage() {
               {CATEGORY_INTROS[cat]}
             </p>
             <ol className="sos-entries" aria-label={`${CATEGORY_LABELS[cat]}, ranked by weighted criteria`}>
-              {list.map((p, i) => (
-                <ProviderCard key={p.slug} provider={p} rank={i + 1} />
+              {list.map((p) => (
+                <ProviderCard key={p.slug} provider={p} {...placeIn(list, p)} />
               ))}
             </ol>
           </section>
@@ -151,11 +197,11 @@ const listStyle: React.CSSProperties = {
   fontSize: "16px",
 };
 
-function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number }) {
+function ProviderCard({ provider: p, place, tied }: { provider: Provider; place: number; tied: boolean }) {
   const link = providerLink(p);
   return (
     <li className="sos-entry" id={p.slug}>
-      <span className="sos-entry__rank" aria-hidden="true">{String(rank).padStart(2, "0")}</span>
+      <span className="sos-entry__rank" aria-hidden="true">{String(place).padStart(2, "0")}</span>
       <div
         style={{
           display: "flex",
@@ -169,13 +215,15 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         <span className="sos-entry__name">{p.name}</span>
         <CompareBox slug={p.slug} name={p.name} />
         <span className="sos-entry__score" title="Provider grade">
-          {providerGrade(p)}
+          {providerGrade(p)} · {trustPoints(p)} of {TOTAL_POINTS}{tied ? " · tied" : ""}
         </span>
       </div>
 
       <Prose size="sm" style={{ marginBottom: "10px" }}>
         {p.blurb}
       </Prose>
+
+      <ProviderRecord record={p.record} />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", marginBottom: "12px" }}>
         {TRUST_CRITERIA.map((c) => {
@@ -206,7 +254,7 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
       >
         <span style={{ fontFamily: "var(--sos-mono)", fontSize: "12px", color: "var(--sos-text-lo)" }}>
           {p.jurisdictions}
-          {link.isReferral ? " · referral link" : " · editorial listing"}
+          {link.isReferral ? " · referral link" : " · no payment to us"}
         </span>
         <a
           href={link.href}
@@ -240,7 +288,7 @@ function ProviderCard({ provider: p, rank }: { provider: Provider; rank: number 
         >
           {p.reading[1]} →
         </Link>}
-        {p.linkChecked && <span>Link checked <time dateTime={p.linkChecked}>{p.linkChecked}</time></span>}
+        {p.linkChecked && <span>Link checked <time dateTime={p.linkChecked}>{formatDate(p.linkChecked)}</time></span>}
       </div>
 
 
