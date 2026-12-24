@@ -9,6 +9,24 @@
 export type Faq = { q: string; a: string };
 
 export const faqs: Record<string, Faq[]> = {
+  "how-to-shave-beard-back": [
+    {
+      q: "Should I shave against the grain for a closer finish?",
+      a: "Not if you get razor bumps. Shaving against the grain can let the cut hair pull back below the skin and grow inward. Go with the grain, use light strokes and accept a little stubble. [2, 4, 6]",
+    },
+    {
+      q: "What guard length should I use on my back?",
+      a: "Start longer than you think you need, then step down. If you get ingrown hairs, stop at about 1 mm. Dermatology leaflets suggest 0.5–1 mm for the beard, and we found no study that tested lengths for back hair. [4–6]",
+    },
+    {
+      q: "Is it healthier to remove body hair or keep it?",
+      a: "Removing it is a personal choice. Shaving, waxing and plucking can all cause cuts, irritation or ingrown hairs. Growing the hair out removes the cause of razor bumps. [3, 4, 11]",
+    },
+    {
+      q: "Can my partner and I share a razor or trimmer?",
+      a: "Keep your own. Hair removal causes tiny breaks in the skin, and a shared razor can pass on hepatitis B and other infections. [17, 19]",
+    },
+  ],
   "acid-lineup": [
     {
       q: "Can I take an antacid with my other reflux medicine?",
