@@ -4,10 +4,9 @@ import type { VaultDb } from "@/lib/log-repo/db";
 import { FOUNDING } from "./entitlement";
 
 /**
- * While billing is off, the Vault is free: a member with a handle and no
- * access gets a founding entitlement. It is permanent (hasVaultAccess honours
- * the tier whatever the status), so switching billing on later never locks a
- * founding member out. Stripe ids already on the row are left alone.
+ * The Vault is free: a member with a handle and no access gets a founding
+ * entitlement. It is permanent (hasVaultAccess honours the tier whatever the
+ * status), so no later change to membership locks a founding member out.
  * Idempotent; safe to call on every request.
  */
 export async function grantFounding(db: VaultDb, userId: string): Promise<void> {

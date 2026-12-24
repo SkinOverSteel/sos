@@ -6,7 +6,7 @@ import { auth, type VaultSession } from "@/auth";
 import { getDb } from "@/db/client";
 import { entitlements, type Entitlement } from "@/db/schema";
 import { hasVaultAccess } from "./entitlement";
-import { billingEnabled, vaultEnabled } from "./flags";
+import { vaultEnabled } from "./flags";
 import { grantFounding } from "./founding";
 
 /**
@@ -27,8 +27,8 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   if (!session?.user?.id) return null;
   const db = getDb();
   let [ent] = await db.select().from(entitlements).where(eq(entitlements.userId, session.user.id));
-  // Free Vault: a member with a handle becomes a founding member on first visit.
-  if (!billingEnabled() && session.user.handle && !hasVaultAccess(ent ?? null)) {
+  // The Vault is free: a member with a handle becomes a founding member on first visit.
+  if (session.user.handle && !hasVaultAccess(ent ?? null)) {
     await grantFounding(db, session.user.id);
     [ent] = await db.select().from(entitlements).where(eq(entitlements.userId, session.user.id));
   }

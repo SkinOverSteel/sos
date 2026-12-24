@@ -7,16 +7,13 @@ import { ImportFromBrowser } from "@/components/vault/ImportFromBrowser";
 import { DbLogRepo } from "@/lib/log-repo/db";
 import { MorseSOS } from "@/components/MorseSOS";
 import { INTERVENTIONS } from "@/lib/log";
-import { getDisplayPrices } from "@/lib/vault/stripe";
 import { getViewer } from "@/lib/vault/viewer";
-import { billingEnabled } from "@/lib/vault/flags";
 import { ReadOnlyBanner } from "@/components/vault/ReadOnlyBanner";
 import type { ProtocolSummary } from "@/lib/log-repo/types";
 import { CATEGORIES } from "@/lib/vault/protocol-model";
 import { Field } from "@/components/Field";
-import { createProtocol, startCheckout } from "./actions";
+import { createProtocol } from "./actions";
 import { EmptyState } from "@/components/EmptyState";
-import { ErrorState } from "@/components/ErrorState";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
@@ -30,7 +27,7 @@ export default async function VaultHome({ searchParams }: { searchParams: Search
     // Members get the full dashboard; a lapsed member with records keeps a read-only one.
     const rows = await new DbLogRepo(getDb(), viewer.id).list();
     if (viewer.member || rows.length) {
-      return <Dashboard scope={accountScope(viewer.id)} rows={rows} readOnly={!viewer.member} welcome={sp.welcome === "1"} />;
+      return <Dashboard scope={accountScope(viewer.id)} rows={rows} readOnly={!viewer.member} />;
     }
   }
   return (
@@ -38,20 +35,17 @@ export default async function VaultHome({ searchParams }: { searchParams: Search
       signedIn={Boolean(viewer)}
       from={typeof sp.from === "string" && sp.from.startsWith("/vault") ? sp.from : undefined}
       deleted={sp.deleted === "1"}
-      billingUnavailable={sp.billing === "unavailable"}
-      billingPending={sp.billing === "pending"}
     />
   );
 }
 
-function Dashboard({ scope, rows, readOnly, welcome }: { scope: string; rows: ProtocolSummary[]; readOnly: boolean; welcome: boolean }) {
+function Dashboard({ scope, rows, readOnly }: { scope: string; rows: ProtocolSummary[]; readOnly: boolean }) {
 
   return (
     <div className="sos-vault__stack">
       <div>
         <p className="sos-kicker">Your protocols</p>
         <h1>The Log, kept with your account</h1>
-        {welcome && <p className="sos-vault__ok">Membership active. Welcome in.</p>}
       </div>
 
       {readOnly && <ReadOnlyBanner />}
@@ -112,21 +106,15 @@ function Dashboard({ scope, rows, readOnly, welcome }: { scope: string; rows: Pr
   );
 }
 
-async function Marketing({
+function Marketing({
   signedIn,
   from,
   deleted,
-  billingUnavailable,
-  billingPending,
 }: {
   signedIn: boolean;
   from?: string;
   deleted: boolean;
-  billingUnavailable: boolean;
-  billingPending: boolean;
 }) {
-  const billing = billingEnabled();
-  const prices = billing ? await getDisplayPrices() : [];
   const signInHref = `/vault/sign-in${from ? `?callbackUrl=${encodeURIComponent(from)}` : ""}`;
 
   return (
@@ -142,10 +130,7 @@ async function Marketing({
         <p className="sos-note" style={{ maxWidth: "60ch" }}>
           The Log, kept with a pseudonymous account instead of one browser. Track
           more than one protocol, pick up on any device, and hand your clinician
-          a one-page summary.{" "}
-          {billing
-            ? "Members fund the free library; nothing here is sold to anyone else."
-            : "Everyone who joins now keeps founding membership."}
+          a one-page summary. Everyone who joins now keeps founding membership.
         </p>
       </div>
 
@@ -182,45 +167,17 @@ async function Marketing({
         <p className="sos-kicker">Privacy, by construction</p>
         <ul className="sos-note" style={{ margin: 0, paddingLeft: "1.2em" }}>
           <li>You pick a handle. There is no real-name field anywhere.</li>
-          <li>Your email signs you in and receives receipts. It is never shown.</li>
+          <li>Your email signs you in. It is never shown.</li>
           <li>Delete your account and every record goes with it, immediately.</li>
           <li>The free browser-only Log at <Link href="/log">/log</Link> keeps working, no account needed.</li>
         </ul>
       </section>
 
       <section>
-        <p className="sos-kicker">{billing ? "Pricing" : "Cost"}</p>
-        {billingPending && (
-          <p className="sos-vault__ok" role="status">
-            Payment received. Stripe is still confirming it; refresh in a minute.
-          </p>
-        )}
-        {billingUnavailable && <ErrorState className="sos-vault__error">Checkout isn&apos;t available right now. Nothing was charged.</ErrorState>}
-        {prices.length ? (
-          <div className="sos-vault__grid">
-            {prices.map((p) => (
-              <div key={p.interval} className="sos-card">
-                <p className="sos-vault__price">
-                  {p.amount} <small>/ {p.per}</small>
-                </p>
-                <p className="sos-vault__meta" style={{ margin: "6px 0 14px" }}>
-                  {p.interval === "annual" ? "Billed yearly" : "Billed monthly"} · cancel anytime
-                </p>
-                {signedIn ? (
-                  <form action={startCheckout.bind(null, p.interval)}>
-                    <button type="submit" className="sos-btn sos-btn--primary">Join {p.interval === "annual" ? "yearly" : "monthly"}</button>
-                  </form>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="sos-note">
-            {billing
-              ? "Pricing will be posted here when membership opens."
-              : "None. Sign in with your email, pick a handle, and you're a founding member."}
-          </p>
-        )}
+        <p className="sos-kicker">Cost</p>
+        <p className="sos-note">
+          None. Sign in with your email, pick a handle, and you&apos;re a founding member.
+        </p>
         <div className="sos-vault__row" style={{ marginTop: "16px" }}>
           {!signedIn && <Link href={signInHref} className="sos-btn sos-btn--primary">Sign in or create an account</Link>}
         </div>

@@ -70,7 +70,7 @@ Voice:
 
 - Open Floor (free, public, indexable): education library w/ structured data
   (MedicalWebPage, FAQPage schema), citations — the SEO/AI-agent surface.
-- The Vault (paid membership): The Log + full community + research briefs.
+- The Vault (free membership): The Log + full community + research briefs.
 - Charter (earned via Signal Score, never sold): moderation, early features.
 - The Log: n=1 protocol tracker. baseline → intervention → weekly metrics →
   outcome. Private by default, publishable with auto-attached evidence grade,
@@ -132,13 +132,13 @@ Postgres + Drizzle (`vault` schema, committed migrations in /drizzle,
 cascade deletes from users), Auth.js v5 email magic link via Resend,
 pseudonymous handles, The Log persisted per member, Save to Vault import,
 account page (handle, export, hard delete).
-Phase 2 (built): the Vault launches FREE (`VAULT_BILLING_ENABLED` off);
-joiners get a permanent "founding" entitlement. Stripe is wired and tested
-but dormant. Lapsed members keep read-only access to their own records.
+Phase 2 (built): the Vault is FREE, with no payment code (Stripe was removed
+in Dec 2026; the old `stripe_*` columns and table stay, unused). Joiners get a
+permanent "founding" entitlement. Members without an active entitlement keep
+read-only access to their own records.
 Server-rendered clinician PDF. Magic-link throttle.
 Next: a named clinician reviewer on every article (the system is built, the
-registry is empty: docs/review/clinician-review.md); turn billing on when the
-community earns it.
+registry is empty: docs/review/clinician-review.md).
 
 ## Repo conventions
 
@@ -152,7 +152,7 @@ community earns it.
   added to either (hard line #1); a unit test checks the schema.
 - Access rule: WRITES require `requireMember()`; READING your own records
   requires only `requireViewer()`. Never lock a member out of their own record
-  for a lapsed payment. Never downgrade a `founding` entitlement.
+  for a lapsed membership. Never downgrade a `founding` entitlement.
 - Review dates are claims. `reviewed` moves only when someone re-checks the
   article against its sources; `updated` records any later edit to its words,
   FAQ or grade (`npm run articles:dates` compares both with git). Log grade

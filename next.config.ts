@@ -19,8 +19,7 @@ const csp = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "frame-src 'none'",
-  // Stripe hosts Checkout and the billing portal; Vault billing forms redirect there.
-  "form-action 'self' https://checkout.stripe.com https://billing.stripe.com",
+  "form-action 'self'",
   "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",

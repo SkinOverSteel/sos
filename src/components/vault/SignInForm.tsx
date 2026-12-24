@@ -15,7 +15,7 @@ export function SignInForm({ callbackUrl }: { callbackUrl?: string }) {
         className="sos-vault__field"
         hintClassName="sos-vault__hint"
         label="Email"
-        hint="Used to sign you in and for receipts. Never shown to anyone; your handle is your name here."
+        hint="Used only to sign you in. Never shown to anyone; your handle is your name here."
       >
         <input name="email" type="email" autoComplete="email" required className="sos-field" />
       </Field>

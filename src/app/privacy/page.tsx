@@ -107,22 +107,21 @@ export default function PrivacyPage() {
             A Vault account holds a handle you choose, the email you sign in
             with, and the protocols you record: baselines, lab results you type
             in, weekly check-ins, and outcomes. There is no real-name field. Your
-            email is used to send sign-in links and billing receipts and is never
-            shown to other members. Signing in sets one strictly necessary
-            session cookie. Sign-in links expire after 15 minutes. Sessions last
-            up to 30 days between renewals. Expired records are removed when
-            another sign-in link is issued. Sign out everywhere in Account
-            to revoke existing sessions and pending links.
+            email is used only to send sign-in links and is never shown to other
+            members. Signing in sets one strictly necessary session cookie.
+            Sign-in links expire after 15 minutes. Sessions last up to 30 days
+            between renewals. Expired records are removed when another sign-in
+            link is issued. Sign out everywhere in Account to revoke existing
+            sessions and pending links.
           </Prose>
           <Prose style={{ marginTop: "16px" }}>
             Deleting your account (Account, then Delete account) immediately and
             permanently removes your handle, email, every protocol and every
-            entry in it, and cancels any subscription. There is no grace period
-            and no backup we restore from on request. Payments are handled by
-            Stripe, which keeps the invoice records tax law requires; we never
-            see or store your card. Sign-in emails are sent through Resend, and
-            account data is stored with Neon (Postgres), both in the United
-            States and both processing it only on our behalf.
+            entry in it. There is no grace period and no backup we restore from
+            on request. The Vault is free, so we collect no payment details.
+            Sign-in emails are sent through Resend, and account data is stored
+            with Neon (Postgres), both in the United States and both processing
+            it only on our behalf.
           </Prose>
           <Prose style={{ marginTop: "16px" }}>
             You can download everything your account holds as one JSON file

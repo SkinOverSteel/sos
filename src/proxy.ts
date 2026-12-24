@@ -47,7 +47,6 @@ export const config = {
     "/vault",
     "/vault/:path*",
     "/api/auth/:path*",
-    "/api/stripe/:path*",
     "/api/discourse/:path*",
     "/api/account/:path*",
   ],

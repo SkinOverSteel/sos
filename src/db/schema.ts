@@ -19,7 +19,7 @@ import {
  *
  * Privacy rules this schema enforces by construction:
  * - No real-name, avatar, phone or address column exists anywhere.
- * - `users.email` is for login and billing only; no UI reads it.
+ * - `users.email` is for login only; no UI reads it.
  * - Every row a member owns hangs off `users.id` with ON DELETE CASCADE, so
  *   deleting the users row is a complete hard delete (see deleteAccount).
  * - No dosing columns. An intervention is one free-text field in the member's
@@ -80,10 +80,12 @@ export const entitlements = vault.table("entitlements", {
     .references(() => users.id, { onDelete: "cascade" }),
   /** "vault" today; room for a future tier without a migration. */
   tier: text("tier").notNull().default("vault"),
+  /** Unused since paid billing was removed; kept so no migration is needed. */
   stripeCustomerId: text("stripe_customer_id").unique(),
   stripeSubscriptionId: text("stripe_subscription_id"),
-  /** Stripe subscription status, verbatim: active, trialing, past_due, canceled, ... */
+  /** "active" grants access (see hasVaultAccess); the default "none" doesn't. */
   status: text("status").notNull().default("none"),
+  /** Unused, as above. */
   currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -196,7 +198,7 @@ export const authThrottle = vault.table("auth_throttle", {
   count: integer("count").notNull().default(0),
 });
 
-/** Stripe event ids already applied, so webhook retries are no-ops. Holds no member data. */
+/** Unused since paid billing was removed; kept so no migration is needed. Holds no member data. */
 export const stripeEvents = vault.table("stripe_events", {
   id: text("id").primaryKey(),
   receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
