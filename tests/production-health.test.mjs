@@ -1,12 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkHealth } from "../scripts/production-health.mjs";
+import { checkHealth, isChallenge } from "../scripts/production-health.mjs";
 
 test("a denied monitor reports safe request IDs and never accepts a challenge", async () => {
   const denied = {status:()=>403, headers:()=>({
     "cf-ray":"abc-123", "x-vercel-id":"bad value", "cf-mitigated":"challenge", "set-cookie":"secret",
   })};
   assert.equal(await checkHealth(denied), "Monitor blocked (HTTP 403) · Cloudflare challenge · cf-ray=abc-123 · See docs/design/reliability.md");
+});
+
+test("only a Cloudflare challenge counts as one; other refusals and outages don't", async () => {
+  const denied = (headers, code = 403) => ({status:()=>code, headers:()=>headers, json:async()=>null});
+  assert.equal(isChallenge(await checkHealth(denied({"cf-mitigated":"challenge"}))), true);
+  assert.equal(isChallenge(await checkHealth(denied({"cf-ray":"abc-123"}))), false);
+  assert.equal(isChallenge(await checkHealth(denied({"cf-mitigated":"challenge"}, 503))), false);
+  assert.equal(isChallenge(await checkHealth(null)), false);
+  assert.equal(isChallenge("ready"), false);
 });
 
 test("a release requires the correct service and expected commit", async () => {

@@ -14,7 +14,7 @@ export const DIRECTORY_LIVE = true;
 export type ProviderCategory = "pharmacy" | "telemedicine";
 
 export const CATEGORY_LABELS: Record<ProviderCategory, string> = {
-  pharmacy: "Compounding pharmacy",
+  pharmacy: "Pharmacy",
   telemedicine: "Telemedicine",
 };
 
@@ -47,11 +47,16 @@ export const AFFILIATE_NETWORK_LABELS: Record<AffiliateNetwork, string> = {
   direct: "direct with the provider",
 };
 
+export type RegulatorAction = { date: string; body: string; text: string; url: string };
+
 export type Provider = {
   slug: string;
   name: string;
   category: ProviderCategory;
+  /** Day the listing's link was last opened. Says nothing about the criteria. */
   linkChecked?: string;
+  /** Regulator actions a reader should see, newest first. Primary sources only. */
+  record?: RegulatorAction[];
   reading?: [string, string];
   unmet?: string[];
   url: string; // canonical listing URL (never a tracking link)
@@ -109,27 +114,33 @@ export function hasReferralListings(): boolean {
   return providers.some((p) => passesGates(p) && providerLink(p).isReferral);
 }
 
-export const STRONG_THRESHOLD = 85;
+export const TOTAL_POINTS = TRUST_CRITERIA.reduce((s, c) => s + c.weight, 0);
+/** Points, not a percentage: the page prints this rule and readers can add it up. */
+export const STRONG_POINTS = 11;
+
+export function trustPoints(p: Provider): number {
+  return TRUST_CRITERIA.reduce((s, c) => s + (p.criteria[c.key] ? c.weight : 0), 0);
+}
 
 export function providerGrade(provider: Provider) {
-  return trustScore(provider) >= STRONG_THRESHOLD ? "A · Strong" : "B · Moderate";
+  return trustPoints(provider) >= STRONG_POINTS ? "A · Strong" : "B · Moderate";
 }
 
-export function trustScore(p: Provider): number {
-  const total = TRUST_CRITERIA.reduce((s, c) => s + c.weight, 0);
-  const got = TRUST_CRITERIA.reduce(
-    (s, c) => s + (p.criteria[c.key] ? c.weight : 0),
-    0,
-  );
-  return Math.round((got / total) * 100);
+/** A provider's place in its ranked list. Equal points share a place. */
+export function placeIn(list: Provider[], p: Provider): { place: number; tied: boolean } {
+  const points = trustPoints(p);
+  return {
+    place: 1 + list.filter((other) => trustPoints(other) > points).length,
+    tied: list.some((other) => other !== p && trustPoints(other) === points),
+  };
 }
 
-/** Listed (gate-passing) providers in a category, ranked by trust score. */
+/** Listed (gate-passing) providers in a category, ranked by trust points. */
 export function rankedByCategory(cat: ProviderCategory): Provider[] {
   return providers
     .filter((p) => p.category === cat && passesGates(p))
     .sort(
-      (a, b) => trustScore(b) - trustScore(a) || a.name.localeCompare(b.name),
+      (a, b) => trustPoints(b) - trustPoints(a) || a.name.localeCompare(b.name),
     );
 }
 
@@ -180,7 +191,7 @@ export const providers: Provider[] = [
     sourceNote: "Comprehensive multi-system panels; physician + coach interpretation; requires an independently obtained annual physical. Prescribing clinicians are licensed and credentialed.",
   },
 
-  // ---- Compounding pharmacy ----
+  // ---- Pharmacy ----
   {
     slug: "empower-pharmacy",
     linkChecked: "2026-12-23",
@@ -188,8 +199,28 @@ export const providers: Provider[] = [
     name: "Empower Pharmacy",
     category: "pharmacy",
     url: "https://www.empowerpharmacy.com/",
-    blurb: "PCAB-accredited 503A compounding + FDA-registered 503B facility; sterile batches tested before release.",
-    jurisdictions: "US (licensed nationwide)",
+    blurb: "Compounding pharmacy in Houston with a separate FDA-registered outsourcing facility. Fills prescriptions your clinician writes.",
+    jurisdictions: "US (state-dependent)",
+    record: [
+      {
+        date: "2026-09-18",
+        body: "FDA warning letter",
+        text: "Cites insanitary conditions for products meant to be sterile, and large-scale copies of approved semaglutide and tirzepatide products.",
+        url: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/empower-clinic-services-llc-dba-empower-pharmacy-738238-09182026",
+      },
+      {
+        date: "2025-11-24",
+        body: "California Board of Pharmacy",
+        text: "Petition to revoke the pharmacy's California probation, in place since January 2023. We have not found the outcome.",
+        url: "https://www.pharmacy.ca.gov/enforcement/accusations/ac227437.pdf",
+      },
+      {
+        date: "2025-04-02",
+        body: "FDA warning letters",
+        text: "Two letters, one for each Houston facility. Both cite insanitary conditions for products meant to be sterile.",
+        url: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/empower-clinic-services-llc-dba-empower-pharma-700962-04022025",
+      },
+    ],
     licensed: true,
     legitimateChannel: true,
     criteria: {
@@ -201,7 +232,7 @@ export const providers: Provider[] = [
       fastAccess: true,
     },
     affiliate: false,
-    sourceNote: "PCAB-accredited 503A + FDA-registered 503B outsourcing facility under cGMP; every sterile batch tested for potency, sterility, endotoxins. Dispenses via a prescriber.",
+    sourceNote: "Company states PCAB accreditation (503A) and FDA registration (503B). FDA letters 700962, 700964 and 738238 dispute its sterile practices.",
   },
   {
     slug: "cost-plus-drugs",

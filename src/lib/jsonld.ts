@@ -229,7 +229,7 @@ export function directoryHubJsonLd() {
     url: `${SITE.url}/directory`,
     dateModified: DIRECTORY_CHANGED,
     description:
-      "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
+      "Compare licensed telemedicine providers and pharmacies by published criteria.",
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: ORG_REF,
     mainEntity: {

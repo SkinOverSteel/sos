@@ -38,6 +38,7 @@ import {
 import { cityBySlug, citiesToPrerender, citiesWithPages, nationalMedianCityMii } from "@/lib/nearme-cities";
 import { poisInCity } from "@/lib/nearme-server";
 import { Prose } from "@/components/Prose";
+import { ListingNotice } from "@/components/nearme/ListingNotice";
 
 /**
  * Programmatic city pages (/trt/{state}/{city}, /glp1/{state}/{city}).
@@ -252,6 +253,8 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
         <Link prefetch={false} href="/guides/finding-care">Check a clinician’s credentials&nbsp;→</Link>
       </aside>
 
+      <ListingNotice />
+
       {/* ul, not ol: the mono ordinal span is the only counter. An <ol> still
           exposes a native list marker (and UA padding) whenever list-style
           fails to apply — the "001. 01" double counter. */}
@@ -359,8 +362,7 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
       </section>
 
       <p className="sos-note" style={{ marginTop: 36 }}>
-        Wayfinding, not a referral and not an endorsement. A business here has not been reviewed by
-        us unless it also appears in the <Link href="/directory">provider directory</Link>. Use Correct listing at the affected address to report an error or closure.
+        Use Correct listing at the affected address to report an error or closure.{" "}
         <Link prefetch={false} href="/near-me/methodology">How we build this list</Link>.
       </p>
     </div>

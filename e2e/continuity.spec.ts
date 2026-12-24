@@ -38,6 +38,8 @@ test("SHIM stays private until review and a saved score cannot overwrite an entr
 });
 
 test("returning to a Log shows the two latest ratings by date and a weekly return date", async ({ page }) => {
+  // Check-ins can't be dated ahead of today.
+  await page.clock.setFixedTime("2026-12-30T12:00:00");
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/log");
   await page.getByRole("button", { name: "Start a log" }).click();
@@ -55,7 +57,7 @@ test("returning to a Log shows the two latest ratings by date and a weekly retur
   await expect(guide.locator("tbody tr").first().locator("td")).toHaveText(["3", "4"]);
   await expect(guide.getByRole("link").last()).toHaveAttribute("href", "/learn/training-for-erections");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  await page.getByRole("button", { name: "Close this log" }).click();
+  await page.getByLabel("Close this log").selectOption("unchanged");
   await expect(guide).not.toContainText("Next weekly");
   await expect(guide).toContainText("Review your summary");
 });

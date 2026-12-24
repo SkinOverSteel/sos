@@ -12,6 +12,7 @@ import { SourcesCard } from "@/components/SourcesCard";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { withReview } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
+import { PanelDisclosure } from "@/components/PanelDisclosure";
 import { Prose } from "@/components/Prose";
 
 const SLUG = "testosterone-test-cost";
@@ -63,7 +64,8 @@ export default function TestosteroneTestCostPage() {
         A quote for one blood draw can understate what a workup costs.
         If the first result is low, ask what a second morning test will cost,
         including the order and collection fees.{" "}
-        <a href="https://hormonepanel.com/compare">Compare current self-pay prices on hormonepanel.com</a>.
+        <a href="https://hormonepanel.com/compare">Compare current self-pay prices on hormonepanel.com</a>.{" "}
+        <PanelDisclosure />
       </Prose>
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>

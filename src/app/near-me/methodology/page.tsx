@@ -74,8 +74,8 @@ export default function NearMeMethodologyPage() {
           </li>
           <li>
             <strong>Not a referral.</strong> A listing means a public registry says the business
-            exists under a relevant category. Reviewed providers live in the{" "}
-            <Link prefetch={false} href="/directory">directory</Link>, where the trust criteria are published.
+            exists under a relevant category. The{" "}
+            <Link prefetch={false} href="/directory">directory</Link> scores a short list of providers against published criteria.
           </li>
           <li>
             <strong>Not a legal opinion.</strong> Compounding, telehealth, and controlled-substance
