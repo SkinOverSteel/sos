@@ -6,7 +6,8 @@ import Link from "next/link";
  */
 export function ListingNotice() {
   return (
-    <p className="sos-note my-5">
+    // Whole-pixel lines, so the map below stays on the pixel grid.
+    <p className="sos-note my-5" style={{ lineHeight: "1.375rem" }}>
       <strong>Listed, not reviewed.</strong> These businesses come from public registries. We have
       not checked their care, and none paid to appear. This is wayfinding, not a referral.{" "}
       <Link prefetch={false} href="/directory">Compare the providers we score →</Link>
