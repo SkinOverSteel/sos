@@ -235,7 +235,7 @@ export function PrepPacketView() {
     [isGenerated ? "Suggested questions" : "Your questions", questions.some(q => q.text.trim())],
   ] as const;
   const sheet = (
-    <ClinicianLetterhead title="Pre-visit summary" date={stamp} legend={false}>
+    <ClinicianLetterhead title="Pre-visit summary" date={stamp}>
       <p style={{ marginTop: 0 }}>
         Patient-reported history for discussion. Calculated values are estimates.
       </p>

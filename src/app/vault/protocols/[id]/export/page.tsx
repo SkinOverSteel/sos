@@ -91,7 +91,7 @@ export default async function ExportPage({ params, searchParams }: { params: Par
       </div>
 
       <div className="sos-clinician-print">
-        <ClinicianLetterhead title={`Protocol summary: ${p.title}`} date={stamp} handle={v.handle}>
+        <ClinicianLetterhead title={`Protocol summary: ${p.title}`} date={stamp} handle={v.handle} grades={["anecdote", ...(info ? [info.grade] : [])]}>
           <p style={{ marginTop: 0 }}>
             A patient-kept record of one trial: baseline, the intervention as the
             patient describes it, weekly self-ratings on two IIEF-5 items, and

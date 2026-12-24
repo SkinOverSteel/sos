@@ -150,6 +150,12 @@ registry is empty: docs/review/clinician-review.md).
   session's user id and EVERY statement filters on it; keep it that way, and
   never accept a user id from the client. No dose/unit/frequency field may be
   added to either (hard line #1); a unit test checks the schema.
+- No tool asks for a dose, frequency or titration either (the cost estimator
+  counts vials filled). The Log's one free-text regimen line records what was
+  prescribed or taken. `e2e/tool-output.spec.ts` checks the field labels.
+- A clinician sheet passes `ClinicianLetterhead` only the `grades` it shows.
+  Prices and other non-clinical figures never carry an evidence badge.
+- Number fields hold what was typed until it is valid; never reset them midway.
 - Access rule: WRITES require `requireMember()`; READING your own records
   requires only `requireViewer()`. Never lock a member out of their own record
   for a lapsed membership. Never downgrade a `founding` entitlement.

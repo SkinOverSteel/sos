@@ -89,6 +89,8 @@ function freePctNote(pct: number): string {
   return "A relatively large share is free, often seen with lower SHBG. What it means still depends on your total T and your symptoms.";
 }
 
+const today = () => new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
 const fmt = (n: number, d = 1) => (Number.isFinite(n) ? n.toFixed(d) : "—");
 
 /** One labeled row inside the clinician-summary tables. */
@@ -168,11 +170,7 @@ export function FreeTestosteroneCalc() {
       requestAnimationFrame(() => resultRef.current?.focus());
       return;
     }
-    const dateStr = new Date().toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
+    const dateStr = today();
     const written = updatePacket((prev) => ({
       ...prev,
       labSnapshot: {
@@ -567,7 +565,7 @@ export function FreeTestosteroneCalc() {
           </div>
 
           <div className="sos-clinician-print">
-            <ClinicianLetterhead title={scenario.active ? "Example only · Free testosterone" : "Free-testosterone estimate"} date={stamp}>
+            <ClinicianLetterhead title={scenario.active ? "Example only · Free testosterone" : "Free-testosterone estimate"} date={`Calculated ${stamp || today()}`} grades={["established"]}>
               <p style={{ marginTop: 0 }}>
                 {scenario.active
                   ? "Hypothetical values for discussion. These are not patient lab results."
@@ -599,13 +597,14 @@ export function FreeTestosteroneCalc() {
                   </p>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--sos-mono)", fontSize: "13px" }}>
                     <tbody>
-                      <ExportRow k="Free testosterone" v={`${fmt(result.freeNgdl)} ng/dL`} />
+                      <ExportRow k="Free testosterone" v={`${fmt(result.freeNgdl)} ng/dL · ${fmt(result.freeNmolL * 1000, 0)} pmol/L`} />
                       <ExportRow k="Free fraction" v={`${fmt(result.freePct, 1)}% of total`} />
-                      <ExportRow k="Bioavailable T" v={`${fmt(result.bioNgdl, 0)} ng/dL`} />
+                      <ExportRow k="Bioavailable T" v={`${fmt(result.bioNgdl, 0)} ng/dL · ${fmt(result.bioNmolL, 1)} nmol/L`} />
                     </tbody>
                   </table>
                 </div>
               </div>
+              <p><strong>Blood draw</strong> · Date and time: ______________________ (copy from the lab report)</p>
               <p><strong>For discussion</strong> · Would the draw timing{!albumin.trim() && " or assumed albumin"} affect how you interpret this estimate?</p>
               {comparison && <p>Free T · {comparison.text} · user-supplied Vermeulen interval</p>}
               <p className="calc-report-evidence">

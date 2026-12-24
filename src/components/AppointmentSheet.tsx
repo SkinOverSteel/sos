@@ -271,7 +271,7 @@ export function AppointmentSheet() {
       <PrepPacketBanner status={saved} label="Appointment sheet added to your Clinician Prep Packet" />
 
       <div className="sos-clinician-print">
-        <ClinicianLetterhead title="Appointment sheet" date={stamp} legend={false}>
+        <ClinicianLetterhead title="Appointment sheet" date={stamp}>
           <p style={{ marginTop: 0 }}>
             Written by the patient before the visit, to make the history quicker to take.
           </p>
