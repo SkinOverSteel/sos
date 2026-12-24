@@ -99,20 +99,29 @@ function records(code, fields) {
   return out;
 }
 
+/** Every version of a file, each with the versions its commit started from. */
 function history(file, read) {
-  const log = git("log", "--reverse", "--no-merges", "--format=%h %ad", "--date=format-local:%Y-%m-%d", "--abbrev=7", "--", file);
+  const at = commit => {
+    try { return read(git("show", `${commit}:${file}`)); } catch { return undefined; }
+  };
+  const log = git("log", "--reverse", "--format=%h|%ad|%p", "--date=format-local:%Y-%m-%d", "--abbrev=7", "--", file);
   return log.trim().split("\n").filter(Boolean).flatMap(line => {
-    const [commit, date] = line.split(" ");
-    try { return [{ commit, date, value: read(git("show", `${commit}:${file}`)) }]; } catch { return []; }
+    const [commit, date, parents] = line.split("|");
+    const value = at(commit);
+    return value === undefined ? [] : [{ commit, date, value, before: parents.split(" ").filter(Boolean).map(at) }];
   });
 }
 
-/** Latest non-mechanical day `pick` changed between two versions that both have it. */
+/**
+ * Latest non-mechanical day a commit changed `pick`. A merge counts only when
+ * its text differs from every parent, so an edit keeps the day it was made.
+ */
 function changedOn(versions, pick) {
   let day = "";
-  for (let i = 1; i < versions.length; i++) {
-    const [before, after] = [pick(versions[i - 1].value), pick(versions[i].value)];
-    if (before && after && before !== after && !MECHANICAL.has(versions[i].commit) && versions[i].date > day) day = versions[i].date;
+  for (const { commit, date, value, before } of versions) {
+    const after = pick(value);
+    const earlier = before.map(v => v && pick(v));
+    if (after && earlier.length && earlier.every(v => v && v !== after) && !MECHANICAL.has(commit) && date > day) day = date;
   }
   return day;
 }
