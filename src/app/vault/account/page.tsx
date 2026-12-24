@@ -93,7 +93,8 @@ export default async function AccountPage() {
           Permanently deletes your handle, sign-in email, every protocol,
           baseline, check-in and outcome, and cancels any subscription
           immediately. There is no undo and no grace period. Stripe keeps the
-          invoice records the law requires; we keep nothing.
+          invoice records the law requires, and our database host&apos;s short
+          recovery history expires on its own.
         </p>
         <p className="sos-note">Want a copy first? Export your data above.</p>
         <DeleteAccountForm handle={v.handle} />

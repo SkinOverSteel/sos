@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import Resend from "next-auth/providers/resend";
 import { getDb } from "@/db/client";
 import { vaultAdapter } from "@/lib/vault/adapter";
-import { magicLinkEmail } from "@/lib/vault/email";
+import { confirmUrl, magicLinkEmail } from "@/lib/vault/email";
 
 /**
  * Auth.js v5: email magic link via Resend, database sessions, nothing else.
@@ -25,7 +25,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       from: process.env.EMAIL_FROM || process.env.VAULT_EMAIL_FROM || "Skin Over Steel <signin@skinoversteel.com>",
       maxAge: 15 * 60,
       async sendVerificationRequest({ identifier, url, provider }) {
-        const msg = magicLinkEmail(url);
+        const msg = magicLinkEmail(confirmUrl(url));
         const res = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: { Authorization: `Bearer ${provider.apiKey}`, "Content-Type": "application/json" },
@@ -37,7 +37,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   pages: {
     signIn: "/vault/sign-in",
-    verifyRequest: "/vault/sign-in?sent=1",
+    verifyRequest: "/vault/sign-in",
     error: "/vault/sign-in",
   },
   callbacks: {

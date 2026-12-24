@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { auth, signIn, signOut, type VaultSession } from "@/auth";
 import { getDb } from "@/db/client";
+import { isDuplicate } from "@/db/errors";
 import { entitlements, users } from "@/db/schema";
 import { DbLogRepo } from "@/lib/log-repo/db";
 import { importRawLog } from "@/lib/log-repo/import-log";
@@ -66,9 +67,14 @@ export async function requestSignIn(_: FormState, fd: FormData): Promise<FormSta
     redirect("/vault/sign-in?sent=1");
   }
   if (Math.random() < 0.02) await pruneThrottle(db).catch(() => {});
-  // signIn throws a redirect to the "check your email" page on success.
-  await signIn("resend", { email, redirectTo });
-  return { ok: true };
+  // Redirect ourselves: Auth.js would go through /api/auth/verify-request, which
+  // breaks the query string and tells a sent link apart from a throttled one.
+  // A failed send usually comes back as a URL carrying ?error=, not as a throw.
+  const next: string = await signIn("resend", { email, redirectTo, redirect: false }).catch(() => "?error=");
+  if (next.includes("error=")) {
+    return { error: "We couldn't send the link just now. Try again in a few minutes." };
+  }
+  redirect("/vault/sign-in?sent=1");
 }
 
 export async function signOutEverywhere(scope: string) {
@@ -97,7 +103,7 @@ export async function chooseHandle(_: FormState, fd: FormData): Promise<FormStat
       .set({ handle: result.handle })
       .where(and(eq(users.id, userId), isNull(users.handle)));
   } catch (err) {
-    if ((err as { code?: string }).code === "23505") return { error: "That handle is taken." };
+    if (isDuplicate(err)) return { error: "That handle is taken." };
     throw err;
   }
   const next = str(fd, "next");
@@ -113,7 +119,7 @@ export async function changeHandle(_: FormState, fd: FormData): Promise<FormStat
   try {
     await getDb().update(users).set({ handle: result.handle }).where(eq(users.id, v.id));
   } catch (err) {
-    if ((err as { code?: string }).code === "23505") return { error: "That handle is taken." };
+    if (isDuplicate(err)) return { error: "That handle is taken." };
     throw err;
   }
   revalidatePath("/vault", "layout");
@@ -304,7 +310,7 @@ export async function deleteAccountAction(_: FormState, fd: FormData): Promise<F
   try {
     await deleteAccount(v.id);
   } catch {
-    return { error: "Billing couldn't be closed, so nothing was deleted. Try again in a minute." };
+    return { error: "Your account couldn't be deleted, so your records are still here. Try again in a minute." };
   }
   await signOut({ redirect: false }).catch(() => {});
   redirect("/vault?deleted=1");

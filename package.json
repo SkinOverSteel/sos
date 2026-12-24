@@ -18,6 +18,7 @@
     "test": "npm run articles:check && npm run citations:check && node --experimental-strip-types --no-warnings --test tests/*.test.ts tests/*.test.mjs && vitest run",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
+    "test:vault": "playwright test -c playwright.vault.config.ts",
     "data:upload": "node scripts/upload-nearme-data.mjs",
     "geo:upload": "node scripts/upload-geo.mjs",
     "map:preview": "node scripts/build-map-preview.mjs",

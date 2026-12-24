@@ -2,6 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { fileURLToPath } from "node:url";
+import { redactQueryErrors } from "@/db/errors";
 import * as schema from "@/db/schema";
 import { users } from "@/db/schema";
 import type { VaultDb } from "@/lib/log-repo/db";
@@ -19,6 +20,7 @@ export async function testDb() {
   delete g.window;
   try {
     const client = new PGlite();
+    redactQueryErrors(); // as src/db/client.ts does
     const db = drizzle(client, { schema });
     await migrate(db, { migrationsFolder: fileURLToPath(new URL("../../../drizzle", import.meta.url)) });
     return { db: db as unknown as VaultDb, client, close: () => client.close() };
