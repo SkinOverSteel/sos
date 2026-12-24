@@ -112,7 +112,7 @@ export default function AboutPage() {
               The directory →
             </h3>
             <Prose size="sm">
-              Compare telemedicine providers and compounding pharmacies.
+              Compare telemedicine providers and pharmacies.
             </Prose>
           </Link>
         </div>

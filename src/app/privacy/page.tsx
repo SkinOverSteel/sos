@@ -168,7 +168,7 @@ export default function PrivacyPage() {
 
       <Section title="Leaving the site: the provider directory">
         <Prose>
-          When you follow a link to hormonepanel.com or a provider, that
+          When you follow a link to hormonepanel.com, our sister site, or a provider, that
           site’s privacy policy applies. Lab links on hormonepanel.com may
           include a referral tag. <Link href="/disclosure">How referrals work</Link>
         </Prose>

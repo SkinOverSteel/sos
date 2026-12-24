@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_LABELS, META, STATES } from "@/lib/nearme";
 import { MetroList } from "@/components/nearme/MetroList";
+import { ListingNotice } from "@/components/nearme/ListingNotice";
 
 export const metadata: Metadata = {
   title: "TRT clinics and GLP-1 care near me",
@@ -50,6 +51,7 @@ export default function NearMePage() {
         Search by US ZIP code for testosterone clinics, GLP-1 prescribers,
         compounding pharmacies and strength gyms.
       </HubLead>
+      <ListingNotice />
 
       <noscript>
         <p>ZIP matching runs on your device with JavaScript. Without it, browse the metros below or open the <Link prefetch={false} href="/map">state and metro index</Link>.</p>
@@ -103,10 +105,10 @@ export default function NearMePage() {
           </Link>
           <div className="sos-home__care-side">
             <Link prefetch={false} href="/directory" className="sos-home__tile">
-              <span className="sos-kicker">Directory · licensed only</span>
+              <span className="sos-kicker">Directory · scored by us</span>
               <h2 className="sos-home__tile-title">Find a provider</h2>
               <p className="sos-home__tile-body">
-                Compare telemedicine providers and compounding pharmacies.
+                Telemedicine and mail-order pharmacies, scored on published criteria.
               </p>
               <p className="sos-home__tile-foot">See the directory →</p>
             </Link>
@@ -116,9 +118,6 @@ export default function NearMePage() {
       <MetroList />
 
       <p className="sos-note" style={{ marginTop: 36 }}>
-        Education and wayfinding, not a referral. A clinic on this map has
-        not been reviewed by us unless it also appears in the{" "}
-        <Link prefetch={false} href="/directory">provider directory</Link>, where the trust criteria are published.
         Not for use in housing, lending, or insurance decisions.
       </p>
     </div>

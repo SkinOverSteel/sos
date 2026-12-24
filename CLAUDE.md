@@ -162,6 +162,12 @@ registry is empty: docs/review/clinician-review.md).
   for a page with no recorded review.
 - A page that sets `openGraph` must name `SITE_CARD` or have its own
   opengraph-image.tsx, plus its own canonical. `seo:check` fails otherwise.
+- Links to hormonepanel.com (our sister site, our only revenue) carry
+  `<PanelDisclosure />` beside them; `seo:check` enforces it. Directory grades
+  come from `criteria` points alone, regulator actions show in `record`, and
+  `linkChecked` never stands in for a criteria review.
+- Articles on investigational compounds never link to /directory. Send readers
+  to /guides/finding-care.
 - A clinician byline needs a real, licensed person in src/lib/reviewers.ts who
   approved the current text. Never add a placeholder reviewer.
 - The Vault is flag-gated: with `VAULT_ENABLED` unset, no Vault route answers

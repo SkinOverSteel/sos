@@ -1322,7 +1322,7 @@ export const SOURCES: Record<string, Citation[]> = {
     },
     {
       "url": "https://hormonepanel.com/compare",
-      "title": "Hormone Panel (blood panels)"
+      "title": "Hormone Panel (our sister site, blood panels)"
     },
     {
       "url": "https://vidavitalmedical.com/mens-health-clinic-costs/",

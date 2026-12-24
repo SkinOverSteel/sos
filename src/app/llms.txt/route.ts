@@ -35,7 +35,7 @@ const CORE_PAGES: { path: string; label: string; note: string }[] = [
   {
     path: "/directory",
     label: "Find a provider",
-    note: "Telemedicine providers and compounding pharmacies ranked by published criteria.",
+    note: "Telemedicine providers and pharmacies ranked by published criteria, with regulator actions shown beside the listing. No provider pays to be listed.",
   },
   {
     path: "/near-me",

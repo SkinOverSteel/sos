@@ -26,5 +26,5 @@ test("comparison caps selections, keeps criteria and pins providers on phones", 
   });
   expect(scroll).toBeGreaterThan(0);
   expect((await pinned.boundingBox())?.x).toBe(before?.x);
-  await expect(page.getByRole("columnheader", { name: "Last checked" })).toBeInViewport();
+  await expect(page.getByRole("columnheader", { name: "Link checked" })).toBeInViewport();
 });
