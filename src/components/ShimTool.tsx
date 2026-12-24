@@ -48,9 +48,9 @@ const QUESTIONS: Question[] = [
       "During intercourse, how often were you able to keep your erection after you had entered your partner?",
     options: [
       "Almost never or never",
-      "A few times",
+      "A few times (much less than half the time)",
       "Sometimes (about half the time)",
-      "Most times",
+      "Most times (much more than half the time)",
       "Almost always or always",
     ],
   },
@@ -70,9 +70,9 @@ const QUESTIONS: Question[] = [
     prompt: "When you attempted intercourse, how often was it satisfactory for you?",
     options: [
       "Almost never or never",
-      "A few times",
+      "A few times (much less than half the time)",
       "Sometimes (about half the time)",
-      "Most times",
+      "Most times (much more than half the time)",
       "Almost always or always",
     ],
   },
@@ -411,7 +411,7 @@ export function ShimTool() {
             Choose Save as PDF in the print dialog if available. On a shared device, check where the file will be saved.
           </p>
           <div className="sos-clinician-print">
-            <ClinicianLetterhead title="SHIM score (IIEF-5)" date={stamp}>
+            <ClinicianLetterhead title="SHIM score (IIEF-5)" date={stamp} grades={["established"]}>
               <p style={{ marginTop: 0 }}>
                 The validated IIEF-5 / SHIM screen (Rosen et al., 1999),
                 self-scored for the past six months: a screen to inform a

@@ -136,7 +136,7 @@ export const hubFigures = {
     height: 246,
     alt: "Profile seen through rain-streaked glass",
     caption:
-      "Protocol over time, not weather. Baseline, weekly check-ins, and outcome stay in this browser so you can hand your clinician one page that shows what changed.",
+      "Protocol over time, not weather. Baseline, weekly check-ins, and outcome stay in this browser so you can hand your clinician a summary that shows what changed.",
   },
 } as const;
 

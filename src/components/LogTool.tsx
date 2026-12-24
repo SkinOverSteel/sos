@@ -139,6 +139,60 @@ function shimOrNull(s: string): number | null {
   return Number.isInteger(n) && n >= 5 && n <= 25 ? n : null;
 }
 
+/** Holds the digits as typed. "1" on the way to "18" isn't a score yet, so the Log stores nothing until it is. */
+function ScoreField({ label, hint, value, onChange }: {
+  label: string; hint: string; value: number | null; onChange: (v: number | null) => void;
+}) {
+  const [draft, setDraft] = useState("");
+  const [left, setLeft] = useState(false);
+  const shown = shimOrNull(draft) === value ? draft : String(value ?? "");
+  const invalid = left && shown !== "" && value === null;
+  return (
+    <Field label={label} hint={invalid ? <span role="alert">Not saved. Enter a whole number from 5 to 25.</span> : hint}>
+      <input
+        className="sos-field"
+        type="number"
+        min={5}
+        max={25}
+        inputMode="numeric"
+        aria-invalid={invalid || undefined}
+        value={shown}
+        onChange={(e) => {
+          setLeft(false);
+          setDraft(e.target.value);
+          onChange(shimOrNull(e.target.value));
+        }}
+        onBlur={() => setLeft(true)}
+      />
+    </Field>
+  );
+}
+
+/** What the record is called, so a gray-market or lifestyle entry never reads as a prescription. */
+function regimenWording(category: InterventionCategory) {
+  if (category === "unsupervised") return {
+    name: "What it was sold as.",
+    label: "What you’ve taken",
+    hint: "In your own words, so a clinician knows what you were exposed to. The Log can’t say whether it is safe.",
+    row: "Taken without a prescription",
+    intro: "one unsupervised trial: baseline, what the patient reports taking",
+  };
+  if (["shockwave", "lifestyle", "psych"].includes(category)) return {
+    name: "What you or your clinician call it.",
+    label: "Plan",
+    hint: "The plan as you agreed it, in your own words.",
+    row: "Plan",
+    intro: "one trial: baseline, the plan followed",
+  };
+  return {
+    name: "As your prescriber named it.",
+    label: "Regimen",
+    hint: "Exactly as written on your prescription or handout.",
+    row: "Regimen (as prescribed)",
+    intro: "one supervised trial: baseline, the prescribed intervention",
+  };
+}
+
 const noop = () => () => {};
 const isClient = () => typeof window !== "undefined";
 
@@ -337,6 +391,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
 
   const iv = log.intervention;
   const info = iv ? INTERVENTIONS[iv.category] : null;
+  const wording = regimenWording(iv?.category ?? "other-rx");
   const checkpoints = iv?.category === "trt" ? trtCheckpoints(iv.started, todayIso()) : [];
   const summary = summarize(log, days, todayIso(), checkpoints);
   const stage = log.outcome ? "Closed" : iv ? "Active" : "Baseline";
@@ -345,14 +400,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
     sorted.map((c) => ({ id: c.id, week: weekOf(log, c.date), value: pick(c), date: c.date }));
   const trendBlock =
     sorted.length >= 2 ? (
-      <div
-        style={{
-          display: "grid",
-          gap: "18px 24px",
-          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-          margin: "20px 0 4px",
-        }}
-      >
+      <div className="log-trends">
         <LogTrend
           title="Hard enough for penetration"
           points={trend((c) => c.firmness)}
@@ -365,7 +413,8 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
         />
       </div>
     ) : null;
-  const canAddCheckin = Boolean(iv && ciFirm && ciConf);
+  const futureCheckin = ciDate > todayIso();
+  const canAddCheckin = Boolean(iv && ciFirm && ciConf && !futureCheckin);
 
   function setBaseline(patch: Partial<Log["baseline"]>) {
     commit({ ...log!, baseline: { ...log!.baseline, ...patch } });
@@ -490,17 +539,8 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               onChange={(e) => setBaseline({ date: e.target.value })}
             />
           </Field>
-          <Field label="SHIM score (5–25)" hint="Leave blank if you haven't taken it.">
-            <input
-              className="sos-field"
-              type="number"
-              min={5}
-              max={25}
-              inputMode="numeric"
-              value={log.baseline.shim ?? ""}
-              onChange={(e) => setBaseline({ shim: shimOrNull(e.target.value) })}
-            />
-          </Field>
+          <ScoreField label="SHIM score (5–25)" hint="Leave blank if you haven't taken it."
+            value={log.baseline.shim} onChange={(shim) => setBaseline({ shim })} />
         </div>
         <Field
           label="Notes"
@@ -576,7 +616,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
         {iv && (
           <>
             <div style={{ display: "grid", gap: "0 16px", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
-              <Field label="Name" hint="As your prescriber named it.">
+              <Field label="Name" hint={wording.name}>
                 <input
                   className="sos-field"
                   type="text"
@@ -593,7 +633,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
                 />
               </Field>
             </div>
-            <Field label="Regimen" hint="Dose and schedule exactly as written on your prescription or handout.">
+            <Field label={wording.label} hint={wording.hint}>
               <input
                 className="sos-field"
                 type="text"
@@ -666,10 +706,11 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               Two SHIM items and a line about side effects. Once a week is
               enough; the pattern is what your clinician reads.
             </p>
-            <Field label="Date" hint="Blank means today.">
+            <Field label="Date" hint={futureCheckin ? <span role="alert">Use today or an earlier date.</span> : "Blank means today."}>
               <input
                 className="sos-field"
                 type="date"
+                max={todayIso()}
                 value={ciDate}
                 onChange={(e) => setCiDate(e.target.value)}
               />
@@ -781,14 +822,14 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               clinician as a win.
             </p>
             {!log.outcome ? (
-              <button
-                type="button"
-                className="sos-btn sos-btn--ghost"
-                style={ghostBtn}
-                onClick={() => setOutcome({})}
-              >
-                Close this log
-              </button>
+              <Field label="Close this log" hint="Choosing a result closes the log. You can reopen it.">
+                <select className="sos-field" value=""
+                  onChange={(e) => setOutcome({ result: e.target.value as OutcomeResult })}>
+                  <option value="" disabled>Choose a result</option>
+                  {(Object.keys(OUTCOME_LABELS) as OutcomeResult[]).map((r) =>
+                    <option key={r} value={r}>{OUTCOME_LABELS[r]}</option>)}
+                </select>
+              </Field>
             ) : (
               <>
                 <div style={{ display: "grid", gap: "0 16px", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
@@ -813,17 +854,8 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
                       ))}
                     </select>
                   </Field>
-                  <Field label="SHIM score now (5–25)" hint="Re-take the self-check for a before/after.">
-                    <input
-                      className="sos-field"
-                      type="number"
-                      min={5}
-                      max={25}
-                      inputMode="numeric"
-                      value={log.outcome.shim ?? ""}
-                      onChange={(e) => setOutcome({ shim: shimOrNull(e.target.value) })}
-                    />
-                  </Field>
+                  <ScoreField label="SHIM score now (5–25)" hint="Re-take the self-check for a before/after."
+                    value={log.outcome.shim} onChange={(shim) => setOutcome({ shim })} />
                 </div>
                 <Field label="Summary" hint="What happened, and what you'd want your clinician to know.">
                   <textarea
@@ -874,26 +906,15 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           </button>
         </div>
 
-        <div className="sos-clinician-print">
-          <ClinicianLetterhead title="Protocol log summary" date={stamp}>
+        <div className="sos-clinician-print log-sheet">
+          <ClinicianLetterhead title="Protocol log summary" date={stamp} grades={["anecdote", ...(info ? [info.grade] : [])]}>
             <p style={{ marginTop: 0 }}>
-              A patient-kept record of one supervised trial: baseline, the
-              prescribed intervention, weekly self-ratings on two IIEF-5 items,
-              and outcome. Prepared to inform a conversation, not to replace
-              one.
+              A patient-kept record of {wording.intro}, weekly self-ratings on
+              two IIEF-5 items, and outcome.
             </p>
 
-            <VisitSnapshot summary={summary} includeLabs={includeLabs} />
-            <p className="sos-letterhead__legend-title" style={{ margin: "16px 0 8px" }}>
-              Baseline · {formatDate(log.baseline.date)}
-            </p>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--sos-mono)", fontSize: "13px" }}>
-              <tbody>
-                <Row k="IIEF-5 / SHIM" v={log.baseline.shim != null ? `${log.baseline.shim} / 25` : "not taken"} />
-                {log.baseline.notes && <Row k="Notes" v={log.baseline.notes} />}
-              </tbody>
-            </table>
-
+            {/* Once closed, baseline, outcome and every check-in are below; recent averages would only repeat them. */}
+            {(!log.outcome || includeLabs) && <VisitSnapshot summary={summary} includeLabs={includeLabs} />}
             <p className="sos-letterhead__legend-title" style={{ margin: "16px 0 8px" }}>
               Intervention{iv ? ` · started ${formatDate(iv.started)}` : ""}
             </p>
@@ -903,11 +924,11 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
                   <tbody>
                     <Row k="Category" v={info.label} />
                     <Row k="Name" v={iv.name || "—"} />
-                    <Row k="Regimen (as prescribed)" v={iv.regimen || "—"} />
+                    <Row k={wording.row} v={iv.regimen || "—"} />
                     <Row k="Prescriber" v={iv.prescriber || (iv.category === "unsupervised" ? "none (unsupervised)" : "—")} />
                   </tbody>
                 </table>
-                <p style={{ display: "flex", alignItems: "center", gap: "10px", margin: "12px 0 0", flexWrap: "wrap" }}>
+                <p className="log-grade">
                   <EvidenceBadge grade={info.grade} />
                   <span>Evidence for this category as a whole. {info.note}</span>
                 </p>
@@ -915,6 +936,39 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
             ) : (
               <p style={{ margin: 0 }}>Not yet recorded.</p>
             )}
+
+            <div className="log-before-after">
+              <div>
+                <p className="sos-letterhead__legend-title" style={{ margin: "16px 0 8px" }}>
+                  Baseline · {formatDate(log.baseline.date)}
+                </p>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--sos-mono)", fontSize: "13px" }}>
+                  <tbody>
+                    <Row k="IIEF-5 / SHIM" v={log.baseline.shim != null ? `${log.baseline.shim} / 25` : "not taken"} />
+                    {log.baseline.notes && <Row k="Notes" v={log.baseline.notes} />}
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <p className="sos-letterhead__legend-title" style={{ margin: "16px 0 8px" }}>
+                  Outcome{log.outcome ? ` · ${formatDate(log.outcome.date)}` : ""}
+                </p>
+                {log.outcome ? (
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--sos-mono)", fontSize: "13px" }}>
+                    <tbody>
+                      <Row k="Result" v={OUTCOME_LABELS[log.outcome.result]} />
+                      <Row
+                        k="SHIM, before → after"
+                        v={`${log.baseline.shim ?? "—"} → ${log.outcome.shim ?? "—"}`}
+                      />
+                      {log.outcome.summary && <Row k="Summary" v={log.outcome.summary} />}
+                    </tbody>
+                  </table>
+                ) : (
+                  <p style={{ margin: 0 }}>Trial still in progress.</p>
+                )}
+              </div>
+            </div>
 
             <p className="sos-letterhead__legend-title" style={{ margin: "16px 0 8px" }}>
               Weekly check-ins ({sorted.length})
@@ -947,25 +1001,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               <p style={{ margin: 0 }}>None yet.</p>
             )}
 
-            <p className="sos-letterhead__legend-title" style={{ margin: "16px 0 8px" }}>
-              Outcome{log.outcome ? ` · ${formatDate(log.outcome.date)}` : ""}
-            </p>
-            {log.outcome ? (
-              <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--sos-mono)", fontSize: "13px" }}>
-                <tbody>
-                  <Row k="Result" v={OUTCOME_LABELS[log.outcome.result]} />
-                  <Row
-                    k="IIEF-5 / SHIM, before → after"
-                    v={`${log.baseline.shim ?? "—"} → ${log.outcome.shim ?? "—"}`}
-                  />
-                  {log.outcome.summary && <Row k="Summary" v={log.outcome.summary} />}
-                </tbody>
-              </table>
-            ) : (
-              <p style={{ margin: 0 }}>Trial still in progress.</p>
-            )}
-
-            <p style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "16px" }}>
+            <p className="log-grade">
               <EvidenceBadge grade="anecdote" />
               <span>
                 This log is one person&apos;s experience (n=1). It is a signal

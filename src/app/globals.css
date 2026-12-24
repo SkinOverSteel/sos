@@ -605,6 +605,20 @@ a.sos-card:hover {
     padding: 0;
     max-width: none;
   }
+  /* A sheet is handed over in a short visit: tighten it to fit the page.
+     The tables carry inline spacing for the screen, hence !important. */
+  .sos-letterhead__head { padding-bottom: 8px; }
+  .sos-letterhead__title { margin-top: 12px; font-size: 22px; }
+  .sos-letterhead__body { margin: 10px 0; font-size: 13px; line-height: 1.4; }
+  .sos-letterhead__body p { margin-block: 8px !important; }
+  .sos-letterhead__body .sos-letterhead__legend-title { margin: 10px 0 4px !important; break-after: avoid; }
+  .sos-letterhead__body :is(td, th) { padding-block: 2px !important; line-height: 1.3; }
+  .sos-letterhead__body :is(tr, figure) { break-inside: avoid; }
+  .sos-letterhead__legend { margin-top: 10px; padding: 8px 12px; break-inside: avoid; }
+  .sos-letterhead__legend-title { margin-bottom: 6px; }
+  .sos-letterhead__legend-list { gap: 5px; }
+  .sos-letterhead__legend-list li { font-size: 12px; line-height: 1.35; }
+  .sos-letterhead__foot { margin-top: 10px; padding-top: 8px; break-before: avoid; }
   /* On a tool page, print only the clinician summary, not the tool UI.
      Scoped with :has() so pages without a summary still print normally.
      Everything that is not the summary, inside it, or an ancestor of it is
@@ -2386,7 +2400,7 @@ main:has(> :is(.sos-paper, .sos-journal-care)) {
 .shim .sos-opt {
   min-height: 46px;
   padding: 10px 12px;
-  font: 400 16px/1.45 var(--sos-sans);
+  font: 400 16px/23px var(--sos-sans); /* whole pixels, so wrapped answers never shift the score panel by a fraction */
   border: 0;
   border-top: 1px solid var(--journal-rule);
   border-radius: 0;

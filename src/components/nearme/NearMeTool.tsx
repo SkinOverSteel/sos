@@ -82,10 +82,12 @@ export function NearMeTool() {
     }
     setBusy(true);
     setErr("");
+    replaceZip(z); // Before the lookup, so a refresh while it loads keeps the ZIP.
     try {
       const h = await fetchZip(z);
       if (request.current !== id) return;
       if (!h) {
+        replaceZip("");
         setErr("We couldn’t look up that ZIP code. Check the number or try again later.");
         return;
       }
@@ -93,7 +95,6 @@ export function NearMeTool() {
       if (request.current !== id) return;
       setHit(h);
       setPool(p);
-      replaceZip(z);
     } catch {
       if (request.current === id) setErr("Couldn't load the dataset. Try again.");
     } finally {
@@ -110,11 +111,11 @@ export function NearMeTool() {
       const url = new URL(window.location.href);
       const initial = new URLSearchParams(url.hash.slice(1)).get("zip") ?? url.searchParams.get("zip");
       if (initial !== null) {
-        replaceZip("");
         if (/^\d{5}$/.test(initial)) {
           setZip(initial);
           run(initial);
         } else {
+          replaceZip("");
           setErr("Enter a 5-digit zip.");
         }
       } else if (url.hash === "#nm-zip") {

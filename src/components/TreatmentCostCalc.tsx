@@ -7,7 +7,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CostShares } from "@/components/graphics/CostShares";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
-import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { trackSafeEvent } from "@/lib/analytics";
 import { ScenarioBanner, useScenarioPreset } from "@/components/ScenarioBanner";
 import { updatePacket } from "@/lib/prep-packet";
@@ -52,8 +51,11 @@ const ED_CHANNEL_LABEL: Record<EdChannel, string> = {
   bundled: "Telehealth-bundled per dose",
 };
 
-/** Testosterone cypionate 200 mg/mL, 10 mL vial (2,000 mg). */
-const VIAL_MG = 2000;
+/**
+ * Testosterone cypionate, priced per 10 mL vial. The tool counts vials filled,
+ * never a dose: the member reads that number off the pharmacy record.
+ */
+const TRT_VIALS_PER_YEAR = "3";
 const TRT_VIAL_RETAIL = 60; // retail cash, midpoint of $38–$90 listings
 const TRT_VIAL_COUPON = 45; // discount-card midpoint of $30–$60
 const COMPOUNDING_DISCOUNT_DEFAULT = 15; // % under retail cash via prescriber-routed compounding
@@ -90,6 +92,7 @@ function NumField({
   label,
   value,
   onChange,
+  onBlur,
   prefix,
   suffix,
   max,
@@ -100,6 +103,7 @@ function NumField({
   label: string;
   value: string;
   onChange: (v: string) => void;
+  onBlur?: () => void;
   prefix?: string;
   suffix?: string;
   max?: number;
@@ -128,6 +132,7 @@ function NumField({
           step={step}
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          onBlur={onBlur}
         />
         {suffix ? (
           <span className="sos-label" style={{ margin: 0, whiteSpace: "nowrap", flex: "none" }}>
@@ -194,10 +199,11 @@ export function TreatmentCostCalc() {
   const [drug, setDrug] = useState<EdDrug>("sildenafil");
   const [edChannel, setEdChannel] = useState<EdChannel>("coupon");
   const [dosesPerMonth, setDosesPerMonth] = useState("8");
-  const [tabOverride, setTabOverride] = useState("");
+  // null = the listed default. An empty string is a price being retyped.
+  const [tabOverride, setTabOverride] = useState<string | null>(null);
 
   // TRT
-  const [weeklyMg, setWeeklyMg] = useState("120");
+  const [vialsPerYear, setVialsPerYear] = useState(TRT_VIALS_PER_YEAR);
   const [trtChannel, setTrtChannel] = useState<TrtChannel>("compounding");
 
   const [vialRetail, setVialRetail] = useState(String(TRT_VIAL_RETAIL));
@@ -221,8 +227,8 @@ export function TreatmentCostCalc() {
     setTrack("ed");
     setLabCost("150"); setLabsPerYear("2");
     setConsult("selfpay"); setConsultCost("200"); setConsultsPerYear("2"); setTelemedMonthly("30");
-    setDrug("sildenafil"); setEdChannel("coupon"); setDosesPerMonth("8"); setTabOverride("");
-    setWeeklyMg("120"); setTrtChannel("compounding");
+    setDrug("sildenafil"); setEdChannel("coupon"); setDosesPerMonth("8"); setTabOverride(null);
+    setVialsPerYear(TRT_VIALS_PER_YEAR); setTrtChannel("compounding");
     setVialRetail(String(TRT_VIAL_RETAIL)); setCompDiscount(String(COMPOUNDING_DISCOUNT_DEFAULT));
     setClinicMonthly(String(CLINIC_BUNDLE_MONTHLY));
     setHcg(false); setHcgMonthly("120"); setAi(false); setAiMonthly("12");
@@ -265,16 +271,16 @@ export function TreatmentCostCalc() {
     let retailComparison: number | null = null;
 
     if (track === "ed") {
-      const perTab = tabOverride.trim() === "" ? ED_TAB[drug][edChannel] : num(tabOverride);
+      const perTab = !tabOverride?.trim() ? ED_TAB[drug][edChannel] : num(tabOverride);
       lines.push({
         k: "Medication",
         annual: perTab * num(dosesPerMonth) * 12,
         note: `${ED_DRUG_LABEL[drug]} · ${ED_CHANNEL_LABEL[edChannel]} · ${num(dosesPerMonth)} per month × ${price(perTab)}/tab`,
       });
     } else {
-      const vialsPerYear = (num(weeklyMg) * 52) / VIAL_MG;
+      const vials = num(vialsPerYear);
       const retail = num(vialRetail, TRT_VIAL_RETAIL);
-      retailComparison = vialsPerYear * retail;
+      retailComparison = vials * retail;
       let vialPrice = retail;
       if (trtChannel === "coupon") vialPrice = retail * (TRT_VIAL_COUPON / TRT_VIAL_RETAIL);
       if (trtChannel === "compounding") vialPrice = retail * (1 - num(compDiscount) / 100);
@@ -287,8 +293,8 @@ export function TreatmentCostCalc() {
       } else {
         lines.push({
           k: "Testosterone",
-          annual: vialsPerYear * vialPrice,
-          note: `${TRT_CHANNEL_LABEL[trtChannel]} · ${Number(vialsPerYear.toFixed(3))} vials/yr at ${price(vialPrice)}`,
+          annual: vials * vialPrice,
+          note: `${TRT_CHANNEL_LABEL[trtChannel]} · ${vials} vials/yr at ${price(vialPrice)}`,
         });
       }
       const anc =
@@ -301,7 +307,7 @@ export function TreatmentCostCalc() {
   }, [
     track, labCost, labsPerYear, consult, consultCost, consultsPerYear, telemedMonthly,
     drug, edChannel, dosesPerMonth, tabOverride,
-    weeklyMg, trtChannel, vialRetail, compDiscount, clinicMonthly,
+    vialsPerYear, trtChannel, vialRetail, compDiscount, clinicMonthly,
     hcg, hcgMonthly, ai, aiMonthly, supplies, suppliesMonthly,
   ]);
 
@@ -412,8 +418,10 @@ export function TreatmentCostCalc() {
               value={drug}
               onChange={(v) => {
                 setDrug(v);
-                setTabOverride("");
+                setTabOverride(null);
+                // A daily tablet needs 30. Undo that when switching back, unless it was edited.
                 if (v === "tadalafil-daily") setDosesPerMonth("30");
+                else if (drug === "tadalafil-daily" && dosesPerMonth === "30") setDosesPerMonth("8");
               }}
               options={[
                 { v: "sildenafil", l: "Sildenafil" },
@@ -427,7 +435,7 @@ export function TreatmentCostCalc() {
                 value={edChannel}
                 onChange={(v) => {
                   setEdChannel(v);
-                  setTabOverride("");
+                  setTabOverride(null);
                 }}
                 options={[
                   { v: "coupon", l: "Pharmacy + discount card" },
@@ -440,12 +448,13 @@ export function TreatmentCostCalc() {
               <NumField
                 id="tab"
                 label="Price per tablet"
-                value={tabOverride === "" ? String(ED_TAB[drug][edChannel]) : tabOverride}
+                value={tabOverride ?? String(ED_TAB[drug][edChannel])}
                 onChange={setTabOverride}
+                onBlur={() => { if (!tabOverride?.trim()) setTabOverride(null); }}
                 prefix="$"
                 hint="default shown; overwrite with your quote"
               />
-              <NumField id="doses" label="Doses per month" value={dosesPerMonth} onChange={setDosesPerMonth} step="1" />
+              <NumField id="doses" label="Tablets per month" value={dosesPerMonth} onChange={setDosesPerMonth} step="1" />
             </div>
           </fieldset>
         ) : (
@@ -453,8 +462,8 @@ export function TreatmentCostCalc() {
             <fieldset className="sos-fieldset">
               <legend className="sos-kicker">Testosterone cypionate</legend>
               <div className="calculator-fields">
-                <NumField id="weeklyMg" label="Weekly dose" value={weeklyMg} onChange={setWeeklyMg} suffix="mg" hint="typical 100–200" />
-                <NumField id="vialRetail" label="Retail cash, 10 mL vial" value={vialRetail} onChange={setVialRetail} prefix="$" hint="200 mg/mL · $38–$90" />
+                <NumField id="vialsPerYear" label="Vials filled per year" value={vialsPerYear} onChange={setVialsPerYear} hint="count them on your pharmacy record" />
+                <NumField id="vialRetail" label="Retail cash, 10 mL vial" value={vialRetail} onChange={setVialRetail} onBlur={() => { if (!vialRetail.trim()) setVialRetail(String(TRT_VIAL_RETAIL)); }} prefix="$" hint="200 mg/mL · $38–$90" />
               </div>
               <div style={{ marginTop: "14px" }}>
                 <Seg<TrtChannel>
@@ -700,12 +709,9 @@ export function TreatmentCostCalc() {
                   </tbody>
                 </table>
                 {calc.total > 0 && <p><strong>Largest annual cost · {largest.k}</strong> {quoteQuestions[largest.k]}</p>}
-                <p className="calc-report-evidence">
-                  <EvidenceBadge grade="established" />
-                  <span>
-                    Costs are market estimates, not clinical evidence. Drug, dose, and channel
-                    are the prescriber&apos;s decisions.
-                  </span>
+                <p>
+                  Costs are market estimates, not clinical evidence. Drug, dose and channel
+                  are the prescriber&apos;s decisions.
                 </p>
               </ClinicianLetterhead>
             </div>

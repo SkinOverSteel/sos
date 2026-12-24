@@ -17,6 +17,22 @@ export const metadata: Metadata = pageMetadata({
   path: "/log",
   ownCard: true,
 });
+  alternates: { canonical: "/log" },
+  openGraph: {
+    title: "The Log: a private protocol tracker",
+    description:
+      "Track one supervised ED or testosterone protocol from baseline through weekly check-ins to outcome, entirely in your browser, and print a summary for your clinician.",
+    url: `${SITE.url}/log`,
+    siteName: SITE.name,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Log: a private protocol tracker",
+    description:
+      "Track one supervised ED or testosterone protocol from baseline through weekly check-ins to outcome, entirely in your browser, and print a summary for your clinician.",
+  },
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -37,7 +53,7 @@ const LOG_PHASES: { name: string; note: string }[] = [
   { name: "Baseline", note: "Your score and labs, before anything changes." },
   { name: "Intervention", note: "The protocol exactly as prescribed." },
   { name: "Weekly check-ins", note: "Two SHIM items and a line on side effects." },
-  { name: "Outcome", note: "What changed, on one page for your clinician." },
+  { name: "Outcome", note: "What changed, summarized for your clinician." },
 ];
 
 export default function LogPage() {
@@ -46,7 +62,7 @@ export default function LogPage() {
       <JsonLd data={jsonLd} />
 
       <HubLead step="track" title={<>One protocol, <em>start to finish</em></>}>
-        Record your baseline, treatment and weekly check-ins. Print a one-page
+        Record your baseline, treatment and weekly check-ins. Print a
         summary for your clinician.
       </HubLead>
       <aside className="sos-log-privacy" aria-label="Log privacy">

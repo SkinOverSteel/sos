@@ -51,8 +51,8 @@ test.describe("The Log", () => {
     await expect(page.locator("figure:visible")).toHaveCount(4);
 
     // 4 · outcome
-    await page.getByRole("button", { name: "Close this log" }).click();
-    await page.getByLabel("Result").selectOption("improved");
+    await page.getByLabel("Close this log").selectOption("improved");
+    await expect(page.getByLabel("Result")).toHaveValue("improved");
     await page.getByLabel("SHIM score now (5–25)").fill("20");
     await expect(page.getByText(/Stage · Closed/)).toBeVisible();
 
@@ -90,12 +90,12 @@ test.describe("The Log", () => {
     await page.getByRole("button", { name: "Start a log" }).click();
 
     await expect(page.getByText("Record the intervention first.")).toHaveCount(2);
-    await expect(page.getByRole("button", { name: "Close this log" })).toHaveCount(0);
+    await expect(page.getByLabel("Close this log")).toHaveCount(0);
     await page.getByLabel("Category").selectOption("lifestyle");
     const addCheckin = page.getByRole("button", { name: "Add check-in" });
     await expect(addCheckin).toBeDisabled();
 
-    await page.getByRole("button", { name: "Close this log" }).click();
+    await page.getByLabel("Close this log").selectOption("unchanged");
     await expect(page.getByText(/Stage · Closed/)).toBeVisible();
 
     const firmness = page.getByRole("group", { name: "Hard enough for penetration" })
@@ -126,7 +126,7 @@ test.describe("The Log", () => {
     await expect(page.getByText(/Stage · Active · 1 check-in/)).toBeVisible();
     await expect(firstCheckin).toHaveCount(0);
     await expect(secondCheckin).toBeVisible();
-    await expect(page.getByRole("button", { name: "Close this log" })).toBeVisible();
+    await expect(page.getByLabel("Close this log")).toHaveValue("");
   });
 
   test("unsupervised compounds get the high-risk badge and a support pointer", async ({ page }) => {

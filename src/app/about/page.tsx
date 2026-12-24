@@ -89,7 +89,7 @@ export default function AboutPage() {
             </h3>
             <Prose size="sm">
               A private tracker for one prescribed protocol, from baseline to
-              outcome, with a one-page summary for your clinician.
+              outcome, with a printed summary for your clinician.
             </Prose>
           </Link>
           <Link href="/directory" className="sos-card" style={{ display: "block", textDecoration: "none" }}>
