@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Children,
   cloneElement,
@@ -35,6 +33,10 @@ export type FieldProps = {
  * Label + control + optional hint. The design prop surface is only label/hint;
  * spacing comes from --sos-field-* tokens. Do not pass style.fontSize on the
  * hint — use tokens / hintClassName.
+ *
+ * No "use client": a server page's Field must run on the server. In the browser
+ * its child arrives from a link navigation as a lazy reference, not an element,
+ * and the check below would crash the page.
  */
 export function Field({
   label,

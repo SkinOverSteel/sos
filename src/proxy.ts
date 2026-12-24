@@ -16,7 +16,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const SESSION_COOKIES = ["authjs.session-token", "__Secure-authjs.session-token"];
 
 /** Vault pages a signed-out visitor may see. */
-const PUBLIC_VAULT = new Set(["/vault", "/vault/sign-in"]);
+const PUBLIC_VAULT = new Set(["/vault", "/vault/sign-in", "/vault/sign-in/confirm"]);
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
