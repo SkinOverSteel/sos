@@ -34,7 +34,6 @@ test("Near Me says listings are unreviewed before the first one", async ({ page 
     expect((await notice.boundingBox())!.y).toBeLessThan((await first.boundingBox())!.y);
   }
   await page.goto("/near-me#zip=29621");
-  await page.reload();
   await page.getByRole("link", { name: /See pharmacies we score/ }).click();
   await expect(page).toHaveURL(/\/directory#pharmacy$/);
 });
