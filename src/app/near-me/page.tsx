@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
 import { NearMeTool } from "@/components/nearme/NearMeTool";
@@ -7,25 +8,13 @@ import { SITE } from "@/lib/site";
 import { KINDS, KIND_LABELS, META, STATES } from "@/lib/nearme";
 import { MetroList } from "@/components/nearme/MetroList";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "TRT clinics and GLP-1 care near me",
   description: "Search a US ZIP code for nearby TRT clinics, GLP-1 prescribers, compounding pharmacies and gyms. Compare distances and typical prices.",
-  alternates: { canonical: "/near-me" },
-  openGraph: {
-    title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
-    description:
-      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, compounding pharmacies, and serious gyms, with distance and typical price ranges. Built from public registries; businesses only; every state.",
-    url: `${SITE.url}/near-me`,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
-    description:
-      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, compounding pharmacies, and serious gyms, with distance and typical price ranges. Built from public registries; businesses only; every state.",
-  },
-};
+  path: "/near-me",
+  ownCard: true,
+  shareTitle: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
+});
 
 const includesDC = STATES.some(({ state }) => state === "DC");
 

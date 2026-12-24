@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -21,12 +22,7 @@ function articleFor(slug: string) {
 
 export function afterHoursMetadata(slug: string): Metadata {
   const { title, summary: description } = articleFor(slug);
-  const canonical = `/learn/${slug}`;
-  return {
-    title, description, alternates: { canonical },
-    openGraph: { title, description, url: SITE.url + canonical, siteName: SITE.name, type: "article" },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  return pageMetadata({ title, description, path: `/learn/${slug}`, type: "article", ownCard: true });
 }
 
 export function AfterHoursArticle({ slug, series, gradeNote, children }: {

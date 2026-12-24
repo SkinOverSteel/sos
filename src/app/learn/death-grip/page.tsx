@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("death-grip");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Death grip and delayed orgasm",
   description: articleDescription,
-  alternates: { canonical: "/learn/death-grip" },
-  openGraph: {
-    title: "Death grip and delayed orgasm: what the evidence says",
-    description: articleDescription,
-    url: `${SITE.url}/learn/death-grip`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Death grip and delayed orgasm: what the evidence says",
-    description: articleDescription,
-  },
-};
+  path: "/learn/death-grip",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Death grip and delayed orgasm: what the evidence says",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

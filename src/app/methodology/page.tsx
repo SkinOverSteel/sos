@@ -1,5 +1,5 @@
 import { PAGE_DATES } from "@/lib/page-dates";
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import { GRADES } from "@/lib/grade-definitions";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import type { Metadata } from "next";
@@ -10,26 +10,11 @@ import { articles } from "@/lib/articles";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How we review",
   description: "See how Skin Over Steel grades evidence, checks sources, credits reviewers and corrects errors in its sexual health articles.",
-  alternates: { canonical: "/methodology" },
-  openGraph: {
-    title: "How we review",
-    description:
-      "How we grade evidence, check sources, credit reviewers, and correct errors.",
-    url: `${SITE.url}/methodology`,
-    siteName: SITE.name,
-    images: [SITE_CARD],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "How we review",
-    description:
-      "How we grade evidence, check sources, credit reviewers, and correct errors.",
-  },
-};
+  path: "/methodology",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

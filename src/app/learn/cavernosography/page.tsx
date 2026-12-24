@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -17,23 +18,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("cavernosography");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cavernosography: mapping a venous leak",
   description: articleDescription,
-  alternates: { canonical: "/learn/cavernosography" },
-  openGraph: {
-    title: "Cavernosography: mapping a venous leak",
-    description: articleDescription,
-    url: `${SITE.url}/learn/cavernosography`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Cavernosography: mapping a venous leak",
-    description: articleDescription,
-  },
-};
+  path: "/learn/cavernosography",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

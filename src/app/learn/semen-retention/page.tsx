@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("semen-retention");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Semen retention and testosterone",
   description: articleDescription,
-  alternates: { canonical: "/learn/semen-retention" },
-  openGraph: {
-    title: "Semen retention: where the 7-day testosterone claim came from",
-    description: articleDescription,
-    url: `${SITE.url}/learn/semen-retention`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Semen retention: where the 7-day testosterone claim came from",
-    description: articleDescription,
-  },
-};
+  path: "/learn/semen-retention",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Semen retention: where the 7-day testosterone claim came from",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

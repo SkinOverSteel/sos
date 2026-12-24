@@ -518,6 +518,22 @@ export function citySpecificFaq(opts: {
   ];
 }
 
+/**
+ * Meta description for a city listing page. Numbers come from the same
+ * cities.json row the page's density FAQ quotes, so the snippet never
+ * disagrees with the page. Falls back to shorter tails to stay within 160.
+ */
+export function cityListingDescription(o: {
+  label: string; city: string; state: string; mii: number; medianMii: number; page?: number;
+}): string {
+  const side = o.mii > o.medianMii ? "above" : o.mii < o.medianMii ? "below" : "at";
+  const head = `${o.label} in ${o.city}, ${o.state} from public registries, ${side} the national median for access (index ${o.mii}/100).`;
+  const pageBit = o.page && o.page > 1 ? ` Page ${o.page}.` : "";
+  const tails = [" Confirm services and fees before you book.", " Confirm fees before you book.", ""];
+  const tail = tails.find((t) => (head + t + pageBit).length <= 160) ?? "";
+  return head + tail + pageBit;
+}
+
 /** "93 clinics listed, 160 specialist practices" */
 export function honestListingCount(clinics: number, specialists: number): string {
   const clinicWord = clinics === 1 ? "clinic" : "clinics";

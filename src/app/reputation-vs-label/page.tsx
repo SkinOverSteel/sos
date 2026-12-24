@@ -1,4 +1,4 @@
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import { InteractionGrid } from "./InteractionGrid";
 import Link from "next/link";
 import { seriesIds, seriesLabels, type AfterHoursSeries } from "@/lib/after-hours";
@@ -12,19 +12,11 @@ import { StepHeader } from "@/components/StepHeader";
 import { categories, published } from "@/lib/reputation-vs-label/registry";
 import { SeriesBrowser } from "./SeriesBrowser";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Reputation vs. Label",
   description: "Compare what prescription drugs are famous for with their FDA-approved uses, warnings and access requirements.",
-  alternates: { canonical: "/reputation-vs-label" },
-  openGraph: {
-    title: "Reputation vs. Label",
-    description: "Compare what prescription drugs are famous for with their FDA-approved uses, warnings and access requirements.",
-    url: "https://skinoversteel.com/reputation-vs-label",
-    siteName: "Skin Over Steel",
-    images: [SITE_CARD],
-    type: "website",
-  },
-};
+  path: "/reputation-vs-label",
+});
 
 const intros: Record<AfterHoursSeries, string> = {
   "miami-after-hours": "For the nights you want to remember and the mornings you’d like to keep.",

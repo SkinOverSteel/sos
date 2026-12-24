@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -14,23 +15,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("nocturnal-tumescence-testing");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Overnight erection testing (NPT)",
   description: articleDescription,
-  alternates: { canonical: "/learn/nocturnal-tumescence-testing" },
-  openGraph: {
-    title: "Overnight erection testing (NPT), explained",
-    description: articleDescription,
-    url: `${SITE.url}/learn/nocturnal-tumescence-testing`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Overnight erection testing (NPT), explained",
-    description: articleDescription,
-  },
-};
+  path: "/learn/nocturnal-tumescence-testing",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Overnight erection testing (NPT), explained",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

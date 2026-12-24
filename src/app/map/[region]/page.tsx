@@ -1,4 +1,4 @@
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,22 +47,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const description = `Explore ${total} listings in ${area}, including TRT clinics, GLP-1 prescribers, compounding pharmacies and gyms. Compare local access scores.`;
   const canonical = `/map/${region}`;
   return {
-    title,
-    description,
-    alternates: { canonical },
-    openGraph: {
-      title,
-      description,
-      url: `${SITE.url}${canonical}`,
-      siteName: SITE.name,
-      images: [SITE_CARD],
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
+    ...pageMetadata({ title, description, path: canonical }),
   };
 }
 

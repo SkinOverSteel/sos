@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("bremelanotide-pde5");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Bremelanotide + PDE5: two different levers",
   description: articleDescription,
-  alternates: { canonical: "/learn/bremelanotide-pde5" },
-  openGraph: {
-    title: "Bremelanotide + PDE5: two different levers",
-    description: articleDescription,
-    url: `${SITE.url}/learn/bremelanotide-pde5`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Bremelanotide + PDE5: two different levers",
-    description: articleDescription,
-  },
-};
+  path: "/learn/bremelanotide-pde5",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

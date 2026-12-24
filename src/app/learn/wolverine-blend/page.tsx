@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("wolverine-blend");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Wolverine Blend, BPC-157 and TB-500",
   description: articleDescription,
-  alternates: { canonical: "/learn/wolverine-blend" },
-  openGraph: {
-    title: "The Wolverine Blend: how two peptides became a meme",
-    description: articleDescription,
-    url: `${SITE.url}/learn/wolverine-blend`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Wolverine Blend: how two peptides became a meme",
-    description: articleDescription,
-  },
-};
+  path: "/learn/wolverine-blend",
+  type: "article",
+  ownCard: true,
+  shareTitle: "The Wolverine Blend: how two peptides became a meme",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

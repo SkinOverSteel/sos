@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("generic-pde5-value");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Generic PDE5, filled for less",
   description: articleDescription,
-  alternates: { canonical: "/learn/generic-pde5-value" },
-  openGraph: {
-    title: "Generic PDE5, filled for less",
-    description: articleDescription,
-    url: `${SITE.url}/learn/generic-pde5-value`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Generic PDE5, filled for less",
-    description: articleDescription,
-  },
-};
+  path: "/learn/generic-pde5-value",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

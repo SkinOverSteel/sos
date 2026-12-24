@@ -1,32 +1,16 @@
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SITE } from "@/lib/site";
 import { vaultEnabled } from "@/lib/vault/flags";
 import { Prose } from "@/components/Prose";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description: vaultEnabled()
-    ? "Learn what stays in your browser, what happens when you save a Log to Vault, how site analytics work and how to delete your data."
-    : "Learn what stays in your browser, what happens when you send a report or join the waitlist, how site analytics work and how to delete your data.",
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    title: "Privacy",
-    description:
-      "What Skin Over Steel collects, and what it doesn't. The self-check tools run in your browser. We set no tracking cookies and never sell your information.",
-    url: `${SITE.url}/privacy`,
-    siteName: SITE.name,
-    images: [SITE_CARD],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Privacy",
-    description:
-      "What Skin Over Steel collects, and what it doesn't. The self-check tools run in your browser. We set no tracking cookies and never sell your information.",
-  },
-};
+  ? "Learn what stays in your browser, what happens when you save a Log to Vault, how site analytics work and how to delete your data."
+  : "Learn what stays in your browser, what happens when you send a report or join the waitlist, how site analytics work and how to delete your data.",
+  path: "/privacy",
+});
 
 const UPDATED = "December 24, 2026";
 const CONTACT = "privacy@skinoversteel.com";

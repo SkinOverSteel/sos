@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -17,23 +18,14 @@ const SLUG = "testosterone-test-cost";
 const TITLE = "What a testosterone blood test costs without insurance";
 const DESCRIPTION = articleSummary("testosterone-test-cost");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Testosterone test cost without insurance",
   description: DESCRIPTION,
-  alternates: { canonical: `/learn/${SLUG}` },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE.url}/learn/${SLUG}`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-};
+  path: `/learn/${SLUG}`,
+  type: "article",
+  ownCard: true,
+  shareTitle: TITLE,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

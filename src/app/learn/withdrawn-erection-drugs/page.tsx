@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("withdrawn-erection-drugs");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "What happened to nine ED products?",
   description: articleDescription,
-  alternates: { canonical: "/learn/withdrawn-erection-drugs" },
-  openGraph: {
-    title: "What happened to these nine ED treatments and products?",
-    description: articleDescription,
-    url: `${SITE.url}/learn/withdrawn-erection-drugs`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "What happened to these nine ED treatments and products?",
-    description: articleDescription,
-  },
-};
+  path: "/learn/withdrawn-erection-drugs",
+  type: "article",
+  ownCard: true,
+  shareTitle: "What happened to these nine ED treatments and products?",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

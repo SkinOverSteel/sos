@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { Faq } from "@/components/Faq";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 const slug = "is-it-helping";
 const article = articles.find(item => item.slug === slug)!;
 const canonical = "/learn/" + slug;
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Is my ED treatment helping?",
   description: article.summary,
-  alternates: { canonical },
-  openGraph: {
-    title: article.title,
-    description: article.summary,
-    url: `${SITE.url}${canonical}`,
-    siteName: SITE.name,
-    type: "article" as const,
-  },
-  twitter: {
-    card: "summary_large_image" as const,
-    title: article.title,
-    description: article.summary,
-  },
-};
+  path: canonical,
+  type: "article",
+  ownCard: true,
+  shareTitle: article.title,
+});
 const toc = [
   { id: "variation", label: "The first week" },
   { id: "compare", label: "What to compare" },

@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { LabsCallout } from "@/components/LabsCallout";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -16,23 +17,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("trt-high-hematocrit");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "High hematocrit on TRT",
   description: articleDescription,
-  alternates: { canonical: "/learn/trt-high-hematocrit" },
-  openGraph: {
-    title: "High hematocrit on TRT: what to ask your prescriber",
-    description: articleDescription,
-    url: `${SITE.url}/learn/trt-high-hematocrit`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "High hematocrit on TRT: what to ask your prescriber",
-    description: articleDescription,
-  },
-};
+  path: "/learn/trt-high-hematocrit",
+  type: "article",
+  ownCard: true,
+  shareTitle: "High hematocrit on TRT: what to ask your prescriber",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

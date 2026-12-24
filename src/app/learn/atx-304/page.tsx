@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -18,25 +19,16 @@ const slug = "atx-304";
 const title = "ATX-304 and metabolism: what the human trials measured";
 const description = articleSummary("atx-304");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ATX-304 trials, fat loss and safety",
-  description,
-  alternates: { canonical: `/learn/${slug}` },
-  openGraph: {
-    title,
-    description,
-    url: `${SITE.url}/learn/${slug}`,
-    siteName: SITE.name,
-    type: "article",
-    publishedTime: "2026-09-16",
-    modifiedTime: "2026-09-16",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-};
+  description: description,
+  path: `/learn/${slug}`,
+  type: "article",
+  ownCard: true,
+  shareTitle: title,
+  publishedTime: "2026-09-16",
+  modifiedTime: "2026-09-16",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
