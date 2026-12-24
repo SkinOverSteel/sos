@@ -1,6 +1,7 @@
 import "server-only";
 import postgres from "postgres";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
+import { redactQueryErrors } from "./errors";
 import * as schema from "./schema";
 
 /**
@@ -20,6 +21,7 @@ export function getDb(): PostgresJsDatabase<typeof schema> {
     prepare: false,
     ssl: url.includes("localhost") || url.includes("127.0.0.1") ? false : "require",
   });
+  redactQueryErrors();
   instance = drizzle(client, { schema });
   return instance;
 }

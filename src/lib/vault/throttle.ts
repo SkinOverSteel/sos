@@ -32,7 +32,10 @@ export function throttleKey(secret: string, kind: "email" | "ip", value: string)
 
 /** Count one hit against `key`; true if it is within `max` for the current window. */
 export async function hit(db: VaultDb, key: string, max: number, windowMs: number, now = new Date()): Promise<boolean> {
-  const cutoff = new Date(now.getTime() - windowMs);
+  // ISO strings, not Dates: postgres.js (production) rejects a raw Date in a
+  // sql template. PGlite accepts one, so only a real Postgres shows the error.
+  const at = sql`${now.toISOString()}::timestamptz`;
+  const cutoff = sql`${new Date(now.getTime() - windowMs).toISOString()}::timestamptz`;
   const [row] = await db
     .insert(authThrottle)
     .values({ key, windowStart: now, count: 1 })
@@ -40,7 +43,7 @@ export async function hit(db: VaultDb, key: string, max: number, windowMs: numbe
       target: authThrottle.key,
       set: {
         count: sql`CASE WHEN ${authThrottle.windowStart} <= ${cutoff} THEN 1 ELSE ${authThrottle.count} + 1 END`,
-        windowStart: sql`CASE WHEN ${authThrottle.windowStart} <= ${cutoff} THEN ${now} ELSE ${authThrottle.windowStart} END`,
+        windowStart: sql`CASE WHEN ${authThrottle.windowStart} <= ${cutoff} THEN ${at} ELSE ${authThrottle.windowStart} END`,
       },
     })
     .returning({ count: authThrottle.count });

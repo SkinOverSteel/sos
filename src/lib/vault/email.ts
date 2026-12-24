@@ -1,4 +1,15 @@
 /**
+ * The emailed link opens a page with a button instead of signing in directly.
+ * Mail scanners and link previews fetch every link, and one fetch of the
+ * Auth.js callback uses the one-time token up before the member clicks.
+ */
+export function confirmUrl(callback: string): string {
+  const url = new URL(callback);
+  url.pathname = "/vault/sign-in/confirm";
+  return url.toString();
+}
+
+/**
  * The magic-link email. Deliberately bland: the subject and preview line say
  * nothing about sexual health, because inboxes get read over shoulders and
  * synced to shared devices. No tracking pixel, no images, no links but one.

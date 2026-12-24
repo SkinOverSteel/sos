@@ -165,9 +165,13 @@ registry is empty: docs/review/clinician-review.md).
 - A clinician byline needs a real, licensed person in src/lib/reviewers.ts who
   approved the current text. Never add a placeholder reviewer.
 - The Vault is flag-gated: with `VAULT_ENABLED` unset, no Vault route answers
-  and public pages carry no Vault markup. New Vault UI must keep that true.
+  and public pages carry no Vault markup (`seo:check` fails on the word). New
+  Vault UI must keep that true. Launch steps: docs/vault-launch.md.
+- Never put a raw `Date` in a Drizzle `sql` template: the production driver
+  rejects it and PGlite does not. Never log a query's values.
 - Tests: `npm test` (node:test suites + Vitest with PGlite, in-memory
-  Postgres running the real migrations); `npm run test:e2e` (Playwright).
+  Postgres running the real migrations); `npm run test:e2e` (Playwright);
+  `npm run test:vault` (Playwright, flag on, disposable local Postgres).
 - Accessibility floor: body text ≥7:1 contrast on E0–E2, visible focus states,
   prefers-reduced-motion respected (Morse loading animation must degrade to
   static).

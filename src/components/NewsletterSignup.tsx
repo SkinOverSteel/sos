@@ -4,10 +4,11 @@ import { useState } from "react";
 import { Prose } from "@/components/Prose";
 
 /**
- * The Vault waitlist capture. Posts to /api/subscribe, which forwards to
+ * The membership waitlist capture. Posts to /api/subscribe, which forwards to
  * Buttondown server-side (double opt-in). No analytics on the address, honest
  * fine print, graceful failure. Only rendered when a provider key is configured
- * (see src/app/page.tsx) so a dead form never ships.
+ * and the Vault is still closed (see src/app/page.tsx). It never names the Vault:
+ * public pages carry no trace of it while the flag is off.
  */
 
 type Status = "idle" | "submitting" | "ok" | "already" | "error";
@@ -56,7 +57,7 @@ export function NewsletterSignup() {
       <Prose style={{ maxWidth: "52ch", marginTop: "20px", color: "var(--sos-text-md)" }} role="status"
         aria-live="polite">
         {status === "already"
-          ? "You're already on the list. We'll be in touch when The Vault opens."
+          ? "You're already on the list. We'll be in touch when membership opens."
           : "Check your inbox to confirm. That's the last step, and then you're on the list."}
       </Prose>
     );
@@ -65,12 +66,12 @@ export function NewsletterSignup() {
   const busy = status === "submitting";
   return (
     <form onSubmit={onSubmit} style={{ marginTop: "22px", maxWidth: "460px" }}>
-      <label htmlFor="vault-email" className="sos-kicker" style={{ display: "block", marginBottom: "10px" }}>
+      <label htmlFor="waitlist-email" className="sos-kicker" style={{ display: "block", marginBottom: "10px" }}>
         Know when it opens
       </label>
       <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
         <input
-          id="vault-email"
+          id="waitlist-email"
           type="email"
           required
           autoComplete="email"

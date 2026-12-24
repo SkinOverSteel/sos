@@ -1,7 +1,8 @@
 // SEO metadata guard: reads every prerendered page in .next/server/app and
 // checks the <title> and meta description against search-result limits, that
 // the page names its own canonical and og:url and has a share image, and that
-// the sitemap lists it with the same date its structured data gives.
+// the sitemap lists it with the same date its structured data gives. With
+// VAULT_ENABLED off it also fails if any built page or payload names the Vault.
 // Limits mirror SEO_LIMITS in src/lib/page-metadata.ts; keep them in sync.
 //
 //   npm run seo:check            report only (exit 0)
@@ -142,6 +143,14 @@ pages.sort((a, b) => a.route.localeCompare(b.route));
 // City pages render on demand, so their dates are only visible here.
 const undated = [...dates].filter(([, day]) => !day).map(([path]) => path);
 if (undated.length) pages.push({ route: "/sitemap.xml", title: "", desc: "", issues: [`${undated.length} entries without lastmod, first ${undated[0]}`] });
+// Dark launch: with the flag off, nothing a visitor or crawler can fetch names
+// the Vault. Covers pages, their client-navigation payloads and text routes.
+if (process.env.VAULT_ENABLED !== "true") {
+  for (const f of globSync(`${ROOT}/**/*.{html,rsc,body,meta}`)) {
+    const hit = readFileSync(f, "utf8").match(/.{0,40}vault.{0,40}/i);
+    if (hit) pages.push({ route: "/" + relative(ROOT, f), title: "", desc: "", issues: [`names the Vault with VAULT_ENABLED off: ${hit[0].trim()}`] });
+  }
+}
 const failing = pages.filter((p) => p.issues.length);
 
 if (json) {

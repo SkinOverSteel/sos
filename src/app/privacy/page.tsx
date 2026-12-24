@@ -7,12 +7,14 @@ import { Prose } from "@/components/Prose";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "Learn what stays in your browser, what happens when you save a Log to Vault, how site analytics work and how to delete your data.",
+  description: vaultEnabled()
+    ? "Learn what stays in your browser, what happens when you save a Log to Vault, how site analytics work and how to delete your data."
+    : "Learn what stays in your browser, what happens when you send a report or join the waitlist, how site analytics work and how to delete your data.",
   alternates: { canonical: "/privacy" },
   openGraph: {
     title: "Privacy",
     description:
-      "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+      "What Skin Over Steel collects, and what it doesn't. The self-check tools run in your browser. We set no tracking cookies and never sell your information.",
     url: `${SITE.url}/privacy`,
     siteName: SITE.name,
     images: [SITE_CARD],
@@ -22,11 +24,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Privacy",
     description:
-      "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
+      "What Skin Over Steel collects, and what it doesn't. The self-check tools run in your browser. We set no tracking cookies and never sell your information.",
   },
 };
 
-const UPDATED = "December 16, 2026";
+const UPDATED = "December 24, 2026";
 const CONTACT = "privacy@skinoversteel.com";
 
 export default function PrivacyPage() {
@@ -83,13 +85,13 @@ export default function PrivacyPage() {
 
       <Section title="The waitlist, and your email">
         <Prose>
-          If you join the waitlist for The Vault, we collect one thing: the email
+          If you join the membership waitlist, we collect one thing: the email
           address you enter. We use double opt-in, so you receive a confirmation
           email and are added only once you click it. That keeps anyone else from
           signing you up, which matters on a subject like this one.
         </Prose>
         <Prose style={{ marginTop: "16px" }}>
-          We use your email only to tell you when The Vault opens and to send the
+          We use your email only to tell you when membership opens and to send the
           occasional update. We do not sell, rent, or share your address, and you
           can unsubscribe from any email in one click. The list is handled by{" "}
           <a href="https://buttondown.com" target="_blank" rel="noopener noreferrer">
@@ -116,12 +118,13 @@ export default function PrivacyPage() {
           </Prose>
           <Prose style={{ marginTop: "16px" }}>
             Deleting your account (Account, then Delete account) immediately and
-            permanently removes your handle, email, every protocol and every
-            entry in it. There is no grace period and no backup we restore from
-            on request. The Vault is free, so we collect no payment details.
-            Sign-in emails are sent through Resend, and account data is stored
-            with Neon (Postgres), both in the United States and both processing
-            it only on our behalf.
+            removes your handle, email, every protocol and every entry in it from
+            our database. There is no grace period. Our database host keeps a
+            short recovery history that expires on its own; we do not restore
+            deleted accounts from it. The Vault is free, so we collect no payment
+            details. Sign-in emails are sent through Resend, which keeps its own
+            delivery log, and account data is stored with Neon (Postgres), both in
+            the United States and both processing it only on our behalf.
           </Prose>
           <Prose style={{ marginTop: "16px" }}>
             You can download everything your account holds as one JSON file
@@ -151,7 +154,7 @@ export default function PrivacyPage() {
           Those events exclude lab values, results and prices. On the home,
           library and tools landing pages, we also count broad ratings for
           loading speed, responsiveness and layout stability. These ratings
-          exclude input values and clicked elements. We exclude the Log, Vault, appointment sheet,
+          exclude input values and clicked elements. We exclude the Log,{vault ? " Vault," : ""} appointment sheet,
           prep packet, support, location tools and erectile function score
           from page and event tracking. We strip query strings and fragments
           from analytics page URLs. Vercel Analytics is

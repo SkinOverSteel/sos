@@ -66,7 +66,8 @@ export default async function AccountPage() {
         <p className="sos-note">
           Permanently deletes your handle, sign-in email, every protocol,
           baseline, check-in and outcome, immediately. There is no undo and no
-          grace period. We keep nothing.
+          grace period. Our database host&apos;s short recovery history expires
+          on its own.
         </p>
         <p className="sos-note">Want a copy first? Export your data above.</p>
         <DeleteAccountForm handle={v.handle} />

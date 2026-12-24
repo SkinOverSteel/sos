@@ -69,7 +69,11 @@ as before.
 - **Auth**: `src/auth.ts` + `src/lib/vault/adapter.ts` (a minimal email-only
   adapter; the stock Drizzle adapter requires name/image columns, and the
   Vault has no real-name field). Database sessions; the session exposes id +
-  handle, never the email.
+  handle, never the email. The emailed link opens `/vault/sign-in/confirm`, whose
+  button spends the token, so mail scanners can't use it up. Auth.js's own POST
+  endpoints are closed: they would send mail without the throttle.
+- **Errors**: `src/db/errors.ts` strips SQL and values from every failed query,
+  because Drizzle's message carries both and Next logs it.
 - **Access**: `proxy.ts` does an optimistic cookie check only. The real
   session + entitlement check is `requireMember()` (`src/lib/vault/viewer.ts`),
   called by every page and server action.
@@ -102,25 +106,19 @@ as before.
 - **Tests**: `npm run test:unit` runs both repositories and the import flow
   against PGlite (in-memory Postgres) with the committed migrations applied,
   including a test that one member cannot read or change another's protocol.
+  `npm run test:vault` walks sign-in to account deletion in a browser, flag on,
+  against a disposable local Postgres (`VAULT_TEST_DATABASE_URL`). PGlite's
+  driver accepts values the production driver rejects, so CI runs both.
+- **Dark launch**: `seo:check` fails if any built page or payload names the Vault
+  with the flag off, and `e2e/vault-off.spec.ts` checks that every route is a 404.
 - **Clinician export**: `/vault/protocols/[id]/export`, the appointment-sheet
   letterhead + print rules; "Print / save as PDF" (`?print=1` opens the dialog).
 
 ### Turning the Vault on
 
-1. **Neon**: in the project's Neon database (the one near-me already uses, or
-   a new one), copy the pooled and direct connection strings. Run the
-   migrations once from a machine with the repo:
-   `DATABASE_URL_UNPOOLED=<direct url> npx drizzle-kit migrate`. They create
-   the `vault` schema only and touch nothing else.
-2. **Resend**: add and verify the sending domain (DNS: SPF, DKIM, and the
-   return-path record Resend lists), then create an API key with send access.
-   `EMAIL_FROM` must use that domain.
-3. **Vercel** (Production, and Preview if you want to test there): set
-   `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `AUTH_SECRET`, `RESEND_API_KEY`,
-   `EMAIL_FROM`, then `VAULT_ENABLED=true`, and redeploy (`/log` and
-   `/privacy` read the flag at build time).
-4. That's it: the Vault is free, and each member becomes a founding
-   member on their first visit.
+Follow [vault-launch.md](vault-launch.md): decisions, accounts, a rehearsal on
+Preview, launch, and how to turn it off again. Production needs the owner's
+explicit go-ahead.
 
 ## Repository structure
 

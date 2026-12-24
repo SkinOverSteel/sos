@@ -19,8 +19,8 @@ the impact you observed. We aim to acknowledge within a few business days.
   is due. There are no automated version-update pull requests. GitHub's
   security alerts are a repository setting, separate from this repo's files.
 - Next.js and React security releases are applied as a priority because the app
-  is server-rendered (App Router). Current: `next 16.4.2`, `react`/`react-dom
-  19.2.4`.
+  is server-rendered (App Router). `package.json` holds the current
+  versions.
 
 ## Known, accepted advisories
 

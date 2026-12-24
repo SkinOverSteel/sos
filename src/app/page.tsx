@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { vaultEnabled } from "@/lib/vault/flags";
 import { Prose } from "@/components/Prose";
 import { StepHeader } from "@/components/StepHeader";
 import { ToolIcon } from "@/components/ToolIcon";
@@ -161,7 +162,7 @@ export default function Home() {
           <Link prefetch={false} href="/log">Open the Log</Link>
         </nav>
 
-        {process.env.BUTTONDOWN_API_KEY ? (
+        {process.env.BUTTONDOWN_API_KEY && !vaultEnabled() ? (
           <div style={{ marginTop: "40px" }}>
             <NewsletterSignup />
           </div>
