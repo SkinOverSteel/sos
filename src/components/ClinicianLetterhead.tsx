@@ -19,8 +19,8 @@ type ClinicianLetterheadProps = {
   handle?: string;
   /** The clinical content: result tables, graded findings, log summary. */
   children: ReactNode;
-  /** Set false for a sheet that carries no evidence grades. */
-  legend?: boolean;
+  /** The evidence grades this sheet uses, for its key. Leave out when it has none. */
+  grades?: Grade[];
 };
 
 /**
@@ -36,7 +36,7 @@ export function ClinicianLetterhead({
   date,
   handle,
   children,
-  legend = true,
+  grades = [],
 }: ClinicianLetterheadProps) {
   const meta = [
     "Prepared by the patient via skinoversteel.com",
@@ -58,13 +58,13 @@ export function ClinicianLetterhead({
 
       <div className="sos-letterhead__body">{children}</div>
 
-      {legend ? (
+      {grades.length > 0 ? (
       <section className="sos-letterhead__legend" aria-label="Evidence grade key">
         <p className="sos-letterhead__legend-title">
           Evidence grades used in this summary
         </p>
         <ul className="sos-letterhead__legend-list">
-          {GRADE_LEGEND.map(({ grade, meaning }) => (
+          {GRADE_LEGEND.filter(({ grade }) => grades.includes(grade)).map(({ grade, meaning }) => (
             <li key={grade}>
               <EvidenceBadge grade={grade} />
               <span>{meaning}</span>
@@ -77,7 +77,7 @@ export function ClinicianLetterhead({
       <footer className="sos-letterhead__foot">
         This summary is a conversation aid and
         does not replace clinical judgment.
-        {legend ? " How the grades are assigned: skinoversteel.com/methodology" : ""}
+        {grades.length > 0 ? " How the grades are assigned: skinoversteel.com/methodology" : ""}
       </footer>
     </div>
   );
