@@ -1,5 +1,7 @@
 // SEO metadata guard: reads every prerendered page in .next/server/app and
-// checks the <title> and meta description against search-result limits.
+// checks the <title> and meta description against search-result limits, that
+// the page names its own canonical and og:url and has a share image, and that
+// the sitemap lists it with the same date its structured data gives.
 // Limits mirror SEO_LIMITS in src/lib/page-metadata.ts; keep them in sync.
 //
 //   npm run seo:check            report only (exit 0)
@@ -10,7 +12,7 @@
 // (city pages beyond the prerendered set) are not in the build output and are
 // covered only by their template.
 
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { globSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = ".next/server/app";
@@ -45,6 +47,53 @@ function metaContent(html, key, value) {
   return undefined;
 }
 
+const ORIGIN = "https://skinoversteel.com";
+// The national map renders the same content as /near-me and defers to it.
+const DEFERS_TO = { "/map": "/near-me" };
+
+// Routes with an opengraph-image.tsx of their own, as patterns ([slug] → any segment).
+const OWN_CARDS = globSync("src/app/**/opengraph-image.tsx")
+  .map(file => file.replace(/^src\/app|\/?opengraph-image\.tsx$/g, "")).filter(Boolean)
+  .map(path => new RegExp(`^${path.replace(/\[[^\]]+\]/g, "[^/]+")}$`));
+
+/** path → lastmod day ("" when missing), from the built sitemap. */
+function sitemapDates() {
+  const xml = readFileSync(join(ROOT, "sitemap.xml.body"), "utf8");
+  return new Map([...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => [
+    entry.match(/<loc>([^<]+)/)[1].slice(ORIGIN.length) || "/",
+    entry.match(/<lastmod>([^<]+)/)?.[1].slice(0, 10) ?? "",
+  ]));
+}
+
+function structuredDates(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap(([, json]) => { const data = JSON.parse(json); return data["@graph"] ?? [data]; })
+    .map(node => node.dateModified).filter(Boolean);
+}
+
+export function identityProblems(route, html, dates) {
+  const out = [];
+  const target = DEFERS_TO[route] ?? route;
+  const expected = ORIGIN + (target === "/" ? "" : target);
+  const link = (html.match(/<link\b[^>]*>/g) ?? []).find(tag => attr(tag, "rel") === "canonical");
+  const canonical = link && attr(link, "href");
+  if (canonical !== expected) out.push(`canonical: ${canonical ?? "missing"}`);
+  const ogUrl = metaContent(html, "property", "og:url");
+  if (ogUrl !== expected) out.push(`og:url: ${ogUrl ?? "missing"}`);
+  const image = metaContent(html, "property", "og:image");
+  if (!image) out.push("og:image: missing");
+  // Next adds a hash to a route's own card; SITE_CARD has none. Home owns the site card.
+  else if (route !== "/" && image === `${ORIGIN}/opengraph-image` && OWN_CARDS.some(own => own.test(route))) out.push("og:image: site card hides this route's own opengraph-image.tsx");
+  if (!metaContent(html, "name", "twitter:image")) out.push("twitter:image: missing");
+  if (target !== route) return out;
+  if (!dates.has(route)) out.push("sitemap: not listed");
+  else if (!dates.get(route)) out.push("sitemap: no lastmod");
+  for (const day of structuredDates(html)) {
+    if (day !== dates.get(route)) out.push(`dateModified ${day} but sitemap lastmod ${dates.get(route) || "missing"}`);
+  }
+  return out;
+}
+
 export function problems(title, desc) {
   const out = [];
   if (!title) out.push("title: empty");
@@ -62,18 +111,19 @@ if (files.length === 0) {
   process.exit(1);
 }
 
+const dates = sitemapDates();
 const pages = [];
 for (const f of files) {
   const html = readFileSync(f, "utf8");
   const robots = metaContent(html, "name", "robots") ?? "";
   if (/noindex/.test(robots)) continue;
   if (html.includes("NEXT_REDIRECT;")) continue; // permanentRedirect stub
-  const route = "/" + relative(ROOT, f).replace(/\.html$/, "").replace(/(^|\/)index$/, "");
+  const route = "/" + relative(ROOT, f).replace(/\.html$/, "").replace(/^index$/, "");
   if (route.startsWith("/_")) continue; // framework pages (_not-found, _global-error)
   const t = html.match(/<title>([\s\S]*?)<\/title>/);
   const title = t ? decode(t[1]) : "";
   const desc = metaContent(html, "name", "description");
-  pages.push({ route: route === "/" ? "/" : route.replace(/\/$/, ""), title, desc, issues: problems(title, desc) });
+  pages.push({ route, title, desc, issues: [...problems(title, desc), ...identityProblems(route, html, dates)] });
 }
 
 // Duplicates across indexable pages.
@@ -89,6 +139,9 @@ for (const key of ["title", "desc"]) {
 }
 
 pages.sort((a, b) => a.route.localeCompare(b.route));
+// City pages render on demand, so their dates are only visible here.
+const undated = [...dates].filter(([, day]) => !day).map(([path]) => path);
+if (undated.length) pages.push({ route: "/sitemap.xml", title: "", desc: "", issues: [`${undated.length} entries without lastmod, first ${undated[0]}`] });
 const failing = pages.filter((p) => p.issues.length);
 
 if (json) {

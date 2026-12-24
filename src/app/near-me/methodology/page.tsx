@@ -1,3 +1,5 @@
+import { PAGE_DATES } from "@/lib/page-dates";
+import { SITE_CARD } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
       "Sources, confidence rules, the Metabolic Infrastructure Index formula, price aggregation, moderation, snapshots, and the uses we forbid. Businesses only, never residents.",
     url: `${SITE.url}/near-me/methodology`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {
@@ -30,7 +33,7 @@ const jsonLd = {
   "@type": "WebPage",
   name: "Near me: how the metabolic infrastructure map is built",
   url: `${SITE.url}/near-me/methodology`,
-  dateModified: META.built,
+  dateModified: PAGE_DATES["/near-me/methodology"],
   publisher: { "@id": `${SITE.url}/#org` },
 };
 

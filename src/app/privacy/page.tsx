@@ -1,3 +1,4 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
       "What Skin Over Steel collects, and what it doesn't. The self-check tools run entirely in your browser; we set no tracking cookies and sell nothing; the only personal data we hold is an email you give us for the waitlist.",
     url: `${SITE.url}/privacy`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {

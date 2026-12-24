@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -7,13 +8,19 @@ import { StepHeader } from "@/components/StepHeader";
 import { ToolIcon } from "@/components/ToolIcon";
 import { SituationMark } from "@/components/graphics/Signals";
 import { articleCount, articles } from "@/lib/articles";
-import { lastChanged } from "@/lib/review";
+import { LIBRARY_CHANGED as updated } from "@/lib/last-modified";
 import { ROUTES } from "@/lib/routes";
+import { SITE } from "@/lib/site";
+import { SITE_CARD } from "@/lib/page-metadata";
 import { SOURCES } from "@/lib/sources";
 import { liveTools } from "@/lib/tools";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: SITE.name, images: [SITE_CARD] },
+};
+
 // Library-wide editorial checks. No clinician has reviewed the entire library.
-const updated = articles.map(lastChanged).sort().at(-1)!;
 const reviewDate = new Date(updated).toLocaleDateString("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });

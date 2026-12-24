@@ -1,3 +1,4 @@
+import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
@@ -41,6 +42,7 @@ const jsonLd = {
   publisher: { "@id": `${SITE.url}/#org` },
   isPartOf: { "@type": "WebSite", "@id": `${SITE.url}/#website` },
   inLanguage: "en-US",
+  dateModified: PAGE_DATES["/log"],
 };
 
 const LOG_PHASES: { name: string; note: string }[] = [

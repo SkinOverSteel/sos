@@ -1,3 +1,4 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import { topics, topicPath } from "@/lib/topics";
 import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
 import { EditorialFrame } from "@/components/EditorialFrame";
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
       "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
     url: `${SITE.url}/learn`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {

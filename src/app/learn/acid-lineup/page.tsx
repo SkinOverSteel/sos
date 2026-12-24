@@ -23,7 +23,7 @@ const { title } = articles.find(article => article.slug === slug)!;
 const description = articleSummary(slug);
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title, description, path, type: "article" }),
+  ...pageMetadata({ title, description, path, type: "article", ownCard: true }),
   title: { absolute: title },
 };
 

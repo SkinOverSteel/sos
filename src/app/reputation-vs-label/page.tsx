@@ -1,3 +1,4 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import { InteractionGrid } from "./InteractionGrid";
 import Link from "next/link";
 import { seriesIds, seriesLabels, type AfterHoursSeries } from "@/lib/after-hours";
@@ -5,6 +6,8 @@ import { articles } from "@/lib/articles";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { Prose } from "@/components/Prose";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE } from "@/lib/site";
 import { StepHeader } from "@/components/StepHeader";
 import { categories, published } from "@/lib/reputation-vs-label/registry";
 import { SeriesBrowser } from "./SeriesBrowser";
@@ -18,6 +21,7 @@ export const metadata: Metadata = {
     description: "Compare what prescription drugs are famous for with their FDA-approved uses, warnings and access requirements.",
     url: "https://skinoversteel.com/reputation-vs-label",
     siteName: "Skin Over Steel",
+    images: [SITE_CARD],
     type: "website",
   },
 };
@@ -35,6 +39,14 @@ export default function Series() {
   const feature = published.find(entry => entry.slug === "xyrem");
   return (
     <div className="sos-container journal-index">
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        name: "Reputation vs. Label", url: SITE.url + "/reputation-vs-label", description: metadata.description,
+        isPartOf: { "@id": SITE.url + "/#website" }, publisher: { "@id": SITE.url + "/#org" },
+        mainEntity: { "@type": "ItemList", numberOfItems: published.length, itemListElement: published.map((entry, i) => ({
+          "@type": "ListItem", position: i + 1, name: entry.brand, url: `${SITE.url}/reputation-vs-label/${entry.slug}`,
+        })) },
+      }} />
       <StepHeader as="h1" step="understand" title={<>Reputation <em>vs.</em> Label</>} className="sos-page-head"
         more={{ href: "/methodology", label: "How we grade →" }}>
         What’s the drug famous for? What did the FDA approve? Read the two side by side.

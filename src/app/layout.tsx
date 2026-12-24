@@ -51,16 +51,14 @@ export const metadata: Metadata = {
     template: "%s | Skin Over Steel",
   },
   description: SITE.description,
-  alternates: {
-    canonical: "/",
-  },
   // Per-route pages set openGraph.title / url / description themselves.
   // Keep only site-wide defaults here so child routes are not stuck with the
   // root title and hardcoded homepage url (og:image:alt already resolves
   // per-route via opengraph-image.tsx — title must follow the same path).
+  // No canonical or og:url here: a page that forgot its own would claim to be
+  // the homepage. seo:check fails on an indexable page without them.
   openGraph: {
     type: "website",
-    url: "/",
     siteName: "Skin Over Steel",
   },
   twitter: {

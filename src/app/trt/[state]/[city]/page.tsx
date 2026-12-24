@@ -1,3 +1,4 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { CityPage, cityMetadata, cityStaticParams } from "@/components/nearme/CityPage";
@@ -34,6 +35,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
       description,
       url: `${SITE.url}${canonical ?? (page > 1 ? `${path}?page=${page}` : path)}`,
       siteName: SITE.name,
+      images: [SITE_CARD],
       type: "website",
     },
     twitter: {

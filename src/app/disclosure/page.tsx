@@ -1,8 +1,10 @@
+import { PAGE_DATES } from "@/lib/page-dates";
+import { SITE_CARD } from "@/lib/page-metadata";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
-const modified = "2026-12-15";
+const modified = PAGE_DATES["/disclosure"];
 export const metadata = {
   title: "How Skin Over Steel is funded",
   description: "See how referral fees from Hormone Panel fund Skin Over Steel, where we disclose financial relationships and what happens when you follow a link.",
@@ -11,6 +13,7 @@ export const metadata = {
     description: "See how referral fees from Hormone Panel fund Skin Over Steel and how we disclose financial relationships.",
     url: `${SITE.url}/disclosure`,
     siteName: "Skin Over Steel",
+    images: [SITE_CARD],
     type: "website",
   },
   alternates: { canonical: "/disclosure" },

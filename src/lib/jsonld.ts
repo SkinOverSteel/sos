@@ -1,6 +1,8 @@
 import { SITE, editorialEntity } from "@/lib/site";
 import { articleCount, articles } from "@/lib/articles";
 import { related } from "@/lib/related";
+import { DIRECTORY_CHANGED, LIBRARY_CHANGED } from "@/lib/last-modified";
+import { PAGE_DATES } from "@/lib/page-dates";
 import { clinicianReview, lastChanged } from "@/lib/review";
 import type { Reviewer } from "@/lib/reviewers";
 import { SOURCES } from "@/lib/sources";
@@ -126,6 +128,7 @@ export function withReview<T extends Record<string, unknown>>(base: T, slug: str
     publisher: ORG_REF,
   };
   return {
+    audience: { "@type": "Patient" },
     ...base,
     ...attribution,
     mainEntity: {
@@ -133,6 +136,7 @@ export function withReview<T extends Record<string, unknown>>(base: T, slug: str
       "@id": SITE.url + "/learn/" + slug + "#article",
       headline: a.title,
       description: a.summary,
+      image: `${SITE.url}/learn/${slug}/opengraph-image`,
       ...attribution,
     },
     inLanguage: "en-US",
@@ -154,6 +158,7 @@ export function learnHubJsonLd() {
     "@type": "CollectionPage",
     name: "Learn",
     url: `${SITE.url}/learn`,
+    dateModified: LIBRARY_CHANGED,
     description:
       "Evidence-graded men's sexual-health education: the Open Floor. Every claim carries a visible evidence grade.",
     isPartOf: { "@id": `${SITE.url}/#website` },
@@ -181,6 +186,7 @@ export function toolsHubJsonLd() {
     "@type": "CollectionPage",
     name: "Tools",
     url: `${SITE.url}/tools`,
+    dateModified: PAGE_DATES["/tools"],
     description:
       "Private, browser-only self-assessment tools for men's sexual health. Nothing is stored or transmitted.",
     isPartOf: { "@id": `${SITE.url}/#website` },
@@ -221,6 +227,7 @@ export function directoryHubJsonLd() {
     "@type": "CollectionPage",
     name: "Find a provider",
     url: `${SITE.url}/directory`,
+    dateModified: DIRECTORY_CHANGED,
     description:
       "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
     isPartOf: { "@id": `${SITE.url}/#website` },

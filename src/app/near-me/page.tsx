@@ -9,12 +9,12 @@ import { MetroList } from "@/components/nearme/MetroList";
 
 export const metadata: Metadata = {
   title: "TRT clinics and GLP-1 care near me",
-  description: "Search a US ZIP code for nearby TRT clinics, GLP-1 prescribers, compounding pharmacies and gyms. Compare distances and reported prices.",
+  description: "Search a US ZIP code for nearby TRT clinics, GLP-1 prescribers, compounding pharmacies and gyms. Compare distances and typical prices.",
   alternates: { canonical: "/near-me" },
   openGraph: {
     title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
     description:
-      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, compounding pharmacies, and serious gyms, with distance and typical price ranges. Built from public registries; businesses only; every state.",
     url: `${SITE.url}/near-me`,
     siteName: SITE.name,
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Near me: TRT clinics, GLP-1 prescribers, compounding pharmacies, gyms",
     description:
-      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, compounding pharmacies, and serious gyms, with distance and member-reported price ranges. Built from public registries; businesses only; every state.",
+      "Enter a US zip and see the nearest testosterone clinics, GLP-1 prescribers, compounding pharmacies, and serious gyms, with distance and typical price ranges. Built from public registries; businesses only; every state.",
   },
 };
 
@@ -38,7 +38,7 @@ const jsonLd = {
   operatingSystem: "Web",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
-    "Zip-code lookup of the nearest testosterone therapy clinics, GLP-1 prescribers, compounding pharmacies, and strength gyms across the United States, with crowdsourced price ranges.",
+    "Zip-code lookup of the nearest testosterone therapy clinics, GLP-1 prescribers, compounding pharmacies, and strength gyms across the United States, with typical price ranges.",
   publisher: { "@id": `${SITE.url}/#org` },
 };
 

@@ -1,15 +1,21 @@
 import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
 import { SITE } from "@/lib/site";
-import { articles } from "@/lib/articles";
+import { articles, type Article } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
+import { labCostGuides } from "@/lib/lab-cost-guides";
+import { LIBRARY_CHANGED } from "@/lib/last-modified";
+import { PAGE_DATES, type DatedPage } from "@/lib/page-dates";
+import { published } from "@/lib/reputation-vs-label/registry";
+import { clinicianReview, lastChanged } from "@/lib/review";
+import { topicPath, topics } from "@/lib/topics";
 
 /**
  * /llms.txt: a curated, machine-readable index for LLM crawlers and agents
  * (see llmstxt.org). Generated from the same article data as the sitemap so it
- * never drifts. Each entry carries its evidence grade, and the standard is
- * stated up top, so a model that cites us represents the graded,
- * harm-reduction stance correctly: published dosing and reversal numbers as
- * literacy, bridges toward medicine, never DIY protocols.
+ * never drifts. Each entry carries its evidence grade, who reviewed it and
+ * when, and the standard is stated up top, so a model that cites us represents
+ * the graded, harm-reduction stance correctly and never credits a clinician
+ * who did not review the page.
  */
 export const dynamic = "force-static";
 
@@ -34,7 +40,7 @@ const CORE_PAGES: { path: string; label: string; note: string }[] = [
   {
     path: "/near-me",
     label: "Near me",
-    note: "Zip lookup of the nearest TRT clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms anywhere in the US, with member-reported price ranges. Businesses only, from public registries (NPI, CMS Open Payments, FDA 503B, state pharmacy boards, OpenStreetMap); methodology at /near-me/methodology; hex maps at /map, /map/{metro-or-state}; city pages at /trt/{state}/{city} and /glp1/{state}/{city}.",
+    note: "Zip lookup of the nearest TRT clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms anywhere in the US, with typical published price ranges until enough members report their own. Businesses only, from public registries (NPI, CMS Open Payments, FDA 503B, state pharmacy boards, OpenStreetMap); methodology at /near-me/methodology; hex maps at /map, /map/{metro-or-state}; city pages at /trt/{state}/{city} and /glp1/{state}/{city}.",
   },
   {
     path: "/labs",
@@ -52,11 +58,41 @@ const CORE_PAGES: { path: string; label: string; note: string }[] = [
     note: "Emergency guidance for prolonged erections, what to tell the ER team and mental health crisis resources.",
   },
   {
+    path: "/prep-packet",
+    label: "Clinician prep packet",
+    note: "Combines SHIM score, testosterone estimates, medications and questions into one printable page, in the browser.",
+  },
+  {
+    path: "/glossary",
+    label: "Glossary",
+    note: "Plain definitions, each linked to the article that covers the term.",
+  },
+  {
+    path: "/updates",
+    label: "Editorial updates",
+    note: "Review dates, edits, corrections and evidence-grade changes across the library.",
+  },
+  {
+    path: "/disclosure",
+    label: "Funding disclosure",
+    note: "How the site earns money. A paid relationship never moves an evidence grade or a ranking.",
+  },
+  {
     path: "/about",
     label: "About",
     note: "What Skin Over Steel is, and what it is not.",
   },
 ];
+
+/** Who reviewed an article and when, in the same terms as its byline. */
+function reviewStatus(article: Article): string {
+  const clinician = clinicianReview(article);
+  const review = clinician
+    ? `Medically reviewed by ${clinician.reviewer.name}, ${clinician.reviewer.credentials}, ${clinician.date}`
+    : `Editorial review ${article.reviewed}`;
+  const changed = lastChanged(article);
+  return changed > (clinician?.date ?? article.reviewed) ? `${review}; edited ${changed}` : review;
+}
 
 function buildLlmsTxt(): string {
   const url = (path: string) => `${SITE.url}${path}`;
@@ -65,11 +101,16 @@ function buildLlmsTxt(): string {
   lines.push(`# ${SITE.name}`);
   lines.push("");
   lines.push(
-    `> ${SITE.tagline} Evidence-graded, cited men's sexual-health education on a harm-reduction footing: published dosing and reversal numbers as literacy, always bridging toward medicine, never hype.`,
+    `> ${SITE.tagline} Evidence-graded, cited men's sexual-health education on a harm-reduction footing, always bridging toward medicine, never hype.`,
   );
   lines.push("");
   lines.push(
     "Skin Over Steel is an independent men's sexual-health education library. Articles carry evidence labels and cite named sources. See our methodology and funding disclosure.",
+  );
+  lines.push("");
+  const signedOff = articles.filter((a) => clinicianReview(a)).length;
+  lines.push(
+    `Library last changed ${LIBRARY_CHANGED}. ${signedOff} of ${articles.length} articles carry a named clinician's sign-off; the rest had editorial review only, which is not medical review.`,
   );
   lines.push("");
 
@@ -82,7 +123,7 @@ function buildLlmsTxt(): string {
   if (liveTools.length) {
     lines.push("## Tools (interactive, private, client-side)");
     for (const t of liveTools) {
-      lines.push(`- [${t.title}](${url(`/tools/${t.slug}`)}): ${t.blurb}`);
+      lines.push(`- [${t.title}](${url(`/tools/${t.slug}`)}): ${t.blurb} [Updated ${PAGE_DATES[`/tools/${t.slug}` as DatedPage]}]`);
     }
     lines.push("");
   }
@@ -97,18 +138,29 @@ function buildLlmsTxt(): string {
     for (const a of articles.filter((x) => x.section === section)) {
       const grade = GRADE_LABEL[a.grade] ?? a.grade;
       lines.push(
-        `- [${a.title}](${url(`/learn/${a.slug}`)}): ${a.summary} [Evidence: ${grade}]`,
+        `- [${a.title}](${url(`/learn/${a.slug}`)}): ${a.summary} [Evidence: ${grade}. ${reviewStatus(a)}]`,
       );
     }
     lines.push("");
   }
+
+  lines.push("## Guides (question lists and worked examples)");
+  for (const t of topics) lines.push(`- [${t.title}](${url(topicPath(t))}): ${t.description}`);
+  for (const g of labCostGuides) lines.push(`- [${g.title}](${url(`/guides/labs-and-cost/${g.slug}`)}): ${g.description}`);
+  lines.push("");
+
+  lines.push("## Reputation vs. Label (a drug's reputation beside its FDA label)");
+  for (const e of published) {
+    lines.push(`- [${e.brand} (${e.generic})](${url(`/reputation-vs-label/${e.slug}`)}): ${e.labelTruth} [US label checked ${e.lastVerified}]`);
+  }
+  lines.push("");
 
   lines.push("## About the evidence grades");
   lines.push(
     `- Established: ${ESTABLISHED_DEFINITION} Emerging: early or mixed research. Anecdote: member n=1, fenced off. High risk: evidence points to injury.`,
   );
   lines.push(
-    "- Hard lines: harm reduction, not DIY. For supervised prescription therapies we publish the dosing and reversal numbers competent programs already print, framed as literacy. Gray-market compounds get education and warning signs, never self-treatment protocols. No how-to for physically risky enhancement procedures.",
+    "- Hard lines: harm reduction, not DIY. For supervised prescription therapies, dose and adjustment stay with the prescriber. An erection lasting four hours is an emergency: /support sends readers to the emergency department and publishes no home treatment. Gray-market compounds get education and warning signs, never self-treatment protocols. No how-to for physically risky enhancement procedures.",
   );
   lines.push("");
 

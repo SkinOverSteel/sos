@@ -7,6 +7,18 @@ import { SITE } from "./site";
 export const TITLE_SUFFIX = ` | ${SITE.name}`;
 export const SEO_LIMITS = { titleMax: 60, descMin: 110, descMax: 160 } as const;
 
+/**
+ * The site-wide share image. A page that sets `openGraph` replaces the root
+ * layout's block, image included, so every page without its own
+ * opengraph-image.tsx has to name this one. Twitter falls back to it too.
+ */
+export const SITE_CARD = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Skin Over Steel: evidence-graded men's sexual health",
+};
+
 export type PageMetaInput = {
   /** Page title without the brand suffix (the layout template adds it). */
   title: string;
@@ -14,6 +26,8 @@ export type PageMetaInput = {
   /** Canonical path, e.g. "/learn/venous-leak". */
   path: string;
   type?: "website" | "article";
+  /** The route has its own opengraph-image.tsx. A named image would override it. */
+  ownCard?: boolean;
 };
 
 /**
@@ -21,12 +35,12 @@ export type PageMetaInput = {
  * so the three copies can never drift. Spread extra fields over the result
  * when a page needs more.
  */
-export function pageMetadata({ title, description, path, type = "website" }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, type = "website", ownCard = false }: PageMetaInput): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: SITE.url + path, siteName: SITE.name, type },
+    openGraph: { title, description, url: SITE.url + path, siteName: SITE.name, type, ...(ownCard ? {} : { images: [SITE_CARD] }) },
     twitter: { card: "summary_large_image", title, description },
   };
 }

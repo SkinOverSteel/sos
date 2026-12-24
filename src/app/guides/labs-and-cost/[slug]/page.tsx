@@ -1,3 +1,4 @@
+import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -62,6 +63,10 @@ export default async function LabCostGuidePage({
         url,
         description: guide.description,
         audience: { "@type": "Patient" },
+        inLanguage: "en-US",
+        dateModified: PAGE_DATES["/guides/labs-and-cost"],
+        isPartOf: { "@id": `${SITE.url}/#website` },
+        citation: guide.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })),
         author: { "@id": `${SITE.url}/#org` },
         publisher: { "@id": `${SITE.url}/#org` },
       },

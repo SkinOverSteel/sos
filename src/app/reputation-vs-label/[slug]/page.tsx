@@ -1,51 +1,14 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import * as cabergoline from "@/app/learn/cabergoline/Article";
-import * as arimidex from "@/app/learn/arimidex/Article";
-import * as clomid from "@/app/learn/clomid/Article";
-import * as pregnyl from "@/app/learn/pregnyl/Article";
-import * as marinol from "@/app/learn/marinol/Article";
-import * as epidiolex from "@/app/learn/epidiolex/Article";
-import * as provigil from "@/app/learn/provigil/Article";
-import * as lyrica from "@/app/learn/lyrica/Article";
-import * as xanax from "@/app/learn/xanax/Article";
-import * as ambien from "@/app/learn/ambien/Article";
-import * as depoTestosterone from "@/app/learn/depo-testosterone/Article";
-import * as genotropin from "@/app/learn/genotropin/Article";
-import * as cialis from "@/app/learn/cialis/Article";
-import * as vyleesi from "@/app/learn/vyleesi/Article";
-import * as suboxone from "@/app/learn/suboxone/Article";
-import * as vivitrol from "@/app/learn/vivitrol/Article";
-import * as xyrem from "@/app/learn/xyrem/Article";
-import * as methamphetamine from "@/app/learn/methamphetamine/Article";
-import * as spravato from "@/app/learn/spravato/Article";
-import * as viagra from "@/app/learn/viagra/Article";
 import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
 import { published } from "@/lib/reputation-vs-label/registry";
 import { editorialEntity, editorialPath, SITE } from "@/lib/site";
 import { EntryMeta } from "../EntryMeta";
+import { spotlightChanged, spotlights } from "../spotlights";
 
-const articles = {
-  cabergoline,
-  arimidex,
-  clomid,
-  pregnyl,
-  spravato, viagra, xyrem, methamphetamine,
-  marinol,
-  epidiolex,
-  provigil,
-  lyrica,
-  xanax,
-  ambien,
-  "depo-testosterone": depoTestosterone,
-  genotropin,
-  cialis,
-  vyleesi,
-  suboxone,
-  vivitrol,
-};
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -56,7 +19,7 @@ async function lookup({ params }: Props) {
   const { slug } = await params;
   const entry = published.find((item) => item.slug === slug);
   if (!entry) notFound();
-  return { entry, article: articles[entry.slug], path: `/reputation-vs-label/${slug}` };
+  return { entry, article: spotlights[entry.slug], path: `/reputation-vs-label/${slug}` };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -65,7 +28,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: entry.searchTitle ?? article.title,
     description: entry.searchDescription ?? entry.labelTruth,
     alternates: { canonical: path },
-    openGraph: { title: article.title, description: entry.labelTruth, url: SITE.url + path, type: "article" },
+    openGraph: { title: article.title, description: entry.labelTruth, url: SITE.url + path, siteName: SITE.name, type: "article", images: [SITE_CARD] },
   };
 }
 
@@ -81,7 +44,19 @@ export default async function Spotlight(props: Props) {
         "@context": "https://schema.org", "@type": "MedicalWebPage",
         name: title, url: SITE.url + path, description: entry.labelTruth,
         about: { "@type": "Drug", name: entry.brand, nonProprietaryName: entry.generic },
-        author: editorialEntity, lastReviewed: reviewed, citation,
+        audience: { "@type": "Patient" }, inLanguage: "en-US",
+        author: editorialEntity, reviewedBy: editorialEntity, publisher: { "@id": SITE.url + "/#org" },
+        lastReviewed: reviewed, dateModified: spotlightChanged(entry),
+        isPartOf: { "@type": "CollectionPage", name: "Reputation vs. Label", url: SITE.url + "/reputation-vs-label" },
+        citation: citation.map(({ name, url }) => ({ "@type": "CreativeWork", name, url })),
+      }} />
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Learn", item: SITE.url + "/learn" },
+          { "@type": "ListItem", position: 2, name: "Reputation vs. Label", item: SITE.url + "/reputation-vs-label" },
+          { "@type": "ListItem", position: 3, name: title },
+        ],
       }} />
       <header className="grid gap-4">
         <nav aria-label="Breadcrumb" className="sos-note">

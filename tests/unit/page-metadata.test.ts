@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageMetadata, seoProblems, TITLE_SUFFIX } from "@/lib/page-metadata";
+import { pageMetadata, seoProblems, SITE_CARD, TITLE_SUFFIX } from "@/lib/page-metadata";
 
 describe("pageMetadata", () => {
   it("keeps title and description identical across canonical, OG and Twitter", () => {
@@ -7,6 +7,12 @@ describe("pageMetadata", () => {
     expect(m.alternates?.canonical).toBe("/learn/venous-leak");
     expect(m.openGraph).toMatchObject({ title: "Venous leak", description: "d", url: "https://skinoversteel.com/learn/venous-leak", type: "article" });
     expect(m.twitter).toMatchObject({ title: "Venous leak", description: "d" });
+  });
+  it("names the site share image unless the route draws its own card", () => {
+    const base = { title: "t", description: "d", path: "/about" };
+    expect(pageMetadata(base).openGraph).toMatchObject({ images: [SITE_CARD] });
+    // A named image would override the route's opengraph-image.tsx.
+    expect(pageMetadata({ ...base, ownCard: true }).openGraph).not.toHaveProperty("images");
   });
 });
 
