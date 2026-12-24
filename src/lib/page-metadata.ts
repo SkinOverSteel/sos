@@ -28,6 +28,14 @@ export type PageMetaInput = {
   type?: "website" | "article";
   /** The route has its own opengraph-image.tsx. A named image would override it. */
   ownCard?: boolean;
+  /**
+   * Title for share cards (Open Graph, Twitter) when it differs from the search
+   * title: articles keep their full headline here and a shorter search title.
+   */
+  shareTitle?: string;
+  /** Article dates for og:article:published_time / modified_time. */
+  publishedTime?: string;
+  modifiedTime?: string;
 };
 
 /**
@@ -35,13 +43,20 @@ export type PageMetaInput = {
  * so the three copies can never drift. Spread extra fields over the result
  * when a page needs more.
  */
-export function pageMetadata({ title, description, path, type = "website", ownCard = false }: PageMetaInput): Metadata {
+export function pageMetadata({
+  title, description, path, type = "website", ownCard = false, shareTitle = title, publishedTime, modifiedTime,
+}: PageMetaInput): Metadata {
+  if (!path.startsWith("/")) throw new Error(`pageMetadata: path must be root-relative, got ${path}`);
+  const dates = type === "article" ? { ...(publishedTime && { publishedTime }), ...(modifiedTime && { modifiedTime }) } : {};
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: SITE.url + path, siteName: SITE.name, type, ...(ownCard ? {} : { images: [SITE_CARD] }) },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: {
+      title: shareTitle, description, url: SITE.url + path, siteName: SITE.name, type, ...dates,
+      ...(ownCard ? {} : { images: [SITE_CARD] }),
+    },
+    twitter: { card: "summary_large_image", title: shareTitle, description },
   };
 }
 

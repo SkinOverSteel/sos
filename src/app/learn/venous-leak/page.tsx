@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -17,23 +18,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("venous-leak");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Venous leak and erection loss",
   description: articleDescription,
-  alternates: { canonical: "/learn/venous-leak" },
-  openGraph: {
-    title: "Venous leak: when the problem is holding, not getting",
-    description: articleDescription,
-    url: `${SITE.url}/learn/venous-leak`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Venous leak: when the problem is holding, not getting",
-    description: articleDescription,
-  },
-};
+  path: "/learn/venous-leak",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Venous leak: when the problem is holding, not getting",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

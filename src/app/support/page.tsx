@@ -1,5 +1,5 @@
 import { PAGE_DATES } from "@/lib/page-dates";
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import { SteelPanel } from "@/components/Surfaces";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
@@ -10,24 +10,11 @@ import { SITE } from "@/lib/site";
 
 const emergencySummary = "Go to the emergency department now for an erection lasting 4 hours or longer or severe pain sooner. Sickle cell disease can require earlier care.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Get support now",
   description: emergencySummary,
-  alternates: { canonical: "/support" },
-  openGraph: {
-    title: "Get support now",
-    description: emergencySummary,
-    url: `${SITE.url}/support`,
-    siteName: SITE.name,
-    images: [SITE_CARD],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Get support now",
-    description: emergencySummary,
-  },
-};
+  path: "/support",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

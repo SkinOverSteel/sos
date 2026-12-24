@@ -1,5 +1,6 @@
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { LabsCallout } from "@/components/LabsCallout";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -26,23 +27,13 @@ const TOC = [
 
 const articleDescription = articleSummary("ed-workup");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The ED workup, start to finish",
   description: articleDescription,
-  alternates: { canonical: "/learn/ed-workup" },
-  openGraph: {
-    title: "The ED workup, start to finish",
-    description: articleDescription,
-    url: `${SITE.url}/learn/ed-workup`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The ED workup, start to finish",
-    description: articleDescription,
-  },
-};
+  path: "/learn/ed-workup",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

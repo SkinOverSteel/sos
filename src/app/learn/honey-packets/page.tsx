@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("honey-packets");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Hidden drugs in honey packets",
   description: articleDescription,
-  alternates: { canonical: "/learn/honey-packets" },
-  openGraph: {
-    title: "That $5 'horny honey' packet is unregulated Viagra",
-    description: articleDescription,
-    url: `${SITE.url}/learn/honey-packets`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "That $5 'horny honey' packet is unregulated Viagra",
-    description: articleDescription,
-  },
-};
+  path: "/learn/honey-packets",
+  type: "article",
+  ownCard: true,
+  shareTitle: "That $5 'horny honey' packet is unregulated Viagra",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

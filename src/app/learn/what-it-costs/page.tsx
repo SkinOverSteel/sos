@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("what-it-costs");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ED and testosterone treatment costs",
   description: articleDescription,
-  alternates: { canonical: "/learn/what-it-costs" },
-  openGraph: {
-    title: "What ED and testosterone treatment cost, from tests to refills",
-    description: articleDescription,
-    url: `${SITE.url}/learn/what-it-costs`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "What ED and testosterone treatment cost, from tests to refills",
-    description: articleDescription,
-  },
-};
+  path: "/learn/what-it-costs",
+  type: "article",
+  ownCard: true,
+  shareTitle: "What ED and testosterone treatment cost, from tests to refills",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

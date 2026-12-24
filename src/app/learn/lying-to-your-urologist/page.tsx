@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("lying-to-your-urologist");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Why men lie to their urologist",
   description: articleDescription,
-  alternates: { canonical: "/learn/lying-to-your-urologist" },
-  openGraph: {
-    title: "A brief history of men lying to their urologist",
-    description: articleDescription,
-    url: `${SITE.url}/learn/lying-to-your-urologist`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "A brief history of men lying to their urologist",
-    description: articleDescription,
-  },
-};
+  path: "/learn/lying-to-your-urologist",
+  type: "article",
+  ownCard: true,
+  shareTitle: "A brief history of men lying to their urologist",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

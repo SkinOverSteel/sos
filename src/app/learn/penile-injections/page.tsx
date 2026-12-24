@@ -2,6 +2,7 @@ import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -16,23 +17,14 @@ import { Prose } from "@/components/Prose";
 
 const summary = articleSummary("penile-injections");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Penile injections for ED",
   description: summary,
-  alternates: { canonical: "/learn/penile-injections" },
-  openGraph: {
-    title: "Penile injections, when pills aren't enough",
-    description: summary,
-    url: `${SITE.url}/learn/penile-injections`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Penile injections, when pills aren't enough",
-    description: summary,
-  },
-};
+  path: "/learn/penile-injections",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Penile injections, when pills aren't enough",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

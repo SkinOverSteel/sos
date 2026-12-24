@@ -1,4 +1,4 @@
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,12 +24,13 @@ async function lookup({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { entry, article, path } = await lookup(props);
-  return {
+  return pageMetadata({
     title: entry.searchTitle ?? article.title,
     description: entry.searchDescription ?? entry.labelTruth,
-    alternates: { canonical: path },
-    openGraph: { title: article.title, description: entry.labelTruth, url: SITE.url + path, siteName: SITE.name, type: "article", images: [SITE_CARD] },
-  };
+    path,
+    type: "article",
+    shareTitle: article.title,
+  });
 }
 
 export default async function Spotlight(props: Props) {

@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("apomorphine-troches");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Apomorphine's second act",
   description: articleDescription,
-  alternates: { canonical: "/learn/apomorphine-troches" },
-  openGraph: {
-    title: "Apomorphine's second act",
-    description: articleDescription,
-    url: `${SITE.url}/learn/apomorphine-troches`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Apomorphine's second act",
-    description: articleDescription,
-  },
-};
+  path: "/learn/apomorphine-troches",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

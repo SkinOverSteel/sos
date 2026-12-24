@@ -2,6 +2,7 @@ import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -16,23 +17,13 @@ import { Prose } from "@/components/Prose";
 
 const summary = articleSummary("stuck-cock-ring");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Stuck cock ring? Go to the ER now",
   description: summary,
-  alternates: { canonical: "/learn/stuck-cock-ring" },
-  openGraph: {
-    title: "Stuck cock ring? Go to the ER now",
-    description: summary,
-    url: `${SITE.url}/learn/stuck-cock-ring`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Stuck cock ring? Go to the ER now",
-    description: summary,
-  },
-};
+  path: "/learn/stuck-cock-ring",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -17,23 +18,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("low-desire-vs-ed");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Low desire vs. erectile dysfunction",
   description: articleDescription,
-  alternates: { canonical: "/learn/low-desire-vs-ed" },
-  openGraph: {
-    title: "Low desire vs. ED: wanting to, and being able to",
-    description: articleDescription,
-    url: `${SITE.url}/learn/low-desire-vs-ed`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Low desire vs. ED: wanting to, and being able to",
-    description: articleDescription,
-  },
-};
+  path: "/learn/low-desire-vs-ed",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Low desire vs. ED: wanting to, and being able to",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

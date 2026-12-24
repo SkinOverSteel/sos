@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("xiaflex-collagenase");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Xiaflex: the enzyme that eats the plaque",
   description: articleDescription,
-  alternates: { canonical: "/learn/xiaflex-collagenase" },
-  openGraph: {
-    title: "Xiaflex: the enzyme that eats the plaque",
-    description: articleDescription,
-    url: `${SITE.url}/learn/xiaflex-collagenase`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Xiaflex: the enzyme that eats the plaque",
-    description: articleDescription,
-  },
-};
+  path: "/learn/xiaflex-collagenase",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

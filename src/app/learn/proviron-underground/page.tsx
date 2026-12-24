@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("proviron-underground");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The Proviron underground",
   description: articleDescription,
-  alternates: { canonical: "/learn/proviron-underground" },
-  openGraph: {
-    title: "The Proviron underground",
-    description: articleDescription,
-    url: `${SITE.url}/learn/proviron-underground`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Proviron underground",
-    description: articleDescription,
-  },
-};
+  path: "/learn/proviron-underground",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

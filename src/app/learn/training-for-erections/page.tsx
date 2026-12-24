@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("training-for-erections");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Erections are trainable",
   description: articleDescription,
-  alternates: { canonical: "/learn/training-for-erections" },
-  openGraph: {
-    title: "Erections are trainable",
-    description: articleDescription,
-    url: `${SITE.url}/learn/training-for-erections`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Erections are trainable",
-    description: articleDescription,
-  },
-};
+  path: "/learn/training-for-erections",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

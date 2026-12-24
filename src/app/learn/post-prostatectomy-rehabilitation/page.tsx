@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -16,23 +17,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("post-prostatectomy-rehabilitation");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Erectile recovery after prostatectomy",
   description: articleDescription,
-  alternates: { canonical: "/learn/post-prostatectomy-rehabilitation" },
-  openGraph: {
-    title: "After prostatectomy: erectile recovery and treatment options",
-    description: articleDescription,
-    url: `${SITE.url}/learn/post-prostatectomy-rehabilitation`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "After prostatectomy: erectile recovery and treatment options",
-    description: articleDescription,
-  },
-};
+  path: "/learn/post-prostatectomy-rehabilitation",
+  type: "article",
+  ownCard: true,
+  shareTitle: "After prostatectomy: erectile recovery and treatment options",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

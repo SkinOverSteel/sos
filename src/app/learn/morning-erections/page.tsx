@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -17,23 +18,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("morning-erections");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "What morning erections can tell you",
   description: articleDescription,
-  alternates: { canonical: "/learn/morning-erections" },
-  openGraph: {
-    title: "Morning erections: the signal you wake up with",
-    description: articleDescription,
-    url: `${SITE.url}/learn/morning-erections`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Morning erections: the signal you wake up with",
-    description: articleDescription,
-  },
-};
+  path: "/learn/morning-erections",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Morning erections: the signal you wake up with",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

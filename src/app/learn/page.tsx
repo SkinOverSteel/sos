@@ -1,8 +1,7 @@
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import { topics, topicPath } from "@/lib/topics";
 import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
 import { EditorialFrame } from "@/components/EditorialFrame";
-import { SITE } from "@/lib/site";
 import { SituationMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
@@ -14,27 +13,11 @@ import { learnHubJsonLd } from "@/lib/jsonld";
 import { LibraryBrowser } from "@/components/LibraryBrowser";
 import { ROUTES } from "@/lib/routes";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Learn",
-  description:
-    "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
-  alternates: { canonical: "/learn" },
-  openGraph: {
-    title: "Learn",
-    description:
-      "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
-    url: `${SITE.url}/learn`,
-    siteName: SITE.name,
-    images: [SITE_CARD],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Learn",
-    description:
-      "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
-  },
-};
+  description: "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
+  path: "/learn",
+});
 
 export default function LearnHub() {
   const count = (grade: string) => articles.filter(a => a.grade === grade).length;

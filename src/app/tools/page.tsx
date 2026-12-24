@@ -1,31 +1,18 @@
 import { ToolIcon } from "@/components/ToolIcon";
-import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
 import { tools } from "@/lib/tools";
 import { JsonLd } from "@/components/JsonLd";
 import { toolsHubJsonLd } from "@/lib/jsonld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tools",
   description: "Use the SHIM self-check, testosterone calculator, assay grader, cost estimator and appointment sheet privately in your browser.",
-  alternates: { canonical: "/tools" },
-  openGraph: {
-    title: "Tools",
-    description:
-      "Private men's-health instruments: the SHIM (IIEF-5) erectile-function score, a bioavailable testosterone calculator, a treatment cost estimator, and a printable appointment sheet. They run in your browser. Some results are saved there for visit prep.",
-    url: `${SITE.url}/tools`,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tools",
-    description:
-      "Private men's-health instruments: the SHIM (IIEF-5) erectile-function score, a bioavailable testosterone calculator, a treatment cost estimator, and a printable appointment sheet. They run in your browser. Some results are saved there for visit prep.",
-  },
-};
+  path: "/tools",
+  ownCard: true,
+});
 
 export default function ToolsHub() {
   return (

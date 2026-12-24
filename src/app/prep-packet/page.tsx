@@ -1,29 +1,14 @@
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { PrepPacketView } from "@/components/PrepPacketView";
-import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Clinician Prep Packet for your visit",
   description: "Gather your SHIM score, testosterone estimates, medications and questions in a private, printable summary for your next appointment.",
-  alternates: { canonical: `${SITE.url}/prep-packet` },
-  openGraph: {
-    title: "Clinician Prep Packet | Patient Visit Summary",
-    description:
-      "Combine your SHIM score, calculated Free/Bioavailable Testosterone, medications, and clinician questions into a private, printable 1-page summary.",
-    url: `${SITE.url}/prep-packet`,
-    siteName: SITE.name,
-    images: [SITE_CARD],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Clinician Prep Packet | Patient Visit Summary",
-    description:
-      "Combine your SHIM score, calculated Free/Bioavailable Testosterone, medications, and clinician questions into a private, printable 1-page summary.",
-  },
-};
+  path: "/prep-packet",
+  shareTitle: "Clinician Prep Packet | Patient Visit Summary",
+});
 
 export default function PrepPacketPage() {
   return (

@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("pegym-decade");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Ten years of r/PEGym, so you don't have to",
   description: articleDescription,
-  alternates: { canonical: "/learn/pegym-decade" },
-  openGraph: {
-    title: "Ten years of r/PEGym, so you don't have to",
-    description: articleDescription,
-    url: `${SITE.url}/learn/pegym-decade`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Ten years of r/PEGym, so you don't have to",
-    description: articleDescription,
-  },
-};
+  path: "/learn/pegym-decade",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

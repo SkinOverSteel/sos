@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -16,23 +17,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("pde5-long-term");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "PDE5 inhibitors, long term",
   description: articleDescription,
-  alternates: { canonical: "/learn/pde5-long-term" },
-  openGraph: {
-    title: "PDE5 inhibitors, long term",
-    description: articleDescription,
-    url: `${SITE.url}/learn/pde5-long-term`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "PDE5 inhibitors, long term",
-    description: articleDescription,
-  },
-};
+  path: "/learn/pde5-long-term",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
