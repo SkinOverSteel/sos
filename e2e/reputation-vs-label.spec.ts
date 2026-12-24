@@ -30,7 +30,10 @@ for (const entry of published) {
     const article = page.locator("article");
     await expect(article).toContainText(entry.reputation);
     await expect(article).toContainText(entry.labelTruth);
-    const schema = JSON.parse(await article.locator('script[type="application/ld+json"]').textContent() ?? "");
+    const blocks = (await article.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
+    const schema = blocks.find(block => block["@type"] === "MedicalWebPage");
+    const trail = blocks.find(block => block["@type"] === "BreadcrumbList").itemListElement.map((crumb: { name: string }) => crumb.name);
+    expect(trail).toEqual([...await article.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link").allTextContents(), await article.locator("h1").textContent()]);
     const links = await article.locator('a[href^="https"]').evaluateAll(nodes => nodes.map(n => n.getAttribute("href")));
     expect(links).toEqual(schema.citation.map((source: { url: string }) => source.url));
     expect(links[0]).toContain(entry.dailymedSetId);

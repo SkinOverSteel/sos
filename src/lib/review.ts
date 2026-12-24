@@ -5,7 +5,12 @@ type Dated = Pick<Article, "published" | "reviewed" | "updated">;
 
 /** Latest day anything a reader sees changed. Feeds dateModified and the sitemap. */
 export function lastChanged({ published, reviewed, updated = "" }: Dated): string {
-  return [published, reviewed, updated].sort().at(-1)!;
+  return latest(published, reviewed, updated);
+}
+
+/** The most recent of several ISO days. */
+export function latest(...days: string[]): string {
+  return [...days].sort().at(-1)!;
 }
 
 export type ClinicianReview = {

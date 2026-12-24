@@ -1,3 +1,4 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -54,6 +55,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       description,
       url: `${SITE.url}${canonical}`,
       siteName: SITE.name,
+      images: [SITE_CARD],
       type: "website",
     },
     twitter: {
@@ -89,6 +91,8 @@ export default async function RegionMapPage({ params }: { params: Params }) {
     "@type": "Dataset",
     name: `Metabolic Infrastructure Index, ${name}`,
     url: `${SITE.url}/map/${region}`,
+    description: `Business locations in ${name} scored by density of testosterone clinics, GLP-1 prescribers, compounding pharmacies and strength gyms. Built from public registries; no data about residents.`,
+    dateModified: META.built,
     license: "https://creativecommons.org/licenses/by-nc/4.0/",
     creator: { "@id": `${SITE.url}/#org` },
     temporalCoverage: META.built,

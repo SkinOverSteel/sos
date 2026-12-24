@@ -1,3 +1,5 @@
+import { PAGE_DATES } from "@/lib/page-dates";
+import { SITE_CARD } from "@/lib/page-metadata";
 import { GRADES } from "@/lib/grade-definitions";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import type { Metadata } from "next";
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
       "How we grade evidence, check sources, credit reviewers, and correct errors.",
     url: `${SITE.url}/methodology`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {
@@ -36,7 +39,7 @@ const jsonLd = {
   description:
     "How Skin Over Steel grades evidence, sources claims, reviews content, discloses money, and issues corrections.",
   datePublished: "2026-08-04",
-  dateModified: "2026-12-24",
+  dateModified: PAGE_DATES["/methodology"],
   publisher: { "@id": `${SITE.url}/#org` },
 };
 

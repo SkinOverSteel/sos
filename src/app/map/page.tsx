@@ -1,3 +1,4 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import { MetroDot, MetroScale, MetroScore } from "@/components/nearme/MetroScore";
 import { StageMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
       "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
     url: `${SITE.url}/near-me`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {

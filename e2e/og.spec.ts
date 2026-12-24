@@ -56,3 +56,19 @@ test("every article and tool ships its own Open Graph card", async ({ page, requ
   }
   expect(failures, failures.join("\n")).toEqual([]);
 });
+
+test("pages outside the library share the site card and never claim to be the homepage", async ({ page, request }) => {
+  // City pages render on demand, so seo:check cannot see them.
+  for (const path of ["/support", "/trt/tx/houston", "/glp1/ca/los-angeles", "/map/tx", "/reputation-vs-label/viagra"]) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://skinoversteel.com" + path);
+    for (const tag of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      await expect(page.locator(tag)).toHaveAttribute("content", "https://skinoversteel.com/opengraph-image");
+    }
+  }
+  expect((await request.get("/opengraph-image")).headers()["content-type"]).toContain("image/png");
+  for (const path of ["/directory/compare", "/no-such-page"]) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  }
+});

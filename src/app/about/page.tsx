@@ -1,3 +1,5 @@
+import { PAGE_DATES } from "@/lib/page-dates";
+import { SITE_CARD } from "@/lib/page-metadata";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
       "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects.",
     url: `${SITE.url}/about`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {
@@ -31,6 +34,7 @@ const jsonLd = {
   "@type": "AboutPage",
   name: "About Skin Over Steel",
   url: `${SITE.url}/about`,
+  dateModified: PAGE_DATES["/about"],
   description:
     "Evidence-graded men's sexual-health education and a transparent provider directory.",
   publisher: { "@id": `${SITE.url}/#org` },

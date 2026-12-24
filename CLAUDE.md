@@ -157,6 +157,11 @@ community earns it.
   article against its sources; `updated` records any later edit to its words,
   FAQ or grade (`npm run articles:dates` compares both with git). Log grade
   changes and corrections in `changes`, which feeds /updates.
+- Pages outside /learn date their words in `src/lib/page-dates.ts`; it feeds the
+  sitemap and `dateModified`. It is an edit date: never publish `lastReviewed`
+  for a page with no recorded review.
+- A page that sets `openGraph` must name `SITE_CARD` or have its own
+  opengraph-image.tsx, plus its own canonical. `seo:check` fails otherwise.
 - A clinician byline needs a real, licensed person in src/lib/reviewers.ts who
   approved the current text. Never add a placeholder reviewer.
 - The Vault is flag-gated: with `VAULT_ENABLED` unset, no Vault route answers

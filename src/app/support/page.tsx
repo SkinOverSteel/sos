@@ -1,3 +1,5 @@
+import { PAGE_DATES } from "@/lib/page-dates";
+import { SITE_CARD } from "@/lib/page-metadata";
 import { SteelPanel } from "@/components/Surfaces";
 import { EmergencyNotice } from "@/components/EmergencyNotice";
 import type { Metadata } from "next";
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
     description: emergencySummary,
     url: `${SITE.url}/support`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {
@@ -38,6 +41,14 @@ const jsonLd = {
   },
   about: { "@type": "MedicalCondition", name: "Priapism" },
   audience: { "@type": "Patient" },
+  inLanguage: "en-US",
+  dateModified: PAGE_DATES["/support"],
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  // The two sources the page links to under "Sources & important note".
+  citation: [
+    { "@type": "CreativeWork", name: "NHS guidance on priapism and sickle cell disease", url: "https://www.nhs.uk/conditions/priapism-painful-erections/" },
+    { "@type": "CreativeWork", name: "EAU guidance on priapism", url: "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism" },
+  ],
   publisher: { "@id": `${SITE.url}/#org` },
 };
 

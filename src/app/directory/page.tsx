@@ -1,3 +1,4 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import { CompareBox, CompareSelection } from "./Selection";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { SITE } from "@/lib/site";
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
       "Compare licensed telemedicine providers and compounding pharmacies by published criteria.",
     url: `${SITE.url}/directory`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {

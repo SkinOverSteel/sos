@@ -1,3 +1,4 @@
+import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
 import { ToolShell } from "@/components/ToolShell";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -44,6 +45,7 @@ const jsonLd = {
   publisher: { "@id": `${SITE.url}/#org` },
   isPartOf: { "@type": "WebSite", "@id": `${SITE.url}/#website` },
   inLanguage: "en-US",
+  dateModified: PAGE_DATES["/tools/erectile-function-score"],
 };
 
 const breadcrumbLd = {

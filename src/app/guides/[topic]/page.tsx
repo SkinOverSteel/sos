@@ -1,3 +1,4 @@
+import { PAGE_DATES } from "@/lib/page-dates";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { topics, topicPath } from "@/lib/topics";
@@ -34,6 +35,8 @@ export default async function TopicPage({params}: Props) {
     <JsonLd data={{
       "@context": "https://schema.org", "@type": "CollectionPage",
       name: t.title, url: SITE.url + topicPath(t), description: t.description,
+      dateModified: PAGE_DATES["/guides"], inLanguage: "en-US",
+      isPartOf: { "@id": SITE.url + "/#website" }, publisher: { "@id": SITE.url + "/#org" },
       mainEntity: { "@type": "ItemList", itemListElement: reading.map((a, i) => ({
         "@type": "ListItem", position: i+1, name: a.title, url: SITE.url + "/learn/" + a.slug,
       })) },

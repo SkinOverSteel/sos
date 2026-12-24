@@ -1,3 +1,4 @@
+import { SITE_CARD } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { PrepPacketView } from "@/components/PrepPacketView";
 import { SITE } from "@/lib/site";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
       "Combine your SHIM score, calculated Free/Bioavailable Testosterone, medications, and clinician questions into a private, printable 1-page summary.",
     url: `${SITE.url}/prep-packet`,
     siteName: SITE.name,
+    images: [SITE_CARD],
     type: "website",
   },
   twitter: {

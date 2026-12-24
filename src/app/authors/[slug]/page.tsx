@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ReviewerProfile } from "@/components/ReviewerProfile";
-import { pageMetadata } from "@/lib/page-metadata";
+import { pageMetadata, SITE_CARD } from "@/lib/page-metadata";
 import { reviewers } from "@/lib/reviewers";
 import { JsonLd } from "@/components/JsonLd";
 import { articles } from "@/lib/articles";
@@ -19,6 +19,7 @@ const deskMetadata = {
     description: "How the Skin Over Steel editorial desk checks sources, grades evidence and identifies clinical reviewers.",
     url: editorialEntity.url,
     siteName: "Skin Over Steel",
+    images: [SITE_CARD],
     type: "website",
   },
   alternates: { canonical: editorialPath },
