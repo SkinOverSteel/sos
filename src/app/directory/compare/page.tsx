@@ -6,9 +6,9 @@ export const metadata = {title:"Compare providers", robots:{index:false}};
 
 export default function Page() {
   const listings = CATEGORY_ORDER.flatMap(rankedByCategory).map((provider) => {
-    const {slug,name,criteria,unmet,linkChecked,category,jurisdictions} = provider;
+    const {slug,name,criteria,unmet,linkChecked,category,jurisdictions,record} = provider;
     return {
-      slug,name,checked:linkChecked,category:CATEGORY_LABELS[category],jurisdictions,
+      slug,name,record,checked:linkChecked,category:CATEGORY_LABELS[category],jurisdictions,
       referral: providerLink(provider).isReferral,
       marks:TRUST_CRITERIA.map(({key}) => criteria[key] ? "✓" : unmet?.includes(key) ? "✗" : "–"),
     };
@@ -16,7 +16,7 @@ export default function Page() {
   return <article className="sos-container comparison">
     <a href="/directory">← Provider directory</a>
     <h1 className="sos-h1 my-6">Compare providers</h1>
-    <p className="sos-note">✓ Met · – Not published · ✗ Not met. Last checked refers to the provider link.</p>
+    <p className="sos-note">✓ Met · – Not published · ✗ Not met. “Link checked” is the day we last opened the provider’s site, not a review of the criteria. <a href="/directory">How we rank and who pays us</a></p>
     <Suspense fallback={<p>Loading comparison…</p>}>
       <Matrix listings={listings} criteria={TRUST_CRITERIA} />
     </Suspense>

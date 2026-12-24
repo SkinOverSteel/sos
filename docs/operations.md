@@ -165,6 +165,13 @@ Do it all in Stripe **test mode** first, on a Preview deployment.
 
 The [funding disclosure](https://skinoversteel.com/disclosure) covers referral fees. Hormone Panel handles lab comparisons and seller links. Keep directory entries editorial and link directly to the listed providers.
 
+Directory upkeep (`src/lib/providers.ts`):
+
+- `linkChecked` is the day a person opened the provider's site. Move it only then. The weekly link job fails when one is over 90 days old.
+- `record` holds regulator actions, newest first, linked to the regulator's own page. When rechecking a listing, search [FDA warning letters](https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters) and the state board. An empty record means we have not listed one, so never publish it as "none".
+- Points and grades come from `criteria` alone. Nothing records when each criterion was last verified, so the page doesn't claim a date.
+- Any link to hormonepanel.com needs `<PanelDisclosure />` beside it; `seo:check` fails without it.
+
 ## Near Me data (Vercel Blob)
 
 The Near Me map and lookup read ~40 MB of data shards (hex layers, POIs per

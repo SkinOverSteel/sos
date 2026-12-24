@@ -6,6 +6,7 @@ import "./journal-worksheets.css";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { PanelDisclosure } from "@/components/PanelDisclosure";
 import { Wordmark } from "@/components/Wordmark";
 import {
   type AssayInput,
@@ -276,6 +277,7 @@ export function AssayGrader() {
               Read your labs
             </Link>
           </div>
+          <PanelDisclosure />
 
           <p className="sos-note">
             This grades the <strong style={{ color: "var(--sos-text-md)" }}>panel</strong>,

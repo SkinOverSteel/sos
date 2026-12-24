@@ -124,7 +124,11 @@ for (const f of files) {
   const t = html.match(/<title>([\s\S]*?)<\/title>/);
   const title = t ? decode(t[1]) : "";
   const desc = metaContent(html, "name", "description");
-  pages.push({ route, title, desc, issues: [...problems(title, desc), ...identityProblems(route, html, dates)] });
+  const issues = [...problems(title, desc), ...identityProblems(route, html, dates)];
+  // A link to our revenue source needs its disclosure on the same page.
+  const body = html.replace(/<script\b[\s\S]*?<\/script>/g, "");
+  if (/href="https:\/\/hormonepanel\.com/.test(body) && !/sister site/.test(body)) issues.push("links to hormonepanel.com without saying it is our sister site (PanelDisclosure)");
+  pages.push({ route, title, desc, issues });
 }
 
 // Duplicates across indexable pages.

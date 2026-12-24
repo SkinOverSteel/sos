@@ -204,8 +204,7 @@ export function NearMeTool() {
           ))}
           <p className="sos-note" style={{ marginTop: 24 }}>
             Listings are businesses from public registries (NPI, CMS Open Payments, FDA and state
-            pharmacy licensing, OpenStreetMap), matched by specialty or name. A listing here is not an
-            endorsement, and a prescriber appearing here is not a recommendation to use one. See{" "}
+            pharmacy licensing, OpenStreetMap), matched by specialty or name. We have not reviewed them. See{" "}
             <Link prefetch={false} href="/near-me/methodology">how the map is built</Link>.
           </p>
         </div>
@@ -219,6 +218,12 @@ function stateBox(h: ZipHit): Bbox {
   // A ~3° window around the zip: enough to show the state layer's context.
   return { south: h.lat - 1.5, north: h.lat + 1.5, west: h.lon - 2, east: h.lon + 2 };
 }
+
+/** Where the directory scores the same kind of care. It has no GLP-1 or gym section. */
+const SCORED: Partial<Record<Kind, { href: string; label: string }>> = {
+  trt: { href: "/directory#telemedicine", label: "Prefer video? See telemedicine we score" },
+  pharmacy: { href: "/directory#pharmacy", label: "Filling by mail? See pharmacies we score" },
+};
 
 const categoryPaths: Record<Kind, string> = {
   trt: "M8 3h8v4H8zM9 7v2l-2 2v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8l-2-2V7M8 14h8",
@@ -235,6 +240,7 @@ function KindList({ kind, pool, lat, lon, inMetro }: { kind: Kind; pool: Poi[]; 
       <h2 className="sos-h2" style={{ marginBottom: 4 }}><Icon className="category-mark"><path d={categoryPaths[kind]} /></Icon>{KIND_LABELS[kind]}</h2>
       <p className="sos-note" style={{ marginBottom: 12 }}>
         Published range ${pub.low}–${pub.high}{pub.unit} · <Link prefetch={false} href={pub.href}>{pub.source}</Link>
+        {SCORED[kind] && <> · <Link prefetch={false} href={SCORED[kind].href}>{SCORED[kind].label}</Link></>}
       </p>
       {list.length === 0 ? (
         <EmptyState variant="inline">

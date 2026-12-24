@@ -220,7 +220,7 @@ export default function RetatrutidePage() {
           available, and the metabolic win is the kind that matters for men&apos;s
           sexual health. It has not earned a place in a gray-market order. Bring
           the goal, whether that is weight, metabolic health, or erections, to a{" "}
-          <Link href="/directory">licensed clinician</Link> who can work the
+          <Link href="/guides/finding-care">licensed clinician</Link> who can work the
           approved channel with you now.
         </Prose>
       </Section>

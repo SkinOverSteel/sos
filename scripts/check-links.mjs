@@ -35,6 +35,15 @@ async function worker() {
     await wait(1100);
   }
 }
+// The directory prints the day each link was last opened by hand. Flag old ones.
+const STALE_DAYS = 90;
+for (const { name, linkChecked } of providers.filter(passesGates)) {
+  const age = Math.floor((Date.now() - Date.parse(linkChecked ?? "")) / 864e5);
+  if (!(age <= STALE_DAYS)) {
+    console.error("Recheck directory listing", name, "last opened", linkChecked ?? "never");
+    process.exitCode = 1;
+  }
+}
 if (!process.argv.includes("--list")) {
   await Promise.all([worker(),worker()]);
   console.log({ missing, unknown, verified:links.size-missing-unknown });

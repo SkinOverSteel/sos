@@ -4,7 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { Field } from "@/components/Field";
 import { useState, useSyncExternalStore } from "react";
 import { annualQuote, emptyQuote, type QuoteAmounts } from "@/lib/provider-quote";
-import type { TrustCriterion } from "@/lib/providers";
+import type { RegulatorAction, TrustCriterion } from "@/lib/providers";
+import { ProviderRecord } from "../ProviderRecord";
 
 const markLabel: Record<string, string> = {"✓":"Met","–":"Not published","✗":"Not met"};
 
@@ -15,7 +16,7 @@ function subscribe(update: () => void) {
   return () => media.removeEventListener("change",update);
 }
 
-type Listing = {slug:string; name:string; marks:string[]; checked?:string; category:string; jurisdictions:string; referral:boolean};
+type Listing = {slug:string; name:string; marks:string[]; checked?:string; category:string; jurisdictions:string; referral:boolean; record?:RegulatorAction[]};
 
 export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustCriterion[]}) {
   const params = useSearchParams();
@@ -25,7 +26,7 @@ export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustC
   if (!selected.length) return <p className="my-6"><a href="/directory">Choose up to three providers in the directory.</a></p>;
 
   const names = selected.map(item => item.name);
-  const labels = [...criteria.map(({label,weight}) => <>{label}<small>Weight {weight}</small></>), "Last checked"];
+  const labels = [...criteria.map(({label,weight}) => <>{label}<small>Weight {weight}</small></>), "Link checked"];
   const values = selected.map(({marks,checked}) => [...marks,checked ?? "Unknown"]);
   const columns = mobile ? labels : names;
   const rows = mobile ? names : labels;
@@ -45,6 +46,7 @@ export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustC
       </tr>)}</tbody>
     </table>
   </div>
+  {selected.map(item => <ProviderRecord key={item.slug} name={item.name} record={item.record} />)}
   <QuoteComparison key={selected.map(item => item.slug).join("/")} selected={selected} criteria={criteria} />
   </>;
 }
@@ -108,6 +110,9 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
           {criteria.map(({key, label}, i) => <tr key={key}><th scope="row">{label}</th>
             {entries.map(({item}) => <td key={item.slug}>{markLabel[item.marks[i]]}</td>)}
           </tr>)}
+          {selected.some(item => item.record?.length) && <tr><th scope="row">Regulator record</th>{entries.map(({item}) =>
+            <td key={item.slug}>{item.record?.map(({body,date}) => <div key={date}>{body}, {date}</div>) ?? "None on our listing"}</td>
+          )}</tr>}
         </tbody>
         <tbody className="quote-costs">
           {(["monthly","fees","extras"] as const).map(key => <tr key={key}>
