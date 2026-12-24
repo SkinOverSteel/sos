@@ -4,10 +4,9 @@ What has to be true before `VAULT_ENABLED=true` goes to production, in order.
 The code is ready; everything open below needs an account, a decision or a
 person. Turning the flag on is the owner's call and nobody else's.
 
-Billing stays off (`VAULT_BILLING_ENABLED` unset). With it off there are no
-prices, no Checkout and no Stripe calls, and everyone who picks a handle gets a
-permanent founding membership. That promise can't be taken back later, so it is
-part of the decision to launch.
+The Vault is free and the app has no payment code. Everyone who picks a handle
+gets a permanent founding membership. That promise can't be taken back later, so
+it is part of the decision to launch.
 
 ## 1. Decide
 
@@ -49,7 +48,6 @@ part of the decision to launch.
       | `RESEND_API_KEY` | Resend sending key |
       | `EMAIL_FROM` | `Skin Over Steel <signin@skinoversteel.com>` |
       | `VAULT_ENABLED` | `true`, Preview first |
-      | `VAULT_BILLING_ENABLED` | leave unset |
 
       Changes to variables take effect on the next deployment, and `/`, `/log` and
       `/privacy` read the flag at build time. Always redeploy.

@@ -36,7 +36,6 @@ export default defineConfig({
     timeout: 60_000,
     env: {
       VAULT_ENABLED: "true",
-      VAULT_BILLING_ENABLED: "",
       DATABASE_URL: url,
       AUTH_SECRET: "test-only-secret-never-used-outside-this-suite",
       RESEND_API_KEY: "test",

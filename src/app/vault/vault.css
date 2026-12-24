@@ -26,8 +26,6 @@
 .sos-vault__list a:hover { color: var(--sos-copper); }
 .sos-vault__meta { font-family: var(--sos-mono); font-size: var(--sos-text-xs); color: var(--sos-text-lo); letter-spacing: .06em; text-transform: uppercase; }
 
-.sos-vault__price { font-family: var(--sos-mono); font-size: var(--sos-text-xl); color: var(--sos-text-hi); margin: 0; }
-.sos-vault__price small { font-size: var(--sos-text-sm); color: var(--sos-text-lo); }
 
 .sos-vault__row { display: flex; flex-wrap: wrap; gap: var(--sos-space-3); align-items: center; }
 .sos-vault__fields { display: grid; gap: 0 var(--sos-space-4); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }

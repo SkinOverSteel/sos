@@ -34,7 +34,7 @@ npm run test:e2e             # Playwright
 
 ## Docs
 
-- [Operations](docs/operations.md): scripts, env vars, API routes, the Vault, billing, Near Me data
+- [Operations](docs/operations.md): scripts, env vars, API routes, the Vault, Near Me data
 - [`CLAUDE.md`](CLAUDE.md): positioning, content lines, brand system
 - [`AGENTS.md`](AGENTS.md): agent notes and Next.js 16 conventions
 - [Field theme](docs/design/field-theme.md) · [Near Me methodology](docs/near-me/methodology.md) · [Security](SECURITY.md)

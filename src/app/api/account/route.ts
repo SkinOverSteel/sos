@@ -20,7 +20,7 @@ export async function DELETE(request: Request) {
   try {
     await deleteAccount(session.user.id);
   } catch {
-    return Response.json({ error: "The account couldn't be deleted. Try again." }, { status: 502 });
+    return Response.json({ error: "The account couldn't be deleted. Try again." }, { status: 500 });
   }
   await signOut({ redirect: false }).catch(() => {});
   return new Response(null, { status: 204 });

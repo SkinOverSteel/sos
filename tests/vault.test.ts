@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkHandle, suggestHandle, HANDLE_RE } from "../src/lib/vault/handle.ts";
-import { entitlementFromSubscription, hasVaultAccess } from "../src/lib/vault/entitlement.ts";
+import { FOUNDING, hasVaultAccess } from "../src/lib/vault/entitlement.ts";
 import { buildOutbound, isAllowedReturn, parseInbound, relayEmail, sign, verify } from "../src/lib/vault/discourse.ts";
 import { parseLabs, planImport, weeksSince, isIsoDate } from "../src/lib/vault/protocol-model.ts";
 import type { Log } from "../src/lib/log.ts";
@@ -31,33 +31,13 @@ test("handles: suggestions always pass validation", () => {
 
 /* ---- entitlements ---- */
 
-test("entitlement: active and trialing grant access; canceled and none don't", () => {
-  const now = new Date("2026-12-13T00:00:00Z");
-  const future = new Date("2027-01-13T00:00:00Z");
-  const past = new Date("2026-12-01T00:00:00Z");
-  assert.equal(hasVaultAccess({ status: "active", currentPeriodEnd: future }, now), true);
-  assert.equal(hasVaultAccess({ status: "trialing", currentPeriodEnd: null }, now), true);
-  assert.equal(hasVaultAccess({ status: "past_due", currentPeriodEnd: future }, now), true);
-  assert.equal(hasVaultAccess({ status: "past_due", currentPeriodEnd: past }, now), false);
-  for (const status of ["canceled", "unpaid", "incomplete", "incomplete_expired", "paused", "none"]) {
-    assert.equal(hasVaultAccess({ status, currentPeriodEnd: future }, now), false, status);
+test("entitlement: founding and active grant access; anything else doesn't", () => {
+  assert.equal(hasVaultAccess({ tier: "vault", status: "active" }), true);
+  assert.equal(hasVaultAccess({ tier: FOUNDING, status: "none" }), true);
+  for (const status of ["canceled", "unpaid", "paused", "none"]) {
+    assert.equal(hasVaultAccess({ tier: "vault", status }), false, status);
   }
-  assert.equal(hasVaultAccess(null, now), false);
-});
-
-test("entitlement: maps a subscription, period end from its items", () => {
-  const e = entitlementFromSubscription({
-    id: "sub_1",
-    status: "active",
-    customer: { id: "cus_1" },
-    items: { data: [{ current_period_end: 1_800_000_000 }, { current_period_end: 1_790_000_000 }] },
-  });
-  assert.deepEqual(e, {
-    stripeCustomerId: "cus_1",
-    stripeSubscriptionId: "sub_1",
-    status: "active",
-    currentPeriodEnd: new Date(1_800_000_000 * 1000),
-  });
+  assert.equal(hasVaultAccess(null), false);
 });
 
 /* ---- DiscourseConnect ---- */

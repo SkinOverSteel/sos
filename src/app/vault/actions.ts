@@ -24,9 +24,8 @@ import {
   parseLabs,
   scoreOrNull,
 } from "@/lib/vault/protocol-model";
-import { getStripe, priceId, type Interval } from "@/lib/vault/stripe";
 import { requireMember, requireViewer } from "@/lib/vault/viewer";
-import { billingEnabled, vaultEnabled } from "@/lib/vault/flags";
+import { vaultEnabled } from "@/lib/vault/flags";
 
 /**
  * Every Vault write. Each action re-checks the session and entitlement from
@@ -242,62 +241,6 @@ export async function importLocalLog(scope: string, json: string): Promise<Impor
   const result = await importRawLog(new DbLogRepo(getDb(), viewer.id), json);
   if (result.ok) revalidatePath("/vault");
   return result;
-}
-
-/* ---- billing ---- */
-
-async function origin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "skinoversteel.com";
-  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
-}
-
-export async function startCheckout(interval: Interval) {
-  if (!billingEnabled()) redirect("/vault");
-  const v = await requireViewer();
-  if (v.member) redirect("/vault");
-  const price = priceId(interval);
-  if (!price) redirect("/vault?billing=unavailable");
-
-  const db = getDb();
-  const stripe = getStripe();
-  let customer = v.entitlement?.stripeCustomerId ?? null;
-  if (!customer) {
-    // Email is shared with Stripe for receipts only; the handle is not.
-    const [u] = await db.select({ email: users.email }).from(users).where(eq(users.id, v.id));
-    const c = await stripe.customers.create({ email: u.email, metadata: { user_id: v.id } });
-    customer = c.id;
-    await db
-      .insert(entitlements)
-      .values({ userId: v.id, stripeCustomerId: customer, status: "none" })
-      .onConflictDoUpdate({ target: entitlements.userId, set: { stripeCustomerId: customer } });
-  }
-
-  const base = await origin();
-  const session = await stripe.checkout.sessions.create({
-    mode: "subscription",
-    customer,
-    client_reference_id: v.id,
-    line_items: [{ price, quantity: 1 }],
-    subscription_data: { metadata: { user_id: v.id } },
-    allow_promotion_codes: true,
-    success_url: `${base}/vault/welcome/billing?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${base}/vault`,
-  });
-  if (!session.url) redirect("/vault?billing=unavailable");
-  redirect(session.url);
-}
-
-export async function openPortal() {
-  const v = await requireViewer();
-  const customer = v.entitlement?.stripeCustomerId;
-  if (!customer) redirect("/vault/account");
-  const portal = await getStripe().billingPortal.sessions.create({
-    customer,
-    return_url: `${await origin()}/vault/account`,
-  });
-  redirect(portal.url);
 }
 
 /* ---- account deletion ---- */

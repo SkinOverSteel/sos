@@ -15,9 +15,9 @@ the impact you observed. We aim to acknowledge within a few business days.
 
 ## Dependency / supply-chain posture
 
-- Runtime (production) dependencies are tracked by Dependabot and bumped
-  promptly; see `.github/dependabot.yml`. GitHub Dependabot alerts remain
-  enabled for all dependencies, dev tooling included.
+- Dependencies are updated by hand: `npm outdated` and `npm audit` show what
+  is due. There are no automated version-update pull requests. GitHub's
+  security alerts are a repository setting, separate from this repo's files.
 - Next.js and React security releases are applied as a priority because the app
   is server-rendered (App Router). `package.json` holds the current
   versions.
