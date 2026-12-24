@@ -12,22 +12,26 @@ measure indexing or traffic.
 ## After deployment
 
 After a successful GitHub deployment to the Production environment,
-`.github/workflows/reliability.yml` checks the commit reported by
-`https://skinoversteel.com/api/health` and runs a phone journey through medication search, calculator results,
-the Log, cost comparison, a guide and the support page. It also checks
-that a guide question starts unchecked and appears on the appointment
-sheet once selected.
-It uses a fresh browser with synthetic values, blocks third-party requests,
-analytics and non-GET requests, and discards the context on exit. Check
-the **Production checks** run in GitHub Actions. A failure flags a release
-for investigation. It does not roll it back.
+`.github/workflows/reliability.yml` runs the same check twice. **smoke**
+uses Vercel's production address, `https://skinoversteelcom.vercel.app`, and
+must pass. **public domain** uses `https://skinoversteel.com`, through
+Cloudflare (see "When the public check returns HTTP 403"). Each checks the
+commit reported by `/api/health` and runs a phone journey through medication
+search, calculator results, the Log, cost comparison, a guide and the
+support page. It also checks that a guide question starts unchecked and
+appears on the appointment sheet once selected. It uses a fresh browser with
+synthetic values, blocks third-party requests, analytics and non-GET
+requests, and discards the context on exit. Check the **Production checks**
+run in GitHub Actions. A failure flags a release for investigation. It does
+not roll it back.
 
 For the same journey locally, run a production build, start Next on port
 3112 and run `LOCAL_SMOKE=1 node scripts/check-release.mjs` with the
-Playwright Chromium browser installed. A manual workflow run checks the
-production site without pinning an expected SHA and runs the link audit. The
-public health response still needs a seven-character commit ID. Redirects
-from the health endpoint or checked pages fail the release journey.
+Playwright Chromium browser installed. A manual workflow run uses the
+scripts from the branch it was started on, checks the production site
+without pinning an expected SHA and runs the link audit. The public health
+response still needs a seven-character commit ID. Redirects from the health
+endpoint or checked pages fail the release journey.
 
 ## Link maintenance
 
@@ -60,10 +64,15 @@ input is included. These buckets do not provide exact percentiles.
 
 ## When the public check returns HTTP 403
 
-CI runs the same phone journey locally on the built application before
-the full browser suite. The public check remains separate and must pass
-on the live domain. Compare the monitor time and any request IDs with the
-edge access logs. A 403 alone does not identify the denying service.
+CI runs the same phone journey locally on the built application before the
+full browser suite. Cloudflare challenges GitHub's shared runners, so on
+those the **public domain** job reports a challenge as a warning, "Public
+domain not verified", and passes. That says nothing about DNS, Cloudflare or
+the domain settings: check the site by hand if you changed them. Any other
+result, including a 403 without a challenge, a 5xx or the wrong commit,
+still fails. With `PRODUCTION_CHECK_RUNNER` set, a challenge fails too.
+Compare the monitor time and any request IDs with the edge access logs. A
+403 alone does not identify the denying service.
 
 Run `EXPECTED_SHA=$(git rev-parse HEAD) node scripts/check-release.mjs`
 from an approved network with Chromium installed and the deployed commit

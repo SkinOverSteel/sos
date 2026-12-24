@@ -7,18 +7,19 @@ on:
 permissions:
   contents: read
 jobs:
+  # The release journey, on Vercel's own production address. Must pass.
   smoke:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.deployment_status.state == 'success' &&
       github.event.deployment.environment == 'Production')
-    # Optional approved egress for the public-domain check only.
-    runs-on: ${{ vars.PRODUCTION_CHECK_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          # A manual run tests the branch it was started from.
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -28,6 +29,33 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/check-release.mjs
         env:
+          CHECK_TARGET: deployment
+          EXPECTED_SHA: ${{ github.event.deployment.sha }}
+  # The same journey through Cloudflare. Shared runners get a challenge, which
+  # is a warning; on an approved runner (PRODUCTION_CHECK_RUNNER) it fails.
+  public:
+    name: public domain
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ${{ vars.PRODUCTION_CHECK_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/check-release.mjs
+        env:
+          CHECK_TARGET: public
+          ALLOW_CHALLENGE: ${{ vars.PRODUCTION_CHECK_RUNNER && '0' || '1' }}
           EXPECTED_SHA: ${{ github.event.deployment.sha }}
   links:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
