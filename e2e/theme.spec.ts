@@ -134,13 +134,14 @@ test("reading and steel tokens meet the contrast floor in both themes", async ({
             const value = (luminance(token) + 0.05) / background;
             return Math.max(value, 1 / value);
           };
-          return { surface, body: ratio("text-md"), display: ratio("text-hi"),
+          return { surface, body: ratio("text-md"), quiet: ratio("text-lo"), display: ratio("text-hi"),
             control: ratio("line-control"), focus: ratio("signal") };
         });
       });
       for (const row of colors) {
         const context = selector + " " + row.surface + (dark ? " dark" : " light");
         expect(row.body, context).toBeGreaterThanOrEqual(7);
+        expect(row.quiet, context).toBeGreaterThanOrEqual(7);
         expect(row.display, context).toBeGreaterThanOrEqual(4.5);
         expect(row.control, context).toBeGreaterThanOrEqual(3);
         expect(row.focus, context).toBeGreaterThanOrEqual(3);

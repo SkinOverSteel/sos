@@ -184,6 +184,8 @@
     outline: 2px solid var(--sos-signal);
     outline-offset: 3px;
   }
+  /* The frame clips anything outside the map, so its ring sits inside. */
+  html[data-theme] body .map-plot > svg:focus-visible { outline-offset: -4px; }
   .reading-paper article { overflow-wrap: anywhere; }
   .sos-toc__link { scroll-margin-block: 5px; }
 }

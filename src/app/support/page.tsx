@@ -101,6 +101,16 @@ export default function SupportPage() {
 
         <MorseSOS style={{ margin: "34px 0" }} />
 
+        <Section title="Getting there">
+          <p style={pStyle}>
+            Don’t wait for the four-hour mark to set out. The NHS advises going
+            once an erection has lasted more than 3 to 4 hours. Don’t drive
+            yourself. Ask someone to take you or call an ambulance, and bring
+            the medicines you use. Don’t put ice or cold water on your penis.
+            It can make things worse, especially with sickle cell disease.
+          </p>
+        </Section>
+
         <Section title="What to tell the emergency team">
           <p style={pStyle}>
             Say when the erection began, whether it hurts and what medicines

@@ -8,7 +8,7 @@ reading locally. Header, footer and instruments stay steel in both settings.
 | --- | --- | --- | --- |
 | Background | #090a0c | #f3f1ec | #18191b |
 | Body | #b9c1cb | #3a3f45 | #dfdcd6 |
-| Quiet text | #8e98a4 | #535b64 | #bdbab6 |
+| Quiet text | #a3adb8 | #444b53 | #bdbab6 |
 | Copper | #d98a52 | #894212 | #e8a06a |
 | Keyboard focus | #5cc8e0 | #2e7d8c | #5cc8e0 |
 

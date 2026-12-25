@@ -9,7 +9,7 @@
   --sos-sans: var(--font-ibm-plex-sans, 'IBM Plex Sans'), system-ui, sans-serif;
   --sos-mono: "IBM Plex Mono", ui-monospace, monospace; /* compatibility with existing UI and data labels */
 
-  --sos-display: "Archivo", var(--sos-sans);
+  --sos-display: "Archivo", "Archivo Fallback", var(--sos-sans);
   --sos-display-weight: 780;
   --sos-display-width: 78%;
   --sos-display-track: -0.015em;
@@ -102,7 +102,7 @@
   --journal-panel: #EAE7E0;
   --journal-ink: #20252A;
   --journal-body: #3A3F45;
-  --journal-muted: #535B64;
+  --journal-muted: #444B53;
   --journal-accent: #894212;
   --journal-control: #6B737C;
   --journal-rule: rgb(58 63 69 / 20%);
@@ -134,7 +134,7 @@
   --sos-line-soft: #E6E9EB;
   --sos-text-hi: #1B2026;
   --sos-text-md: #242A31;
-  --sos-text-lo: #5C6873;
+  --sos-text-lo: #454F59;
   --sos-copper: #B15C24;
   --sos-copper-hot: #8A4519;
   --sos-copper-deep: #8A4519;
@@ -168,7 +168,7 @@
   --sos-line-control: #66707E; /* form-control border, ≥3:1 on E2 (WCAG 1.4.11) */
   --sos-text-hi: #ECEEF1;
   --sos-text-md: #B9C1CB;
-  --sos-text-lo: #8E98A4;
+  --sos-text-lo: #A3ADB8;
   --sos-copper: #d98a52;
   --sos-copper-hot: #e8a06a;
   --sos-copper-deep: #8b431d;
@@ -204,7 +204,7 @@
   --sos-steel-line-soft: #1E222A;
   --sos-on-steel-hi: #ECEEF1;
   --sos-on-steel: #B9C1CB;
-  --sos-on-steel-lo: #8E98A4;
+  --sos-on-steel-lo: #A3ADB8;
   --sos-copper-on-steel: #e8a06a;
   --sos-copper-on-steel-fill: #d98a52;
 }

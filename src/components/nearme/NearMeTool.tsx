@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadyForm } from "@/components/ReadyForm";
 import { Icon } from "@/components/graphics/Icon";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -135,7 +136,7 @@ export function NearMeTool() {
 
   return (
     <div>
-      <form
+      <ReadyForm
         onSubmit={(e) => {
           e.preventDefault();
           run(zip.trim());
@@ -177,7 +178,7 @@ export function NearMeTool() {
             {err}
           </ErrorState>
         )}
-      </form>
+      </ReadyForm>
 
       <HexMap
         showLegend

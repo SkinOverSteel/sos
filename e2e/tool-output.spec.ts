@@ -65,7 +65,8 @@ test("an eight-week log prints on one page", async ({ page }) => {
 });
 
 test("the cost estimator takes a typed price and asks for vials, never a dose", async ({ page }) => {
-  await page.goto("/tools/treatment-cost", { waitUntil: "networkidle" }); // Keys typed before React takes over are lost.
+  await page.goto("/tools/treatment-cost");
+  await expect(page.locator("form.sos-frame__body")).not.toHaveAttribute("inert"); // Locked until the script runs.
   await expect(await retype(page, "Price per tablet", "5")).toHaveValue("5");
   await expect(await retype(page, "Price per tablet", "")).toHaveValue("1");
   await page.getByRole("button", { name: "Tadalafil 5 mg daily" }).click();
@@ -83,7 +84,8 @@ test("the cost estimator takes a typed price and asks for vials, never a dose", 
 });
 
 test("the free T sheet keeps its date after an edit and leaves room for the draw", async ({ page }) => {
-  await page.goto("/tools/free-testosterone", { waitUntil: "networkidle" }); // Keys typed before React takes over are lost.
+  await page.goto("/tools/free-testosterone");
+  await expect(page.locator("form.sos-frame__body")).not.toHaveAttribute("inert"); // Locked until the script runs.
   await page.locator("#totalT").pressSequentially("500");
   await page.locator("#shbg").pressSequentially("40");
   await page.getByRole("button", { name: "Calculate free T" }).click();

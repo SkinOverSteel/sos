@@ -1489,17 +1489,6 @@ src/components/figures/Pde5Curves.tsx:103:94  Do not set 'fontSize' via inline s
 src/components/figures/Pde5Curves.tsx:108:90  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
 src/components/figures/Pde5Curves.tsx:111:92  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
 src/components/figures/Pde5Curves.tsx:138:67  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/PriapismDial.tsx:90:91  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/PriapismDial.tsx:107:86  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:71:96  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:76:89  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:79:100  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:85:92  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:105:94  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:124:139  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:133:90  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:136:90  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
-src/components/figures/TitrationStaircase.tsx:145:86  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
 src/components/figures/VenousLeakMap.tsx:109:94  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
 src/components/figures/VenousLeakMap.tsx:112:92  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
 src/components/figures/VenousLeakMap.tsx:115:72  Do not set 'fontSize' via inline style. Use a design token or component prop instead.
