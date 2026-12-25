@@ -1,5 +1,6 @@
 import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArticleShell } from "@/components/ArticleShell";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -16,23 +17,13 @@ const TITLE = "Lab checklists: testosterone baseline, on-therapy monitoring, ED 
 const DESCRIPTION =
   "Which blood tests belong to a testosterone baseline, to monitoring on testosterone therapy, and to an ED workup, each with a one-line reason and its source. A checklist to take to a clinician.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Testosterone and ED lab checklists",
   description: "Review lab checklists for testosterone testing, treatment monitoring and ED evaluation. Bring questions and cited sources to your visit.",
-  alternates: { canonical: "/labs" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE.url}/labs`,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-};
+  path: "/labs",
+  ownCard: true,
+  shareTitle: TITLE,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

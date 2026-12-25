@@ -1,5 +1,6 @@
 import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ToolShell } from "@/components/ToolShell";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -11,25 +12,13 @@ import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/treatment-cost`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ED and TRT cost calculator",
   description: "Compare annual costs for ED medication or testosterone therapy, including visits, lab work and supplies. Pin a quote to compare prices.",
-  alternates: { canonical: "/tools/treatment-cost" },
-  openGraph: {
-    title: "ED & TRT treatment-cost estimator",
-    description:
-      "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
-    url: `${SITE.url}/tools/treatment-cost`,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "ED & TRT treatment-cost estimator",
-    description:
-      "Add up the real stack of ED medication or testosterone therapy (labs, consult, medication, ancillaries) across pharmacy cash, discount card, prescriber-routed compounding, and clinic bundles, and see where the markup hides. Private, in-browser.",
-  },
-};
+  path: "/tools/treatment-cost",
+  ownCard: true,
+  shareTitle: "ED & TRT treatment-cost estimator",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

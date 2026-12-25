@@ -1,5 +1,5 @@
 import { PAGE_DATES } from "@/lib/page-dates";
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import type { Metadata } from "next";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -8,26 +8,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: "Learn how Skin Over Steel helps men prepare for clinical visits about erections, testosterone and side effects with articles and private tools.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About",
-    description:
-      "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects.",
-    url: `${SITE.url}/about`,
-    siteName: SITE.name,
-    images: [SITE_CARD],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About",
-    description:
-      "Skin Over Steel helps men prepare for a visit about erections, testosterone, or treatment side effects.",
-  },
-};
+  path: "/about",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

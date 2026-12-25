@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("telemedicine-visit");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "What a good telemedicine visit looks like",
   description: articleDescription,
-  alternates: { canonical: "/learn/telemedicine-visit" },
-  openGraph: {
-    title: "What a good telemedicine visit looks like",
-    description: articleDescription,
-    url: `${SITE.url}/learn/telemedicine-visit`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "What a good telemedicine visit looks like",
-    description: articleDescription,
-  },
-};
+  path: "/learn/telemedicine-visit",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

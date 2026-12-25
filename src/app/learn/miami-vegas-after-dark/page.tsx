@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { BackLink } from "@/components/SourcesCard";
 import { CitationLinks } from "@/components/CitationLinks";
 import { Callout } from "@/components/Callout";
@@ -18,23 +19,14 @@ import { Prose } from "@/components/Prose";
 const slug = "miami-vegas-after-dark";
 const article = articles.find(item => item.slug === slug)!;
 const canonical = "/learn/" + slug;
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Miami and Vegas nightlife for lifters",
   description: article.summary,
-  alternates: { canonical },
-  openGraph: {
-    title: article.title,
-    description: article.summary,
-    url: `${SITE.url}${canonical}`,
-    siteName: SITE.name,
-    type: "article" as const,
-  },
-  twitter: {
-    card: "summary_large_image" as const,
-    title: article.title,
-    description: article.summary,
-  },
-};
+  path: canonical,
+  type: "article",
+  ownCard: true,
+  shareTitle: article.title,
+});
 const toc = [
   { id: "weekend", label: "The weekend" },
   { id: "training", label: "The gym math" },

@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("trt-fertility");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "TRT and fertility before treatment",
   description: articleDescription,
-  alternates: { canonical: "/learn/trt-fertility" },
-  openGraph: {
-    title: "TRT and fertility: what to discuss before starting",
-    description: articleDescription,
-    url: `${SITE.url}/learn/trt-fertility`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TRT and fertility: what to discuss before starting",
-    description: articleDescription,
-  },
-};
+  path: "/learn/trt-fertility",
+  type: "article",
+  ownCard: true,
+  shareTitle: "TRT and fertility: what to discuss before starting",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

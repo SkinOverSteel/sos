@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -17,23 +18,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("hard-flaccid");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Hard flaccid syndrome and the evidence",
   description: articleDescription,
-  alternates: { canonical: "/learn/hard-flaccid" },
-  openGraph: {
-    title: "Hard flaccid syndrome: what's known, what isn't",
-    description: articleDescription,
-    url: `${SITE.url}/learn/hard-flaccid`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hard flaccid syndrome: what's known, what isn't",
-    description: articleDescription,
-  },
-};
+  path: "/learn/hard-flaccid",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Hard flaccid syndrome: what's known, what isn't",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

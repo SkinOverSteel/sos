@@ -1,7 +1,6 @@
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import { CompareBox, CompareSelection } from "./Selection";
 import { EditorialFrame } from "@/components/EditorialFrame";
-import { SITE } from "@/lib/site";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { StepHeader } from "@/components/StepHeader";
@@ -30,25 +29,13 @@ import { formatDate } from "@/lib/log";
 
 // Indexed only once live; kept out of nav + sitemap while in draft.
 export const metadata: Metadata = {
-  title: "Compare telehealth and pharmacy providers",
-  description: "Compare telemedicine providers and pharmacies by published criteria, see regulator records and check who pays us before you choose.",
+  ...pageMetadata({
+    title: "Compare telehealth and pharmacy providers",
+    description: "Compare telemedicine providers and pharmacies by published criteria, see regulator records and check who pays us before you choose.",
+    path: "/directory",
+    shareTitle: "Find a provider",
+  }),
   robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
-  alternates: { canonical: "/directory" },
-  openGraph: {
-    title: "Find a provider",
-    description:
-      "Compare licensed telemedicine providers and pharmacies by published criteria.",
-    url: `${SITE.url}/directory`,
-    siteName: SITE.name,
-    images: [SITE_CARD],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Find a provider",
-    description:
-      "Compare licensed telemedicine providers and pharmacies by published criteria.",
-  },
 };
 
 export default function DirectoryPage() {

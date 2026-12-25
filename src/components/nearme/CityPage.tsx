@@ -20,6 +20,7 @@ import {
   groupPoisByOrg,
   groupSpecialtyOnlyByZip,
   honestListingCount,
+  cityListingDescription,
   isSpecialtyOnlyName,
   sliceCityListPage,
   locationLabel,
@@ -89,7 +90,7 @@ export async function cityMetadata(kind: PageKind, state: string, slug: string, 
   const pageBit = page > 1 ? ` · page ${page}` : "";
   const meta: Metadata = {
     title: `${label} in ${c.city}, ${c.state}${pageBit}`,
-    description: `Explore ${label} in ${c.city}, ${c.state}. Check registry sources, compare listings and confirm services and fees before you book a visit.`,
+    description: cityListingDescription({ label, city: c.city, state: c.state, mii: c.mii, medianMii: nationalMedianCityMii(), page }),
   };
   // Canonical belongs on page 1 only. Later pages must not inherit the root
   // layout's homepage canonical, and must not claim to be the city URL.

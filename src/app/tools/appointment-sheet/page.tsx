@@ -1,5 +1,6 @@
 import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ToolShell } from "@/components/ToolShell";
 import Link from "next/link";
 import { AppointmentSheet } from "@/components/AppointmentSheet";
@@ -13,23 +14,13 @@ const TITLE = "Appointment sheet: what to bring to a urology or men's-health vis
 const DESCRIPTION =
   "Put what changed, your SHIM score, everything you take, the labs you have and your questions on one printed page before an erectile-function or testosterone appointment. Private: nothing is saved or sent.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Urology appointment preparation sheet",
   description: "Prepare a printable sheet with symptoms, medications and questions for a urology visit. Your entries stay in your browser.",
-  alternates: { canonical: "/tools/appointment-sheet" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: URL,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-};
+  path: "/tools/appointment-sheet",
+  ownCard: true,
+  shareTitle: TITLE,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

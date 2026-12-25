@@ -1,5 +1,6 @@
 import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -10,25 +11,12 @@ import { vaultEnabled } from "@/lib/vault/flags";
 
 const URL = `${SITE.url}/log`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The Log: a private protocol tracker",
   description: "Track a supervised protocol in your browser, compare lab readings, review weekly check-ins and print a summary for your clinician.",
-  alternates: { canonical: "/log" },
-  openGraph: {
-    title: "The Log: a private protocol tracker",
-    description:
-      "Track one supervised ED or testosterone protocol from baseline through weekly check-ins to outcome, entirely in your browser, and print a summary for your clinician.",
-    url: `${SITE.url}/log`,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Log: a private protocol tracker",
-    description:
-      "Track one supervised ED or testosterone protocol from baseline through weekly check-ins to outcome, entirely in your browser, and print a summary for your clinician.",
-  },
-};
+  path: "/log",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
@@ -16,23 +17,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("product-forms");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Medication forms and quality checks",
   description: articleDescription,
-  alternates: { canonical: "/learn/product-forms" },
-  openGraph: {
-    title: "What you're actually buying",
-    description: articleDescription,
-    url: `${SITE.url}/learn/product-forms`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "What you're actually buying",
-    description: articleDescription,
-  },
-};
+  path: "/learn/product-forms",
+  type: "article",
+  ownCard: true,
+  shareTitle: "What you're actually buying",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

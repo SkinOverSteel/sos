@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -17,23 +18,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("sleep-and-erections");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How sleep affects erections",
   description: articleDescription,
-  alternates: { canonical: "/learn/sleep-and-erections" },
-  openGraph: {
-    title: "Sleep and erections: the overnight connection",
-    description: articleDescription,
-    url: `${SITE.url}/learn/sleep-and-erections`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sleep and erections: the overnight connection",
-    description: articleDescription,
-  },
-};
+  path: "/learn/sleep-and-erections",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Sleep and erections: the overnight connection",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

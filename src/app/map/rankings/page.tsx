@@ -1,30 +1,19 @@
 import { MetroScale, MetroScore } from "@/components/nearme/MetroScore";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_SHORT, META, METROS } from "@/lib/nearme";
 import { Prose } from "@/components/Prose";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "US metro rankings for health access",
   description: "Compare access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and strength gyms across 20 US metro areas using public data.",
-  alternates: { canonical: "/map/rankings" },
-  openGraph: {
-    title: "Best US metros for men's metabolic health access, ranked",
-    description:
-      "The 20 street-scale metros ranked by the Metabolic Infrastructure Index: how much testosterone, GLP-1, compounding-pharmacy, and strength-gym access is actually within reach. A measure of infrastructure, not of the people who live there. Public sources; published methodology.",
-    url: `${SITE.url}/map/rankings`,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Best US metros for men's metabolic health access, ranked",
-    description:
-      "The 20 street-scale metros ranked by the Metabolic Infrastructure Index: how much testosterone, GLP-1, compounding-pharmacy, and strength-gym access is actually within reach. A measure of infrastructure, not of the people who live there. Public sources; published methodology.",
-  },
-};
+  path: "/map/rankings",
+  ownCard: true,
+  shareTitle: "Best US metros for men's metabolic health access, ranked",
+});
 
 const ranked = [...METROS].sort((a, b) => b.mii_us - a.mii_us || b.total - a.total);
 const jsonLd = {

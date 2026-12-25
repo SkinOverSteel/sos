@@ -1,4 +1,4 @@
-import { SITE_CARD } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MetroDot, MetroScale, MetroScore } from "@/components/nearme/MetroScore";
 import { StageMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
@@ -12,26 +12,11 @@ import { Prose } from "@/components/Prose";
 // /near-me is the single interactive HexMap surface (zip lookup + national
 // view). This page keeps the dataset index, rankings, and state/metro
 // directory, and points its canonical at that render path.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "US metabolic infrastructure map",
   description: "Explore access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and gyms across US states and 20 metro areas.",
-  alternates: { canonical: "/near-me" },
-  openGraph: {
-    title: "US metabolic infrastructure map",
-    description:
-      "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
-    url: `${SITE.url}/near-me`,
-    siteName: SITE.name,
-    images: [SITE_CARD],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "US metabolic infrastructure map",
-    description:
-      "The United States on a hex grid, each cell scored 0–100 by its density of testosterone clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms. Businesses only; public sources; published methodology. 20 metros at street scale, every state at county scale.",
-  },
-};
+  path: "/near-me",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

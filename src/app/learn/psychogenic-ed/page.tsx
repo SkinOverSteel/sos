@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,13 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("psychogenic-ed");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Performance anxiety and psychogenic ED",
   description: articleDescription,
-  alternates: { canonical: "/learn/psychogenic-ed" },
-  openGraph: {
-    title: "Performance anxiety and psychogenic ED",
-    description: articleDescription,
-    url: `${SITE.url}/learn/psychogenic-ed`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Performance anxiety and psychogenic ED",
-    description: articleDescription,
-  },
-};
+  path: "/learn/psychogenic-ed",
+  type: "article",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

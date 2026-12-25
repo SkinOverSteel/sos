@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -17,23 +18,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("pde5-lineup");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Comparing PDE5 inhibitors for ED",
   description: articleDescription,
-  alternates: { canonical: "/learn/pde5-lineup" },
-  openGraph: {
-    title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
-    description: articleDescription,
-    url: `${SITE.url}/learn/pde5-lineup`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
-    description: articleDescription,
-  },
-};
+  path: "/learn/pde5-lineup",
+  type: "article",
+  ownCard: true,
+  shareTitle: "The PDE5 line-up: sildenafil, tadalafil, and the rest",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

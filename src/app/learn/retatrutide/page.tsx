@@ -1,6 +1,7 @@
 import { ArticleShell, Section } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -18,25 +19,16 @@ const slug = "retatrutide";
 const title = "Retatrutide: what the TRIUMPH-1 trial found";
 const description = articleSummary("retatrutide");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Retatrutide trials and legal status",
-  description,
-  alternates: { canonical: `/learn/${slug}` },
-  openGraph: {
-    title,
-    description,
-    url: `${SITE.url}/learn/${slug}`,
-    siteName: SITE.name,
-    type: "article",
-    publishedTime: "2026-11-10",
-    modifiedTime: "2026-11-10",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-};
+  description: description,
+  path: `/learn/${slug}`,
+  type: "article",
+  ownCard: true,
+  shareTitle: title,
+  publishedTime: "2026-11-10",
+  modifiedTime: "2026-11-10",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

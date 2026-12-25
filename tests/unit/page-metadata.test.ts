@@ -29,3 +29,15 @@ describe("seoProblems", () => {
     expect(seoProblems("Ok", undefined)).toContain("description: missing");
   });
 });
+
+describe("pageMetadata paths", () => {
+  it("rejects an absolute URL as path (it would double the origin in og:url)", () => {
+    expect(() => pageMetadata({ title: "t", description: "d", path: "https://skinoversteel.com/x" })).toThrow(/root-relative/);
+  });
+  it("uses shareTitle for cards and keeps the search title", () => {
+    const m = pageMetadata({ title: "Short", description: "d", path: "/x", shareTitle: "Full headline" });
+    expect(m.title).toBe("Short");
+    expect(m.openGraph?.title).toBe("Full headline");
+    expect(m.twitter?.title).toBe("Full headline");
+  });
+});

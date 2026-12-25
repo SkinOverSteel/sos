@@ -1,5 +1,6 @@
 import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ToolShell } from "@/components/ToolShell";
 import { MorseSOS } from "@/components/MorseSOS";
 import Link from "next/link";
@@ -11,26 +12,13 @@ import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/erectile-function-score`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "SHIM questionnaire (IIEF-5) and PDF score",
-  description:
-    "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
-  alternates: { canonical: "/tools/erectile-function-score" },
-  openGraph: {
-    title: "SHIM score (IIEF-5): erectile function self-check",
-    description:
-      "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
-    url: `${SITE.url}/tools/erectile-function-score`,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "SHIM score (IIEF-5): erectile function self-check",
-    description:
-      "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
-  },
-};
+  description: "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
+  path: "/tools/erectile-function-score",
+  ownCard: true,
+  shareTitle: "SHIM score (IIEF-5): erectile function self-check",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

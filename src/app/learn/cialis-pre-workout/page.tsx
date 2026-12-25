@@ -1,6 +1,7 @@
 import { ArticleShell } from "@/components/ArticleShell";
 import { articleSummary } from "@/lib/articles";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MorseSOS } from "@/components/MorseSOS";
 import { ArticleMeta } from "@/components/ArticleMeta";
@@ -15,23 +16,14 @@ import { Prose } from "@/components/Prose";
 
 const articleDescription = articleSummary("cialis-pre-workout");
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cialis before a workout and the risks",
   description: articleDescription,
-  alternates: { canonical: "/learn/cialis-pre-workout" },
-  openGraph: {
-    title: "Why bodybuilders take Cialis as a pre-workout",
-    description: articleDescription,
-    url: `${SITE.url}/learn/cialis-pre-workout`,
-    siteName: SITE.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Why bodybuilders take Cialis as a pre-workout",
-    description: articleDescription,
-  },
-};
+  path: "/learn/cialis-pre-workout",
+  type: "article",
+  ownCard: true,
+  shareTitle: "Why bodybuilders take Cialis as a pre-workout",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

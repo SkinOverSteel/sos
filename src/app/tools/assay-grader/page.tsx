@@ -1,5 +1,6 @@
 import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ToolShell } from "@/components/ToolShell";
 import Link from "next/link";
 import { AssayGrader } from "@/components/AssayGrader";
@@ -12,26 +13,12 @@ import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/assay-grader`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blood panel assay grader",
-  description:
-    "Check how a lab measures testosterone. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
-  alternates: { canonical: "/tools/assay-grader" },
-  openGraph: {
-    title: "Blood panel assay grader",
-    description:
-      "Check how a lab measures testosterone. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
-    url: `${SITE.url}/tools/assay-grader`,
-    siteName: SITE.name,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blood panel assay grader",
-    description:
-      "Check how a lab measures testosterone. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
-  },
-};
+  description: "Check how a lab measures testosterone. LC-MS/MS vs. immunoassay for total T, calculated or equilibrium-dialysis vs. direct free T. Private, in-browser.",
+  path: "/tools/assay-grader",
+  ownCard: true,
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

@@ -1,5 +1,6 @@
 import { PAGE_DATES } from "@/lib/page-dates";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MorseSOS } from "@/components/MorseSOS";
@@ -24,23 +25,14 @@ export async function generateMetadata({
   const guide = getLabCostGuide(slug);
   if (!guide) return {};
   const canonical = `/guides/labs-and-cost/${guide.slug}`;
-  return {
+  return pageMetadata({
     title: guide.searchTitle,
     description: guide.description,
-    alternates: { canonical },
-    openGraph: {
-      title: guide.title,
-      description: guide.description,
-      url: `${SITE.url}${canonical}`,
-      siteName: SITE.name,
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: guide.title,
-      description: guide.description,
-    },
-  };
+    path: canonical,
+    type: "article",
+    ownCard: true,
+    shareTitle: guide.title,
+  });
 }
 
 export default async function LabCostGuidePage({
