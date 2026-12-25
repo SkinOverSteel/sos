@@ -19,7 +19,8 @@ for (const width of [320, 390, 1280]) {
         await expect(notice).toContainText("severe pain sooner");
         await expect(notice).toContainText("sickle cell disease");
       }
-      await expect(page.locator("main")).not.toContainText(/rescue ladder|pseudoephedrine|moment the event becomes ischemic/i);
+      // Rescue doses live on /support alone, below the emergency notice.
+      if (path !== "/support") await expect(page.locator("main")).not.toContainText(/rescue ladder|pseudoephedrine|moment the event becomes ischemic/i);
       await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /emergency department now/i);
     });
   }

@@ -27,11 +27,19 @@ test("the map shows where keyboard focus is", async ({ page }) => {
   await expect(map).toHaveCSS("outline-width", "2px");
 });
 
-test("support says to leave early, without a home treatment", async ({ page }) => {
+test("support prints sourced rescue doses that never delay the ER", async ({ page }) => {
   await page.goto("/support");
   const main = page.locator("main");
   await expect(main).toContainText("Don’t wait for the four-hour mark to set out");
   await expect(main).toContainText("Don’t drive yourself");
   await expect(main).toContainText("Don’t put ice or cold water on your penis");
-  await expect(main).not.toContainText(/squats|\bmg\b|\bmcg\b/i);
+  await expect(main).toContainText("Your prescriber’s sheet comes first");
+  await expect(main).toContainText("pseudoephedrine 30 mg");
+  await expect(main).toContainText("5 mg in the European guideline");
+  await expect(main).toContainText("no more than 1 mL (1,000 mcg) in total within one hour");
+  await expect(main).toContainText("Never let a step delay the ER");
+  await expect(main).not.toContainText(/apply ice|ice pack/i);
+  // The emergency instruction stays above every dose.
+  const text = await main.innerText();
+  expect(text.indexOf("Go to the nearest emergency department now")).toBeLessThan(text.indexOf("pseudoephedrine"));
 });
