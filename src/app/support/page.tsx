@@ -31,8 +31,10 @@ const jsonLd = {
   inLanguage: "en-US",
   dateModified: PAGE_DATES["/support"],
   isPartOf: { "@id": `${SITE.url}/#website` },
-  // The two sources the page links to under "Sources & important note".
+  // The sources the page links to under "Sources & important note".
   citation: [
+    { "@type": "CreativeWork", name: "Defy Medical: Trimix Priapism Instructions (2022)", url: "https://www.defymedical.com/wp-content/uploads/2022/06/Trimix-Priapism-Instructions.pdf" },
+    { "@type": "CreativeWork", name: "AUA/SMSNA Priapism Guideline (2022)", url: "https://pubmed.ncbi.nlm.nih.gov/35536142/" },
     { "@type": "CreativeWork", name: "NHS guidance on priapism and sickle cell disease", url: "https://www.nhs.uk/conditions/priapism-painful-erections/" },
     { "@type": "CreativeWork", name: "EAU guidance on priapism", url: "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism" },
   ],
@@ -94,7 +96,7 @@ export default function SupportPage() {
             once an erection has lasted more than 3 to 4 hours. Don’t drive
             yourself. Ask someone to take you or call an ambulance, and bring
             the medicines you use. Don’t put ice or cold water on your penis.
-            It can make things worse, especially with sickle cell disease.
+            It can make things worse, especially with sickle cell disease. [4]
           </p>
         </Section>
 
@@ -120,18 +122,73 @@ export default function SupportPage() {
           </p>
         </Section>
 
+        <Section title="Before four hours: the rescue steps on patient sheets">
+          <EvidenceBadge grade="emerging" />
+          <p style={{ ...pStyle, marginTop: "14px" }}>
+            These are for an erection after a prescribed penile injection.
+            They’re printed here so you can recognize them and check your own
+            paperwork. <strong style={strong}>Your prescriber’s sheet comes
+            first.</strong> If it differs, follow it. If you don’t have one,
+            call the prescribing team before you take anything.
+          </p>
+          <p style={{ ...pStyle, marginTop: "16px" }}>
+            <strong style={strong}>Skip these steps and get care now</strong> if
+            you have severe pain, sickle cell disease and a painful erection
+            lasting more than an hour, or an erection that may already have
+            lasted four hours. With heart disease, high blood pressure, a past
+            stroke or an MAOI antidepressant, don’t take these medicines unless
+            your prescriber has cleared them for you.
+          </p>
+          <ul style={ulStyle}>
+            <li style={liStyle}>
+              <strong style={strong}>Past 2 hours.</strong> Call your
+              prescribing team. Walk or climb stairs. One clinic’s sheet lists
+              one over-the-counter medicine, not both:{" "}
+              <strong style={strong}>pseudoephedrine 30 mg</strong> by mouth, or{" "}
+              <strong style={strong}>diphenhydramine 25 to 50 mg</strong> by
+              mouth, which can make you drowsy. [1]
+            </li>
+            <li style={liStyle}>
+              <strong style={strong}>Past 3 hours.</strong> Arrange your ride to
+              the ER. Use a rescue medicine only if it was prescribed to you for
+              this, in the amount on your label. Sheets differ.{" "}
+              <strong style={strong}>Terbutaline</strong> by mouth is 5 mg in
+              the European guideline. [2] The clinic’s sheet says 10 mg, then 5
+              to 10 mg after 15 minutes if needed. [1]{" "}
+              <strong style={strong}>Phenylephrine 0.1%</strong> is injected
+              into the penis, 0.25 mL (250 mcg) every 3 to 5 minutes, with no
+              more than 1 mL (1,000 mcg) in total within one hour. [1] The
+              guideline sets the same 1 mg limit, advises monitoring pulse and
+              blood pressure, and rules it out with poorly controlled high blood
+              pressure. [2]
+            </li>
+            <li style={liStyle}>
+              <strong style={strong}>At 4 hours, or with severe pain sooner.</strong>{" "}
+              Be at the ER. Stop trying to treat it at home, and tell staff what
+              you took, how much and when.
+            </li>
+          </ul>
+          <p style={{ ...pStyle, marginTop: "16px" }}>
+            Pills often don’t work. In trials of erections caused by injections,
+            terbutaline worked in 30 to 60% of people. [2] Never let a step
+            delay the ER.
+          </p>
+        </Section>
+
         <Section title="What happens at the hospital">
           <p style={pStyle}>
             The team checks blood flow. In ischemic priapism, trapped blood
             loses oxygen and can damage erectile tissue. Clinicians may drain
-            blood and give medicine to restore circulation while monitoring
-            your pulse and blood pressure. Some people need surgery.
+            blood and inject phenylephrine to restore circulation while
+            monitoring your pulse and blood pressure. If that fails, a surgeon
+            can open a drainage path, called a shunt. After more than 36 hours,
+            recovery of erections is unlikely. [3] Go even if it’s late.
             Learn <a href="/learn/priapism-clock" style={link}>why time matters</a>.
           </p>
         </Section>
 
       <p className="sos-note" style={{ marginTop: "24px" }}>
-        <strong>Safety correction</strong> · We removed a clinic-specific home treatment sequence. Individual instructions vary and must never delay emergency care.
+        <strong>Update</strong> · We restored the rescue doses we removed on December 15, 2026, and rechecked them against their sources. We left out ice, which the NHS warns against, and added the lower guideline dose of terbutaline.
       </p>
 
         {/* Source + disclaimer */}
@@ -164,8 +221,10 @@ export default function SupportPage() {
               color: "var(--sos-text-lo)",
             }}
           >
-            <a href="https://www.nhs.uk/conditions/priapism-painful-erections/">NHS guidance on priapism and sickle cell disease</a> and{" "}
-            <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism">EAU guidance on priapism</a>.
+            [1] <a href="https://www.defymedical.com/wp-content/uploads/2022/06/Trimix-Priapism-Instructions.pdf">Defy Medical patient sheet, 2022</a>.{" "}
+            [2] <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/priapism">EAU guidance on priapism</a>.{" "}
+            [3] <a href="https://pubmed.ncbi.nlm.nih.gov/35536142/">AUA/SMSNA Priapism Guideline (2022)</a>.{" "}
+            [4] <a href="https://www.nhs.uk/conditions/priapism-painful-erections/">NHS guidance on priapism and sickle cell disease</a>.
           </p>
         </div>
         </div>
@@ -180,6 +239,8 @@ const pStyle: React.CSSProperties = {
   lineHeight: 1.65,
   color: "var(--sos-text-md)",
 };
+const ulStyle: React.CSSProperties = { listStyle: "none", padding: 0, margin: "18px 0 0", display: "grid", gap: "16px" };
+const liStyle: React.CSSProperties = { ...pStyle, paddingLeft: "18px", borderLeft: "2px solid var(--sos-line)" };
 const strong: React.CSSProperties = {
   color: "var(--sos-text-hi)",
   fontWeight: 600,
