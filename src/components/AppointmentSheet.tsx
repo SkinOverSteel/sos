@@ -7,6 +7,7 @@ import { useId, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
+import { useReady } from "@/components/ReadyForm";
 import { topics } from "@/lib/topics";
 import { updatePacket } from "@/lib/prep-packet";
 
@@ -59,6 +60,7 @@ const localDate = () => new Date().toLocaleDateString("en-US", {
 
 export function AppointmentSheet() {
   const uid = useId();
+  const ready = useReady();
   const [situation, setSituation] = useState("");
   const [started, setStarted] = useState("");
   const [onset, setOnset] = useState("");
@@ -89,7 +91,7 @@ export function AppointmentSheet() {
   }
 
   return (
-    <div className="journal-calculator appointment-sheet" onChange={() => setSaved("idle")}>
+    <div className="journal-calculator appointment-sheet" inert={!ready} aria-busy={!ready} onChange={() => setSaved("idle")}>
       <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}><span className="sos-index-n">01</span> What is happening</h2>
         <label className="sos-label" htmlFor={`${uid}-sit`}>In your words</label>

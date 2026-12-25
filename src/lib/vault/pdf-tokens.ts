@@ -11,7 +11,7 @@ export const PDF_TOKENS = {
   "--sos-line": "#D5D9DC",
   "--sos-text-hi": "#1B2026",
   "--sos-text-md": "#242A31",
-  "--sos-text-lo": "#5C6873",
+  "--sos-text-lo": "#454F59",
   "--sos-copper": "#B15C24",
   "--sos-grade-established": "#37704F",
   "--sos-grade-emerging": "#83600F",

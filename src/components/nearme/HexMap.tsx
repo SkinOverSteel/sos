@@ -283,7 +283,7 @@ export function HexMap({
           aria-label="Hex map colored by Metabolic Infrastructure Index. Arrow keys pan, plus and minus zoom, Enter reads the nearest cell to the center."
           tabIndex={0}
           viewBox={`${vx} ${vy} ${vw} ${vh}`}
-          style={{ display: "block", width: "100%", height, cursor: dragging ? "grabbing" : "grab", outline: "none", touchAction: "none" }}
+          style={{ display: "block", width: "100%", height, cursor: dragging ? "grabbing" : "grab", touchAction: "none" }}
           onWheel={(e) => {
             e.preventDefault();
             const [fx, fy] = frac(e);

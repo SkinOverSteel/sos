@@ -7,7 +7,7 @@
  * `npm run articles:dates` compares every entry with git.
  */
 export const PAGE_DATES = {
-  "/support": "2026-12-21",
+  "/support": "2026-12-25",
   "/labs": "2026-12-16",
   "/log": "2026-12-24",
   "/prep-packet": "2026-12-21",

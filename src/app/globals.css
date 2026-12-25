@@ -20,6 +20,16 @@
   font-display: swap;
 }
 
+/* Titles are set in a condensed face. Until it loads, a full-width bold wraps
+   onto extra lines and the page jumps; this one is narrowed to match (Archivo at
+   78% width is 0.795 of Arial Bold). Names cover Windows, Apple, Android, Linux. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  font-weight: 100 900;
+  size-adjust: 79.5%;
+}
+
 @theme inline {
   --font-sans: var(--sos-sans);
   --font-serif: var(--sos-serif);
@@ -2270,6 +2280,8 @@ main:has(> :is(.sos-paper, .sos-journal-care)) {
 .sos-paper article :is(.sos-prose, .sos-lead) { max-width: var(--sos-measure); }
 /* Takeaways and sources keep the column widths they had before the body measure. */
 .sos-reading--solo :is(.sos-takeaways, .journal-sources) { max-width: 760px; }
+/* Taller tap area; inline padding leaves the line spacing alone. */
+.journal-sources a[href^="http"] { padding-block: 4px; }
 .sos-paper article.sos-container :is(.sos-takeaways, .journal-sources) { max-width: 712px; }
 @media (min-width: 1080px) {
   .sos-reading:not(.sos-reading--solo) :is(.sos-takeaways, .journal-sources) { max-width: 740px; }

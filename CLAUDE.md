@@ -156,6 +156,8 @@ registry is empty: docs/review/clinician-review.md).
 - A clinician sheet passes `ClinicianLetterhead` only the `grades` it shows.
   Prices and other non-clinical figures never carry an evidence badge.
 - Number fields hold what was typed until it is valid; never reset them midway.
+- Forms on prerendered pages stay `inert` until React is ready (`ReadyForm` or
+  `useReady`), so nothing typed early is lost.
 - Access rule: WRITES require `requireMember()`; READING your own records
   requires only `requireViewer()`. Never lock a member out of their own record
   for a lapsed membership. Never downgrade a `founding` entitlement.
@@ -184,7 +186,7 @@ registry is empty: docs/review/clinician-review.md).
 - Tests: `npm test` (node:test suites + Vitest with PGlite, in-memory
   Postgres running the real migrations); `npm run test:e2e` (Playwright);
   `npm run test:vault` (Playwright, flag on, disposable local Postgres).
-- Accessibility floor: body text ≥7:1 contrast on E0–E2, visible focus states,
+- Accessibility floor: body and quiet text ≥7:1 contrast on E0–E2, visible focus states,
   prefers-reduced-motion respected (Morse loading animation must degrade to
   static).
 
