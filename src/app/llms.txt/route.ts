@@ -1,4 +1,4 @@
-import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
+import { GRADES } from "@/lib/grade-definitions";
 import { SITE } from "@/lib/site";
 import { articles, type Article } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
@@ -157,7 +157,7 @@ function buildLlmsTxt(): string {
 
   lines.push("## About the evidence grades");
   lines.push(
-    `- Established: ${ESTABLISHED_DEFINITION} Emerging: early or mixed research. Anecdote: member n=1, fenced off. High risk: evidence points to injury.`,
+    `- ${GRADES.map(({ grade, short }) => `${GRADE_LABEL[grade]}: ${short}`).join(" ")}`,
   );
   lines.push(
     "- Hard lines: harm reduction, not DIY. For supervised prescription therapies, dose and adjustment stay with the prescriber. An erection lasting four hours is an emergency: /support sends readers to the emergency department and prints, with sources, the rescue doses found on patient sheets for prescribed injections. The prescriber’s own sheet comes first and no step may delay the ER. Gray-market compounds get education and warning signs, never self-treatment protocols. No how-to for physically risky enhancement procedures.",

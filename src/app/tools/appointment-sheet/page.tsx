@@ -12,7 +12,7 @@ import { Prose } from "@/components/Prose";
 const URL = `${SITE.url}/tools/appointment-sheet`;
 const TITLE = "Appointment sheet: what to bring to a urology or men's-health visit";
 const DESCRIPTION =
-  "Put what changed, your SHIM score, everything you take, the labs you have and your questions on one printed page before an erectile-function or testosterone appointment. Private: nothing is saved or sent.";
+  "Put what changed, your SHIM score, everything you take, the labs you have and your questions on one printed page before an erectile-function or testosterone appointment. Private: nothing is sent, and it saves in this browser only if you choose Save to Prep Packet.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Urology appointment preparation sheet",

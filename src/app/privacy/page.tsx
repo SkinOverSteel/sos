@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "December 24, 2026";
+const UPDATED = "December 27, 2026";
 const CONTACT = "privacy@skinoversteel.com";
 
 export default function PrivacyPage() {
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
       <div className="sos-card sos-card--deep" style={{ marginBottom: "8px" }}>
         <Prose size="base">
-          The self-check and testosterone calculator run in your browser. Their
+          The SHIM self-check and free testosterone calculator run in your browser. Their
           results can stay there after the tab closes. ZIP searches, report
           submissions, and waitlist signups work differently.
         </Prose>
@@ -39,13 +39,15 @@ export default function PrivacyPage() {
 
       <Section title="What stays in your browser">
         <Prose>
-          The self-check saves your erectile-function score, severity band, and
-          date. Calculating your own free testosterone saves the lab values,
+          The SHIM self-check saves your score, severity band and date. Calculating your own free testosterone saves the lab values,
           estimates and date. Free testosterone examples and research results
-          stay out of the packet. The cost tool saves a summary only when you
-          select Save to Prep Packet. All three use this browser’s Clinician Prep Packet.
-          Open the packet and choose Clear All Saved Data to remove it.
-          The Log stores its entries separately and has its own delete control.
+          stay out of the packet. The treatment cost estimator saves a summary
+          only when you select Save to Prep Packet. The appointment sheet is
+          stored only when you select Save to Prep Packet. All four use this
+          browser’s Clinician Prep Packet. The Log stores its entries separately
+          and has its own delete control. Open the packet and choose Clear All
+          Local Data to remove the packet, the Log and anything else this site
+          saved in this browser.
           Lab history is included in your downloaded Log backup. You can choose
           to show recent readings on the clinician sheet.
           On a shared device, anyone who can open the same browser profile may
@@ -139,7 +141,7 @@ export default function PrivacyPage() {
           library and tools landing pages, we also count broad ratings for
           loading speed, responsiveness and layout stability. These ratings
           exclude input values and clicked elements. We exclude the Log,{vault ? " Vault," : ""} appointment sheet,
-          prep packet, support, location tools and erectile function score
+          Prep Packet, support, location tools and SHIM self-check
           from page and event tracking. We strip query strings and fragments
           from analytics page URLs. Vercel Analytics is
           cookieless. It does not follow you across other sites, and it does

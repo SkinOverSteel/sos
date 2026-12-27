@@ -188,7 +188,7 @@ export function toolsHubJsonLd() {
     url: `${SITE.url}/tools`,
     dateModified: PAGE_DATES["/tools"],
     description:
-      "Private, browser-only self-assessment tools for men's sexual health. Nothing is stored or transmitted.",
+      "Private self-assessment tools for men's sexual health. They run in the browser and send nothing. Some results are saved in that browser.",
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: ORG_REF,
     mainEntity: {

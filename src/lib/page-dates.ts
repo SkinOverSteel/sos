@@ -11,7 +11,7 @@ export const PAGE_DATES = {
   "/labs": "2026-12-16",
   "/log": "2026-12-24",
   "/prep-packet": "2026-12-21",
-  "/tools": "2026-12-14",
+  "/tools": "2026-12-27",
   "/tools/erectile-function-score": "2026-12-24",
   "/tools/free-testosterone": "2026-12-24",
   "/tools/assay-grader": "2026-12-15",
@@ -23,14 +23,14 @@ export const PAGE_DATES = {
   "/directory": "2026-12-24",
   "/near-me": "2026-12-24",
   "/near-me/methodology": "2026-12-24",
-  "/methodology": "2026-12-24",
+  "/methodology": "2026-12-27",
   "/about": "2026-12-24",
   "/series": "2026-12-22",
   "/glossary": "2026-12-22",
   "/authors": "2026-12-24",
   "/accessibility": "2026-12-22",
-  "/disclosure": "2026-12-24",
-  "/privacy": "2026-12-24",
+  "/disclosure": "2026-12-27",
+  "/privacy": "2026-12-27",
 } as const;
 
 export type DatedPage = keyof typeof PAGE_DATES;

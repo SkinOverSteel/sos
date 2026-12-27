@@ -133,7 +133,7 @@ function rawModel(p: ProtocolRecord, handle: string, stamp: string): Omit<Clinic
     legend: [
       line("established", ESTABLISHED_DEFINITION),
       line("emerging", "Early or mixed research"),
-      line("anecdote", "Member experience, not clinical evidence"),
+      line("anecdote", "Personal experience, not clinical evidence"),
       line("high-risk", "Evidence points to injury"),
     ],
   };

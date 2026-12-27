@@ -58,7 +58,7 @@ export const tools: Tool[] = [
     slug: "appointment-sheet",
     title: "Appointment sheet",
     blurb:
-      "Print your symptoms, medications, lab results and questions on one page. The worksheet saves and sends nothing.",
+      "Print your symptoms, medications, lab results and questions on one page. Nothing is sent. It saves in this browser only if you choose Save to Prep Packet.",
     brief: "What changed, what you take, your labs and your questions, on one page to hand over.",
     kind: "Worksheet",
     status: "live",

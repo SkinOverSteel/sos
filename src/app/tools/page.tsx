@@ -19,8 +19,9 @@ export default function ToolsHub() {
     <div className="sos-container tools-index">
       <JsonLd data={toolsHubJsonLd()} />
       <HubLead step="measure" title={<>Tools for your <em>next visit</em></>}>
-        These tools run in your browser. The SHIM score and testosterone
-        calculator save results here so you can bring them to your appointment.
+        These tools run in your browser. SHIM scores and free testosterone
+        results save to the Prep Packet in this browser. Cost estimates and
+        appointment sheets save only if you choose.
       </HubLead>
 
       <div className="tool-grid">

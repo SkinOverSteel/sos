@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import { topics, topicPath } from "@/lib/topics";
-import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
+import { GRADES } from "@/lib/grade-definitions";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { SituationMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
@@ -21,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function LearnHub() {
   const count = (grade: string) => articles.filter(a => a.grade === grade).length;
+  const short = (grade: string) => GRADES.find(g => g.grade === grade)?.short;
   return (
     <div className="sos-container journal-index">
       <JsonLd data={learnHubJsonLd()} />
@@ -37,23 +38,23 @@ export default function LearnHub() {
           <dt>
             <EvidenceBadge grade="established" />
           </dt>
-          <dd>{ESTABLISHED_DEFINITION} {count("established")} of {articleCount} articles.</dd>
+          <dd>{short("established")} {count("established")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt>
             <EvidenceBadge grade="emerging" />
           </dt>
-          <dd>Early or mixed research. Promising, not settled. {count("emerging")} of {articleCount} articles.</dd>
+          <dd>{short("emerging")} {count("emerging")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt>
             <EvidenceBadge grade="anecdote" />
           </dt>
-          <dd>Member n=1 reports, fenced off from the evidence. {count("anecdote")} of {articleCount} articles.</dd>
+          <dd>{short("anecdote")} {count("anecdote")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt><EvidenceBadge grade="high-risk" /></dt>
-          <dd>Potential for harm. {count("high-risk")} of {articleCount} articles.</dd>
+          <dd>{short("high-risk")} {count("high-risk")} of {articleCount} articles.</dd>
         </div>
         <div className="sos-lib__legend-link">
           <dd>
