@@ -64,7 +64,7 @@ export default function SignalPage() {
 
       <Section title="Why the signal shows up here first">
         <Prose style={{ marginBottom: "12px" }}>
-          The same lining that runs through your heart&apos;s arteries (the
+          The same lining that runs through your heart’s arteries (the
           endothelium) runs through the arteries of the penis. When that lining
           starts to stiffen or fur with plaque, blood flow suffers everywhere. [3]
           But the penile arteries are <strong>smaller</strong>, so they choke

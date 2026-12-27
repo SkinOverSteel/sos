@@ -102,7 +102,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
       <Prose style={{ marginBottom: 22, maxWidth: "64ch" }}>
         {total} listed businesses on a hex grid.{" "}
         {r.metro
-          ? "Scored against this metro's own distribution, so the brightest hex is this metro's densest, and the grid refines to street scale as you zoom."
+          ? "Scored against this metro’s own distribution, so the brightest hex is this metro’s densest, and the grid refines to street scale as you zoom."
           : "Scored against the national distribution, so a bright hex here is bright anywhere. The gym layer covers the mapped metros only; elsewhere the three registry layers carry the score."}
       </Prose>
 

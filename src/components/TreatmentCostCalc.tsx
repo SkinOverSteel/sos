@@ -651,8 +651,8 @@ export function TreatmentCostCalc() {
             )}
             {track === "ed" && edChannel === "bundled" && (
               <Prose size="base" style={{ marginBottom: "14px" }}>
-                Same generic, priced per dose. Switch the channel to &quot;pharmacy + discount
-                card&quot; to see what the tablets cost without the subscription on top.
+                Same generic, priced per dose. Switch the channel to “pharmacy + discount
+                card” to see what the tablets cost without the subscription on top.
               </Prose>
             )}
 
@@ -673,7 +673,7 @@ export function TreatmentCostCalc() {
 
             <p className="sos-note">
               An <strong style={{ color: "var(--sos-text-md)" }}>estimate</strong>{" "}built from
-              public list prices and your inputs, not a quote. Prices move by pharmacy, ZIP code,
+              public list prices and your inputs, not a quote. Prices move by pharmacy, ZIP code
               and which generic is in stock. Cheapest is never gray-market; a licensed pharmacy
               behind the vial is part of what you are paying for.
             </p>
@@ -711,7 +711,7 @@ export function TreatmentCostCalc() {
                 {calc.total > 0 && <p><strong>Largest annual cost · {largest.k}</strong> {quoteQuestions[largest.k]}</p>}
                 <p>
                   Costs are market estimates, not clinical evidence. Drug, dose and channel
-                  are the prescriber&apos;s decisions.
+                  are the prescriber’s decisions.
                 </p>
               </ClinicianLetterhead>
             </div>

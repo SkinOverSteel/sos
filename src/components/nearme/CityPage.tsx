@@ -57,7 +57,7 @@ const COPY: Record<PageKind, { noun: string; article: { href: string; title: str
     intro: (c, st) =>
       `Clinics and practices in ${c}, ${st} whose NPI registry record is endocrinology, urology, preventive medicine, or a generalist listing that names hormones or testosterone. A listing means the registry says so, not that we checked the medicine.`,
     faq: [
-      { q: "Does a listing mean the clinic is good?", a: "No. It means a public registry lists the business under a relevant specialty, or its name says it treats hormones. Quality, pricing, and whether they run proper workups (labs twice, morning, before any prescription) is what the member reports and the evidence-graded articles are for." },
+      { q: "Does a listing mean the clinic is good?", a: "No. It means a public registry lists the business under a relevant specialty, or its name says it treats hormones. Quality, pricing and whether they run proper workups (labs twice, morning, before any prescription) is what the member reports and the evidence-graded articles are for." },
       { q: "What should a legitimate program do first?", a: "Two morning total-testosterone draws, SHBG, LH/FSH, hematocrit, PSA where indicated, and a conversation about fertility before any prescription. A clinic that prescribes on one afternoon draw is a warning sign." },
     ],
   },
@@ -67,7 +67,7 @@ const COPY: Record<PageKind, { noun: string; article: { href: string; title: str
     intro: (c, st) =>
       `Practices in ${c}, ${st} with an obesity-medicine NPI listing, a name that says medical weight loss, or a CMS Open Payments record tied to a GLP-1 product from Novo Nordisk or Eli Lilly. A payment record is a proxy for prescribing, not a judgment about the practice.`,
     faq: [
-      { q: "Why use Open Payments as a signal?", a: "It is the only public, business-level record of which practices have a relationship with the GLP-1 manufacturers. It is published by CMS under the Sunshine Act. We export the practice address only, never the recipient's name or the dollar amounts." },
+      { q: "Why use Open Payments as a signal?", a: "It is the only public, business-level record of which practices have a relationship with the GLP-1 manufacturers. It is published by CMS under the Sunshine Act. We export the practice address only, never the recipient’s name or the dollar amounts." },
       { q: "Compounded semaglutide: is it legal?", a: "Compounding is allowed only while the FDA lists a shortage or for a documented patient-specific need, and only from a pharmacy licensed in your state (503A) or registered with the FDA (503B). Rules differ by state; our pharmacy layer asserts licensure only, never the legality of a particular prescription. A vial from a website with no pharmacy license is not a pharmacy product." },
     ],
   },

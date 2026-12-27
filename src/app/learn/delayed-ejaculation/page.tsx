@@ -59,8 +59,8 @@ export default function DelayedEjaculationPage() {
         <Link href="/learn/premature-ejaculation">Premature ejaculation</Link>{" "}
         gets all the attention. Its opposite, taking a very long time to
         finish or not finishing at all, is the one men tend to mention
-        last, if ever, usually after everything else has been covered. It&apos;s
-        a real, recognized condition, it&apos;s often <em>fixable once it&apos;s
+        last, if ever, usually after everything else has been covered. It’s
+        a real, recognized condition, it’s often <em>fixable once it’s
         named</em>, and the single most common cause is sitting in the medicine
         cabinet.
       </p>
@@ -82,18 +82,18 @@ export default function DelayedEjaculationPage() {
           The AUA/SMSNA guideline describes acquired delayed ejaculation as a
           consistent, bothersome inability to ejaculate, or a markedly longer
           time to get there, despite adequate stimulation and the desire to
-          finish. Those last two clauses matter: this isn&apos;t about low
-          interest (that&apos;s{" "}
+          finish. Those last two clauses matter: this isn’t about low
+          interest (that’s{" "}
           <Link href="/learn/low-desire-vs-ed">low desire</Link>), and it
-          isn&apos;t about an unreliable erection (that&apos;s{" "}
+          isn’t about an unreliable erection (that’s{" "}
           <Link href="/learn/ed-workup">ED</Link>). The arousal and the erection
-          are working; the reflex at the end isn&apos;t firing. In its fullest
-          form, anejaculation, it doesn&apos;t happen at all. [1]
+          are working; the reflex at the end isn’t firing. In its fullest
+          form, anejaculation, it doesn’t happen at all. [1]
         </Prose>
         <Prose size="base">
           It can be lifelong or acquired, and it can be global (every situation)
           or situational (fine solo, stuck with a partner, or the reverse). That
-          pattern is diagnostic gold for a clinician, so it&apos;s worth noticing
+          pattern is diagnostic gold for a clinician, so it’s worth noticing
           before the appointment.
         </Prose>
       </section>
@@ -105,7 +105,7 @@ export default function DelayedEjaculationPage() {
         <ul className="sos-prose" style={{ fontSize: "16px", paddingLeft: "22px", marginBottom: "18px", display: "grid", gap: "10px" }}>
           <li>
             <strong>Start with medications.</strong> SSRIs are the most
-            common identifiable cause (the effect is common enough that they&apos;re
+            common identifiable cause (the effect is common enough that they’re
             used deliberately to slow premature ejaculation). Antipsychotics,
             opioids, and some blood-pressure drugs add to the list.
           </li>
@@ -125,16 +125,16 @@ export default function DelayedEjaculationPage() {
           </li>
           <li>
             <strong>Aging.</strong> Some lengthening of the time to ejaculate is a
-            normal part of getting older; it only becomes a &ldquo;disorder&rdquo;
-            when it&apos;s consistent and bothersome.
+            normal part of getting older; it only becomes a “disorder”
+            when it’s consistent and bothersome.
           </li>
         </ul>
         <Callout label="The medication conversation is a prescriber conversation">
           <Prose size="base" style={{ margin: 0 }}>
-            The guideline&apos;s advice when a drug is the likely culprit is to
+            The guideline’s advice when a drug is the likely culprit is to
             discuss a dose adjustment, a switch, or a staged change with the
             prescriber. The emphasis is deliberate: stopping an antidepressant
-            abruptly on your own can be genuinely harmful. Bring it up, don&apos;t
+            abruptly on your own can be genuinely harmful. Bring it up, don’t
             self-adjust.
           </Prose>
         </Callout>

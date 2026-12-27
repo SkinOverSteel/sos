@@ -55,18 +55,18 @@ export default function LowDesirePage() {
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         Two men open with the same line. <em>“Something’s wrong with my sex life.”</em>{" "}
         They have opposite problems. One wants sex and his body
-        won&apos;t cooperate. The other&apos;s body works, but the wanting is
+        won’t cooperate. The other’s body works, but the wanting is
         gone. Those are <strong>different systems</strong>, with different
         causes and different workups, and the single most useful thing you can
-        do before any appointment is figure out which one you&apos;re
+        do before any appointment is figure out which one you’re
         describing.
       </p>
 
       <KeyTakeaways
         items={[
           <><strong>Desire</strong> (wanting sex) and <strong>erectile function</strong> (getting and keeping an erection) are separate. Sort out which is the problem first.</>,
-          <>The quick test: with enough privacy and stimulation, is the <em>interest</em> there but the erection unreliable (that&apos;s ED), or is the <em>interest itself</em> missing (that&apos;s low desire)?</>,
-          <>Low testosterone is <em>one</em> cause of low desire, so guidelines say to check it, but desire doesn&apos;t track the number, and testosterone is not a reflex fix.</>,
+          <>The quick test: with enough privacy and stimulation, is the <em>interest</em> there but the erection unreliable (that’s ED), or is the <em>interest itself</em> missing (that’s low desire)?</>,
+          <>Low testosterone is <em>one</em> cause of low desire, so guidelines say to check it, but desire doesn’t track the number, and testosterone is not a reflex fix.</>,
           <>Depression, stress, relationships, sleep, alcohol and a long list of <strong>medications</strong> drive low desire at least as often as hormones.</>,
         ]}
       />
@@ -76,12 +76,12 @@ export default function LowDesirePage() {
           Two different systems
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
-          Desire is a <em>drive</em>, the brain&apos;s interest in sex,
+          Desire is a <em>drive</em>, the brain’s interest in sex,
           shaped by mood, hormones, context, and the relationship. [1] Erectile
           function is a <em>mechanism</em>, the vascular and nerve
-          plumbing that turns arousal into a usable erection. [2] They&apos;re
+          plumbing that turns arousal into a usable erection. [2] They’re
           linked (nothing kills interest like a run of failures, and nothing
-          softens an erection like wanting to leave), but they&apos;re
+          softens an erection like wanting to leave), but they’re
           not the same thing, and a workup that treats them as one misses.
         </Prose>
         <Prose size="base">
@@ -92,7 +92,7 @@ export default function LowDesirePage() {
           desire, anxiety, or context. If the interest is there but the erection
           is unreliable everywhere, that points at{" "}
           <Link href="/learn/ed-workup">the ED workup</Link>. If the interest
-          itself has quietly gone missing, that&apos;s low desire, and it leads
+          itself has quietly gone missing, that’s low desire, and it leads
           somewhere different.
         </Prose>
       </section>
@@ -106,23 +106,23 @@ export default function LowDesirePage() {
           is exactly why the guidelines say to check a morning testosterone
           level when libido is low, especially if it comes with other signs of
           deficiency (fatigue, loss of morning erections, low mood, body-composition
-          changes). [3] That part is settled. What&apos;s less intuitive is that
+          changes). [3] That part is settled. What’s less intuitive is that
           desire does <em>not</em> move neatly with the testosterone number,
           particularly in older men. The European guidance is explicit
-          that sexual desire doesn&apos;t directly track circulating testosterone
+          that sexual desire doesn’t directly track circulating testosterone
           in everyone. So a low libido is a reason to <strong>test</strong>, not
-          a diagnosis on its own, and a normal level doesn&apos;t close the book.
+          a diagnosis on its own, and a normal level doesn’t close the book.
         </Prose>
         <Callout label="The reflex to resist">
           <Prose size="base" style={{ margin: 0 }}>
-            &ldquo;Low drive, so take testosterone&rdquo; is the gray-market
+            “Low drive, so take testosterone” is the gray-market
             pitch, and it gets the logic backwards. Testosterone helps desire
             when the cause is a real, confirmed deficiency; in men whose levels
-            are normal it&apos;s not a reliable fix, and it carries its own risks
+            are normal it’s not a reliable fix, and it carries its own risks
             (fertility, hematocrit, and more, see{" "}
             <Link href="/learn/testosterone-therapy">testosterone therapy</Link>{" "}
             and <Link href="/learn/trt-high-hematocrit">the hematocrit issue</Link>).
-            That&apos;s why it belongs to a prescriber reading your labs, not a
+            That’s why it belongs to a prescriber reading your labs, not a
             vial you start on a hunch.
           </Prose>
         </Callout>
@@ -133,7 +133,7 @@ export default function LowDesirePage() {
           The rest of the list
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
-          Hormones are one lane; they&apos;re far from the only one. Low desire
+          Hormones are one lane; they’re far from the only one. Low desire
           is driven at least as often by things that never show up on a
           testosterone panel:
         </Prose>
@@ -147,7 +147,7 @@ export default function LowDesirePage() {
         <Prose size="base">
           Because the list is long and overlapping, the workup for low desire is
                     a candid history plus targeted blood work, not a single test. The
-          history only works if it&apos;s honest, which is the whole
+          history only works if it’s honest, which is the whole
           point of{" "}
           <Link href="/learn/lying-to-your-urologist">not editing the story you tell your clinician</Link>.
         </Prose>
@@ -159,9 +159,9 @@ export default function LowDesirePage() {
         </h2>
         <Prose>
           Name the problem before you chase a fix. If the interest is there and
-          the erection isn&apos;t, start with{" "}
+          the erection isn’t, start with{" "}
           <Link href="/learn/ed-workup">the ED workup</Link>. If the interest
-                    itself has faded, that&apos;s low desire, worth a real
+                    itself has faded, that’s low desire, worth a real
           evaluation, worth a testosterone check, and worth resisting the easy
           story that a single hormone is the answer. Either way, look for a
           clinician who takes the history seriously and tests before treating.

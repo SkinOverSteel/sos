@@ -22,7 +22,7 @@ const jsonLd = {
   url: `${SITE.url}/about`,
   dateModified: PAGE_DATES["/about"],
   description:
-    "Evidence-graded men's sexual-health education and a transparent provider directory.",
+    "Evidence-graded men’s sexual-health education and a transparent provider directory.",
   publisher: { "@id": `${SITE.url}/#org` },
 };
 

@@ -22,7 +22,7 @@ const jsonLd = {
   name: "How we review: editorial and evidence standards",
   url: `${SITE.url}/methodology`,
   description:
-    "How Skin Over Steel grades evidence, sources claims, reviews content, discloses money, and issues corrections.",
+    "How Skin Over Steel grades evidence, sources claims, reviews content, discloses money and issues corrections.",
   datePublished: "2026-08-04",
   dateModified: PAGE_DATES["/methodology"],
   publisher: { "@id": `${SITE.url}/#org` },
@@ -112,8 +112,8 @@ export default function MethodologyPage() {
       <Section id="corrections" title="Corrections">
         <Prose size="base">
           <a href="https://github.com/SkinOverSteel/sos/issues/new">Report an error on GitHub</a>.
-          Include the page URL, the sentence in question, and a source we can check.
-          Reports are public. Leave out names, lab reports, and personal health details.
+          Include the page URL, the sentence in question and a source we can check.
+          Reports are public. Leave out names, lab reports and personal health details.
         </Prose>
         <Prose size="base">
           We check the original source and publish material corrections on

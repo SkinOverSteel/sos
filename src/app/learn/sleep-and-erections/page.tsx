@@ -54,11 +54,11 @@ export default function SleepAndErectionsPage() {
 
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         A lot of the machinery behind an erection gets maintained while
-        you&apos;re asleep: the hormones, the blood-vessel health, the{" "}
+        you’re asleep: the hormones, the blood-vessel health, the{" "}
         <Link href="/learn/morning-erections">nighttime erections</Link>{" "}
-        themselves. So it&apos;s not a stretch that bad sleep shows up below the
+        themselves. So it’s not a stretch that bad sleep shows up below the
         belt. Two parts of this are well established, and one of them, sleep
-        apnea, is an important medical lead that&apos;s easy to miss.
+        apnea, is an important medical lead that’s easy to miss.
       </p>
 
       <KeyTakeaways
@@ -80,9 +80,9 @@ export default function SleepAndErectionsPage() {
           healthy young men restricted to about five hours of sleep for a week saw
           their daytime testosterone fall by roughly 10 to 15 percent, with the
           lowest levels in the afternoon, and they reported feeling worse as it
-          dropped. [1] It&apos;s a small study published as a research letter, so treat
+          dropped. [1] It’s a small study published as a research letter, so treat
           the exact number as preliminary rather than precise, but the
-          direction is consistent with what&apos;s known: chronic short sleep works
+          direction is consistent with what’s known: chronic short sleep works
           against the hormonal system that supports{" "}
           <Link href="/learn/low-desire-vs-ed">desire</Link> and tissue health.
           That makes sleep a real, and fixable, contributor rather than a vague

@@ -38,7 +38,7 @@ const jsonLd = {
   },
   mentions: [
     { "@type": "MedicalCondition", name: "Erectile dysfunction" },
-    { "@type": "MedicalCondition", name: "Peyronie's disease" },
+    { "@type": "MedicalCondition", name: "Peyronie’s disease" },
   ],
   audience: { "@type": "Patient" },
 };
@@ -65,7 +65,7 @@ export default function ShockwaveTherapyPage() {
         that a few sessions of sound energy can make the tissue itself grow
         new blood vessels and get <em>better</em>. That is an exciting
         idea, it has real trials behind it, and it has also become the most
-        aggressively marketed procedure in men&apos;s health, sold under brand
+        aggressively marketed procedure in men’s health, sold under brand
         names in strip-mall clinics for thousands of dollars cash. Both things
         are true at once. Here is how to hold them.
       </Prose>
@@ -196,7 +196,7 @@ export default function ShockwaveTherapyPage() {
         </Prose>
         <Prose size="base">
           Retreatment after the effect fades has been reported, and clinics
-          sell &ldquo;maintenance&rdquo; sessions on that basis, but there is
+          sell “maintenance” sessions on that basis, but there is
           no controlled evidence yet on whether a second course repeats the
           first.
         </Prose>
@@ -224,8 +224,8 @@ export default function ShockwaveTherapyPage() {
           The standardization problem is concrete. Trials differ on energy
           density, pulse count, session number, spacing, treatment sites, and
           device type, and nobody knows which of those matter. That makes it
-          impossible to say &ldquo;shockwave works&rdquo; the way one can say
-          &ldquo;tadalafil works,&rdquo; because there is no single thing
+          impossible to say “shockwave works” the way one can say
+          “tadalafil works,” because there is no single thing
           called shockwave being tested.
         </Prose>
       </section>
@@ -239,8 +239,8 @@ export default function ShockwaveTherapyPage() {
           used <strong>focused</strong>{" "}shockwave units: electrohydraulic,
           electromagnetic, or piezoelectric generators that converge a true
           shockwave at a set depth in the tissue. A large share of what is
-          sold in the US under names like GAINSWave and &ldquo;acoustic
-          wave therapy&rdquo; is delivered with{" "}
+          sold in the US under names like GAINSWave and “acoustic
+          wave therapy” is delivered with{" "}
           <strong>radial pressure wave</strong>{" "}devices, which use a
           pneumatic hammer to make a slower, unfocused pulse that dissipates
           at the surface. They are cheaper, they are cleared for
@@ -253,7 +253,7 @@ export default function ShockwaveTherapyPage() {
           Then the money. A course in the US commonly runs{" "}
           <strong>$2,000 to $6,000</strong>, cash, because nothing
           investigational is covered. That price is set by what men will pay
-          for the word &ldquo;cure,&rdquo; not by the cost of running a
+          for the word “cure,” not by the cost of running a
           machine, and it is the reason the treatment is so heavily marketed.
           Franchise clinics, chiropractors, and med-spas offer it alongside
           IV drips and testosterone pellets; some pair it with a
@@ -312,7 +312,7 @@ export default function ShockwaveTherapyPage() {
           randomized trial adding shockwave to early tadalafil found{" "}
           <Link href="/learn/post-prostatectomy-rehabilitation">no difference</Link> [9];
           in severe diabetic ED, where the two-year data show it washing out;
-          and for <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>{" "}
+          and for <Link href="/learn/peyronies-disease">Peyronie’s</Link>{" "}
           curvature, where a placebo-controlled trial found it relieved pain
           but did nothing to the bend. [10]
         </Prose>

@@ -11,7 +11,7 @@ const COPY: Record<Variant, { checklist: string; label: string; body: string }> 
     checklist: "baseline",
     label: "Where to get these drawn",
     body:
-      "The simplest route is a clinician's order. Bring previous results so you can decide together which tests to repeat.",
+      "The simplest route is a clinician’s order. Bring previous results so you can decide together which tests to repeat.",
   },
   monitoring: {
     checklist: "on-therapy",
@@ -21,7 +21,7 @@ const COPY: Record<Variant, { checklist: string; label: string; body: string }> 
   },
   inputs: {
     checklist: "baseline",
-    label: "Don't have these numbers yet?",
+    label: "Don’t have these numbers yet?",
     body:
       "You need total testosterone and SHBG; albumin is optional. Total testosterone is often ordered without SHBG, so ask your clinician for it by name.",
   },

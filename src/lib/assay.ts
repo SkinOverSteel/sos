@@ -50,7 +50,7 @@ export const TIER_LABEL: Record<AssayTier, string> = {
   strong: "Strong panel",
   workable: "Workable",
   thin: "Thin",
-  insufficient: "Can't anchor a workup",
+  insufficient: "Can’t anchor a workup",
 };
 
 /** Maps a tier to an existing evidence-grade color token (outline/text only). */
@@ -68,7 +68,7 @@ const HEADLINE: Record<AssayTier, string> = {
     "This panel covers the basics. A couple of additions would make the result worth more.",
   thin: "This panel has a gap that can mislead. Fix it before you pay.",
   insufficient:
-    "Without a total testosterone, there's no number to build a workup on.",
+    "Without a total testosterone, there’s no number to build a workup on.",
 };
 
 /**
@@ -94,7 +94,7 @@ export function gradeAssay(input: AssayInput): AssayResult {
         tone: "caution",
         title: "Total testosterone by immunoassay",
         detail:
-          "A direct immunoassay is least reliable precisely at the low end that matters for a workup. It's usable, but LC-MS/MS is the number to want.",
+          "A direct immunoassay is least reliable precisely at the low end that matters for a workup. It’s usable, but LC-MS/MS is the number to want.",
       });
       adds.push("Ask for total testosterone by LC-MS/MS (mass spectrometry).");
       break;
@@ -103,7 +103,7 @@ export function gradeAssay(input: AssayInput): AssayResult {
         tone: "caution",
         title: "Total testosterone method not stated",
         detail:
-          "When a panel won't name the assay, assume the cheaper immunoassay. Confirm it's LC-MS/MS before you rely on a borderline result.",
+          "When a panel won’t name the assay, assume the cheaper immunoassay. Confirm it’s LC-MS/MS before you rely on a borderline result.",
       });
       adds.push("Confirm the total-testosterone assay is LC-MS/MS, not a direct immunoassay.");
       break;
@@ -112,7 +112,7 @@ export function gradeAssay(input: AssayInput): AssayResult {
         tone: "flag",
         title: "No total testosterone",
         detail:
-          "Total testosterone is the number a diagnosis is built on. A panel without it can't anchor a workup, whatever else it includes.",
+          "Total testosterone is the number a diagnosis is built on. A panel without it can’t anchor a workup, whatever else it includes.",
       });
       adds.push("Add total testosterone — ideally by LC-MS/MS. Nothing else substitutes for it.");
       break;
@@ -124,7 +124,7 @@ export function gradeAssay(input: AssayInput): AssayResult {
       findings.push({
         tone: "good",
         title: "Free testosterone by equilibrium dialysis",
-        detail: "The reference method for the free fraction. Hard to beat when it's offered.",
+        detail: "The reference method for the free fraction. Hard to beat when it’s offered.",
       });
       break;
     case "calculated":
@@ -159,7 +159,7 @@ export function gradeAssay(input: AssayInput): AssayResult {
         tone: "caution",
         title: "Free-testosterone method not stated",
         detail:
-          "If it's a direct analog immunoassay, it's not worth much. A calculated free T from SHBG is the safer choice.",
+          "If it’s a direct analog immunoassay, it’s not worth much. A calculated free T from SHBG is the safer choice.",
       });
       break;
     case "absent":
@@ -169,7 +169,7 @@ export function gradeAssay(input: AssayInput): AssayResult {
           tone: "good",
           title: "Free T not needed separately",
           detail:
-            "With total T and SHBG you can calculate free testosterone yourself, so a separate free-T line isn't required.",
+            "With total T and SHBG you can calculate free testosterone yourself, so a separate free-T line isn’t required.",
         });
       }
       break;
@@ -188,9 +188,9 @@ export function gradeAssay(input: AssayInput): AssayResult {
       tone: "caution",
       title: "No SHBG",
       detail:
-        "Without SHBG you can't estimate free testosterone, and you lose a useful metabolic signal. It's often sold as an add-on.",
+        "Without SHBG you can’t estimate free testosterone, and you lose a useful metabolic signal. It’s often sold as an add-on.",
     });
-    adds.push("Add SHBG — it's what makes a borderline total testosterone interpretable.");
+    adds.push("Add SHBG — it’s what makes a borderline total testosterone interpretable.");
   }
 
   // --- Albumin: minor, only matters for a precise calculated free T. ---

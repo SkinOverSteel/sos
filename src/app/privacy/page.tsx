@@ -23,17 +23,17 @@ export default function PrivacyPage() {
         Privacy
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "16px" }}>
-        What we collect, and what we don&apos;t
+        What we collect, and what we don’t
       </h1>
       <p className="sos-note" style={{ marginBottom: "32px" }}>
-        Skin Over Steel&apos;s privacy policy. Last updated {UPDATED}.
+        Skin Over Steel’s privacy policy. Last updated {UPDATED}.
       </p>
 
       <div className="sos-card sos-card--deep" style={{ marginBottom: "8px" }}>
         <Prose size="base">
           The SHIM self-check and free testosterone calculator run in your browser. Their
           results can stay there after the tab closes. ZIP searches, report
-          submissions, and waitlist signups work differently.
+          submissions and waitlist signups work differently.
         </Prose>
       </div>
 
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
         </Prose>
         <Prose style={{ marginTop: "16px" }}>
           We use your email only to tell you when membership opens and to send the
-          occasional update. We do not sell, rent, or share your address, and you
+          occasional update. We do not sell, rent or share your address, and you
           can unsubscribe from any email in one click. The list is handled by{" "}
           <a href="https://buttondown.com" target="_blank" rel="noopener noreferrer">
             Buttondown
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
           <Prose>
             A Vault account holds a handle you choose, the email you sign in
             with, and the protocols you record: baselines, lab results you type
-            in, weekly check-ins, and outcomes. There is no real-name field. Your
+            in, weekly check-ins and outcomes. There is no real-name field. Your
             email is used only to send sign-in links and is never shown to other
             members. Signing in sets one strictly necessary session cookie.
             Sign-in links expire after 15 minutes. Sessions last up to 30 days
@@ -162,7 +162,7 @@ export default function PrivacyPage() {
 
       <Section title="What we do not do">
         <ul className="sos-prose" style={list}>
-          <li>We do not sell, rent, or trade your personal information. Ever.</li>
+          <li>We do not sell, rent or trade your personal information. Ever.</li>
           <li>We set no advertising or cross-site tracking cookies.</li>
           <li>We do not buy email lists, or add anyone who did not opt in.</li>
           {vault ? (
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
       <Section title="Your choices and rights">
         <Prose>
           You can unsubscribe from the waitlist at any time using the link in any
-          email. You can also ask us to show you, correct, or delete the email we
+          email. You can also ask us to show you, correct or delete the email we
           hold for you. Write to{" "}
           <a href={`mailto:${CONTACT}`}>{CONTACT}</a> and we will take care of it.
           We honor these requests wherever you live, including the access and

@@ -423,7 +423,7 @@ export function PrepPacketView() {
         <div>
           <h2 id={`${uid}-clear`} className="sos-packet__danger-title">Clear all local data</h2>
           <p className="sos-note">
-            Removes this packet, The Log, and everything else this site saved in this browser.
+            Removes this packet, The Log and everything else this site saved in this browser.
             It cannot be undone. Export or print first if you want a copy.
           </p>
         </div>
@@ -628,7 +628,7 @@ export function PrepPacketView() {
             {(
               [
                 ["whatChanged", "What changed", "e.g. morning erections fewer over 4 months"],
-                ["currentMeds", "Everything you take", "Prescribed, over the counter, and anything else"],
+                ["currentMeds", "Everything you take", "Prescribed, over the counter and anything else"],
                 ["duration", "How long", "e.g. about 6 months"],
               ] as const
             ).map(([field, label, ph]) => (
@@ -725,7 +725,7 @@ export function PrepPacketView() {
           <h2 id={`${uid}-qs`} className="sos-h2">Questions for your clinician</h2>
           <p className="sos-note">
             {isGenerated
-              ? "Suggested from what you entered, worded neutrally. Edit, remove, or add your own; your first change keeps the list as yours."
+              ? "Suggested from what you entered, worded neutrally. Edit, remove or add your own; your first change keeps the list as yours."
               : "Your list. Clear it to go back to the suggested questions."}
           </p>
           <ol className="sos-packet__qs">

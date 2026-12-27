@@ -15,7 +15,7 @@ import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = pageMetadata({
   title: "Learn",
-  description: "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence grades and cite named sources.",
+  description: "Plain-language men’s sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence grades and cite named sources.",
   path: "/learn",
 });
 

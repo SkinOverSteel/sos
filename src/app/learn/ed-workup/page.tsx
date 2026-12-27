@@ -21,7 +21,7 @@ import { Prose } from "@/components/Prose";
 
 const TOC = [
   { id: "the-path", label: "The five-step path" },
-  { id: "specialized", label: "When the basics aren't enough" },
+  { id: "specialized", label: "When the basics aren’t enough" },
   { id: "bottom-line", label: "The bottom line" },
 ];
 
@@ -129,7 +129,7 @@ export default function EdWorkupPage() {
             <Prose size="base">
               Blood work looks for treatable drivers and hidden risk at the same
               time: an early-morning <strong>testosterone</strong>{" "}(repeated if
-              it&apos;s low), <strong>blood sugar / HbA1c</strong>{" "}and{" "}
+              it’s low), <strong>blood sugar / HbA1c</strong>{" "}and{" "}
               <strong>lipids</strong>, and thyroid or prolactin when the picture
               calls for it. <Link href="/learn/read-your-labs">Read your labs</Link>{" "}
               decodes what each one means, and this is the step that quietly
@@ -148,7 +148,7 @@ export default function EdWorkupPage() {
               Now it gets named. The clinician sorts the cause into{" "}
               <strong>vascular, hormonal, neurological, medication-related, or
               psychological</strong>, most often a mix of a few. [3] That
-              classification isn&apos;t academic: it&apos;s the diagnosis every
+              classification isn’t academic: it’s the diagnosis every
               downstream decision rests on.
             </Prose>
           </div>
@@ -162,9 +162,9 @@ export default function EdWorkupPage() {
               Only now does treatment make sense, and it follows the cause.
               First-line <Link href="/learn/pde5-long-term">PDE5 inhibitors</Link>,{" "}
               <Link href="/learn/testosterone-therapy">testosterone</Link>{" "}if
-                            it&apos;s low, treating the metabolic or cardiovascular
+                            it’s low, treating the metabolic or cardiovascular
               risk the workup surfaced, and the lifestyle changes that
-              move erectile function. Matched to what&apos;s wrong, not picked
+              move erectile function. Matched to what’s wrong, not picked
               off a menu.
             </Prose>
           </div>
@@ -172,18 +172,18 @@ export default function EdWorkupPage() {
       </div>
 
       <section>
-        <h2 id="specialized">When the basics aren&apos;t enough</h2>
+        <h2 id="specialized">When the basics aren’t enough</h2>
         <Prose>
           Most men never need more than a history, an exam, and blood work. And
-          it&apos;s worth knowing that up front. A minority need more.{" "}
+          it’s worth knowing that up front. A minority need more.{" "}
           <strong>Specialized testing</strong>. Overnight erection monitoring
           (<Link href="/learn/nocturnal-tumescence-testing">nocturnal penile tumescence</Link>), a <strong><Link href="/learn/penile-doppler-ultrasound">penile duplex ultrasound</Link></strong>{" "}
           to look at blood flow directly, or an in-office{" "}
           <strong>injection test</strong>{" "}is reserved for specific situations:
           younger men, a history of pelvic trauma or surgery, curvature
-          (Peyronie&apos;s), or cases where first-line treatment fails and surgery
+          (Peyronie’s), or cases where first-line treatment fails and surgery
                     is on the table. If a service runs none of this and still
-          produces a prescription in ninety seconds, that&apos;s the tell in{" "}
+          produces a prescription in ninety seconds, that’s the tell in{" "}
           <Link href="/learn/telemedicine-visit">what a good telemedicine visit looks like</Link>.
         </Prose>
         <Figure
@@ -193,7 +193,7 @@ export default function EdWorkupPage() {
               How deep it goes. The first tier of story, exam, and labs
               is the whole workup for most men, and it is the tier that catches
               diabetes and heart risk. Each narrower tier is reserved for the
-              situations listed for that tier, which are the guideline&apos;s own
+              situations listed for that tier, which are the guideline’s own
               indications for specialized testing. Widths illustrative. [1]
             </>
           }
@@ -212,7 +212,7 @@ export default function EdWorkupPage() {
           <Link href="/near-me">look for a clinic nearby</Link>{" "}or{" "}
           <Link href="/directory">compare telemedicine providers</Link>. If you
           still need the pills afterward, that part is easy, and{" "}
-          <Link href="/learn/what-it-costs">cheaper than you&apos;d think</Link>.
+          <Link href="/learn/what-it-costs">cheaper than you’d think</Link>.
         </Prose>
       </section>
 

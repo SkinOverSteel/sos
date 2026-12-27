@@ -24,7 +24,7 @@ const jsonLd = {
   name: "Metabolic Infrastructure Index, United States",
   url: `${SITE.url}/map`,
   description:
-    "H3 hexagon scores of men's-health and metabolic business density: TRT clinics, GLP-1 prescribers, 503A/503B compounding pharmacies, strength gyms. Business locations only, no person-level data. National (r4–r5), per state (r6–r7), and per metro (r7–r9) layers.",
+    "H3 hexagon scores of men’s-health and metabolic business density: TRT clinics, GLP-1 prescribers, 503A/503B compounding pharmacies, strength gyms. Business locations only, no person-level data. National (r4–r5), per state (r6–r7), and per metro (r7–r9) layers.",
   license: "https://creativecommons.org/licenses/by-nc/4.0/",
   creator: { "@id": `${SITE.url}/#org` },
   temporalCoverage: META.built,

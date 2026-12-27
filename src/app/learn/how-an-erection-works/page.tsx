@@ -54,7 +54,7 @@ export default function HowAnErectionWorksPage() {
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         Almost every problem the rest of this library covers is a breakdown at
         one specific step of a process most men never had explained to them. So
-        here&apos;s the whole thing, start to finish, the wiring and the
+        here’s the whole thing, start to finish, the wiring and the
         plumbing, in plain language. Once you can see the steps, you can
         see <em>where</em> yours is failing, and why a given treatment targets
         the part it does.
@@ -115,7 +115,7 @@ export default function HowAnErectionWorksPage() {
               <p className="sos-step__title">The chemical switch: nitric oxide</p>
               <Prose size="base">
                 Those nerves (and the vessel lining itself) release{" "}
-                <strong>nitric oxide</strong>. It&apos;s the on-switch: it tells
+                <strong>nitric oxide</strong>. It’s the on-switch: it tells
                 the smooth muscle inside the chambers to relax. [1] This is the exact
                 step <Link href="/learn/pde5-lineup">PDE5 pills</Link> protect.
                 They keep the nitric-oxide signal working longer. Arousal
@@ -134,7 +134,7 @@ export default function HowAnErectionWorksPage() {
                 spongy spaces expand and the penis begins to swell and stiffen.
                 This is the first of the two jobs: <strong>getting blood in</strong>.
                 Narrowed, unhealthy arteries (the same ones heart disease
-                affects) can&apos;t deliver enough, which is why{" "}
+                affects) can’t deliver enough, which is why{" "}
                 <Link href="/learn/erectile-function-signal">erectile trouble can be an early warning sign</Link>.
               </Prose>
             </div>
@@ -176,14 +176,14 @@ export default function HowAnErectionWorksPage() {
           Where testosterone and the brain fit
         </h2>
         <Prose size="base">
-          Notice what <em>isn&apos;t</em> in the five steps: testosterone. It
+          Notice what <em>isn’t</em> in the five steps: testosterone. It
           matters. It drives <Link href="/learn/low-desire-vs-ed">desire</Link>{" "}
           and helps keep the penile tissue and nitric-oxide system healthy over
           time, but the mechanics of a single erection are mostly
-          arteries, nerves, and smooth muscle. That&apos;s why a man can have
+          arteries, nerves, and smooth muscle. That’s why a man can have
           perfectly normal testosterone and still have{" "}
           <Link href="/learn/ed-workup">ED</Link>, and why testosterone alone
-          often doesn&apos;t fix it. The brain, meanwhile, can override the whole
+          often doesn’t fix it. The brain, meanwhile, can override the whole
           sequence from the top: anxiety and stress tighten the very smooth muscle
           that needs to relax, which is how{" "}
           <Link href="/learn/psychogenic-ed">psychogenic ED</Link> works even when
@@ -197,7 +197,7 @@ export default function HowAnErectionWorksPage() {
           protect step 2, injections force steps 2 and 3, a constriction ring
           helps step 4, and the <Link href="/learn/ed-workup">workup</Link>{" "}
           exists to find which step is yours. [2] Knowing the sequence is what turns
-          &ldquo;it doesn&apos;t work&rdquo; into a specific, answerable question.
+          “it doesn’t work” into a specific, answerable question.
         </Prose>
       </Callout>
 

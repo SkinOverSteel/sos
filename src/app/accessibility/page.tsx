@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata({
   title: "Accessibility",
   path: "/accessibility",
-  description: "Read the Skin Over Steel accessibility target, keyboard shortcuts, map alternatives and known limitations, and report a barrier.",
+  description: "Read the Skin Over Steel accessibility target, keyboard shortcuts, map alternatives and known limitations and report a barrier.",
 });
 
 export default function Page() {

@@ -48,7 +48,7 @@ export default function LyingToYourUrologistPage() {
       </h1>
       <ArticleMeta
         slug="lying-to-your-urologist"
-        gradeNote="The nondisclosure literature is solid: large national surveys on what patients withhold and why, clinic studies on under-reported erectile dysfunction, and repeated surveys of steroid users' disclosure rates. The diagnostic consequences described here follow directly from guideline history-taking and drug labeling."
+        gradeNote="The nondisclosure literature is solid: large national surveys on what patients withhold and why, clinic studies on under-reported erectile dysfunction, and repeated surveys of steroid users’ disclosure rates. The diagnostic consequences described here follow directly from guideline history-taking and drug labeling."
       />
 
       <MorseSOS style={{ margin: "34px 0" }} />
@@ -56,10 +56,10 @@ export default function LyingToYourUrologistPage() {
       <Prose style={{ marginBottom: "40px" }}>
         Nobody walks into the exam room planning to lie. What happens is
         smaller and more human than that. The intake form asks for
-        &quot;current medications&quot; and you write down the blood pressure
+        “current medications” and you write down the blood pressure
         pill and leave off the two things from the internet. The doctor asks
-        how often it happens and you say &quot;sometimes,&quot; which is true in
-        the way that &quot;I drink socially&quot; is true. He asks about
+        how often it happens and you say “sometimes,” which is true in
+        the way that “I drink socially” is true. He asks about
         recreational drugs and the room goes quiet for a half-second longer
         than it should. Then the visit is over, seven minutes in, and he is
         writing a prescription for a problem you described instead of the one
@@ -82,13 +82,13 @@ export default function LyingToYourUrologistPage() {
               The real drug list
             </h3>
             <Prose size="base">
-              The generic sildenafil from a telehealth site that wasn&apos;t this
+              The generic sildenafil from a telehealth site that wasn’t this
               doctor. The tadalafil that arrives in a plain envelope. The
               compounded troche. The bremelanotide vial. The peptide that a guy
               with 4,000 posts swears by. And the supplement bag: the horny goat
-              weed, the &quot;natural&quot; capsule from the gas station that turns
+              weed, the “natural” capsule from the gas station that turns
               out, on FDA testing, to contain an unlabeled PDE5 inhibitor. [10]
-              &quot;Current medications&quot; on the form gets the pharmacy list.
+              “Current medications” on the form gets the pharmacy list.
               The rest stays home.
             </Prose>
           </div>
@@ -100,8 +100,8 @@ export default function LyingToYourUrologistPage() {
               This is the best-measured omission in the whole field. Pope and
               colleagues interviewed weight-lifters in 2004 and found that{" "}
               <strong>56% of steroid users had never told any physician</strong>,
-              and 40% trusted their dealer&apos;s information at least as much as
-              their doctor&apos;s. [5] Sixteen years later, Bonnecaze surveyed 2,385
+              and 40% trusted their dealer’s information at least as much as
+              their doctor’s. [5] Sixteen years later, Bonnecaze surveyed 2,385
               men who used anabolic steroids and got almost the identical
               number: <strong>56.1% had not disclosed</strong>, and of those who
               had, more than half felt discriminated against for it. [6] The
@@ -114,7 +114,7 @@ export default function LyingToYourUrologistPage() {
             </h3>
             <Prose size="base">
               Cocaine, MDMA, cannabis, and above all alkyl nitrites
-              (&quot;poppers&quot;), which a lot of men do not think of as a drug
+              (“poppers”), which a lot of men do not think of as a drug
               at all and so never mention. Alcohol gets the standard social
               discount. None of this is moral information. All of it is
               pharmacological information, and one item on this list is
@@ -127,7 +127,7 @@ export default function LyingToYourUrologistPage() {
               How often it actually fails, and when
             </h3>
             <Prose size="base">
-              &quot;Sometimes&quot; covers everything from one bad night to
+              “Sometimes” covers everything from one bad night to
               never-firm-in-two-years. Whether morning erections still happen,
               whether it works solo and fails with a partner, whether it works
               with one partner and not another, whether there is a pattern
@@ -167,31 +167,31 @@ export default function LyingToYourUrologistPage() {
           not wanting to be told to stop.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          That maps precisely onto the gray-market piece. Eisenberg&apos;s
+          That maps precisely onto the gray-market piece. Eisenberg’s
           national survey of adults who used both conventional and
           complementary therapies found that <strong>63% to 72% did not
           disclose at least one alternative therapy to their doctor</strong>, and
-          the reasons were not fear. They were &quot;it wasn&apos;t important for
-          the doctor to know&quot; (61%), &quot;the doctor never asked&quot; (60%),
-          &quot;none of the doctor&apos;s business&quot; (31%), and &quot;the
-          doctor would not understand&quot; (20%). [2] Swap &quot;alternative
-          therapy&quot; for &quot;the peptide from the forum&quot; and you have a
+          the reasons were not fear. They were “it wasn’t important for
+          the doctor to know” (61%), “the doctor never asked” (60%),
+          “none of the doctor’s business” (31%), and “the
+          doctor would not understand” (20%). [2] Swap “alternative
+          therapy” for “the peptide from the forum” and you have a
           near-perfect description of how a compounded troche or a research
           vial fails to make it onto the intake form: not hidden so much as
-          filed under irrelevant, with a side of &quot;he won&apos;t know what
-          it is anyway.&quot;
+          filed under irrelevant, with a side of “he won’t know what
+          it is anyway.”
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The steroid data adds the third motive, and it is the one the forums
           understand best: distrust of competence. In the Pope study, users
           rated physicians highly on general health, smoking, alcohol, and
           conventional drugs, and markedly lower on anabolic steroids
-          specifically. Bonnecaze&apos;s 2020 respondents rated physician
+          specifically. Bonnecaze’s 2020 respondents rated physician
           knowledge of steroids at about 4 out of 10. When a man believes the
           doctor knows less about the compound than he does, disclosure feels
           like volunteering for a lecture from someone less informed. Whether
           or not that belief is fair (and in a good sexual-medicine clinic it
-          usually isn&apos;t), it drives the silence.
+          usually isn’t), it drives the silence.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Then there is the chart. Anything you say becomes part of a record
@@ -214,14 +214,14 @@ export default function LyingToYourUrologistPage() {
           only a minority with erectile dysfunction seek treatment, with the
           youngest men (20 to 39) least likely, usually because they assumed it
           would go away. [4] The silence starts before the door, and the room
-          isn&apos;t built to break it.
+          isn’t built to break it.
         </p>
       </Section>
 
       <Section title="What each omission costs the workup">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Here is the part that should change your mind, because it changed
-          ours. The AUA guideline&apos;s first statement on erectile dysfunction
+          ours. The AUA guideline’s first statement on erectile dysfunction
           is that every man presenting with it should get{" "}
           <strong>a thorough medical, sexual, and psychosocial history</strong>,
           a physical exam, and selective lab testing. [8] The history is not the
@@ -244,11 +244,11 @@ export default function LyingToYourUrologistPage() {
               from your history: how severe the problem is, what you already
               respond to, what you took recently. Understate the severity and
               the first dose may be inadequate, producing a false
-              &quot;venous leak&quot; picture. Leave out that you took tadalafil
+              “venous leak” picture. Leave out that you took tadalafil
               yesterday (it lasts well over a day) and the response is read
-              against a baseline that isn&apos;t your baseline. Either way, a
+              against a baseline that isn’t your baseline. Either way, a
               test that costs real money and a needle produces a number that
-              doesn&apos;t mean what everyone thinks it means. The same logic
+              doesn’t mean what everyone thinks it means. The same logic
               runs through the whole{" "}
               <Link href="/learn/ed-workup">workup sequence</Link>: the history
               decides which tests are ordered at all.
@@ -264,8 +264,8 @@ export default function LyingToYourUrologistPage() {
               contraindicate nitrates in any form because the combination can
               drop blood pressure to unsafe levels. The patient information
               names the recreational versions explicitly: amyl nitrate, amyl
-              nitrite, butyl nitrate, &quot;poppers.&quot; [9] A man who uses poppers
-              and doesn&apos;t say so walks out with a prescription for a drug
+              nitrite, butyl nitrate, “poppers.” [9] A man who uses poppers
+              and doesn’t say so walks out with a prescription for a drug
               that has a stated, label-level danger with something already in
               his bedroom drawer. The doctor cannot warn about what he was not
               told. Same for a cardiac nitrate you forgot was a nitrate. Our{" "}
@@ -278,7 +278,7 @@ export default function LyingToYourUrologistPage() {
               Omit the steroids, hide a secondary hypogonadism
             </h3>
             <Prose size="base">
-              Anabolic steroid use suppresses the brain&apos;s own signal to the
+              Anabolic steroid use suppresses the brain’s own signal to the
               testes, and after a cycle ends that signal can stay suppressed
               for months or longer. The result, reviewed by Rahnema and
               Lipshultz in 2014, is anabolic steroid-induced hypogonadism: low
@@ -297,19 +297,19 @@ export default function LyingToYourUrologistPage() {
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
-              Omit the pattern, get the wrong &quot;psychogenic&quot; label
+              Omit the pattern, get the wrong “psychogenic” label
             </h3>
             <Prose size="base">
               Psychogenic erectile dysfunction is a real diagnosis and a
               treatable one, but it is also where vague histories go to die. A
-              young man who says &quot;sometimes&quot; and has a normal exam and
-              normal labs is, statistically, going to be told it&apos;s in his
+              young man who says “sometimes” and has a normal exam and
+              normal labs is, statistically, going to be told it’s in his
               head. If the actual pattern is that morning erections have
               disappeared, that it fails solo as well as with a partner, and
               that he is three months out from a steroid cycle, that label is
               wrong and the vascular or hormonal cause goes unworked-up. If
               the actual pattern is that it works fine solo and only fails
-              with partners, that&apos;s a different and{" "}
+              with partners, that’s a different and{" "}
               <Link href="/learn/psychogenic-ed">genuinely psychogenic</Link>{" "}
               picture, and the clinician who hears it can skip an unneeded
               Doppler. Both mistakes come from the same missing sentence. The
@@ -340,8 +340,8 @@ export default function LyingToYourUrologistPage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The chart fear deserves a straight answer rather than reassurance.
           Yes, what you say gets documented. But the thing men are usually
-          afraid of, a note that says &quot;patient reports prior anabolic
-          steroid use,&quot; is routine in sexual medicine and endocrinology
+          afraid of, a note that says “patient reports prior anabolic
+          steroid use,” is routine in sexual medicine and endocrinology
           and is precisely what makes a later testosterone prescription
           defensible rather than suspicious. A hypogonadism diagnosis with a
           documented cause is easier to treat and insure than a mystery low-T
@@ -357,7 +357,7 @@ export default function LyingToYourUrologistPage() {
           these forums eventually arrive at. You are not asking permission.
           You are giving the doctor the inputs to do his job on your actual
           body. A good clinician takes a steroid history the way he takes a
-          smoking history, as data, and if he doesn&apos;t, you have learned
+          smoking history, as data, and if he doesn’t, you have learned
           something useful about whether this is your clinician. The{" "}
           <Link href="/learn/urologist-visit">urologist visit</Link>{" "}page
           walks through how to tell a sexual-medicine practice from a
@@ -381,15 +381,15 @@ export default function LyingToYourUrologistPage() {
           <Prose size="base" style={{ marginBottom: "10px" }}>
             <strong>1. Everything you take.</strong>{" "}Prescribed, telehealth,
             compounded, gray-market, supplement. Name, source, how long, how
-            much, when you last took it. &quot;I get tadalafil from an online
-            pharmacy and I took it two days ago&quot; is a complete sentence.
-            &quot;I use a compounded troche with three drugs in it, here is the
-            label&quot; is a better one.
+            much, when you last took it. “I get tadalafil from an online
+            pharmacy and I took it two days ago” is a complete sentence.
+            “I use a compounded troche with three drugs in it, here is the
+            label” is a better one.
           </Prose>
           <Prose size="base" style={{ marginBottom: "10px" }}>
-            <strong>2. Androgens, ever.</strong>{" "}&quot;I ran anabolic steroids
+            <strong>2. Androgens, ever.</strong>{" "}“I ran anabolic steroids
             for X years, last cycle ended in month/year, I did or did not do a
-            recovery protocol, and I want children / don&apos;t.&quot; This one
+            recovery protocol, and I want children / don’t.” This one
             sentence changes which labs get ordered.
           </Prose>
           <Prose size="base" style={{ marginBottom: "10px" }}>
@@ -418,8 +418,8 @@ export default function LyingToYourUrologistPage() {
         </div>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           If the first thing you have to say is the hardest thing, say it
-          first. &quot;Before we start, there are two things that aren&apos;t on
-          the form&quot; is a sentence that has been said in a thousand exam
+          first. “Before we start, there are two things that aren’t on
+          the form” is a sentence that has been said in a thousand exam
           rooms, and in a good one it is met with a nod and a pen. If it is
           met with a lecture instead, you have your answer about the fit, and
           the{" "}

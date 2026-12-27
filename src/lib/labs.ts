@@ -45,7 +45,7 @@ export const LAB_PANELS: LabPanel[] = [
     id: "baseline",
     title: "Before a testosterone conversation",
     lede:
-      "What a clinician needs to tell whether testosterone is low, why, and whether therapy would be safe to start.",
+      "What a clinician needs to tell whether testosterone is low, why and whether therapy would be safe to start.",
     items: [
       {
         name: "Total testosterone, early morning, on two separate days",
@@ -229,7 +229,7 @@ export function checkpointsIcs(startedIso: string, stampUtc: string, uid: string
       `DTSTART;VALUE=DATE:${icsDate(c.from)}`,
       `DTEND;VALUE=DATE:${icsDate(nextDay(c.from))}`,
       `SUMMARY:${icsText(`${c.title}: window opens (through ${fmt(c.to)})`)}`,
-      `DESCRIPTION:${icsText(`${c.what}. Your prescriber's schedule comes first; if theirs differs, follow theirs.`)}`,
+      `DESCRIPTION:${icsText(`${c.what}. Your prescriber’s schedule comes first; if theirs differs, follow theirs.`)}`,
       "TRANSP:TRANSPARENT",
       "END:VEVENT",
     );

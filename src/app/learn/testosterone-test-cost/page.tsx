@@ -92,7 +92,7 @@ export default function TestosteroneTestCostPage() {
             <strong>Check the assay, not just the price.</strong>{" "}For total
             testosterone the method to want is mass spectrometry (LC-MS/MS); for
             free testosterone, equilibrium dialysis or a calculated value, not
-            the cheaper &ldquo;direct&rdquo; immunoassay. [2] <Link href="/learn/read-your-labs">Read your labs</Link> explains why
+            the cheaper “direct” immunoassay. [2] <Link href="/learn/read-your-labs">Read your labs</Link> explains why
             the method changes how much the number is worth.
           </li>
         </ul>
@@ -123,7 +123,7 @@ export default function TestosteroneTestCostPage() {
           <li>
             <strong>Insurance.</strong>{" "}Ask your insurer about coverage
             and any deductible. With{" "}
-            coverage, a clinician&apos;s order may cost you less than
+            coverage, a clinician’s order may cost you less than
             self-pay. See{" "}
             <Link href="/learn/testosterone-therapy">testosterone therapy, done right</Link>.
           </li>

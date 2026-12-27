@@ -66,7 +66,7 @@ export default function NptTestingPage() {
         <strong>nocturnal penile tumescence (NPT) testing</strong>. If the
         erections still happen while you sleep, the wiring and the plumbing are
         largely intact, which points the search for a cause in a very different
-        direction than if they don&apos;t. Here&apos;s what it measures, and the
+        direction than if they don’t. Here’s what it measures, and the
                 limits of what it can tell you.
       </Prose>
 
@@ -75,7 +75,7 @@ export default function NptTestingPage() {
           <strong>The core question it answers:</strong>{" "}is the barrier physical or
           psychological? Erections during sleep bypass anxiety, performance
           pressure, and the situation entirely. So they isolate whether the body
-          <em> can</em>{" "}do it, separate from whether it does when you&apos;re awake.
+          <em> can</em>{" "}do it, separate from whether it does when you’re awake.
         </Prose>
       </div>
 
@@ -89,8 +89,8 @@ export default function NptTestingPage() {
           pressure. But they happen with the conscious mind switched off. So if
           strong, rigid erections occur reliably overnight, the vascular and
           neurological hardware is doing its job, and the difficulty during sex is
-          more likely psychological or situational. If they&apos;re weak or absent
-          asleep too, that&apos;s a signal to look harder at a physical cause,
+          more likely psychological or situational. If they’re weak or absent
+          asleep too, that’s a signal to look harder at a physical cause,
           which is where tests like the{" "}
           <Link href="/learn/penile-doppler-ultrasound">penile Doppler ultrasound</Link>{" "}
           come in.
@@ -131,8 +131,8 @@ export default function NptTestingPage() {
               <Prose size="base">
                 A far simpler band worn around the shaft (a plastic snap-gauge, or
                 historically a ring of postage stamps) designed to break if an
-                erection expands the shaft overnight. It&apos;s cheap and doable at
-                home, but it&apos;s a blunt instrument: it tells you{" "}
+                erection expands the shaft overnight. It’s cheap and doable at
+                home, but it’s a blunt instrument: it tells you{" "}
                 <em>something happened</em>, not how rigid it was or how long it
                 lasted. Useful as a rough screen, not a verdict.
               </Prose>
@@ -168,7 +168,7 @@ export default function NptTestingPage() {
           treatment often moves ahead without formal testing. NPT keeps a real role
           in <strong>selective</strong>{" "}cases: younger men, unclear or complex
           presentations, or medico-legal situations where an objective record
-          matters. If it&apos;s offered to you, the fair question is the same one
+          matters. If it’s offered to you, the fair question is the same one
           that applies to any test: <em>what will this change about the plan?</em>
         </Prose>
       </section>
@@ -179,11 +179,11 @@ export default function NptTestingPage() {
         </h2>
         <Prose>
           NPT testing asks whether the body can still produce an erection when the
-          mind is offline, a useful question, because a &ldquo;yes&rdquo;
-          reframes the whole problem toward the psychological, and a &ldquo;no&rdquo;
-          justifies looking harder at the plumbing. It&apos;s an older test with a
+          mind is offline, a useful question, because a “yes”
+          reframes the whole problem toward the psychological, and a “no”
+          justifies looking harder at the plumbing. It’s an older test with a
           narrower role today, but when the physical-versus-psychological question
-          is the one that&apos;s stuck, it can still be the one that moves things
+          is the one that’s stuck, it can still be the one that moves things
           forward.
         </Prose>
       </section>

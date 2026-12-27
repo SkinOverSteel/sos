@@ -17,7 +17,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("apomorphine-troches");
 
 export const metadata: Metadata = pageMetadata({
-  title: "Apomorphine's second act",
+  title: "Apomorphine’s second act",
   description: articleDescription,
   path: "/learn/apomorphine-troches",
   type: "article",
@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "Apomorphine's second act",
+  name: "Apomorphine’s second act",
   url: `${SITE.url}/learn/apomorphine-troches`,
   description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "Apomorphine" },
@@ -43,11 +43,11 @@ export default function ApomorphineTrochesPage() {
         <b>Treatment &amp; pharmacology</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Apomorphine&apos;s second act
+        Apomorphine’s second act
       </h1>
       <ArticleMeta
         slug="apomorphine-troches"
-        gradeNote="Apomorphine's own ED evidence is Established, and establishes modest efficacy. The three-drug troche combination has no clinical trial behind it. The androgen add-ons discussed at the end are Anecdote grade."
+        gradeNote="Apomorphine’s own ED evidence is Established, and establishes modest efficacy. The three-drug troche combination has no clinical trial behind it. The androgen add-ons discussed at the end are Anecdote grade."
       />
 
       <MorseSOS style={{ margin: "34px 0" }} />
@@ -71,16 +71,16 @@ export default function ApomorphineTrochesPage() {
           <strong>two PDE5 inhibitors in one dose</strong>. Every PDE5 inhibitor, at
           any dose, is dangerous with nitrates, and apomorphine can cause fainting.
           None of this is a stack to assemble or adjust yourself, and this page is
-          not a recommendation to. It&apos;s a map of a market.
+          not a recommendation to. It’s a map of a market.
         </Prose>
       </aside>
 
       <Prose style={{ marginBottom: "40px" }}>
-        If you&apos;ve seen an ad for a &quot;3-in-1&quot; sublingual ED troche that
+        If you’ve seen an ad for a “3-in-1” sublingual ED troche that
         melts under your tongue and claims to be several times stronger than the
-        pills, you&apos;ve met apomorphine&apos;s second act. The first act ended
+        pills, you’ve met apomorphine’s second act. The first act ended
                 two decades ago, when the molecule was tested fairly and came up short.
-        The product isn&apos;t a scandal. It&apos;s a clean case study in how
+        The product isn’t a scandal. It’s a clean case study in how
         compounded telehealth builds a product: one cheap generic doing the work, one exotic
         ingredient doing the marketing.
       </Prose>
@@ -88,7 +88,7 @@ export default function ApomorphineTrochesPage() {
       <Section title="A different lever: dopamine, not blood flow">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Apomorphine is real pharmacology, and its mechanism is genuinely
-          interesting. Despite the name, it&apos;s not an opioid. It&apos;s a{" "}
+          interesting. Despite the name, it’s not an opioid. It’s a{" "}
           <strong>dopamine agonist</strong>{" "}that acts in the brain, mainly on D2
           receptors in the hypothalamus, at one of the switchboards where sexual
           arousal is assembled. Stimulate it and the brain sends a pro-erectile
@@ -108,7 +108,7 @@ export default function ApomorphineTrochesPage() {
 
       <Section title="Act one: Uprima, tested and retired">
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Here&apos;s what makes apomorphine different from most gray-zone
+          Here’s what makes apomorphine different from most gray-zone
           ingredients: it already had its fair trial. Sublingual apomorphine was
           developed as a real drug (Uprima, also sold as Ixense) and approved in
           Europe in 2001. In the pivotal studies, the 3 mg dose produced erections
@@ -128,7 +128,7 @@ export default function ApomorphineTrochesPage() {
         <p className="sos-note">
           The molecule kept its legitimate career where the mechanism fits:
           apomorphine remains an approved rescue therapy in{" "}
-          <strong style={{ color: "var(--sos-text-hi)" }}>Parkinson&apos;s disease</strong>, where its dopamine
+          <strong style={{ color: "var(--sos-text-hi)" }}>Parkinson’s disease</strong>, where its dopamine
           agonism is the whole point, and where nausea is so expected that
           pre-treating with an anti-nausea drug is standard discussion. [4]
         </p>
@@ -138,15 +138,15 @@ export default function ApomorphineTrochesPage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
                     Twenty years later apomorphine is back because the business model
           changed. The science did not. Compounding pharmacies can legally
-          combine patent-expired drugs into &quot;personalized&quot; formulations
+          combine patent-expired drugs into “personalized” formulations
           that never have to pass a clinical trial, and telehealth turned that into
           a national mail-order channel. The flagship products are sublingual
           troches that pair a{" "}
           <strong>full-strength sildenafil dose with a large tadalafil dose</strong>{" "}
           (formulas on the market run up to 100 mg and 40 mg respectively, the
           tadalafil several times a typical on-demand amount) plus{" "}
-          <strong>about 6 mg of apomorphine</strong>. Sold as &quot;3-in-1&quot; and
-          &quot;3x stronger than generics,&quot; by one flagship brand and by
+          <strong>about 6 mg of apomorphine</strong>. Sold as “3-in-1” and
+          “3x stronger than generics,” by one flagship brand and by
           compounding pharmacies supplying med spas and telehealth clinics with
           essentially the same recipe. [5–7]
         </Prose>
@@ -164,16 +164,16 @@ export default function ApomorphineTrochesPage() {
       <Section title="What users report">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Read enough user feedback on the troches and a consistent picture forms,
-          and it&apos;s the picture the pharmacology predicts:
+          and it’s the picture the pharmacology predicts:
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
-              &quot;It works&quot; tracks the PDE5 payload
+              “It works” tracks the PDE5 payload
             </h3>
             <Prose size="base">
               The satisfied reports describe exactly what high-dose, long-acting
-              PDE5 inhibition delivers: reliability and a 36-hour window. That&apos;s
+              PDE5 inhibition delivers: reliability and a 36-hour window. That’s
               the tadalafil talking. Nothing in the feedback pattern separates the
               triple troche from what the same men would get from the two generics
               alone, and no trial exists to make that separation either.
@@ -184,9 +184,9 @@ export default function ApomorphineTrochesPage() {
               Nausea is the tell
             </h3>
             <Prose size="base">
-              The side effect users most often attribute to the &quot;special&quot;
-              ingredient is queasiness, apomorphine&apos;s signature, the same one
-              that retired Uprima. When the marginal ingredient&apos;s clearest
+              The side effect users most often attribute to the “special”
+              ingredient is queasiness, apomorphine’s signature, the same one
+              that retired Uprima. When the marginal ingredient’s clearest
               contribution is its side effect, that tells you something about its
               marginal benefit.
             </Prose>
@@ -207,7 +207,7 @@ export default function ApomorphineTrochesPage() {
         <p className="sos-note" style={{ marginTop: "16px" }}>
           None of this makes the troche dangerous by compounded-product standards,
           and a licensed 503A/503B pharmacy with a real prescription is the
-          legitimate channel. The point is narrower: the evidence says you&apos;re
+          legitimate channel. The point is narrower: the evidence says you’re
           buying a premium wrapper around two generics you could{" "}
           <Link href="/learn/generic-pde5-value">fill for a few dollars</Link>.
         </p>
@@ -218,7 +218,7 @@ export default function ApomorphineTrochesPage() {
                     In the communities that
           log and compare these things over years, the men chasing better desire
           and erection <em>quality</em>{" "}(as distinct from acute rigidity, which
-          PDE5 inhibitors own outright) largely didn&apos;t land on dopamine
+          PDE5 inhibitors own outright) largely didn’t land on dopamine
           agonists. They landed on <strong>androgens</strong>: specifically DHT and
           its derivatives, with mesterolone (Proviron) [8] the perennial name, used as
           an add-on by men already on{" "}
@@ -244,7 +244,7 @@ export default function ApomorphineTrochesPage() {
           all the{" "}
           <Link href="/learn/product-forms">identity and purity problems</Link>{" "}
           that implies, plus real androgen side effects (hair, lipids, prostate
-          monitoring, suppression). We don&apos;t publish protocols for that, and
+          monitoring, suppression). We don’t publish protocols for that, and
                     nothing here is a reason to source Proviron. If desire and erection
           quality are the problem,{" "}
           <strong style={{ color: "var(--sos-text-hi)" }}>your androgen status is the first thing worth
@@ -257,7 +257,7 @@ export default function ApomorphineTrochesPage() {
         <Prose>
                     User feedback keeps rediscovering the original verdict one queasy
           evening at a time. If a prescriber and a licensed pharmacy stand behind
-          a troche and it works for you, that&apos;s a legitimate treatment. But
+          a troche and it works for you, that’s a legitimate treatment. But
           know which ingredient is working, pay generic prices for it where you
           can, and take the desire-and-quality question to a{" "}
           <Link href="/learn/telemedicine-visit">real evaluation</Link>{" "}and your

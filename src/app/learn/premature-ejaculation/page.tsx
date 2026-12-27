@@ -51,7 +51,7 @@ export default function PrematureEjaculationPage() {
 
       <Prose style={{ marginBottom: "40px" }}>
         It’s the most common sexual concern men raise with a clinician, and one of the most treatable. Premature ejaculation
-        isn&apos;t a character flaw or a verdict on anyone; it&apos;s a medical
+        isn’t a character flaw or a verdict on anyone; it’s a medical
         pattern with understood mechanisms and real options. The first useful
         move is figuring out <em>which kind</em>{" "}it is, because that points at
         what to do.
@@ -93,11 +93,11 @@ export default function PrematureEjaculationPage() {
           Why the type matters
         </h2>
         <Prose size="base">
-          Lifelong PE tends to be about the body&apos;s baseline set-point.
+          Lifelong PE tends to be about the body’s baseline set-point.
           Acquired PE is a <em>change</em>, and changes have causes: thyroid
           problems, prostate inflammation, anxiety, and, very commonly, erectile
           trouble. Sorting the type is the first thing a workup does, because it
-          decides what&apos;s worth chasing.
+          decides what’s worth chasing.
         </Prose>
       </section>
 
@@ -109,7 +109,7 @@ export default function PrematureEjaculationPage() {
           When erections are unreliable, the
           body learns to <strong>rush</strong>, finishing quickly before the
           erection fades. Treat the underlying erectile dysfunction and the
-          premature ejaculation often eases on its own. That&apos;s why a real
+          premature ejaculation often eases on its own. That’s why a real
           evaluation checks both at once: the same{" "}
           <Link href="/learn/ed-workup">workup</Link>{" "}that treats{" "}
           <Link href="/learn/erectile-function-signal">erectile function as a signal</Link>{" "}
@@ -132,7 +132,7 @@ export default function PrematureEjaculationPage() {
             <strong>Behavioral approaches.</strong>{" "}The stop-start and squeeze
             techniques train recognition of the point of no return; pelvic-floor
             work can help too. A clinician or sex therapist teaches these
-            properly. That&apos;s the difference between a technique and a tip.
+            properly. That’s the difference between a technique and a tip.
           </li>
           <li>
             <strong>Topical anesthetics.</strong>{" "}A cream or spray that gently
@@ -141,7 +141,7 @@ export default function PrematureEjaculationPage() {
           <li>
             <strong>Prescription options.</strong>{" "}Certain antidepressants
             (SSRIs) delay ejaculation as a class effect, daily or on-demand
-            depending on the agent. [1] Whether, and which, is a prescriber&apos;s
+            depending on the agent. [1] Whether, and which, is a prescriber’s
             call matched to your pattern, not a self-serve decision.
           </li>
         </ul>

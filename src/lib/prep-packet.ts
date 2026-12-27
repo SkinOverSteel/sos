@@ -307,7 +307,7 @@ export function getSmartPrompts(packet: ClinicianPrepPacket): SmartPrompt[] {
     prompts.push({
       id: "shim-workup",
       title: "Erectile function and the wider picture",
-      body: "Clinicians often look at blood pressure, lipids, and glucose markers alongside an IIEF-5 score in this range, because erectile function and vascular health are linked.",
+      body: "Clinicians often look at blood pressure, lipids and glucose markers alongside an IIEF-5 score in this range, because erectile function and vascular health are linked.",
     });
   }
 
@@ -372,7 +372,7 @@ export function getSeededQuestions(
   if (morning && /fewer|gone/i.test(morning)) {
     qs.push({
       id: "q-morning",
-      text: `I noted morning erections as "${morning.toLowerCase()}". What does that tell you, if anything?`,
+      text: `I noted morning erections as “${morning.toLowerCase()}”. What does that tell you, if anything?`,
     });
   }
   if (packet.medicationsHistory?.currentMeds?.trim()) {

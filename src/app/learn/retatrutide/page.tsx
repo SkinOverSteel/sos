@@ -53,7 +53,7 @@ export default function RetatrutidePage() {
       <Breadcrumbs slug={slug} />
       <p className="sos-kicker" style={{ marginBottom: "14px" }}><b>Treatment &amp; pharmacology</b></p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>{title}</h1>
-      <ArticleMeta slug={slug} gradeNote="Emerging: the weight-loss efficacy from Phase 3 is strong and getting stronger, but retatrutide is not approved, has no finished cardiovascular-outcomes data, and no legitimate pharmacy channel. The men's-health and testosterone claims are unproven. Editorial review, not a clinician sign-off." />
+      <ArticleMeta slug={slug} gradeNote="Emerging: the weight-loss efficacy from Phase 3 is strong and getting stronger, but retatrutide is not approved, has no finished cardiovascular-outcomes data, and no legitimate pharmacy channel. The men’s-health and testosterone claims are unproven. Editorial review, not a clinician sign-off." />
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <aside className="sos-card" role="note" style={{ borderLeft: "3px solid var(--sos-emergency)", marginBottom: "32px" }}>
@@ -67,7 +67,7 @@ export default function RetatrutidePage() {
       </aside>
 
       <Prose>
-        Retatrutide, code-named LY3437943, is Eli Lilly&apos;s next-generation
+        Retatrutide, code-named LY3437943, is Eli Lilly’s next-generation
         obesity drug. Where semaglutide (Wegovy) acts on one hormone receptor and
         tirzepatide (Zepbound) acts on two, retatrutide is a triple agonist: it
         activates the GLP-1 and GIP receptors and adds the glucagon receptor,
@@ -76,7 +76,7 @@ export default function RetatrutidePage() {
         heart-rate questions matter.<SourceLink anchor="source-3">[3]</SourceLink><SourceLink anchor="source-4">[4]</SourceLink>
       </Prose>
       <Prose style={{ marginTop: "16px" }}>
-        It reaches a men&apos;s-health site like this one for two reasons. First,
+        It reaches a men’s-health site like this one for two reasons. First,
         obesity and metabolic disease sit upstream of a lot of erectile trouble,
         so a drug this effective at fat loss has real relevance. Second, gray-market
         vendors have already turned it into a testosterone-and-erection pitch it
@@ -156,19 +156,19 @@ export default function RetatrutidePage() {
           counterfeit products sold under its drug names.<SourceLink anchor="source-1">[1]</SourceLink>
         </Prose>
         <Prose>
-          So anything currently marketed as &quot;retatrutide&quot; for sale,
-          whether labeled a peptide, a &quot;research chemical,&quot; or a
+          So anything currently marketed as “retatrutide” for sale,
+          whether labeled a peptide, a “research chemical,” or a
           weight-loss blend, is gray-market product by definition. You cannot
           verify that the vial contains what the label says, at the strength it
           says, free of contaminants. That is the same problem we lay out for the{" "}
-          <Link href="/learn/wolverine-blend">&quot;wolverine blend&quot;</Link>{" "}
+          <Link href="/learn/wolverine-blend">“wolverine blend”</Link>{" "}
           and <Link href="/learn/honey-packets">honey packets</Link>: the sourcing
           is the risk. For how to read what you are actually being sold, see{" "}
           <Link href="/learn/product-forms">product forms</Link>.
         </Prose>
       </Section>
 
-      <Section title="The men's-health pitch: each leap needs its own evidence">
+      <Section title="The men’s-health pitch: each leap needs its own evidence">
         <Prose>
           The gray-market story runs like this: retatrutide causes big weight
           loss, weight loss raises testosterone and improves circulation, so
@@ -209,7 +209,7 @@ export default function RetatrutidePage() {
         <Prose>
           Retatrutide has earned a place on the watchlist: if and when
           it is approved, it could be one of the most effective metabolic tools
-          available, and the metabolic win is the kind that matters for men&apos;s
+          available, and the metabolic win is the kind that matters for men’s
           sexual health. It has not earned a place in a gray-market order. Bring
           the goal, whether that is weight, metabolic health, or erections, to a{" "}
           <Link href="/guides/finding-care">licensed clinician</Link> who can work the

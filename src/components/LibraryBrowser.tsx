@@ -132,7 +132,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
             id={searchId}
             className="sos-field"
             type="search"
-            placeholder="trimix, Peyronie's, hematocrit…"
+            placeholder="trimix, Peyronie’s, hematocrit…"
             value={q}
             onChange={(e) => { showFirstResult(); setQ(e.target.value); }}
             autoComplete="off"

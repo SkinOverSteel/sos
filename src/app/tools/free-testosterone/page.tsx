@@ -27,7 +27,7 @@ const jsonLd = {
   name: "Free testosterone calculator (Vermeulen)",
   url: URL,
   description:
-    "An interactive, private calculator for free and bioavailable testosterone from total testosterone, SHBG, and albumin, using the Vermeulen method.",
+    "An interactive, private calculator for free and bioavailable testosterone from total testosterone, SHBG and albumin, using the Vermeulen method.",
   about: { "@type": "MedicalCondition", name: "Hypogonadism" },
   audience: { "@type": "Patient" },
   author: { "@id": `${SITE.url}/#org` },
@@ -85,13 +85,13 @@ export default function FreeTestosteronePage() {
           >
             Vermeulen A, et al. J Clin Endocrinol Metab. 1999
           </a>
-          . It models testosterone&apos;s binding to SHBG and albumin; individual labs
+          . It models testosterone’s binding to SHBG and albumin; individual labs
           and calculators use slightly different constants, so treat the output as an
           estimate. Default albumin is 4.3 g/dL when left blank.
         </p>
         <p className="sos-note">
-          Not a diagnosis. Whether a value is &quot;low&quot;
-          depends on your total testosterone, your symptoms, and your lab&apos;s own
+          Not a diagnosis. Whether a value is “low”
+          depends on your total testosterone, your symptoms and your lab’s own
           reference range. Read it with a clinician.{" "}
           <Link href="/learn/read-your-labs">Read your labs</Link>{" "}walks through what
           each marker means.

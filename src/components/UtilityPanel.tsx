@@ -22,7 +22,7 @@ const ROWS: Record<Exclude<UtilityKey, "zip">, { href: string; title: string; no
   freet: {
     href: "/tools/free-testosterone",
     title: "Estimate your free testosterone",
-    note: "From total T, SHBG and albumin: the number the total-T result doesn't show.",
+    note: "From total T, SHBG and albumin: the number the total-T result doesn’t show.",
     cta: "Open the calculator →",
   },
   cost: {

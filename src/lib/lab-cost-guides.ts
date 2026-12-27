@@ -70,7 +70,7 @@ export const labCostGuides: LabCostGuide[] = [
         bullets: [
           "Hyperthyroidism or elevated thyroid hormone",
           "Liver enzyme induction or chronic liver conditions",
-          "Aging, very low-calorie diets, or certain anticonvulsant medications",
+          "Aging, very low-calorie diets or certain anticonvulsant medications",
         ],
       },
       {

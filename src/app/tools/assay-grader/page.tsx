@@ -56,12 +56,12 @@ export default function AssayGraderPage() {
       <JsonLd data={breadcrumbLd} />
 
       <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
-        Two panels can both say &ldquo;testosterone&rdquo; and mean different
+        Two panels can both say “testosterone” and mean different
         tests. The price tells you almost nothing; the{" "}
         <strong>assay method</strong> tells you whether the number can be
         trusted at the low end, where a diagnosis is actually made. Tell this
-        what a panel lists and it&apos;ll grade the fit for a workup and name
-        what&apos;s worth adding, before you pay.
+        what a panel lists and it’ll grade the fit for a workup and name
+        what’s worth adding, before you pay.
       </Prose>
 
       <MorseSOS style={{ margin: "28px 0 34px" }} />

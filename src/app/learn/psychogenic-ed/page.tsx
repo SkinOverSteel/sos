@@ -50,42 +50,42 @@ export default function PsychogenicEdPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "24px" }}>
-        There&apos;s a version of this where every test comes back clean. Blood
+        There’s a version of this where every test comes back clean. Blood
         flow, fine. Labs, fine. You get erections in your sleep, and it still
-        fails when it counts. That isn&apos;t a mystery and it isn&apos;t a
-        character flaw. It&apos;s the nervous system doing exactly what
-        it&apos;s built to do at exactly the wrong moment. Psychogenic erectile
-        dysfunction is real, it&apos;s common, and it&apos;s one of the most
-        treatable things on this site once it&apos;s named.
+        fails when it counts. That isn’t a mystery and it isn’t a
+        character flaw. It’s the nervous system doing exactly what
+        it’s built to do at exactly the wrong moment. Psychogenic erectile
+        dysfunction is real, it’s common, and it’s one of the most
+        treatable things on this site once it’s named.
       </Prose>
       <Prose style={{ marginBottom: "40px" }}>
         This piece was shaped with a contributor who spent most of his life
-        inside that loop, and years finding his way out. He&apos;s putting what
-        he learned into a book. What follows is the part that&apos;s useful to
+        inside that loop, and years finding his way out. He’s putting what
+        he learned into a book. What follows is the part that’s useful to
         you right now.
       </Prose>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          It&apos;s in your head, and that makes it physical
+          It’s in your head, and that makes it physical
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          The unhelpful thing people say is &ldquo;it&apos;s all in your
-          head,&rdquo; as if that means it isn&apos;t real. It&apos;s the
+          The unhelpful thing people say is “it’s all in your
+          head,” as if that means it isn’t real. It’s the
           opposite. An erection is a <strong>parasympathetic</strong>{" "}event: it
-          needs the &ldquo;rest and digest&rdquo; side of the nervous system in
+          needs the “rest and digest” side of the nervous system in
           charge. Anxiety flips you into <strong>sympathetic</strong>{" "}drive,
           fight or flight, which does the vascular opposite: constricts, diverts
           blood, shuts it down. Not weakness. Plumbing driven by wiring. The
           fear itself is the mechanism.
         </Prose>
         <Prose size="base">
-          There&apos;s a signature clinicians look for, and a lot of men
+          There’s a signature clinicians look for, and a lot of men
           recognize it the instant they read it: <em>rock solid one moment,
           gone the next, and only ever with a partner.</em>{" "}Fine alone, fails
           with someone else. Fine with a familiar partner, fails with someone
-                    new. When it&apos;s <strong>situational</strong>{" "}like that, anxiety
-          is a likely part of the picture. A good night can&apos;t rule out a
+                    new. When it’s <strong>situational</strong>{" "}like that, anxiety
+          is a likely part of the picture. A good night can’t rule out a
           physical cause.
         </Prose>
       </section>
@@ -95,13 +95,13 @@ export default function PsychogenicEdPage() {
           The loop
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          One bad night doesn&apos;t stay one bad night. It becomes a{" "}
+          One bad night doesn’t stay one bad night. It becomes a{" "}
           <em>memory</em>, the memory becomes an <em>expectation</em>, and next
-          time you&apos;re bracing for the failure before anything has happened.
+          time you’re bracing for the failure before anything has happened.
           Clinicians call the next part <strong>spectatoring</strong>: you stop
           being <em>in</em> it and start <em>watching</em>{" "}for signs that
           you’re losing your erection. That anxiety can make it harder to stay
-          erect. Anxiety, failure, more anxiety. The loop doesn&apos;t need real
+          erect. Anxiety, failure, more anxiety. The loop doesn’t need real
           hardware trouble to keep running. It runs on itself.
         </Prose>
         <Prose size="base">
@@ -111,19 +111,19 @@ export default function PsychogenicEdPage() {
           Our contributor carried it from his first time well into his forties
           before he decided to do something about it, and then tried, by his own
           account, nearly everything on the market before he found what actually
-          moved the needle. That search is the book he&apos;s writing now.
+          moved the needle. That search is the book he’s writing now.
         </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          Why it usually isn&apos;t purely one thing
+          Why it usually isn’t purely one thing
         </h2>
         <Prose size="base">
-                    Especially past 40, it&apos;s rarely <em>all</em>{" "}
+                    Especially past 40, it’s rarely <em>all</em>{" "}
           mental or <em>all</em>{" "}physical. A psychogenic pattern that started
           young can still be running the show years later, even as real,
-          age-related changes in blood flow layer on top of it. Now you&apos;ve
+          age-related changes in blood flow layer on top of it. Now you’ve
           got a mind-body loop <strong>and</strong>{" "}a vascular headwind, each
           feeding the other: a soft night for a physical reason writes the
           anxiety memory that causes the next one. Sort it out
@@ -157,7 +157,7 @@ export default function PsychogenicEdPage() {
             <strong>Getting out of your own head.</strong>{" "}Mindfulness and
             attention-refocusing have real evidence for pulling you back{" "}
             <em>into</em>{" "}the experience and out of the monitoring booth. Simple
-            isn&apos;t easy, but it&apos;s trainable.
+            isn’t easy, but it’s trainable.
           </li>
           <li>
             <strong>Bringing your partner in.</strong>{" "}Isolation is fuel for
@@ -175,7 +175,7 @@ export default function PsychogenicEdPage() {
           </li>
         </ul>
         <p className="sos-note" style={{ marginTop: "14px" }}>
-          What none of this needs is a stranger&apos;s dose off the internet. It
+          What none of this needs is a stranger’s dose off the internet. It
           needs someone who confirmed the pattern, ruled out a fixable physical
           cause, and matched the approach to your life: the substance of a real
           visit.
@@ -184,16 +184,16 @@ export default function PsychogenicEdPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          The questions to ask, so they don&apos;t just hand you a pill
+          The questions to ask, so they don’t just hand you a pill
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          This is the contributor&apos;s central point, and it&apos;s a good one:
-          if you don&apos;t ask, many clinicians will reach for the prescription
+          This is the contributor’s central point, and it’s a good one:
+          if you don’t ask, many clinicians will reach for the prescription
           pad and stop there. Walk in with these.
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>
-            Does the situational pattern I&apos;m describing point to a{" "}
+            Does the situational pattern I’m describing point to a{" "}
             <strong>psychogenic</strong>{" "}component?
           </li>
           <li>
@@ -214,8 +214,8 @@ export default function PsychogenicEdPage() {
             confidence bridge with a plan to taper?
           </li>
           <li>
-            What&apos;s driving the anxiety physically: sleep, stress, a
-            medication I&apos;m already on?
+            What’s driving the anxiety physically: sleep, stress, a
+            medication I’m already on?
           </li>
         </ul>
       </section>
@@ -232,11 +232,11 @@ export default function PsychogenicEdPage() {
           }}
         >
           <Prose size="base" style={{ marginBottom: "12px" }}>
-            &ldquo;It was mental from the beginning: rock solid one minute, and
+            “It was mental from the beginning: rock solid one minute, and
             done the moment it mattered. I spent my life letting it beat me up.
             A couple of years ago I decided to actually do something about it,
             and I tried everything. This information is vital, and most men are
-            just too afraid to ask.&rdquo;
+            just too afraid to ask.”
           </Prose>
         </blockquote>
         <p className="sos-note" style={{ marginTop: "14px" }}>
@@ -251,9 +251,9 @@ export default function PsychogenicEdPage() {
         </h2>
         <Prose>
           If the tests are clean and it still fails, you are not broken and you
-          are not alone: you&apos;re caught in a loop that has a name, a
+          are not alone: you’re caught in a loop that has a name, a
                     mechanism, and a way out. Treat the anxiety as the medical thing it
-          is, and, if it&apos;s mixed, treat both halves at once. A clinician (or a{" "}
+          is, and, if it’s mixed, treat both halves at once. A clinician (or a{" "}
           <Link href="/learn/telemedicine-visit">telemedicine visit that evaluates you</Link>){" "}
           can start that today.
         </Prose>

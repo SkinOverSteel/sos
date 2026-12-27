@@ -57,8 +57,8 @@ export function NewsletterSignup() {
       <Prose style={{ maxWidth: "52ch", marginTop: "20px", color: "var(--sos-text-md)" }} role="status"
         aria-live="polite">
         {status === "already"
-          ? "You're already on the list. We'll be in touch when membership opens."
-          : "Check your inbox to confirm. That's the last step, and then you're on the list."}
+          ? "You’re already on the list. We’ll be in touch when membership opens."
+          : "Check your inbox to confirm. That’s the last step, and then you’re on the list."}
       </Prose>
     );
   }

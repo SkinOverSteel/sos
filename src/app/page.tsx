@@ -42,9 +42,9 @@ export default function Home() {
         <div className="sos-home">
           <div className="sos-home__hero">
             <div className="sos-home__intro">
-              <p className="sos-kicker">Men&apos;s sexual health · <b>Evidence-graded</b></p>
+              <p className="sos-kicker">Men’s sexual health · <b>Evidence-graded</b></p>
               <h1 id="home-title" className="sos-home__h1">
-                The conversation your urologist doesn&apos;t have time for.
+                The conversation your urologist doesn’t have time for.
               </h1>
               <Prose>
                 Understand changes in your erections, read your lab results and

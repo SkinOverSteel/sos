@@ -54,13 +54,13 @@ export default function CavernosographyPage() {
       <Prose style={{ marginBottom: "40px" }}>
         The{" "}
         <Link href="/learn/penile-doppler-ultrasound">penile Doppler ultrasound</Link>{" "}
-        can tell you that blood isn&apos;t staying in (a venous leak) [3] but it
-        can&apos;t always tell you <em>where</em>. When that specific answer
-        matters, there&apos;s a more detailed test:{" "}
+        can tell you that blood isn’t staying in (a venous leak) [3] but it
+        can’t always tell you <em>where</em>. When that specific answer
+        matters, there’s a more detailed test:{" "}
         <strong>cavernosography</strong>, usually paired with{" "}
-        <strong>dynamic infusion cavernosometry</strong>. It&apos;s invasive, and
-        it&apos;s reserved for a small number of men. [2] Here&apos;s what it is, and
-                how to tell whether it&apos;s worth doing.
+        <strong>dynamic infusion cavernosometry</strong>. It’s invasive, and
+        it’s reserved for a small number of men. [2] Here’s what it is, and
+                how to tell whether it’s worth doing.
       </Prose>
 
       <div className="sos-card" style={{ marginBottom: "40px" }}>
@@ -86,7 +86,7 @@ export default function CavernosographyPage() {
           infusion it takes to reach an erection, and how fast pressure falls when
           the infusion stops. [5] Together they answer two questions, <em>is there a
           leak</em> and <em>where is it</em>, with a precision the Doppler
-          can&apos;t reach.
+          can’t reach.
         </Prose>
         <Figure
           num={1}
@@ -112,13 +112,13 @@ export default function CavernosographyPage() {
           Why the dye, when the Doppler already hinted at it
         </h2>
         <Prose size="base">
-          It&apos;s the difference between imaging with contrast and without. The
+          It’s the difference between imaging with contrast and without. The
           Doppler measures{" "}
           <Link href="/learn/penile-doppler-ultrasound">EDV, end-diastolic velocity</Link>,
           which rises when blood is draining out, so it flags <em>that</em>{" "}a leak
           is likely. But a surgeon considering repair needs to know <em>where</em>{" "}
           the blood is escaping and how much. Cavernosography maps that. Without a
-          map, there&apos;s nothing precise to operate on.
+          map, there’s nothing precise to operate on.
         </Prose>
       </section>
 
@@ -132,7 +132,7 @@ export default function CavernosographyPage() {
           disappointing track record</strong>: results often fade over time, so
           mapping a leak is only worthwhile when it will guide a
           procedure someone has decided is right for them. For the large majority,
-          effective treatment doesn&apos;t depend on this level of detail:{" "}
+          effective treatment doesn’t depend on this level of detail:{" "}
           <Link href="/learn/pde5-lineup">PDE5 inhibitors</Link>,{" "}
           <Link href="/learn/penile-injections">penile injections</Link>, a vacuum
           device, or, when nothing else works, a penile implant, which sidesteps
@@ -147,8 +147,8 @@ export default function CavernosographyPage() {
         </h2>
         <Prose>
           Cavernosography is a precise tool for a narrow job: showing a surgeon
-          exactly where a venous leak is before an operation that&apos;s already on
-          the table. If surgery isn&apos;t being considered, mapping the
+          exactly where a venous leak is before an operation that’s already on
+          the table. If surgery isn’t being considered, mapping the
           leak rarely changes what happens next. Ask the direct question:{" "}
           <em>will this test change my treatment?</em> And let the answer decide
           whether an invasive study is worth it.

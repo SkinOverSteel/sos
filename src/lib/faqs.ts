@@ -196,15 +196,15 @@ export const faqs: Record<string, Faq[]> = {
     },
     {
       q: "How accurate is the Vermeulen calculation?",
-      a: "For most people it tracks well with the gold-standard equilibrium dialysis, and it is more reliable than the older direct 'analog' free-testosterone immunoassays. It is still an estimate. Labs and calculators use slightly different binding constants, so use it as context for a conversation with your clinician, not as a diagnosis.",
+      a: "For most people it tracks well with the gold-standard equilibrium dialysis, and it is more reliable than the older direct ‘analog’ free-testosterone immunoassays. It is still an estimate. Labs and calculators use slightly different binding constants, so use it as context for a conversation with your clinician, not as a diagnosis.",
     },
     {
       q: "What albumin value should I use?",
-      a: "If you don't have an albumin result, the standard default of 4.3 g/dL (43 g/L) is fine. Albumin varies little between healthy people and changes the result only modestly. If you have your own value, use it.",
+      a: "If you don’t have an albumin result, the standard default of 4.3 g/dL (43 g/L) is fine. Albumin varies little between healthy people and changes the result only modestly. If you have your own value, use it.",
     },
     {
       q: "What is a normal free testosterone level?",
-      a: "Reference ranges vary by lab, assay, and age, which is why there is no single cutoff here. Bring the number to a clinician who can read it against your total testosterone, your symptoms, and the lab's own range.",
+      a: "Reference ranges vary by lab, assay, and age, which is why there is no single cutoff here. Bring the number to a clinician who can read it against your total testosterone, your symptoms, and the lab’s own range.",
     },
     {
       q: "Are my numbers stored or sent anywhere?",
@@ -252,7 +252,7 @@ export const faqs: Record<string, Faq[]> = {
     },
     {
       q: "I got a reassuring score but something still feels off. What now?",
-      a: "Trust that. The screen is a snapshot of the last six months, not a full evaluation. If something feels wrong, a workup is still the way to be sure. The score doesn't override your own experience.",
+      a: "Trust that. The screen is a snapshot of the last six months, not a full evaluation. If something feels wrong, a workup is still the way to be sure. The score doesn’t override your own experience.",
     },
   ],
   "erectile-function-signal": [
@@ -318,7 +318,7 @@ export const faqs: Record<string, Faq[]> = {
     },
     {
       q: "Does this tool diagnose low testosterone?",
-      a: "No. It grades whether a blood panel can support a workup — whether it uses the right tests and methods — not what any result means. Interpreting a value is a clinician's job, based on your symptoms, the trend, and your lab's reference range.",
+      a: "No. It grades whether a blood panel can support a workup — whether it uses the right tests and methods — not what any result means. Interpreting a value is a clinician’s job, based on your symptoms, the trend, and your lab’s reference range.",
     },
   ],
   "testosterone-test-cost": [

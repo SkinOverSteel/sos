@@ -15,7 +15,7 @@ const TOC = LAB_PANELS.map((p) => ({ id: p.id, label: p.title }));
 
 const TITLE = "Lab checklists: testosterone baseline, on-therapy monitoring, ED workup";
 const DESCRIPTION =
-  "Which blood tests belong to a testosterone baseline, to monitoring on testosterone therapy, and to an ED workup, each with a one-line reason and its source. A checklist to take to a clinician.";
+  "Which blood tests belong to a testosterone baseline, to monitoring on testosterone therapy and to an ED workup, each with a one-line reason and its source. A checklist to take to a clinician.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Testosterone and ED lab checklists",
@@ -54,13 +54,13 @@ export default function LabsPage() {
       </p>
       <Prose style={{ maxWidth: "60ch", marginBottom: "14px" }}>
         Three checklists for three conversations. Each line names a test, says
-        in one sentence what it is for, and points to where that comes from.
+        in one sentence what it is for and points to where that comes from.
         Take the list to your clinician, or use it to check that the panel
         you were handed covers what it should.
       </Prose>
       <p className="sos-note" style={{ maxWidth: "62ch" }}>
         A checklist, not an order set and not a diagnosis. Which tests you
-        need, and what the results mean for you, is a clinician&apos;s call.{" "}
+        need, and what the results mean for you, is a clinician’s call.{" "}
         <Link href="/learn/read-your-labs">Read your labs</Link> explains each
         marker. See <Link href="/guides/labs-and-cost/core-lab-panel-context">a sample testosterone report</Link>.
       </p>
@@ -111,8 +111,8 @@ export default function LabsPage() {
             <>
               <p className="sos-note">
                 Draw it in the morning (8&ndash;10 AM), fast 8&ndash;12 hours for
-                the metabolic markers, and hold high-dose biotin for a couple of
-                days so it can&apos;t skew the hormone assays.{" "}
+                the metabolic markers and hold high-dose biotin for a couple of
+                days so it can’t skew the hormone assays.{" "}
                 <Link href="/learn/read-your-labs">Read your labs</Link> covers
                 prep and why the assay method matters.
               </p>

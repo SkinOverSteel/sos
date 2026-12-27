@@ -107,7 +107,7 @@ export default function DirectoryPage() {
             ? "Some links here pay us a fee. Each one is marked “referral link.” "
             : "No provider here pays us, and every link goes straight to the provider. "}
           A fee never changes a grade or a rank.{" "}
-          <Link prefetch={false} href="/disclosure">How we&apos;re funded</Link>
+          <Link prefetch={false} href="/disclosure">How we’re funded</Link>
         </p>
       </div>
 
@@ -123,7 +123,7 @@ export default function DirectoryPage() {
 
       <p className="sos-note my-5">
         ✓ Met · – Not published · ✗ Not met. “Link checked” is the day we last opened the
-        provider&apos;s site. It is not a review of the criteria, so confirm licensing, price and
+        provider’s site. It is not a review of the criteria, so confirm licensing, price and
         cancellation terms before you book.
       </p>
       <CompareSelection>
@@ -164,7 +164,7 @@ const CATEGORY_INTROS: Record<ProviderCategory, React.ReactNode> = {
   pharmacy: (
     <>
       Licensed pharmacies for filling a prescription your clinician writes.{" "}
-      <Link href="/learn/product-forms">What you&apos;re actually buying</Link>{" "}
+      <Link href="/learn/product-forms">What you’re actually buying</Link>{" "}
       shows how to tell a pharmacy product from a gray-market one.
     </>
   ),

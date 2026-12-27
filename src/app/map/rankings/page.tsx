@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Compare access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and strength gyms across 20 US metro areas using public data.",
   path: "/map/rankings",
   ownCard: true,
-  shareTitle: "Best US metros for men's metabolic health access, ranked",
+  shareTitle: "Best US metros for men’s metabolic health access, ranked",
 });
 
 const ranked = [...METROS].sort((a, b) => b.mii_us - a.mii_us || b.total - a.total);

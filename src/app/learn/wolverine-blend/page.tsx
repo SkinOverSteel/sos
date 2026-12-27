@@ -69,9 +69,9 @@ export default function WolverineBlendPage() {
         <Prose size="base">
           Neither BPC-157 nor TB-500 is approved for human use by the FDA or any
           other regulator, and neither has a clinically established dose because
-          no trial ever set one. What is sold as the &quot;Wolverine stack&quot; is
-          a <strong>gray-market injectable</strong>, usually labeled &quot;research
-          use only,&quot; which means nobody licensed stands behind what is in the
+          no trial ever set one. What is sold as the “Wolverine stack” is
+          a <strong>gray-market injectable</strong>, usually labeled “research
+          use only,” which means nobody licensed stands behind what is in the
           vial, how pure it is, or whether it is sterile. This page is a history
           and an evidence audit. It contains no dosing, no reconstitution, no
           sourcing, and it is not a recommendation.
@@ -84,8 +84,8 @@ export default function WolverineBlendPage() {
         heals from anything; therefore two molecules that heal rats from a lot of
         things got his name. If you spent time on the bodybuilding boards in the
         2010s you watched it happen in real time, in threads with titles like
-        &quot;BPC-157 log: torn rotator cuff&quot; and &quot;TB-500 for tendons,
-        anyone?&quot; If you arrived later, through Reddit or a TikTok clip of a
+        “BPC-157 log: torn rotator cuff” and “TB-500 for tendons,
+        anyone?” If you arrived later, through Reddit or a TikTok clip of a
         podcaster calling it Wolverine-grade stuff, you met the finished meme.
                 We were around for the first version. Here is how it went:
         where each peptide came from, how the pair got famous, what the
@@ -147,7 +147,7 @@ export default function WolverineBlendPage() {
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Its first documented market was the racetrack. By 2012, the Hong Kong
-          Jockey Club&apos;s racing laboratory had published a method in the{" "}
+          Jockey Club’s racing laboratory had published a method in the{" "}
           <em>Journal of Chromatography A</em>{" "}for detecting TB-500 and its
           metabolites in equine urine and plasma, specifically because the
           product had emerged and trainers were using it on horses with tendon
@@ -155,7 +155,7 @@ export default function WolverineBlendPage() {
           around the same time. That is the whole provenance of the second half
           of the Wolverine stack: a horse-doping compound with an equine
           anti-doping assay, before anyone had a human study to point to. As of
-          today there still isn&apos;t one.
+          today there still isn’t one.
         </Prose>
       </Section>
 
@@ -163,10 +163,10 @@ export default function WolverineBlendPage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The bodybuilding boards of the early-to-mid 2010s were already fluent
           in gray-market peptides (the growth-hormone secretagogues came first),
-          and injury was the community&apos;s permanent problem. Heavy training
+          and injury was the community’s permanent problem. Heavy training
           tears things. So when the Zagreb rat papers surfaced, they landed in a
           population that reads PubMed abstracts recreationally and owns insulin
-          syringes. The &quot;healing peptides&quot; threads grew into
+          syringes. The “healing peptides” threads grew into
           multi-hundred-page logs. Someone noticed that BPC-157 and TB-500 were
           both being logged for tendons, reasoned that two mechanisms beat one,
           and the stack was born. The name arrived later, once it needed a
@@ -175,19 +175,19 @@ export default function WolverineBlendPage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           From the boards it migrated the way everything does: to Reddit, where
           the peptide subreddits repackaged the forum logs as consensus; then to
-          podcasts, where a famous host&apos;s description of BPC-157 as
+          podcasts, where a famous host’s description of BPC-157 as
           Wolverine-grade healing did more for the meme than any paper; then to
-          TikTok and Instagram, where &quot;peptide girl&quot; and
-          &quot;biohacker&quot; accounts turned a two-vial stack into a lifestyle
+          TikTok and Instagram, where “peptide girl” and
+          “biohacker” accounts turned a two-vial stack into a lifestyle
           aesthetic. Along the way the audience changed. The forum veterans
           understood they were running an n=1 on a rat compound. The TikTok
-          audience heard &quot;healing peptides&quot; and reasonably assumed
+          audience heard “healing peptides” and reasonably assumed
           someone had checked.
         </Prose>
         <p className="sos-note">
-          The tell is in the vocabulary. Board-era posts said &quot;log&quot; and
-          &quot;n=1&quot; and argued about whether the effect was placebo. The
-          later content says &quot;protocol&quot; and &quot;proven&quot; and does
+          The tell is in the vocabulary. Board-era posts said “log” and
+          “n=1” and argued about whether the effect was placebo. The
+          later content says “protocol” and “proven” and does
           not argue at all. Same molecules, same absence of human data, very
           different epistemic humility.
         </p>
@@ -216,13 +216,13 @@ export default function WolverineBlendPage() {
           of legitimacy the forums never had. In{" "}
           <strong>September 2023</strong>{" "}the FDA placed BPC-157, along with
           more than a dozen other peptides, in Category 2 of its interim 503A
-          bulk drug substances list: substances that &quot;may present
-          significant safety risks&quot; and are not eligible for compounding.
+          bulk drug substances list: substances that “may present
+          significant safety risks” and are not eligible for compounding.
           The stated reasons were immunogenicity risk by injection, complexity of
           peptide impurities and characterization, and little or no
           safety-related information for the proposed routes. [8] Compounders
           stopped. The telehealth peptide clinics either dropped the product or
-          quietly pointed patients toward &quot;research&quot; vendors, which is
+          quietly pointed patients toward “research” vendors, which is
           to say back to the gray market the forums had used all along.
         </Prose>
         <Prose size="base">
@@ -243,14 +243,14 @@ export default function WolverineBlendPage() {
       <Section title="Why it showed up in the ED and enhancement corners">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           This site cares about the stack for a specific reason: it crossed over
-          from the training boards into the men&apos;s sexual-health and
+          from the training boards into the men’s sexual-health and
           enhancement communities, where it fills two gaps that medicine
           genuinely leaves open.
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
-              After a &quot;PE injury&quot;
+              After a “PE injury”
             </h3>
             <Prose size="base">
               The enhancement forums have a euphemism for what happens when a
@@ -258,7 +258,7 @@ export default function WolverineBlendPage() {
               bruising, a lost erection quality that does not come back on its
               own, sometimes a new curve. The men in those threads are usually
               young, embarrassed, and unwilling to tell a urologist how it
-              happened. A rat-proven &quot;healing peptide&quot; you can order
+              happened. A rat-proven “healing peptide” you can order
               without a conversation is exactly the product that fear buys. It
               is also exactly the wrong response, because the injuries that
               scare people most (a suspected fracture, new curvature, a sudden
@@ -276,14 +276,14 @@ export default function WolverineBlendPage() {
               <Link href="/learn/penile-injections">intracavernosal injection therapy</Link>{" "}
               live with a real long-term concern: repeated injections can cause
               fibrosis and scarring in the corpora over years. The forum logic
-              runs &quot;BPC-157 heals tissue and modulates fibrosis in rats, so
-              stack it to protect the tissue.&quot; It is not a crazy hypothesis.
+              runs “BPC-157 heals tissue and modulates fibrosis in rats, so
+              stack it to protect the tissue.” It is not a crazy hypothesis.
               It is an entirely untested one, layered onto a prescription
               therapy that already has a monitoring plan with a prescriber, and
               it adds a second unregulated injectable to an injection program.
               The scarring question is real and belongs in the room with the
               clinician who prescribed the trimix, not in a vial from a
-              &quot;research&quot; site.
+              “research” site.
             </Prose>
           </div>
         </div>
@@ -306,7 +306,7 @@ export default function WolverineBlendPage() {
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           And then the ledger stops. Nobody ran the program. Rat healing does not
-          reliably predict human healing, one lab&apos;s results in one species
+          reliably predict human healing, one lab’s results in one species
           need outside replication, and the human evidence for BPC-157 in 2026
           is three pilot reports and a cancelled Phase I. For TB-500 it is less
           than that: an equine doping assay and a veterinary label. Which leads
@@ -322,10 +322,10 @@ export default function WolverineBlendPage() {
           On top of the evidence gap sits the{" "}
           <Link href="/learn/product-forms">product-form problem</Link>. Because
           there is no legal channel, everything sold as BPC-157 or TB-500 comes
-          from vendors who label it &quot;not for human consumption&quot; to
+          from vendors who label it “not for human consumption” to
           avoid being drug sellers. There is no pharmacist, no batch record you
           can trust, and no regulator checking whether the vial contains the
-          peptide, the right amount of it, endotoxin, or nothing. The FDA&apos;s
+          peptide, the right amount of it, endotoxin, or nothing. The FDA’s
           own 2023 reasoning (impurity and characterization complexity,
           immunogenicity by injection) is the professional statement of the same
           concern a veteran would put more bluntly: you are injecting a mystery
@@ -340,7 +340,7 @@ export default function WolverineBlendPage() {
           fragment with a Hong Kong racing assay, married on a bodybuilding forum
           and raised to fame by podcasts and TikTok. It deserves a real human
           trial, and it may eventually get one now that the FDA has reopened the
-          file. What it does not deserve, today, is the word &quot;proven.&quot;
+          file. What it does not deserve, today, is the word “proven.”
           If you are looking at it because something hurts, or because an
           erection changed after an injury or an injection, that is a signal
                     worth taking seriously. Book the visit the forums always dodged, a{" "}

@@ -94,11 +94,11 @@ export function SubmitReport({ poi, kind, onClose, initialType }: Props) {
         setMsg("Received. A moderator reviews every report before it is published.");
       } else {
         setState("error");
-        setMsg(j.error ?? "Couldn't send that.");
+        setMsg(j.error ?? "Couldn’t send that.");
       }
     } catch {
       setState("error");
-      setMsg("Couldn't reach the server.");
+      setMsg("Couldn’t reach the server.");
     }
   }
 

@@ -88,7 +88,7 @@ export default function TrainingForErectionsPage() {
               <p className="sos-step__title">The vessel walls feel the drag</p>
               <Prose size="base">
                 That surge pulls on the endothelium: a force called{" "}
-                <strong>shear stress</strong>. It&apos;s not damage; it&apos;s the
+                <strong>shear stress</strong>. It’s not damage; it’s the
                 signal the whole adaptation runs on.
               </Prose>
             </div>
@@ -100,7 +100,7 @@ export default function TrainingForErectionsPage() {
               <p className="sos-step__title">Nitric oxide rises</p>
               <Prose size="base">
                 The endothelium responds by making more nitric oxide, and getting
-                better at it. That&apos;s the same molecule the whole erection
+                better at it. That’s the same molecule the whole erection
                 mechanism, and every ED pill, depends on.
               </Prose>
             </div>
@@ -149,7 +149,7 @@ export default function TrainingForErectionsPage() {
           Where anaerobic work earns its place
         </h2>
         <Prose size="base">
-          Lifting doesn&apos;t flush the endothelium the way intervals do, but it
+          Lifting doesn’t flush the endothelium the way intervals do, but it
           attacks the <strong>other</strong>{" "}drivers of erectile trouble. Resistance
           training strips visceral fat, sharpens{" "}
           <strong>insulin sensitivity</strong>, and supports{" "}
@@ -168,14 +168,14 @@ export default function TrainingForErectionsPage() {
         </h2>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
           <Prose size="base">
-            Here&apos;s the one that isn&apos;t optional. Erectile trouble is often
+            Here’s the one that isn’t optional. Erectile trouble is often
             the <strong>first warning of cardiovascular disease</strong>, the whole
-            reason <Link href="/learn/erectile-function-signal">it&apos;s a signal</Link>.
+            reason <Link href="/learn/erectile-function-signal">it’s a signal</Link>.
             So the wrong move is to read this and sprint straight into all-out
             intervals with a heart nobody has checked. Get the{" "}
             <Link href="/learn/ed-workup">workup</Link>{" "}first, get cleared. Then
             train hard. The evaluation that protects you is the same one that finds
-            what&apos;s driving the ED in the first place.
+            what’s driving the ED in the first place.
           </Prose>
         </div>
       </section>
@@ -211,7 +211,7 @@ export default function TrainingForErectionsPage() {
       <p className="sos-note" style={{ marginTop: "28px" }}>
         Looking at the experimental-drug version of this idea? Read{" "}
         <Link href="/learn/atx-304">what the human trials of ATX-304 found</Link>{" "}before
-        treating an &quot;exercise mimetic&quot; as a replacement for training.
+        treating an “exercise mimetic” as a replacement for training.
       </p>
       <Faq slug="training-for-erections" />
       <RelatedArticles slug="training-for-erections" />

@@ -130,7 +130,7 @@ export default function WhatItCostsPage() {
           <li>
             The <strong>same vial</strong>{" "}can cost very differently: pharmacy
             selection alone can swing the price by around 50%, and a clinic that
-            bundles the product usually adds a markup over the pharmacy&apos;s
+            bundles the product usually adds a markup over the pharmacy’s
             cash price.
           </li>
           <li>
@@ -165,14 +165,14 @@ export default function WhatItCostsPage() {
             <Link href="/tools/treatment-cost">treatment cost estimator</Link>{" "}adds the
             stack up by channel, including the prescriber-routed compounding option for TRT.
           </li>
-          <li><strong>Unbundle when you can:</strong>{" "}labs direct, a consult for the script, the pharmacy&apos;s cash price for the product.</li>
+          <li><strong>Unbundle when you can:</strong>{" "}labs direct, a consult for the script, the pharmacy’s cash price for the product.</li>
           <li><strong>Watch for lock-in:</strong>{" "}a membership that quietly marks up product can cost more than it saves.</li>
-          <li><strong>Use tax-advantaged dollars:</strong>{" "}HSA/FSA where you&apos;re eligible.</li>
-          <li><strong>Re-test, don&apos;t over-buy:</strong>{" "}periodic labs keep you on the smallest effective plan your clinician supports.</li>
+          <li><strong>Use tax-advantaged dollars:</strong>{" "}HSA/FSA where you’re eligible.</li>
+          <li><strong>Re-test, don’t over-buy:</strong>{" "}periodic labs keep you on the smallest effective plan your clinician supports.</li>
           <li>
             <strong>Cheapest is not gray-market.</strong>{" "}A $20 baggie with
             no pharmacy behind it is unverified risk. See{" "}
-            <Link href="/learn/product-forms">what you&apos;re actually buying</Link>.
+            <Link href="/learn/product-forms">what you’re actually buying</Link>.
           </li>
         </ul>
       </Section>
@@ -187,18 +187,18 @@ export default function WhatItCostsPage() {
             specialty compounds.
           </li>
           <li>
-            Internationally it varies widely: some countries don&apos;t permit
+            Internationally it varies widely: some countries don’t permit
             compounded ED injections or cross-state/border telemedicine
             prescribing, and importing prescription drugs is often restricted.
           </li>
           <li>
             <strong>Retatrutide is investigational everywhere</strong>: there is
             no lawful purchase channel in any jurisdiction, so the value question
-            simply doesn&apos;t apply. The only lawful routes are a clinical trial
+            simply doesn’t apply. The only lawful routes are a clinical trial
             or waiting for approval.
           </li>
           <li>
-            <strong>Bottom line:</strong>{" "}verify what&apos;s legal where you live.
+            <strong>Bottom line:</strong>{" "}verify what’s legal where you live.
             Look for savings <em>within</em>{" "}licensed care. Never route around it.
           </li>
         </ul>

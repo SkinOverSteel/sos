@@ -64,7 +64,7 @@ export default function TreatmentCostPage() {
         The molecule is the cheap part. What you pay for a year of ED medication or
         testosterone therapy is set by <strong>how many markups</strong>{" "}sit between
         you and a licensed pharmacy: the labs, the consult, the channel the script
-        goes through, and the ancillaries riding along. This adds the stack up by
+        goes through and the ancillaries riding along. This adds the stack up by
         channel so you can see the shape of it before you commit to any of them.
       </Prose>
 
@@ -86,7 +86,7 @@ export default function TreatmentCostPage() {
           <a href="https://www.singlecare.com/prescription/testosterone-cypionate" target="_blank" rel="noopener noreferrer">
             SingleCare
           </a>
-          ). Lab, consult, and subscription ranges match{" "}
+          ). Lab, consult and subscription ranges match{" "}
           <Link href="/learn/what-it-costs">what it costs</Link>. The compounding-pharmacy
           line reflects a pattern that shows up consistently in practice: when a prescriber
           routes a testosterone cypionate script to a compounding pharmacy they work with,
@@ -95,8 +95,8 @@ export default function TreatmentCostPage() {
           is a legitimate, prescription-only channel, not a sourcing tip.
         </p>
         <p className="sos-note">
-          Not a quote. Which channel, which drug, and which dose
-          are your prescriber&apos;s decisions. Bring the printout to that conversation.{" "}
+          Not a quote. Which channel, which drug and which dose
+          are your prescriber’s decisions. Bring the printout to that conversation.{" "}
           <Link href="/learn/product-forms">Product forms</Link>{" "}explains why the
           cheapest vial with no pharmacy behind it is the most expensive one.
         </p>

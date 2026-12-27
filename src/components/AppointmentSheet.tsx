@@ -43,7 +43,7 @@ const QUESTIONS = [
   "Which tests are you ordering, and what would each result change?",
   "What will each test or treatment cost me, before it happens?",
   "Can I have copies of my results, with the values and reference ranges?",
-  "If this treatment doesn't work, what is the next step?",
+  "If this treatment doesn’t work, what is the next step?",
   "What should make me call you, and what should send me to the ER?",
 ] as const;
 
@@ -104,7 +104,7 @@ export function AppointmentSheet() {
           aria-describedby={`${uid}-sit-hint`}
         />
         <p id={`${uid}-sit-hint`} className="sos-note" style={{ margin: "6px 0 16px", fontSize: "13px" }}>
-          Which situations fail and which don&apos;t, and what has changed.
+          Which situations fail and which don’t, and what has changed.
         </p>
         <div style={{ display: "grid", gap: "16px", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
           <div>
@@ -157,7 +157,7 @@ export function AppointmentSheet() {
           aria-describedby={`${uid}-shim-hint`}
         />
         <p id={`${uid}-shim-hint`} className="sos-note" style={{ marginTop: "6px", fontSize: "13px" }}>
-          Don&apos;t have one? <Link prefetch={false} href="/tools/erectile-function-score">Take the SHIM self-check</Link>{" "}
+          Don’t have one? <Link prefetch={false} href="/tools/erectile-function-score">Take the SHIM self-check</Link>{" "}
           in another tab, then come back.
         </p>
       </section>

@@ -55,17 +55,17 @@ export default function PelvicFloorPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
-        There&apos;s a layer of muscle at the base of the penis that most men
-        never think about, and it does real work during an erection. It&apos;s
+        There’s a layer of muscle at the base of the penis that most men
+        never think about, and it does real work during an erection. It’s
         also the subject of a lot of online promises, some of them overblown and
-        a few of them risky. Here&apos;s what these muscles do, what the
-        evidence for training them shows, and why &ldquo;just do
-        Kegels&rdquo; is not quite the right advice.
+        a few of them risky. Here’s what these muscles do, what the
+        evidence for training them shows, and why “just do
+        Kegels” is not quite the right advice.
       </p>
 
       <KeyTakeaways
         items={[
-          <>The pelvic-floor muscles help <strong>press the draining veins shut</strong>, supporting rigidity and a firmer, upward angle. They&apos;re central to ejaculation control.</>,
+          <>The pelvic-floor muscles help <strong>press the draining veins shut</strong>, supporting rigidity and a firmer, upward angle. They’re central to ejaculation control.</>,
           <>A randomized trial found pelvic-floor exercises <strong>improved erectile function</strong> in a meaningful share of men. The evidence is real but limited.</>,
           <>The muscles can be <strong>too weak or too tense</strong>, and those need opposite approaches. Assessment comes first.</>,
           <>Aggressive, self-invented routines can make things worse. Supervision by a <strong>pelvic-floor physical therapist</strong> is the safe version.</>,
@@ -85,8 +85,8 @@ export default function PelvicFloorPage() {
           contract, they raise the pressure inside the erection and help pin the
           veins, which supports a rigid, upward-pointing erection and helps hold
           it. They also fire rhythmically during ejaculation, which is why
-          they&apos;re tied to ejaculatory control as well as rigidity. In short,
-          they&apos;re part of the holding job, not the getting job.
+          they’re tied to ejaculatory control as well as rigidity. In short,
+          they’re part of the holding job, not the getting job.
         </Prose>
       </section>
 
@@ -100,7 +100,7 @@ export default function PelvicFloorPage() {
           muscle exercises with biofeedback and lifestyle advice improved
           significantly more than controls on a standard erectile-function score [1],
           and after six months a portion had regained normal function while
-          others improved partially and some didn&apos;t respond. [2] Most of the
+          others improved partially and some didn’t respond. [2] Most of the
           evidence comes from this trial and a few smaller studies.
           Hence the <strong>Emerging</strong> grade: worth
           trying, not a guaranteed fix, and better for some causes of ED (notably
@@ -110,7 +110,7 @@ export default function PelvicFloorPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          Why &ldquo;just do Kegels&rdquo; is incomplete
+          Why “just do Kegels” is incomplete
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           A pelvic floor can fail in two opposite ways. It can be too{" "}
@@ -120,15 +120,15 @@ export default function PelvicFloorPage() {
           role in <Link href="/learn/hard-flaccid">hard flaccid syndrome</Link>.
           Those need opposite work: strengthening in one case, down-training and
           release in the other. Pile strengthening onto an already over-tight
-          floor and you can entrench the problem. That&apos;s the whole reason
+          floor and you can entrench the problem. That’s the whole reason
           assessment should come before a routine.
         </Prose>
         <Callout label="Get assessed before you train">
           <Prose size="base" style={{ margin: 0 }}>
             A <strong>pelvic-floor physical therapist</strong> can tell which
-            kind of floor you have and coach the technique so you&apos;re actually
+            kind of floor you have and coach the technique so you’re actually
             contracting the right muscles (most people cue it wrong at first).
-            That&apos;s the safe, evidence-aligned version. Chasing an aggressive
+            That’s the safe, evidence-aligned version. Chasing an aggressive
             self-made protocol from a video is how some men make a minor issue a
             bigger one.
           </Prose>

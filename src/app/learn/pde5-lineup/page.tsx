@@ -109,7 +109,7 @@ export default function Pde5LineupPage() {
           num={1}
           caption={
             <>
-              Why the bars differ. Each curve is that drug&apos;s plasma level
+              Why the bars differ. Each curve is that drug’s plasma level
               as a share of its own peak, modeled from two numbers on its label:
               time to peak and half-life. Three of the four rise inside an hour
               and are back to half of peak by five to seven hours. Tadalafil
@@ -123,7 +123,7 @@ export default function Pde5LineupPage() {
           <Pde5Curves />
         </Figure>
         <p className="sos-note">
-          The figure&apos;s time-to-peak and half-life values follow the FDA labels for
+          The figure’s time-to-peak and half-life values follow the FDA labels for
           Viagra and Levitra and the PMC review of PDE5 inhibitors in ED. [5–7]
         </p>
       </section>
@@ -170,8 +170,8 @@ export default function Pde5LineupPage() {
           and it also comes as a <strong>low daily dose</strong>{" "}that keeps you
           continuously covered and takes the planning out of it entirely (a nice
           side effect: daily tadalafil also eases the urinary symptoms of an
-          enlarged prostate). If spontaneity is the goal, that&apos;s usually the
-          conversation to have, and it&apos;s part of why{" "}
+          enlarged prostate). If spontaneity is the goal, that’s usually the
+          conversation to have, and it’s part of why{" "}
           <Link href="/learn/pde5-long-term">PDE5 inhibitors, long term</Link>{" "}
           are more than a one-off pill.
         </Prose>
@@ -182,16 +182,16 @@ export default function Pde5LineupPage() {
           What they share, including the one hard rule
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Because they&apos;re one class, they share a side-effect profile:
+          Because they’re one class, they share a side-effect profile:
           headache, facial flushing, a stuffy nose, and indigestion are the
           common ones; sildenafil can add a temporary blue tint to vision. Most
           are mild and fade. [3]
         </Prose>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
           <Prose size="base">
-            The rule that isn&apos;t optional: <strong>never combine any of them
+            The rule that isn’t optional: <strong>never combine any of them
             with nitrates</strong> (the heart/chest-pain drugs like
-            nitroglycerin, or recreational &quot;poppers&quot;). Together they can
+            nitroglycerin, or recreational “poppers”). Together they can
             drop blood pressure to a dangerous level. If you have chest pain
             after taking an ED pill, call emergency services now. Tell the
             team what you took and when. Do not take nitroglycerin yourself.
@@ -227,15 +227,15 @@ export default function Pde5LineupPage() {
           The bottom line
         </h2>
         <Prose>
-          The four are close cousins. The choice usually isn&apos;t about which is
-          &quot;strongest&quot;: it&apos;s speed vs. a long window, whether food
+          The four are close cousins. The choice usually isn’t about which is
+          “strongest”: it’s speed vs. a long window, whether food
           gets in the way, and on-demand vs. daily, matched to how you
           live. If nobody has looked for the cause yet, start with{" "}
           <Link href="/learn/ed-workup">the ED workup</Link>. Then list your
           medicines on an <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}
           and take it to your prescriber. Once
           the choice is settled the drug is cheap and legitimate, which is exactly why
-          there&apos;s no reason to gamble on a{" "}
+          there’s no reason to gamble on a{" "}
           <Link href="/learn/product-forms">gas-station or gray-market version</Link>{" "}
           of a pill you can get, real, for pennies.
         </Prose>

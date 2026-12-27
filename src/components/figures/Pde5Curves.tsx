@@ -85,13 +85,13 @@ export function Pde5Curves() {
     <svg
       viewBox="0 0 720 340"
       role="img"
-      aria-label="Four plasma curves over 36 hours, each scaled to its own peak. Sildenafil, vardenafil, and avanafil rise within the first hour and are back to half of peak by roughly five to seven hours. Tadalafil peaks at two hours and is still above half of peak at about twenty hours."
+      aria-label="Four plasma curves over 36 hours, each scaled to its own peak. Sildenafil, vardenafil and avanafil rise within the first hour and are back to half of peak by roughly five to seven hours. Tadalafil peaks at two hours and is still above half of peak at about twenty hours."
     >
       <text x="20" y="28" className="t-title f-hi">
         The shape of the window
       </text>
       <text x="20" y="46" className="t-label f-lo">
-        plasma level as a share of each drug&apos;s own peak · modeled from label Tmax and half-life
+        plasma level as a share of each drug’s own peak · modeled from label Tmax and half-life
       </text>
 
       {/* axes */}

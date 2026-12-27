@@ -326,7 +326,7 @@ export const articles: Article[] = [
   },
   {
     slug: "erectile-function-signal",
-    sourceNote: "If you have new or worsening erectile difficulty, see a clinician. It's worth a real workup.",
+    sourceNote: "If you have new or worsening erectile difficulty, see a clinician. It’s worth a real workup.",
     featured: true,
     title: "Erectile function is a signal",
     deck:
@@ -440,7 +440,7 @@ export const articles: Article[] = [
   {
     slug: "peyronies-disease",
     sourceNote: "Diagnosis, staging, and treatment belong to a licensed clinician who can examine you and knows your history.",
-    title: "Peyronie's disease: when it curves",
+    title: "Peyronie’s disease: when it curves",
     deck:
       "A new curve deserves an exam. Sudden pain and swelling after an injury need emergency care now.",
     summary:
@@ -481,7 +481,7 @@ export const articles: Article[] = [
   },
   {
     slug: "delayed-ejaculation",
-    sourceNote: "What's causing it, whether a medication is involved, and what to try belong to a licensed clinician who can examine you and knows your history, and no antidepressant should be changed without your prescriber.",
+    sourceNote: "What’s causing it, whether a medication is involved, and what to try belong to a licensed clinician who can examine you and knows your history, and no antidepressant should be changed without your prescriber.",
     title: "Delayed ejaculation: when the finish line keeps moving",
     deck:
       "If orgasm takes longer than it used to, note when it happens and ask about medication effects before changing a prescription.",
@@ -495,8 +495,8 @@ export const articles: Article[] = [
   },
   {
     slug: "hard-flaccid",
-    sourceNote: "Hard flaccid syndrome is poorly understood; whether it's what you have, and what to do about it, require a licensed clinician and ideally a pelvic-floor physical therapist who can examine you.",
-    title: "Hard flaccid syndrome: what's known, what isn't",
+    sourceNote: "Hard flaccid syndrome is poorly understood; whether it’s what you have, and what to do about it, require a licensed clinician and ideally a pelvic-floor physical therapist who can examine you.",
+    title: "Hard flaccid syndrome: what’s known, what isn’t",
     deck:
       "People report pain, altered sensation and firmness at rest. Evidence about the cause and treatment is limited.",
     summary:
@@ -538,7 +538,7 @@ export const articles: Article[] = [
   },
   {
     slug: "penile-doppler-ultrasound",
-    sourceNote: "Which test you need, how it's dosed, and what your numbers mean belong to a licensed clinician who can examine you and knows your history.",
+    sourceNote: "Which test you need, how it’s dosed, and what your numbers mean belong to a licensed clinician who can examine you and knows your history.",
     title: "The penile Doppler ultrasound, explained",
     deck:
       "This ultrasound measures blood flow. Anxiety and the response to the injection can change the result.",
@@ -696,7 +696,7 @@ export const articles: Article[] = [
   {
     slug: "apomorphine-troches",
     sourceNote: "Every drug named here is prescription-only where lawfully available at all; mesterolone and other DHT derivatives are not FDA-approved and are controlled substances in the US. Treatment decisions, combinations, and monitoring belong with a licensed clinician who knows your history.",
-    title: "Apomorphine's second act",
+    title: "Apomorphine’s second act",
     deck:
       "Older studies of apomorphine alone cannot tell you how well a compounded combination lozenge works.",
     summary:
@@ -723,7 +723,7 @@ export const articles: Article[] = [
   },
   {
     slug: "urologist-visit",
-    sourceNote: "What you disclose belongs in your clinician's hands; what they prescribe, and at what dose, belongs in theirs. Cost figures are typical ranges reported by patients and vary by market and facility.",
+    sourceNote: "What you disclose belongs in your clinician’s hands; what they prescribe, and at what dose, belongs in theirs. Cost figures are typical ranges reported by patients and vary by market and facility.",
     title: "The urologist visit, on your terms",
     deck:
       "Bring a medication list and a short timeline. Start with the change that matters most to you.",
@@ -765,7 +765,7 @@ export const articles: Article[] = [
   },
   {
     slug: "what-it-costs",
-    sourceNote: "This is general education, not medical, legal, or financial advice. Prices and laws change and vary by provider and jurisdiction. Get current quotes and confirm what's legal where you live with the appropriate professional.",
+    sourceNote: "This is general education, not medical, legal, or financial advice. Prices and laws change and vary by provider and jurisdiction. Get current quotes and confirm what’s legal where you live with the appropriate professional.",
     title: "What ED and testosterone treatment cost, from tests to refills",
     deck:
       "Compare a full year of visits, tests, refills and fees. A low first-month price can hide recurring charges.",
@@ -808,7 +808,7 @@ export const articles: Article[] = [
   {
     slug: "product-forms",
     sourceNote: "Product availability and approval status change over time. Verify current status, and make decisions with a licensed clinician.",
-    title: "What you're actually buying",
+    title: "What you’re actually buying",
     deck:
       "A pharmacy license and FDA approval of a particular drug are separate checks. Ask exactly which formulation you’ll receive.",
     summary:
@@ -850,7 +850,7 @@ export const articles: Article[] = [
   },
   {
     slug: "death-grip",
-    sourceNote: "General education, graded Emerging on purpose: the mechanism is clinically accepted and the behavioral fixes are standard practice, but the trial base is thin and \"death grip syndrome\" is slang, not a diagnosis. If you can't climax solo at all, or the problem arrived with a medication, see a clinician before assuming the habit version.",
+    sourceNote: "General education, graded Emerging on purpose: the mechanism is clinically accepted and the behavioral fixes are standard practice, but the trial base is thin and “death grip syndrome” is slang, not a diagnosis. If you can’t climax solo at all, or the problem arrived with a medication, see a clinician before assuming the habit version.",
     title: "Death grip and delayed orgasm: what the evidence says",
     deck:
       "If climax is easier alone, describe the difference to your clinician. The slang term doesn’t identify the cause.",
@@ -897,7 +897,7 @@ export const articles: Article[] = [
   {
     slug: "honey-packets",
     sourceNote: "General education on a harm-reduction footing. The FDA findings are laboratory-confirmed and named; the injury literature is case-level and still accumulating, which is how these stories always start. If you took a packet and have chest pain, faintness, or an erection that has outstayed its welcome, that is emergency care, and the packet goes in the story you tell the medics.",
-    title: "That $5 'horny honey' packet is unregulated Viagra",
+    title: "That $5 ‘horny honey’ packet is unregulated Viagra",
     deck:
       "FDA tests found hidden ED drugs in specific products. The label alone cannot tell you what’s inside a packet.",
     summary:
@@ -983,7 +983,7 @@ export const articles: Article[] = [
   {
     slug: "pegym-decade",
     sourceNote: "The forum history above is drawn from years inside those communities and their public archives; the clinical claims are cited to the literature. Manual enhancement methods carry documented injury risk and no trial evidence of benefit. Any device use, and any concern about size, curvature, pain, numbness, or erectile change, belongs with a licensed urologist who can examine you.",
-    title: "Ten years of r/PEGym, so you don't have to",
+    title: "Ten years of r/PEGym, so you don’t have to",
     deck:
       "Forum accounts can describe an experience. Studies of supervised devices cannot establish that home techniques are safe.",
     summary:

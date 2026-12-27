@@ -25,14 +25,14 @@ const jsonLd = {
 const SOURCES: { layer: string; source: string; keep: string; drop: string }[] = [
   {
     layer: "TRT clinics",
-    source: "NPI registry, monthly NPPES file, all states: endocrinology 207RE0101X, urology 208800000X, general preventive medicine 2083P0901X; family and internal medicine only on a name-keyword hit (testosterone, hormone, low T, men's health, andropause, anti-aging, longevity). Deactivated NPIs skipped.",
+    source: "NPI registry, monthly NPPES file, all states: endocrinology 207RE0101X, urology 208800000X, general preventive medicine 2083P0901X; family and internal medicine only on a name-keyword hit (testosterone, hormone, low T, men’s health, andropause, anti-aging, longevity). Deactivated NPIs skipped.",
     keep: "Practice-location address, organization name, taxonomy codes.",
-    drop: "Individual practitioners' names (a solo office is labelled by specialty only), mailing addresses, phone numbers.",
+    drop: "Individual practitioners’ names (a solo office is labelled by specialty only), mailing addresses, phone numbers.",
   },
   {
     layer: "GLP-1 prescribers",
-    source: "NPI obesity medicine 207RB0002X and weight-loss name keywords; CMS Open Payments general payments from Novo Nordisk and Eli Lilly tied to Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda, Victoza, grouped to distinct business addresses per state, then joined to the NPI registry's organizations at the same street line, suite and ZIP code.",
-    keep: "Practice address; the registered organization's legal business name when exactly one organization is registered at that suite.",
+    source: "NPI obesity medicine 207RB0002X and weight-loss name keywords; CMS Open Payments general payments from Novo Nordisk and Eli Lilly tied to Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda, Victoza, grouped to distinct business addresses per state, then joined to the NPI registry’s organizations at the same street line, suite and ZIP code.",
+    keep: "Practice address; the registered organization’s legal business name when exactly one organization is registered at that suite.",
     drop: "Recipient name, NPI, payment amounts, payment nature. Individuals are never used to name an address; a multi-tenant building with no suite match stays generic.",
   },
   {
@@ -59,7 +59,7 @@ export default function NearMeMethodologyPage() {
       <h1 className="sos-h1" style={{ marginBottom: 18 }}>How the map is built</h1>
 
       <Prose size="base" style={{ marginBottom: 28, maxWidth: "64ch" }}>
-        A map of businesses that treat, supply, or support men&apos;s metabolic and hormonal
+        A map of businesses that treat, supply, or support men’s metabolic and hormonal
         health. Every state is covered by the public registries; {META.metros} metros are also mapped
         at street scale. Each hexagon gets a Metabolic Infrastructure Index from 0 to 100. This page
         is the whole method, stated plainly enough that you can hold us to it.
@@ -70,7 +70,7 @@ export default function NearMeMethodologyPage() {
           <li>
             <strong>Not about people.</strong> Every layer describes a business or a building. No
             layer uses, infers, or stores anything about residents: no census person data, no
-            voter data, no demographics, no one&apos;s health status.
+            voter data, no demographics, no one’s health status.
           </li>
           <li>
             <strong>Not a referral.</strong> A listing means a public registry says the business
@@ -84,7 +84,7 @@ export default function NearMeMethodologyPage() {
           </li>
           <li>
             <strong>Not for housing, lending, or insurance.</strong> The index must not be used in,
-            or marketed toward, any decision about a person&apos;s housing, credit, or insurability.
+            or marketed toward, any decision about a person’s housing, credit, or insurability.
             The data license (CC BY-NC 4.0) and this page say so.
           </li>
         </ul>
@@ -94,7 +94,7 @@ export default function NearMeMethodologyPage() {
         <ul className="sos-note" style={{ ...ul, gap: 6 }}>
           <li><b style={{ color: "var(--sos-text-hi)" }}>National overview</b> · TRT, GLP-1, pharmacy · H3 r4–r5 · scored against the national distribution.</li>
           <li><b style={{ color: "var(--sos-text-hi)" }}>Every state</b> · the registry layers, plus gyms inside metros · H3 r6–r7 · scored nationally.</li>
-          <li><b style={{ color: "var(--sos-text-hi)" }}>{META.metros} metros</b> · all four layers · H3 r7–r9 · scored against the metro&apos;s own distribution, with the national score alongside.</li>
+          <li><b style={{ color: "var(--sos-text-hi)" }}>{META.metros} metros</b> · all four layers · H3 r7–r9 · scored against the metro’s own distribution, with the national score alongside.</li>
         </ul>
         <p className="sos-note" style={{ marginTop: 10 }}>
           Metros: {METROS.map((m) => m.name).join(", ")}. The gym layer and the OpenStreetMap
@@ -175,7 +175,7 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
           Members can report a price, a correction or a closure from a listing. Every report
           is created as pending and reaches the site only after a moderator approves it and the
           dataset is rebuilt. A report stores an account id and the form fields. IP addresses and
-          user agents are never read or stored. Share your experience, don&apos;t prescribe to others.
+          user agents are never read or stored. Share your experience, don’t prescribe to others.
         </Prose>
       </Section>
 
@@ -190,10 +190,10 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
       <Section title="Limits">
         <ul className="sos-note" style={{ ...ul, gap: 4 }}>
           <li>Registries lag; a clinic can close months before NPPES notices.</li>
-          <li>Keyword match is exactly that. A wellness clinic&apos;s name is not a workup.</li>
-          <li>Open Payments is a prescribing proxy, not a prescribing record. A name on one of its addresses is the organization registered there with NPPES, whatever its specialty; a registered legal business name can contain a practitioner&apos;s name, which is the business&apos;s own registration, not a person-level record.</li>
-          <li>State board exports are manual, so &quot;licensed&quot; 503A rows grow state by state; until a state&apos;s file exists, its compounders appear as NPPES registry matches, FDA 503B facilities, or OpenStreetMap candidates. Public state license datasets that exist (Connecticut, Delaware) do not flag compounding.</li>
-          <li>The gym layer is metro-only. A state hex&apos;s score outside a metro says nothing about gyms.</li>
+          <li>Keyword match is exactly that. A wellness clinic’s name is not a workup.</li>
+          <li>Open Payments is a prescribing proxy, not a prescribing record. A name on one of its addresses is the organization registered there with NPPES, whatever its specialty; a registered legal business name can contain a practitioner’s name, which is the business’s own registration, not a person-level record.</li>
+          <li>State board exports are manual, so “licensed” 503A rows grow state by state; until a state’s file exists, its compounders appear as NPPES registry matches, FDA 503B facilities, or OpenStreetMap candidates. Public state license datasets that exist (Connecticut, Delaware) do not flag compounding.</li>
+          <li>The gym layer is metro-only. A state hex’s score outside a metro says nothing about gyms.</li>
           <li>About one registry row in ten sits at its ZIP code centroid rather than its street; those rows say so.</li>
         </ul>
       </Section>
@@ -201,7 +201,7 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
       <p className="sos-note" style={{ marginTop: 32 }}>
         Current build: {KINDS.map((k) => `${KIND_SHORT[k]} ${META.counts[k].toLocaleString("en-US")}`).join(" · ")} ·{" "}
         {META.states} states · {META.metros} metros · {META.geocoded.toLocaleString("en-US")} rows at street level.
-        Pipeline: standalone Python scripts in the repository&apos;s /etl directory. Hex layers: compact JSON
+        Pipeline: standalone Python scripts in the repository’s /etl directory. Hex layers: compact JSON
         under /data/nearme/ (us, states, metros; one row per hex; CC BY-NC 4.0). <Link prefetch={false} href="/near-me">Back to the lookup</Link> · <Link prefetch={false} href="/map">the map</Link>.
       </p>
     </div>

@@ -28,7 +28,7 @@ const jsonLd = {
   operatingSystem: "Web",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
-    "ZIP code lookup of the nearest testosterone therapy clinics, GLP-1 prescribers, compounding pharmacies, and strength gyms across the United States, with typical price ranges.",
+    "ZIP code lookup of the nearest testosterone therapy clinics, GLP-1 prescribers, compounding pharmacies and strength gyms across the United States, with typical price ranges.",
   publisher: { "@id": `${SITE.url}/#org` },
 };
 
@@ -63,7 +63,7 @@ export default function NearMePage() {
         </ul>
         <p className="sos-note" style={{ marginTop: 14 }}>
           Businesses only, from the NPI registry, CMS Open Payments, the FDA 503B registry, state
-          pharmacy boards, and OpenStreetMap. {META.geocoded.toLocaleString("en-US")} placed at street
+          pharmacy boards and OpenStreetMap. {META.geocoded.toLocaleString("en-US")} placed at street
           level by the Census geocoder; the rest sit at their ZIP code centroid and say so. Nothing about
           residents, ever. <Link prefetch={false} href="/near-me/methodology">How the map is built</Link> ·{" "}
           <Link prefetch={false} href="/map">The map</Link>
@@ -85,7 +85,7 @@ export default function NearMePage() {
             />
             <span className="sos-home__map-cap">
               <span className="sos-kicker">The map · every US ZIP code</span>
-              <span className="sos-home__map-title">Where care is, and where it&apos;s thin</span>
+              <span className="sos-home__map-title">Where care is, and where it’s thin</span>
               <span className="sos-note">
                 Hex by hex: testosterone clinics, GLP-1 prescribers, licensed
                 compounding pharmacies, strength gyms.
@@ -107,7 +107,7 @@ export default function NearMePage() {
       <MetroList />
 
       <p className="sos-note" style={{ marginTop: 36 }}>
-        Not for use in housing, lending, or insurance decisions.
+        Not for use in housing, lending or insurance decisions.
       </p>
     </div>
   );

@@ -57,12 +57,12 @@ export default function TestosteroneTherapyPage() {
         Ask who will monitor your response and blood count. [1, 2]
       </Prose>
 
-      <Section title="What TRT is, and isn't">
+      <Section title="What TRT is, and isn’t">
         <Prose size="base">
           Testosterone replacement therapy restores a{" "}
           <strong>diagnosed deficiency</strong>{" "}back to a normal range, under
                     monitoring. [3] It is not a performance stack, and
-          &quot;normal&quot; is the target, not &quot;as high as possible.&quot;
+          “normal” is the target, not “as high as possible.”
           That distinction matters throughout treatment.
         </Prose>
       </Section>
@@ -73,7 +73,7 @@ export default function TestosteroneTherapyPage() {
           testosterone measurements plus real symptoms. Not a single number, and
           not symptoms alone. <Link href="/labs#baseline">Baseline labs</Link>{" "}before starting typically include free
           and total testosterone, estradiol, hematocrit, and PSA. If you want to
-          understand what those mean, that&apos;s exactly what{" "}
+          understand what those mean, that’s exactly what{" "}
           <Link href="/learn/read-your-labs">read your labs</Link>{" "}is for, and{" "}
           <Link href="/learn/erectile-function-signal">why the workup matters</Link>{" "}
           in the first place.
@@ -102,7 +102,7 @@ export default function TestosteroneTherapyPage() {
           </li>
           <li>
             <strong>Lipids, blood pressure, and your testosterone level</strong>:
-            reviewed periodically, typically at least annually once you&apos;re
+            reviewed periodically, typically at least annually once you’re
             settled.
           </li>
         </ul>
@@ -115,14 +115,14 @@ export default function TestosteroneTherapyPage() {
       <Section title="Making it affordable: the legitimate levers">
         <ul className="sos-prose" style={list}>
           <li>
-            <strong>Use your insurance benefit.</strong>{" "}When there&apos;s a
+            <strong>Use your insurance benefit.</strong>{" "}When there’s a
             documented deficiency, both TRT and its monitoring labs are frequently
-            covered. That&apos;s what the benefit is for. If a medically-indicated
+            covered. That’s what the benefit is for. If a medically-indicated
             claim is denied, your clinician can help you <strong>appeal</strong>{" "}
             with the documentation.
           </li>
           <li>
-            <strong>Cash + coupon when it&apos;s cheaper.</strong>{" "}Generic
+            <strong>Cash + coupon when it’s cheaper.</strong>{" "}Generic
             injectable testosterone is inexpensive at cash price; discount coupons
             and transparent-pricing pharmacies often beat a copay outright (the
             same logic as <Link href="/learn/generic-pde5-value">generic PDE5, filled for less</Link>).
@@ -154,7 +154,7 @@ export default function TestosteroneTherapyPage() {
           <Prose size="base" style={{ marginBottom: "12px" }}>
             Some clinics and gray-market sources blur TRT into anabolic stacking,
             adding nandrolone or other anabolic steroids on top. That is{" "}
-            <strong>not hormone replacement</strong>. It&apos;s supraphysiological
+            <strong>not hormone replacement</strong>. It’s supraphysiological
             anabolic use, and the risk profile is a different animal:
           </Prose>
           <ul className="sos-prose" style={list}>
@@ -168,8 +168,8 @@ export default function TestosteroneTherapyPage() {
           </ul>
           <Prose size="base" style={{ marginTop: "12px" }}>
             Replacement, monitored to a normal range, is legitimate medicine.
-            Consolidating anabolics into a &quot;shopping experience&quot; is the
-                        enhancement path this site doesn&apos;t trade in. It carries
+            Consolidating anabolics into a “shopping experience” is the
+                        enhancement path this site doesn’t trade in. It carries
             different risks. Talk it through with a clinician before you add
             anything.
           </Prose>
@@ -181,8 +181,8 @@ export default function TestosteroneTherapyPage() {
                     TRT done right is unglamorous: a real diagnosis, a prescription, and
           steady monitoring. Put your symptoms, results and questions on an{" "}
           <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}before the
-          first visit. The moment it turns into &quot;add some nandrolone
-          to the order,&quot; it stops being replacement and becomes a different,
+          first visit. The moment it turns into “add some nandrolone
+          to the order,” it stops being replacement and becomes a different,
           riskier game. Keep it replacement.
         </Prose>
       </Section>

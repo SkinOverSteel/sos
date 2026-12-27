@@ -66,7 +66,7 @@ export default function Pde5Page() {
         <Prose size="base">
           PDE5 inhibitors are vasodilators. <strong>Never</strong>{" "}combine them
           with nitrates (including heart nitroglycerin and recreational
-          &quot;poppers&quot;/amyl nitrite). The combination can cause sudden,
+          “poppers”/amyl nitrite). The combination can cause sudden,
           life-threatening drops in blood pressure. [6] Any combination with
           blood-pressure medication must be set and monitored by your prescriber.
           Nothing below is a protocol to assemble yourself.
@@ -77,7 +77,7 @@ export default function Pde5Page() {
         PDE5 inhibitors (sildenafil, tadalafil, and relatives) are usually
         framed as on-demand pills. Two things complicate that picture over the
         long run, and both are worth understanding before you conclude the drug
-        &quot;stopped working&quot; or reach for a bigger effect.
+        “stopped working” or reach for a bigger effect.
       </Prose>
 
       <Section title="What changed since the pills worked?">
@@ -99,10 +99,10 @@ export default function Pde5Page() {
         <Prose size="base">
           For a fading on-demand response, clinicians often consider a{" "}
           <strong>daily regimen</strong>{" "}(tadalafil is used this way) instead of
-          episodic dosing: an approach that doesn&apos;t show tachyphylaxis and
+          episodic dosing: an approach that doesn’t show tachyphylaxis and
           can restore responsiveness even in some on-demand non-responders. Which
           agent, which schedule, and whether it fits your other medications is a
-          prescriber&apos;s call, not something to improvise.
+          prescriber’s call, not something to improvise.
         </Prose>
       </Section>
 
@@ -124,8 +124,8 @@ export default function Pde5Page() {
         <p className="sos-note">
                     This evidence is largely <strong style={{ color: "var(--sos-text-hi)" }}>observational</strong>.
           Men who use these drugs and stay sexually active may simply be healthier
-          to begin with, so causation isn&apos;t proven and this is not a
-          guideline reason to take a PDE5 inhibitor &quot;for your heart.&quot;
+          to begin with, so causation isn’t proven and this is not a
+          guideline reason to take a PDE5 inhibitor “for your heart.”
           The blood-pressure effect itself is modest. Think endothelial support
           with a gentle vasodilatory tilt, not a blood-pressure drug.
         </p>
@@ -133,7 +133,7 @@ export default function Pde5Page() {
 
       <Section title="Why your blood-pressure drug choice matters">
         <Prose size="base" style={{ marginBottom: "16px" }}>
-                    If you&apos;re treating <em>both</em>{" "}ED and hypertension, some
+                    If you’re treating <em>both</em>{" "}ED and hypertension, some
           blood-pressure medications sabotage erections and some protect them. A
           clinician managing both can choose accordingly.
         </Prose>
@@ -147,7 +147,7 @@ export default function Pde5Page() {
               <strong>nitric-oxide-mediated vasodilation</strong>. In head-to-head
               study, metoprolol worsened erectile-function scores while nebivolol
               did not, and even improved some, at comparable blood-pressure
-              control. [2] Among beta-blockers, it&apos;s the erection-friendlier
+              control. [2] Among beta-blockers, it’s the erection-friendlier
               choice.
             </Prose>
           </div>
@@ -165,11 +165,11 @@ export default function Pde5Page() {
           </div>
         </div>
         <Prose size="base" style={{ marginTop: "16px" }}>
-          That&apos;s the legitimate &quot;synergy&quot;: not a bigger vasodilator
+          That’s the legitimate “synergy”: not a bigger vasodilator
           hit, but choosing agents that control blood pressure and metabolism{" "}
           <strong>without wrecking erectile function</strong>, and ideally
-          supporting the shared endothelium. It&apos;s individualized, and it&apos;s
-          your prescriber&apos;s call.
+          supporting the shared endothelium. It’s individualized, and it’s
+          your prescriber’s call.
         </Prose>
       </Section>
 
@@ -188,9 +188,9 @@ export default function Pde5Page() {
             <strong>Other antihypertensives</strong>{" "}(beta-blockers like nebivolol,
             ARBs like telmisartan, ACE inhibitors, calcium-channel blockers,
             diuretics): usually only <em>small</em>{" "}additive drops in blood
-            pressure without a rise in serious events, but &quot;usually&quot; is
-            doing work. It&apos;s still additive, so the first combination and any
-            changes belong under medical supervision, especially if you&apos;re on
+            pressure without a rise in serious events, but “usually” is
+            doing work. It’s still additive, so the first combination and any
+            changes belong under medical supervision, especially if you’re on
             several agents or prone to dehydration.
           </li>
         </ul>

@@ -30,7 +30,7 @@ export const tools: Tool[] = [
     blurb:
       "Enter total testosterone, SHBG and albumin to estimate free and bioavailable testosterone using the Vermeulen method.",
     brief:
-      "Free and bioavailable testosterone from total T, SHBG, and albumin: the number a total-T result doesn't show.",
+      "Free and bioavailable testosterone from total T, SHBG and albumin: the number a total-T result doesn’t show.",
     kind: "Calculator",
     status: "live",
   },
@@ -40,7 +40,7 @@ export const tools: Tool[] = [
     blurb:
       "Check which lab methods a panel uses to measure total and free testosterone before you pay for it.",
     brief:
-      "Is that panel's assay any good? Grade it on method, not price, before you buy.",
+      "Is that panel’s assay any good? Grade it on method, not price, before you buy.",
     kind: "Grader",
     status: "live",
   },

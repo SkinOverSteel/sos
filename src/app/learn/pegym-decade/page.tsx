@@ -17,7 +17,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("pegym-decade");
 
 export const metadata: Metadata = pageMetadata({
-  title: "Ten years of r/PEGym, so you don't have to",
+  title: "Ten years of r/PEGym, so you don’t have to",
   description: articleDescription,
   path: "/learn/pegym-decade",
   type: "article",
@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "Ten years of r/PEGym, so you don't have to",
+  name: "Ten years of r/PEGym, so you don’t have to",
   url: `${SITE.url}/learn/pegym-decade`,
   description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Penile injury" },
@@ -43,7 +43,7 @@ export default function PegymDecadePage() {
         <b>Quality &amp; safety</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Ten years of r/PEGym, so you don&apos;t have to
+        Ten years of r/PEGym, so you don’t have to
       </h1>
       <ArticleMeta
         slug="pegym-decade"
@@ -71,7 +71,7 @@ export default function PegymDecadePage() {
           here, on purpose: the manual methods this culture built itself around
           have no clinical trials and a real injury record. If you already do
           them and you have new pain, a bruise, a bend, numbness, a hard lump,
-          or a flaccid penis that stays firm and won&apos;t relax, stop and{" "}
+          or a flaccid penis that stays firm and won’t relax, stop and{" "}
           <Link href="/learn/urologist-visit">see a urologist</Link>. A sudden
           pop, pain, and rapid swelling during an erection is a surgical
           emergency: emergency department, today.
@@ -82,26 +82,26 @@ export default function PegymDecadePage() {
         Some of us spent a decade in those forums. Not lurking: posting, logging,
         measuring, arguing in the injury threads at two in the morning. We had
         handles, we had post counts, and we had a private language that would
-        have been unintelligible to our own urologists, if we&apos;d ever gone
+        have been unintelligible to our own urologists, if we’d ever gone
         to one. So here is the confession, written after the fact: what that
         world was, how it worked on the men inside it, and what the literature
-        says about the thing we were all doing. We&apos;re not here
+        says about the thing we were all doing. We’re not here
         to mock anyone. We are here to save you the ten years.
       </Prose>
 
       <Section title="Where it came from">
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          The male-enhancement exercise subculture (&quot;PE&quot; to its
+          The male-enhancement exercise subculture (“PE” to its
           members, which stood for penis enlargement long before anyone used
           the same letters for premature ejaculation) predates the web, but the
           web is where it became a culture. [12, 13] The lineage runs through a handful
           of early-2000s message boards, and the names still carry weight:{" "}
-          <strong>Thunder&apos;s Place</strong>, the ad-free elder statesman
+          <strong>Thunder’s Place</strong>, the ad-free elder statesman
           with its injury sub-forum and its encyclopedic archive;{" "}
           <strong>MattersOfSize</strong>, which sold a paid program and a
           membership tier and taught the scene that a routine could be a
           product; and <strong>PEGym</strong>, which arrived a little later with
-          a cleaner design and a self-consciously &quot;gym&quot; framing that
+          a cleaner design and a self-consciously “gym” framing that
           did more than anything else to make the whole enterprise sound like
           fitness.
         </Prose>
@@ -111,7 +111,7 @@ export default function PegymDecadePage() {
           the moderation depth, and the long-tenured members whose job had been
           to tell newcomers to slow down. What survived the migration was the
           part that fit in a comment: the routine, the before-and-after, the
-          gains claim. What didn&apos;t survive was the part that took a decade
+          gains claim. What didn’t survive was the part that took a decade
           to learn: the injury threads, the men who quietly stopped posting, and
           the long, unresolved argument about whether any of it worked at all.
         </Prose>
@@ -120,7 +120,7 @@ export default function PegymDecadePage() {
       <Section title="The vocabulary, and what it was for">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Every subculture builds a language, and the language does work. Ours
-          had a canonical &quot;newbie routine&quot; that every forum
+          had a canonical “newbie routine” that every forum
           re-published as scripture, a taxonomy of manual and device methods
           with borrowed-from-the-gym names, and a whole grammar of{" "}
           <strong>conditioning</strong>: the idea that tissue, like muscle,
@@ -131,11 +131,11 @@ export default function PegymDecadePage() {
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The most elaborate piece of the folk science was the doctrine of{" "}
-          <strong>&quot;PIs&quot;</strong>, physiological indicators. You were
+          <strong>“PIs”</strong>, physiological indicators. You were
           taught to read your own body for signs that you were doing the right
           amount: erection quality up or down, morning erections present or
           absent, color, temperature, whether the flaccid hang looked
-          &quot;healthy.&quot; It had the form of clinical monitoring and none of
+          “healthy.” It had the form of clinical monitoring and none of
           the substance. Nobody had validated any of the indicators against an
           outcome. But it gave every practitioner a feedback loop to attend to,
           which is precisely what keeps people attached to a practice, and it
@@ -164,11 +164,11 @@ export default function PegymDecadePage() {
           expected you to show your work.
         </Prose>
         <Prose size="base">
-          The content, though, had two problems the form couldn&apos;t fix.
+          The content, though, had two problems the form couldn’t fix.
           First, the instrument. Self-measurement of an organ whose size
           varies with temperature, arousal, time of day, and how hard you
           press the ruler is a noisy signal, and a highly motivated measurer
-          will find the trend he&apos;s looking for in the noise. The clinical
+          will find the trend he’s looking for in the noise. The clinical
           literature deals with this by having a professional measure a large
           sample under one standard procedure; the Veale 2015 nomograms in{" "}
           <em>BJU International</em>{" "}pooled seventeen such studies and up to
@@ -184,22 +184,22 @@ export default function PegymDecadePage() {
           the good things the old boards got right. Tenure showed. Post count
           showed. The men who had been there for years and had a long, tidy
           log carried weight, and they used it, mostly, to slow newcomers down.
-          The gatekeeping had a protective side: &quot;read the newbie thread,
-          don&apos;t skip ahead, don&apos;t add load yet.&quot; It also had an
-          epistemic cost. Doubt was low-status. A member who posted &quot;I did
-          this for two years and I&apos;m the same size&quot; got told he&apos;d
+          The gatekeeping had a protective side: “read the newbie thread,
+          don’t skip ahead, don’t add load yet.” It also had an
+          epistemic cost. Doubt was low-status. A member who posted “I did
+          this for two years and I’m the same size” got told he’d
           done it wrong, and drifted away.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Now run the selection filter. Who is still posting in year three? Not
           the men who got hurt and left ashamed. Not the men who measured
           honestly, saw nothing, and quit. Not the men who got a bend, or
-          numbness, or a flaccid penis that wouldn&apos;t relax, and found the
-          forum&apos;s advice (rest, then resume) unbearable. The population
+          numbness, or a flaccid penis that wouldn’t relax, and found the
+          forum’s advice (rest, then resume) unbearable. The population
           that remains is the population that believes it worked, and that
           population writes the FAQ that the next cohort reads. This is{" "}
           <strong>survivorship bias</strong>{" "}in its cleanest possible form,
-          and it means the forum&apos;s consensus is not evidence about the
+          and it means the forum’s consensus is not evidence about the
           method. It is evidence about who stayed.
         </Prose>
         <Prose size="base">
@@ -230,7 +230,7 @@ export default function PegymDecadePage() {
               three months and reported flaccid length going from 8.8 to
               10.5 cm on average. [2] The same device class has a parallel
               literature in{" "}
-              <Link href="/learn/peyronies-disease">Peyronie&apos;s disease</Link> [3, 4]{" "}
+              <Link href="/learn/peyronies-disease">Peyronie’s disease</Link> [3, 4]{" "}
               and after prostatectomy, where the goal is preserving or
               recovering length rather than adding it. Read the fine print:
               these are small, uncontrolled, mostly single-center studies with
@@ -248,7 +248,7 @@ export default function PegymDecadePage() {
               Jelqing, manual stretching, clamping, hanging: the practices the
                             culture was built on have{" "}
               <strong>no clinical trials at all</strong>. None. A 2025 review of
-              penile enhancement in <em>Current Urology</em>{" "}doesn&apos;t
+              penile enhancement in <em>Current Urology</em>{" "}doesn’t
               even discuss them, because there is nothing to review. [5] What the
               literature does contain is the injury side. The StatPearls
               reference on penile fracture lists masturbation injury and forced
@@ -257,7 +257,7 @@ export default function PegymDecadePage() {
               curvature, fibrosis, painful erections. [6] Clinical reviews and
               anatomists writing for the public describe the same downstream
               problems from repetitive manual trauma: plaque and scar
-              formation with a Peyronie&apos;s-like curve, sensory change from
+              formation with a Peyronie’s-like curve, sensory change from
               nerve injury, and vascular injury. [12] And the newest entry in the
               literature came straight out of the forums:{" "}
               <strong>hard flaccid syndrome</strong>, first characterized by
@@ -278,17 +278,17 @@ export default function PegymDecadePage() {
               colleagues (Int J Impot Res, 2002) evaluated 67 men who came to
               an andrology clinic asking for surgical lengthening. Not one of
               them met the nomogram definition of a severely short penis, and
-              none had an anatomical abnormality. [9] Wylie and Eardley&apos;s 2007
+              none had an anatomical abnormality. [9] Wylie and Eardley’s 2007
               review in <em>BJU International</em>{" "}gave the pattern its
-              clinical name, &quot;small penis syndrome,&quot; and placed it
+              clinical name, “small penis syndrome,” and placed it
               on a spectrum from ordinary worry through obsessive rumination
-              with checking rituals to body dysmorphic disorder. [10] Veale&apos;s
+              with checking rituals to body dysmorphic disorder. [10] Veale’s
               group then showed (Sex Med, 2015) that men with body dysmorphic
               concern about size were more likely than controls to have tried
               jelqing, pumps, or stretching devices, with poor reported
               success, and more likely to have erectile difficulty. [11] Read that
               again next to the measuring ritual and the PI doctrine. The
-              culture&apos;s daily practice looks, from the outside, a great
+              culture’s daily practice looks, from the outside, a great
               deal like compulsive checking.
             </Prose>
           </div>
@@ -298,15 +298,15 @@ export default function PegymDecadePage() {
       <Section title="The psychology underneath">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           None of this means every man in those forums had a disorder. Most
-          didn&apos;t. Wylie and Eardley are careful to say size worry is
+          didn’t. Wylie and Eardley are careful to say size worry is
           within the normal experience of many men, and the fix for ordinary
-          worry is information: a nomogram, a clinician saying &quot;you are
-          normal,&quot; and a reason to believe them. What the forums offered
+          worry is information: a nomogram, a clinician saying “you are
+          normal,” and a reason to believe them. What the forums offered
           instead was a structure that took the worry and gave it a job. A
           routine to follow, numbers to track, a community that took the
           concern seriously, and a metaphor (conditioning, gains) that made the
           concern feel like ambition. That is a powerful thing to hand a
-          twenty-two-year-old, and it&apos;s why so many of us stayed.
+          twenty-two-year-old, and it’s why so many of us stayed.
         </Prose>
         <Prose size="base">
           The tell, in retrospect, was that the goalposts moved. Nobody who hit
@@ -314,7 +314,7 @@ export default function PegymDecadePage() {
           because the measurement was never the problem. If you recognize
                     yourself in that sentence, talk to a clinician who sees this every
           week, who can measure you once, properly, tell you where you sit on
-          the curve, and, if the worry doesn&apos;t lift when the number comes
+          the curve, and, if the worry doesn’t lift when the number comes
           back normal, point you toward the kind of help that works
           on the worry itself. It is the most
           evidence-based thing anyone in that subculture ever did.
@@ -332,7 +332,7 @@ export default function PegymDecadePage() {
             <strong>The gym metaphor is a metaphor.</strong>{" "}The penis is
             not skeletal muscle. Tissue that is repeatedly injured scars, and
             scar is stiffer, shorter, and less elastic than what it replaces.
-            That is the Peyronie&apos;s mechanism, not a gain.
+            That is the Peyronie’s mechanism, not a gain.
           </li>
           <li>
             <strong>The consensus you read is the survivors talking.</strong>{" "}
@@ -341,11 +341,11 @@ export default function PegymDecadePage() {
           </li>
           <li>
             <strong>
-              If anything is worth a conversation, it&apos;s traction, and the
+              If anything is worth a conversation, it’s traction, and the
               conversation is with a urologist.
             </strong>{" "}
             Small effects, real trials, a device class urology already uses for
-            Peyronie&apos;s and post-surgical recovery. That belongs inside a
+            Peyronie’s and post-surgical recovery. That belongs inside a
             plan, not a subreddit.
           </li>
           <li>
@@ -353,7 +353,7 @@ export default function PegymDecadePage() {
               Pain, bruising, a new bend, numbness, a lump, or a firm flaccid
               penis is a stop signal,
             </strong>{" "}
-            not a PI to &quot;decondition.&quot; That is a{" "}
+            not a PI to “decondition.” That is a{" "}
             <Link href="/learn/urologist-visit">urology visit</Link>. A pop
             with pain and swelling during an erection is the{" "}
             <Link href="/support">emergency department</Link>.
@@ -373,9 +373,9 @@ export default function PegymDecadePage() {
           every method,{" "}
           <Link href="/learn/enhancement">read the enhancement map</Link>. If you already
           have a bend or a plaque,{" "}
-          <Link href="/learn/peyronies-disease">start with Peyronie&apos;s disease</Link>. And if you
+          <Link href="/learn/peyronies-disease">start with Peyronie’s disease</Link>. And if you
                     want to know where you stand, ask a clinician to measure you
-          once. It takes thirty seconds and it&apos;s the only measurement in
+          once. It takes thirty seconds and it’s the only measurement in
           this whole story that was ever worth taking.
         </Prose>
       </Section>

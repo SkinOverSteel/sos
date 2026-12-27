@@ -43,21 +43,21 @@ const METHODS: { grade: Grade; name: string; what: string; verdict: React.ReactN
     name: "Vacuum erection devices (“pumps”)",
     what: "A cylinder and pump draw blood into the penis; a ring at the base holds the erection.",
     verdict:
-      <>Legitimate: for erections. A real, low-risk tool for ED and for rehabilitation after prostate surgery. [3] What they don&apos;t do is permanently enlarge: the size effect lasts as long as the ring is on, and aggressive use mostly just bruises.</>,
+      <>Legitimate: for erections. A real, low-risk tool for ED and for rehabilitation after prostate surgery. [3] What they don’t do is permanently enlarge: the size effect lasts as long as the ring is on, and aggressive use mostly just bruises.</>,
   },
   {
     grade: "emerging",
     name: "Traction / extender devices",
     what: "A device worn to apply gentle, sustained tension over weeks to months.",
     verdict:
-      "The one non-surgical method with actual (modest) length evidence, and a legitimate tool in Peyronie's. The gains are small and slow and demand real consistency, and it's a clinician's device, not a gym challenge.",
+      "The one non-surgical method with actual (modest) length evidence, and a legitimate tool in Peyronie’s. The gains are small and slow and demand real consistency, and it’s a clinician’s device, not a gym challenge.",
   },
   {
     grade: "emerging",
     name: "Hyaluronic-acid fillers (girth)",
     what: "A temporary dermal filler injected for girth; the body reabsorbs it over time.",
     verdict:
-      "Some evidence and reasonable safety when a qualified provider uses HA, but it's temporary, the standards are thin, and the moment it becomes a permanent filler or an unqualified injector, it drops straight into the danger row below.",
+      "Some evidence and reasonable safety when a qualified provider uses HA, but it’s temporary, the standards are thin, and the moment it becomes a permanent filler or an unqualified injector, it drops straight into the danger row below.",
   },
   {
     grade: "emerging",
@@ -71,28 +71,28 @@ const METHODS: { grade: Grade; name: string; what: string; verdict: React.ReactN
     name: "“Exercises” (jelqing) and extreme pumping",
     what: "Manual “milking” routines and over-pumping promoted online for growth.",
     verdict:
-      "No credible evidence of lasting size, and a real record of bruising, pain, and scarring. The “heal-and-grow” theory behind it, injuring the tissue on purpose so it rebuilds bigger, borrows muscle logic for connective tissue that heals toward scar (the raw material of Peyronie's disease), not length. It's also the usual excuse for the injectable “healing stacks” below. We won't publish the technique, because here the technique is the risk.",
+      "No credible evidence of lasting size, and a real record of bruising, pain, and scarring. The “heal-and-grow” theory behind it, injuring the tissue on purpose so it rebuilds bigger, borrows muscle logic for connective tissue that heals toward scar (the raw material of Peyronie’s disease), not length. It’s also the usual excuse for the injectable “healing stacks” below. We won’t publish the technique, because here the technique is the risk.",
   },
   {
     grade: "high-risk",
     name: "Peptide “healing stacks” (BPC-157 + TB-500, the “wolverine blend”)",
     what: "Gray-market peptides injected to “heal and grow” the micro-trauma from jelqing.",
     verdict:
-      <>Genuinely interesting preclinical (animal) healing science, and near-zero human evidence: BPC-157&apos;s whole human record is a few dozen people in uncontrolled pilots, and it isn&apos;t even legally compoundable; TB-500 is an ill-defined product anti-doping agencies ban. [5, 6] “Better healing of tears you inflicted” was never shown to grow anything, and self-injecting unverified biologics into genital tissue carries the same infection and necrosis risk as the row below, minus any upside.</>,
+      <>Genuinely interesting preclinical (animal) healing science, and near-zero human evidence: BPC-157’s whole human record is a few dozen people in uncontrolled pilots, and it isn’t even legally compoundable; TB-500 is an ill-defined product anti-doping agencies ban. [5, 6] “Better healing of tears you inflicted” was never shown to grow anything, and self-injecting unverified biologics into genital tissue carries the same infection and necrosis risk as the row below, minus any upside.</>,
   },
   {
     grade: "high-risk",
     name: "rHGH (growth hormone) for size",
     what: "A powerful prescription hormone added for systemic “growth.”",
     verdict:
-      <>It grows genitals in growth-hormone-deficient children, not in adults, where there&apos;s no enhancement evidence and little anabolic effect at all, but real harms: acromegaly, insulin resistance, joint pain, and, ironically, impotence. [7] Distributing it for uses like this is a federal crime.</>,
+      <>It grows genitals in growth-hormone-deficient children, not in adults, where there’s no enhancement evidence and little anabolic effect at all, but real harms: acromegaly, insulin resistance, joint pain, and, ironically, impotence. [7] Distributing it for uses like this is a federal crime.</>,
   },
   {
     grade: "high-risk",
     name: "Gray-market injections (silicone, oil, permanent fillers)",
     what: "Illicit injection of silicone, mineral or paraffin oil, or permanent fillers for size.",
     verdict:
-      <>The one that maims. The documented record includes hard lumps (granulomas) [4], skin death, deformity, permanent ED, Fournier&apos;s gangrene, and (when the material travels) organ damage and death, often surfacing a year or two later. Never. Not once.</>,
+      <>The one that maims. The documented record includes hard lumps (granulomas) [4], skin death, deformity, permanent ED, Fournier’s gangrene, and (when the material travels) organ damage and death, often surfacing a year or two later. Never. Not once.</>,
   },
 ];
 
@@ -120,7 +120,7 @@ export default function EnhancementPage() {
         with almost nothing to tell you which is which. The quality of the research
         across the whole field is <strong>low</strong>. [1] Each method below
         gets a plain description and its own grade, so you can tell medicine from
-        marketing from the things that maim. We don&apos;t
+        marketing from the things that maim. We don’t
         publish the how-to for the risky ones, on purpose.
       </Prose>
 
@@ -159,7 +159,7 @@ export default function EnhancementPage() {
               documented. The bottom-right corner holds one method, a slow,
               modest, clinician-supervised device.
               Positions are editorial placements consistent with each verdict
-              above; the grades are the list&apos;s own.
+              above; the grades are the list’s own.
             </>
           }
         >
@@ -169,16 +169,16 @@ export default function EnhancementPage() {
 
       <section style={{ marginTop: "48px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          It's usually not about size
+          It’s usually not about size
         </h2>
         <Prose size="base">
           Most men who go looking for enhancement fall within the normal range to
-          begin with. The distress is real, but it&apos;s far more often about{" "}
-          <strong>perception</strong>{" "}than anatomy, and no filler fixes that. It&apos;s
+          begin with. The distress is real, but it’s far more often about{" "}
+          <strong>perception</strong>{" "}than anatomy, and no filler fixes that. It’s
           exactly why sexual-medicine guidelines put a psychological conversation{" "}
           <em>before</em>{" "}any procedure: the most effective first appointment is
           usually a talk, not a table. [2] If the worry is function rather than size,
-          that&apos;s not cosmetic at all. That&apos;s an{" "}
+          that’s not cosmetic at all. That’s an{" "}
           <Link href="/learn/ed-workup">ED workup</Link>, and{" "}
           <Link href="/learn/erectile-function-signal">a signal worth reading</Link>.
         </Prose>
@@ -186,13 +186,13 @@ export default function EnhancementPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          If you&apos;ve had an injection, know the emergency
+          If you’ve had an injection, know the emergency
         </h2>
         <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-emergency)" }}>
           <Prose size="base">
-            If you&apos;ve ever had material injected for size and you develop{" "}
+            If you’ve ever had material injected for size and you develop{" "}
             <strong>pain, swelling, hardening, a change in skin color, fever, or
-            an area that&apos;s breaking down</strong>, treat it as an emergency
+            an area that’s breaking down</strong>, treat it as an emergency
             and get seen now. Silicone and oil cause infection and tissue death
             that only worsen with time, and the fixes get bigger the longer they
             wait. Our <Link href="/support">Get support now</Link>{" "}page is the
@@ -208,11 +208,11 @@ export default function EnhancementPage() {
         <Prose>
                     Pumps legitimately help <em>erections</em>; traction is
           the only non-surgical thing with real, modest length evidence; the
-          &quot;exercises&quot; don&apos;t work; and gray-market injections can
+          “exercises” don’t work; and gray-market injections can
           cost you your penis or your life. The same logic runs through{" "}
-          <Link href="/learn/product-forms">what you&apos;re actually buying</Link>:
+          <Link href="/learn/product-forms">what you’re actually buying</Link>:
           the further from a licensed clinician you get, the more the risk is
-          yours alone. If it&apos;s about function, get a workup. If it&apos;s
+          yours alone. If it’s about function, get a workup. If it’s
                     about how you feel, the first appointment is a conversation, and
           that conversation is the treatment that works. And if a constriction ring is part of the plan, the
           thirty-minute rule is not optional,{" "}

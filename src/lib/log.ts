@@ -44,7 +44,7 @@ export const INTERVENTIONS: Record<InterventionCategory, InterventionInfo> = {
     label: "PDE5 inhibitor (sildenafil, tadalafil, ...)",
     grade: "established",
     learn: "/learn/pde5-lineup",
-    note: "First-line, guideline-backed. Dose and schedule are the prescriber's.",
+    note: "First-line, guideline-backed. Dose and schedule are the prescriber’s.",
   },
   trt: {
     label: "Testosterone therapy",

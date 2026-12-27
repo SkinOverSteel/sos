@@ -27,7 +27,7 @@ const TIERS: Tier[] = [
     title: "Specialized testing",
     detail: "NPT · Doppler · injection test",
     w: 0.68,
-    indication: "Younger age, lifelong ED, pelvic trauma, curvature, or a failed first-line treatment",
+    indication: "Younger age, lifelong ED, pelvic trauma, curvature or a failed first-line treatment",
   },
   {
     title: "Contrast study",

@@ -52,15 +52,15 @@ export default function CialisPreWorkoutPage() {
 
       <Prose style={{ marginBottom: "24px" }}>
         It started as gym-bro folklore, then a pro bodybuilder talked about it
-        on a podcast, and now &quot;tadalafil pre-workout&quot; is a cottage
+        on a podcast, and now “tadalafil pre-workout” is a cottage
         industry of YouTube videos and forum threads. The pitch: an erection
         drug that works by opening blood vessels will also flood your working
-        muscles with blood, giving you a harder pump, better pumps&apos;
+        muscles with blood, giving you a harder pump, better pumps’
         cousins, and 36 hours of vascularity from one pill. The pharmacology
         underneath is real. The payoff, according to the studies that
-        tested it, mostly isn&apos;t. And the way the trend gets executed,
+        tested it, mostly isn’t. And the way the trend gets executed,
         stacked on top of nitrate-loaded pre-workouts, is exactly the scenario
-        the drug&apos;s blackest warning was written for.
+        the drug’s blackest warning was written for.
       </Prose>
 
       <section>
@@ -68,17 +68,17 @@ export default function CialisPreWorkoutPage() {
           The mechanism is real
         </h2>
         <Prose size="base">
-          PDE5 inhibitors don&apos;t target the penis. They block one enzyme
+          PDE5 inhibitors don’t target the penis. They block one enzyme
           wherever it appears, and that enzyme, PDE5, lives in the smooth
           muscle of blood vessels throughout the body, including the vessels
-          feeding skeletal muscle. Block it and nitric oxide&apos;s signal,
+          feeding skeletal muscle. Block it and nitric oxide’s signal,
           the one that tells vessels to relax and widen, lasts longer. During
           a workout your muscles are already demanding more flow, so more
           flow arrives, visibly. That is the pump. It is also why the drug is
           a treatment for pulmonary arterial hypertension, lungs are vessels
-          too, and why tadalafil specifically is the trend&apos;s favorite:
+          too, and why tadalafil specifically is the trend’s favorite:
           with a half-life around 17.5 hours, the vasodilation, and the pump,
-          outlast the session. That&apos;s also why it&apos;s the one men on
+          outlast the session. That’s also why it’s the one men on
           it are wearing for two full days, which matters for the safety math
           below.
         </Prose>
@@ -89,7 +89,7 @@ export default function CialisPreWorkoutPage() {
           What the trials found
         </h2>
         <p className="sos-note" style={{ marginBottom: "22px" }}>
-          The pump is a feeling. Performance is a measurement. The two don&apos;t
+          The pump is a feeling. Performance is a measurement. The two don’t
           have to agree.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -154,11 +154,11 @@ export default function CialisPreWorkoutPage() {
           inhibitor is additive blood-pressure-lowering that nobody measured
           together. Then add the training itself: heavy compounds, straining,
           and a drug that has already lowered your resting pressure. The
-          failure mode isn&apos;t exotic. It&apos;s lightheadedness under a
+          failure mode isn’t exotic. It’s lightheadedness under a
           loaded bar.
         </Prose>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          The second trap is the half-life. Tadalafil&apos;s interaction with
+          The second trap is the half-life. Tadalafil’s interaction with
           nitrates was measured directly: blood pressure responses were still
           amplified 24 hours after a dose, and only normalized around 48 hours
           out. [4] So if something cardiac happens, chest pain in the parking lot,
@@ -169,7 +169,7 @@ export default function CialisPreWorkoutPage() {
           powder of unknown ingredients in the system.
         </Prose>
         <Prose size="base">
-          And the priapism math doesn&apos;t take gym days off: the same long
+          And the priapism math doesn’t take gym days off: the same long
           half-life that sells the 36-hour pump is what makes{" "}
           <Link href="/learn/priapism-clock">the clock</Link>{" "}unforgiving if
           something overshoots, because the drug is still on board for a long
@@ -187,7 +187,7 @@ export default function CialisPreWorkoutPage() {
             have the vasodilation, all day, every day, under supervision.
             There is no timing trick that adds a pump without adding risk, and
             your prescriber is the right person to ask about the interaction
-            with whatever you&apos;re scooping.
+            with whatever you’re scooping.
           </li>
           <li>
             <strong>Self-prescribing 20&nbsp;mg pre-workout?</strong>{" "}That is
@@ -197,7 +197,7 @@ export default function CialisPreWorkoutPage() {
             to rent a feeling.
           </li>
           <li>
-            <strong>If the pump is the actual goal:</strong>{" "}it&apos;s
+            <strong>If the pump is the actual goal:</strong>{" "}it’s
             trainable and supplementable without a prescription. Training
             density and carb and salt loading move more than any vasodilator,
             and citrulline malate has a reasonable evidence base for
@@ -226,7 +226,7 @@ export default function CialisPreWorkoutPage() {
           established a strength benefit. And the combination of a 17.5-hour half-life, gym
           stimulant stacks, and nitrate-adjacent supplements is exactly the
           kind of low-probability, high-consequence gamble that looks fine
-          until the one time it isn&apos;t. If you&apos;re going to chase
+          until the one time it isn’t. If you’re going to chase
           pumps, chase them with training, not with a prescription that turns
           your next emergency into a harder one.
         </Prose>

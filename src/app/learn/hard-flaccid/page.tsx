@@ -24,13 +24,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/learn/hard-flaccid",
   type: "article",
   ownCard: true,
-  shareTitle: "Hard flaccid syndrome: what's known, what isn't",
+  shareTitle: "Hard flaccid syndrome: what’s known, what isn’t",
 });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "Hard flaccid syndrome: what's known, what isn't",
+  name: "Hard flaccid syndrome: what’s known, what isn’t",
   url: `${SITE.url}/learn/hard-flaccid`,
   description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Hard flaccid syndrome" },
@@ -46,7 +46,7 @@ export default function HardFlaccidPage() {
         <b>Conditions</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Hard flaccid syndrome: what&apos;s known, what isn&apos;t
+        Hard flaccid syndrome: what’s known, what isn’t
       </h1>
       <ArticleMeta
         slug="hard-flaccid"
@@ -57,7 +57,7 @@ export default function HardFlaccidPage() {
 
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         Hard flaccid syndrome is a name the forums gave a cluster of symptoms
-        before medicine had one. If you&apos;ve found your way here frightened by
+        before medicine had one. If you’ve found your way here frightened by
         what you read online, the most useful thing we can offer is a clear-eyed
         version: what men actually report, how little is genuinely <em>known</em>,
         and the specific point at which this becomes a reason to see someone
@@ -70,7 +70,7 @@ export default function HardFlaccidPage() {
           routine. No exercises, no massage, no techniques. The leading
           theory involves the pelvic floor, and unsupervised routines are a
           plausible way to make things worse. The safer path is an evaluation with a clinician and a pelvic-floor physical therapist. If
-          pain is significant or getting worse, that&apos;s a reason to be seen.
+          pain is significant or getting worse, that’s a reason to be seen.
         </Prose>
       </Callout>
 
@@ -89,20 +89,20 @@ export default function HardFlaccidPage() {
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           The reports are reasonably consistent even though the science
-          isn&apos;t. Men describe a flaccid penis that feels firmer, shorter, or
+          isn’t. Men describe a flaccid penis that feels firmer, shorter, or
           semi-rigid rather than soft; reduced sensation or a cold feeling;
           weaker or less reliable erections; and often a discomfort or ache in
           the penis or pelvic floor. A great many trace the onset to a specific
           event, an injury during sex, or aggressive manual stretching or
           clamping techniques. Anxiety is almost always part of the picture by
-          the time someone is reading about it, and that&apos;s not a character
-          flaw; it&apos;s a predictable response to a scary, poorly explained
+          the time someone is reading about it, and that’s not a character
+          flaw; it’s a predictable response to a scary, poorly explained
           symptom.
         </Prose>
         <Prose size="base">
           None of that is a diagnosis you can give yourself. Several of these
           symptoms overlap with conditions that <em>are</em> well understood, including{" "}
-          <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>,{" "}
+          <Link href="/learn/peyronies-disease">Peyronie’s</Link>,{" "}
           <Link href="/learn/venous-leak">venous leak</Link>, pelvic-floor pain
           syndromes, nerve issues, which is one more reason a real
           evaluation beats a forum label.
@@ -148,7 +148,7 @@ export default function HardFlaccidPage() {
           <li><strong>Pain management and anxiety support</strong>, because the stress loop is real and worsens the experience.</li>
         </ul>
         <Prose size="base">
-          What&apos;s conspicuously <em>not</em> on that list is a do-it-yourself
+          What’s conspicuously <em>not</em> on that list is a do-it-yourself
           exercise routine from a video or a thread. The same pelvic floor that
           may be driving the symptoms is the one those routines act on, and
           getting it wrong can entrench the problem. Supervision is the safeguard,
@@ -161,12 +161,12 @@ export default function HardFlaccidPage() {
           When to be seen
         </h2>
         <Prose>
-          Sooner rather than later, especially if there&apos;s pain, if it
+          Sooner rather than later, especially if there’s pain, if it
           started after an injury, or if the anxiety is taking over. A urologist
           plus a pelvic-floor physical therapist is the pairing to ask for. You
-                    are not &ldquo;overreacting&rdquo; by getting it evaluated. You need
+                    are not “overreacting” by getting it evaluated. You need
           an exam by someone who can tell this apart from the conditions it
-          resembles, and the internet can&apos;t do that. If the distress is heavy,{" "}
+          resembles, and the internet can’t do that. If the distress is heavy,{" "}
           <Link href="/support">support is here too</Link>.
         </Prose>
       </section>

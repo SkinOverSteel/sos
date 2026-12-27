@@ -41,7 +41,7 @@ test("a failed state file can be retried and a correction needs explicit submiss
     return route.fulfill({status:202,json:{status:"pending"}});
   });
   await page.goto("/near-me#zip=29621");
-  await expect(page.getByText("Couldn't load the dataset. Try again.")).toBeVisible();
+  await expect(page.getByText("Couldn’t load the dataset. Try again.")).toBeVisible();
   await expect(page.getByText(/Nothing within 25 miles/)).toHaveCount(0);
   await page.getByRole("button", {name:"Find",exact:true}).click();
   const open = page.getByRole("button", {name:"Correct listing"});

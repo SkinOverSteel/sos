@@ -97,7 +97,7 @@ export function NearMeTool() {
       setHit(h);
       setPool(p);
     } catch {
-      if (request.current === id) setErr("Couldn't load the dataset. Try again.");
+      if (request.current === id) setErr("Couldn’t load the dataset. Try again.");
     } finally {
       if (request.current === id) setBusy(false);
     }
