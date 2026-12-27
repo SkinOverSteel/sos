@@ -56,7 +56,7 @@ export const labCostGuides: LabCostGuide[] = [
     disclaimer: EDUCATIONAL_DISCLAIMER,
     handoff: {
       href: "/tools/free-testosterone?scenario=high-shbg-low-free-t",
-      label: "Open Bioavailable Testosterone Calculator with High-SHBG Example →",
+      label: "Open the free testosterone calculator with the high-SHBG example →",
       scenario: "high-shbg-low-free-t",
     },
     sections: [
@@ -115,7 +115,7 @@ export const labCostGuides: LabCostGuide[] = [
     disclaimer: EDUCATIONAL_DISCLAIMER,
     handoff: {
       href: "/tools/free-testosterone?scenario=core-lab-panel",
-      label: "Try the Bioavailable Testosterone Calculator →",
+      label: "Try the free testosterone calculator →",
       scenario: "core-lab-panel",
     },
     sections: [
@@ -154,7 +154,7 @@ export const labCostGuides: LabCostGuide[] = [
     disclaimer: EDUCATIONAL_DISCLAIMER,
     handoff: {
       href: "/tools/treatment-cost?scenario=ed-cash-vs-subscription",
-      label: "Try the cost estimator with sample values →",
+      label: "Try the treatment cost estimator with sample values →",
       scenario: "ed-cash-vs-subscription",
     },
     sections: [

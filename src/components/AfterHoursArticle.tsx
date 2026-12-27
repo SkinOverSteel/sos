@@ -42,7 +42,7 @@ export function AfterHoursArticle({ slug, series, gradeNote, children }: {
       }, slug)} />
       <Breadcrumbs slug={slug} />
       <p className="sos-kicker">
-        <Link href={`/reputation-vs-label#${id}`}>{`Sin Dept. · ${seriesLabels[id]}`}</Link>
+        <Link href={`/reputation-vs-label#${id}`}>{id === "chemsex" ? "Chemsex series" : `Sin Dept. · ${seriesLabels[id]}`}</Link>
       </p>
       <h1 className="sos-h1">{title}</h1>
       <ArticleMeta slug={slug} gradeNote={gradeNote} />

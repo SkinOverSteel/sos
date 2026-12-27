@@ -90,7 +90,7 @@ export default function RankingsPage() {
         The index weights {KINDS.map((k) => `${KIND_SHORT[k]} ${Math.round(META.weights[k] * 100)}%`).join(" · ")}, and
         a log curve keeps one medical tower from flattening the rest. Read{" "}
         <Link prefetch={false} href="/near-me/methodology">how the map is built</Link>, see{" "}
-        <Link prefetch={false} href="/map">the whole map</Link>, or <Link prefetch={false} href="/near-me">look up a zip</Link>.
+        <Link prefetch={false} href="/map">the whole map</Link>, or <Link prefetch={false} href="/near-me">look up a ZIP code</Link>.
         Not for use in housing, lending, or insurance decisions.
       </p>
     </div>

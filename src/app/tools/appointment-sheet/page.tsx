@@ -51,7 +51,7 @@ export default function AppointmentSheetPage() {
     <ToolShell
       slug="appointment-sheet"
       kind="Worksheet"
-      title="The appointment sheet"
+      title="Appointment sheet"
       crumb="Appointment sheet"
     >
       <JsonLd data={jsonLd} />

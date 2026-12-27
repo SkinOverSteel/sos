@@ -18,13 +18,13 @@ export const metadata: Metadata = pageMetadata({
   description: "Estimate free and bioavailable testosterone from total T, SHBG and albumin using the Vermeulen method. Compare results privately in your browser.",
   path: "/tools/free-testosterone",
   ownCard: true,
-  shareTitle: "Bioavailable testosterone calculator (Vermeulen)",
+  shareTitle: "Free testosterone calculator (Vermeulen)",
 });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "Bioavailable testosterone calculator (Vermeulen)",
+  name: "Free testosterone calculator (Vermeulen)",
   url: URL,
   description:
     "An interactive, private calculator for free and bioavailable testosterone from total testosterone, SHBG, and albumin, using the Vermeulen method.",
@@ -43,7 +43,7 @@ const breadcrumbLd = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
     { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
-    { "@type": "ListItem", position: 3, name: "Bioavailable testosterone calculator" },
+    { "@type": "ListItem", position: 3, name: "Free testosterone calculator" },
   ],
 };
 
@@ -52,7 +52,7 @@ export default function FreeTestosteronePage() {
     <ToolShell
       slug="free-testosterone"
       kind="Calculator"
-      title="Bioavailable testosterone calculator"
+      title="Free testosterone calculator"
     >
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbLd} />

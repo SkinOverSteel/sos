@@ -526,7 +526,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
         <p className="sos-note" style={{ marginBottom: "16px" }}>
           Where you started, before anything changed. A number beats an
           adjective: take{" "}
-          <Link href="/tools/erectile-function-score">the self-check</Link> and
+          <Link href="/tools/erectile-function-score">the SHIM self-check</Link> and
           record the score.
         </p>
         <BaselineReview baseline={log.baseline} copy={setBaseline} />

@@ -9,7 +9,7 @@ import { toolsHubJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = pageMetadata({
   title: "Tools",
-  description: "Use the SHIM self-check, testosterone calculator, assay grader, cost estimator and appointment sheet privately in your browser.",
+  description: "Use the SHIM self-check, free testosterone calculator, assay grader, treatment cost estimator and appointment sheet privately in your browser.",
   path: "/tools",
   ownCard: true,
 });

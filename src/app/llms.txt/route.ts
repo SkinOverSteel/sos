@@ -34,13 +34,13 @@ const CORE_PAGES: { path: string; label: string; note: string }[] = [
   },
   {
     path: "/directory",
-    label: "Find a provider",
+    label: "Compare providers",
     note: "Telemedicine providers and pharmacies ranked by published criteria, with regulator actions shown beside the listing. No provider pays to be listed.",
   },
   {
     path: "/near-me",
     label: "Near me",
-    note: "Zip lookup of the nearest TRT clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms anywhere in the US, with typical published price ranges until enough members report their own. Businesses only, from public registries (NPI, CMS Open Payments, FDA 503B, state pharmacy boards, OpenStreetMap); methodology at /near-me/methodology; hex maps at /map, /map/{metro-or-state}; city pages at /trt/{state}/{city} and /glp1/{state}/{city}.",
+    note: "ZIP code lookup of the nearest TRT clinics, GLP-1 prescribers, licensed compounding pharmacies, and strength gyms anywhere in the US, with typical published price ranges until enough members report their own. Businesses only, from public registries (NPI, CMS Open Payments, FDA 503B, state pharmacy boards, OpenStreetMap); methodology at /near-me/methodology; hex maps at /map, /map/{metro-or-state}; city pages at /trt/{state}/{city} and /glp1/{state}/{city}.",
   },
   {
     path: "/labs",
@@ -59,7 +59,7 @@ const CORE_PAGES: { path: string; label: string; note: string }[] = [
   },
   {
     path: "/prep-packet",
-    label: "Clinician prep packet",
+    label: "Clinician Prep Packet",
     note: "Combines SHIM score, testosterone estimates, medications and questions into one printable page, in the browser.",
   },
   {
@@ -105,7 +105,7 @@ function buildLlmsTxt(): string {
   );
   lines.push("");
   lines.push(
-    "Skin Over Steel is an independent men's sexual-health education library. Articles carry evidence labels and cite named sources. See our methodology and funding disclosure.",
+    "Skin Over Steel is an independent men's sexual-health education library. Articles carry evidence grades and cite named sources. See our methodology and funding disclosure.",
   );
   lines.push("");
   const signedOff = articles.filter((a) => clinicianReview(a)).length;

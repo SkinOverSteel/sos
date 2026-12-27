@@ -17,13 +17,13 @@ export const metadata: Metadata = pageMetadata({
   description: "Compare annual costs for ED medication or testosterone therapy, including visits, lab work and supplies. Pin a quote to compare prices.",
   path: "/tools/treatment-cost",
   ownCard: true,
-  shareTitle: "ED & TRT treatment-cost estimator",
+  shareTitle: "Treatment cost estimator for ED and TRT",
 });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "ED & TRT treatment-cost estimator",
+  name: "Treatment cost estimator for ED and TRT",
   url: URL,
   description:
     "An interactive, private estimator for the yearly cost of erectile-dysfunction medication or testosterone replacement therapy across the legitimate channels.",
@@ -45,7 +45,7 @@ const breadcrumbLd = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
     { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
-    { "@type": "ListItem", position: 3, name: "Treatment-cost estimator" },
+    { "@type": "ListItem", position: 3, name: "Treatment cost estimator" },
   ],
 };
 
@@ -54,8 +54,8 @@ export default function TreatmentCostPage() {
     <ToolShell
       slug="treatment-cost"
       kind="Calculator"
-      title="The treatment-cost estimator"
-      crumb="Treatment-cost estimator"
+      title="Treatment cost estimator"
+      crumb="Treatment cost estimator"
     >
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbLd} />

@@ -110,7 +110,7 @@ test("Chemsex has its own hub, library filter and article return links", async (
   ];
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(hub);
-  await page.getByRole("navigation", { name: "Browse Sin Dept." }).getByRole("link", { name: /Chemsex/ }).click();
+  await page.getByRole("link", { name: "Chemsex series" }).click();
   await expect(page).toHaveURL(hub + "#chemsex");
   const collection = page.getByRole("region", { name: "Chemsex" });
   expect(await collection.getByRole("link").evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual(paths);
@@ -126,7 +126,7 @@ test("Chemsex has its own hub, library filter and article return links", async (
     expect(xml).toContain(path + "</loc>");
     await page.goto(path);
     const article = page.locator("article");
-    await expect(article.getByRole("link", { name: "Sin Dept. · Chemsex" })).toHaveAttribute("href", hub + "#chemsex");
+    await expect(article.getByRole("link", { name: "Chemsex series" })).toHaveAttribute("href", hub + "#chemsex");
     await expect(article.locator(".journal-sources a").first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }

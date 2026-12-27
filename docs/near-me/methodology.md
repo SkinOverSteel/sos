@@ -58,7 +58,7 @@ carries `coverage: registry`.
 Zip codes resolve to Census ZCTA internal-point centroids (2023 Gazetteer),
 with GeoNames postal data filling names and non-ZCTA zips. Street-address
 geocoding uses the Census Bureau batch geocoder; rows it cannot match stay at
-their zip centroid and are labelled "zip-level location" wherever they appear.
+their zip centroid and are labelled "ZIP-level location" wherever they appear.
 Inside metros, Nominatim fills some of those gaps under its usage policy (one
 request per second, identified user agent). Distances on `/near-me` are
 great-circle miles from the zip centroid.

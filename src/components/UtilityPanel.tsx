@@ -17,7 +17,7 @@ const ROWS: Record<Exclude<UtilityKey, "zip">, { href: string; title: string; no
     href: "/tools/erectile-function-score",
     title: "Score your erectile function",
     note: "Five questions, the validated IIEF-5 screen. Two minutes.",
-    cta: "Start the self-check →",
+    cta: "Take the SHIM self-check →",
   },
   freet: {
     href: "/tools/free-testosterone",
@@ -39,8 +39,8 @@ const ROWS: Record<Exclude<UtilityKey, "zip">, { href: string; title: string; no
   },
   directory: {
     href: "/directory",
-    title: "Find a licensed provider",
-    note: "Compare telemedicine providers and pharmacies.",
+    title: "Compare providers",
+    note: "Telemedicine and mail-order pharmacies, scored on published criteria.",
     cta: "See the directory →",
   },
   visit: {
@@ -114,7 +114,7 @@ export function UtilityPanel({
         key === "zip" ? (
           <form key={key} action="/near-me" method="get" className="sos-home__panel-row">
             <label className="sos-label" htmlFor={zipId} style={{ marginBottom: "6px" }}>
-              Zip code
+                            ZIP code
             </label>
             <div className="sos-home__care-form" style={{ marginTop: 0 }}>
               <input
@@ -124,7 +124,7 @@ export function UtilityPanel({
                 style={{ flex: "1 1 120px" }}
                 inputMode="numeric"
                 pattern="[0-9]{5}"
-                title="A five-digit US zip code"
+                title="A five-digit US ZIP code"
                 required
                 maxLength={5}
                 placeholder="75201"
@@ -136,7 +136,7 @@ export function UtilityPanel({
               </button>
             </div>
             <p id={`${zipId}-note`} className="sos-note" style={{ marginTop: "8px", lineHeight: 1.5 }}>
-              Find clinics, pharmacies, and prescribers. Your ZIP is included in the results URL.
+              Find clinics, pharmacies and prescribers. Your ZIP is included in the results URL.
             </p>
           </form>
         ) : (

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: "Compare telehealth and pharmacy providers",
     description: "Compare telemedicine providers and pharmacies by published criteria, see regulator records and check who pays us before you choose.",
     path: "/directory",
-    shareTitle: "Find a provider",
+    shareTitle: "Compare providers",
   }),
   robots: { index: DIRECTORY_LIVE, follow: DIRECTORY_LIVE },
 };
@@ -42,8 +42,8 @@ export default function DirectoryPage() {
   return (
     <div className="sos-container">
       <JsonLd data={directoryHubJsonLd()} />
-      <StepHeader as="h1" step="care" title={<>Find a <em>provider</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Find an office near you →" }}>
-        Compare telemedicine providers and pharmacies by licensing, pricing, privacy, and access.
+      <StepHeader as="h1" step="care" title={<>Compare <em>providers</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Find care near you →" }}>
+        Compare telemedicine providers and pharmacies by licensing, pricing, privacy and access.
       </StepHeader>
 
       {!DIRECTORY_LIVE && (

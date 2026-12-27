@@ -204,7 +204,7 @@ export function locationLabel(p: Poi): string {
   const bits: string[] = [];
   if (p.t.includes("npi-name")) bits.push("name from NPI registry");
   if (p.t.includes("multi-tenant")) bits.push("multi-tenant building");
-  if (p.t.includes("zip-centroid")) bits.push("zip-level location");
+  if (p.t.includes("zip-centroid")) bits.push("ZIP-level location");
   if (p.t.includes("city-level")) bits.push("city-level location");
   return bits.join(" · ");
 }
@@ -500,10 +500,10 @@ export function citySpecificFaq(opts: {
     ? `${titleCase(topSpecialty.value)} is the most common unnamed specialty in ${place}, on ${topSpecialty.n} of ${specialtyRows.length} specialty-only records.`
     : `${place} has no unnamed specialty-only records in this listing. Named clinics are shown by business name instead.`;
 
-  const zipQ = `Which ${place} zip has the most ${noun} listings?`;
+  const zipQ = `Which ${place} ZIP code has the most ${noun} listings?`;
   const zipA = topZip
     ? `${topZip.value} has the most, with ${topZip.n} of ${opts.pois.length} listings in ${place}.`
-    : `No zip is recorded for listings in ${place}.`;
+    : `No ZIP code is recorded for listings in ${place}.`;
 
   const densityQ = `Is ${place} above or below the national median density?`;
   const densityA =

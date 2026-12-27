@@ -87,7 +87,7 @@ export default function LogPage() {
           </a>
           ), scored on the instrument&apos;s own 1&ndash;5 anchors so a clinician can
           read them without a key. Baseline and outcome take the full score
-          from <Link href="/tools/erectile-function-score">the self-check</Link>.
+          from <Link href="/tools/erectile-function-score">the SHIM self-check</Link>.
           Scores and sheets from the tools also collect in your{" "}
           <Link href="/prep-packet">Clinician Prep Packet</Link>.
         </p>

@@ -157,7 +157,7 @@ export function AppointmentSheet() {
           aria-describedby={`${uid}-shim-hint`}
         />
         <p id={`${uid}-shim-hint`} className="sos-note" style={{ marginTop: "6px", fontSize: "13px" }}>
-          Don&apos;t have one? <Link prefetch={false} href="/tools/erectile-function-score">Take the two-minute self-check</Link>{" "}
+          Don&apos;t have one? <Link prefetch={false} href="/tools/erectile-function-score">Take the SHIM self-check</Link>{" "}
           in another tab, then come back.
         </p>
       </section>

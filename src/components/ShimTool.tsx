@@ -357,7 +357,7 @@ export function ShimTool() {
               Prepare for a visit
             </Link>
             <Link href="/directory" className="sos-home__more">
-              Find a provider
+              Compare providers
             </Link>
           </div>
 

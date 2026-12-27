@@ -41,7 +41,7 @@ test("the trust line and three-line heading fit the first viewport", async ({ pa
   await page.evaluate(() => document.fonts.ready);
   const trust = page.locator(".sos-home__trust");
   await expect(trust).toHaveAttribute("href", "/methodology");
-  await expect(trust).toContainText(/Editorial Desk · Updated .* · [1-9]\d* cited sources/);
+  await expect(trust).toContainText(/editorial desk · Updated .* · [1-9]\d* cited sources/);
   for (const [width, height] of [[320, 680], [375, 667], [768, 768], [1440, 800], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
     await expect(trust).toBeInViewport({ ratio: 1 });

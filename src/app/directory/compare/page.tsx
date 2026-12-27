@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { CATEGORY_LABELS, CATEGORY_ORDER, providerLink, rankedByCategory, TRUST_CRITERIA } from "@/lib/providers";
 import { Matrix } from "./Matrix";
 
-export const metadata = {title:"Compare providers", robots:{index:false}};
+export const metadata = {title:"Side-by-side comparison", robots:{index:false}};
 
 export default function Page() {
   const listings = CATEGORY_ORDER.flatMap(rankedByCategory).map((provider) => {
@@ -15,7 +15,7 @@ export default function Page() {
   });
   return <article className="sos-container comparison">
     <a href="/directory">← Provider directory</a>
-    <h1 className="sos-h1 my-6">Compare providers</h1>
+    <h1 className="sos-h1 my-6">Side-by-side comparison</h1>
     <p className="sos-note">✓ Met · – Not published · ✗ Not met. “Link checked” is the day we last opened the provider’s site, not a review of the criteria. <a href="/directory">How we rank and who pays us</a></p>
     <Suspense fallback={<p>Loading comparison…</p>}>
       <Matrix listings={listings} criteria={TRUST_CRITERIA} />

@@ -146,7 +146,7 @@ export function SubmitReport({ poi, kind, onClose, initialType }: Props) {
                 <input id={id + "-city"} className="sos-field" required maxLength={60} value={city} onChange={(e) => setCity(e.target.value)} />
               </div>
               <div>
-                <label className="sos-label" htmlFor={id + "-zip2"}>Zip</label>
+                <label className="sos-label" htmlFor={id + "-zip2"}>ZIP code</label>
                 <input id={id + "-zip2"} className="sos-field" required pattern="[0-9]{5}" maxLength={5} inputMode="numeric" value={zip} onChange={(e) => setZip(e.target.value.replace(/\D/g, ""))} />
               </div>
             </div>

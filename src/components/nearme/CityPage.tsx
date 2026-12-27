@@ -309,7 +309,7 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
       {page === 1 && generic.length > 0 && (
         <details className="sos-frame" style={{ marginTop: 14, padding: "12px 16px" }}>
           <summary className="sos-note" style={{ cursor: "pointer", color: "var(--sos-text-md)" }}>
-            {generic.length} specialty-only {generic.length === 1 ? "practice" : "practices"} in {specialtyGroups.length} specialty + zip {specialtyGroups.length === 1 ? "group" : "groups"}: individual NPI records with no business name on file, shown by specialty and address only
+            {generic.length} specialty-only {generic.length === 1 ? "practice" : "practices"} in {specialtyGroups.length} specialty + ZIP code {specialtyGroups.length === 1 ? "group" : "groups"}: individual NPI records with no business name on file, shown by specialty and address only
           </summary>
           {specialtyGroups.map((g) => (
             <div key={g.key} style={{ marginTop: 12 }}>

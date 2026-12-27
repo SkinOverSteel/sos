@@ -26,7 +26,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "free-testosterone",
-    title: "Bioavailable testosterone calculator",
+    title: "Free testosterone calculator",
     blurb:
       "Enter total testosterone, SHBG and albumin to estimate free and bioavailable testosterone using the Vermeulen method.",
     brief:
@@ -46,7 +46,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "treatment-cost",
-    title: "ED-treatment cost estimator",
+    title: "Treatment cost estimator",
     blurb:
       "Compare the cost of ED medication or testosterone therapy across pharmacies and clinics. Include lab work, visits and supplies.",
     brief:

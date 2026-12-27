@@ -3,14 +3,14 @@
 export const topics = [
   {
     slug: "ed-heart-health",
-    preparation: ["Bring your SHIM score", "Complete the five questions and choose Print / save as PDF. Bring the result with a list of current medicines and any questions about recent changes.", "/tools/erectile-function-score", "Open the SHIM questionnaire"],
+    preparation: ["Bring your SHIM score", "Complete the five questions and choose Print / save as PDF. Bring the result with a list of current medicines and any questions about recent changes.", "/tools/erectile-function-score", "Take the SHIM self-check"],
     title: "ED and heart health",
     description: "Explore erectile dysfunction and cardiovascular health, prepare for an evaluation and bring a private SHIM score to your appointment.",
     question: "My erections have changed. What should I ask about my heart health?",
     intro: "Write down when the change began, whether it varies by situation and which medicines you take. Bring any recent blood pressure or cholesterol results you already have.",
     articles: ["erectile-function-signal", "ed-workup", "training-for-erections"],
     prompts: ["Which cardiovascular risk factors should we review together?", "Would any of my current medicines affect the options we discuss?"],
-    action: "Complete the SHIM self-check", href: "/tools/erectile-function-score",
+    action: "Take the SHIM self-check", href: "/tools/erectile-function-score",
     extra: "Review the ED workup checklist", more: "/labs#ed-workup",
   },
   {
@@ -39,7 +39,7 @@ export const topics = [
   },
   {
     slug: "glp-1-sexual-health",
-    preparation: ["Call the practice first", "A registry entry can reflect a manufacturer payment. Ask whether this office offers GLP-1 visits, who handles follow-up and whether the quoted fee includes medication.", "/near-me", "Look up nearby practices"],
+    preparation: ["Call the practice first", "A registry entry can reflect a manufacturer payment. Ask whether this office offers GLP-1 visits, who handles follow-up and whether the quoted fee includes medication.", "/near-me", "Find care near you"],
     title: "GLP-1 medicines and sexual health",
     description: "Prepare for a visit about changes in desire or erections while taking a GLP-1 medicine. Organize timing, other medications and questions.",
     question: "Did the change begin before or after I started treatment?",
@@ -51,15 +51,15 @@ export const topics = [
   },
   {
     slug: "finding-care",
-    preparation: ["Verify the office and clinician", "Call the office to confirm the service. Ask for the treating clinician’s full name and license number. Match both against the relevant state board before paying.", "/directory", "Compare published criteria"],
+    preparation: ["Verify the office and clinician", "Call the office to confirm the service. Ask for the treating clinician’s full name and license number. Match both against the relevant state board before paying.", "/directory", "Compare providers"],
     title: "Finding a sexual health clinician",
     description: "Compare in-person and telehealth visits, check credentials and costs, and prepare questions before choosing a sexual health provider.",
     question: "Who will handle my care after the first appointment?",
     intro: "Check the clinician’s name and license with your state board. Ask who reviews results, how to reach the practice between visits and what an in-person referral would cost.",
     articles: ["urologist-visit", "telemedicine-visit", "lying-to-your-urologist"],
     prompts: ["Who reviews my results and when will I hear from them?", "What happens if I need an in-person exam?"],
-    action: "Find nearby care", href: "/near-me",
-    extra: "Compare providers and review disclosures", more: "/directory",
+    action: "Find care near you", href: "/near-me",
+    extra: "Compare providers", more: "/directory",
   },
 ];
 

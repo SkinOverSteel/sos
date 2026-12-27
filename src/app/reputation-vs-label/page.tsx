@@ -42,12 +42,15 @@ export default function Series() {
       <StepHeader as="h1" step="understand" title={<>Reputation <em>vs.</em> Label</>} className="sos-page-head"
         more={{ href: "/methodology", label: "How we grade →" }}>
         What’s the drug famous for? What did the FDA approve? Read the two side by side.
-        Each grade covers the approved use. The reputation is a claim we’re checking.
+                Each grade covers the approved use. The reputation is a claim we’re checking.
+        For care and consent around sex involving drugs, see the{" "}
+        <a href="#chemsex">Chemsex series</a>.
       </StepHeader>
       <aside aria-labelledby="sin-dept" className="sos-card grid gap-3 mb-8">
         <h2 id="sin-dept" className="sos-kicker">Sin Dept. · Miami &amp; Las Vegas</h2>
         <Prose>
-          Before GHB had a reputation on the dance floor, it had a sales pitch in the
+                    Sin Dept. covers nightlife, drugs, sex and the morning after. Before GHB
+          had a reputation on the dance floor, it had a sales pitch in the
           weight room. <Link prefetch={false} href="/learn/ghb-supplement-years">Start with the supplement years →</Link>
         </Prose>
         <Prose size="base">
@@ -61,7 +64,7 @@ export default function Series() {
         <nav className="sos-lib__chips" aria-label="Browse Sin Dept.">
           <a className="sos-chip" href="#interactions">Interaction grid</a>
           <a className="sos-chip" href="#spotlights">Drug spotlights <b>{published.length}</b></a>
-          {collections.map(({ id, essays }) => (
+                    {collections.filter(({ id }) => id !== "chemsex").map(({ id, essays }) => (
             <a key={id} className="sos-chip" href={`#${id}`}>{seriesLabels[id]} <b>{essays.length}</b></a>
           ))}
         </nav>

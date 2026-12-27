@@ -452,7 +452,7 @@ export function PrepPacketView() {
           <header className="sos-packet__head">
             <h2 className="sos-h2">1 · Symptom baseline (IIEF-5 / SHIM)</h2>
             <Link href="/tools/erectile-function-score" className="sos-packet__link">
-              {packet.symptomBaseline ? "Retake the self-check" : "Take the self-check →"}
+              {packet.symptomBaseline ? "Retake the SHIM self-check" : "Take the SHIM self-check →"}
             </Link>
           </header>
           {packet.symptomBaseline ? (
@@ -494,7 +494,7 @@ export function PrepPacketView() {
             </div>
           ) : (
             <EmptyState variant="inline">
-              <p className="sos-note">No score saved yet. The two-minute self-check adds it here.</p>
+              <p className="sos-note">No score saved yet. The two-minute SHIM self-check adds it here.</p>
             </EmptyState>
           )}
         </section>
@@ -673,7 +673,7 @@ export function PrepPacketView() {
               </div>
             </div>
           ) : (
-            <p className="sos-note">Optional. Save an estimate from the cost tool to bring it up at the visit.</p>
+            <p className="sos-note">Optional. Save an estimate from the treatment cost estimator to bring it up at the visit.</p>
           )}
         </section>
 

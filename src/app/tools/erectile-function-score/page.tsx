@@ -17,13 +17,13 @@ export const metadata: Metadata = pageMetadata({
   description: "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
   path: "/tools/erectile-function-score",
   ownCard: true,
-  shareTitle: "SHIM score (IIEF-5): erectile function self-check",
+  shareTitle: "SHIM score (IIEF-5)",
 });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "SHIM score (IIEF-5): erectile function self-check",
+  name: "SHIM score (IIEF-5)",
   url: URL,
   description:
     "An interactive, private self-check for erectile function based on the validated 5-item International Index of Erectile Function (IIEF-5 / SHIM).",

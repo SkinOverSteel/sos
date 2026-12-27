@@ -78,7 +78,7 @@ export function NearMeTool() {
     setHit(null);
     setPool([]);
     if (!/^\d{5}$/.test(z)) {
-      setErr("Enter a 5-digit zip.");
+      setErr("Enter a 5-digit ZIP code.");
       return;
     }
     setBusy(true);
@@ -117,7 +117,7 @@ export function NearMeTool() {
           run(initial);
         } else {
           replaceZip("");
-          setErr("Enter a 5-digit zip.");
+          setErr("Enter a 5-digit ZIP code.");
         }
       } else if (url.hash === "#nm-zip") {
         input.current?.focus();

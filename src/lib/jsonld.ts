@@ -225,7 +225,7 @@ export function directoryHubJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Find a provider",
+    name: "Compare providers",
     url: `${SITE.url}/directory`,
     dateModified: DIRECTORY_CHANGED,
     description:

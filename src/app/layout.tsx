@@ -119,7 +119,7 @@ export default function RootLayout({
               <GradeKey />
               <h2 id="standard-title">The standard</h2>
               <nav aria-labelledby="standard-title" className="sos-foot__nav">
-                {[["methodology","Methodology"],["labs","Lab checklists"],["prep-packet","Prep packet"],
+                {[["methodology","Methodology"],["labs","Lab checklists"],["prep-packet","Prep Packet"],
                   ["authors","Authors"],["corrections","Corrections"],["disclosure","Disclosure"],
                   ["accessibility","Accessibility"]].map(([path,label]) =>
                   <Link className="sos-foot__link" prefetch={false} key={path} href={"/"+path}
@@ -156,7 +156,7 @@ export default function RootLayout({
               <p className="sos-foot__copy">
                 <strong>© {new Date().getUTCFullYear()} Skin Over Steel.</strong>{" "}
                 Education only. Not medical advice.{" "}
-                <Link prefetch={false} href="/disclosure">Fees never move a grade or a rank — how this works</Link>
+                <Link prefetch={false} href="/disclosure">Fees never move a grade or a rank. How we’re funded</Link>
               </p>
             </div>
           </div>

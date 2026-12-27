@@ -132,7 +132,7 @@ export default async function ProtocolPage({ params }: { params: Params }) {
               className="sos-vault__field"
               hintClassName="sos-vault__hint"
               label="IIEF-5 / SHIM total"
-              hint={<>5–25, from <Link href="/tools/erectile-function-score">the self-check</Link>.</>}
+              hint={<>5–25, from <Link href="/tools/erectile-function-score">the SHIM self-check</Link>.</>}
             >
               <input name="iief5" type="number" min={5} max={25} step={1} defaultValue={baseline?.iief5 ?? ""} className="sos-field" />
             </Field>

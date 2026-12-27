@@ -43,16 +43,16 @@ export default function MethodologyPage() {
       <EditorialFrame frame="hands" />
 
       <Prose style={{ marginBottom: "28px", maxWidth: "64ch" }}>
-        Start with the claim you care about. The label tells you how much
+        Start with the claim you care about. The grade tells you how much
         evidence supports it. The citations let you check what researchers
         measured and who took part.
       </Prose>
 
       <Section title="How we grade evidence">
         <Prose size="base" style={{ marginBottom: "22px" }}>
-          Each article has a label for its main takeaway. Individual findings can
+          Each article has a grade for its main takeaway. Individual findings can
           have different levels of support, which we explain alongside the
-          citations. High Risk flags potential harm.
+          citations. High risk flags potential harm.
         </Prose>
         <div className="sos-methodology-grades">
           {GRADES.map(({ grade, def }) => (

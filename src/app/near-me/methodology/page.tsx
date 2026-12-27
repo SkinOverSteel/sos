@@ -31,13 +31,13 @@ const SOURCES: { layer: string; source: string; keep: string; drop: string }[] =
   },
   {
     layer: "GLP-1 prescribers",
-    source: "NPI obesity medicine 207RB0002X and weight-loss name keywords; CMS Open Payments general payments from Novo Nordisk and Eli Lilly tied to Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda, Victoza, grouped to distinct business addresses per state, then joined to the NPI registry's organizations at the same street line, suite and zip.",
+    source: "NPI obesity medicine 207RB0002X and weight-loss name keywords; CMS Open Payments general payments from Novo Nordisk and Eli Lilly tied to Ozempic, Wegovy, Mounjaro, Zepbound, Rybelsus, Saxenda, Victoza, grouped to distinct business addresses per state, then joined to the NPI registry's organizations at the same street line, suite and ZIP code.",
     keep: "Practice address; the registered organization's legal business name when exactly one organization is registered at that suite.",
     drop: "Recipient name, NPI, payment amounts, payment nature. Individuals are never used to name an address; a multi-tenant building with no suite match stays generic.",
   },
   {
     layer: "Compounding pharmacies",
-    source: "NPI registry organizations declaring the compounding-pharmacy taxonomy 3336C0004X, all states (a registry match, not a license); FDA registered outsourcing facilities (503B), all states; state boards of pharmacy license exports (503A), one CSV per state as operators add them, which verify a registry row by name and zip; OpenStreetMap name search inside metros for candidates.",
+    source: "NPI registry organizations declaring the compounding-pharmacy taxonomy 3336C0004X, all states (a registry match, not a license); FDA registered outsourcing facilities (503B), all states; state boards of pharmacy license exports (503A), one CSV per state as operators add them, which verify a registry row by name and ZIP code; OpenStreetMap name search inside metros for candidates.",
     keep: "Name, address, license class.",
     drop: "Nothing hidden: a registry match or an unverified candidate is labelled as such, never as licensed.",
   },
@@ -115,11 +115,11 @@ export default function NearMeMethodologyPage() {
           ))}
         </div>
         <p className="sos-note" style={{ marginTop: 12 }}>
-          Zips resolve to Census ZCTA centroids (2023 Gazetteer), with GeoNames filling names and
-          non-ZCTA zips. Street geocoding uses the Census Bureau batch geocoder; rows it cannot match
-          stay at their zip centroid and are labelled as such wherever they appear. Inside metros,
-          Nominatim fills some gaps under its usage policy. Distances are great-circle miles from the
-          zip centroid.
+          ZIP codes resolve to Census ZCTA centroids (2023 Gazetteer), with GeoNames filling names and
+          non-ZCTA ZIP codes. Street geocoding uses the Census Bureau batch geocoder; rows it cannot match
+          stay at their ZIP code centroid and are labelled as such wherever they appear. Inside metros,
+          Nominatim fills some gaps under its usage policy. Distances are great-circle miles from
+          the ZIP code centroid.
         </p>
       </Section>
 
@@ -183,7 +183,7 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
         <Prose size="base">
           The dataset is rebuilt and frozen once a quarter. Openings, closings, counts per city, and
           median reported prices are appended to a time series. A business id is a hash of its
-          name, address, and zip, so a move or rename reads as a closure plus an opening.
+          name, address and ZIP code, so a move or rename reads as a closure plus an opening.
         </Prose>
       </Section>
 
@@ -194,7 +194,7 @@ MII    = 100 × Σ w_k·comp_k / Σ w_k                 w: ${KINDS.map((k) => `$
           <li>Open Payments is a prescribing proxy, not a prescribing record. A name on one of its addresses is the organization registered there with NPPES, whatever its specialty; a registered legal business name can contain a practitioner&apos;s name, which is the business&apos;s own registration, not a person-level record.</li>
           <li>State board exports are manual, so &quot;licensed&quot; 503A rows grow state by state; until a state&apos;s file exists, its compounders appear as NPPES registry matches, FDA 503B facilities, or OpenStreetMap candidates. Public state license datasets that exist (Connecticut, Delaware) do not flag compounding.</li>
           <li>The gym layer is metro-only. A state hex&apos;s score outside a metro says nothing about gyms.</li>
-          <li>About one registry row in ten sits at its zip centroid rather than its street; those rows say so.</li>
+          <li>About one registry row in ten sits at its ZIP code centroid rather than its street; those rows say so.</li>
         </ul>
       </Section>
 

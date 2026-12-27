@@ -28,7 +28,7 @@ const jsonLd = {
   operatingSystem: "Web",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
-    "Zip-code lookup of the nearest testosterone therapy clinics, GLP-1 prescribers, compounding pharmacies, and strength gyms across the United States, with typical price ranges.",
+    "ZIP code lookup of the nearest testosterone therapy clinics, GLP-1 prescribers, compounding pharmacies, and strength gyms across the United States, with typical price ranges.",
   publisher: { "@id": `${SITE.url}/#org` },
 };
 
@@ -64,7 +64,7 @@ export default function NearMePage() {
         <p className="sos-note" style={{ marginTop: 14 }}>
           Businesses only, from the NPI registry, CMS Open Payments, the FDA 503B registry, state
           pharmacy boards, and OpenStreetMap. {META.geocoded.toLocaleString("en-US")} placed at street
-          level by the Census geocoder; the rest sit at their zip centroid and say so. Nothing about
+          level by the Census geocoder; the rest sit at their ZIP code centroid and say so. Nothing about
           residents, ever. <Link prefetch={false} href="/near-me/methodology">How the map is built</Link> ·{" "}
           <Link prefetch={false} href="/map">The map</Link>
         </p>
@@ -84,7 +84,7 @@ export default function NearMePage() {
               alt="Map of the United States, hex by hex, shaded by the density of testosterone clinics, GLP-1 prescribers, compounding pharmacies and strength gyms"
             />
             <span className="sos-home__map-cap">
-              <span className="sos-kicker">The map · every US zip</span>
+              <span className="sos-kicker">The map · every US ZIP code</span>
               <span className="sos-home__map-title">Where care is, and where it&apos;s thin</span>
               <span className="sos-note">
                 Hex by hex: testosterone clinics, GLP-1 prescribers, licensed
@@ -95,7 +95,7 @@ export default function NearMePage() {
           <div className="sos-home__care-side">
             <Link prefetch={false} href="/directory" className="sos-home__tile">
               <span className="sos-kicker">Directory · scored by us</span>
-              <h2 className="sos-home__tile-title">Find a provider</h2>
+              <h2 className="sos-home__tile-title">Compare providers</h2>
               <p className="sos-home__tile-body">
                 Telemedicine and mail-order pharmacies, scored on published criteria.
               </p>

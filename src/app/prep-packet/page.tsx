@@ -7,20 +7,19 @@ export const metadata: Metadata = pageMetadata({
   title: "Clinician Prep Packet for your visit",
   description: "Gather your SHIM score, testosterone estimates, medications and questions in a private, printable summary for your next appointment.",
   path: "/prep-packet",
-  shareTitle: "Clinician Prep Packet | Patient Visit Summary",
+  shareTitle: "Clinician Prep Packet",
 });
 
 export default function PrepPacketPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <header className="no-print mb-8">
-        <p className="sos-kicker">Clinician Prep Packet</p>
-        <h1 className="sos-h1 mt-2">
-          Patient Visit Summary
+                <h1 className="sos-h1 mt-2">
+          Clinician Prep Packet
         </h1>
         <Prose className="mt-3">
-          Your browser-private tools combined into one printable, 1-page
-          clinical summary. Nothing is uploaded or stored on any server.
+          Your saved scores, lab estimates, medicines and questions on one
+          printable page. Everything stays in this browser.
         </Prose>
       </header>
 

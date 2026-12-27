@@ -15,7 +15,7 @@ import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = pageMetadata({
   title: "Learn",
-  description: "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
+  description: "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence grades and cite named sources.",
   path: "/learn",
 });
 
@@ -27,9 +27,9 @@ export default function LearnHub() {
       <JsonLd data={learnHubJsonLd()} />
       <StepHeader as="h1" step="understand" title={<>The library, <em>graded</em></>} className="sos-page-head"
         more={{ href: "/reputation-vs-label", label: "Reputation vs. Label →" }}>
-        Erectile function, testosterone, and treatment, in plain language.
-        An evidence label summarizes each article’s main takeaway. All of it is written to get you to a clinician, never around
-        one.
+        Erectile function, testosterone and treatment, in plain language. Each
+        article carries an evidence grade for its main takeaway and helps you
+        prepare for a conversation with a clinician.
       </StepHeader>
       <EditorialFrame frame="profile" />
 
