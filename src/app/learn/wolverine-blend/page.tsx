@@ -87,9 +87,9 @@ export default function WolverineBlendPage() {
         &quot;BPC-157 log: torn rotator cuff&quot; and &quot;TB-500 for tendons,
         anyone?&quot; If you arrived later, through Reddit or a TikTok clip of a
         podcaster calling it Wolverine-grade stuff, you met the finished meme.
-        We were around for the first version, so here is the honest version:
+                We were around for the first version. Here is how it went:
         where each peptide came from, how the pair got famous, what the
-        regulators did about it, and what the evidence actually holds when you
+        regulators did about it, and what the evidence holds when you
         stop counting rats.
       </Prose>
 
@@ -290,7 +290,7 @@ export default function WolverineBlendPage() {
         <p className="sos-note" style={{ marginTop: "16px" }}>
           Both stories share a shape: a legitimate worry, a gap where medicine
           offers monitoring rather than a fix, and a product that promises the
-          fix. The honest reply to the worry is a workup. The peptide is a way
+          fix. Answer the worry with a workup. The peptide is a way
           of not having the conversation.
         </p>
       </Section>
@@ -343,8 +343,7 @@ export default function WolverineBlendPage() {
           file. What it does not deserve, today, is the word &quot;proven.&quot;
           If you are looking at it because something hurts, or because an
           erection changed after an injury or an injection, that is a signal
-          worth taking seriously, and the smart move is the one the forums
-          always dodged: a{" "}
+                    worth taking seriously. Book the visit the forums always dodged, a{" "}
           <Link href="/learn/urologist-visit">urology visit</Link>{" "}where you
           say exactly what happened. Clinicians have seen it before. The peptide
           can wait for its evidence. Your tissue should not have to.

@@ -50,7 +50,7 @@ export default function HardFlaccidPage() {
       </h1>
       <ArticleMeta
         slug="hard-flaccid"
-        gradeNote="The direct evidence is a handful of small case series and reports, barely above anecdote; the grade reflects that honestly."
+        gradeNote="The direct evidence is a handful of small case series and reports, barely above anecdote; the grade reflects that."
       />
 
       <MorseSOS style={{ margin: "34px 0" }} />
@@ -69,8 +69,7 @@ export default function HardFlaccidPage() {
           This page deliberately does <strong>not</strong> give a self-treatment
           routine. No exercises, no massage, no techniques. The leading
           theory involves the pelvic floor, and unsupervised routines are a
-          plausible way to make things worse. The honest, safer path is an
-          evaluation with a clinician and a pelvic-floor physical therapist. If
+          plausible way to make things worse. The safer path is an evaluation with a clinician and a pelvic-floor physical therapist. If
           pain is significant or getting worse, that&apos;s a reason to be seen.
         </Prose>
       </Callout>
@@ -115,17 +114,16 @@ export default function HardFlaccidPage() {
           How thin the evidence really is
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
-          This is the part most pages skip, so we&apos;ll be blunt about it. A
-          2020 review that went looking for the literature found only sixteen
+          A 2020 review that went looking for the literature found only sixteen
           articles and concluded the condition was poorly recognized and
           not well defined. [1] Since then the published evidence has grown only to a
           handful of small case series and case reports [2], plus qualitative
           analyses of online forum posts. There is no large, controlled study,
           no agreed diagnostic test, and no treatment with real trial evidence
           behind it. That is precisely why this carries the{" "}
-          <strong>Emerging</strong> grade and sits close to anecdote: not because
-          the men reporting it aren&apos;t suffering, but because the science to
-          explain and treat it barely exists yet.
+                    <strong>Emerging</strong> grade and sits close to anecdote. That is no
+          judgment on the men reporting it. The science to explain and treat it
+          barely exists yet.
         </Prose>
         <Prose size="base">
           The leading theories are reasonable but unproven: an overactive,
@@ -138,10 +136,10 @@ export default function HardFlaccidPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What actually helps, as far as anyone can tell
+          What helps, as far as anyone can tell
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
-          With the honest caveat that the evidence is weak, the approaches with
+          The evidence is weak. The approaches with
           the most support are <strong>multimodal and supervised</strong>:
         </Prose>
         <ul className="sos-prose" style={{ fontSize: "16px", paddingLeft: "22px", marginBottom: "18px", display: "grid", gap: "8px" }}>
@@ -166,10 +164,9 @@ export default function HardFlaccidPage() {
           Sooner rather than later, especially if there&apos;s pain, if it
           started after an injury, or if the anxiety is taking over. A urologist
           plus a pelvic-floor physical therapist is the pairing to ask for. You
-          are not &ldquo;overreacting&rdquo; by getting it evaluated &mdash;
-          you&apos;re doing the one thing the internet can&apos;t: getting
-          examined by someone who can tell this apart from the conditions it
-          resembles. If the distress is heavy,{" "}
+                    are not &ldquo;overreacting&rdquo; by getting it evaluated. You need
+          an exam by someone who can tell this apart from the conditions it
+          resembles, and the internet can&apos;t do that. If the distress is heavy,{" "}
           <Link href="/support">support is here too</Link>.
         </Prose>
       </section>

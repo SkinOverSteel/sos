@@ -156,7 +156,7 @@ export default function TrainingForErectionsPage() {
           <strong>testosterone</strong>{" "}and body composition: the metabolic ground
           erections grow in, and the same terrain behind{" "}
           <Link href="/learn/erectile-function-signal">erectile function as a signal</Link>.
-          One nuance worth keeping honest: very heavy, breath-holding max efforts
+                    One nuance: very heavy, breath-holding max efforts
           can stiffen arteries in the moment, so the win is <strong>consistent,
           hard, smart</strong>{" "}resistance work, not ego-max singles.
         </Prose>
@@ -210,7 +210,7 @@ export default function TrainingForErectionsPage() {
 
       <p className="sos-note" style={{ marginTop: "28px" }}>
         Looking at the experimental-drug version of this idea? Read{" "}
-        <Link href="/learn/atx-304">what the human trials of ATX-304 actually found</Link>{" "}before
+        <Link href="/learn/atx-304">what the human trials of ATX-304 found</Link>{" "}before
         treating an &quot;exercise mimetic&quot; as a replacement for training.
       </p>
       <Faq slug="training-for-erections" />

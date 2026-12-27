@@ -76,11 +76,11 @@ export default function TelemedicineVisitPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        Telemedicine can deliver genuinely good men&apos;s-health care, or it can
+        Telemedicine can deliver good men&apos;s-health care, or it can
         be a checkout form with a doctor&apos;s signature stapled on. [2, 3] The
         difference is simple: <strong>did anyone actually evaluate you?</strong>{" "}
-        A real prescriber is the throughline that separates every safe path on
-        this site from the gray market, so it&apos;s worth knowing how to spot one.
+                A real prescriber separates every safe path on this site from the gray
+        market, so it&apos;s worth knowing how to spot one.
       </Prose>
 
       <Section title="Green flags: a real evaluation">
@@ -134,13 +134,13 @@ export default function TelemedicineVisitPage() {
 
       <Section title="The bottom line">
         <Prose>
-          Good telemedicine is a real clinician doing real evaluation at a
-          distance. A pill mill is a vending machine with a disclaimer. Everything
+                    A pill mill is a vending machine with a disclaimer.
+          Everything
           this site is about (the{" "}
           <Link href="/learn/erectile-function-signal">signal</Link>, the{" "}
           <Link href="/learn/read-your-labs">workup</Link>, treatment, and{" "}
           <Link href="/learn/product-forms">where the product comes from</Link>)
-          runs through having an actual prescriber. Choose one who acts like it.
+          runs through having a prescriber. Choose one who acts like it.
         </Prose>
       </Section>
 

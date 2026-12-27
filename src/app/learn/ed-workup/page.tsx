@@ -80,9 +80,9 @@ export default function EdWorkupPage() {
         <Prose style={{ margin: 0 }}>
           Use the <Link href="/tools/appointment-sheet">appointment sheet</Link> to
           note when things changed, list medicines and write down your questions.
-          You can add a <Link href="/tools/erectile-function-score">self-check score</Link> if
+          You can add a <Link href="/tools/erectile-function-score">SHIM score</Link> if
           you have one. Review and print your{" "}
-          <Link href="/prep-packet">visit summary</Link> before you go.
+          <Link href="/prep-packet">Prep Packet</Link> before you go.
         </Prose>
       </Callout>
 
@@ -96,8 +96,8 @@ export default function EdWorkupPage() {
           <div>
             <p className="sos-step__title">The story</p>
             <Prose size="base">
-              The highest-yield part of the workup isn&apos;t a machine. It&apos;s
-              the conversation. When did it start, and how? A <strong>sudden</strong>{" "}
+                            The highest-yield part of the workup is the
+              conversation. When did it start, and how? A <strong>sudden</strong>{" "}
               change with morning erections still intact points one way (often
               stress or a medication); a <strong>gradual, everywhere</strong>{" "}
               decline points toward the plumbing. Your clinician also walks your
@@ -162,8 +162,8 @@ export default function EdWorkupPage() {
               Only now does treatment make sense, and it follows the cause.
               First-line <Link href="/learn/pde5-long-term">PDE5 inhibitors</Link>,{" "}
               <Link href="/learn/testosterone-therapy">testosterone</Link>{" "}if
-              it&apos;s genuinely low, treating the metabolic or cardiovascular
-              risk the workup surfaced, and the lifestyle levers that actually
+                            it&apos;s low, treating the metabolic or cardiovascular
+              risk the workup surfaced, and the lifestyle changes that
               move erectile function. Matched to what&apos;s wrong, not picked
               off a menu.
             </Prose>
@@ -182,7 +182,7 @@ export default function EdWorkupPage() {
           <strong>injection test</strong>{" "}is reserved for specific situations:
           younger men, a history of pelvic trauma or surgery, curvature
           (Peyronie&apos;s), or cases where first-line treatment fails and surgery
-          is genuinely on the table. If a service runs none of this and still
+                    is on the table. If a service runs none of this and still
           produces a prescription in ninety seconds, that&apos;s the tell in{" "}
           <Link href="/learn/telemedicine-visit">what a good telemedicine visit looks like</Link>.
         </Prose>
@@ -205,9 +205,9 @@ export default function EdWorkupPage() {
       <section>
         <h2 id="bottom-line">The bottom line</h2>
         <Prose>
-          The workup is the part actually worth paying for. Skipping it to buy
-          pills from a checkout screen doesn&apos;t just risk treating the wrong
-          thing. It skips the one evaluation that can catch diabetes or heart
+                    The workup is the part worth paying for. Skipping it to buy
+          pills from a checkout screen risks treating the wrong thing. It also
+          skips the one evaluation that can catch diabetes or heart
           disease years before they announce themselves. Get the workup. You can{" "}
           <Link href="/near-me">look for a clinic nearby</Link>{" "}or{" "}
           <Link href="/directory">compare telemedicine providers</Link>. If you

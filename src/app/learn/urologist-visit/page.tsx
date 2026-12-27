@@ -187,7 +187,7 @@ export default function UrologistVisitPage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           &ldquo;Everything looks fine&rdquo; is not a result. It&apos;s a
           summary of a result you weren&apos;t shown. Every test in this workup
-          produces actual numbers, and you are entitled to all of them:
+          produces numbers, and you are entitled to all of them:
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>
@@ -226,10 +226,10 @@ export default function UrologistVisitPage() {
           There&apos;s a version of this appointment that ends with a sildenafil
           script and a handshake inside ten minutes, no labs, no numbers, no
           stated diagnosis. Sometimes a{" "}
-          <Link href="/learn/pde5-lineup">PDE5 inhibitor</Link>{" "}genuinely is
+          <Link href="/learn/pde5-lineup">PDE5 inhibitor</Link>{" "}is
           the right first move; the drugs are well understood and the
-          step-wise logic is defensible. The problem isn&apos;t the pill.
-          It&apos;s the pill <em>instead of</em>{" "}an evaluation, the same
+          step-wise logic is defensible. The problem is the
+          pill <em>instead of</em>{" "}an evaluation, the same
           no-one-actually-evaluated-you pattern we flagged in{" "}
           <Link href="/learn/telemedicine-visit">what a good telemedicine visit looks like</Link>,
           running in a building with a real waiting room.
@@ -253,7 +253,7 @@ export default function UrologistVisitPage() {
         <Prose size="base">
           One more thing to carry in: the machine measures plumbing, and only
           plumbing. Especially in your forties and fifties, a clean scan is a
-          common and genuinely good result, and it usually means the real work
+                    common and good result, and it usually means the real work
           is{" "}
           <Link href="/learn/psychogenic-ed">north of the belt</Link>: the
           anxiety loop that fails you at the exact moment it matters and then

@@ -59,7 +59,7 @@ export default function PenileDopplerPage() {
         and is it staying in?) there&apos;s a test that measures it directly: the{" "}
         <strong>dynamic penile duplex Doppler ultrasound</strong>. It&apos;s
         reserved for particular situations, and it&apos;s the kind of test where
-        walking in prepared genuinely changes what you get out of it. Here&apos;s
+        walking in prepared changes what you get out of it. Here&apos;s
         the whole thing.
       </Prose>
 
@@ -101,7 +101,7 @@ export default function PenileDopplerPage() {
               blood arriving to create rigidity? Second, <strong>venous
               leak</strong>: once you&apos;re erect, is blood draining back out
               too quickly to hold it? Pills and history can hint at these, but the
-              Doppler is where inflow and outflow are actually seen and measured,
+              Doppler is where inflow and outflow are seen and measured,
               side by side.
             </Prose>
           </div>
@@ -112,8 +112,7 @@ export default function PenileDopplerPage() {
           <div>
             <p className="sos-step__title">Why the dose is worth a conversation</p>
             <Prose size="base">
-              This is the part most people don&apos;t know to ask about. The
-              measurements are only meaningful if the erection is{" "}
+                            The measurements are only meaningful if the erection is{" "}
               <strong>fully engaged</strong>. If the in-office dose isn&apos;t
               enough for you, the study can show a &ldquo;leak&rdquo; that
               wouldn&apos;t appear at an adequate dose, a false alarm that has you
@@ -317,7 +316,7 @@ export default function PenileDopplerPage() {
           <Link href="/learn/ed-workup">full workup</Link>{" "}starts with the story,
           not the machine. Used at the right time, with an adequate dose and your
           numbers in hand, it turns &ldquo;something feels wrong&rdquo; into
-          something specific you and your clinician can actually act on.
+          something specific you and your clinician can act on.
         </Prose>
       </section>
 

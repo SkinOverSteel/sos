@@ -92,7 +92,7 @@ export default function WithdrawnErectionDrugsPage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           <strong>Evidence at launch.</strong>{" "}Was there a controlled trial
           before the first customer paid?{" "}
-          <strong>Harm.</strong>{" "}What actually happened to the people who used
+          <strong>Harm.</strong>{" "}What happened to the people who used
           it?{" "}
           <strong>Honesty of marketing.</strong>{" "}Did the seller describe the
           product as it was?
@@ -156,7 +156,7 @@ export default function WithdrawnErectionDrugsPage() {
       <Section title="6. Papaverine: the injection before alprostadil">
         {renderEntry({
           what: "A smooth-muscle relaxant, originally an opium-poppy alkaloid, injected directly into the corpus cavernosum. Ronald Virag reported it in 1982, and for the rest of that decade it was the intracavernosal drug, often mixed with phentolamine. Papaverine is still one of the three ingredients in compounded trimix.",
-          why: "Because it worked, and nothing else did. Before 1982 the options were implants or nothing. A drug that produced a reliable erection on demand in men with vascular disease was a genuine revolution, and every injection program since descends from it.",
+          why: "Because it worked, and nothing else did. Before 1982 the options were implants or nothing. A drug that produced a reliable erection on demand in men with vascular disease was a revolution, and every injection program since descends from it.",
           pulled: <>Nobody banned it; alprostadil replaced it. The harm was documented in the follow-up. A 1990 Cleveland Clinic series of 100 men on papaverine with or without phentolamine found a fibrotic complication rate of 31% at twelve months, correlated with the number of injections. [9] Priapism after a diagnostic papaverine dose ran 2.7% in a 672-man series and 5% in a 495-man series. [10, 11] When intracavernosal alprostadil arrived, a 1996 review put its priapism and fibrosis rates at 4% and 8% [12], and the field moved.</>,
           learned: "First-generation drugs pay the tuition. Papaverine's fibrosis and priapism numbers are why modern injection programs monitor, why alprostadil became the base, and why the four-hour rule is printed on every handout. The idea was excellent. The molecule was wrong.",
         })}
@@ -189,7 +189,7 @@ export default function WithdrawnErectionDrugsPage() {
           what: "An herbal capsule marketed by Biotab Nutraceuticals with a celebrity spokesman and a promise, repeated in every ad, that it would make a man larger.",
           why: "Because the claim is unfalsifiable at the point of sale and the category was unregulated. As a dietary supplement it needed no trial, and the enlargement promise reaches a customer who is embarrassed to ask anyone whether it is true.",
           pulled: <>Twice by the same prosecutor. In 2006 the Orange County District Attorney obtained a $300,000 settlement against Biotab&apos;s principals over the enlargement claims, with an injunction against repeating them. In July 2011 the same office obtained $1.75 million, at the time the largest settlement in the county&apos;s history for violating a prior injunction, for continuing to make the claim without substantiation, charging customers for unordered product, failing to process refunds, and selling lots that exceeded California&apos;s lead limit without a Proposition 65 warning. [18]</>,
-          learned: "There is no oral pill that increases penile size, and there has never been one. A product that says otherwise is telling you what it thinks of you. The lead was a bonus. Our enhancement piece covers what the evidence actually supports.",
+          learned: "There is no oral pill that increases penile size, and there has never been one. A product that says otherwise is telling you what it thinks of you. The lead was a bonus. Our enhancement piece covers what the evidence supports.",
         })}
         <p className="sos-note" style={{ marginTop: "12px" }}>
           What the evidence says about size and enhancement:{" "}

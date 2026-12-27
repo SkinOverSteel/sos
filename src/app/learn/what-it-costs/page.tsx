@@ -88,14 +88,13 @@ export default function WhatItCostsPage() {
 
       <Step
         n="2"
-        title="The consult: where the vig begins"
+        title="The consult: where fees begin"
         range="$0–$150 up front, or $20–$133/mo"
       >
         <Prose size="base" style={{ marginBottom: "12px" }}>
           A licensed prescriber, telemedicine included, reviews your labs and, if
-          appropriate, writes the prescription. This is the first place the{" "}
-          <strong>&quot;vig&quot;</strong>, the prescriber&apos;s cut, enters
-          the stack.
+          appropriate, writes the prescription. This is where a{" "}
+          <strong>consultation or membership fee</strong>{" "}enters the stack.
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>
@@ -147,12 +146,13 @@ export default function WhatItCostsPage() {
       <Section title="The stack, put together">
         <div className="sos-card sos-card--deep" style={{ padding: 0, overflow: "hidden" }}>
           <StackRow layer="Labs (baseline / periodic)" range="$75 – $250" note="Often once or a few times a year" />
-          <StackRow layer="Consult or membership" range="$0 – $150  ·  or  $20 – $133/mo" note="The prescriber's vig enters here" />
+          <StackRow layer="Consult or membership" range="$0 – $150  ·  or  $20 – $133/mo" note="The consultation or membership fee" />
           <StackRow layer="Product (e.g. trimix)" range="$50 – $300 / vial" note="Lasts weeks–months per protocol" last />
         </div>
         <Prose size="base" style={{ marginTop: "18px" }}>
           The gap between a lean stack and an expensive one is mostly the{" "}
-          <strong>vig and the bundling</strong>. Not the medicine. Same molecule,
+                    <strong>consultation or membership fee and the bundling</strong>, not
+          the medicine. Same molecule,
           very different total, depending on how many markups sit between you and
           the pharmacy.
         </Prose>
@@ -162,7 +162,7 @@ export default function WhatItCostsPage() {
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Run your own numbers:</strong>{" "}the{" "}
-            <Link href="/tools/treatment-cost">treatment-cost estimator</Link>{" "}adds the
+            <Link href="/tools/treatment-cost">treatment cost estimator</Link>{" "}adds the
             stack up by channel, including the prescriber-routed compounding option for TRT.
           </li>
           <li><strong>Unbundle when you can:</strong>{" "}labs direct, a consult for the script, the pharmacy&apos;s cash price for the product.</li>
@@ -170,8 +170,8 @@ export default function WhatItCostsPage() {
           <li><strong>Use tax-advantaged dollars:</strong>{" "}HSA/FSA where you&apos;re eligible.</li>
           <li><strong>Re-test, don&apos;t over-buy:</strong>{" "}periodic labs keep you on the smallest effective plan your clinician supports.</li>
           <li>
-            <strong>Cheapest is not gray-market.</strong>{" "}A $20 baggie with no
-            pharmacy behind it isn&apos;t value. It&apos;s unverified risk. See{" "}
+            <strong>Cheapest is not gray-market.</strong>{" "}A $20 baggie with
+            no pharmacy behind it is unverified risk. See{" "}
             <Link href="/learn/product-forms">what you&apos;re actually buying</Link>.
           </li>
         </ul>

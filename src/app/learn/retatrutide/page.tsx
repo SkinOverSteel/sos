@@ -83,7 +83,7 @@ export default function RetatrutidePage() {
         has not earned. Both of those are worth separating from the hype.
       </Prose>
 
-      <Section title="What TRIUMPH-1 actually showed">
+      <Section title="What TRIUMPH-1 showed">
         <Prose>
           TRIUMPH-1 enrolled adults with overweight or obesity without
           type 2 diabetes. At 80 weeks, the sponsor reported an average
@@ -140,7 +140,7 @@ export default function RetatrutidePage() {
 
       <Section title="Why there is no legitimate way to buy it yet">
         <Prose>
-          This is the part the vendors blur. Because retatrutide is not an
+                    Because retatrutide is not an
           approved drug, there is no lawful pharmacy channel for it. It cannot be
           prescribed as an approved medicine, and it cannot be legally compounded:
           compounding pharmacies work from approved or recognized pharmaceutical
@@ -207,7 +207,7 @@ export default function RetatrutidePage() {
           page</Link>{" "}keeps urgent routes close.
         </Prose>
         <Prose>
-          Retatrutide has genuinely earned a place on the watchlist: if and when
+          Retatrutide has earned a place on the watchlist: if and when
           it is approved, it could be one of the most effective metabolic tools
           available, and the metabolic win is the kind that matters for men&apos;s
           sexual health. It has not earned a place in a gray-market order. Bring

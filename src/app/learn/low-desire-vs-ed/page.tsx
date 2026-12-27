@@ -58,7 +58,7 @@ export default function LowDesirePage() {
         won&apos;t cooperate. The other&apos;s body works, but the wanting is
         gone. Those are <strong>different systems</strong>, with different
         causes and different workups, and the single most useful thing you can
-        do before any appointment is figure out which one you&apos;re actually
+        do before any appointment is figure out which one you&apos;re
         describing.
       </p>
 
@@ -86,7 +86,7 @@ export default function LowDesirePage() {
         </Prose>
         <Prose size="base">
           A useful way to separate them: think about the situations where the
-          machinery usually shows itself &mdash; a firm morning erection, an
+          machinery usually shows itself: a firm morning erection, an
           erection with solo stimulation. If those still happen but partnered
           sex fails, the hardware is largely intact and the story is more about
           desire, anxiety, or context. If the interest is there but the erection
@@ -146,8 +146,8 @@ export default function LowDesirePage() {
         </ul>
         <Prose size="base">
           Because the list is long and overlapping, the workup for low desire is
-          a candid history plus targeted blood work, not a single test &mdash;
-          and the history only works if it&apos;s honest, which is the whole
+                    a candid history plus targeted blood work, not a single test. The
+          history only works if it&apos;s honest, which is the whole
           point of{" "}
           <Link href="/learn/lying-to-your-urologist">not editing the story you tell your clinician</Link>.
         </Prose>
@@ -161,11 +161,10 @@ export default function LowDesirePage() {
           Name the problem before you chase a fix. If the interest is there and
           the erection isn&apos;t, start with{" "}
           <Link href="/learn/ed-workup">the ED workup</Link>. If the interest
-          itself has faded, that&apos;s low desire, worth a real
+                    itself has faded, that&apos;s low desire, worth a real
           evaluation, worth a testosterone check, and worth resisting the easy
-          story that a single hormone is the answer. Both roads lead to the same
-          place: a clinician who takes the history seriously and tests before
-          treating.
+          story that a single hormone is the answer. Either way, look for a
+          clinician who takes the history seriously and tests before treating.
         </Prose>
       </section>
 

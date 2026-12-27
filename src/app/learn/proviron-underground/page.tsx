@@ -83,8 +83,8 @@ export default function ProvironUndergroundPage() {
         uses is Proviron. We fenced it off in one paragraph at the end of{" "}
         <Link href="/learn/apomorphine-troches">the apomorphine piece</Link>.
         This is the full anatomy: where it came from, what it does, why the
-        folklore formed, what the trials actually measured, and why the honest
-        version of the signal ends at a lab draw rather than a package.
+        folklore formed, what the trials measured, and why the signal
+        ends at a lab draw rather than a package.
       </Prose>
 
       <Section title="A real drug with a real past">
@@ -198,7 +198,7 @@ export default function ProvironUndergroundPage() {
         </p>
       </Section>
 
-      <Section title="What the trials actually say">
+      <Section title="What the trials say">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Mesterolone was tested, in its era, for two things: hypogonadal
           symptoms and male infertility. Neither test went the way the folklore
@@ -211,7 +211,7 @@ export default function ProvironUndergroundPage() {
           activity and mood. Testosterone won, and not narrowly: after four
           weeks, libido, erections, ejaculation, and mental state were all
           significantly better on testosterone than on mesterolone. [2] In men who
-          were actually androgen-deficient, the DHT derivative was the weaker
+                    were androgen-deficient, the DHT derivative was the weaker
           replacement. There is a 2014 report from Turkey in which 34 men with
           aging-male symptoms took mesterolone for two months and scored better
           on symptom questionnaires, but it had no placebo arm and no control
@@ -248,7 +248,7 @@ export default function ProvironUndergroundPage() {
       <Section title="The closest real experiment: DHT gel">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           If you want to know what a DHT-axis androgen does to sexual function
-          in older men when someone actually measures it, you don&apos;t need
+          in older men when someone measures it, you don&apos;t need
           Proviron trials. Transdermal DHT gel has been through several
           placebo-controlled studies, and it is the same lever: a
           non-aromatizing androgen with DHT&apos;s receptor profile.
@@ -282,7 +282,7 @@ export default function ProvironUndergroundPage() {
           Read those two trials together and the picture of a DHT-axis androgen
           is clear. In androgen-deficient men, a little transient benefit on
           erections. In healthy men, no benefit, a slight cost to desire, a
-          suppressed axis, and a bone signal. That is the honest expectation
+          suppressed axis, and a bone signal. That is the expectation
           for the class mesterolone belongs to, and it is a long way from the
           forum version.
         </p>
@@ -358,7 +358,7 @@ export default function ProvironUndergroundPage() {
         </Prose>
       </Section>
 
-      <Section title="The honest bridge">
+      <Section title="Where the signal leads">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Strip the folklore down and what remains is a real question wearing a
           gray-market answer. The men who swear by Proviron are almost always
@@ -390,16 +390,14 @@ export default function ProvironUndergroundPage() {
           sixty-year-old drug with two failed indications, an empty record on
           erectile function, and a class comparator that shows no benefit in
           healthy men. When the mechanism is that good and the trial has still
-          never been run, the smart move is to measure your own numbers first.
+                    never been run, measure your own numbers first.
         </p>
       </Section>
 
       <Section title="The bottom line">
         <Prose>
-          Mesterolone is a real legacy androgen with well-understood
-          pharmacology: oral, non-aromatizing, weakly anabolic, and a strong
-          SHBG binder. Its two approved-era indications tested weak or null.
-          Its erectile-function reputation rests entirely on first-person
+                    Mesterolone&apos;s erectile-function reputation rests
+          entirely on first-person
           reports, and the closest controlled evidence for its class, the DHT
           gel trials, shows at most a transient effect in androgen-deficient
           men and nothing in healthy ones. In the US it is Schedule III with no

@@ -229,7 +229,7 @@ export default function Pde5LineupPage() {
         <Prose>
           The four are close cousins. The choice usually isn&apos;t about which is
           &quot;strongest&quot;: it&apos;s speed vs. a long window, whether food
-          gets in the way, and on-demand vs. daily, matched to how you actually
+          gets in the way, and on-demand vs. daily, matched to how you
           live. If nobody has looked for the cause yet, start with{" "}
           <Link href="/learn/ed-workup">the ED workup</Link>. Then list your
           medicines on an <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}

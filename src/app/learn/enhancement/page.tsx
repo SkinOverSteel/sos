@@ -117,10 +117,10 @@ export default function EnhancementPage() {
       <Prose style={{ marginBottom: "40px" }}>
         The enhancement market runs on anxiety, and it sells everything from a
         legitimate medical device to injections that have cost men their penises,
-        with almost no honest signposting in between. The quality of the research
-        across the whole field is <strong>low</strong>. [1] So this is a map, not a
-        manual: each method, what it actually is, and an honest grade. So you can
-        tell medicine from marketing from the things that maim. We don&apos;t
+        with almost nothing to tell you which is which. The quality of the research
+        across the whole field is <strong>low</strong>. [1] Each method below
+        gets a plain description and its own grade, so you can tell medicine from
+        marketing from the things that maim. We don&apos;t
         publish the how-to for the risky ones, on purpose.
       </Prose>
 
@@ -156,8 +156,8 @@ export default function EnhancementPage() {
               The same list on two axes: how much evidence there is for a
               lasting size gain, against how badly it can hurt you. Most of the
               map sits top-left, where nothing is gained and real harm is
-              documented. The one honest corner is bottom-right, and it is
-              occupied by a slow, modest, clinician-supervised device.
+              documented. The bottom-right corner holds one method, a slow,
+              modest, clinician-supervised device.
               Positions are editorial placements consistent with each verdict
               above; the grades are the list&apos;s own.
             </>
@@ -169,7 +169,7 @@ export default function EnhancementPage() {
 
       <section style={{ marginTop: "48px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          The uncomfortable part: it&apos;s usually not about size
+          It's usually not about size
         </h2>
         <Prose size="base">
           Most men who go looking for enhancement fall within the normal range to
@@ -206,16 +206,15 @@ export default function EnhancementPage() {
           The bottom line
         </h2>
         <Prose>
-          In one breath: pumps legitimately help <em>erections</em>; traction is
+                    Pumps legitimately help <em>erections</em>; traction is
           the only non-surgical thing with real, modest length evidence; the
           &quot;exercises&quot; don&apos;t work; and gray-market injections can
           cost you your penis or your life. The same logic runs through{" "}
           <Link href="/learn/product-forms">what you&apos;re actually buying</Link>:
           the further from a licensed clinician you get, the more the risk is
           yours alone. If it&apos;s about function, get a workup. If it&apos;s
-          about how you feel, the first appointment is a conversation, and
-          that&apos;s not a consolation prize, it&apos;s the treatment that
-          actually works. And if a constriction ring is part of the plan, the
+                    about how you feel, the first appointment is a conversation, and
+          that conversation is the treatment that works. And if a constriction ring is part of the plan, the
           thirty-minute rule is not optional,{" "}
           <Link href="/learn/stuck-cock-ring">for reasons documented in the ER literature</Link>.
         </Prose>

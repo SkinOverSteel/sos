@@ -47,7 +47,7 @@ export default function PegymDecadePage() {
       </h1>
       <ArticleMeta
         slug="pegym-decade"
-        gradeNote="Graded High Risk because the practices at the center of this culture (manual stretching, jelqing, clamping, hanging) have no clinical trials and a documented injury literature. Traction devices, the one method with trials, sit at Emerging on the method map. The body-image findings are Established."
+        gradeNote="Graded High risk because the practices at the center of this culture (manual stretching, jelqing, clamping, hanging) have no clinical trials and a documented injury literature. Traction devices, the one method with trials, sit at Emerging on the method map. The body-image findings are Established."
       />
 
       <MorseSOS style={{ margin: "34px 0" }} />
@@ -84,8 +84,8 @@ export default function PegymDecadePage() {
         handles, we had post counts, and we had a private language that would
         have been unintelligible to our own urologists, if we&apos;d ever gone
         to one. So here is the confession, written after the fact: what that
-        world was, how it worked on the men inside it, and what the actual
-        literature says about the thing we were all doing. We&apos;re not here
+        world was, how it worked on the men inside it, and what the literature
+        says about the thing we were all doing. We&apos;re not here
         to mock anyone. We are here to save you the ten years.
       </Prose>
 
@@ -146,7 +146,7 @@ export default function PegymDecadePage() {
           The one word we had right was the one we borrowed from medicine:{" "}
           <strong style={{ color: "var(--sos-text-hi)" }}>traction</strong>.
           More on that below, because it is the single place where the forum
-          folk science and the urology literature actually touch.
+          folk science and the urology literature touch.
         </p>
       </Section>
 
@@ -159,7 +159,7 @@ export default function PegymDecadePage() {
           thing you could earn. Then the numbers went into a{" "}
           <strong>gains log</strong>, a dated public record of starting size,
           routine, and progress, which in the good forums looked a lot like the
-          n=1 protocol logs we care about on this site. The form was actually
+          n=1 protocol logs we care about on this site. The form was
           admirable. Structured self-tracking, dated entries, a community that
           expected you to show your work.
         </Prose>
@@ -180,7 +180,7 @@ export default function PegymDecadePage() {
 
       <Section title="The social physics: reputation, gatekeeping, survivorship">
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Forum reputation was earned, not bought, and that is genuinely one of
+          Forum reputation was earned, not bought, and that is one of
           the good things the old boards got right. Tenure showed. Post count
           showed. The men who had been there for years and had a long, tidy
           log carried weight, and they used it, mostly, to slow newcomers down.
@@ -210,9 +210,9 @@ export default function PegymDecadePage() {
         </Prose>
       </Section>
 
-      <Section title="What the evidence actually says">
+      <Section title="What the evidence says">
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          Here is the honest map, method by method, and it is shorter than the
+                    Here is the map, method by method, and it is shorter than the
           forums would have you believe.
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -246,7 +246,7 @@ export default function PegymDecadePage() {
             </h3>
             <Prose size="base">
               Jelqing, manual stretching, clamping, hanging: the practices the
-              culture was actually built on have{" "}
+                            culture was built on have{" "}
               <strong>no clinical trials at all</strong>. None. A 2025 review of
               penile enhancement in <em>Current Urology</em>{" "}doesn&apos;t
               even discuss them, because there is nothing to review. [5] What the
@@ -295,7 +295,7 @@ export default function PegymDecadePage() {
         </div>
       </Section>
 
-      <Section title="The honest psychological read">
+      <Section title="The psychology underneath">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           None of this means every man in those forums had a disorder. Most
           didn&apos;t. Wylie and Eardley are careful to say size worry is
@@ -312,12 +312,11 @@ export default function PegymDecadePage() {
           The tell, in retrospect, was that the goalposts moved. Nobody who hit
           his first target stopped. The measurement was never going to satisfy,
           because the measurement was never the problem. If you recognize
-          yourself in that sentence, the smart move is not a better routine.
-          It&apos;s a conversation with a clinician who sees this every week,
-          who can measure you once, properly, tell you where you sit on the
-          curve, and, if the worry doesn&apos;t lift when the number comes
-          back normal, point you toward the kind of help that actually works
-          on the worry itself. That is not a concession. It is the most
+                    yourself in that sentence, talk to a clinician who sees this every
+          week, who can measure you once, properly, tell you where you sit on
+          the curve, and, if the worry doesn&apos;t lift when the number comes
+          back normal, point you toward the kind of help that works
+          on the worry itself. It is the most
           evidence-based thing anyone in that subculture ever did.
         </Prose>
       </Section>
@@ -368,15 +367,14 @@ export default function PegymDecadePage() {
           kindness, and a folk science that borrowed the shape of medicine
           without its content. The only method they championed that has
           evidence is the one urology was studying anyway, and the effect is
-          small. The methods they invented have no trials and an injury
+                    small. The methods they invented have no trials and an injury
           literature that now includes a syndrome named after their own
-          threads. And the men doing all of it were, by the clinical count,
-          almost entirely normal to begin with. If you want the graded map of
+          threads. If you want the graded map of
           every method,{" "}
           <Link href="/learn/enhancement">read the enhancement map</Link>. If you already
           have a bend or a plaque,{" "}
           <Link href="/learn/peyronies-disease">start with Peyronie&apos;s disease</Link>. And if you
-          want to know where you actually stand, ask a clinician to measure you
+                    want to know where you stand, ask a clinician to measure you
           once. It takes thirty seconds and it&apos;s the only measurement in
           this whole story that was ever worth taking.
         </Prose>

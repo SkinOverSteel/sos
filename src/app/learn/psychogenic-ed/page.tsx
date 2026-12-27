@@ -84,9 +84,9 @@ export default function PsychogenicEdPage() {
           recognize it the instant they read it: <em>rock solid one moment,
           gone the next, and only ever with a partner.</em>{" "}Fine alone, fails
           with someone else. Fine with a familiar partner, fails with someone
-          new. When it&apos;s <strong>situational</strong>{" "}like that, the
-          hardware is almost never the problem. The switch is being thrown by
-          the moment, not the machine.
+                    new. When it&apos;s <strong>situational</strong>{" "}like that, anxiety
+          is a likely part of the picture. A good night can&apos;t rule out a
+          physical cause.
         </Prose>
       </section>
 
@@ -120,15 +120,14 @@ export default function PsychogenicEdPage() {
           Why it usually isn&apos;t purely one thing
         </h2>
         <Prose size="base">
-          The honest picture, especially past 40: it&apos;s rarely <em>all</em>{" "}
+                    Especially past 40, it&apos;s rarely <em>all</em>{" "}
           mental or <em>all</em>{" "}physical. A psychogenic pattern that started
           young can still be running the show years later, even as real,
           age-related changes in blood flow layer on top of it. Now you&apos;ve
           got a mind-body loop <strong>and</strong>{" "}a vascular headwind, each
           feeding the other: a soft night for a physical reason writes the
-          anxiety memory that causes the next one. That&apos;s not a reason to
-          despair; it&apos;s a reason to sort it out properly instead of
-          guessing. Two pieces already here do exactly that:{" "}
+          anxiety memory that causes the next one. Sort it out
+          properly instead of guessing. Two pieces already here do exactly that:{" "}
           <Link href="/learn/nocturnal-tumescence-testing">overnight erection testing (NPT)</Link>{" "}
           asks whether the wiring fires when your conscious mind is offline, and
           the{" "}
@@ -140,11 +139,11 @@ export default function PsychogenicEdPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What actually breaks the cycle
+          What breaks the cycle
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The psychogenic piece responds to treatment, often well, and rarely to
-          a pill alone. The levers that carry the evidence:
+                    a pill alone. The options that carry the evidence:
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>
@@ -253,11 +252,9 @@ export default function PsychogenicEdPage() {
         <Prose>
           If the tests are clean and it still fails, you are not broken and you
           are not alone: you&apos;re caught in a loop that has a name, a
-          mechanism, and a way out. The move isn&apos;t to white-knuckle it or
-          keep it secret for twenty years. It&apos;s to get it sorted, treat the
-          anxiety as the medical thing it is, and, if it&apos;s mixed, treat
-          both halves at once. A clinician (or a{" "}
-          <Link href="/learn/telemedicine-visit">telemedicine visit that actually evaluates you</Link>){" "}
+                    mechanism, and a way out. Treat the anxiety as the medical thing it
+          is, and, if it&apos;s mixed, treat both halves at once. A clinician (or a{" "}
+          <Link href="/learn/telemedicine-visit">telemedicine visit that evaluates you</Link>){" "}
           can start that today.
         </Prose>
       </section>

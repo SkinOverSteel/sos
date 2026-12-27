@@ -64,7 +64,7 @@ export default function LyingToYourUrologistPage() {
         than it should. Then the visit is over, seven minutes in, and he is
         writing a prescription for a problem you described instead of the one
         you have. This is a page about that gap: what men leave out, why the
-        research says they leave it out, and what each omission actually costs
+        research says they leave it out, and what each omission costs
         the workup. It ends with the part that matters, which is what to say
         instead.
       </Prose>
@@ -361,12 +361,12 @@ export default function LyingToYourUrologistPage() {
           something useful about whether this is your clinician. The{" "}
           <Link href="/learn/urologist-visit">urologist visit</Link>{" "}page
           walks through how to tell a sexual-medicine practice from a
-          general one; disclosure works far better in the former, and finding
-          one is the smart move, not the last resort.
+          general one; disclosure works far better in the former, so look for
+          one early.
         </Prose>
       </Section>
 
-      <Section title="What to actually say">
+      <Section title="What to say">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The trick that works is to stop treating the visit as a
           conversation and treat it as a handoff. Conversations invite
@@ -405,7 +405,7 @@ export default function LyingToYourUrologistPage() {
             whether it varies by partner or by situation, and anything about
             porn or masturbation habits you suspect is part of it. Bring a
             score from the{" "}
-            <Link href="/tools/erectile-function-score">erectile function questionnaire</Link>;
+            <Link href="/tools/erectile-function-score">SHIM self-check</Link>;
             the guideline recommends validated questionnaires for exactly
             this reason.
           </Prose>

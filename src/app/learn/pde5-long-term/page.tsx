@@ -122,7 +122,7 @@ export default function Pde5Page() {
           direct protection of heart muscle.
         </Prose>
         <p className="sos-note">
-          Honest caveat: this evidence is largely <strong style={{ color: "var(--sos-text-hi)" }}>observational</strong>.
+                    This evidence is largely <strong style={{ color: "var(--sos-text-hi)" }}>observational</strong>.
           Men who use these drugs and stay sexually active may simply be healthier
           to begin with, so causation isn&apos;t proven and this is not a
           guideline reason to take a PDE5 inhibitor &quot;for your heart.&quot;
@@ -131,12 +131,11 @@ export default function Pde5Page() {
         </p>
       </Section>
 
-      <Section title="Why your blood-pressure drug choice matters: the real lever">
+      <Section title="Why your blood-pressure drug choice matters">
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          Here&apos;s the useful insight for anyone treating <em>both</em>{" "}ED and
-          hypertension: the win isn&apos;t stacking drugs for a bigger hit.
-          It&apos;s that some blood-pressure medications sabotage erections and
-          some protect them. A clinician managing both can choose accordingly.
+                    If you&apos;re treating <em>both</em>{" "}ED and hypertension, some
+          blood-pressure medications sabotage erections and some protect them. A
+          clinician managing both can choose accordingly.
         </Prose>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>

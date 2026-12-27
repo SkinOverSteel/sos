@@ -61,11 +61,11 @@ export default function DeathGripPage() {
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What the research actually supports
+          What the research supports
         </h2>
         <Prose size="base" style={{ marginBottom: "16px" }}>
           No guideline recognizes &quot;death grip syndrome&quot; as a
-          diagnosis, and nobody should pretend otherwise. But the underlying
+                    diagnosis. But the underlying
           claim, that masturbation technique can shape orgasm, is in the
           clinical literature. In a review of delayed orgasm and anorgasmia
           from Memorial Sloan Kettering, men who climax solo but not with a
@@ -80,8 +80,8 @@ export default function DeathGripPage() {
         </Prose>
         <Prose size="base">
           What the evidence does <em>not</em>{" "}support: there is no credible science that masturbation itself
-          causes harm, lowers testosterone, or shrinks anything. The problem
-          isn&apos;t the act. It&apos;s the specificity, the grip, the pace,
+          causes harm, lowers testosterone, or shrinks anything. What
+          matters is the specificity, the grip, the pace,
           the angle, the context, rehearsed until nothing else registers.
         </Prose>
       </section>
@@ -102,9 +102,8 @@ export default function DeathGripPage() {
           the threshold migrates upward to meet it: the nervous system adapts
           to the strongest signal it gets and stops counting the weaker ones.
           The nerves aren&apos;t injured. They&apos;re calibrated, and
-          calibration runs in both directions, which is why this is a
-          retraining problem with a genuinely good prognosis rather than a
-          damage problem with a permanent bill.
+          calibration runs in both directions, which is why clinicians
+          treat this pattern with retraining.
         </Prose>
       </section>
 
@@ -152,10 +151,10 @@ export default function DeathGripPage() {
           <li>
             <strong>Reshape, don&apos;t quit.</strong>{" "}The structured approach
             from the sexual-medicine literature is progressive shaping: bring
-            solo technique step by step toward what partnered sex actually
+            solo technique step by step toward what partnered sex
             feels like. Looser grip. Lube, always. Slower pace. Switch hands.
-            Change positions and settings. The goal isn&apos;t abstinence,
-            it&apos;s teaching the reflex a second route. [2]
+            Change positions and settings. You are
+            teaching the reflex a second route. [2]
           </li>
           <li>
             <strong>Vibration, not more pressure.</strong> The best trial data
@@ -187,10 +186,10 @@ export default function DeathGripPage() {
           The bottom line
         </h2>
         <Prose>
-          The rudest name in men&apos;s sexual health hides one of its most
-          hopeful problems: a learned pattern, not a disease, in a man whose
-          hardware demonstrably works. That&apos;s why the prognosis is good
-          and the treatment is behavior instead of a prescription. If the
+                    The rudest name in men&apos;s sexual health hides one of its more
+          hopeful problems, because a learned pattern can respond to behavior
+          instead of a prescription. The slang can&apos;t tell you whether
+          that is your cause. If the
           pattern fits, start reshaping this week. If it doesn&apos;t, or
           nothing budges after a month or two, that&apos;s a{" "}
           <Link href="/learn/urologist-visit">urology conversation</Link>{" "}

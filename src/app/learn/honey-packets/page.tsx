@@ -58,10 +58,9 @@ export default function HoneyPacketsPage() {
         laboratory says otherwise. In tested packets the agency found the
         active ingredients of Viagra and Cialis, undeclared, at unknown
         doses, in products with no prescriber, no pharmacy, and no quality
-        control standing behind them. This isn&apos;t a supplement with a
-        strong marketing department. It&apos;s a prescription drug,
+        control standing behind them. It&apos;s a prescription drug,
         smuggled into honey, sold to people who think they&apos;re buying
-        herbal. Here is what&apos;s documented, what the risk actually is,
+        herbal. Here is what&apos;s documented, what the risk is,
         and how to read it if the packet is already in your hand.
       </Prose>
 
@@ -70,8 +69,7 @@ export default function HoneyPacketsPage() {
           What the lab found, by name
         </h2>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          This is the part where the story stops being folklore: the findings
-          are public, named, and reproducible. The FDA maintains a running
+                    The findings are public, named, and reproducible. The FDA maintains a running
           list of honey-based sexual-enhancement products its laboratory has
           tested and found to contain hidden drug ingredients, and it runs
           past two dozen products. Royal Honey VIP: tadalafil. X Rated Honey
@@ -116,7 +114,7 @@ export default function HoneyPacketsPage() {
           collapse, and the packet gives you no way to know you just made it.
         </Prose>
         <Prose size="base">
-          That is the honest statement of the risk: not &quot;herbal
+                    So the risk is not &quot;herbal
           supplement,&quot; not &quot;poison,&quot; but an unmeasured dose of
           a real vasodilator with real contraindications, taken by people who
           believe they took neither.

@@ -99,7 +99,7 @@ export default function XiaflexCollagenasePage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What the trials actually delivered
+          What the trials delivered
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The percentages below describe average changes in curvature.
@@ -143,7 +143,7 @@ export default function XiaflexCollagenasePage() {
           </div>
         </div>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Read that honestly. A man who walks in at 60° and gets an average
+                    In practice, a man who walks in at 60° and gets an average
           result walks out at around 40°. That is a different penis to live
           with, and for many men it is the difference between sex that works
           and sex that doesn&apos;t. It is not a straight line, and a urologist
@@ -366,7 +366,7 @@ export default function XiaflexCollagenasePage() {
           certified urologists give it. It fits a specific man: stable disease,
           30° to 90°, not ventral, not calcified, erections intact. If that is
           you, it belongs at the top of the non-surgical list. If it is not,
-          the honest answer is a different treatment, and a good{" "}
+                    the answer is a different treatment, and a good{" "}
           <Link href="/learn/urologist-visit">urologist</Link>{" "}will say so.
         </Prose>
       </section>

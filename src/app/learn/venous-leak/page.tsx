@@ -68,7 +68,7 @@ export default function VenousLeakPage() {
           <>A normal erection works by <strong>trapping</strong> blood, not just pumping it in. Venous leak is a failure of the trap.</>,
           <>Neither a quick loss of firmness nor a poor response to ED pills can diagnose a venous leak on its own.</>,
           <>It&apos;s a real, recognized vascular cause of ED, diagnosed with a <Link prefetch={false} href="/learn/penile-doppler-ultrasound">duplex Doppler</Link> and, when needed, <Link prefetch={false} href="/learn/cavernosography">cavernosometry</Link>.</>,
-          <>The condition is <strong>well established</strong>. The surgical and embolization <em>fixes</em> are not &mdash; the evidence is thin and results often fade.</>,
+          <>The condition is <strong>well established</strong>. The surgical and embolization <em>fixes</em> are not. The evidence is thin and results often fade.</>,
         ]}
       />
 
@@ -101,10 +101,10 @@ export default function VenousLeakPage() {
         <Prose size="base" style={{ marginBottom: "18px" }}>
           The seal depends on healthy smooth muscle inside the chambers: it has
           to relax and expand enough to compress the veins. When that tissue is
-          replaced by stiffer connective tissue &mdash; the gradual fibrosis that
+          replaced by stiffer connective tissue (the gradual fibrosis that
           can come with aging, long-standing diabetes or vascular disease, pelvic
-          trauma or surgery, or <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>{" "}
-          &mdash; the chambers can&apos;t expand the way they should, and the
+          trauma or surgery, or <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>),
+          the chambers can&apos;t expand the way they should, and the
           veins never get pinched shut. Work correlating corporal structure with
           function has found exactly this: the more the smooth muscle is lost to
           connective tissue, the worse the outflow control. [3] A smaller number of
@@ -144,7 +144,7 @@ export default function VenousLeakPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          How it&apos;s actually diagnosed
+          How it&apos;s diagnosed
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Venous leak is a diagnosis, not a self-assessment, and the path to it
@@ -167,13 +167,13 @@ export default function VenousLeakPage() {
           infused into the chambers while pressure is measured, and contrast dye
           plus imaging shows where blood is escaping. It&apos;s more invasive, and
           it&apos;s reserved for the specific situations where the answer will
-          actually change the plan. [1]
+                    change the plan. [1]
         </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          The honest part: can it be fixed?
+          Can it be fixed?
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           The European Association of Urology advises against tying off
@@ -196,13 +196,12 @@ export default function VenousLeakPage() {
           you, read your own numbers, and knows your history, not a
           decision an article can make.
         </Prose>
-        <Callout label="The through-line">
+        <Callout label="What to take from this">
           <Prose size="base" style={{ margin: 0 }}>
             A venous leak is a reason to get a real vascular workup and a candid
             talk about trade-offs, not a reason to spend money chasing a surgical
             headline. The grade on this page is Established for what the condition
-            is and how it&apos;s found; the treatments earn no such badge, and we
-            won&apos;t pretend otherwise.
+            is and how it&apos;s found; the treatments earn no such badge.
           </Prose>
         </Callout>
       </section>

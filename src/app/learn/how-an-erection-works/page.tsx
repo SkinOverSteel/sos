@@ -54,8 +54,8 @@ export default function HowAnErectionWorksPage() {
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         Almost every problem the rest of this library covers is a breakdown at
         one specific step of a process most men never had explained to them. So
-        here&apos;s the whole thing, start to finish &mdash; the wiring and the
-        plumbing &mdash; in plain language. Once you can see the steps, you can
+        here&apos;s the whole thing, start to finish, the wiring and the
+        plumbing, in plain language. Once you can see the steps, you can
         see <em>where</em> yours is failing, and why a given treatment targets
         the part it does.
       </p>

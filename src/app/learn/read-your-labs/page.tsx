@@ -57,7 +57,7 @@ const HORMONES: Marker[] = [
     range: "assay-dependent",
     body: (
       <>
-        The fraction actually available to your tissues. Most useful when total T
+                The fraction available to your tissues. Most useful when total T
         is borderline, or when symptoms don&apos;t match the total, especially if
         SHBG is off. Not the primary diagnostic on its own. If your panel shows
         total T and SHBG but not free T, you can{" "}
@@ -248,9 +248,9 @@ export default function ReadYourLabsPage() {
       <Section title="The assay matters as much as the number">
         <Prose style={{ marginBottom: "14px" }}>
           Two labs can run &ldquo;testosterone&rdquo; and mean different tests.
-          At the low end, where a diagnosis is actually made, the method
-          decides whether the number can be trusted. This is the part a cheap
-          panel quietly cuts.
+          At the low end, where a diagnosis is made, the method
+          decides whether the number can be trusted. A cheap panel quietly
+          cuts this.
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>
@@ -281,7 +281,7 @@ export default function ReadYourLabsPage() {
         </ul>
       </Section>
 
-      <Section title="How to actually read it">
+      <Section title="How to read it">
         <ul className="sos-prose" style={list}>
           <li>
             <strong>One number is a data point, not a verdict.</strong>{" "}Hormones
@@ -302,8 +302,8 @@ export default function ReadYourLabsPage() {
 
       <Section title="The bottom line">
         <Prose>
-          Your labs are a map, not a diagnosis. Knowing what each marker measures
-          turns a passive handoff into a real conversation. You can ask better
+                    Your labs are a map, not a diagnosis. Once you know what each marker
+          measures, you can ask better
           questions, catch the metabolic story early, and make decisions with your
           clinician instead of around them. Copy your results onto an{" "}
           <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}and bring it

@@ -67,7 +67,7 @@ export default function NptTestingPage() {
         erections still happen while you sleep, the wiring and the plumbing are
         largely intact, which points the search for a cause in a very different
         direction than if they don&apos;t. Here&apos;s what it measures, and the
-        honest limits of what it can tell you.
+                limits of what it can tell you.
       </Prose>
 
       <div className="sos-card" style={{ marginBottom: "40px" }}>
@@ -179,7 +179,7 @@ export default function NptTestingPage() {
         </h2>
         <Prose>
           NPT testing asks whether the body can still produce an erection when the
-          mind is offline, a genuinely useful question, because a &ldquo;yes&rdquo;
+          mind is offline, a useful question, because a &ldquo;yes&rdquo;
           reframes the whole problem toward the psychological, and a &ldquo;no&rdquo;
           justifies looking harder at the plumbing. It&apos;s an older test with a
           narrower role today, but when the physical-versus-psychological question

@@ -62,7 +62,7 @@ export default function PostProstatectomyRehabilitationPage() {
         &ldquo;nerve-sparing&rdquo; means <em>the nerves are still there</em>,
         not <em>the nerves still work</em>, and that the gap between those two
         sentences is a year or two of your life. This is the piece that fills
-        that gap: what actually happened to the erection, what
+        that gap: what happened to the erection, what
         rehabilitation can and cannot do about it, why the pelvic floor is the
         most underused tool in the whole program, and what the next decade of
         science is bringing. The frontier here is moving, and it is moving in
@@ -80,7 +80,7 @@ export default function PostProstatectomyRehabilitationPage() {
           cutting them, and even a perfect dissection stretches, heats, and
           bruises them. The result is <strong>neuropraxia</strong>: intact
           nerves that have stopped conducting. They recover, slowly, at the
-          pace nerves regrow, which is why the honest timetable for unassisted
+          pace nerves regrow, which is why the realistic timetable for unassisted
           erections is <strong>twelve to twenty-four months</strong>{" "}and
           why the first three months tell you almost nothing.
         </Prose>
@@ -107,7 +107,7 @@ export default function PostProstatectomyRehabilitationPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What the rehabilitation trials actually showed
+          What the rehabilitation trials showed
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The idea was born in a 1997 trial of thirty men: those given
@@ -235,7 +235,7 @@ export default function PostProstatectomyRehabilitationPage() {
         </ul>
 
         <h3 className="sos-h2" style={{ margin: "24px 0 12px" }}>
-          How the training actually works
+          How the training works
         </h3>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The reason leaflets underperform trials is that the trials used a{" "}
@@ -302,7 +302,7 @@ export default function PostProstatectomyRehabilitationPage() {
         <Prose size="base" style={{ marginBottom: "20px" }}>
           This is the section that gets rewritten most often, because the
           science here is arriving fast. Everything below is real research,
-          graded honestly:
+                    with its limits:
         </Prose>
         <div
           style={{
@@ -435,7 +435,7 @@ export default function PostProstatectomyRehabilitationPage() {
           the nerves and all of them protecting what the nerves will need.
           The <strong>pelvic floor</strong>{" "}is the piece most programs
           underweight and the one with the widest payoff, from continence to
-          rigidity, provided it is taught properly. The frontier is genuinely
+          rigidity, provided it is taught properly. The frontier is
           moving, with NeuroSAFE already changing what happens in the
           operating room and regenerative approaches behind it. Ask for the
           whole program, start it early, and bring your{" "}

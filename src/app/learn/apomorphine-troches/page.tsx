@@ -79,10 +79,9 @@ export default function ApomorphineTrochesPage() {
         If you&apos;ve seen an ad for a &quot;3-in-1&quot; sublingual ED troche that
         melts under your tongue and claims to be several times stronger than the
         pills, you&apos;ve met apomorphine&apos;s second act. The first act ended
-        two decades ago, when the molecule was tested honestly and came up short.
-        The revival is worth understanding, not because the product is a scandal{" "}
-        – it isn&apos;t – but because it&apos;s a clean case study in how compounded
-        telehealth builds a product: one cheap generic doing the work, one exotic
+                two decades ago, when the molecule was tested fairly and came up short.
+        The product isn&apos;t a scandal. It&apos;s a clean case study in how
+        compounded telehealth builds a product: one cheap generic doing the work, one exotic
         ingredient doing the marketing.
       </Prose>
 
@@ -114,9 +113,9 @@ export default function ApomorphineTrochesPage() {
           developed as a real drug (Uprima, also sold as Ixense) and approved in
           Europe in 2001. In the pivotal studies, the 3 mg dose produced erections
           firm enough for intercourse in about{" "}
-          <strong>49% of attempts, against a baseline of about 24%</strong>. [1, 2] Real,
-          measurable, and honest. Also clearly weaker than the PDE5 inhibitors it
-          had to compete with.
+          <strong>49% of attempts, against a baseline of about 24%</strong>. [1, 2] That
+          was a real, measurable effect. It was also clearly weaker than the
+          PDE5 inhibitors it had to compete with.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Then came the tolerability bill. The signature side effect was{" "}
@@ -137,8 +136,8 @@ export default function ApomorphineTrochesPage() {
 
       <Section title="Act two: the compounded troche">
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Twenty years later apomorphine is back, and what changed isn&apos;t the
-          science. It&apos;s the business model. Compounding pharmacies can legally
+                    Twenty years later apomorphine is back because the business model
+          changed. The science did not. Compounding pharmacies can legally
           combine patent-expired drugs into &quot;personalized&quot; formulations
           that never have to pass a clinical trial, and telehealth turned that into
           a national mail-order channel. The flagship products are sublingual
@@ -162,7 +161,7 @@ export default function ApomorphineTrochesPage() {
         </Prose>
       </Section>
 
-      <Section title="What users actually report">
+      <Section title="What users report">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Read enough user feedback on the troches and a consistent picture forms,
           and it&apos;s the picture the pharmacology predicts:
@@ -216,7 +215,7 @@ export default function ApomorphineTrochesPage() {
 
       <Section title="Meanwhile, the conversation moved to androgens">
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Here&apos;s the part the ads won&apos;t tell you. In the communities that
+                    In the communities that
           log and compare these things over years, the men chasing better desire
           and erection <em>quality</em>{" "}(as distinct from acute rigidity, which
           PDE5 inhibitors own outright) largely didn&apos;t land on dopamine
@@ -237,7 +236,7 @@ export default function ApomorphineTrochesPage() {
           purely on decades of repeated first-person reports.
         </Prose>
         <p className="sos-note">
-          Now the fence, stated plainly. Those reports are{" "}
+                    Those reports are{" "}
           <strong style={{ color: "var(--sos-text-hi)" }}>Anecdote grade</strong>: consistent, but never run through
           the trials that would separate effect from expectation. Mesterolone is
           not FDA-approved, and in the US, DHT-derivative anabolics are Schedule
@@ -246,8 +245,8 @@ export default function ApomorphineTrochesPage() {
           <Link href="/learn/product-forms">identity and purity problems</Link>{" "}
           that implies, plus real androgen side effects (hair, lipids, prostate
           monitoring, suppression). We don&apos;t publish protocols for that, and
-          the honest version of this signal isn&apos;t &quot;source Proviron.&quot;
-          It&apos;s that if desire and erection quality are the problem,{" "}
+                    nothing here is a reason to source Proviron. If desire and erection
+          quality are the problem,{" "}
           <strong style={{ color: "var(--sos-text-hi)" }}>your androgen status is the first thing worth
           checking with a clinician</strong>, with real labs, inside the legal
           channel.
@@ -256,16 +255,11 @@ export default function ApomorphineTrochesPage() {
 
       <Section title="The bottom line">
         <Prose>
-          Apomorphine is a real molecule with a fair trial on the books, and the
-          verdict from that trial hasn&apos;t changed: modest efficacy, nausea as
-          the price, retired for cause. The troche revival re-sells that molecule
-          inside a large double dose of PDE5 generics, at a multiple of the
-          generic price, with no new evidence, and user feedback keeps
-          rediscovering the original verdict one queasy evening at a time. If a
-          prescriber and a licensed pharmacy stand behind a troche and it works
-          for you, that&apos;s a legitimate treatment. But know which ingredient
-          is working, pay generic prices for it where you can, and take the
-          desire-and-quality question where it actually leads: a{" "}
+                    User feedback keeps rediscovering the original verdict one queasy
+          evening at a time. If a prescriber and a licensed pharmacy stand behind
+          a troche and it works for you, that&apos;s a legitimate treatment. But
+          know which ingredient is working, pay generic prices for it where you
+          can, and take the desire-and-quality question to a{" "}
           <Link href="/learn/telemedicine-visit">real evaluation</Link>{" "}and your
           own lab work, not a stronger-sounding lozenge.
         </Prose>

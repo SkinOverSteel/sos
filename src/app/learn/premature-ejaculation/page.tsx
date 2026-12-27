@@ -50,8 +50,7 @@ export default function PrematureEjaculationPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        It&apos;s the most common sexual concern men actually raise with a
-        clinician, and one of the most treatable. Premature ejaculation
+        It’s the most common sexual concern men raise with a clinician, and one of the most treatable. Premature ejaculation
         isn&apos;t a character flaw or a verdict on anyone; it&apos;s a medical
         pattern with understood mechanisms and real options. The first useful
         move is figuring out <em>which kind</em>{" "}it is, because that points at
@@ -107,7 +106,7 @@ export default function PrematureEjaculationPage() {
           The erection connection
         </h2>
         <Prose size="base">
-          Here&apos;s the link most men miss: when erections are unreliable, the
+          When erections are unreliable, the
           body learns to <strong>rush</strong>, finishing quickly before the
           erection fades. Treat the underlying erectile dysfunction and the
           premature ejaculation often eases on its own. That&apos;s why a real
@@ -122,11 +121,10 @@ export default function PrematureEjaculationPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What actually helps
+          What helps
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          The honest headline: this responds to treatment, often well. Clinical
-          guidelines draw from a few levers (used alone, but frequently{" "}
+          Treatment often helps. Clinical guidelines draw from a few options (used alone, but frequently{" "}
           <strong>combined</strong>, which tends to beat any one of them):
         </Prose>
         <ul className="sos-prose" style={list}>
@@ -160,15 +158,14 @@ export default function PrematureEjaculationPage() {
         </h2>
         <Prose>
           Premature ejaculation is common and treatable. It can still be
-          difficult to talk about. The move isn&apos;t a
-          lifetime of workarounds or a mystery pill; it&apos;s a conversation that
-          sorts the type, checks for a fixable cause, and matches a treatment to
-          it. A clinician (or a{" "}
-          <Link href="/learn/telemedicine-visit">telemedicine visit that actually evaluates you</Link>){" "}
+                    difficult to talk about. Start with a conversation that sorts the
+          type, checks for a fixable cause, and matches a treatment to it. A clinician (or a{" "}
+          <Link href="/learn/telemedicine-visit">telemedicine visit that evaluates you</Link>){" "}
           can start that today. And if your problem is the mirror image,
           finishing too late or not at all with a partner,{" "}
+                    read{" "}
           <Link href="/learn/death-grip">the delayed-ejaculation side</Link>{" "}
-          of the same conversation has its own honest write-up.
+          of the same conversation.
         </Prose>
       </section>
 

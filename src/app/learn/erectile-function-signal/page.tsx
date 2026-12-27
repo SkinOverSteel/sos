@@ -59,7 +59,7 @@ export default function SignalPage() {
         Start with{" "}
         <Link href="/learn/ed-workup">what an ED evaluation involves</Link>.
         If a score would help you describe the change, try the optional{" "}
-        <Link href="/tools/erectile-function-score">two-minute self-check</Link>.
+        <Link href="/tools/erectile-function-score">two-minute SHIM self-check</Link>.
       </Prose>
 
       <Section title="Why the signal shows up here first">
@@ -119,15 +119,13 @@ export default function SignalPage() {
         </div>
       </Section>
 
-      <Section title="This is the smart-move part">
+      <Section title="What to do about it">
         <Prose>
-          The point isn&apos;t alarm. It&apos;s leverage. A symptom that shows up
-          early is a <strong>gift of time</strong>{" "}if you act on it. Treating the
-          erection in isolation with a pill, a peptide, or an injection, without asking
-          what it&apos;s signaling, is treating the smoke and ignoring the fire.
-          The strong move is to bring it to a clinician and get screened. No
-          shame in it; it&apos;s exactly the conversation your urologist
-          doesn&apos;t always have time for.
+          A symptom that shows up early gives you time to act on it. A pill can
+          help with the erection and still leave the cause unchecked. Ask your
+          clinician which heart and metabolic tests make sense for you.
+          There’s no shame in asking. It’s the conversation your urologist
+          doesn’t always have time for.
         </Prose>
       </Section>
 
@@ -152,12 +150,10 @@ export default function SignalPage() {
         </ul>
       </Section>
 
-      <Section title="The bottom line">
+      <Section title="The next step">
         <Prose>
-          Erectile function is one of the most honest readouts of vascular and
-          metabolic health a man gets, and it often speaks first. Answer the
-          signal: get the workup, treat the cause, and let the symptom improve
-          because the system underneath it did.
+                    Get the workup, treat the cause, and let the symptom improve because
+          the system underneath it did.
         </Prose>
       </Section>
 

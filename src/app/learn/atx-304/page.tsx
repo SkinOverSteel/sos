@@ -112,7 +112,7 @@ export default function Atx304Page() {
 
       <Section title="Fat loss without losing muscle: check the species">
         <Prose>
-          The animal evidence is genuinely interesting. A 2025 JCI Insight study found reduced body fat and improvements in liver steatosis and fibrosis development in a mouse model of progressive fatty liver disease. The work included tissue-level metabolic analyses, not just a lighter mouse on a scale.<SourceLink anchor="source-3">[2]</SourceLink>
+          The animal evidence is interesting. A 2025 JCI Insight study found reduced body fat and improvements in liver steatosis and fibrosis development in a mouse model of progressive fatty liver disease. The work included tissue-level metabolic analyses, not just a lighter mouse on a scale.<SourceLink anchor="source-3">[2]</SourceLink>
         </Prose>
         <Prose>
           The 2026 ADA abstract also summarizes earlier animal findings in which ATX-304 combined with incretin drugs increased weight loss and limited regain after incretin withdrawal without a change in lean tissue mass. That passage describes animal work, not the 23-person study that follows it.<SourceLink anchor="source-5">[4]</SourceLink>

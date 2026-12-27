@@ -55,14 +55,13 @@ export default function SemenRetentionPage() {
         semen-retention movement, NoFap, the retention challenge, whatever the
         current name is, runs on one famous number: hold for seven days and
         your testosterone spikes, supposedly 45%, and with it your drive,
-        your muscle, your confidence, your life. That number has one source,
-        one small study from 2003, and here is the part the movement never
-        mentions: the study was retracted in 2021, the spike was never
+        your muscle, your confidence, your life. That number has one source, one
+        small study from 2003. The study was retracted in 2021, the spike was never
         replicated, and even taken at face value it describes a transient
-        blip with no follow-through. Meanwhile the best large-scale evidence
-        we actually have on ejaculation frequency points in the opposite
-        direction entirely, toward more being better for prostate health.
-        This is that evidence, sorted.
+        blip with no follow-through. Meanwhile the best large-scale evidence we
+        have on ejaculation frequency points the other way. It links more frequent
+        ejaculation with a lower risk of a prostate cancer diagnosis, though it
+        can’t prove one causes the other.
       </Prose>
 
       <section>
@@ -93,17 +92,16 @@ export default function SemenRetentionPage() {
           admission, went nowhere after day seven.
         </Prose>
         <Prose size="base">
-          So the &quot;45% spike&quot; is best described honestly: one small
-          study once found a day-seven peak, the study has been retracted,
+          So the &quot;45% spike&quot; comes down to this: one small study once found a day-seven peak, the study has been retracted,
           nobody has reproduced the finding since, and the authors themselves
-          reported no sustained elevation afterward. That is not a
-          superpower. That is a footnote that went viral.
+          reported no sustained elevation afterward. That is a footnote that went
+          viral.
         </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
-          What ejaculation actually does to your hormones
+          What ejaculation does to your hormones
         </h2>
         <p className="sos-note" style={{ marginBottom: "22px" }}>
           The short version: a transient, self-correcting shuffle, not a
@@ -170,12 +168,10 @@ export default function SemenRetentionPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What retention might still be good for, honestly
+          What retention might still be good for
         </h2>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          None of this means every day-counting habit is worthless, and the
-          honest version of this article has to say what retention plausibly
-          does deliver. If a man&apos;s sexual life is running on compulsive
+          None of this means every day-counting habit is worthless. If a man&apos;s sexual life is running on compulsive
           pornography use that&apos;s interfering with his sleep, his
           relationships, or his response to real partners, changing that
           pattern can help, but the mechanism is behavioral, not hormonal:
@@ -202,16 +198,11 @@ export default function SemenRetentionPage() {
           The bottom line
         </h2>
         <Prose>
-          The 7-day spike is real as a historical claim, and a trap as a
-          strategy: one small study, retracted, never replicated, describing a
-          blip that even its authors didn&apos;t show persisting, sold for
-          two decades as the key to manhood. The hormones don&apos;t drain,
-          the thermostat resets, and the largest data we have on the question
-          associates frequency with lower prostate-cancer risk, not higher.
-          If your goal is discipline, keep the structure and drop the
+                    The 7-day spike comes from one small study, retracted and never
+          replicated. If your goal is discipline, keep the structure and drop the
           endocrinology. If your goal is hormones, this isn&apos;t the lever,
           and{" "}
-          <Link href="/learn/read-your-labs">reading your actual labs</Link>{" "}
+          <Link href="/learn/read-your-labs">reading your labs</Link>{" "}
           is where that conversation starts.
         </Prose>
       </section>

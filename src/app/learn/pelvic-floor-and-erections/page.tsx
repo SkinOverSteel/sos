@@ -58,8 +58,8 @@ export default function PelvicFloorPage() {
         There&apos;s a layer of muscle at the base of the penis that most men
         never think about, and it does real work during an erection. It&apos;s
         also the subject of a lot of online promises, some of them overblown and
-        a few of them risky. Here&apos;s what these muscles actually do, what the
-        evidence for training them genuinely shows, and why &ldquo;just do
+        a few of them risky. Here&apos;s what these muscles do, what the
+        evidence for training them shows, and why &ldquo;just do
         Kegels&rdquo; is not quite the right advice.
       </p>
 
@@ -78,7 +78,7 @@ export default function PelvicFloorPage() {
         </h2>
         <Prose size="base">
           When an erection forms, blood fills the chambers and the penis presses
-          the draining veins shut to trap it &mdash; the{" "}
+          the draining veins shut to trap it, the{" "}
           <Link href="/learn/how-an-erection-works">veno-occlusive step</Link>. [3]
           The pelvic-floor muscles (chiefly the ischiocavernosus and
           bulbospongiosus, wrapped around the base) add to that: when they
@@ -92,11 +92,10 @@ export default function PelvicFloorPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What the evidence actually shows
+          What the evidence shows
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
-          This is where honesty matters, because the online claims run ahead of
-          the data. The strongest single piece of evidence is a randomized
+                    The online claims run ahead of the data. The strongest single piece of evidence is a randomized
           controlled trial: men with erectile dysfunction who did pelvic-floor
           muscle exercises with biofeedback and lifestyle advice improved
           significantly more than controls on a standard erectile-function score [1],
@@ -142,10 +141,9 @@ export default function PelvicFloorPage() {
         </h2>
         <Prose>
           The pelvic floor is a real, trainable part of the erection, and gentle,
-          correctly taught exercise is a reasonable, low-risk thing to try &mdash;
-          ideally alongside the rest of a workup rather than instead of it. Treat
-          it as one useful lever with modest evidence, get it assessed before you
-          start, and be skeptical of anyone promising it as a cure.
+          correctly taught exercise is a reasonable, low-risk thing to try,
+          ideally alongside the rest of a workup rather than instead of it. The
+          evidence is modest. Get assessed before you start, and be skeptical of anyone promising it as a cure.
         </Prose>
       </section>
 

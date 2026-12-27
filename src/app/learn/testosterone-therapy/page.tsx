@@ -61,10 +61,9 @@ export default function TestosteroneTherapyPage() {
         <Prose size="base">
           Testosterone replacement therapy restores a{" "}
           <strong>diagnosed deficiency</strong>{" "}back to a normal range, under
-          monitoring. [3] That&apos;s it. It is not a performance stack, and
+                    monitoring. [3] It is not a performance stack, and
           &quot;normal&quot; is the target, not &quot;as high as possible.&quot;
-          That distinction matters throughout treatment, and it&apos;s the
-          thread running through the rest of this page.
+          That distinction matters throughout treatment.
         </Prose>
       </Section>
 
@@ -138,9 +137,8 @@ export default function TestosteroneTherapyPage() {
         <p className="sos-note" style={{ marginTop: "14px" }}>
           The value is in paying less for the <strong style={{ color: "var(--sos-text-hi)" }}>same
           prescribed, monitored therapy</strong>, through your real benefits and
-          honest cash pricing. It is never in skipping the diagnosis, the
-          prescription, or the labs; those are the parts that keep you safe, not
-          the parts to cut.
+          transparent cash pricing. It is never in skipping the diagnosis, the
+          prescription, or the labs; those are the parts that keep you safe.
         </p>
       </Section>
 
@@ -171,18 +169,17 @@ export default function TestosteroneTherapyPage() {
           <Prose size="base" style={{ marginTop: "12px" }}>
             Replacement, monitored to a normal range, is legitimate medicine.
             Consolidating anabolics into a &quot;shopping experience&quot; is the
-            enhancement path this site doesn&apos;t trade in: different thing,
-            different risk, and squarely a conversation to have honestly with a
-            clinician, not a cart to fill.
+                        enhancement path this site doesn&apos;t trade in. It carries
+            different risks. Talk it through with a clinician before you add
+            anything.
           </Prose>
         </div>
       </section>
 
       <Section title="The bottom line">
         <Prose>
-          TRT done right is unglamorous: a real diagnosis, a prescription, and
-          steady monitoring, made affordable through legitimate coverage and
-          honest cash pricing. Put your symptoms, results and questions on an{" "}
+                    TRT done right is unglamorous: a real diagnosis, a prescription, and
+          steady monitoring. Put your symptoms, results and questions on an{" "}
           <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}before the
           first visit. The moment it turns into &quot;add some nandrolone
           to the order,&quot; it stops being replacement and becomes a different,

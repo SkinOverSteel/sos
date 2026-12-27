@@ -109,7 +109,7 @@ export default function BremelanotidePde5Page() {
         </div>
       </Section>
 
-      <Section title="What the evidence actually shows">
+      <Section title="What the evidence shows">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Early-phase trials found that co-administering PT-141 with sildenafil
           produced a <strong>significantly greater erectile response</strong>{" "}than
@@ -163,7 +163,7 @@ export default function BremelanotidePde5Page() {
 
       <Section title="The bottom line">
         <Prose>
-          The two-lever idea is genuine pharmacology, and there&apos;s early
+          The two-lever idea is real pharmacology, and there&apos;s early
           evidence it can help men who don&apos;t respond to a PDE5 inhibitor
           alone. But in men it&apos;s off-label, the combination evidence is
           early, and bremelanotide&apos;s blood-pressure and cardiac effects make

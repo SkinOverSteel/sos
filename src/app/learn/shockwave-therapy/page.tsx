@@ -63,7 +63,7 @@ export default function ShockwaveTherapyPage() {
         amplify a signal, injections replace it, an implant makes it moot.
         Shockwave therapy is the first thing to arrive with a different claim:
         that a few sessions of sound energy can make the tissue itself grow
-        new blood vessels and get <em>better</em>. That is a genuinely exciting
+        new blood vessels and get <em>better</em>. That is an exciting
         idea, it has real trials behind it, and it has also become the most
         aggressively marketed procedure in men&apos;s health, sold under brand
         names in strip-mall clinics for thousands of dollars cash. Both things
@@ -139,7 +139,7 @@ export default function ShockwaveTherapyPage() {
         </div>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The difference is real and it is smaller than it first reads. The
-          minimum change on that scale that a man can actually feel is about
+          minimum change on that scale that a man can feel is about
           four points; the treatment-versus-sham gap here is under that. Later
           trials sharpened the picture:
         </Prose>
@@ -216,7 +216,7 @@ export default function ShockwaveTherapyPage() {
           consent that the evidence is preliminary. [2] The European guideline is
           a shade warmer and allows it as an option in mild vascular ED. None
           of them recommend it as first-line, and none of them say it is a
-          scam. The honest reading is: <strong>a real, small, selective
+          scam. Taken together: <strong>a real, small, selective
           effect that has not yet been pinned down well enough to
           standardize</strong>.
         </Prose>
@@ -235,7 +235,7 @@ export default function ShockwaveTherapyPage() {
           The device problem, and the clinic problem
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          This is the part to take into the consultation. The positive trials
+                    Take this into the consultation. The positive trials
           used <strong>focused</strong>{" "}shockwave units: electrohydraulic,
           electromagnetic, or piezoelectric generators that converge a true
           shockwave at a set depth in the tissue. A large share of what is
@@ -279,7 +279,7 @@ export default function ShockwaveTherapyPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          Who it might genuinely help
+          Who it might help
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Take the evidence at face value and a candidate emerges:

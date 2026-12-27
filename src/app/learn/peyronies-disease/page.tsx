@@ -59,7 +59,7 @@ export default function PeyroniesDiseasePage() {
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What it actually is
+          What it is
         </h2>
         <Prose size="base">
           Peyronie&apos;s is a <strong>fibrous plaque</strong> (a patch of scar
@@ -177,8 +177,8 @@ export default function PeyroniesDiseasePage() {
           Peyronie&apos;s disease is common, it is <strong>not cancer</strong>,
           and it is treatable. The single most important thing to know is that{" "}
           <strong>timing rules</strong>: let the active phase settle before making
-          any permanent decision, then match a treatment to the curve you&apos;re
-          actually left with. Alarming as a new bend is, it runs on a well-worn
+                    any permanent decision, then match a treatment to the curve you&apos;re
+          left with. Alarming as a new bend is, it runs on a well-worn
           medical path, and it starts with an exam, not a search bar.
         </Prose>
       </section>

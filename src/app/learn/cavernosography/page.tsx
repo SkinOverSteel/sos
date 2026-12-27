@@ -60,7 +60,7 @@ export default function CavernosographyPage() {
         <strong>cavernosography</strong>, usually paired with{" "}
         <strong>dynamic infusion cavernosometry</strong>. It&apos;s invasive, and
         it&apos;s reserved for a small number of men. [2] Here&apos;s what it is, and
-        the honest question of whether it&apos;s worth doing.
+                how to tell whether it&apos;s worth doing.
       </Prose>
 
       <div className="sos-card" style={{ marginBottom: "40px" }}>
@@ -75,7 +75,7 @@ export default function CavernosographyPage() {
 
       <section style={{ marginTop: "8px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What it actually involves
+          What it involves
         </h2>
         <Prose size="base">
           The penis is kept erect with a controlled saline infusion, then contrast
@@ -124,20 +124,20 @@ export default function CavernosographyPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          The honest part: does it change anything?
+          Does it change anything?
         </h2>
         <Prose size="base">
           This is the question worth asking before you agree to an invasive test.
           Surgery to fix venous leak has a <strong>limited and frequently
           disappointing track record</strong>: results often fade over time, so
-          mapping a leak is only worthwhile when it will genuinely guide a
+          mapping a leak is only worthwhile when it will guide a
           procedure someone has decided is right for them. For the large majority,
           effective treatment doesn&apos;t depend on this level of detail:{" "}
           <Link href="/learn/pde5-lineup">PDE5 inhibitors</Link>,{" "}
           <Link href="/learn/penile-injections">penile injections</Link>, a vacuum
           device, or, when nothing else works, a penile implant, which sidesteps
           the leak question entirely. Cavernosography earns its place only when the
-          answer would actually change the plan. [1]
+                    answer would change the plan. [1]
         </Prose>
       </section>
 
@@ -148,7 +148,7 @@ export default function CavernosographyPage() {
         <Prose>
           Cavernosography is a precise tool for a narrow job: showing a surgeon
           exactly where a venous leak is before an operation that&apos;s already on
-          the table. If surgery isn&apos;t genuinely being considered, mapping the
+          the table. If surgery isn&apos;t being considered, mapping the
           leak rarely changes what happens next. Ask the direct question:{" "}
           <em>will this test change my treatment?</em> And let the answer decide
           whether an invasive study is worth it.

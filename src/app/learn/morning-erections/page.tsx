@@ -55,8 +55,8 @@ export default function MorningErectionsPage() {
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         The erection you occasionally wake up with has nothing to do with the
         dream you were having or how the morning is going. It&apos;s the last of
-        several that happened quietly all night, and because they run on autopilot
-        &mdash; no desire required &mdash; they&apos;re one of the most honest
+        several that happened quietly all night, and because they run on autopilot,
+        no desire required, they&apos;re one of the clearest
         readouts you have of whether the erectile machinery is in working order.
         Which is exactly why their <em>disappearance</em> is worth understanding.
       </p>
@@ -72,7 +72,7 @@ export default function MorningErectionsPage() {
 
       <section style={{ marginTop: "48px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What they actually are
+          What they are
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Several times a night, during REM sleep, the body cycles through
@@ -101,7 +101,7 @@ export default function MorningErectionsPage() {
           erections bypass desire and circumstance, losing them can be an early
           flag that something <em>physical</em> has shifted, including blood flow,
           nerve signaling, or testosterone, sometimes before daytime
-          erections obviously falter. That makes it a genuinely useful thing to
+          erections obviously falter. That makes it a useful thing to
           mention to a clinician.
         </Prose>
         <Callout label="What it does not prove">
@@ -123,7 +123,7 @@ export default function MorningErectionsPage() {
         </h2>
         <Prose size="base">
           Your own observation is a rough gauge; it isn&apos;t a diagnosis.
-          When the physical-versus-psychological question genuinely needs
+          When the physical-versus-psychological question needs
           answering, clinicians don&apos;t rely on what you remember noticing.
           They can use a formal{" "}
           <Link href="/learn/nocturnal-tumescence-testing">nocturnal penile

@@ -308,7 +308,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-16",
     reviewed: "2026-09-16",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "retatrutide",
@@ -322,7 +322,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-11-10",
     reviewed: "2026-11-10",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "erectile-function-signal",
@@ -337,7 +337,7 @@ export const articles: Article[] = [
     section: "Why it matters",
     published: "2026-07-20",
     reviewed: "2026-09-01",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "training-for-erections",
@@ -351,7 +351,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-08-04",
     reviewed: "2026-09-16",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "how-an-erection-works",
@@ -379,7 +379,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "pelvic-floor-and-erections",
@@ -393,7 +393,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "sleep-and-erections",
@@ -407,7 +407,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "premature-ejaculation",
@@ -421,7 +421,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-04",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "psychogenic-ed",
@@ -435,7 +435,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-23",
     reviewed: "2026-08-23",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "peyronies-disease",
@@ -449,7 +449,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-04",
     reviewed: "2026-08-04",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "venous-leak",
@@ -463,7 +463,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "low-desire-vs-ed",
@@ -477,7 +477,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "delayed-ejaculation",
@@ -491,7 +491,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "hard-flaccid",
@@ -505,7 +505,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "ed-workup",
@@ -520,7 +520,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-04",
     reviewed: "2026-09-01",
-    updated: "2026-12-24",
+    updated: "2026-12-27",
   },
   {
     slug: "nocturnal-tumescence-testing",
@@ -534,7 +534,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-08-22",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "penile-doppler-ultrasound",
@@ -548,7 +548,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-09-01",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "cavernosography",
@@ -562,7 +562,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-09-01",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "read-your-labs",
@@ -577,7 +577,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-07-20",
     reviewed: "2026-09-05",
-    updated: "2026-12-24",
+    updated: "2026-12-27",
   },
   {
     slug: "testosterone-therapy",
@@ -591,7 +591,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-09-05",
-    updated: "2026-12-24",
+    updated: "2026-12-27",
   },
   {
     slug: "pde5-long-term",
@@ -605,7 +605,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-08-04",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "pde5-lineup",
@@ -620,7 +620,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-04",
     reviewed: "2026-09-01",
-    updated: "2026-12-24",
+    updated: "2026-12-27",
   },
   {
     slug: "trt-fertility",
@@ -648,7 +648,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-25",
     reviewed: "2026-09-25",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "post-prostatectomy-rehabilitation",
@@ -662,7 +662,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-24",
     reviewed: "2026-09-24",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "xiaflex-collagenase",
@@ -676,7 +676,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-24",
     reviewed: "2026-09-24",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "penile-injections",
@@ -705,7 +705,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-26",
     reviewed: "2026-08-26",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "bremelanotide-pde5",
@@ -719,7 +719,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-08-04",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "urologist-visit",
@@ -733,7 +733,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-08-27",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "telemedicine-visit",
@@ -747,7 +747,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-07-20",
     reviewed: "2026-08-04",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "testosterone-test-cost",
@@ -775,7 +775,7 @@ export const articles: Article[] = [
     section: "Money & value",
     published: "2026-07-20",
     reviewed: "2026-08-04",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "generic-pde5-value",
@@ -803,7 +803,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-04",
     reviewed: "2026-09-01",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "product-forms",
@@ -846,7 +846,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-30",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "death-grip",
@@ -860,7 +860,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-30",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "stuck-cock-ring",
@@ -882,7 +882,7 @@ export const articles: Article[] = [
   },
   {
     slug: "semen-retention",
-    sourceNote: "General education, graded Emerging on purpose: the direct hormone-abstinence literature is thin and the retraction is the centerpiece of that thinness, while the prostate-cancer association is observational. The honest read is that the movement's specific hormonal claims are unsupported, not that the discipline framework is worthless. Neither conclusion is a prescription.",
+    sourceNote: "General education, graded Emerging on purpose: the direct hormone-abstinence literature is thin and the retraction is the centerpiece of that thinness, while the prostate-cancer association is observational. The movement’s specific hormonal claims are unsupported. That does not make the discipline framework worthless. Neither conclusion is a prescription.",
     title: "Semen retention: where the 7-day testosterone claim came from",
     deck:
       "The paper behind the day-seven testosterone claim was retracted. It cannot support a schedule for ejaculation.",
@@ -892,7 +892,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-08-30",
     reviewed: "2026-08-30",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "honey-packets",
@@ -906,7 +906,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-30",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     changes: [{ date: "2026-12-20", kind: "grade", from: "established", to: "high-risk", reason: "The main finding is potential harm: packets sold as food have contained undeclared prescription drugs." }],
   },
   {
@@ -936,7 +936,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "withdrawn-erection-drugs",
@@ -950,7 +950,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "proviron-underground",
@@ -964,7 +964,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "wolverine-blend",
@@ -978,7 +978,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "pegym-decade",
@@ -992,7 +992,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     afterHours: true,

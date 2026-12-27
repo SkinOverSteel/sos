@@ -57,8 +57,8 @@ export default function DelayedEjaculationPage() {
 
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         <Link href="/learn/premature-ejaculation">Premature ejaculation</Link>{" "}
-        gets all the attention. Its opposite &mdash; taking a very long time to
-        finish, or not finishing at all &mdash; is the one men tend to mention
+        gets all the attention. Its opposite, taking a very long time to
+        finish or not finishing at all, is the one men tend to mention
         last, if ever, usually after everything else has been covered. It&apos;s
         a real, recognized condition, it&apos;s often <em>fixable once it&apos;s
         named</em>, and the single most common cause is sitting in the medicine
@@ -70,13 +70,13 @@ export default function DelayedEjaculationPage() {
           <>Delayed ejaculation is a consistent, bothersome difficulty reaching ejaculation despite enough stimulation and the <em>desire</em> to finish. Its fullest form is anejaculation.</>,
           <><strong>Check the medication list first.</strong> SSRIs are the most common identifiable cause; antipsychotics, opioids and some others contribute.</>,
           <>Other causes: neurologic (diabetes, nerve injury, pelvic surgery), hormonal (low testosterone, thyroid), and psychogenic.</>,
-          <><strong>No drug is FDA-approved for it.</strong> Everything tried is off-label with limited evidence, which is why the honest first move is finding a reversible cause, not stacking a pill.</>,
+          <><strong>No drug is FDA-approved for it.</strong> Everything tried is off-label with limited evidence, so look for a reversible cause before stacking a pill.</>,
         ]}
       />
 
       <section style={{ marginTop: "48px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What it actually is
+          What it is
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           The AUA/SMSNA guideline describes acquired delayed ejaculation as a
@@ -142,24 +142,22 @@ export default function DelayedEjaculationPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          The honest part: treatment
+          Treatment
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
-          Here&apos;s why this page carries the <strong>Emerging</strong> grade.
-          The condition is well recognized, but <em>no medication is FDA-approved
+                    This page carries the <strong>Emerging</strong> grade. The
+          condition is well recognized, but <em>no medication is FDA-approved
           to treat it.</em> The drugs that get tried, including bupropion,
           cabergoline, bethanechol, oxytocin, and others, are all
-          off-label, and the evidence behind them is limited. [2] That&apos;s not a
-          reason to despair; it&apos;s a reason to go after the <em>reversible</em>{" "}
-          causes first. For a great many men, the fix is a medication change or
+          off-label, and the evidence behind them is limited. [2] So
+          go after the <em>reversible</em>{" "}causes first. For a great many men, the fix is a medication change or
           treating a hormonal issue, not adding another drug on top.
         </Prose>
         <Prose size="base">
-          When testosterone is genuinely low, normalizing it is a reasonable,
+          When testosterone is low, normalizing it is a reasonable,
           guideline-mentioned step. Beyond that, a clinician may trial an
           off-label agent, and a sex therapist can help with the psychogenic and
-          situational threads. The through-line is the same as the rest of this
-          library: test and understand before you treat.
+                    situational threads. Test and understand before you treat.
         </Prose>
       </section>
 

@@ -57,11 +57,10 @@ export default function CialisPreWorkoutPage() {
         drug that works by opening blood vessels will also flood your working
         muscles with blood, giving you a harder pump, better pumps&apos;
         cousins, and 36 hours of vascularity from one pill. The pharmacology
-        underneath is real. The payoff, according to the studies that actually
+        underneath is real. The payoff, according to the studies that
         tested it, mostly isn&apos;t. And the way the trend gets executed,
         stacked on top of nitrate-loaded pre-workouts, is exactly the scenario
-        the drug&apos;s blackest warning was written for. Here is the honest
-        picture.
+        the drug&apos;s blackest warning was written for.
       </Prose>
 
       <section>
@@ -87,7 +86,7 @@ export default function CialisPreWorkoutPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
-          What the trials actually found
+          What the trials found
         </h2>
         <p className="sos-note" style={{ marginBottom: "22px" }}>
           The pump is a feeling. Performance is a measurement. The two don&apos;t
@@ -193,7 +192,7 @@ export default function CialisPreWorkoutPage() {
           <li>
             <strong>Self-prescribing 20&nbsp;mg pre-workout?</strong>{" "}That is
             an ED dose, studied for ED, not for leg day, and the trials above
-            are what it did for performance. The honest read is that you are
+            are what it did for performance. You are
             borrowing risk from your blood pressure and your emergency options
             to rent a feeling.
           </li>
@@ -202,9 +201,8 @@ export default function CialisPreWorkoutPage() {
             trainable and supplementable without a prescription. Training
             density and carb and salt loading move more than any vasodilator,
             and citrulline malate has a reasonable evidence base for
-            pump-adjacent outcomes at the doses people actually study. The
-            point isn&apos;t that pumps are silly. It&apos;s that this is a
-            poor, riskier tool for them.
+            pump-adjacent outcomes at the doses people study. Tadalafil
+            is a poor, riskier tool for a pump.
           </li>
           <li>
             <strong>The non-negotiable:</strong>{" "}if you take any PDE5
