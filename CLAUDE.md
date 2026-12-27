@@ -59,12 +59,44 @@ docs/design/field-theme.md, brand/tokens.css and src/app/surfaces.css.
 - Keep clinician letterheads light and print pages on white.
 - Use .sos-paper for new reading surfaces. The .sos-journal alias is temporary.
 
-Voice:
-- UI = instrument voice: terse mono, factual, no confetti, no guilt.
-- Editorial/community = human voice: warm, direct about anatomy and feelings,
-  "talk to a clinician" framed as the smart move.
+Voice (one publication; the December 2026 decks and summaries are the standard):
+- Interface: short and factual. Say what the thing does and what happens next.
+  No confetti, no guilt. No serial comma unless the list would be ambiguous.
+- Editorial: warm, direct about anatomy and feelings, specific, "you". Start
+  with a situation, a fact or an action. Humor is welcome unless it makes a
+  clinician the villain, shames the reader or hides the point.
+- After-hours: scenes and dialogue are welcome. Keep safety lines plain.
+- "Bring it to a clinician" is enough. Don't call it the smart or strong move.
+- Don't announce honesty ("the honest part"), lean on "actually" for emphasis,
+  stack metaphors or set up a framing only to deny it. End on the next step,
+  not a recap.
+- A body never sounds more certain than its deck or its source.
+- Curly quotes in visible prose.
 - Say: erectile function, members, evidence grade, signal, workup.
 - Avoid: "performance," "manhood," "cure," "hack" (noun), guarantees.
+
+One name for each thing (`tests/copy-terms.test.ts` catches the worst drift):
+
+| Use | For | Not |
+| --- | --- | --- |
+| SHIM score (IIEF-5) | the tool and its result | "erectile-function score", "SHIM questionnaire" |
+| SHIM self-check | the act of taking it | bare "self-check" on first mention on a page |
+| Free testosterone calculator | the tool | "Bioavailable testosterone calculator" (the result keeps "bioavailable testosterone") |
+| Treatment cost estimator | the tool | "cost calculator", "ED-treatment cost estimator" |
+| Appointment sheet | the one-page worksheet | variants |
+| Clinician Prep Packet, then Prep Packet | the saved bundle | "Patient Visit Summary" as a page name |
+| Compare providers | the action that opens `/directory` | "Find a provider" |
+| Find care near you | the action that opens `/near-me` | "Find nearby care" |
+| evidence grade | the rating | "evidence label" |
+| High risk | the grade | "High Risk" |
+| ZIP code | US postal code | "zip" in visible text |
+| editorial desk | the team, lower case | "Editorial Desk" |
+| clinician | the default | "doctor", except in quotations, scenes and survey wording |
+| prescriber | the person responsible for a medicine or dose | "clinician" where only the prescriber applies |
+
+Nav labels stay Learn, Tools, Near me, Directory and The Log. A search `<title>`
+may keep a searched phrase such as "SHIM questionnaire"; the H1, breadcrumb, card
+and `shareTitle` use the canonical name.
 
 ## Product model
 
