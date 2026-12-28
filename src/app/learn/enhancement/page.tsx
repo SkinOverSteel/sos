@@ -20,7 +20,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("enhancement");
 
 export const metadata: Metadata = pageMetadata({
-  title: "Enhancement, honestly",
+  title: "Enhancement: what works and what injures",
   description: articleDescription,
   path: "/learn/enhancement",
   type: "article",
@@ -30,7 +30,7 @@ export const metadata: Metadata = pageMetadata({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "Enhancement, honestly",
+  name: "Enhancement: what works and what injures",
   url: `${SITE.url}/learn/enhancement`,
   description: articleDescription,
   about: { "@type": "MedicalProcedure", name: "Penile augmentation" },
@@ -105,7 +105,7 @@ export default function EnhancementPage() {
         <b>Quality &amp; safety</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Enhancement, honestly
+        Enhancement: what works and what injures
       </h1>
       <ArticleMeta
         slug="enhancement"

@@ -160,7 +160,7 @@ export function learnHubJsonLd() {
     url: `${SITE.url}/learn`,
     dateModified: LIBRARY_CHANGED,
     description:
-      "Evidence-graded men’s sexual-health education: the Open Floor. Every claim carries a visible evidence grade.",
+      "Evidence-graded education on men’s sexual and everyday health: the Open Floor. Every claim carries a visible evidence grade.",
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: ORG_REF,
     mainEntity: {

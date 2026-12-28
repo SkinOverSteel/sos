@@ -30,7 +30,7 @@ export const PAGE_DATES = {
   "/authors": "2026-12-24",
   "/accessibility": "2026-12-22",
   "/disclosure": "2026-12-27",
-  "/privacy": "2026-12-27",
+  "/privacy": "2026-12-28",
 } as const;
 
 export type DatedPage = keyof typeof PAGE_DATES;

@@ -17,7 +17,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("premature-ejaculation");
 
 export const metadata: Metadata = pageMetadata({
-  title: "Premature ejaculation, honestly",
+  title: "Premature ejaculation: what helps",
   description: articleDescription,
   path: "/learn/premature-ejaculation",
   type: "article",
@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "Premature ejaculation, honestly",
+  name: "Premature ejaculation: what helps",
   url: `${SITE.url}/learn/premature-ejaculation`,
   description: articleDescription,
   about: { "@type": "MedicalCondition", name: "Premature ejaculation" },
@@ -43,7 +43,7 @@ export default function PrematureEjaculationPage() {
         <b>Conditions</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Premature ejaculation, honestly
+        Premature ejaculation: what helps
       </h1>
       <ArticleMeta slug="premature-ejaculation" />
 

@@ -412,7 +412,7 @@ export const articles: Article[] = [
   {
     slug: "premature-ejaculation",
     sourceNote: "Which treatment fits, and at what dose if any, is a decision for a licensed clinician who knows your history.",
-    title: "Premature ejaculation, honestly",
+    title: "Premature ejaculation: what helps",
     deck:
       "When it started, how much control you feel and how much it bothers you matter alongside timing.",
     summary:
@@ -421,7 +421,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-04",
     reviewed: "2026-08-30",
-    updated: "2026-12-27",
+    updated: "2026-12-28",
   },
   {
     slug: "psychogenic-ed",
@@ -794,7 +794,7 @@ export const articles: Article[] = [
   {
     slug: "enhancement",
     sourceNote: "Anything invasive belongs to a licensed clinician; anything sold outside that channel is a risk you carry alone.",
-    title: "Enhancement, honestly",
+    title: "Enhancement: what works and what injures",
     deck:
       "A device studied for a specific condition may carry different risks when used for cosmetic changes.",
     summary:
@@ -803,7 +803,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-04",
     reviewed: "2026-09-01",
-    updated: "2026-12-27",
+    updated: "2026-12-28",
   },
   {
     slug: "product-forms",
