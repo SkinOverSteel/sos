@@ -34,7 +34,7 @@ export default function DisclosurePage() {
         <p>No. We sell no products or supplements and carry no inventory. The seller takes your order and payment.</p>
         <h2 className="sos-h2">Found an error?</h2>
         <p><Link href="/corrections">Report a correction</Link></p>
-        <p className="sos-note">Last updated <time dateTime={modified}>December 27, 2026</time></p>
+        <p className="sos-note">Last updated <time dateTime={modified}>December 28, 2026</time></p>
       </div>
     </article>
   );

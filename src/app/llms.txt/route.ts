@@ -101,11 +101,11 @@ function buildLlmsTxt(): string {
   lines.push(`# ${SITE.name}`);
   lines.push("");
   lines.push(
-    `> ${SITE.tagline} Evidence-graded, cited men's sexual-health education on a harm-reduction footing, always bridging toward medicine, never hype.`,
+    `> ${SITE.tagline} Evidence-graded, cited education on men's sexual and everyday health on a harm-reduction footing, always bridging toward medicine, never hype.`,
   );
   lines.push("");
   lines.push(
-    "Skin Over Steel is an independent men's sexual-health education library. Articles carry evidence grades and cite named sources. See our methodology and funding disclosure.",
+    "Skin Over Steel is an independent education library on men's sexual and everyday health. Articles carry evidence grades and cite named sources. See our methodology and funding disclosure.",
   );
   lines.push("");
   const signedOff = articles.filter((a) => clinicianReview(a)).length;

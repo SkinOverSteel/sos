@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "December 27, 2026";
+const UPDATED = "December 28, 2026";
 const CONTACT = "privacy@skinoversteel.com";
 
 export default function PrivacyPage() {
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
 
       <Section title="Near Me searches and reports">
         <Prose>
-          Submitting a ZIP from the homepage includes it in the results URL,
+          Submitting a ZIP code from an article includes it in the results URL,
           which can remain in browser history.
         </Prose>
         <Prose>

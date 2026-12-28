@@ -27,7 +27,8 @@ export default function LearnHub() {
       <JsonLd data={learnHubJsonLd()} />
       <StepHeader as="h1" step="understand" title={<>The library, <em>graded</em></>} className="sos-page-head"
         more={{ href: "/reputation-vs-label", label: "Reputation vs. Label →" }}>
-        Erectile function, testosterone and treatment, in plain language. Each
+        Erectile function, testosterone, treatment and some everyday men’s
+        health, in plain language. Each
         article carries an evidence grade for its main takeaway and helps you
         prepare for a conversation with a clinician.
       </StepHeader>
