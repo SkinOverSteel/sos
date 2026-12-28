@@ -59,10 +59,10 @@ export default function PostProstatectomyRehabilitationPage() {
       <Prose style={{ marginBottom: "40px" }}>
         The surgeon said the nerves were spared. Then the catheter came out,
         and nothing. Weeks of nothing, then months. Nobody warned you that
-        &ldquo;nerve-sparing&rdquo; means <em>the nerves are still there</em>,
+        “nerve-sparing” means <em>the nerves are still there</em>,
         not <em>the nerves still work</em>, and that the gap between those two
         sentences is a year or two of your life. This is the piece that fills
-        that gap: what actually happened to the erection, what
+        that gap: what happened to the erection, what
         rehabilitation can and cannot do about it, why the pelvic floor is the
         most underused tool in the whole program, and what the next decade of
         science is bringing. The frontier here is moving, and it is moving in
@@ -80,7 +80,7 @@ export default function PostProstatectomyRehabilitationPage() {
           cutting them, and even a perfect dissection stretches, heats, and
           bruises them. The result is <strong>neuropraxia</strong>: intact
           nerves that have stopped conducting. They recover, slowly, at the
-          pace nerves regrow, which is why the honest timetable for unassisted
+          pace nerves regrow, which is why the realistic timetable for unassisted
           erections is <strong>twelve to twenty-four months</strong>{" "}and
           why the first three months tell you almost nothing.
         </Prose>
@@ -107,7 +107,7 @@ export default function PostProstatectomyRehabilitationPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What the rehabilitation trials actually showed
+          What the rehabilitation trials showed
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The idea was born in a 1997 trial of thirty men: those given
@@ -235,13 +235,13 @@ export default function PostProstatectomyRehabilitationPage() {
         </ul>
 
         <h3 className="sos-h2" style={{ margin: "24px 0 12px" }}>
-          How the training actually works
+          How the training works
         </h3>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The reason leaflets underperform trials is that the trials used a{" "}
           <strong>pelvic floor physiotherapist</strong>, and the difference is
-          not motivation, it is targeting. Most men asked to &ldquo;do a
-          Kegel&rdquo; clench the buttocks, bear down with the abdomen, or
+          not motivation, it is targeting. Most men asked to “do a
+          Kegel” clench the buttocks, bear down with the abdomen, or
           hold their breath, all of which train the wrong thing and can
           worsen leaking. What a good program looks like, as literacy so you
           can recognize one:
@@ -249,8 +249,8 @@ export default function PostProstatectomyRehabilitationPage() {
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Finding the muscle.</strong>{" "}The cues that work are
-            &ldquo;shorten the penis&rdquo; and &ldquo;lift the testicles,&rdquo;
-            not &ldquo;stop the flow.&rdquo; A physiotherapist confirms it with
+            “shorten the penis” and “lift the testicles,”
+            not “stop the flow.” A physiotherapist confirms it with
             real-time ultrasound on the lower abdomen, so you can watch the
             base of the bladder lift, or with a fingertip on the perineum.
             Biofeedback is what the positive trials used.
@@ -302,7 +302,7 @@ export default function PostProstatectomyRehabilitationPage() {
         <Prose size="base" style={{ marginBottom: "20px" }}>
           This is the section that gets rewritten most often, because the
           science here is arriving fast. Everything below is real research,
-          graded honestly:
+                    with its limits:
         </Prose>
         <div
           style={{
@@ -333,7 +333,7 @@ export default function PostProstatectomyRehabilitationPage() {
               <b>Stem cells</b> · phase 1, and a clue
             </p>
             <Prose size="sm">
-              A 2016 Danish phase 1 trial injected men&apos;s own
+              A 2016 Danish phase 1 trial injected men’s own
               fat-derived regenerative cells into the penis after failed
               recovery. It was safe, and eight of seventeen men recovered
               enough function for intercourse, but the responders were all
@@ -377,8 +377,8 @@ export default function PostProstatectomyRehabilitationPage() {
             <Prose size="sm">
               The hypoxia story makes oxygen chambers sound logical, and
               animal data were encouraging. The small randomized human trial
-              did not show benefit. Filed under &ldquo;good idea, did not
-              survive contact&rdquo; unless larger studies say otherwise.
+              did not show benefit. Filed under “good idea, did not
+              survive contact” unless larger studies say otherwise.
             </Prose>
           </div>
           <div className="sos-card">
@@ -405,10 +405,10 @@ export default function PostProstatectomyRehabilitationPage() {
           and some notice pain with orgasm in the early months that usually
           fades. Climacturia, covered above, is common, embarrassing, and
           trainable. The penis is often shorter, and rehabilitation exists
-          largely to limit that. Peyronie&apos;s-type curvature can appear in
+          largely to limit that. Peyronie’s-type curvature can appear in
           the year after surgery in a minority of men, and it is treated the
           same way as any other{" "}
-          <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>, once
+          <Link href="/learn/peyronies-disease">Peyronie’s</Link>, once
           stable.
         </Prose>
         <Prose size="base">
@@ -427,7 +427,7 @@ export default function PostProstatectomyRehabilitationPage() {
           The bottom line
         </h2>
         <Prose>
-          Erections after prostatectomy come back on the nerves&apos;
+          Erections after prostatectomy come back on the nerves’
           schedule, which is slow, and only to tissue that has been kept
           alive in the meantime. Rehabilitation is{" "}
           <strong>preservation</strong>: a PDE5 inhibitor, a vacuum device,
@@ -435,7 +435,7 @@ export default function PostProstatectomyRehabilitationPage() {
           the nerves and all of them protecting what the nerves will need.
           The <strong>pelvic floor</strong>{" "}is the piece most programs
           underweight and the one with the widest payoff, from continence to
-          rigidity, provided it is taught properly. The frontier is genuinely
+          rigidity, provided it is taught properly. The frontier is
           moving, with NeuroSAFE already changing what happens in the
           operating room and regenerative approaches behind it. Ask for the
           whole program, start it early, and bring your{" "}

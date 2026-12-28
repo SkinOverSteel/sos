@@ -26,11 +26,11 @@ export const tools: Tool[] = [
   },
   {
     slug: "free-testosterone",
-    title: "Bioavailable testosterone calculator",
+    title: "Free testosterone calculator",
     blurb:
       "Enter total testosterone, SHBG and albumin to estimate free and bioavailable testosterone using the Vermeulen method.",
     brief:
-      "Free and bioavailable testosterone from total T, SHBG, and albumin: the number a total-T result doesn't show.",
+      "Free and bioavailable testosterone from total T, SHBG and albumin: the number a total-T result doesn’t show.",
     kind: "Calculator",
     status: "live",
   },
@@ -40,13 +40,13 @@ export const tools: Tool[] = [
     blurb:
       "Check which lab methods a panel uses to measure total and free testosterone before you pay for it.",
     brief:
-      "Is that panel's assay any good? Grade it on method, not price, before you buy.",
+      "Is that panel’s assay any good? Grade it on method, not price, before you buy.",
     kind: "Grader",
     status: "live",
   },
   {
     slug: "treatment-cost",
-    title: "ED-treatment cost estimator",
+    title: "Treatment cost estimator",
     blurb:
       "Compare the cost of ED medication or testosterone therapy across pharmacies and clinics. Include lab work, visits and supplies.",
     brief:
@@ -58,7 +58,7 @@ export const tools: Tool[] = [
     slug: "appointment-sheet",
     title: "Appointment sheet",
     blurb:
-      "Print your symptoms, medications, lab results and questions on one page. The worksheet saves and sends nothing.",
+      "Print your symptoms, medications, lab results and questions on one page. Nothing is sent. It saves in this browser only if you choose Save to Prep Packet.",
     brief: "What changed, what you take, your labs and your questions, on one page to hand over.",
     kind: "Worksheet",
     status: "live",

@@ -70,10 +70,10 @@ export default function Atx304Page() {
           AMPK, short for AMP-activated protein kinase, helps cells respond to their energy state. The ATX-304 program aims to influence that signaling network alongside mitochondrial activity, increasing fuel use rather than simply presenting another appetite-suppression pitch. Cambrian describes it as a peripherally restricted, oral small molecule targeting obesity and associated metabolic disease.<SourceLink anchor="source-1">[1]</SourceLink><SourceLink anchor="source-6">[5]</SourceLink>
         </Prose>
         <Prose>
-          ATX-304 differs from metformin in how it acts on cells. Earlier O304 work described preservation of the activating phosphorylation of AMPK. More recent research also describes increased mitochondrial respiration, including uncoupling; the sponsor&apos;s 2026 mechanistic report says AMPK activation was not secondary to falling cellular ATP levels.<SourceLink anchor="source-3">[2]</SourceLink><SourceLink anchor="source-4">[3]</SourceLink><SourceLink anchor="source-6">[5]</SourceLink>
+          ATX-304 differs from metformin in how it acts on cells. Earlier O304 work described preservation of the activating phosphorylation of AMPK. More recent research also describes increased mitochondrial respiration, including uncoupling; the sponsor’s 2026 mechanistic report says AMPK activation was not secondary to falling cellular ATP levels.<SourceLink anchor="source-3">[2]</SourceLink><SourceLink anchor="source-4">[3]</SourceLink><SourceLink anchor="source-6">[5]</SourceLink>
         </Prose>
         <p className="sos-note">
-          Those are mechanistic findings, not proof that the drug reproduces an exercise program. A pathway shared with exercise does not establish equivalent strength, fitness, or health outcomes. &quot;Exercise mimetic&quot; describes the research ambition, not permission to retire your legs.
+          Those are mechanistic findings, not proof that the drug reproduces an exercise program. A pathway shared with exercise does not establish equivalent strength, fitness, or health outcomes. “Exercise mimetic” describes the research ambition, not permission to retire your legs.
         </p>
       </Section>
 
@@ -94,15 +94,15 @@ export default function Atx304Page() {
           The ADA conference abstract describes 23 participants with obesity and prediabetes, randomized 2:1 to ATX-304 or placebo for eight weeks, with an optional open-label extension to 16 weeks. It reports increases in adiponectin and reductions in liver and visceral fat compared with baseline. This is a conference abstract, not a full-length clinical trial report.<SourceLink anchor="source-5">[4]</SourceLink>
         </Prose>
         <Prose>
-          Cambrian&apos;s June 18, 2026 release adds reduced triglycerides and an 8% increase in resting metabolic rate. It also says something that deserves at least as much attention: <strong>minimal weight loss was observed at this exposure level</strong>.<SourceLink anchor="source-6">[5]</SourceLink>
+          Cambrian’s June 18, 2026 release adds reduced triglycerides and an 8% increase in resting metabolic rate. It also says something that deserves at least as much attention: <strong>minimal weight loss was observed at this exposure level</strong>.<SourceLink anchor="source-6">[5]</SourceLink>
         </Prose>
         <Prose>
           That does not make the metabolic findings worthless, and it does not tell us what a different exposure might do. It does mean this study is not evidence of dramatic human weight loss. Resting metabolic rate measures energy expenditure at rest; it is not a percentage of body fat lost, an exercise-performance score, or a promise about how your waist will change.
         </Prose>
         <div className="sos-card sos-card--deep">
-          <h3 className="sos-h2" style={{ marginBottom: "12px" }}>8% versus &quot;up to 33%&quot;: do not shop for the bigger number</h3>
+          <h3 className="sos-h2" style={{ marginBottom: "12px" }}>8% versus “up to 33%”: do not shop for the bigger number</h3>
           <Prose size="base">
-            The published abstract says resting metabolic rate increased &quot;up to 33%&quot; compared with baseline. The sponsor&apos;s later release reports 8%. The available text does not reconcile the populations, time points, or summary statistics behind those figures. We cannot treat them as interchangeable, label 33% the average, or turn either into a placebo-adjusted treatment effect without the corresponding analysis.<SourceLink anchor="source-5">[4]</SourceLink><SourceLink anchor="source-6">[5]</SourceLink>
+            The published abstract says resting metabolic rate increased “up to 33%” compared with baseline. The sponsor’s later release reports 8%. The available text does not reconcile the populations, time points, or summary statistics behind those figures. We cannot treat them as interchangeable, label 33% the average, or turn either into a placebo-adjusted treatment effect without the corresponding analysis.<SourceLink anchor="source-5">[4]</SourceLink><SourceLink anchor="source-6">[5]</SourceLink>
           </Prose>
           <p className="sos-note" style={{ marginTop: "12px" }}>
             The same caution applies to the fat and biomarker results: a statistically significant change from baseline is not automatically a statistically significant difference from placebo. Randomization does not make every number in an abstract a between-group result.
@@ -112,7 +112,7 @@ export default function Atx304Page() {
 
       <Section title="Fat loss without losing muscle: check the species">
         <Prose>
-          The animal evidence is genuinely interesting. A 2025 JCI Insight study found reduced body fat and improvements in liver steatosis and fibrosis development in a mouse model of progressive fatty liver disease. The work included tissue-level metabolic analyses, not just a lighter mouse on a scale.<SourceLink anchor="source-3">[2]</SourceLink>
+          The animal evidence is interesting. A 2025 JCI Insight study found reduced body fat and improvements in liver steatosis and fibrosis development in a mouse model of progressive fatty liver disease. The work included tissue-level metabolic analyses, not just a lighter mouse on a scale.<SourceLink anchor="source-3">[2]</SourceLink>
         </Prose>
         <Prose>
           The 2026 ADA abstract also summarizes earlier animal findings in which ATX-304 combined with incretin drugs increased weight loss and limited regain after incretin withdrawal without a change in lean tissue mass. That passage describes animal work, not the 23-person study that follows it.<SourceLink anchor="source-5">[4]</SourceLink>
@@ -127,7 +127,7 @@ export default function Atx304Page() {
           Neither the older TELLUS report nor the new Phase 1b abstract reports an erectile-function benefit or a testosterone-treatment outcome. The blood-flow measurement in TELLUS was in calf muscle, not penile tissue. Calling that an ED result changes the organ and the outcome without doing the experiment.<SourceLink anchor="source-4">[3]</SourceLink><SourceLink anchor="source-5">[4]</SourceLink>
         </Prose>
         <Prose>
-          This is where the story belongs on Skin Over Steel: a metabolic drug can become a men&apos;s-health promise through a sequence of plausible-sounding substitutions. Better glucose handling becomes better circulation; better circulation becomes better erections; better body composition becomes higher testosterone. Each step needs evidence of its own.
+          This is where the story belongs on Skin Over Steel: a metabolic drug can become a men’s-health promise through a sequence of plausible-sounding substitutions. Better glucose handling becomes better circulation; better circulation becomes better erections; better body composition becomes higher testosterone. Each step needs evidence of its own.
         </Prose>
         <p className="sos-note">
           If erection changes brought you here, start with the <Link href="/learn/ed-workup">ED workup</Link>, not an AMPK experiment. For the separate question of actual exercise and erectile function, read <Link href="/learn/training-for-erections">Erections are trainable</Link>. For another case where vascular pharmacology outruns gym-outcome evidence, see <Link href="/learn/cialis-pre-workout">Cialis as a pre-workout</Link>.
@@ -139,16 +139,16 @@ export default function Atx304Page() {
           In the newer study, the sponsor reported predominantly mild treatment-emergent adverse events at a frequency similar to placebo, no increase in monitored core body temperature or 24-hour heart rate, and no new safety signals during the extension. These are encouraging observations in that study, not proof that every dose, combination, or duration is safe.<SourceLink anchor="source-6">[5]</SourceLink>
         </Prose>
         <Prose>
-          A small, short study cannot settle uncommon harms, long-term safety, or interactions with the combinations people actually take. Nor can a trial of a controlled investigational product certify an unrelated powder sold under the same name. A vendor&apos;s label is not a bridge into the clinical evidence.
+          A small, short study cannot settle uncommon harms, long-term safety, or interactions with the combinations people actually take. Nor can a trial of a controlled investigational product certify an unrelated powder sold under the same name. A vendor’s label is not a bridge into the clinical evidence.
         </Prose>
         <p className="sos-note">
-          The older trial&apos;s blood-pressure and glucose findings also belong in the conversation with a clinician, especially if you take medicines affecting either. They justify caution and disclosure; they do not establish a specific ATX-304 drug-interaction formula.<SourceLink anchor="source-4">[3]</SourceLink>
+          The older trial’s blood-pressure and glucose findings also belong in the conversation with a clinician, especially if you take medicines affecting either. They justify caution and disclosure; they do not establish a specific ATX-304 drug-interaction formula.<SourceLink anchor="source-4">[3]</SourceLink>
         </p>
       </Section>
 
       <Section title="Is ATX-304 approved, and what happens next?">
         <Prose>
-          The current developer material describes ATX-304 as investigational and unavailable for human use outside clinical trials. Cambrian&apos;s program page labels the program Phase 2, while its June release describes REWIRE-1 and REWIRE-2 as planned studies of muscle function, lipid metabolism, and weight loss. Those statements are development updates, not evidence of completed Phase 2 efficacy or confirmation that a particular site is recruiting.<SourceLink anchor="source-1">[1]</SourceLink><SourceLink anchor="source-6">[5]</SourceLink>
+          The current developer material describes ATX-304 as investigational and unavailable for human use outside clinical trials. Cambrian’s program page labels the program Phase 2, while its June release describes REWIRE-1 and REWIRE-2 as planned studies of muscle function, lipid metabolism, and weight loss. Those statements are development updates, not evidence of completed Phase 2 efficacy or confirmation that a particular site is recruiting.<SourceLink anchor="source-1">[1]</SourceLink><SourceLink anchor="source-6">[5]</SourceLink>
         </Prose>
         <Prose>
           The next useful results would show how much benefit remains against placebo, whether it lasts, what happens to muscle function as well as lean mass, and what the fuller adverse-event record looks like. An exercise-replacement claim would also need relevant human performance outcomes, not just a metabolism graph.
@@ -163,7 +163,7 @@ export default function Atx304Page() {
           For chest pain, fainting, severe breathlessness, confusion, or a severe allergic reaction, seek emergency care rather than trying to identify the ingredient yourself. These are general emergency warning signs, not a list of proven ATX-304 adverse effects. The <Link href="/support">support page</Link>{" "}keeps urgent-care routes close.
         </Prose>
         <Prose>
-          ATX-304 deserves a place on the research watchlist. It has not earned a place in your supplement organizer. Bring the goal you were trying to solve, whether that is weight, glucose, fatigue, or erections, to a <Link href="/guides/finding-care">licensed clinician</Link>. That conversation is useful now, even while the drug&apos;s story is unfinished.
+          ATX-304 deserves a place on the research watchlist. It has not earned a place in your supplement organizer. Bring the goal you were trying to solve, whether that is weight, glucose, fatigue, or erections, to a <Link href="/guides/finding-care">licensed clinician</Link>. That conversation is useful now, even while the drug’s story is unfinished.
         </Prose>
       </Section>
 

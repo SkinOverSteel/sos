@@ -17,7 +17,7 @@ import { Prose } from "@/components/Prose";
 const articleDescription = articleSummary("peyronies-disease");
 
 export const metadata: Metadata = pageMetadata({
-  title: "Peyronie's disease: when it curves",
+  title: "Peyronie’s disease: when it curves",
   description: articleDescription,
   path: "/learn/peyronies-disease",
   type: "article",
@@ -27,10 +27,10 @@ export const metadata: Metadata = pageMetadata({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "Peyronie's disease: when it curves",
+  name: "Peyronie’s disease: when it curves",
   url: `${SITE.url}/learn/peyronies-disease`,
   description: articleDescription,
-  about: { "@type": "MedicalCondition", name: "Peyronie's disease" },
+  about: { "@type": "MedicalCondition", name: "Peyronie’s disease" },
   audience: { "@type": "Patient" },
 };
 
@@ -43,7 +43,7 @@ export default function PeyroniesDiseasePage() {
         <b>Conditions</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        Peyronie&apos;s disease: when it curves
+        Peyronie’s disease: when it curves
       </h1>
       <ArticleMeta slug="peyronies-disease" />
 
@@ -59,15 +59,15 @@ export default function PeyroniesDiseasePage() {
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What it actually is
+          What it is
         </h2>
         <Prose size="base">
-          Peyronie&apos;s is a <strong>fibrous plaque</strong> (a patch of scar
-          tissue) in the sheath that wraps the erectile chambers. It&apos;s
+          Peyronie’s is a <strong>fibrous plaque</strong> (a patch of scar
+          tissue) in the sheath that wraps the erectile chambers. It’s
           thought to follow small injuries during sex that, in men who are
           predisposed, heal into scar instead of resolving. That predisposition is
           partly genetic: it overlaps with{" "}
-          <strong>Dupuytren&apos;s contracture</strong>{" "}(the same kind of fibrous
+          <strong>Dupuytren’s contracture</strong>{" "}(the same kind of fibrous
           cording in the palm) in roughly a fifth of cases. It is not an
           infection, not contagious, and not a cancer. [2]
         </Prose>
@@ -78,7 +78,7 @@ export default function PeyroniesDiseasePage() {
           The two phases, and why timing is everything
         </h2>
         <Prose size="base" style={{ marginBottom: "20px" }}>
-          Peyronie&apos;s moves through two phases, and nearly every treatment
+          Peyronie’s moves through two phases, and nearly every treatment
           decision hinges on telling them apart:
         </Prose>
         <div
@@ -94,8 +94,8 @@ export default function PeyroniesDiseasePage() {
             </p>
             <Prose size="sm">
               Roughly the first year. The plaque is still forming: pain with
-              erections, and a curve that&apos;s still <strong>changing</strong>. [3]
-              The rule here: don&apos;t operate on a curve that hasn&apos;t
+              erections, and a curve that’s still <strong>changing</strong>. [3]
+              The rule here: don’t operate on a curve that hasn’t
               settled. [1]
             </Prose>
           </div>
@@ -119,11 +119,11 @@ export default function PeyroniesDiseasePage() {
         <Prose size="base" style={{ marginBottom: "12px" }}>
           <strong>During the active phase</strong>, the first move is often to do
           less: reassurance, letting the plaque stabilize, and resisting the urge
-          to fix a curve that&apos;s still moving. Oral pills marketed for
-          Peyronie&apos;s have thin evidence behind them.
+          to fix a curve that’s still moving. Oral pills marketed for
+          Peyronie’s have thin evidence behind them.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          <strong>Once it&apos;s stable</strong>, real options open up. All of
+          <strong>Once it’s stable</strong>, real options open up. All of
           them clinician-delivered:
         </Prose>
         <ul className="sos-prose" style={list}>
@@ -135,7 +135,7 @@ export default function PeyroniesDiseasePage() {
           </li>
           <li>
             <strong>Traction therapy.</strong>{" "}A medical device worn on a
-            schedule under a clinician&apos;s guidance, with growing evidence for
+            schedule under a clinician’s guidance, with growing evidence for
             reducing curvature and recovering some length (often paired with
             injections).
           </li>
@@ -148,7 +148,7 @@ export default function PeyroniesDiseasePage() {
         </ul>
         <p className="sos-note" style={{ marginTop: "14px" }}>
           Which path fits depends on the size of the curve, how your erections are
-          doing, and your goals. A urologist&apos;s call, made once the disease
+          doing, and your goals. A urologist’s call, made once the disease
           is stable.
         </p>
       </section>
@@ -160,7 +160,7 @@ export default function PeyroniesDiseasePage() {
         <Prose size="base">
           A new curve, pain with erections, a lump you can feel, or erections that
           have become unreliable. Those are reasons to see a urologist, not to
-          wait it out in silence. Peyronie&apos;s travels with{" "}
+          wait it out in silence. Peyronie’s travels with{" "}
           <Link href="/learn/erectile-function-signal">erectile dysfunction</Link>{" "}
           often enough that a proper <Link href="/learn/ed-workup">workup</Link>{" "}
           should look at both at once, and a{" "}
@@ -174,11 +174,11 @@ export default function PeyroniesDiseasePage() {
           The bottom line
         </h2>
         <Prose>
-          Peyronie&apos;s disease is common, it is <strong>not cancer</strong>,
+          Peyronie’s disease is common, it is <strong>not cancer</strong>,
           and it is treatable. The single most important thing to know is that{" "}
           <strong>timing rules</strong>: let the active phase settle before making
-          any permanent decision, then match a treatment to the curve you&apos;re
-          actually left with. Alarming as a new bend is, it runs on a well-worn
+                    any permanent decision, then match a treatment to the curve you’re
+          left with. Alarming as a new bend is, it runs on a well-worn
           medical path, and it starts with an exam, not a search bar.
         </Prose>
       </section>

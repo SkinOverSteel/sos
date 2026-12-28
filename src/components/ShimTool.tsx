@@ -87,34 +87,34 @@ function bandFor(total: number): Band {
       label: "No ED indicated",
       tone: "established",
       lead:
-        "Your answers land in the range that doesn't indicate erectile dysfunction. If you came here because something still feels off, trust that. A screen is a six-month snapshot, not the whole picture, and a workup is still the way to be sure.",
+        "Your answers land in the range that doesn’t indicate erectile dysfunction. If you came here because something still feels off, trust that. A screen is a six-month snapshot, not the whole picture, and a workup is still the way to be sure.",
     };
   if (total >= 17)
     return {
       label: "Mild",
       tone: "emerging",
       lead:
-        "Your answers point to mild difficulty. This is common and usually very treatable, and it's often the earliest place a vascular or metabolic change shows up, which is exactly why it's worth a workup rather than a wait-and-see.",
+        "Your answers point to mild difficulty. This is common and usually very treatable, and it’s often the earliest place a vascular or metabolic change shows up, which is exactly why it’s worth a workup rather than a wait-and-see.",
     };
   if (total >= 12)
     return {
       label: "Mild to moderate",
       tone: "emerging",
       lead:
-        "Your answers point to mild-to-moderate difficulty. That's a clear reason to get the full workup, not to reach for a checkout-screen prescription. The evaluation finds the cause, and the cause is what makes treatment actually work.",
+        "Your answers point to mild-to-moderate difficulty. That’s a clear reason to get the full workup, not to reach for a checkout-screen prescription. The evaluation finds the cause, and the cause is what makes treatment actually work.",
     };
   if (total >= 8)
     return {
       label: "Moderate",
       tone: "copper",
       lead:
-        "Your answers point to moderate difficulty. It's genuinely treatable once a clinician finds the why, so the highest-value next step is a real evaluation, which also screens for the vascular and metabolic risks that travel with it.",
+        "Your answers point to moderate difficulty. It’s genuinely treatable once a clinician finds the why, so the highest-value next step is a real evaluation, which also screens for the vascular and metabolic risks that travel with it.",
     };
   return {
     label: "Severe",
     tone: "copper",
     lead:
-      "Your answers point to significant difficulty. That's worth taking seriously, and it is treatable once the cause is found. Bring this score to a real evaluation; it's the fastest route to the right plan, and to catching anything underneath it.",
+      "Your answers point to significant difficulty. That’s worth taking seriously, and it is treatable once the cause is found. Bring this score to a real evaluation; it’s the fastest route to the right plan, and to catching anything underneath it.",
   };
 }
 
@@ -208,7 +208,7 @@ export function ShimTool() {
     <div className="shim">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
         Answer for the <strong style={{ color: "var(--sos-text-md)" }}>past six months</strong>.
-        Showing your result saves the score, severity band, and date in this
+        Showing your result saves the score, severity band and date in this
         browser’s <a href="/prep-packet">Clinician Prep Packet</a>. You can clear
         the saved result there. Starting over here leaves that copy in place.
         If an item doesn’t apply, leave it unanswered and discuss it with a clinician
@@ -357,7 +357,7 @@ export function ShimTool() {
               Prepare for a visit
             </Link>
             <Link href="/directory" className="sos-home__more">
-              Find a provider
+              Compare providers
             </Link>
           </div>
 

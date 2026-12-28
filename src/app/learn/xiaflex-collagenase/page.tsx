@@ -38,8 +38,8 @@ const jsonLd = {
     alternateName: "Xiaflex",
   },
   mentions: [
-    { "@type": "MedicalCondition", name: "Peyronie's disease" },
-    { "@type": "MedicalCondition", name: "Dupuytren's contracture" },
+    { "@type": "MedicalCondition", name: "Peyronie’s disease" },
+    { "@type": "MedicalCondition", name: "Dupuytren’s contracture" },
   ],
   audience: { "@type": "Patient" },
 };
@@ -60,7 +60,7 @@ export default function XiaflexCollagenasePage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        A <Link href="/learn/peyronies-disease">Peyronie&apos;s plaque</Link>{" "}
+        A <Link href="/learn/peyronies-disease">Peyronie’s plaque</Link>{" "}
         is collagen in the wrong place: a patch of dense scar in the sheath that
         should stretch evenly when the penis fills. For most of medical history
         the only way to deal with it was to cut around it. Then someone asked
@@ -68,7 +68,7 @@ export default function XiaflexCollagenasePage() {
         something that digests collagen? That something is{" "}
         <strong>Xiaflex</strong>, a purified enzyme from a soil bacterium, and
         since 2013 it has been the only drug the FDA has ever approved for
-        Peyronie&apos;s disease. It works. It also works less dramatically than
+        Peyronie’s disease. It works. It also works less dramatically than
         the brochure implies, it comes with a rupture risk that earns its own
         safety program, and it is not for every curve. Here is the whole
         picture.
@@ -99,7 +99,7 @@ export default function XiaflexCollagenasePage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What the trials actually delivered
+          What the trials delivered
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The percentages below describe average changes in curvature.
@@ -107,7 +107,7 @@ export default function XiaflexCollagenasePage() {
           serious risk is a tear in the erectile tissue (corporal rupture). [1]
           Approval rested on two identical placebo-controlled trials called{" "}
           <strong>IMPRESS I and II</strong>, published in 2013: 832 men with
-          stable Peyronie&apos;s disease and a curve of 30° to 90°, randomized
+          stable Peyronie’s disease and a curve of 30° to 90°, randomized
           to collagenase or placebo, both arms modeled the same way. [2] The primary
           result is the number to carry around:
         </Prose>
@@ -143,10 +143,10 @@ export default function XiaflexCollagenasePage() {
           </div>
         </div>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Read that honestly. A man who walks in at 60° and gets an average
+                    In practice, a man who walks in at 60° and gets an average
           result walks out at around 40°. That is a different penis to live
           with, and for many men it is the difference between sex that works
-          and sex that doesn&apos;t. It is not a straight line, and a urologist
+          and sex that doesn’t. It is not a straight line, and a urologist
           who promises one is selling. Larger curves tend to shed more degrees
           in absolute terms; the response is also uneven, with a meaningful
           minority improving very little.
@@ -207,10 +207,10 @@ export default function XiaflexCollagenasePage() {
           current their practice is.
         </Prose>
         <p className="sos-note">
-          Doses and schedules here are the manufacturer&apos;s label and the
+          Doses and schedules here are the manufacturer’s label and the
           published protocols, given as literacy so you can follow the plan you
           are handed. Selecting the protocol, the injection site, and when to
-          stop is the injecting urologist&apos;s call.
+          stop is the injecting urologist’s call.
         </p>
       </section>
 
@@ -228,7 +228,7 @@ export default function XiaflexCollagenasePage() {
             <strong>Stable disease.</strong>{" "}The curve has stopped changing
             and the pain has settled, usually at least a year in. Injecting an
             active plaque is treating a moving target, and the phase logic from
-            the <Link href="/learn/peyronies-disease">Peyronie&apos;s primer</Link>{" "}
+            the <Link href="/learn/peyronies-disease">Peyronie’s primer</Link>{" "}
             applies in full.
           </li>
           <li>
@@ -283,10 +283,10 @@ export default function XiaflexCollagenasePage() {
           men, along with a handful of hematomas severe enough to need
           intervention. A rupture presents as a sudden pop, sharp pain, and
           rapid swelling, typically during an erection or sex, and it needs
-          surgical repair, promptly. That is why the manufacturer&apos;s label
+          surgical repair, promptly. That is why the manufacturer’s label
           has an FDA-mandated{" "}
           <strong>Risk Evaluation and Mitigation Strategy</strong>{" "}(REMS)
-          for the Peyronie&apos;s indication: only urologists who have completed
+          for the Peyronie’s indication: only urologists who have completed
           the certification can prescribe and inject it, and the drug ships
           only to certified sites. If someone offering it is not a urologist,
           that is your answer.
@@ -318,7 +318,7 @@ export default function XiaflexCollagenasePage() {
           prices run in the low thousands of dollars apiece, so a full
           eight-injection course reaches well into five figures before the
           office visits. Most US insurers, including Medicare, cover it for
-          Peyronie&apos;s when the candidacy criteria above are documented,
+          Peyronie’s when the candidacy criteria above are documented,
           which is one more reason the criteria are worth knowing. Prior
           authorization is the norm; a shortened protocol reduces the bill
           roughly in proportion to the vials it saves. Our{" "}
@@ -332,11 +332,11 @@ export default function XiaflexCollagenasePage() {
           The same vial, in the hand
         </h2>
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          Xiaflex was approved for Peyronie&apos;s three years after its first
-          indication, <strong>Dupuytren&apos;s contracture</strong>, the fibrous
+          Xiaflex was approved for Peyronie’s three years after its first
+          indication, <strong>Dupuytren’s contracture</strong>, the fibrous
           cord in the palm that curls a finger toward it. The two conditions are
           cousins: the same disordered collagen deposition, a shared genetic
-          tendency, and an overlap in about a fifth of men with Peyronie&apos;s. [6]
+          tendency, and an overlap in about a fifth of men with Peyronie’s. [6]
           In the hand, a single injection into the cord followed by a
           straightening manipulation a day or two later releases most treated
           joints [5], and the drug is now a standard alternative to open surgery
@@ -366,7 +366,7 @@ export default function XiaflexCollagenasePage() {
           certified urologists give it. It fits a specific man: stable disease,
           30° to 90°, not ventral, not calcified, erections intact. If that is
           you, it belongs at the top of the non-surgical list. If it is not,
-          the honest answer is a different treatment, and a good{" "}
+                    the answer is a different treatment, and a good{" "}
           <Link href="/learn/urologist-visit">urologist</Link>{" "}will say so.
         </Prose>
       </section>

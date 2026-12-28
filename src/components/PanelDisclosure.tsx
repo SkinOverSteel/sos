@@ -10,7 +10,7 @@ export function PanelDisclosure() {
     // Whole-pixel lines, so adding this never leaves the content below off the pixel grid.
     <span className="sos-note" style={{ lineHeight: "1.1875rem" }}>
       hormonepanel.com is our sister site. We may earn a fee if you order through it.{" "}
-      <Link prefetch={false} href="/disclosure">How we&apos;re funded</Link>
+      <Link prefetch={false} href="/disclosure">How we’re funded</Link>
     </span>
   );
 }

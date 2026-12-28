@@ -22,7 +22,7 @@ const jsonLd = {
   name: "How we review: editorial and evidence standards",
   url: `${SITE.url}/methodology`,
   description:
-    "How Skin Over Steel grades evidence, sources claims, reviews content, discloses money, and issues corrections.",
+    "How Skin Over Steel grades evidence, sources claims, reviews content, discloses money and issues corrections.",
   datePublished: "2026-08-04",
   dateModified: PAGE_DATES["/methodology"],
   publisher: { "@id": `${SITE.url}/#org` },
@@ -43,16 +43,16 @@ export default function MethodologyPage() {
       <EditorialFrame frame="hands" />
 
       <Prose style={{ marginBottom: "28px", maxWidth: "64ch" }}>
-        Start with the claim you care about. The label tells you how much
+        Start with the claim you care about. The grade tells you how much
         evidence supports it. The citations let you check what researchers
         measured and who took part.
       </Prose>
 
       <Section title="How we grade evidence">
         <Prose size="base" style={{ marginBottom: "22px" }}>
-          Each article has a label for its main takeaway. Individual findings can
+          Each article has a grade for its main takeaway. Individual findings can
           have different levels of support, which we explain alongside the
-          citations. High Risk flags potential harm.
+          citations. High risk flags potential harm.
         </Prose>
         <div className="sos-methodology-grades">
           {GRADES.map(({ grade, def }) => (
@@ -112,8 +112,8 @@ export default function MethodologyPage() {
       <Section id="corrections" title="Corrections">
         <Prose size="base">
           <a href="https://github.com/SkinOverSteel/sos/issues/new">Report an error on GitHub</a>.
-          Include the page URL, the sentence in question, and a source we can check.
-          Reports are public. Leave out names, lab reports, and personal health details.
+          Include the page URL, the sentence in question and a source we can check.
+          Reports are public. Leave out names, lab reports and personal health details.
         </Prose>
         <Prose size="base">
           We check the original source and publish material corrections on

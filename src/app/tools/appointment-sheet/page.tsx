@@ -10,9 +10,9 @@ import { SITE } from "@/lib/site";
 import { Prose } from "@/components/Prose";
 
 const URL = `${SITE.url}/tools/appointment-sheet`;
-const TITLE = "Appointment sheet: what to bring to a urology or men's-health visit";
+const TITLE = "Appointment sheet: what to bring to a urology or men’s-health visit";
 const DESCRIPTION =
-  "Put what changed, your SHIM score, everything you take, the labs you have and your questions on one printed page before an erectile-function or testosterone appointment. Private: nothing is saved or sent.";
+  "Put what changed, your SHIM score, everything you take, the labs you have and your questions on one printed page before an erectile-function or testosterone appointment. Private: nothing is sent, and it saves in this browser only if you choose Save to Prep Packet.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Urology appointment preparation sheet",
@@ -51,7 +51,7 @@ export default function AppointmentSheetPage() {
     <ToolShell
       slug="appointment-sheet"
       kind="Worksheet"
-      title="The appointment sheet"
+      title="Appointment sheet"
       crumb="Appointment sheet"
     >
       <JsonLd data={jsonLd} />
@@ -60,7 +60,7 @@ export default function AppointmentSheetPage() {
       <Prose style={{ maxWidth: "60ch", marginBottom: "14px" }}>
         The visit is short, and the most useful part of it is what you tell
         the clinician. Write it down the night before: what changed, what you
-        take, what results you have, and what you want answered. Then print
+        take, what results you have and what you want answered. Then print
         one page and hand it over.
       </Prose>
       <p className="sos-note" style={{ maxWidth: "62ch" }}>

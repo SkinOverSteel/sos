@@ -47,7 +47,7 @@ export default function ProvironUndergroundPage() {
       </h1>
       <ArticleMeta
         slug="proviron-underground"
-        gradeNote="Mesterolone's approved-era pharmacology is real and documented. The libido and erection-quality claims that keep it alive online are Anecdote grade: decades of consistent first-person reports, never tested in a modern trial. In the US it is a Schedule III controlled substance with no legal retail channel, so the supply is gray market."
+        gradeNote="Mesterolone’s approved-era pharmacology is real and documented. The libido and erection-quality claims that keep it alive online are Anecdote grade: decades of consistent first-person reports, never tested in a modern trial. In the US it is a Schedule III controlled substance with no legal retail channel, so the supply is gray market."
       />
 
       <MorseSOS style={{ margin: "34px 0" }} />
@@ -69,7 +69,7 @@ export default function ProvironUndergroundPage() {
           Mesterolone is <strong>not FDA-approved</strong>{" "}and is a{" "}
           <strong>Schedule III controlled substance</strong>{" "}in the United
           States. There is no licensed pharmacy channel for it here, which means
-          anything sold as &quot;Proviron&quot; to a US buyer is gray market with
+          anything sold as “Proviron” to a US buyer is gray market with
           unknown identity and purity. This page publishes no dose, no cycle, and
           no source. It is a map of a market and of the evidence underneath it,
           and the exit it points to is a clinician with your labs in hand.
@@ -77,14 +77,14 @@ export default function ProvironUndergroundPage() {
       </aside>
 
       <Prose style={{ marginBottom: "40px" }}>
-        Every long-running men&apos;s health forum has a drug that never gets
+        Every long-running men’s health forum has a drug that never gets
         marketed, never gets a modern trial, and never goes away. For libido and
         erection quality, that drug is mesterolone, and the brand name everyone
         uses is Proviron. We fenced it off in one paragraph at the end of{" "}
         <Link href="/learn/apomorphine-troches">the apomorphine piece</Link>.
         This is the full anatomy: where it came from, what it does, why the
-        folklore formed, what the trials actually measured, and why the honest
-        version of the signal ends at a lab draw rather than a package.
+        folklore formed, what the trials measured, and why the signal
+        ends at a lab draw rather than a package.
       </Prose>
 
       <Section title="A real drug with a real past">
@@ -98,7 +98,7 @@ export default function ProvironUndergroundPage() {
           adjunct in idiopathic male infertility on the theory that a mild,
           non-suppressive androgen might nudge sperm quality. It was never
           approved in the United States, Canada, or New Zealand, and it still
-          isn&apos;t. [1]
+          isn’t. [1]
         </Prose>
         <Prose size="base">
           So this is not a research chemical or a designer steroid. It is a
@@ -131,13 +131,13 @@ export default function ProvironUndergroundPage() {
 
       <Section title="How it became folklore">
         <Prose size="base" style={{ marginBottom: "12px" }}>
-          The Proviron story did not start in men&apos;s sexual health. It
+          The Proviron story did not start in men’s sexual health. It
           started on bodybuilding boards in the early 2000s, where the drug was
           a cycle accessory: cheap, mild, oral, and reputed to keep libido up
           while other compounds were suppressing it. The recurring line was
-          that it made everything else &quot;work better&quot; and that
+          that it made everything else “work better” and that
           erections got harder while it was in the stack. The
-          &quot;on-cycle libido&quot; reputation was the seed. When those same
+          “on-cycle libido” reputation was the seed. When those same
           men aged into testosterone therapy and into forums about erectile
           function, the reputation came with them.
         </Prose>
@@ -180,10 +180,10 @@ export default function ProvironUndergroundPage() {
           </div>
           <div className="sos-card" style={{ borderLeft: "3px solid var(--sos-copper)" }}>
             <h3 className="sos-h2" style={{ marginBottom: "8px" }}>
-              The &quot;no estrogen&quot; argument
+              The “no estrogen” argument
             </h3>
             <Prose size="base">
-              Because it can&apos;t aromatize, Proviron was sold on the boards
+              Because it can’t aromatize, Proviron was sold on the boards
               as a way to get androgen signal without estrogen side effects.
               That is a real property. It is also, as the DHT gel trials below
               show, a double-edged one: estrogen does jobs in men that nobody
@@ -193,12 +193,12 @@ export default function ProvironUndergroundPage() {
         </div>
         <p className="sos-note" style={{ marginTop: "16px" }}>
           Notice the shape of all three. A verifiable property of the molecule,
-          a plausible mechanism, and then a jump to &quot;better erections&quot;
+          a plausible mechanism, and then a jump to “better erections”
           that no one measured. That jump is the whole underground.
         </p>
       </Section>
 
-      <Section title="What the trials actually say">
+      <Section title="What the trials say">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Mesterolone was tested, in its era, for two things: hypogonadal
           symptoms and male infertility. Neither test went the way the folklore
@@ -211,7 +211,7 @@ export default function ProvironUndergroundPage() {
           activity and mood. Testosterone won, and not narrowly: after four
           weeks, libido, erections, ejaculation, and mental state were all
           significantly better on testosterone than on mesterolone. [2] In men who
-          were actually androgen-deficient, the DHT derivative was the weaker
+                    were androgen-deficient, the DHT derivative was the weaker
           replacement. There is a 2014 report from Turkey in which 34 men with
           aging-male symptoms took mesterolone for two months and scored better
           on symptom questionnaires, but it had no placebo arm and no control
@@ -220,7 +220,7 @@ export default function ProvironUndergroundPage() {
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           <strong>Infertility.</strong>{" "}This is where the drug got its biggest
-          fair trial. In 1989 the World Health Organization&apos;s infertility
+          fair trial. In 1989 the World Health Organization’s infertility
           task force ran a seven-centre, randomized, double-blind,
           placebo-controlled study of six months of mesterolone in 248 couples
           with idiopathic male-factor infertility. Pregnancy rates were 9% on
@@ -248,10 +248,10 @@ export default function ProvironUndergroundPage() {
       <Section title="The closest real experiment: DHT gel">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           If you want to know what a DHT-axis androgen does to sexual function
-          in older men when someone actually measures it, you don&apos;t need
+          in older men when someone measures it, you don’t need
           Proviron trials. Transdermal DHT gel has been through several
           placebo-controlled studies, and it is the same lever: a
-          non-aromatizing androgen with DHT&apos;s receptor profile.
+          non-aromatizing androgen with DHT’s receptor profile.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
           The best-known is the Finnish trial by Kunelius and colleagues,
@@ -264,7 +264,7 @@ export default function ProvironUndergroundPage() {
           an erection. General well-being did not differ from placebo. Lipids
           and prostate measures were unchanged, hematocrit rose, and, this is
           the part to hold onto, testosterone, LH, FSH, and estradiol all fell
-          significantly. [7] The DHT replaced the man&apos;s own axis rather than
+          significantly. [7] The DHT replaced the man’s own axis rather than
           adding to it.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
@@ -282,7 +282,7 @@ export default function ProvironUndergroundPage() {
           Read those two trials together and the picture of a DHT-axis androgen
           is clear. In androgen-deficient men, a little transient benefit on
           erections. In healthy men, no benefit, a slight cost to desire, a
-          suppressed axis, and a bone signal. That is the honest expectation
+          suppressed axis, and a bone signal. That is the expectation
           for the class mesterolone belongs to, and it is a long way from the
           forum version.
         </p>
@@ -291,7 +291,7 @@ export default function ProvironUndergroundPage() {
       <Section title="The risk ledger">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Because mesterolone is mild and non-hepatotoxic, it acquired a
-          reputation as the &quot;safe&quot; androgen. Mild is not the same as
+          reputation as the “safe” androgen. Mild is not the same as
           free, and the bill arrives in five places.
         </Prose>
         <Prose size="base" style={{ marginBottom: "12px" }}>
@@ -300,7 +300,7 @@ export default function ProvironUndergroundPage() {
           trials above show the class effect in full: testosterone, LH, and FSH
           fall. For a man not on testosterone therapy, that means trading some
           of his own production for a weaker substitute. For a man trying to
-          conceive, it means the WHO trial&apos;s null result is the good
+          conceive, it means the WHO trial’s null result is the good
           outcome; see{" "}
           <Link href="/learn/trt-fertility">testosterone and fertility</Link>{" "}
           for why any androgen and sperm production are in tension.
@@ -331,7 +331,7 @@ export default function ProvironUndergroundPage() {
         <Prose size="base">
           <strong>Identity and purity.</strong>{" "}This is the risk that dwarfs
           the others, because it is not pharmacological. With no US channel,
-          &quot;Proviron&quot; sold to an American buyer is whatever the
+          “Proviron” sold to an American buyer is whatever the
           underground lab or reseller put in the blister. Underdosed,
           mislabeled, or substituted product is the norm in unregulated
           androgen markets, and a substituted 17-alkylated oral would carry
@@ -345,7 +345,7 @@ export default function ProvironUndergroundPage() {
       <Section title="The legal reality">
         <Prose size="base">
           In the United States, mesterolone is listed by name in the federal
-          definition of &quot;anabolic steroid&quot; at 21 U.S.C. 802(41), which
+          definition of “anabolic steroid” at 21 U.S.C. 802(41), which
           makes it a <strong>Schedule III controlled substance</strong>{" "}under
           the Anabolic Steroids Control Act. [10] Possession without a valid
           prescription is a federal offense, and since the drug is not
@@ -358,7 +358,7 @@ export default function ProvironUndergroundPage() {
         </Prose>
       </Section>
 
-      <Section title="The honest bridge">
+      <Section title="Where the signal leads">
         <Prose size="base" style={{ marginBottom: "12px" }}>
           Strip the folklore down and what remains is a real question wearing a
           gray-market answer. The men who swear by Proviron are almost always
@@ -390,21 +390,19 @@ export default function ProvironUndergroundPage() {
           sixty-year-old drug with two failed indications, an empty record on
           erectile function, and a class comparator that shows no benefit in
           healthy men. When the mechanism is that good and the trial has still
-          never been run, the smart move is to measure your own numbers first.
+                    never been run, measure your own numbers first.
         </p>
       </Section>
 
       <Section title="The bottom line">
         <Prose>
-          Mesterolone is a real legacy androgen with well-understood
-          pharmacology: oral, non-aromatizing, weakly anabolic, and a strong
-          SHBG binder. Its two approved-era indications tested weak or null.
-          Its erectile-function reputation rests entirely on first-person
+                    Mesterolone’s erectile-function reputation rests
+          entirely on first-person
           reports, and the closest controlled evidence for its class, the DHT
           gel trials, shows at most a transient effect in androgen-deficient
           men and nothing in healthy ones. In the US it is Schedule III with no
           legal supply. If the signal it points to is yours, low desire or
-          erection quality that PDE5 inhibitors don&apos;t address, a useful
+          erection quality that PDE5 inhibitors don’t address, a useful
           next step is a lab draw and a{" "}
           <Link href="/learn/urologist-visit">clinician who can read it</Link>.
           The underground had the question right. It just never had the

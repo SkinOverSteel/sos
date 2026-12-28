@@ -108,7 +108,7 @@ function Scale({
         ))}
       </div>
       <p className="sos-note" style={{ marginTop: "6px", fontSize: "13px" }}>
-        {value ? `${value} · ${anchors[value - 1]}` : "1 to 5, the SHIM's own anchors."}
+        {value ? `${value} · ${anchors[value - 1]}` : "1 to 5, the SHIM’s own anchors."}
       </p>
     </div>
   );
@@ -369,7 +369,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
                   setImportError("");
                   commit(parsed);
                 } else {
-                  setImportError("That file isn't a Skin Over Steel log backup.");
+                  setImportError("That file isn’t a Skin Over Steel log backup.");
                 }
                 e.target.value = "";
               }}
@@ -504,7 +504,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
       {warning}
       {!saved && !changed && (
         <ErrorState tone="storage">
-          This browser couldn&apos;t save your changes. Download a backup before closing or reloading this page.
+          This browser couldn’t save your changes. Download a backup before closing or reloading this page.
         </ErrorState>
       )}
       <LogGuide log={log} sorted={sorted} />
@@ -526,7 +526,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
         <p className="sos-note" style={{ marginBottom: "16px" }}>
           Where you started, before anything changed. A number beats an
           adjective: take{" "}
-          <Link href="/tools/erectile-function-score">the self-check</Link> and
+          <Link href="/tools/erectile-function-score">the SHIM self-check</Link> and
           record the score.
         </p>
         <BaselineReview baseline={log.baseline} copy={setBaseline} />
@@ -539,12 +539,12 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               onChange={(e) => setBaseline({ date: e.target.value })}
             />
           </Field>
-          <ScoreField label="SHIM score (5–25)" hint="Leave blank if you haven't taken it."
+          <ScoreField label="SHIM score (5–25)" hint="Leave blank if you haven’t taken it."
             value={log.baseline.shim} onChange={(shim) => setBaseline({ shim })} />
         </div>
         <Field
           label="Notes"
-          hint="Labs you already have, how long this has been going on, what you've tried. Your words; this goes on the clinician page."
+          hint="Labs you already have, how long this has been going on, what you’ve tried. Your words; this goes on the clinician page."
         >
           <textarea
             className="sos-field"
@@ -605,7 +605,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
             {iv?.category === "unsupervised" && (
               <p className="sos-note" style={{ color: "var(--sos-text-md)" }}>
                 Logging this honestly is the right move, and so is telling a
-                clinician. <Link href="/learn/product-forms">Know what you&apos;re
+                clinician. <Link href="/learn/product-forms">Know what you’re
                 holding</Link>, and if anything goes wrong,{" "}
                 <Link href="/support">get support now</Link>.
               </p>
@@ -665,7 +665,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               Monitoring checkpoints
             </p>
             <p className="sos-note" style={{ marginBottom: "12px" }}>
-              Dated from the day you started. Your prescriber&apos;s schedule
+              Dated from the day you started. Your prescriber’s schedule
               comes first; if theirs differs, follow theirs.
             </p>
             <ol className="sos-checkpoints">
@@ -687,9 +687,9 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
               Save these dates
             </button>
             <p className="sos-note" style={{ marginTop: "10px", fontSize: "13px" }}>
-              The Log doesn&apos;t send reminders. This makes a calendar file
+              The Log doesn’t send reminders. This makes a calendar file
               on this device for you to open in your own calendar. Each entry
-              is titled &quot;Lab check&quot; or &quot;Follow-up visit&quot;
+              is titled “Lab check” or “Follow-up visit”
               only; the detail is in its notes.
             </p>
           </div>
@@ -818,7 +818,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           <>
             <p className="sos-note" style={{ marginBottom: "16px" }}>
               Close the log when the trial ends, whichever way it went. A
-              &quot;stopped early&quot; with the reason is as useful to a
+              “stopped early” with the reason is as useful to a
               clinician as a win.
             </p>
             {!log.outcome ? (
@@ -857,7 +857,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
                   <ScoreField label="SHIM score now (5–25)" hint="Re-take the self-check for a before/after."
                     value={log.outcome.shim} onChange={(shim) => setOutcome({ shim })} />
                 </div>
-                <Field label="Summary" hint="What happened, and what you'd want your clinician to know.">
+                <Field label="Summary" hint="What happened, and what you’d want your clinician to know.">
                   <textarea
                     className="sos-field"
                     rows={3}
@@ -910,7 +910,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
           <ClinicianLetterhead title="Protocol log summary" date={stamp} grades={["anecdote", ...(info ? [info.grade] : [])]}>
             <p style={{ marginTop: 0 }}>
               A patient-kept record of {wording.intro}, weekly self-ratings on
-              two IIEF-5 items, and outcome.
+              two IIEF-5 items and outcome.
             </p>
 
             {/* Once closed, baseline, outcome and every check-in are below; recent averages would only repeat them. */}
@@ -1004,7 +1004,7 @@ export function LogTool({ vault = false }: { vault?: boolean } = {}) {
             <p className="log-grade">
               <EvidenceBadge grade="anecdote" />
               <span>
-                This log is one person&apos;s experience (n=1). It is a signal
+                This log is one person’s experience (n=1). It is a signal
                 to discuss, not evidence that the intervention works.
               </span>
             </p>

@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import { topics, topicPath } from "@/lib/topics";
-import { ESTABLISHED_DEFINITION } from "@/lib/grade-definitions";
+import { GRADES } from "@/lib/grade-definitions";
 import { EditorialFrame } from "@/components/EditorialFrame";
 import { SituationMark } from "@/components/graphics/Signals";
 import type { Metadata } from "next";
@@ -15,20 +15,21 @@ import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = pageMetadata({
   title: "Learn",
-  description: "Plain-language men's sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence labels and cite named sources.",
+  description: "Plain-language men’s sexual-health education on erectile function, testosterone, and treatment. Articles carry evidence grades and cite named sources.",
   path: "/learn",
 });
 
 export default function LearnHub() {
   const count = (grade: string) => articles.filter(a => a.grade === grade).length;
+  const short = (grade: string) => GRADES.find(g => g.grade === grade)?.short;
   return (
     <div className="sos-container journal-index">
       <JsonLd data={learnHubJsonLd()} />
       <StepHeader as="h1" step="understand" title={<>The library, <em>graded</em></>} className="sos-page-head"
         more={{ href: "/reputation-vs-label", label: "Reputation vs. Label →" }}>
-        Erectile function, testosterone, and treatment, in plain language.
-        An evidence label summarizes each article’s main takeaway. All of it is written to get you to a clinician, never around
-        one.
+        Erectile function, testosterone and treatment, in plain language. Each
+        article carries an evidence grade for its main takeaway and helps you
+        prepare for a conversation with a clinician.
       </StepHeader>
       <EditorialFrame frame="profile" />
 
@@ -37,23 +38,23 @@ export default function LearnHub() {
           <dt>
             <EvidenceBadge grade="established" />
           </dt>
-          <dd>{ESTABLISHED_DEFINITION} {count("established")} of {articleCount} articles.</dd>
+          <dd>{short("established")} {count("established")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt>
             <EvidenceBadge grade="emerging" />
           </dt>
-          <dd>Early or mixed research. Promising, not settled. {count("emerging")} of {articleCount} articles.</dd>
+          <dd>{short("emerging")} {count("emerging")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt>
             <EvidenceBadge grade="anecdote" />
           </dt>
-          <dd>Member n=1 reports, fenced off from the evidence. {count("anecdote")} of {articleCount} articles.</dd>
+          <dd>{short("anecdote")} {count("anecdote")} of {articleCount} articles.</dd>
         </div>
         <div>
           <dt><EvidenceBadge grade="high-risk" /></dt>
-          <dd>Potential for harm. {count("high-risk")} of {articleCount} articles.</dd>
+          <dd>{short("high-risk")} {count("high-risk")} of {articleCount} articles.</dd>
         </div>
         <div className="sos-lib__legend-link">
           <dd>

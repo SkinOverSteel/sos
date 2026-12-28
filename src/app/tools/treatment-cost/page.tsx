@@ -17,13 +17,13 @@ export const metadata: Metadata = pageMetadata({
   description: "Compare annual costs for ED medication or testosterone therapy, including visits, lab work and supplies. Pin a quote to compare prices.",
   path: "/tools/treatment-cost",
   ownCard: true,
-  shareTitle: "ED & TRT treatment-cost estimator",
+  shareTitle: "Treatment cost estimator for ED and TRT",
 });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "ED & TRT treatment-cost estimator",
+  name: "Treatment cost estimator for ED and TRT",
   url: URL,
   description:
     "An interactive, private estimator for the yearly cost of erectile-dysfunction medication or testosterone replacement therapy across the legitimate channels.",
@@ -45,7 +45,7 @@ const breadcrumbLd = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
     { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
-    { "@type": "ListItem", position: 3, name: "Treatment-cost estimator" },
+    { "@type": "ListItem", position: 3, name: "Treatment cost estimator" },
   ],
 };
 
@@ -54,8 +54,8 @@ export default function TreatmentCostPage() {
     <ToolShell
       slug="treatment-cost"
       kind="Calculator"
-      title="The treatment-cost estimator"
-      crumb="Treatment-cost estimator"
+      title="Treatment cost estimator"
+      crumb="Treatment cost estimator"
     >
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbLd} />
@@ -64,7 +64,7 @@ export default function TreatmentCostPage() {
         The molecule is the cheap part. What you pay for a year of ED medication or
         testosterone therapy is set by <strong>how many markups</strong>{" "}sit between
         you and a licensed pharmacy: the labs, the consult, the channel the script
-        goes through, and the ancillaries riding along. This adds the stack up by
+        goes through and the ancillaries riding along. This adds the stack up by
         channel so you can see the shape of it before you commit to any of them.
       </Prose>
 
@@ -86,7 +86,7 @@ export default function TreatmentCostPage() {
           <a href="https://www.singlecare.com/prescription/testosterone-cypionate" target="_blank" rel="noopener noreferrer">
             SingleCare
           </a>
-          ). Lab, consult, and subscription ranges match{" "}
+          ). Lab, consult and subscription ranges match{" "}
           <Link href="/learn/what-it-costs">what it costs</Link>. The compounding-pharmacy
           line reflects a pattern that shows up consistently in practice: when a prescriber
           routes a testosterone cypionate script to a compounding pharmacy they work with,
@@ -95,8 +95,8 @@ export default function TreatmentCostPage() {
           is a legitimate, prescription-only channel, not a sourcing tip.
         </p>
         <p className="sos-note">
-          Not a quote. Which channel, which drug, and which dose
-          are your prescriber&apos;s decisions. Bring the printout to that conversation.{" "}
+          Not a quote. Which channel, which drug and which dose
+          are your prescriber’s decisions. Bring the printout to that conversation.{" "}
           <Link href="/learn/product-forms">Product forms</Link>{" "}explains why the
           cheapest vial with no pharmacy behind it is the most expensive one.
         </p>

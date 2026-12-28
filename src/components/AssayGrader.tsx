@@ -122,9 +122,9 @@ export function AssayGrader() {
   return (
     <div className="journal-calculator assay-grader">
       <p className="sos-note" style={{ marginBottom: "24px" }}>
-        Pick what the panel you&apos;re looking at actually lists — the method
-        names are usually in the test title or the &ldquo;what&apos;s
-        included&rdquo; section. Everything runs in your browser; nothing is
+        Pick what the panel you’re looking at actually lists — the method
+        names are usually in the test title or the “what’s
+        included” section. Everything runs in your browser; nothing is
         saved or sent.
       </p>
 
@@ -282,7 +282,7 @@ export function AssayGrader() {
           <p className="sos-note">
             This grades the <strong style={{ color: "var(--sos-text-md)" }}>panel</strong>,
             not you. It says whether a test can support a workup, never what your
-            result means — that reading is your clinician&apos;s.
+            result means — that reading is your clinician’s.
           </p>
         </div>
       ) : null}

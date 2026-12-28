@@ -43,7 +43,7 @@ function SavedResults({ baseline, copy }: ReviewProps) {
             : <button type="button" className="sos-btn sos-btn--ghost"
                 onClick={() => copy({ shim: score.score })}>{action} SHIM score</button>}
         </div>
-      ) : <Link prefetch={false} href="/tools/erectile-function-score">Take the five-question self-check</Link>}
+      ) : <Link prefetch={false} href="/tools/erectile-function-score">Take the SHIM self-check</Link>}
       {note ? (
         <div>
           <p>{note}</p>

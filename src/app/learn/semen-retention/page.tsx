@@ -55,14 +55,13 @@ export default function SemenRetentionPage() {
         semen-retention movement, NoFap, the retention challenge, whatever the
         current name is, runs on one famous number: hold for seven days and
         your testosterone spikes, supposedly 45%, and with it your drive,
-        your muscle, your confidence, your life. That number has one source,
-        one small study from 2003, and here is the part the movement never
-        mentions: the study was retracted in 2021, the spike was never
+        your muscle, your confidence, your life. That number has one source, one
+        small study from 2003. The study was retracted in 2021, the spike was never
         replicated, and even taken at face value it describes a transient
-        blip with no follow-through. Meanwhile the best large-scale evidence
-        we actually have on ejaculation frequency points in the opposite
-        direction entirely, toward more being better for prostate health.
-        This is that evidence, sorted.
+        blip with no follow-through. Meanwhile the best large-scale evidence we
+        have on ejaculation frequency points the other way. It links more frequent
+        ejaculation with a lower risk of a prostate cancer diagnosis, though it
+        can’t prove one causes the other.
       </Prose>
 
       <section>
@@ -76,34 +75,33 @@ export default function SemenRetentionPage() {
           daily. From day two to five, minimal fluctuation. On day seven, a
           clear peak: 145.7% of baseline. After the peak, no regular pattern.
           That single peak, from a single small uncontrolled study, became
-          the retention movement&apos;s founding scripture, quoted in
+          the retention movement’s founding scripture, quoted in
           thousands of videos as if it were settled physiology.
         </Prose>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          It isn&apos;t settled. The journal retracted the paper in December
+          It isn’t settled. The journal retracted the paper in December
           2021 because it substantially duplicated an earlier Chinese-language
           article by the same lead author, a retraction for redundancy and
-          duplicate publication. [1] Retraction doesn&apos;t by itself prove the
+          duplicate publication. [1] Retraction doesn’t by itself prove the
           data wrong, and to be fair to the movement, nobody has demonstrated
           fraud either. But it means the number has been pulled out of the
           record by the journal that published it, and everything that was
           built on it was built on sand. Even before the retraction, the
-          study had the problems a viral claim can&apos;t afford: 28 men, no
+          study had the problems a viral claim can’t afford: 28 men, no
           control group, no replication, and a result that, by its own
           admission, went nowhere after day seven.
         </Prose>
         <Prose size="base">
-          So the &quot;45% spike&quot; is best described honestly: one small
-          study once found a day-seven peak, the study has been retracted,
+          So the “45% spike” comes down to this: one small study once found a day-seven peak, the study has been retracted,
           nobody has reproduced the finding since, and the authors themselves
-          reported no sustained elevation afterward. That is not a
-          superpower. That is a footnote that went viral.
+          reported no sustained elevation afterward. That is a footnote that went
+          viral.
         </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
-          What ejaculation actually does to your hormones
+          What ejaculation does to your hormones
         </h2>
         <p className="sos-note" style={{ marginBottom: "22px" }}>
           The short version: a transient, self-correcting shuffle, not a
@@ -113,11 +111,11 @@ export default function SemenRetentionPage() {
           The endocrine literature on orgasm is reasonably consistent. During
           and right after orgasm, prolactin rises and dopamine dips, which is
           the biology of the refractory period, the satisfied, briefly
-          disinterested state that follows. Testosterone itself doesn&apos;t
+          disinterested state that follows. Testosterone itself doesn’t
           meaningfully move with orgasm in the studies that measured it
           directly. What happens next is the part the retention movement gets
           wrong: the small prolactin rise briefly nudges luteinizing hormone
-          down, LH being the pituitary&apos;s signal to the testes to make
+          down, LH being the pituitary’s signal to the testes to make
           testosterone, and levels can drift modestly below baseline for a
           window measured in hours, not days. Then the axis resets. There is
           no cumulative drain, no depletion, no compounding loss across
@@ -127,14 +125,14 @@ export default function SemenRetentionPage() {
           One careful study of hormonal responses to orgasm, with and without
           a preceding abstinence period, is worth naming because it settles
           the argument cleanly: orgasm produced its usual endocrine response
-          either way, and abstinence didn&apos;t change how orgasm behaved. [2]
+          either way, and abstinence didn’t change how orgasm behaved. [2]
           Abstinence did raise basal testosterone modestly in that study,
           echoing the day-seven idea at smaller scale, but a modest,
           transient rise in a baseline reading is not the same thing as more
           androgenic effect, and nothing in the literature shows a retained
           semen regimen translating into more muscle, more strength, or more
-          drive than a normal sex life. Those claims are the movement&apos;s,
-          not the evidence&apos;s.
+          drive than a normal sex life. Those claims are the movement’s,
+          not the evidence’s.
         </Prose>
       </section>
 
@@ -143,7 +141,7 @@ export default function SemenRetentionPage() {
           The finding that points the other way
         </h2>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          If ejaculation frequency matters for men&apos;s health, the best
+          If ejaculation frequency matters for men’s health, the best
           data we have says frequent is better, and the outcome it measured is
           not a hormone blip but cancer. The Health Professionals Follow-up
           Study tracked ejaculation frequency in tens of thousands of men
@@ -151,7 +149,7 @@ export default function SemenRetentionPage() {
           ejaculations per month in middle age had roughly a third lower risk
           of being diagnosed with prostate cancer than men reporting four to
           seven per month [3], and a later pooled analysis put the difference at
-          around 50% for the highest-frequency group. It&apos;s observational
+          around 50% for the highest-frequency group. It’s observational
           data, so it shows association, not proof of causation, and it has
           to be read with that caveat held tight. But it is large,
           prospective, repeated across populations, and it points squarely
@@ -170,27 +168,25 @@ export default function SemenRetentionPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What retention might still be good for, honestly
+          What retention might still be good for
         </h2>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          None of this means every day-counting habit is worthless, and the
-          honest version of this article has to say what retention plausibly
-          does deliver. If a man&apos;s sexual life is running on compulsive
-          pornography use that&apos;s interfering with his sleep, his
+          None of this means every day-counting habit is worthless. If a man’s sexual life is running on compulsive
+          pornography use that’s interfering with his sleep, his
           relationships, or his response to real partners, changing that
           pattern can help, but the mechanism is behavioral, not hormonal:
-          it&apos;s the recalibration covered in{" "}
+          it’s the recalibration covered in{" "}
           <Link href="/learn/death-grip">the death-grip piece</Link>, and
           large cross-national studies find no association between
           pornography use as such and sexual dysfunction [4], which suggests the
           benefit, when there is one, comes from changing a compulsive
           pattern, not from retaining semen. The discipline, focus, and
           self-efficacy that retention communities report are real
-          experiences; they just don&apos;t require a hormonal explanation,
-          and they don&apos;t require the retracted one.
+          experiences; they just don’t require a hormonal explanation,
+          and they don’t require the retracted one.
         </Prose>
         <Prose size="base">
-          So the fair synthesis: the movement&apos;s hormone claims don&apos;t
+          So the fair synthesis: the movement’s hormone claims don’t
           survive contact with the literature, but the self-regulation
           framework can be a legitimate tool for men working on compulsive
           patterns, and it works whether or not anyone holds for seven days.
@@ -202,16 +198,11 @@ export default function SemenRetentionPage() {
           The bottom line
         </h2>
         <Prose>
-          The 7-day spike is real as a historical claim, and a trap as a
-          strategy: one small study, retracted, never replicated, describing a
-          blip that even its authors didn&apos;t show persisting, sold for
-          two decades as the key to manhood. The hormones don&apos;t drain,
-          the thermostat resets, and the largest data we have on the question
-          associates frequency with lower prostate-cancer risk, not higher.
-          If your goal is discipline, keep the structure and drop the
-          endocrinology. If your goal is hormones, this isn&apos;t the lever,
+                    The 7-day spike comes from one small study, retracted and never
+          replicated. If your goal is discipline, keep the structure and drop the
+          endocrinology. If your goal is hormones, this isn’t the lever,
           and{" "}
-          <Link href="/learn/read-your-labs">reading your actual labs</Link>{" "}
+          <Link href="/learn/read-your-labs">reading your labs</Link>{" "}
           is where that conversation starts.
         </Prose>
       </section>

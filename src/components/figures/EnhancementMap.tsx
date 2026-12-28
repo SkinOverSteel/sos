@@ -50,7 +50,7 @@ export function EnhancementMap() {
     <svg
       viewBox="0 0 720 340"
       role="img"
-      aria-label="A scatter map. Across: evidence of lasting size gain, none to modest. Up: injury risk, low to maims. Vacuum devices sit at no gain, low risk. Traction devices sit at modest gain, low to moderate risk. Fillers and surgery sit in the middle with moderate risk. Jelqing, peptide stacks, growth hormone, and gray-market injections all sit at no gain with rising risk, gray-market injections at the top."
+      aria-label="A scatter map. Across: evidence of lasting size gain, none to modest. Up: injury risk, low to maims. Vacuum devices sit at no gain, low risk. Traction devices sit at modest gain, low to moderate risk. Fillers and surgery sit in the middle with moderate risk. Jelqing, peptide stacks, growth hormone and gray-market injections all sit at no gain with rising risk, gray-market injections at the top."
     >
       <text x="20" y="28" className="t-title f-hi">
         The map, on two axes

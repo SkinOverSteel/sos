@@ -61,17 +61,17 @@ export default function DeathGripPage() {
 
       <section>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What the research actually supports
+          What the research supports
         </h2>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          No guideline recognizes &quot;death grip syndrome&quot; as a
-          diagnosis, and nobody should pretend otherwise. But the underlying
+          No guideline recognizes “death grip syndrome” as a
+                    diagnosis. But the underlying
           claim, that masturbation technique can shape orgasm, is in the
           clinical literature. In a review of delayed orgasm and anorgasmia
           from Memorial Sloan Kettering, men who climax solo but not with a
           partner commonly report loss of penile sensitivity tied to vigorous
           technique, and delayed orgasm is frequently associated with
-          idiosyncratic, hyperstimulating habits that a partner can&apos;t
+          idiosyncratic, hyperstimulating habits that a partner can’t
           replicate. [1] Separately, research on sexual behavior finds that men
           who get more pleasure from a specific solo technique than from
           partnered sex tend to keep reinforcing exactly that technique. That
@@ -80,8 +80,8 @@ export default function DeathGripPage() {
         </Prose>
         <Prose size="base">
           What the evidence does <em>not</em>{" "}support: there is no credible science that masturbation itself
-          causes harm, lowers testosterone, or shrinks anything. The problem
-          isn&apos;t the act. It&apos;s the specificity, the grip, the pace,
+          causes harm, lowers testosterone, or shrinks anything. What
+          matters is the specificity, the grip, the pace,
           the angle, the context, rehearsed until nothing else registers.
         </Prose>
       </section>
@@ -96,15 +96,14 @@ export default function DeathGripPage() {
         </p>
         <Prose size="base">
           Orgasm is a reflex with a threshold: enough of the right stimulation
-          crosses it, anything less doesn&apos;t. A tight, fast, dry grip
+          crosses it, anything less doesn’t. A tight, fast, dry grip
           delivers friction and pressure that a vagina, a mouth, or a
-          partner&apos;s hand physically cannot match. Do that for years and
+          partner’s hand physically cannot match. Do that for years and
           the threshold migrates upward to meet it: the nervous system adapts
           to the strongest signal it gets and stops counting the weaker ones.
-          The nerves aren&apos;t injured. They&apos;re calibrated, and
-          calibration runs in both directions, which is why this is a
-          retraining problem with a genuinely good prognosis rather than a
-          damage problem with a permanent bill.
+          The nerves aren’t injured. They’re calibrated, and
+          calibration runs in both directions, which is why clinicians
+          treat this pattern with retraining.
         </Prose>
       </section>
 
@@ -115,20 +114,20 @@ export default function DeathGripPage() {
         <Prose size="base" style={{ marginBottom: "16px" }}>
           Delayed ejaculation is a symptom with several addresses, and the
           fixable-by-habit version is only one of them. Before concluding
-          it&apos;s technique: SSRIs and several other medications delay or
-          blunt orgasm, sometimes dramatically, and that&apos;s a prescriber
+          it’s technique: SSRIs and several other medications delay or
+          blunt orgasm, sometimes dramatically, and that’s a prescriber
           conversation, not a willpower one. Low testosterone, thyroid issues,
           neuropathy, and pelvic surgery all appear on the cause list. And
           performance anxiety can produce the identical end state through a
-          different route. If you can&apos;t climax solo either, or the
-          problem appeared suddenly alongside a new medication, that&apos;s{" "}
+          different route. If you can’t climax solo either, or the
+          problem appeared suddenly alongside a new medication, that’s{" "}
           <Link href="/learn/ed-workup">a workup</Link>, not a retraining
           project.
         </Prose>
         <Prose size="base">
           The tell-tale pattern for the habit version: fast and easy alone,
           slow or impossible partnered, and a gradual onset over years rather
-          than weeks. If that&apos;s you, the rest of this page is.
+          than weeks. If that’s you, the rest of this page is.
         </Prose>
       </section>
 
@@ -146,16 +145,16 @@ export default function DeathGripPage() {
             <strong>The reset.</strong>{" "}A break from solo stimulation for a
             few weeks lets the calibration drift back down. Clinicians
             commonly suggest two to three weeks. This is the blunt instrument;
-            most of the time it&apos;s paired with what follows rather than
+            most of the time it’s paired with what follows rather than
             used alone.
           </li>
           <li>
-            <strong>Reshape, don&apos;t quit.</strong>{" "}The structured approach
+            <strong>Reshape, don’t quit.</strong>{" "}The structured approach
             from the sexual-medicine literature is progressive shaping: bring
-            solo technique step by step toward what partnered sex actually
+            solo technique step by step toward what partnered sex
             feels like. Looser grip. Lube, always. Slower pace. Switch hands.
-            Change positions and settings. The goal isn&apos;t abstinence,
-            it&apos;s teaching the reflex a second route. [2]
+            Change positions and settings. You are
+            teaching the reflex a second route. [2]
           </li>
           <li>
             <strong>Vibration, not more pressure.</strong> The best trial data
@@ -177,7 +176,7 @@ export default function DeathGripPage() {
           Timelines in the literature are measured in weeks to months, not
           sessions, and relapse to the old technique is the normal failure
           mode, not proof of being broken. The habit took years to build. It
-          doesn&apos;t take years to bend back, but it doesn&apos;t take a
+          doesn’t take years to bend back, but it doesn’t take a
           weekend either.
         </Prose>
       </section>
@@ -187,16 +186,16 @@ export default function DeathGripPage() {
           The bottom line
         </h2>
         <Prose>
-          The rudest name in men&apos;s sexual health hides one of its most
-          hopeful problems: a learned pattern, not a disease, in a man whose
-          hardware demonstrably works. That&apos;s why the prognosis is good
-          and the treatment is behavior instead of a prescription. If the
-          pattern fits, start reshaping this week. If it doesn&apos;t, or
-          nothing budges after a month or two, that&apos;s a{" "}
+                    The rudest name in men’s sexual health hides one of its more
+          hopeful problems, because a learned pattern can respond to behavior
+          instead of a prescription. The slang can’t tell you whether
+          that is your cause. If the
+          pattern fits, start reshaping this week. If it doesn’t, or
+          nothing budges after a month or two, that’s a{" "}
           <Link href="/learn/urologist-visit">urology conversation</Link>{" "}
           worth having, because delayed ejaculation is one of the few sexual
-          complaints where &quot;it&apos;s not in your head and it&apos;s not
-          your partner&quot; is often literally true.
+          complaints where “it’s not in your head and it’s not
+          your partner” is often literally true.
         </Prose>
       </section>
 

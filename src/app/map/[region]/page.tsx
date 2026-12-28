@@ -102,7 +102,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
       <Prose style={{ marginBottom: 22, maxWidth: "64ch" }}>
         {total} listed businesses on a hex grid.{" "}
         {r.metro
-          ? "Scored against this metro's own distribution, so the brightest hex is this metro's densest, and the grid refines to street scale as you zoom."
+          ? "Scored against this metro’s own distribution, so the brightest hex is this metro’s densest, and the grid refines to street scale as you zoom."
           : "Scored against the national distribution, so a bright hex here is bright anywhere. The gym layer covers the mapped metros only; elsewhere the three registry layers carry the score."}
       </Prose>
 
@@ -156,7 +156,7 @@ export default async function RegionMapPage({ params }: { params: Params }) {
         {r.state && r.state.metros.length > 0 && (
           <>Street-scale metros in {name}: {r.state.metros.map((s, i) => <span key={s}>{i ? ", " : ""}<Link prefetch={false} href={`/map/${s}`}>{metroBySlug(s)?.name ?? s}</Link></span>)}. </>
         )}
-        <Link prefetch={false} href="/near-me">Look up a zip</Link> · <Link prefetch={false} href="/near-me/methodology">how the map is built</Link> · <Link prefetch={false} href="/directory">compare the providers we score</Link> · businesses here are listed, not reviewed · not for use in housing, lending, or insurance decisions.
+        <Link prefetch={false} href="/near-me">Look up a ZIP code</Link> · <Link prefetch={false} href="/near-me/methodology">how the map is built</Link> · <Link prefetch={false} href="/directory">compare the providers we score</Link> · businesses here are listed, not reviewed · not for use in housing, lending, or insurance decisions.
       </p>
     </div>
   );

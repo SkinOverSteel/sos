@@ -355,7 +355,7 @@ export function FreeTestosteroneCalc() {
           </p>
         ) : !research && (
           <p className="sos-note">
-            Calculating saves the lab values, estimates, and date in this
+            Calculating saves the lab values, estimates and date in this
             browser’s <a href="/prep-packet">Clinician Prep Packet</a>. You can clear
             the saved values there. Reference limits stay on this page.
           </p>
@@ -524,10 +524,10 @@ export function FreeTestosteroneCalc() {
 
           <p className="sos-note" style={{ marginBottom: "16px", marginTop: "16px" }}>
             An <strong style={{ color: "var(--sos-text-md)" }}>estimate</strong>{" "}
-            by the Vermeulen method, not a diagnosis, and not a substitute for your lab&apos;s
+            by the Vermeulen method, not a diagnosis, and not a substitute for your lab’s
             own reference range.
-            Whether a number is &quot;low&quot; depends on your total T, your symptoms, and your
-            clinician&apos;s read. Bring it to that conversation.
+            Whether a number is “low” depends on your total T, your symptoms and your
+            clinician’s read. Bring it to that conversation.
           </p>
 
           <button
@@ -611,7 +611,7 @@ export function FreeTestosteroneCalc() {
                 <EvidenceBadge grade="established" />
                 <span>
                   The Vermeulen calculation is a validated estimate of free
-                  testosterone when equilibrium dialysis isn&apos;t available.
+                  testosterone when equilibrium dialysis isn’t available.
                 </span>
               </p>
             </ClinicianLetterhead>

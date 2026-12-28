@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Compare access to testosterone clinics, GLP-1 prescribers, compounding pharmacies and strength gyms across 20 US metro areas using public data.",
   path: "/map/rankings",
   ownCard: true,
-  shareTitle: "Best US metros for men's metabolic health access, ranked",
+  shareTitle: "Best US metros for men’s metabolic health access, ranked",
 });
 
 const ranked = [...METROS].sort((a, b) => b.mii_us - a.mii_us || b.total - a.total);
@@ -90,7 +90,7 @@ export default function RankingsPage() {
         The index weights {KINDS.map((k) => `${KIND_SHORT[k]} ${Math.round(META.weights[k] * 100)}%`).join(" · ")}, and
         a log curve keeps one medical tower from flattening the rest. Read{" "}
         <Link prefetch={false} href="/near-me/methodology">how the map is built</Link>, see{" "}
-        <Link prefetch={false} href="/map">the whole map</Link>, or <Link prefetch={false} href="/near-me">look up a zip</Link>.
+        <Link prefetch={false} href="/map">the whole map</Link>, or <Link prefetch={false} href="/near-me">look up a ZIP code</Link>.
         Not for use in housing, lending, or insurance decisions.
       </p>
     </div>

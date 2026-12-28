@@ -54,9 +54,9 @@ export default function MorningErectionsPage() {
 
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         The erection you occasionally wake up with has nothing to do with the
-        dream you were having or how the morning is going. It&apos;s the last of
-        several that happened quietly all night, and because they run on autopilot
-        &mdash; no desire required &mdash; they&apos;re one of the most honest
+        dream you were having or how the morning is going. It’s the last of
+        several that happened quietly all night, and because they run on autopilot,
+        no desire required, they’re one of the clearest
         readouts you have of whether the erectile machinery is in working order.
         Which is exactly why their <em>disappearance</em> is worth understanding.
       </p>
@@ -64,7 +64,7 @@ export default function MorningErectionsPage() {
       <KeyTakeaways
         items={[
           <>Nighttime erections happen during <strong>REM sleep</strong>, several times a night, largely independent of sexual thoughts.</>,
-          <>Because they don&apos;t need desire or a partner, a steady presence is a <strong>reassuring sign</strong> the plumbing and wiring work.</>,
+          <>Because they don’t need desire or a partner, a steady presence is a <strong>reassuring sign</strong> the plumbing and wiring work.</>,
           <>A consistent <em>loss</em> over weeks can be an early physical clue, but on its own it <strong>proves nothing</strong>; sleep and stress affect whether you notice one.</>,
           <>This everyday signal is the informal cousin of the formal <Link prefetch={false} href="/learn/nocturnal-tumescence-testing">overnight (NPT) test</Link> a clinician can order.</>,
         ]}
@@ -72,22 +72,22 @@ export default function MorningErectionsPage() {
 
       <section style={{ marginTop: "48px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          What they actually are
+          What they are
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Several times a night, during REM sleep, the body cycles through
           erections automatically, a phenomenon doctors call nocturnal
           penile tumescence. [1] Most healthy men have several per night, each
           lasting some minutes; you simply sleep through nearly all of them and
-          happen to notice the one still present when you wake. They&apos;re
-          driven by the nervous system&apos;s overnight rhythm, not by arousal,
-          which is the whole reason they&apos;re useful: they test the{" "}
+          happen to notice the one still present when you wake. They’re
+          driven by the nervous system’s overnight rhythm, not by arousal,
+          which is the whole reason they’re useful: they test the{" "}
           <Link href="/learn/how-an-erection-works">hardware</Link> with the
           psychology taken out of the equation.
         </Prose>
         <Prose size="base">
           Testosterone helps set their strength and frequency, and good blood
-          flow and healthy nerves make them possible, so when they&apos;re
+          flow and healthy nerves make them possible, so when they’re
           regularly firm, it suggests those systems are broadly intact.
         </Prose>
       </section>
@@ -101,7 +101,7 @@ export default function MorningErectionsPage() {
           erections bypass desire and circumstance, losing them can be an early
           flag that something <em>physical</em> has shifted, including blood flow,
           nerve signaling, or testosterone, sometimes before daytime
-          erections obviously falter. That makes it a genuinely useful thing to
+          erections obviously falter. That makes it a useful thing to
           mention to a clinician.
         </Prose>
         <Callout label="What it does not prove">
@@ -112,7 +112,7 @@ export default function MorningErectionsPage() {
             <strong>trend over weeks</strong>, not any single day. And the reverse
             is only a hint, not a verdict: regularly waking firm suggests the
             hardware can work and points attention toward anxiety or context, but
-            it&apos;s not reliable enough to settle the question by itself.
+            it’s not reliable enough to settle the question by itself.
           </Prose>
         </Callout>
       </section>
@@ -122,9 +122,9 @@ export default function MorningErectionsPage() {
           The everyday signal vs. the real test
         </h2>
         <Prose size="base">
-          Your own observation is a rough gauge; it isn&apos;t a diagnosis.
-          When the physical-versus-psychological question genuinely needs
-          answering, clinicians don&apos;t rely on what you remember noticing.
+          Your own observation is a rough gauge; it isn’t a diagnosis.
+          When the physical-versus-psychological question needs
+          answering, clinicians don’t rely on what you remember noticing.
           They can use a formal{" "}
           <Link href="/learn/nocturnal-tumescence-testing">nocturnal penile
           tumescence test</Link>, which measures the erections objectively

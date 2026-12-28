@@ -42,13 +42,14 @@ export default function Home() {
         <div className="sos-home">
           <div className="sos-home__hero">
             <div className="sos-home__intro">
-              <p className="sos-kicker">Men&apos;s sexual health · <b>Evidence-graded</b></p>
+              <p className="sos-kicker">Men’s sexual health · <b>Evidence-graded</b></p>
               <h1 id="home-title" className="sos-home__h1">
-                The conversation your urologist doesn&apos;t have time for.
+                The conversation your urologist doesn’t have time for.
               </h1>
               <Prose>
-                Understand changes in your erections, read your lab results
-                and compare treatment costs.
+                Understand changes in your erections, read your lab results and
+                compare treatment costs. Then bring better questions to your next
+                visit.
               </Prose>
               <div className="sos-home__cta">
                 <a href="#home-routes" className="sos-btn sos-btn--primary">
@@ -59,7 +60,7 @@ export default function Home() {
                 </Link>
               </div>
               <Link href="/methodology" prefetch={false} className="sos-home__trust">
-                <span>Reviewed by the Editorial Desk</span>{" · "}
+                <span>Reviewed by the editorial desk</span>{" · "}
                 <span>Updated <time dateTime={updated}>{reviewDate}</time></span>{" · "}
                 <span>{sourceCount} cited sources</span>
               </Link>
@@ -123,7 +124,7 @@ export default function Home() {
           <StepHeader
             id="home-tools"
             step="measure"
-            title="What can I bring to my appointment?"
+            title="What can you bring to your appointment?"
             more={{ href: "/tools", label: "All tools →" }}
           >
             Check your symptoms, estimate free testosterone or compare costs.
@@ -150,9 +151,11 @@ export default function Home() {
             ))}
           </ul>
           <p className="sos-note" style={{ marginTop: "18px" }}>
+                        Not tested yet? The{" "}
             <Link prefetch={false} href="/labs" data-track="labs_entry" data-track-from="home">
-              The lab checklists
+              lab checklists
             </Link>{" "}
+            show which blood tests to ask about.
           </p>
         </section>
 

@@ -308,7 +308,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-16",
     reviewed: "2026-09-16",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "retatrutide",
@@ -322,11 +322,11 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-11-10",
     reviewed: "2026-11-10",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "erectile-function-signal",
-    sourceNote: "If you have new or worsening erectile difficulty, see a clinician. It's worth a real workup.",
+    sourceNote: "If you have new or worsening erectile difficulty, see a clinician. It’s worth a real workup.",
     featured: true,
     title: "Erectile function is a signal",
     deck:
@@ -337,7 +337,7 @@ export const articles: Article[] = [
     section: "Why it matters",
     published: "2026-07-20",
     reviewed: "2026-09-01",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "training-for-erections",
@@ -351,7 +351,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-08-04",
     reviewed: "2026-09-16",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "how-an-erection-works",
@@ -379,7 +379,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "pelvic-floor-and-erections",
@@ -393,7 +393,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "sleep-and-erections",
@@ -407,7 +407,7 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "premature-ejaculation",
@@ -421,7 +421,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-04",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "psychogenic-ed",
@@ -435,12 +435,12 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-23",
     reviewed: "2026-08-23",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "peyronies-disease",
     sourceNote: "Diagnosis, staging, and treatment belong to a licensed clinician who can examine you and knows your history.",
-    title: "Peyronie's disease: when it curves",
+    title: "Peyronie’s disease: when it curves",
     deck:
       "A new curve deserves an exam. Sudden pain and swelling after an injury need emergency care now.",
     summary:
@@ -449,7 +449,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-04",
     reviewed: "2026-08-04",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "venous-leak",
@@ -463,7 +463,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "low-desire-vs-ed",
@@ -477,11 +477,11 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "delayed-ejaculation",
-    sourceNote: "What's causing it, whether a medication is involved, and what to try belong to a licensed clinician who can examine you and knows your history, and no antidepressant should be changed without your prescriber.",
+    sourceNote: "What’s causing it, whether a medication is involved, and what to try belong to a licensed clinician who can examine you and knows your history, and no antidepressant should be changed without your prescriber.",
     title: "Delayed ejaculation: when the finish line keeps moving",
     deck:
       "If orgasm takes longer than it used to, note when it happens and ask about medication effects before changing a prescription.",
@@ -491,12 +491,12 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "hard-flaccid",
-    sourceNote: "Hard flaccid syndrome is poorly understood; whether it's what you have, and what to do about it, require a licensed clinician and ideally a pelvic-floor physical therapist who can examine you.",
-    title: "Hard flaccid syndrome: what's known, what isn't",
+    sourceNote: "Hard flaccid syndrome is poorly understood; whether it’s what you have, and what to do about it, require a licensed clinician and ideally a pelvic-floor physical therapist who can examine you.",
+    title: "Hard flaccid syndrome: what’s known, what isn’t",
     deck:
       "People report pain, altered sensation and firmness at rest. Evidence about the cause and treatment is limited.",
     summary:
@@ -505,7 +505,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-11-11",
     reviewed: "2026-11-11",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "ed-workup",
@@ -520,7 +520,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-04",
     reviewed: "2026-09-01",
-    updated: "2026-12-24",
+    updated: "2026-12-27",
   },
   {
     slug: "nocturnal-tumescence-testing",
@@ -534,11 +534,11 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-08-22",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "penile-doppler-ultrasound",
-    sourceNote: "Which test you need, how it's dosed, and what your numbers mean belong to a licensed clinician who can examine you and knows your history.",
+    sourceNote: "Which test you need, how it’s dosed, and what your numbers mean belong to a licensed clinician who can examine you and knows your history.",
     title: "The penile Doppler ultrasound, explained",
     deck:
       "This ultrasound measures blood flow. Anxiety and the response to the injection can change the result.",
@@ -548,7 +548,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-09-01",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "cavernosography",
@@ -562,7 +562,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-08-22",
     reviewed: "2026-09-01",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "read-your-labs",
@@ -577,7 +577,7 @@ export const articles: Article[] = [
     section: "The workup",
     published: "2026-07-20",
     reviewed: "2026-09-05",
-    updated: "2026-12-24",
+    updated: "2026-12-27",
   },
   {
     slug: "testosterone-therapy",
@@ -591,7 +591,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-09-05",
-    updated: "2026-12-24",
+    updated: "2026-12-27",
   },
   {
     slug: "pde5-long-term",
@@ -605,7 +605,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-08-04",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "pde5-lineup",
@@ -620,7 +620,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-04",
     reviewed: "2026-09-01",
-    updated: "2026-12-24",
+    updated: "2026-12-27",
   },
   {
     slug: "trt-fertility",
@@ -648,7 +648,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-25",
     reviewed: "2026-09-25",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "post-prostatectomy-rehabilitation",
@@ -662,7 +662,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-24",
     reviewed: "2026-09-24",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "xiaflex-collagenase",
@@ -676,7 +676,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-24",
     reviewed: "2026-09-24",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "penile-injections",
@@ -696,7 +696,7 @@ export const articles: Article[] = [
   {
     slug: "apomorphine-troches",
     sourceNote: "Every drug named here is prescription-only where lawfully available at all; mesterolone and other DHT derivatives are not FDA-approved and are controlled substances in the US. Treatment decisions, combinations, and monitoring belong with a licensed clinician who knows your history.",
-    title: "Apomorphine's second act",
+    title: "Apomorphine’s second act",
     deck:
       "Older studies of apomorphine alone cannot tell you how well a compounded combination lozenge works.",
     summary:
@@ -705,7 +705,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-26",
     reviewed: "2026-08-26",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "bremelanotide-pde5",
@@ -719,11 +719,11 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-07-20",
     reviewed: "2026-08-04",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "urologist-visit",
-    sourceNote: "What you disclose belongs in your clinician's hands; what they prescribe, and at what dose, belongs in theirs. Cost figures are typical ranges reported by patients and vary by market and facility.",
+    sourceNote: "What you disclose belongs in your clinician’s hands; what they prescribe, and at what dose, belongs in theirs. Cost figures are typical ranges reported by patients and vary by market and facility.",
     title: "The urologist visit, on your terms",
     deck:
       "Bring a medication list and a short timeline. Start with the change that matters most to you.",
@@ -733,7 +733,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-08-27",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "telemedicine-visit",
@@ -747,7 +747,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-07-20",
     reviewed: "2026-08-04",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "testosterone-test-cost",
@@ -765,7 +765,7 @@ export const articles: Article[] = [
   },
   {
     slug: "what-it-costs",
-    sourceNote: "This is general education, not medical, legal, or financial advice. Prices and laws change and vary by provider and jurisdiction. Get current quotes and confirm what's legal where you live with the appropriate professional.",
+    sourceNote: "This is general education, not medical, legal, or financial advice. Prices and laws change and vary by provider and jurisdiction. Get current quotes and confirm what’s legal where you live with the appropriate professional.",
     title: "What ED and testosterone treatment cost, from tests to refills",
     deck:
       "Compare a full year of visits, tests, refills and fees. A low first-month price can hide recurring charges.",
@@ -775,7 +775,7 @@ export const articles: Article[] = [
     section: "Money & value",
     published: "2026-07-20",
     reviewed: "2026-08-04",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "generic-pde5-value",
@@ -803,12 +803,12 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-04",
     reviewed: "2026-09-01",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "product-forms",
     sourceNote: "Product availability and approval status change over time. Verify current status, and make decisions with a licensed clinician.",
-    title: "What you're actually buying",
+    title: "What you’re actually buying",
     deck:
       "A pharmacy license and FDA approval of a particular drug are separate checks. Ask exactly which formulation you’ll receive.",
     summary:
@@ -846,11 +846,11 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-08-30",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "death-grip",
-    sourceNote: "General education, graded Emerging on purpose: the mechanism is clinically accepted and the behavioral fixes are standard practice, but the trial base is thin and \"death grip syndrome\" is slang, not a diagnosis. If you can't climax solo at all, or the problem arrived with a medication, see a clinician before assuming the habit version.",
+    sourceNote: "General education, graded Emerging on purpose: the mechanism is clinically accepted and the behavioral fixes are standard practice, but the trial base is thin and “death grip syndrome” is slang, not a diagnosis. If you can’t climax solo at all, or the problem arrived with a medication, see a clinician before assuming the habit version.",
     title: "Death grip and delayed orgasm: what the evidence says",
     deck:
       "If climax is easier alone, describe the difference to your clinician. The slang term doesn’t identify the cause.",
@@ -860,7 +860,7 @@ export const articles: Article[] = [
     section: "Conditions",
     published: "2026-08-30",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "stuck-cock-ring",
@@ -882,7 +882,7 @@ export const articles: Article[] = [
   },
   {
     slug: "semen-retention",
-    sourceNote: "General education, graded Emerging on purpose: the direct hormone-abstinence literature is thin and the retraction is the centerpiece of that thinness, while the prostate-cancer association is observational. The honest read is that the movement's specific hormonal claims are unsupported, not that the discipline framework is worthless. Neither conclusion is a prescription.",
+    sourceNote: "General education, graded Emerging on purpose: the direct hormone-abstinence literature is thin and the retraction is the centerpiece of that thinness, while the prostate-cancer association is observational. The movement’s specific hormonal claims are unsupported. That does not make the discipline framework worthless. Neither conclusion is a prescription.",
     title: "Semen retention: where the 7-day testosterone claim came from",
     deck:
       "The paper behind the day-seven testosterone claim was retracted. It cannot support a schedule for ejaculation.",
@@ -892,12 +892,12 @@ export const articles: Article[] = [
     section: "Foundations",
     published: "2026-08-30",
     reviewed: "2026-08-30",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "honey-packets",
     sourceNote: "General education on a harm-reduction footing. The FDA findings are laboratory-confirmed and named; the injury literature is case-level and still accumulating, which is how these stories always start. If you took a packet and have chest pain, faintness, or an erection that has outstayed its welcome, that is emergency care, and the packet goes in the story you tell the medics.",
-    title: "That $5 'horny honey' packet is unregulated Viagra",
+    title: "That $5 ‘horny honey’ packet is unregulated Viagra",
     deck:
       "FDA tests found hidden ED drugs in specific products. The label alone cannot tell you what’s inside a packet.",
     summary:
@@ -906,7 +906,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-08-30",
     reviewed: "2026-08-30",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
     changes: [{ date: "2026-12-20", kind: "grade", from: "established", to: "high-risk", reason: "The main finding is potential harm: packets sold as food have contained undeclared prescription drugs." }],
   },
   {
@@ -936,7 +936,7 @@ export const articles: Article[] = [
     section: "Choosing care",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "withdrawn-erection-drugs",
@@ -950,7 +950,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "proviron-underground",
@@ -964,7 +964,7 @@ export const articles: Article[] = [
     section: "Treatment & pharmacology",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-20",
+    updated: "2026-12-27",
   },
   {
     slug: "wolverine-blend",
@@ -978,12 +978,12 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     slug: "pegym-decade",
     sourceNote: "The forum history above is drawn from years inside those communities and their public archives; the clinical claims are cited to the literature. Manual enhancement methods carry documented injury risk and no trial evidence of benefit. Any device use, and any concern about size, curvature, pain, numbness, or erectile change, belongs with a licensed urologist who can examine you.",
-    title: "Ten years of r/PEGym, so you don't have to",
+    title: "Ten years of r/PEGym, so you don’t have to",
     deck:
       "Forum accounts can describe an experience. Studies of supervised devices cannot establish that home techniques are safe.",
     summary:
@@ -992,7 +992,7 @@ export const articles: Article[] = [
     section: "Quality & safety",
     published: "2026-09-14",
     reviewed: "2026-09-14",
-    updated: "2026-12-16",
+    updated: "2026-12-27",
   },
   {
     afterHours: true,

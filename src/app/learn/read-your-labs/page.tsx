@@ -45,10 +45,10 @@ const HORMONES: Marker[] = [
     range: "low if < ~300 ng/dL",
     body: (
       <>
-        The headline number, but one value isn&apos;t a diagnosis. Because it
+        The headline number, but one value isn’t a diagnosis. Because it
         swings by time of day and day to day, guidelines call for{" "}
         <strong>two early-morning (8–10 AM) draws</strong>{" "}on separate days
-        before anyone concludes it&apos;s low. [2, 3]
+        before anyone concludes it’s low. [2, 3]
       </>
     ),
   },
@@ -57,8 +57,8 @@ const HORMONES: Marker[] = [
     range: "assay-dependent",
     body: (
       <>
-        The fraction actually available to your tissues. Most useful when total T
-        is borderline, or when symptoms don&apos;t match the total, especially if
+                The fraction available to your tissues. Most useful when total T
+        is borderline, or when symptoms don’t match the total, especially if
         SHBG is off. Not the primary diagnostic on its own. If your panel shows
         total T and SHBG but not free T, you can{" "}
         <Link prefetch={false} href="/tools/free-testosterone">estimate free T with the calculator</Link>.
@@ -72,7 +72,7 @@ const HORMONES: Marker[] = [
       <>
         The carrier protein that binds testosterone. High SHBG (aging, thyroid)
         ties up more T and lowers the free fraction; <strong>low SHBG tracks with
-        insulin resistance and excess weight</strong>, so it&apos;s also a
+        insulin resistance and excess weight</strong>, so it’s also a
         metabolic tell, not just a hormone footnote.
       </>
     ),
@@ -81,8 +81,8 @@ const HORMONES: Marker[] = [
     name: "LH & FSH",
     body: (
       <>
-        The pituitary&apos;s signals. If testosterone is low, these say{" "}
-        <em>where</em>{" "}the problem is: high LH/FSH means the testes aren&apos;t
+        The pituitary’s signals. If testosterone is low, these say{" "}
+        <em>where</em>{" "}the problem is: high LH/FSH means the testes aren’t
         responding (primary); low-or-normal LH/FSH with low T means the signal
         from the brain is down (secondary). [4] It changes the whole workup.
       </>
@@ -92,8 +92,8 @@ const HORMONES: Marker[] = [
     name: "Estradiol (E2)",
     body: (
       <>
-        Men need some estrogen. It&apos;s made from testosterone. Measured with a
-        sensitive assay; both too-low and too-high cause problems, so it&apos;s
+        Men need some estrogen. It’s made from testosterone. Measured with a
+        sensitive assay; both too-low and too-high cause problems, so it’s
         read in context, not chased to a number.
       </>
     ),
@@ -186,9 +186,9 @@ export default function ReadYourLabsPage() {
       </Prose>
       <p className="sos-note" style={{ marginBottom: "44px" }}>
         Reference ranges vary by lab and assay. A value outside the range
-        isn&apos;t automatically a problem, and one inside isn&apos;t automatically
+        isn’t automatically a problem, and one inside isn’t automatically
         fine. Symptoms, trend, and the whole picture decide, and that reading is
-        your clinician&apos;s job.
+        your clinician’s job.
       </p>
 
       <Section title="The hormones">{markerGroup(HORMONES)}</Section>
@@ -247,33 +247,33 @@ export default function ReadYourLabsPage() {
 
       <Section title="The assay matters as much as the number">
         <Prose style={{ marginBottom: "14px" }}>
-          Two labs can run &ldquo;testosterone&rdquo; and mean different tests.
-          At the low end, where a diagnosis is actually made, the method
-          decides whether the number can be trusted. This is the part a cheap
-          panel quietly cuts.
+          Two labs can run “testosterone” and mean different tests.
+          At the low end, where a diagnosis is made, the method
+          decides whether the number can be trusted. A cheap panel quietly
+          cuts this.
         </Prose>
         <ul className="sos-prose" style={list}>
           <li>
             <strong>Total testosterone: ask for LC-MS/MS.</strong>{" "}Liquid
             chromatography&ndash;mass spectrometry (or a lab certified through
-            the CDC&apos;s HoSt accuracy program) is what guidelines point to. [7]
+            the CDC’s HoSt accuracy program) is what guidelines point to. [7]
             Older direct immunoassays are least reliable precisely at the low
             concentrations that matter for a workup.
           </li>
           <li>
             <strong>Free testosterone: calculated or equilibrium dialysis, not
-            the &ldquo;direct&rdquo; test.</strong>{" "}The reference method is
+            the “direct” test.</strong>{" "}The reference method is
             equilibrium dialysis. [7] The accessible, validated alternative is a{" "}
             <em>calculated</em> free T from total T, SHBG and albumin,
             which you can{" "}
             <Link href="/tools/free-testosterone">run yourself</Link>. The cheap
-            &ldquo;direct analog&rdquo; free-T immunoassay is widely considered
-            unreliable; don&apos;t pay extra for it.
+            “direct analog” free-T immunoassay is widely considered
+            unreliable; don’t pay extra for it.
           </li>
           <li>
             <strong>Read the test name, not just the price.</strong>{" "}If the
-            product page won&apos;t tell you the method, that is information too.{" "}
-            <Link href="/tools/assay-grader">Check a panel&apos;s assays</Link>{" "}before
+            product page won’t tell you the method, that is information too.{" "}
+            <Link href="/tools/assay-grader">Check a panel’s assays</Link>{" "}before
             you pay for it.{" "}
             <Link href="/learn/testosterone-test-cost">What a test costs</Link>{" "}
             lists which labs name their assay.
@@ -281,7 +281,7 @@ export default function ReadYourLabsPage() {
         </ul>
       </Section>
 
-      <Section title="How to actually read it">
+      <Section title="How to read it">
         <ul className="sos-prose" style={list}>
           <li>
             <strong>One number is a data point, not a verdict.</strong>{" "}Hormones
@@ -302,8 +302,8 @@ export default function ReadYourLabsPage() {
 
       <Section title="The bottom line">
         <Prose>
-          Your labs are a map, not a diagnosis. Knowing what each marker measures
-          turns a passive handoff into a real conversation. You can ask better
+                    Your labs are a map, not a diagnosis. Once you know what each marker
+          measures, you can ask better
           questions, catch the metabolic story early, and make decisions with your
           clinician instead of around them. Copy your results onto an{" "}
           <Link href="/tools/appointment-sheet">appointment sheet</Link>{" "}and bring it

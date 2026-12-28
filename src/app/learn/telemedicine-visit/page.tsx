@@ -40,13 +40,13 @@ const GREEN = [
   <>A <strong>named clinician licensed in your state</strong>{" "}whom you can actually talk to. Not a form reviewed within two business days.</>,
   <>Explains the <strong>why</strong>{" "}and bridges toward medicine: treats ED as a signal worth investigating, not just a pill to sell.</>,
   <><strong>Structured follow-up and monitoring</strong>, rechecking that treatment is working and safe (for testosterone, hematocrit and PSA).</>,
-  <>Lets you <strong>use your own pharmacy</strong>, prices transparently, and doesn&apos;t trap you in a subscription.</>,
+  <>Lets you <strong>use your own pharmacy</strong>, prices transparently, and doesn’t trap you in a subscription.</>,
 ];
 
 const RED = [
   <>Prescribes off a <strong>one-page intake form</strong>: no labs, no exam, no real conversation.</>,
   <>No blood-pressure or <strong>cardiovascular screening</strong>{" "}at all.</>,
-  <>Won&apos;t name the prescriber or confirm they&apos;re <strong>licensed where you live</strong>.</>,
+  <>Won’t name the prescriber or confirm they’re <strong>licensed where you live</strong>.</>,
   <>Bundles product at a markup, <strong>membership lock-in</strong>, and hard upsells.</>,
   <>Will prescribe <strong>off-label or gray-market</strong>{" "}compounds with no workup.</>,
   <><strong>No follow-up</strong>{" "}once the sale is made.</>,
@@ -57,7 +57,7 @@ const QUESTIONS = [
   "What labs will you run before prescribing, and will you repeat testosterone in the morning?",
   "How do you screen my heart and blood pressure?",
   "Can I use my own pharmacy?",
-  "What's the follow-up and monitoring plan?",
+  "What’s the follow-up and monitoring plan?",
 ];
 
 export default function TelemedicineVisitPage() {
@@ -76,11 +76,11 @@ export default function TelemedicineVisitPage() {
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "40px" }}>
-        Telemedicine can deliver genuinely good men&apos;s-health care, or it can
-        be a checkout form with a doctor&apos;s signature stapled on. [2, 3] The
+        Telemedicine can deliver good men’s-health care, or it can
+        be a checkout form with a doctor’s signature stapled on. [2, 3] The
         difference is simple: <strong>did anyone actually evaluate you?</strong>{" "}
-        A real prescriber is the throughline that separates every safe path on
-        this site from the gray market, so it&apos;s worth knowing how to spot one.
+                A real prescriber separates every safe path on this site from the gray
+        market, so it’s worth knowing how to spot one.
       </Prose>
 
       <Section title="Green flags: a real evaluation">
@@ -112,8 +112,8 @@ export default function TelemedicineVisitPage() {
           Especially for testosterone therapy, guidelines favor an in-person exam
           by the prescriber where possible, or a local primary-care exam
           alongside the telehealth visit. [1] Good platforms acknowledge that and work
-          with it. A pill mill just skips it. Telemedicine done right isn&apos;t
-          lesser care; it&apos;s the same evaluation, delivered at a distance.
+          with it. A pill mill just skips it. Telemedicine done right isn’t
+          lesser care; it’s the same evaluation, delivered at a distance.
         </Prose>
       </Section>
 
@@ -134,13 +134,13 @@ export default function TelemedicineVisitPage() {
 
       <Section title="The bottom line">
         <Prose>
-          Good telemedicine is a real clinician doing real evaluation at a
-          distance. A pill mill is a vending machine with a disclaimer. Everything
+                    A pill mill is a vending machine with a disclaimer.
+          Everything
           this site is about (the{" "}
           <Link href="/learn/erectile-function-signal">signal</Link>, the{" "}
           <Link href="/learn/read-your-labs">workup</Link>, treatment, and{" "}
           <Link href="/learn/product-forms">where the product comes from</Link>)
-          runs through having an actual prescriber. Choose one who acts like it.
+          runs through having a prescriber. Choose one who acts like it.
         </Prose>
       </Section>
 

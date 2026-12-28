@@ -56,8 +56,8 @@ export default function SupportPage() {
         {/* Mental-health / crisis, permanent */}
         <Section title="If you're struggling beyond the physical">
           <p style={pStyle}>
-            Sexual health and mental health are tied together, and reaching out
-            is the strong move. In the U.S., the{" "}
+            Sexual health and mental health are tied together, and you can ask
+            for help with both. In the U.S., the{" "}
             <strong style={strong}>988 Suicide &amp; Crisis Lifeline</strong>{" "}
             is free and confidential, 24/7. Call or text{" "}
             <a href="tel:988" style={link}>

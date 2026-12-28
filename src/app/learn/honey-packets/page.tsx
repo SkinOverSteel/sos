@@ -22,13 +22,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/learn/honey-packets",
   type: "article",
   ownCard: true,
-  shareTitle: "That $5 'horny honey' packet is unregulated Viagra",
+  shareTitle: "That $5 ‘horny honey’ packet is unregulated Viagra",
 });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "That $5 'horny honey' packet is unregulated Viagra",
+  name: "That $5 ‘horny honey’ packet is unregulated Viagra",
   url: `${SITE.url}/learn/honey-packets`,
   description: articleDescription,
   about: { "@type": "MedicalTherapy", name: "Sexual enhancement products" },
@@ -44,24 +44,23 @@ export default function HoneyPacketsPage() {
         <b>Quality &amp; safety</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        That $5 &quot;horny honey&quot; packet is unregulated Viagra
+        That $5 “horny honey” packet is unregulated Viagra
       </h1>
       <ArticleMeta slug="honey-packets" />
 
       <MorseSOS style={{ margin: "34px 0" }} />
 
       <Prose style={{ marginBottom: "24px" }}>
-        It&apos;s trending on TikTok, it&apos;s in the gas-station impulse
+        It’s trending on TikTok, it’s in the gas-station impulse
         rack, and it costs about as much as a candy bar: a foil packet of
         honey, marketed for sexual performance, with a name like Royal Honey
         VIP or Black Panther Miracle Honey. The label says natural. The FDA
         laboratory says otherwise. In tested packets the agency found the
         active ingredients of Viagra and Cialis, undeclared, at unknown
         doses, in products with no prescriber, no pharmacy, and no quality
-        control standing behind them. This isn&apos;t a supplement with a
-        strong marketing department. It&apos;s a prescription drug,
-        smuggled into honey, sold to people who think they&apos;re buying
-        herbal. Here is what&apos;s documented, what the risk actually is,
+        control standing behind them. It’s a prescription drug,
+        smuggled into honey, sold to people who think they’re buying
+        herbal. Here is what’s documented, what the risk is,
         and how to read it if the packet is already in your hand.
       </Prose>
 
@@ -70,8 +69,7 @@ export default function HoneyPacketsPage() {
           What the lab found, by name
         </h2>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          This is the part where the story stops being folklore: the findings
-          are public, named, and reproducible. The FDA maintains a running
+                    The findings are public, named, and reproducible. The FDA maintains a running
           list of honey-based sexual-enhancement products its laboratory has
           tested and found to contain hidden drug ingredients, and it runs
           past two dozen products. Royal Honey VIP: tadalafil. X Rated Honey
@@ -84,40 +82,40 @@ export default function HoneyPacketsPage() {
           subject gets.
         </Prose>
         <Prose size="base">
-          And the agency&apos;s own caveat is the one that matters most: the
+          And the agency’s own caveat is the one that matters most: the
           published list covers only the products it has happened to test. [5] A
-          packet not on the list is not a clean packet; it&apos;s an
+          packet not on the list is not a clean packet; it’s an
           untested one. The entire category is sold outside every system that
-          would otherwise check what&apos;s inside it.
+          would otherwise check what’s inside it.
         </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "6px" }}>
-          The problem isn&apos;t the drug. It&apos;s the mystery
+          The problem isn’t the drug. It’s the mystery
         </h2>
         <p className="sos-note" style={{ marginBottom: "22px" }}>
-          Sildenafil and tadalafil are real medicines that work. That&apos;s
+          Sildenafil and tadalafil are real medicines that work. That’s
           the trap.
         </p>
         <Prose size="base" style={{ marginBottom: "16px" }}>
-          If you took a Viagra pill from a pharmacy, you&apos;d know the dose,
-          the timing, the interactions, and you&apos;d have a prescriber who
+          If you took a Viagra pill from a pharmacy, you’d know the dose,
+          the timing, the interactions, and you’d have a prescriber who
           screened you for the conditions that make it dangerous. The packet
           removes every one of those guardrails while keeping the drug. You
-          don&apos;t know whether you&apos;re getting nothing, a therapeutic
-          dose, or several times a therapeutic dose. You don&apos;t know
-          which PDE5 inhibitor it is, so you don&apos;t know the duration, and tadalafil
+          don’t know whether you’re getting nothing, a therapeutic
+          dose, or several times a therapeutic dose. You don’t know
+          which PDE5 inhibitor it is, so you don’t know the duration, and tadalafil
           runs 36 hours, which changes what a bad reaction
-          looks like at 3 a.m. You don&apos;t know what else is in there;
+          looks like at 3 a.m. You don’t know what else is in there;
           some tested products carried acetaminophen and undeclared extras.
           And nobody asked you the one question the drugs depend on: are you
           on nitrates, because that combination can drop blood pressure to
           collapse, and the packet gives you no way to know you just made it.
         </Prose>
         <Prose size="base">
-          That is the honest statement of the risk: not &quot;herbal
-          supplement,&quot; not &quot;poison,&quot; but an unmeasured dose of
+                    So the risk is not “herbal
+          supplement,” not “poison,” but an unmeasured dose of
           a real vasodilator with real contraindications, taken by people who
           believe they took neither.
         </Prose>
@@ -132,16 +130,16 @@ export default function HoneyPacketsPage() {
           the pharmacology predicts. The prehospital literature now carries a
           guide for exactly this presentation: young patients, often after
           alcohol, arriving with severe hypotension, syncope, and
-          cardiovascular instability after an &quot;energy honey,&quot;
+          cardiovascular instability after an “energy honey,”
           managed with fluids and vasopressors, with clinicians told to ask
-          about supplements specifically because patients don&apos;t volunteer
+          about supplements specifically because patients don’t volunteer
           it. [2] And the urologic literature has its own entry: a published case
           of a man who took two honey packets, developed priapism, and needed
           urgent hospital treatment. [3] That is the two-sided risk in miniature:
           blood pressure on one side,{" "}
           <Link href="/learn/priapism-clock">the ischemic clock</Link>{" "}on
           the other, and no dose label in between to tell you which side
-          you&apos;re on.
+          you’re on.
         </Prose>
         <Prose size="base">
           If you need emergency care, tell the team when you took the packet.
@@ -155,7 +153,7 @@ export default function HoneyPacketsPage() {
           How to read the risk, harm-reduction style
         </h2>
         <p className="sos-note" style={{ marginBottom: "22px" }}>
-          The packet is a bad tool for the job it&apos;s sold for. Here’s how
+          The packet is a bad tool for the job it’s sold for. Here’s how
           the two options compare.
         </p>
         <ul className="sos-prose" style={list}>
@@ -182,14 +180,14 @@ export default function HoneyPacketsPage() {
             top of an unknown vasodilator is the pattern in the EMS
             literature; adding other stimulants or a second ED product on top
             of it is how the dose stops being a guess and starts being a
-            gamble. The packet already removed the dose label; don&apos;t
+            gamble. The packet already removed the dose label; don’t
             remove the rest.
           </li>
           <li>
             <strong>The pattern to recognize:</strong>{" "}any sexual-enhancement
-            product that needs to hide what&apos;s in it to sell what it does.
+            product that needs to hide what’s in it to sell what it does.
             The FDA list is the reference case, and{" "}
-            <Link href="/learn/product-forms">what you&apos;re actually buying</Link>{" "}
+            <Link href="/learn/product-forms">what you’re actually buying</Link>{" "}
             is the general version of the same lesson: the further from a
             licensed channel, the more the risk is yours alone.
           </li>
@@ -203,9 +201,9 @@ export default function HoneyPacketsPage() {
         <Prose>
           Five dollars buys you a prescription drug without the prescription,
           the dose, the label, or the prescriber, from a supply chain whose
-          quality control is a honey flavoring. Sometimes it&apos;s nothing.
-          Sometimes it&apos;s Cialis at several times the therapeutic dose in
-          a packet labeled royal jelly. The trend&apos;s appeal is real, the
+          quality control is a honey flavoring. Sometimes it’s nothing.
+          Sometimes it’s Cialis at several times the therapeutic dose in
+          a packet labeled royal jelly. The trend’s appeal is real, the
           pharmacology inside it is real, and so are the documented
           hospitalizations in between. The safer option is a licensed prescriber
           and pharmacy: same molecules, known doses, someone

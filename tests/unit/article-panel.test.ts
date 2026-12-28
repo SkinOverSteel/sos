@@ -19,7 +19,7 @@ test("homepage and all non-urgent article panels have one labelled ZIP field", (
     }
     expect(html).toContain(`for="article-${slug}-zip"`);
     expect(html.match(/name="zip"/g)).toHaveLength(1);
-    expect(html).toContain(">Zip code</label>");
+    expect(html).toContain(">ZIP code</label>");
     expect(html).toContain('placeholder="75201"');
   }
 });

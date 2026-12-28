@@ -53,8 +53,8 @@ export function siteJsonLd() {
           "Erectile function",
           "Testosterone",
           "Testosterone replacement therapy",
-          "Men's sexual health",
-          "Peyronie's disease",
+          "Men’s sexual health",
+          "Peyronie’s disease",
           "Premature ejaculation",
           "PDE5 inhibitors",
         ],
@@ -160,7 +160,7 @@ export function learnHubJsonLd() {
     url: `${SITE.url}/learn`,
     dateModified: LIBRARY_CHANGED,
     description:
-      "Evidence-graded men's sexual-health education: the Open Floor. Every claim carries a visible evidence grade.",
+      "Evidence-graded men’s sexual-health education: the Open Floor. Every claim carries a visible evidence grade.",
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: ORG_REF,
     mainEntity: {
@@ -188,7 +188,7 @@ export function toolsHubJsonLd() {
     url: `${SITE.url}/tools`,
     dateModified: PAGE_DATES["/tools"],
     description:
-      "Private, browser-only self-assessment tools for men's sexual health. Nothing is stored or transmitted.",
+      "Private self-assessment tools for men’s sexual health. They run in the browser and send nothing. Some results are saved in that browser.",
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: ORG_REF,
     mainEntity: {
@@ -225,7 +225,7 @@ export function directoryHubJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Find a provider",
+    name: "Compare providers",
     url: `${SITE.url}/directory`,
     dateModified: DIRECTORY_CHANGED,
     description:

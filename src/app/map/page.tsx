@@ -24,7 +24,7 @@ const jsonLd = {
   name: "Metabolic Infrastructure Index, United States",
   url: `${SITE.url}/map`,
   description:
-    "H3 hexagon scores of men's-health and metabolic business density: TRT clinics, GLP-1 prescribers, 503A/503B compounding pharmacies, strength gyms. Business locations only, no person-level data. National (r4–r5), per state (r6–r7), and per metro (r7–r9) layers.",
+    "H3 hexagon scores of men’s-health and metabolic business density: TRT clinics, GLP-1 prescribers, 503A/503B compounding pharmacies, strength gyms. Business locations only, no person-level data. National (r4–r5), per state (r6–r7), and per metro (r7–r9) layers.",
   license: "https://creativecommons.org/licenses/by-nc/4.0/",
   creator: { "@id": `${SITE.url}/#org` },
   temporalCoverage: META.built,
@@ -67,7 +67,7 @@ export default function MapPage() {
         />
       </Link>
       <p className="sos-note" style={{ marginBottom: 22 }}>
-        <Link prefetch={false} href="/near-me">Open the interactive map and look up a zip →</Link>
+        <Link prefetch={false} href="/near-me">Open the interactive map and look up a ZIP code →</Link>
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, marginTop: 22 }}>
@@ -115,7 +115,7 @@ export default function MapPage() {
         <a href={dataUrl("us/hex-r5.json")}>downloadable</a> as compact JSON (H3 index + scores
         per row; CC BY-NC 4.0, attribution to Skin Over Steel). Methodology, sources, and limits:{" "}
         <Link prefetch={false} href="/near-me/methodology">how the map is built</Link>. Not for use in housing,
-        lending, or insurance decisions. <Link prefetch={false} href="/near-me">Look up a zip</Link>.
+        lending, or insurance decisions. <Link prefetch={false} href="/near-me">Look up a ZIP code</Link>.
       </p>
     </div>
   );

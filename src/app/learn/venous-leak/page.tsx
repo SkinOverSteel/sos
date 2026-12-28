@@ -67,8 +67,8 @@ export default function VenousLeakPage() {
         items={[
           <>A normal erection works by <strong>trapping</strong> blood, not just pumping it in. Venous leak is a failure of the trap.</>,
           <>Neither a quick loss of firmness nor a poor response to ED pills can diagnose a venous leak on its own.</>,
-          <>It&apos;s a real, recognized vascular cause of ED, diagnosed with a <Link prefetch={false} href="/learn/penile-doppler-ultrasound">duplex Doppler</Link> and, when needed, <Link prefetch={false} href="/learn/cavernosography">cavernosometry</Link>.</>,
-          <>The condition is <strong>well established</strong>. The surgical and embolization <em>fixes</em> are not &mdash; the evidence is thin and results often fade.</>,
+          <>It’s a real, recognized vascular cause of ED, diagnosed with a <Link prefetch={false} href="/learn/penile-doppler-ultrasound">duplex Doppler</Link> and, when needed, <Link prefetch={false} href="/learn/cavernosography">cavernosometry</Link>.</>,
+          <>The condition is <strong>well established</strong>. The surgical and embolization <em>fixes</em> are not. The evidence is thin and results often fade.</>,
         ]}
       />
 
@@ -81,16 +81,16 @@ export default function VenousLeakPage() {
           into the spongy chambers of the penis (the corpora cavernosa). Second,
           as those chambers swell, they press the small draining veins flat
           against the tough outer wall (the tunica albuginea), pinching off the
-          exits. Blood comes in, and then it&apos;s <strong>trapped</strong>. That
+          exits. Blood comes in, and then it’s <strong>trapped</strong>. That
           second job, the squeeze that seals the veins, is the
-          veno-occlusive mechanism, and it&apos;s what turns inflow into rigidity
+          veno-occlusive mechanism, and it’s what turns inflow into rigidity
           you can keep. [2]
         </Prose>
         <Prose size="base">
-          Venous leak is what it&apos;s called when that seal doesn&apos;t hold.
+          Venous leak is what it’s called when that seal doesn’t hold.
           The inflow can be perfectly normal, but the veins never fully close, so
           blood drains back out as fast as it arrives. You get an erection; you
-          just can&apos;t bank it.
+          just can’t bank it.
         </Prose>
       </section>
 
@@ -101,10 +101,10 @@ export default function VenousLeakPage() {
         <Prose size="base" style={{ marginBottom: "18px" }}>
           The seal depends on healthy smooth muscle inside the chambers: it has
           to relax and expand enough to compress the veins. When that tissue is
-          replaced by stiffer connective tissue &mdash; the gradual fibrosis that
+          replaced by stiffer connective tissue (the gradual fibrosis that
           can come with aging, long-standing diabetes or vascular disease, pelvic
-          trauma or surgery, or <Link href="/learn/peyronies-disease">Peyronie&apos;s</Link>{" "}
-          &mdash; the chambers can&apos;t expand the way they should, and the
+          trauma or surgery, or <Link href="/learn/peyronies-disease">Peyronie’s</Link>),
+          the chambers can’t expand the way they should, and the
           veins never get pinched shut. Work correlating corporal structure with
           function has found exactly this: the more the smooth muscle is lost to
           connective tissue, the worse the outflow control. [3] A smaller number of
@@ -134,7 +134,7 @@ export default function VenousLeakPage() {
           open and the smooth muscle relax. They do far less for the holding
           problem. So a man whose real issue is outflow often describes the same
           thing. The pill gives a partial or short-lived result, and
-          raising the dose doesn&apos;t rescue it. That pattern (good start, poor
+          raising the dose doesn’t rescue it. That pattern (good start, poor
           hold, underwhelming response to a correctly taken pill) is one of the
           reasons a clinician starts asking the vascular question in the first
           place. It is a reason to get evaluated, not a reason to keep climbing
@@ -144,7 +144,7 @@ export default function VenousLeakPage() {
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          How it&apos;s actually diagnosed
+          How it’s diagnosed
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           Venous leak is a diagnosis, not a self-assessment, and the path to it
@@ -157,7 +157,7 @@ export default function VenousLeakPage() {
           Doppler ultrasound</Link>, which measures inflow and outflow side by
           side. On that study, leak shows up as a telltale signature: good arrival
           of blood, but drainage that never settles (a high end-diastolic
-          velocity that won&apos;t come down).
+          velocity that won’t come down).
         </Prose>
         <Prose size="base">
           When the Doppler is unclear, or a leak needs to be mapped precisely
@@ -165,15 +165,15 @@ export default function VenousLeakPage() {
           infusion cavernosometry and{" "}
           <Link href="/learn/cavernosography">cavernosography</Link>: saline is
           infused into the chambers while pressure is measured, and contrast dye
-          plus imaging shows where blood is escaping. It&apos;s more invasive, and
-          it&apos;s reserved for the specific situations where the answer will
-          actually change the plan. [1]
+          plus imaging shows where blood is escaping. It’s more invasive, and
+          it’s reserved for the specific situations where the answer will
+                    change the plan. [1]
         </Prose>
       </section>
 
       <section style={{ marginTop: "44px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}>
-          The honest part: can it be fixed?
+          Can it be fixed?
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
           The European Association of Urology advises against tying off
@@ -189,20 +189,19 @@ export default function VenousLeakPage() {
           <Link href="/learn/stuck-cock-ring">safely, with a time limit</Link>) is
           a mechanical way to both draw blood in and keep it there.{" "}
           <Link href="/learn/penile-injections">Penile injections</Link> work even
-          when pills don&apos;t, because they force a stronger smooth-muscle
+          when pills don’t, because they force a stronger smooth-muscle
           relaxation. And for the right man, a penile implant is the most reliable
           option of all precisely because it sidesteps the plumbing entirely.
           Which of these fits is a conversation with a urologist who has examined
           you, read your own numbers, and knows your history, not a
           decision an article can make.
         </Prose>
-        <Callout label="The through-line">
+        <Callout label="What to take from this">
           <Prose size="base" style={{ margin: 0 }}>
             A venous leak is a reason to get a real vascular workup and a candid
             talk about trade-offs, not a reason to spend money chasing a surgical
             headline. The grade on this page is Established for what the condition
-            is and how it&apos;s found; the treatments earn no such badge, and we
-            won&apos;t pretend otherwise.
+            is and how it’s found; the treatments earn no such badge.
           </Prose>
         </Callout>
       </section>

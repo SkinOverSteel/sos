@@ -54,11 +54,11 @@ export default function SleepAndErectionsPage() {
 
       <p className="sos-lead" style={{ marginBottom: "32px" }}>
         A lot of the machinery behind an erection gets maintained while
-        you&apos;re asleep &mdash; the hormones, the blood-vessel health, the{" "}
+        you’re asleep: the hormones, the blood-vessel health, the{" "}
         <Link href="/learn/morning-erections">nighttime erections</Link>{" "}
-        themselves. So it&apos;s not a stretch that bad sleep shows up below the
+        themselves. So it’s not a stretch that bad sleep shows up below the
         belt. Two parts of this are well established, and one of them, sleep
-        apnea, is a genuinely important medical lead that&apos;s easy to miss.
+        apnea, is an important medical lead that’s easy to miss.
       </p>
 
       <KeyTakeaways
@@ -80,9 +80,9 @@ export default function SleepAndErectionsPage() {
           healthy young men restricted to about five hours of sleep for a week saw
           their daytime testosterone fall by roughly 10 to 15 percent, with the
           lowest levels in the afternoon, and they reported feeling worse as it
-          dropped. [1] It&apos;s a small study published as a research letter, so treat
+          dropped. [1] It’s a small study published as a research letter, so treat
           the exact number as preliminary rather than precise, but the
-          direction is consistent with what&apos;s known: chronic short sleep works
+          direction is consistent with what’s known: chronic short sleep works
           against the hormonal system that supports{" "}
           <Link href="/learn/low-desire-vs-ed">desire</Link> and tissue health.
           That makes sleep a real, and fixable, contributor rather than a vague
@@ -95,8 +95,8 @@ export default function SleepAndErectionsPage() {
           The bigger lead: sleep apnea
         </h2>
         <Prose size="base" style={{ marginBottom: "18px" }}>
-          Obstructive sleep apnea &mdash; where the airway repeatedly collapses in
-          sleep, dropping blood oxygen dozens or hundreds of times a night &mdash;
+          Obstructive sleep apnea, where the airway repeatedly collapses in
+          sleep, dropping blood oxygen dozens or hundreds of times a night,
           is strongly associated with erectile dysfunction. The leading mechanism
           is the lining of the blood vessels: those repeated oxygen dips and the
           surges of stress they trigger damage the <em>endothelium</em>, the same
@@ -125,13 +125,11 @@ export default function SleepAndErectionsPage() {
           often with CPAP) can improve erectile-function scores for some men, but
           the high-quality evidence is limited and the effect is modest. [2]
           For the ED itself, <Link href="/learn/pde5-lineup">PDE5 pills</Link>{" "}
-          tend to outperform CPAP, with the two sometimes combined. So the honest
-          framing isn&apos;t &ldquo;fix your sleep and the ED disappears.&rdquo;
-          It&apos;s that untreated apnea is a drag on the system, a serious health
+          tend to outperform CPAP, with the two sometimes combined. Fixing
+          your sleep may not make the ED disappear. Untreated apnea is a drag on the system, a serious health
           risk in its own right, and worth addressing regardless, with
-          better erections a plausible bonus rather than a promise. As everywhere
-          in this library, the move is to find and treat the real cause, not to
-          treat the symptom in isolation.
+          better erections a plausible bonus rather than a promise. Find and
+          treat the cause along with the symptom.
         </Prose>
       </section>
 

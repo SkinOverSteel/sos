@@ -21,7 +21,7 @@ import { Prose } from "@/components/Prose";
 
 const TOC = [
   { id: "the-path", label: "The five-step path" },
-  { id: "specialized", label: "When the basics aren't enough" },
+  { id: "specialized", label: "When the basics aren’t enough" },
   { id: "bottom-line", label: "The bottom line" },
 ];
 
@@ -80,9 +80,9 @@ export default function EdWorkupPage() {
         <Prose style={{ margin: 0 }}>
           Use the <Link href="/tools/appointment-sheet">appointment sheet</Link> to
           note when things changed, list medicines and write down your questions.
-          You can add a <Link href="/tools/erectile-function-score">self-check score</Link> if
+          You can add a <Link href="/tools/erectile-function-score">SHIM score</Link> if
           you have one. Review and print your{" "}
-          <Link href="/prep-packet">visit summary</Link> before you go.
+          <Link href="/prep-packet">Prep Packet</Link> before you go.
         </Prose>
       </Callout>
 
@@ -96,8 +96,8 @@ export default function EdWorkupPage() {
           <div>
             <p className="sos-step__title">The story</p>
             <Prose size="base">
-              The highest-yield part of the workup isn&apos;t a machine. It&apos;s
-              the conversation. When did it start, and how? A <strong>sudden</strong>{" "}
+                            The highest-yield part of the workup is the
+              conversation. When did it start, and how? A <strong>sudden</strong>{" "}
               change with morning erections still intact points one way (often
               stress or a medication); a <strong>gradual, everywhere</strong>{" "}
               decline points toward the plumbing. Your clinician also walks your
@@ -129,7 +129,7 @@ export default function EdWorkupPage() {
             <Prose size="base">
               Blood work looks for treatable drivers and hidden risk at the same
               time: an early-morning <strong>testosterone</strong>{" "}(repeated if
-              it&apos;s low), <strong>blood sugar / HbA1c</strong>{" "}and{" "}
+              it’s low), <strong>blood sugar / HbA1c</strong>{" "}and{" "}
               <strong>lipids</strong>, and thyroid or prolactin when the picture
               calls for it. <Link href="/learn/read-your-labs">Read your labs</Link>{" "}
               decodes what each one means, and this is the step that quietly
@@ -148,7 +148,7 @@ export default function EdWorkupPage() {
               Now it gets named. The clinician sorts the cause into{" "}
               <strong>vascular, hormonal, neurological, medication-related, or
               psychological</strong>, most often a mix of a few. [3] That
-              classification isn&apos;t academic: it&apos;s the diagnosis every
+              classification isn’t academic: it’s the diagnosis every
               downstream decision rests on.
             </Prose>
           </div>
@@ -162,9 +162,9 @@ export default function EdWorkupPage() {
               Only now does treatment make sense, and it follows the cause.
               First-line <Link href="/learn/pde5-long-term">PDE5 inhibitors</Link>,{" "}
               <Link href="/learn/testosterone-therapy">testosterone</Link>{" "}if
-              it&apos;s genuinely low, treating the metabolic or cardiovascular
-              risk the workup surfaced, and the lifestyle levers that actually
-              move erectile function. Matched to what&apos;s wrong, not picked
+                            it’s low, treating the metabolic or cardiovascular
+              risk the workup surfaced, and the lifestyle changes that
+              move erectile function. Matched to what’s wrong, not picked
               off a menu.
             </Prose>
           </div>
@@ -172,18 +172,18 @@ export default function EdWorkupPage() {
       </div>
 
       <section>
-        <h2 id="specialized">When the basics aren&apos;t enough</h2>
+        <h2 id="specialized">When the basics aren’t enough</h2>
         <Prose>
           Most men never need more than a history, an exam, and blood work. And
-          it&apos;s worth knowing that up front. A minority need more.{" "}
+          it’s worth knowing that up front. A minority need more.{" "}
           <strong>Specialized testing</strong>. Overnight erection monitoring
           (<Link href="/learn/nocturnal-tumescence-testing">nocturnal penile tumescence</Link>), a <strong><Link href="/learn/penile-doppler-ultrasound">penile duplex ultrasound</Link></strong>{" "}
           to look at blood flow directly, or an in-office{" "}
           <strong>injection test</strong>{" "}is reserved for specific situations:
           younger men, a history of pelvic trauma or surgery, curvature
-          (Peyronie&apos;s), or cases where first-line treatment fails and surgery
-          is genuinely on the table. If a service runs none of this and still
-          produces a prescription in ninety seconds, that&apos;s the tell in{" "}
+          (Peyronie’s), or cases where first-line treatment fails and surgery
+                    is on the table. If a service runs none of this and still
+          produces a prescription in ninety seconds, that’s the tell in{" "}
           <Link href="/learn/telemedicine-visit">what a good telemedicine visit looks like</Link>.
         </Prose>
         <Figure
@@ -193,7 +193,7 @@ export default function EdWorkupPage() {
               How deep it goes. The first tier of story, exam, and labs
               is the whole workup for most men, and it is the tier that catches
               diabetes and heart risk. Each narrower tier is reserved for the
-              situations listed for that tier, which are the guideline&apos;s own
+              situations listed for that tier, which are the guideline’s own
               indications for specialized testing. Widths illustrative. [1]
             </>
           }
@@ -205,14 +205,14 @@ export default function EdWorkupPage() {
       <section>
         <h2 id="bottom-line">The bottom line</h2>
         <Prose>
-          The workup is the part actually worth paying for. Skipping it to buy
-          pills from a checkout screen doesn&apos;t just risk treating the wrong
-          thing. It skips the one evaluation that can catch diabetes or heart
+                    The workup is the part worth paying for. Skipping it to buy
+          pills from a checkout screen risks treating the wrong thing. It also
+          skips the one evaluation that can catch diabetes or heart
           disease years before they announce themselves. Get the workup. You can{" "}
           <Link href="/near-me">look for a clinic nearby</Link>{" "}or{" "}
           <Link href="/directory">compare telemedicine providers</Link>. If you
           still need the pills afterward, that part is easy, and{" "}
-          <Link href="/learn/what-it-costs">cheaper than you&apos;d think</Link>.
+          <Link href="/learn/what-it-costs">cheaper than you’d think</Link>.
         </Prose>
       </section>
 

@@ -23,13 +23,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/learn/product-forms",
   type: "article",
   ownCard: true,
-  shareTitle: "What you're actually buying",
+  shareTitle: "What you’re actually buying",
 });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "What you're actually buying: forms, quality & red flags",
+  name: "What you’re actually buying: forms, quality & red flags",
   url: `${SITE.url}/learn/product-forms`,
   description: articleDescription,
   audience: { "@type": "Patient" },
@@ -44,7 +44,7 @@ export default function ProductFormsPage() {
         <b>Quality &amp; safety</b>
       </p>
       <h1 className="sos-h1" style={{ marginBottom: "18px" }}>
-        What you&apos;re actually buying
+        What you’re actually buying
       </h1>
       <ArticleMeta slug="product-forms" />
 
@@ -56,7 +56,7 @@ export default function ProductFormsPage() {
         whether the label matches your prescription and how it was stored.
       </Prose>
 
-      <Section title="The three forms you'll encounter">
+      <Section title="The three forms you’ll encounter">
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <FormCard
             label="Lyophilized vial (freeze-dried powder)"
@@ -69,10 +69,10 @@ export default function ProductFormsPage() {
             body="A pharmacy may dispense a liquid. Check the concentration and storage instructions. If a shipment arrives warm when it should be cold, hold off on using it and contact the pharmacy."
           />
           <FormCard
-            label={'"Ziplock of premix" / unlabeled vials'}
+            label={'“Ziplock of premix” / unlabeled vials'}
             tone="bad"
             body={
-              'Without a verifiable source and label, you cannot confirm the contents, strength or storage history. Do not inject an unidentified product or one labeled "for research use only."'
+              'Without a verifiable source and label, you cannot confirm the contents, strength or storage history. Do not inject an unidentified product or one labeled “for research use only.”'
             }
           />
         </div>
@@ -109,11 +109,11 @@ export default function ProductFormsPage() {
               Red: walk away
             </p>
             <ul className="sos-prose" style={flagList}>
-              <li>&quot;Research use only / not for human consumption&quot;</li>
+              <li>“Research use only / not for human consumption”</li>
               <li>No prescription and no licensed pharmacy involved</li>
-              <li>No independent potency/purity testing (or a vendor&apos;s own unverifiable &quot;COA&quot;)</li>
+              <li>No independent potency/purity testing (or a vendor’s own unverifiable “COA”)</li>
               <li>Ziplock or hand-labeled, paid to an anonymous seller</li>
-              <li>&quot;Figure the dose out yourself&quot;</li>
+              <li>“Figure the dose out yourself”</li>
             </ul>
           </div>
         </div>

@@ -24,7 +24,7 @@ const jsonLd = {
   name: "The Log: a private protocol tracker",
   url: URL,
   description:
-    "A browser-local n=1 tracker for a prescribed sexual-health protocol: baseline, intervention, weekly IIEF-5 item ratings, outcome, and a printable clinician summary.",
+    "A browser-local n=1 tracker for a prescribed sexual-health protocol: baseline, intervention, weekly IIEF-5 item ratings, outcome and a printable clinician summary.",
   audience: { "@type": "Patient" },
   author: { "@id": `${SITE.url}/#org` },
   publisher: { "@id": `${SITE.url}/#org` },
@@ -68,7 +68,7 @@ export default function LogPage() {
 
       <section className="log-timeline" aria-labelledby="log-phases">
         <h2 id="log-phases">From baseline to outcome</h2>
-        <ol className="sos-home__log-phases" aria-label="The Log's four phases">
+        <ol className="sos-home__log-phases" aria-label="The Log’s four phases">
           {LOG_PHASES.map((p, i) => (
             <li key={p.name}>
               <span className="sos-home__index">{String(i + 1).padStart(2, "0")}</span>
@@ -85,14 +85,14 @@ export default function LogPage() {
           <a href="https://pubmed.ncbi.nlm.nih.gov/10637462/" target="_blank" rel="noopener noreferrer">
             Rosen RC, et al. 1999
           </a>
-          ), scored on the instrument&apos;s own 1&ndash;5 anchors so a clinician can
+          ), scored on the instrument’s own 1&ndash;5 anchors so a clinician can
           read them without a key. Baseline and outcome take the full score
-          from <Link href="/tools/erectile-function-score">the self-check</Link>.
+          from <Link href="/tools/erectile-function-score">the SHIM self-check</Link>.
           Scores and sheets from the tools also collect in your{" "}
           <Link href="/prep-packet">Clinician Prep Packet</Link>.
         </p>
         <p className="sos-note">
-          A log is one person&apos;s experience and carries the Anecdote grade.
+          A log is one person’s experience and carries the Anecdote grade.
           If something feels wrong
           during a protocol, <Link href="/support">get support now</Link>.
         </p>

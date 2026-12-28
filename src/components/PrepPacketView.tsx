@@ -423,7 +423,7 @@ export function PrepPacketView() {
         <div>
           <h2 id={`${uid}-clear`} className="sos-packet__danger-title">Clear all local data</h2>
           <p className="sos-note">
-            Removes this packet, The Log, and everything else this site saved in this browser.
+            Removes this packet, The Log and everything else this site saved in this browser.
             It cannot be undone. Export or print first if you want a copy.
           </p>
         </div>
@@ -452,7 +452,7 @@ export function PrepPacketView() {
           <header className="sos-packet__head">
             <h2 className="sos-h2">1 · Symptom baseline (IIEF-5 / SHIM)</h2>
             <Link href="/tools/erectile-function-score" className="sos-packet__link">
-              {packet.symptomBaseline ? "Retake the self-check" : "Take the self-check →"}
+              {packet.symptomBaseline ? "Retake the SHIM self-check" : "Take the SHIM self-check →"}
             </Link>
           </header>
           {packet.symptomBaseline ? (
@@ -494,7 +494,7 @@ export function PrepPacketView() {
             </div>
           ) : (
             <EmptyState variant="inline">
-              <p className="sos-note">No score saved yet. The two-minute self-check adds it here.</p>
+              <p className="sos-note">No score saved yet. The two-minute SHIM self-check adds it here.</p>
             </EmptyState>
           )}
         </section>
@@ -628,7 +628,7 @@ export function PrepPacketView() {
             {(
               [
                 ["whatChanged", "What changed", "e.g. morning erections fewer over 4 months"],
-                ["currentMeds", "Everything you take", "Prescribed, over the counter, and anything else"],
+                ["currentMeds", "Everything you take", "Prescribed, over the counter and anything else"],
                 ["duration", "How long", "e.g. about 6 months"],
               ] as const
             ).map(([field, label, ph]) => (
@@ -673,7 +673,7 @@ export function PrepPacketView() {
               </div>
             </div>
           ) : (
-            <p className="sos-note">Optional. Save an estimate from the cost tool to bring it up at the visit.</p>
+            <p className="sos-note">Optional. Save an estimate from the treatment cost estimator to bring it up at the visit.</p>
           )}
         </section>
 
@@ -725,7 +725,7 @@ export function PrepPacketView() {
           <h2 id={`${uid}-qs`} className="sos-h2">Questions for your clinician</h2>
           <p className="sos-note">
             {isGenerated
-              ? "Suggested from what you entered, worded neutrally. Edit, remove, or add your own; your first change keeps the list as yours."
+              ? "Suggested from what you entered, worded neutrally. Edit, remove or add your own; your first change keeps the list as yours."
               : "Your list. Clear it to go back to the suggested questions."}
           </p>
           <ol className="sos-packet__qs">

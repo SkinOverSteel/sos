@@ -186,12 +186,12 @@ test.describe("The Log", () => {
     // A corrupted-but-shallow-valid file (baseline is an array, a malformed
     // check-in) must be rejected whole, not loaded.
     await restore("bad.json", '{"version":1,"baseline":[],"checkins":[{"firmness":"x"}]}');
-    await expect(page.getByText("isn't a Skin Over Steel log backup")).toBeVisible();
+    await expect(page.getByText("isn’t a Skin Over Steel log backup")).toBeVisible();
     await expect(page.getByRole("button", { name: "Start a log" })).toBeVisible();
 
     // Not JSON at all.
     await restore("notjson.json", "this is not json");
-    await expect(page.getByText("isn't a Skin Over Steel log backup")).toBeVisible();
+    await expect(page.getByText("isn’t a Skin Over Steel log backup")).toBeVisible();
 
     const baselineBackup = {
       version: 1,
@@ -232,7 +232,7 @@ test.describe("The Log", () => {
     ];
     for (const [index, backup] of invalidBackups.entries()) {
       await restore(`invalid-${index}.json`, JSON.stringify(backup));
-      await expect(page.getByText("isn't a Skin Over Steel log backup")).toBeVisible();
+      await expect(page.getByText("isn’t a Skin Over Steel log backup")).toBeVisible();
       await expect(page.getByRole("button", { name: "Start a log" })).toBeVisible();
     }
 
@@ -257,7 +257,7 @@ test.describe("The Log", () => {
     await page.goto("/log");
     await page.getByRole("button", { name: "Start a log" }).click();
 
-    const warning = page.getByRole("alert").filter({ hasText: "couldn't save your changes" });
+    const warning = page.getByRole("alert").filter({ hasText: "couldn’t save your changes" });
     await expect(warning).toBeVisible();
     const sections = page.getByRole("navigation", { name: "Log sections" });
     await sections.getByRole("link", { name: "Baseline", exact: true }).click();

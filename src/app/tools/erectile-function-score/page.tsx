@@ -17,13 +17,13 @@ export const metadata: Metadata = pageMetadata({
   description: "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
   path: "/tools/erectile-function-score",
   ownCard: true,
-  shareTitle: "SHIM score (IIEF-5): erectile function self-check",
+  shareTitle: "SHIM score (IIEF-5)",
 });
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "SHIM score (IIEF-5): erectile function self-check",
+  name: "SHIM score (IIEF-5)",
   url: URL,
   description:
     "An interactive, private self-check for erectile function based on the validated 5-item International Index of Erectile Function (IIEF-5 / SHIM).",
@@ -59,7 +59,7 @@ export default function ErectileFunctionScorePage() {
       <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
         This is the <strong>IIEF-5</strong>, also called the SHIM, a five-question
         screen that clinicians use to gauge erectile function. It takes about two
-        minutes. It won&apos;t diagnose anything; what it does is turn a vague worry
+        minutes. It won’t diagnose anything; what it does is turn a vague worry
         into a number you can actually bring to a clinician, and point you at the
         right next step.
       </Prose>
@@ -93,8 +93,8 @@ export default function ErectileFunctionScorePage() {
           .
         </p>
         <p className="sos-note">
-          A screening score is not a diagnosis. It can&apos;t
-          examine you, and it can&apos;t see the cause. Diagnosis and treatment
+          A screening score is not a diagnosis. It can’t
+          examine you, and it can’t see the cause. Diagnosis and treatment
           belong to a licensed clinician:{" "}
           <Link href="/learn/ed-workup">the workup</Link>{" "}is how the cause actually
           gets found.
