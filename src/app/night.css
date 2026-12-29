@@ -105,6 +105,8 @@
   .appointment-sheet :is(input,select,textarea,div,section) { max-width:100%; min-width:0; }
   .night-index { padding-block:4rem; }
   .night-index h1 { margin-bottom:1.5rem; }
+  .night-index #topics { margin-bottom:2rem; }
+  .night-index summary { cursor:pointer; }
   .night-index section { margin-top:3rem; }
   .night-index section>p { margin-bottom:1.8rem; }
   .tool-paths { justify-content:start; margin-block:2rem; }
@@ -135,7 +137,8 @@
     padding:clamp(2rem,5vw,4rem) clamp(1.15rem,4vw,3rem); max-width:816px; margin:auto;
     font:400 1.24rem/1.6 var(--sos-serif); overflow-wrap:anywhere;
   }
-  .night .night-paper .series-return { display:inline-block; margin-bottom:1rem; color:#783d12; }
+  .night .night-paper .series-return { display:inline-block; margin:0 1rem 1rem 0; color:#783d12; font:500 .95rem/1.4 var(--sos-sans); }
+  .night main .sos-tool-name { font:500 1.7rem/1.12 var(--sos-serif); text-transform:none; }
   .night .night-paper .sos-reading__body { width:100%; max-width:min(68ch,720px); padding:0; margin:auto; }
   .night .night-paper :is(h2,h3,.sos-h2) { font-family:var(--sos-serif); color:#1c1f22; text-transform:none; line-height:1.15; }
   .night .night-paper .sos-prose { font:400 1.24rem/1.6 var(--sos-serif); }

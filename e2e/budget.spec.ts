@@ -137,7 +137,7 @@ for (const width of [390, 1440]) {
     expect(indexes).toHaveLength(0);
     await page.goto("/learn");
     await page.getByRole("link", { name: "Search articles" }).click();
-    await page.getByRole("combobox").fill("testosterone");
+    await page.getByRole("combobox",{name:"Search the library"}).fill("testosterone");
     await expect(page.getByRole("option").first()).toBeVisible();
     expect(indexes).toEqual(["http://localhost:3111/article-index.json"]);
   });

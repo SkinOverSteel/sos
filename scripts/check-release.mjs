@@ -69,7 +69,7 @@ try {
   await expect(page).toHaveURL(origin + "/learn");
   await expect(page.locator(".search-launch")).toHaveAttribute("aria-keyshortcuts","/");
   await page.keyboard.press("/");
-  const input = page.getByRole("combobox");
+  const input = page.getByRole("combobox", { name: "Search the library" });
   await input.fill("sildenafil");
   await expect(page.getByRole("option").first()).toHaveAttribute("href","/reputation-vs-label/viagra");
   await input.fill("free testosterone calculator");

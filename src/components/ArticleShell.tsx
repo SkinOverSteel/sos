@@ -1,3 +1,4 @@
+import { topics, topicPath } from "@/lib/topics";
 import { articles } from "@/lib/articles";
 import { ArticleMeta } from "./ArticleMeta";
 import { RelatedArticles } from "./RelatedArticles";
@@ -87,6 +88,7 @@ export function ArticleShell({ toc, slug, children, className = "sos-article" }:
       <div className="night-paper">
         <div className={className + " sos-reading__body"}>
           <Breadcrumbs slug={slug} />
+          {topics.filter(t => t.articles.includes(slug)).map(t => <a key={t.slug} href={topicPath(t)} className="series-return">{t.title}</a>)}
           {series && <a className="series-return" href={`/after-hours#${series}`}>After Hours</a>}
           {prepareBody(body, toc ? undefined : items, slug)}
           {references}

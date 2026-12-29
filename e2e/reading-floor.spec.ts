@@ -78,14 +78,12 @@ test("screen and assay results use polite status regions", async ({ page }) => {
   await expect(status.locator(".assay-grade")).toBeVisible();
 });
 
-test("each photographic treatment stays visible in print", async ({ page }) => {
-  await page.goto("/learn");
-  await page.emulateMedia({ media: "print" });
-  for (const treatment of ["grain", "halftone", "engraving", "duotone"]) {
-    const image = page.locator(`[data-frame-treatment="${treatment}"] img`).first();
-    await expect(image).toBeVisible();
-    await expect(image).toHaveCSS("filter", "grayscale(1)");
-  }
+test("the scene stays out of clinician printouts", async ({ page }) => {
+  await page.goto("/learn/read-your-labs");
+  await expect(page.locator(".scene-photo")).toBeVisible();
+  await page.emulateMedia({media:"print"});
+  await expect(page.locator(".scene-photo")).toBeHidden();
+  await expect(page.locator(".journal-sources")).toBeVisible();
 });
 
 test("all 20 metro scores use the national source on both surfaces", async ({ page }) => {

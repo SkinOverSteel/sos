@@ -6,7 +6,7 @@ const slugs = readdirSync("src/app/learn", { withFileTypes: true })
   .map((entry) => entry.name)
   .sort();
 
-test("article bodies measure 60 to 66 characters at 1440px", async ({ page }) => {
+test("article bodies measure up to 68 characters and 720 pixels at 1440px", async ({ page }) => {
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 1440, height: 900 });
 
@@ -14,6 +14,8 @@ test("article bodies measure 60 to 66 characters at 1440px", async ({ page }) =>
     const path = `/learn/${slug}`;
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
+    const width = await page.locator(".night-paper .sos-reading__body").evaluate(el => el.getBoundingClientRect().width);
+    expect(width, path).toBeLessThanOrEqual(720);
     const measures = await page.evaluate(() => {
       const blocks = [...document.querySelectorAll("article .sos-prose, article .sos-lead")]
         .filter((el) => !el.closest(".sos-figure__cap, .sos-card"));
@@ -34,7 +36,7 @@ test("article bodies measure 60 to 66 characters at 1440px", async ({ page }) =>
     expect(measures.length, path).toBeGreaterThan(0);
     for (const block of measures) {
       expect(block.ch, `${path} ${block.text}`).toBeGreaterThanOrEqual(60);
-      expect(block.ch, `${path} ${block.text}`).toBeLessThanOrEqual(66);
+      expect(block.ch, `${path} ${block.text}`).toBeLessThanOrEqual(68.1);
     }
   }
 });

@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
   title: "SHIM score (IIEF-5)",
   description: "Complete the five-question SHIM (IIEF-5) privately in your browser. Print your score or save a PDF to discuss with your clinician.",
   path: "/tools/shim",
+  ownCard: true,
   shareTitle: "SHIM score (IIEF-5)",
 });
 

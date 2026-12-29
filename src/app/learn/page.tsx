@@ -1,3 +1,4 @@
+import { topics, topicPath } from "@/lib/topics";
 import { ArticleSearch } from "@/components/ArticleSearch";
 import { pageMetadata } from "@/lib/page-metadata";
 import { articles } from "@/lib/articles";
@@ -21,8 +22,15 @@ export default function LearnHub() {
     <nav className="tool-paths" aria-label="More reading">
       <ArticleSearch />
       <a href="/after-hours">After Hours →</a><a href="/series">Series →</a>
+      <a href="/reputation-vs-label">Reputation vs. Label →</a>
       <a href="/methodology">How we grade evidence →</a>
     </nav>
+    <details id="topics">
+      <summary>Topic guides</summary>
+      <nav className="tool-paths" aria-label="Topic guides">
+        {topics.map(t => <a key={t.slug} href={topicPath(t)}>{t.title}</a>)}
+      </nav>
+    </details>
     <LibraryBrowser articles={order} />
   </div>;
 }

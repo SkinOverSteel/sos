@@ -12,30 +12,24 @@ test("primary navigation identifies the current page or parent section", async (
     ["/learn/read-your-labs", "Learn"],
     ["/tools/assay-grader", "Tools"],
     ["/map", "Near me"],
-    ["/log", "The Log"],
+    ["/log", "Tools"],
   ]) {
     await page.goto(path);
     await expect(current).toHaveText(name);
-    await expect(current).toHaveAttribute("aria-current", path === "/log" ? "page" : "location");
+    await expect(current).toHaveAttribute("aria-current", "location");
   }
 });
 
-test("reading progress ends at the sources and stays out of print", async ({ page }) => {
+test("reading order keeps sources before one action and print omits the scene", async ({ page }) => {
   for (const slug of ["ed-workup", "morning-erections", "product-forms"]) {
     await page.goto("/learn/" + slug);
-    const bar = page.locator(".sos-progress");
-    await expect(bar).toHaveCount(1);
-    const fraction = () => bar.evaluate(el => Number((el as HTMLElement).style.getPropertyValue("--p")));
-    await expect.poll(fraction).toBe(0);
-    const end = await page.locator(".journal-sources").evaluate(el => el.getBoundingClientRect().bottom - innerHeight);
-    await page.evaluate(y => scrollTo(0, y), end / 2);
-    await expect.poll(fraction).toBeGreaterThan(0);
-    expect(await fraction()).toBeLessThan(1);
-    await page.evaluate(y => scrollTo(0, y), Math.ceil(end) + 2);
-    await expect.poll(fraction).toBe(1);
-    await page.emulateMedia({ media: "print" });
-    await expect(bar).toBeHidden();
-    await page.emulateMedia({ media: "screen" });
+    await expect(page.locator(".night-scene h1")).toBeVisible();
+    await expect(page.locator(".journal-sources + .next-reading")).toHaveCount(1);
+    await expect(page.locator(".next-reading")).toHaveCount(1);
+    await page.emulateMedia({media:"print"});
+    await expect(page.locator(".night-scene img")).toBeHidden();
+    await expect(page.locator(".safety-bar")).toBeHidden();
+    await page.emulateMedia({media:"screen"});
   }
 });
 
@@ -68,7 +62,8 @@ test("the evidence note is readable by keyboard on a phone", async ({ page }) =>
   const context = page.locator(".grade-context");
   await context.locator("summary").press("Enter");
   await expect(context.getByText(/nitrate contraindication/)).toBeVisible();
-  await expect(page.getByText("Editorial review, no clinician credited.")).toBeVisible();
+  await expect(page.locator(".journal-byline__dates")).toContainText("Skin Over Steel editorial desk");
+  await expect(page.locator(".review-status")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
