@@ -23,7 +23,7 @@ test("article bodies measure up to 68 characters and 720 pixels at 1440px", asyn
         const cs = getComputedStyle(el);
         const probe = document.createElement("span");
         probe.textContent = "0".repeat(62);
-        probe.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font:${cs.font};letter-spacing:${cs.letterSpacing}`;
+        probe.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font:${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily};letter-spacing:${cs.letterSpacing}`;
         document.body.appendChild(probe);
         const ch = probe.getBoundingClientRect().width / 62;
         probe.remove();

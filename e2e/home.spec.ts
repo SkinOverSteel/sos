@@ -30,8 +30,10 @@ test("a single scene leads into the library and five moments", async ({ page }) 
   await page.locator(".way-in a").click();
   await expect(page).toHaveURL(/\/learn$/);
   await page.getByRole("searchbox").fill("Sunday after");
-  await expect(page.locator(".moment-row")).toHaveCount(1);
-  await page.locator(".moment-row").click();
+  const sunday = page.locator(".moment-row").filter({hasText: "The Sunday after"});
+  await expect(sunday).toHaveCount(1);
+  await expect(page.locator(".moment-row")).toHaveCount(2);
+  await sunday.click();
   await expect(page.locator("h1")).toHaveText("The Sunday after");
   await expect(page.locator(".next-reading")).toHaveCount(1);
 });

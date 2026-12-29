@@ -6,7 +6,7 @@ test("short terms respect word boundaries and tool queries stay local", async ({
   page.on("request", req => requests.push(req.url()));
   await page.getByRole("link",{name:"Search articles"}).click();
   const input = page.getByRole("combobox",{name:"Search the library"});
-  const options = page.getByRole("option");
+  const options = page.getByRole("listbox").getByRole("option");
   await page.getByRole("button",{name:"ED",exact:true}).click();
   await expect(options.first()).toBeVisible();
   await expect(options.first()).toHaveAttribute("href","/learn/erectile-function-signal");
@@ -50,14 +50,14 @@ test("brand and generic names find the same label and closing clears private ter
   const open = page.getByRole("link",{name:"Search articles"});
   await open.click();
   const box = page.getByRole("combobox",{name:"Search the library"});
-  const first = page.getByRole("option").first();
+  const first = page.getByRole("listbox").getByRole("option").first();
   for (const name of ["Viagra","sildenafil"]) {
     await box.fill(name);
     await expect(first).toHaveAttribute("href","/reputation-vs-label/viagra");
   }
   await page.getByRole("button",{name:"Medications",exact:true}).click();
   await expect(box).toBeFocused();
-  await expect(page.getByRole("option")).toHaveCount(1);
+  await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(1);
   await box.press("Escape");
   await expect(open).toBeFocused();
   await open.click();
@@ -85,7 +85,7 @@ test("retry keeps the query in the dialog and recovers from a broken index", asy
   await retry.click();
   await expect(input).toBeFocused();
   await expect(input).toHaveValue("fertility goals");
-  await expect(page.getByRole("option").first()).toHaveAttribute("href","/guides/trt-costs");
+  await expect(page.getByRole("listbox").getByRole("option").first()).toHaveAttribute("href","/guides/trt-costs");
   await input.press("Escape");
   await page.keyboard.press("/");
   await expect(input).toHaveValue("");

@@ -8,7 +8,7 @@ test("search uses the full library and supports keyboard navigation", async ({pa
   await page.keyboard.press("/");
   const search = page.getByRole("combobox", {name:"Search the library"});
   await expect(search).toBeFocused();
-  await expect(page.getByRole("option")).toHaveCount(articles.length);
+  await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(articles.length);
   await search.press("ArrowDown");
   await expect(search).toHaveAttribute("aria-activedescendant", "match-1");
   await search.press("ArrowUp");
@@ -17,7 +17,7 @@ test("search uses the full library and supports keyboard navigation", async ({pa
   await expect(search).toBeHidden();
   await launcher.click();
   await search.fill("vonoprazan");
-  await expect(page.getByRole("option").first()).toContainText("Treatment & pharmacology · Established");
+  await expect(page.getByRole("listbox").getByRole("option").first()).toContainText("Treatment & pharmacology · Established");
   await search.press("Enter");
   await expect(page).toHaveURL(/learn\/acid-lineup$/);
 });

@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
 test("primary navigation identifies the current page or parent section", async ({ page }) => {
@@ -40,9 +41,9 @@ for (const [device, width] of [["phone", 375], ["desktop", 1280]] as const) {
     const options = { animations: "disabled", maxDiffPixelRatio: 0.01 } as const;
     await page.goto("/learn/ed-workup");
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole("banner")).toHaveScreenshot(`${device}-navigation.png`, options);
-    await expect(page.locator(".sos-takeaways")).toHaveScreenshot(`${device}-takeaways.png`, options);
-    await expect(page.locator(".journal-sources")).toHaveScreenshot(`${device}-sources.png`, options);
+    await expect.soft(page.getByRole("banner")).toHaveScreenshot(`${device}-navigation.png`, options);
+    await expect.soft(page.locator(".sos-takeaways")).toHaveScreenshot(`${device}-takeaways.png`, options);
+    await expect.soft(page.locator(".journal-sources")).toHaveScreenshot(`${device}-sources.png`, options);
     await page.goto("/tools/erectile-function-score");
     for (const group of await page.locator(".shim-options").all()) {
       await group.locator("label").nth(2).click();
@@ -51,7 +52,7 @@ for (const [device, width] of [["phone", 375], ["desktop", 1280]] as const) {
     await expect(page.locator(".shim-score")).toContainText("15");
     const bands = page.getByRole("group", { name: "SHIM scoring bands" });
     await expect(bands.locator("[aria-current]")).toHaveText("12–16 Mild to moderate");
-    await expect(bands).toHaveScreenshot(`${device}-score-bands.png`, options);
+    await expect.soft(bands).toHaveScreenshot(`${device}-score-bands.png`, options);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
@@ -99,4 +100,18 @@ test("a blocked packet write keeps the SHIM result printable without claiming a 
   await expect(page.getByText(/browser couldn’t save/)).toBeVisible();
   await expect(page.getByText(/SHIM score added/)).toHaveCount(0);
   await expect(page.locator(".sos-letterhead")).toContainText("15");
+});
+
+// Temporary review output for this redesign. Only the seven public UI fixtures,
+// on the runner's first attempt, with synthetic map data and an empty Log.
+test.afterEach(async ({}, info) => {
+  if (info.retry !== 0 || !info.title.includes("visual regression")) return;
+  for (const file of readdirSync(info.outputDir)) {
+    const name = /^(phone|desktop)-(navigation|takeaways|sources|score-bands|near-me|log|footer)-actual\.png$/.exec(file);
+    if (!name) continue;
+    const bytes = readFileSync(info.outputPath(file)).toString("base64");
+    for (let i = 0; i < bytes.length; i += 4096) {
+      console.log("UI-PNG", name[1]+"-"+name[2], i, bytes.slice(i, i+4096));
+    }
+  }
 });
