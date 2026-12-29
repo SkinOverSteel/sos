@@ -121,14 +121,44 @@ for (const width of [390, 1440]) {
     page.on("request", req => {
       if (req.url().includes("/article-index.json")) indexes.push(req.url());
     });
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
+    // Buffered paint and layout entries include the cold load before hydration.
+    // Keep these measurements in Playwright, off the public site.
+    const vitals = await page.evaluate(async () => {
+      let paint = 0, shift = 0, start = 0, last = 0, score = 0;
+      const lcp = new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) paint = entry.startTime;
+      });
+      const layout = new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) {
+          const { hadRecentInput, value, startTime } = entry as PerformanceEntry & { hadRecentInput: boolean; value: number };
+          if (hadRecentInput) continue;
+          if (score === 0 || startTime - last >= 1000 || startTime - start >= 5000) {
+            score = 0;
+            start = startTime;
+          }
+          score += value;
+          last = startTime;
+          shift = Math.max(shift, score);
+        }
+      });
+      lcp.observe({ type: "largest-contentful-paint", buffered: true });
+      layout.observe({ type: "layout-shift", buffered: true });
+      await new Promise(resolve => setTimeout(resolve, 500));
+      lcp.disconnect();
+      layout.disconnect();
+      return { lcpMs: Math.round(paint), cls: shift };
+    });
     const sizes = await page.evaluate(() => {
       const entries = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
       const total = (pattern: RegExp) => entries.filter(e => pattern.test(e.name))
         .reduce((sum, entry) => sum + entry.decodedBodySize, 0);
       return { fonts: total(/\.woff2$/), plate: total(/after-hours\.jpg/), css: total(/\.css$/) };
     });
+    console.log("After Hours homepage", JSON.stringify({ width, ...vitals, ...sizes }));
+    expect(vitals.lcpMs).toBeGreaterThan(0);
+    expect(vitals.cls).toBeLessThan(0.05);
     expect(sizes.fonts).toBeGreaterThan(0);
     expect(sizes.fonts).toBeLessThan(290 * 1024);
     expect(sizes.plate).toBeGreaterThan(0);

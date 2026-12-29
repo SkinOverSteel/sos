@@ -117,6 +117,7 @@ test("Chemsex has its own hub, library filter and article return links", async (
   expect(await collection.getByRole("link").evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual(paths);
 
   await page.goto("/learn");
+  await page.locator(".library-filters summary").click();
   await page.getByRole("button", { name: "Chemsex" }).click();
   const results = page.locator(".moment-row");
   await expect(results).toHaveCount(paths.length);

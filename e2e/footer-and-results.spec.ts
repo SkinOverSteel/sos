@@ -1,4 +1,3 @@
-import { readdirSync, readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { gridDisk, latLngToCell } from "h3-js";
 
@@ -60,17 +59,3 @@ for (const [device, width] of [["phone", 375], ["desktop", 1280]] as const) {
     await expect.soft(page.getByRole("contentinfo")).toHaveScreenshot(`${device}-footer.png`, options);
   });
 }
-
-// Temporary review output for this redesign. Only the national map fixture,
-// on the runner's first attempt, with synthetic map data and an empty Log.
-test.afterEach(async ({}, info) => {
-  if (info.retry !== 0 || !info.title.includes("visual regression")) return;
-  for (const file of readdirSync(info.outputDir)) {
-    const name = /^(phone)-(near-me)-actual\.png$/.exec(file);
-    if (!name) continue;
-    const bytes = readFileSync(info.outputPath(file)).toString("base64");
-    for (let i = 0; i < bytes.length; i += 4096) {
-      console.log("UI-PNG", name[1]+"-"+name[2], i, bytes.slice(i, i+4096));
-    }
-  }
-});
