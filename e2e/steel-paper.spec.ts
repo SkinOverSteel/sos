@@ -2,13 +2,13 @@ import { expect, test } from "@playwright/test";
 import { articles } from "../src/lib/articles";
 
 test("search uses the full library and supports keyboard navigation", async ({page}) => {
-  await page.goto("/");
+  await page.goto("/learn");
   const launcher = page.getByRole("link", { name: "Search articles" });
   await expect(launcher).toHaveAttribute("aria-keyshortcuts", "/");
   await page.keyboard.press("/");
   const search = page.getByRole("combobox", {name:"Search the library"});
   await expect(search).toBeFocused();
-  await expect(page.getByRole("option")).toHaveCount(articles.length);
+  await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(articles.length);
   await search.press("ArrowDown");
   await expect(search).toHaveAttribute("aria-activedescendant", "match-1");
   await search.press("ArrowUp");
@@ -17,7 +17,7 @@ test("search uses the full library and supports keyboard navigation", async ({pa
   await expect(search).toBeHidden();
   await launcher.click();
   await search.fill("vonoprazan");
-  await expect(page.getByRole("option").first()).toContainText("Treatment & pharmacology · Established");
+  await expect(page.getByRole("listbox").getByRole("option").first()).toContainText("Treatment & pharmacology · Established");
   await search.press("Enter");
   await expect(page).toHaveURL(/learn\/acid-lineup$/);
 });
@@ -25,11 +25,9 @@ test("search uses the full library and supports keyboard navigation", async ({pa
 test("article contents, citation cards, review record and questions work without scripts", async ({browser}) => {
   const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:1440,height:900}});
   await page.goto("http://localhost:3111/learn/acid-lineup");
-  const launcher = page.getByRole("link", { name: "Search articles" });
-  await expect(launcher).toHaveAttribute("href", "/learn");
-  await expect(launcher).not.toHaveAttribute("aria-keyshortcuts", "/");
-  await expect(page.locator(".sos-toc a").first()).toBeVisible();
-  await expect(page.locator(".grade-key")).toHaveCount(1);
+  await expect(page.locator('.night-head a[href="/learn"]')).toBeVisible();
+  await expect(page.locator(".grade-context summary")).toBeVisible();
+  await expect(page.locator(".night-paper")).toBeVisible();
   const marker = page.locator(".evidence-cite").first();
   await marker.locator("a").first().focus();
   await expect(marker.locator(".cite-card a").first()).toBeVisible();
@@ -48,7 +46,7 @@ test("mobile article deep links and citation cards survive deferred layout", asy
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn/acid-lineup#alarm");
   await expect(page.locator("#alarm h2")).toBeInViewport();
-  const marker = page.locator("article > section > .sos-prose .evidence-cite").last();
+  const marker = page.locator(".sos-reading__body > section > .sos-prose .evidence-cite").last();
   const link = marker.locator(":scope > a");
   await link.focus();
   await expect(marker.locator(".cite-card")).toBeInViewport({ ratio: 0.95 });
@@ -56,7 +54,7 @@ test("mobile article deep links and citation cards survive deferred layout", asy
   await link.press("Enter");
   await expect(page.locator(target!)).toBeInViewport();
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator("article > section").last()).toHaveCSS("content-visibility", "visible");
+  await expect(page.locator(".sos-reading__body > section").last()).toHaveCSS("content-visibility", "visible");
 });
 
 test("a citation range highlights every source and returns to its first mention", async ({page}) => {

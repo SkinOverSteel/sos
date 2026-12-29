@@ -4,10 +4,10 @@ import { categories, published } from "../src/lib/reputation-vs-label/registry";
 
 const hub = "/reputation-vs-label";
 
-test("Learn, footer and filters lead to published spotlights", async ({ page, request }) => {
+test("Learn, series and filters lead to published spotlights", async ({ page, request }) => {
   await page.goto("/learn");
   const link = `a[href="${hub}"]`;
-  await expect(page.locator("footer").locator(link)).toBeVisible();
+  await expect(page.locator("main a[href='/after-hours']")).toBeVisible();
   await page.locator("main").locator(link).click();
   await expect(page).toHaveURL(hub);
   const cards = page.locator(".sos-lib__item");
@@ -94,9 +94,10 @@ test("readers can reach Sin Dept from sexual health and treatment articles", asy
   ]) {
     await page.goto(`/learn/${from}`);
     const path = `/learn/${to}`;
-    await page.locator(`[aria-label="Related reading"] a[href="${path}"]`).click();
+    await page.locator(".night-head a[href='/learn']").click();
+    await page.locator(`.moment-row[href="${path}"]`).click();
     await expect(page).toHaveURL(path);
-    await expect(page.locator(`article a[href="${hub}#miami-after-hours"]`)).toBeVisible();
+    await expect(page.locator(`article a[href="/after-hours#miami-after-hours"]`)).toBeVisible();
     expect(xml).toContain(path + "</loc>");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
@@ -116,8 +117,9 @@ test("Chemsex has its own hub, library filter and article return links", async (
   expect(await collection.getByRole("link").evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual(paths);
 
   await page.goto("/learn");
+  await page.locator(".library-filters summary").click();
   await page.getByRole("button", { name: "Chemsex" }).click();
-  const results = page.locator(".sos-lib__item");
+  const results = page.locator(".moment-row");
   await expect(results).toHaveCount(paths.length);
   expect(await results.evaluateAll(links => links.map(a => a.getAttribute("href")).sort())).toEqual([...paths].sort());
 
@@ -126,7 +128,7 @@ test("Chemsex has its own hub, library filter and article return links", async (
     expect(xml).toContain(path + "</loc>");
     await page.goto(path);
     const article = page.locator("article");
-    await expect(article.getByRole("link", { name: "Chemsex series" })).toHaveAttribute("href", hub + "#chemsex");
+    await expect(article.getByRole("link", { name: "After Hours" })).toHaveAttribute("href", "/after-hours#chemsex");
     await expect(article.locator(".journal-sources a").first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }

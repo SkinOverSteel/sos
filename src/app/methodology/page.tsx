@@ -28,7 +28,7 @@ const jsonLd = {
   publisher: { "@id": `${SITE.url}/#org` },
 };
 
-const signedOff = articles.filter(a => a.clinicianReview).length;
+const latestReview = articles.map(a => a.reviewed).sort().at(-1)!;
 
 export default function MethodologyPage() {
   return (
@@ -92,9 +92,9 @@ export default function MethodologyPage() {
           relationships. If the text changes later, the byline says so.
         </Prose>
         <Prose size="base">
-          {signedOff
-            ? `Clinicians have reviewed ${signedOff} of ${articles.length} articles. The rest have editorial review only.`
-            : "No clinician has signed off on an article yet. Every article has editorial review only."}
+          Latest article review by the editorial desk · <time dateTime={latestReview}>{new Date(latestReview).toLocaleDateString("en-US", {
+            month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
+          })}</time>
         </Prose>
       </Section>
 

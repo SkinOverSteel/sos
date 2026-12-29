@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths: { path: string; priority: number; changed: string }[] = [
     { path: "", priority: 1, changed: LIBRARY_CHANGED },
     { path: "/support", priority: 0.8, changed: PAGE_DATES["/support"] },
+    { path: "/after-hours", priority: 0.7, changed: latest(PAGE_DATES["/after-hours"], LIBRARY_CHANGED) },
     { path: "/learn", priority: 0.7, changed: LIBRARY_CHANGED },
     { path: "/reputation-vs-label", priority: 0.7, changed: latest(PAGE_DATES["/reputation-vs-label"], ...published.map(spotlightChanged)) },
     ...published.map(entry => ({ path: `/reputation-vs-label/${entry.slug}`, priority: 0.6, changed: spotlightChanged(entry) })),

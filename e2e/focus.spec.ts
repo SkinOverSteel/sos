@@ -34,13 +34,15 @@ test("inline prose links get the editorial focus ring", async ({ page }) => {
 
 test("components with their own focus treatment keep it", async ({ page }) => {
   await page.goto("/");
+  await page.keyboard.press("Tab");
   const hdr = await page.evaluate(() => {
-    const a = document.querySelector(".sos-header__link") as HTMLElement | null;
+    const a = document.querySelector(".night-link") as HTMLElement | null;
     if (!a) return null;
     a.focus();
     const cs = getComputedStyle(a);
     return { outline: cs.outlineStyle, hasShadow: cs.boxShadow !== "none" };
   });
   expect(hdr, "header link should exist").not.toBeNull();
-  expect(hdr!.hasShadow, "header link keeps its box-shadow focus ring").toBe(true);
+  expect(hdr!.hasShadow).toBe(false);
+  expect(hdr!.outline).toBe("solid");
 });

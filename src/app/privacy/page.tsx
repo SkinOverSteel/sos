@@ -7,12 +7,12 @@ import { Prose } from "@/components/Prose";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description: vaultEnabled()
-  ? "Learn what stays in your browser, what happens when you save a Log to Vault, how site analytics work and how to delete your data."
-  : "Learn what stays in your browser, what happens when you send a report or join the waitlist, how site analytics work and how to delete your data.",
+  ? "Learn what stays in your browser, what happens when you save a Log to Vault, how hosting works and how to delete your data."
+  : "Learn what stays in your browser, what happens when you send a report or join the waitlist, how hosting works and how to delete your data.",
   path: "/privacy",
 });
 
-const UPDATED = "December 28, 2026";
+const UPDATED = "December 29, 2026";
 const CONTACT = "privacy@skinoversteel.com";
 
 export default function PrivacyPage() {
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <div className="sos-card sos-card--deep" style={{ marginBottom: "8px" }}>
         <Prose size="base">
           The SHIM self-check and free testosterone calculator run in your browser. Their
-          results can stay there after the tab closes. ZIP searches, report
+          results can stay there after the tab closes. ZIP code searches, report
           submissions and waitlist signups work differently.
         </Prose>
       </div>
@@ -129,26 +129,10 @@ export default function PrivacyPage() {
         </Section>
       )}
 
-      <Section title="Analytics and server logs">
+      <Section title="Server logs">
         <Prose>
-          We use privacy-friendly, aggregate analytics (Vercel Analytics) to see
-          which pages get read. It also counts clicks on a small set of links:
-          the ones that lead to the lab checklists and the provider directory,
-          and outbound links to hormonepanel.com and directory providers. Those counts record
-          which link was used and on which page. We also count actions such as
-          running the testosterone calculator or pinning a lab or cost estimate for comparison.
-          Those events exclude lab values, results and prices. On the home,
-          library and tools landing pages, we also count broad ratings for
-          loading speed, responsiveness and layout stability. These ratings
-          exclude input values and clicked elements. We exclude the Log,{vault ? " Vault," : ""} appointment sheet,
-          Prep Packet, support, location tools and SHIM self-check
-          from page and event tracking. We strip query strings and fragments
-          from analytics page URLs. Vercel Analytics is
-          cookieless. It does not follow you across other sites, and it does
-          not build a profile of you. Like any website,
-          our host also keeps standard server logs, including IP addresses, to run
-          and protect the site; those are kept briefly and are not used to
-          identify you.
+          We use no third-party analytics or tracking cookies. Our hosting provider
+          keeps standard server logs, including IP addresses, to run and protect the site.
         </Prose>
       </Section>
 
@@ -191,7 +175,7 @@ export default function PrivacyPage() {
       <Section title="Where your data is handled">
         <Prose>
           Skin Over Steel is operated from the United States, and our providers
-          (Vercel for hosting and analytics, Buttondown for email) process data in
+          (Vercel for hosting, Buttondown for email) process data in
           the United States. If you sign up from outside the US, you are asking us
           to hold your email here.
         </Prose>

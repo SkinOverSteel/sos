@@ -143,7 +143,7 @@ export const hubFigures = {
 // Tool covers use the same palette of photographs and engraved plates.
 export type CoverArt = Frame | "clinical-signal" | "blood" | "flow";
 export const toolCovers: Record<string, CoverArt> = {
-  "erectile-function-score": "flow",
+  "shim": "flow",
   "free-testosterone": "blood",
   "assay-grader": "amber",
   "treatment-cost": "bill",

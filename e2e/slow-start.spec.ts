@@ -24,7 +24,7 @@ test("the map shows where keyboard focus is", async ({ page }) => {
   await page.keyboard.press("Tab");
   await map.focus();
   await expect(map).toHaveCSS("outline-style", "solid");
-  await expect(map).toHaveCSS("outline-width", "2px");
+  await expect(map).toHaveCSS("outline-width", "3px");
 });
 
 test("support prints sourced rescue doses that never delay the ER", async ({ page }) => {

@@ -124,8 +124,8 @@ export function GeoLayer({ project, region, zoom, labelPx, metros, left, right, 
     for (const { lon, lat, text, size } of candidates) {
       const [center, y] = project(lon, lat);
       const halfWidth = size * (text.length * 0.38 + 0.35);
-      // In regional views keep the full name inside the edge nearest its city.
-      const x = detail && center >= left && center <= right && halfWidth * 2 < right - left
+      // Keep visible cities inside the plot on both national and regional maps.
+      const x = center >= left && center <= right && halfWidth * 2 < right - left
         ? Math.max(left + halfWidth, Math.min(right - halfWidth, center))
         : center;
       if (placed.some(other => Math.abs(y - other.y) < labelPx * 1.35 &&

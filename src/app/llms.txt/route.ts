@@ -28,6 +28,11 @@ const GRADE_LABEL: Record<string, string> = {
 
 const CORE_PAGES: { path: string; label: string; note: string }[] = [
   {
+    path: "/after-hours",
+    label: "After Hours",
+    note: "Nightlife, sexual health and the morning after, with sources and evidence grades.",
+  },
+  {
     path: "/methodology",
     label: "How we review",
     note: "The public editorial standard: evidence grades, sourcing, corrections, and independence.",

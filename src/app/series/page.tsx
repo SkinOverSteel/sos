@@ -13,6 +13,7 @@ export default function Page() {
   return (
     <article className="sos-container reference-index">
       <h1 className="sos-h1">Article series</h1>
+      <p><a href="/after-hours">Read After Hours →</a></p>
       {(["clinical","situational"] as const).map(kind => <section key={kind}>
         <h2 className="sos-h2">{kind === "clinical" ? "Clinical" : "Situational"} series</h2>
         {seriesIds.filter(id => seriesDetails[id].kind === kind).map(id => {

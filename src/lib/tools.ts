@@ -16,7 +16,7 @@ export type Tool = {
 
 export const tools: Tool[] = [
   {
-    slug: "erectile-function-score",
+    slug: "shim",
     title: "SHIM score (IIEF-5)",
     blurb:
       "Answer five questions about erectile function. In about two minutes, you’ll have a score to discuss with your clinician.",

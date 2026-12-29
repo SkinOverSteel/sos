@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 test("short terms respect word boundaries and tool queries stay local", async ({page}) => {
-  await page.goto("/");
+  await page.goto("/learn");
   const requests: string[] = [];
   page.on("request", req => requests.push(req.url()));
   await page.getByRole("link",{name:"Search articles"}).click();
-  const input = page.getByRole("combobox");
-  const options = page.getByRole("option");
+  const input = page.getByRole("combobox",{name:"Search the library"});
+  const options = page.getByRole("listbox").getByRole("option");
   await page.getByRole("button",{name:"ED",exact:true}).click();
   await expect(options.first()).toBeVisible();
   await expect(options.first()).toHaveAttribute("href","/learn/erectile-function-signal");
@@ -46,18 +46,18 @@ test("topic collections link back from the library and every listed article", as
 
 test("brand and generic names find the same label and closing clears private terms", async ({page}) => {
   await page.setViewportSize({width:320,height:700});
-  await page.goto("/");
+  await page.goto("/learn");
   const open = page.getByRole("link",{name:"Search articles"});
   await open.click();
-  const box = page.getByRole("combobox");
-  const first = page.getByRole("option").first();
+  const box = page.getByRole("combobox",{name:"Search the library"});
+  const first = page.getByRole("listbox").getByRole("option").first();
   for (const name of ["Viagra","sildenafil"]) {
     await box.fill(name);
     await expect(first).toHaveAttribute("href","/reputation-vs-label/viagra");
   }
   await page.getByRole("button",{name:"Medications",exact:true}).click();
   await expect(box).toBeFocused();
-  await expect(page.getByRole("option")).toHaveCount(1);
+  await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(1);
   await box.press("Escape");
   await expect(open).toBeFocused();
   await open.click();
@@ -76,16 +76,16 @@ test("retry keeps the query in the dialog and recovers from a broken index", asy
     if (calls === 2) return route.fulfill({json:[{title:"Incomplete"}]});
     return route.continue();
   });
-  await page.goto("/");
+  await page.goto("/learn");
   await page.getByRole("link",{name:"Search articles"}).click();
-  const input = page.getByRole("combobox");
+  const input = page.getByRole("combobox",{name:"Search the library"});
   const retry = page.getByRole("button", {name:"Retry search"});
   await input.fill("fertility goals");
   await retry.click();
   await retry.click();
   await expect(input).toBeFocused();
   await expect(input).toHaveValue("fertility goals");
-  await expect(page.getByRole("option").first()).toHaveAttribute("href","/guides/trt-costs");
+  await expect(page.getByRole("listbox").getByRole("option").first()).toHaveAttribute("href","/guides/trt-costs");
   await input.press("Escape");
   await page.keyboard.press("/");
   await expect(input).toHaveValue("");

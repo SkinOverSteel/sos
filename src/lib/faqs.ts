@@ -9,6 +9,18 @@
 export type Faq = { q: string; a: string };
 
 export const faqs: Record<string, Faq[]> = {
+  "what-is-chemsex": [{
+    q: "What does chemsex mean?",
+    a: "It means intentionally using drugs in connection with sex. The term alone doesn’t tell you what someone took or what happened. [1]",
+  }],
+  "after-chemsex": [{
+    q: "When should I ask about possible HIV exposure?",
+    a: "Ask a clinician, urgent care service or emergency department right away. If HIV post-exposure prophylaxis is indicated, it must begin within 72 hours of exposure. Earlier is better. [1]",
+  }],
+  "chemsex-and-your-clinician": [{
+    q: "How can I bring this up at a visit?",
+    a: "You can start with what you remember, what you’re worried about and what you want help with. One opening is “I used drugs during sex and I’d like to talk about testing.” [2]",
+  }],
   "how-to-shave-beard-back": [
     {
       q: "Should I shave against the grain for a closer finish?",

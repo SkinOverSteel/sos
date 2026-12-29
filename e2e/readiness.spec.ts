@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-for (const slug of ["treatment-cost","free-testosterone","assay-grader","erectile-function-score"]) {
+for (const slug of ["treatment-cost","free-testosterone","assay-grader","shim"]) {
   test(slug+" rejects native submission while scripts are loading", async ({page}) => {
     let release!: () => void;
     const gate = new Promise<void>(resolve => { release = resolve; });
@@ -23,3 +23,8 @@ for (const slug of ["treatment-cost","free-testosterone","assay-grader","erectil
     await expect(form).not.toHaveAttribute("inert","");
   });
 }
+
+test("the former score route redirects to SHIM", async ({page}) => {
+  await page.goto("/tools/erectile-function-score");
+  await expect(page).toHaveURL("/tools/shim");
+});

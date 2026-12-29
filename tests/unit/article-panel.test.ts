@@ -7,20 +7,18 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { UtilityPanel } from "@/components/UtilityPanel";
 import { articles } from "@/lib/articles";
 
-test("homepage and all non-urgent article panels have one labelled ZIP field", () => {
+test("the care utility keeps its ZIP field and each story ends in one action", () => {
   const home = renderToStaticMarkup(createElement(UtilityPanel, { idPrefix: "home", headingHidden: true, steel: true }));
   expect(home).toContain('for="home-zip"');
   expect(home.match(/name="zip"/g)).toHaveLength(1);
   for (const { slug } of articles) {
     const html = renderToStaticMarkup(createElement(RelatedArticles, { slug }));
-    if (["overdose-on-a-night-out", "priapism-clock", "penile-injections", "stuck-cock-ring"].includes(slug)) {
-      expect(html).not.toContain('name="zip"');
-      continue;
+    expect(html).not.toContain("<input");
+    expect(html.match(/<a /g), slug).toHaveLength(1);
+    expect(html).toContain('class="next-reading"');
+    if (["overdose-on-a-night-out", "priapism-clock", "stuck-cock-ring"].includes(slug)) {
+      expect(html).toContain('href="/support"');
     }
-    expect(html).toContain(`for="article-${slug}-zip"`);
-    expect(html.match(/name="zip"/g)).toHaveLength(1);
-    expect(html).toContain(">ZIP code</label>");
-    expect(html).toContain('placeholder="75201"');
   }
 });
 

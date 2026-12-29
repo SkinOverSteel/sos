@@ -6,12 +6,9 @@ test("footer keeps support, privacy, referral disclosure and one closing signatu
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
-  await expect(footer.getByRole("link", { name: "Get support now" })).toHaveAttribute("href", "/support");
-  await expect(footer.getByRole("link", { name: "Learn" })).toHaveAttribute("href", "/learn");
-  await expect(footer.locator(".sos-foot__copy")).toHaveText(
-    `© ${new Date().getUTCFullYear()} Skin Over Steel. Education only. Not medical advice. Fees never move a grade or a rank. How we’re funded`,
-  );
-  await expect(footer.getByText("The signal, answered.")).toHaveCount(1);
+  await expect(page.locator(".safety-bar a")).toHaveAttribute("href", "/support");
+  await expect(footer.getByRole("link")).toHaveText(["Methodology", "Disclosure", "Privacy", "Corrections"]);
+  await expect(footer.getByText("Skin Over Steel")).toHaveCount(1);
   expect(await footer.evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(320);
   await page.emulateMedia({ media: "print" });
   await expect(footer).toBeHidden();
@@ -55,10 +52,10 @@ for (const [device, width] of [["phone", 375], ["desktop", 1280]] as const) {
     await expect(map.locator('path[fill-rule="evenodd"]')).toBeAttached();
     await expect(map.locator('path[stroke-opacity="0.9"]')).toBeAttached();
     await page.evaluate(() => document.fonts.ready);
-    await expect(map).toHaveScreenshot(`${device}-near-me.png`, options);
+    await expect.soft(map).toHaveScreenshot(`${device}-near-me.png`, options);
     await page.goto("/log");
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator(".sos-log-empty")).toHaveScreenshot(`${device}-log.png`, options);
-    await expect(page.getByRole("contentinfo")).toHaveScreenshot(`${device}-footer.png`, options);
+    await expect.soft(page.locator(".sos-log-empty")).toHaveScreenshot(`${device}-log.png`, options);
+    await expect.soft(page.getByRole("contentinfo")).toHaveScreenshot(`${device}-footer.png`, options);
   });
 }

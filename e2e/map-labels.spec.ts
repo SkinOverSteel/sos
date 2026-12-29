@@ -27,3 +27,18 @@ test("Texas keeps its westernmost city label inside the phone map", async ({ pag
     return label.left >= plot.left && label.right <= plot.right;
   })).toBe(true);
 });
+
+test("the national map keeps West Coast labels inside a narrow phone", async ({page}) => {
+  await page.setViewportSize({width: 375, height: 900});
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/near-me");
+  for (const name of ["Seattle", "Los Angeles"]) {
+    const city = page.locator(".map-plot text").filter({hasText: new RegExp("^"+name+"$", "i")});
+    await expect(city).toHaveCount(1);
+    await expect.poll(() => city.evaluate(node => {
+      const label = node.getBoundingClientRect();
+      const plot = node.closest("svg")!.getBoundingClientRect();
+      return label.left >= plot.left && label.right <= plot.right;
+    })).toBe(true);
+  }
+});

@@ -1,15 +1,14 @@
 import { EDITORIAL, editorialPath } from "@/lib/site";
 import { GRADES } from "@/lib/grade-definitions";
-import { ArticleArt } from "@/components/EditorialFrame";
-import { Figure } from "@/components/Figure";
-import { ReadingProgress } from "@/components/ReadingProgress";
 import Link from "next/link";
+import { Scene } from "./Scene";
+import { monthYear } from "./MomentRow";
+import { moments } from "@/lib/moments";
 import { articles } from "@/lib/articles";
 import { isoDate } from "@/lib/dates";
 import { clinicianReview, lastChanged } from "@/lib/review";
 import { ReviewStatus } from "@/components/ReviewStatus";
 import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
-import { plateFigures, plates } from "@/assets/brand/editorial";
 
 /**
  * Instrument-voice byline under an article H1: evidence grade, who reviewed it,
@@ -28,38 +27,27 @@ export function ArticleMeta({
   if (!a) throw new Error(`Missing article byline: ${slug}`);
 
   const changed = lastChanged(a);
-  const plate = plates[slug];
-  const plateFig = plate
-    ? plateFigures[slug as keyof typeof plateFigures]
-    : undefined;
-
+  const moment = moments[slug];
   return (
-    <div className="journal-byline">
-      <ReadingProgress />
-      <p className="journal-byline__deck">{a.deck}</p>
-      <p className="journal-byline__dates">By <Link prefetch={false} href={editorialPath}>{EDITORIAL.name}</Link></p>
-      <div className="review-strip">
-        <GradeChip grade={a.grade} note={gradeNote} />
-        <Link prefetch={false} href="/methodology">
-          Last reviewed <time dateTime={a.reviewed}>{isoDate(a.reviewed)}</time>
-        </Link>
-        <small>Published <time dateTime={a.published}>{isoDate(a.published)}</time>
-          {changed > a.reviewed && <> · Edited <time dateTime={changed}>{isoDate(changed)}</time></>}</small>
+    <>
+      <Scene slug={slug}><h1>{moment.title}</h1></Scene>
+      <div className="opening journal-byline">
+        <div className="review-strip">
+          <GradeChip grade={a.grade} note={gradeNote?.replace(" Editorial review, not a clinician sign-off.", "")} />
+          <Link prefetch={false} href="/methodology#who-reviews">
+            Reviewed <time dateTime={a.reviewed} title={isoDate(a.reviewed)}>{monthYear(a.reviewed)}</time>
+          </Link>
+        </div>
+        <p className="journal-byline__dates">By <Link prefetch={false} href={editorialPath}>{EDITORIAL.name}</Link>
+          {" · "}Published <time dateTime={a.published}>{isoDate(a.published)}</time>
+          {changed > a.reviewed && <> · Edited <time dateTime={changed}>{isoDate(changed)}</time></>}
+        </p>
+        <ReviewStatus review={clinicianReview(a)} />
+        <p className="journal-byline__deck">{moment.deck}</p>
+        <p>{moment.scene}</p>
+        <p className="dialogue">{moment.dialogue}</p>
       </div>
-      <ReviewStatus review={clinicianReview(a)} />
-      {plate && plateFig ? (
-        <Figure
-          src={`/editorial/${plate[0]}.webp`}
-          loading="eager"
-          alt={plateFig.alt}
-          width={1536}
-          height={plate[1]}
-          caption={plateFig.caption}
-        />
-      ) : (
-        <ArticleArt slug={slug} priority />
-      )}
-    </div>
+    </>
   );
 }
 

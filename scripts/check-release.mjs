@@ -64,9 +64,12 @@ try {
   };
   const press = name => page.getByRole("button", {name,exact:true}).click();
   await visit("/");
+  await expect(page.locator(".safety-bar a")).toHaveAttribute("href", "/support");
+  await page.getByRole("link", { name: /Open the library/ }).click();
+  await expect(page).toHaveURL(origin + "/learn");
   await expect(page.locator(".search-launch")).toHaveAttribute("aria-keyshortcuts","/");
   await page.keyboard.press("/");
-  const input = page.getByRole("combobox");
+  const input = page.getByRole("combobox", { name: "Search the library" });
   await input.fill("sildenafil");
   await expect(page.getByRole("option").first()).toHaveAttribute("href","/reputation-vs-label/viagra");
   await input.fill("free testosterone calculator");
@@ -90,7 +93,7 @@ try {
   await visit("/guides/trt-costs");
   const prompt = await page.locator("article.topic ul li").first().innerText();
   await page.getByRole("link", {name:"Choose these questions"}).click();
-  await expect(page.locator(".search-launch")).toHaveAttribute("aria-keyshortcuts","/");
+  await expect(page.locator(".safety-bar a")).toBeVisible();
   const question = page.getByLabel(prompt, {exact:true});
   await expect(question).toBeVisible();
   await expect(question).not.toBeChecked();

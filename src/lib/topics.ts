@@ -3,14 +3,14 @@
 export const topics = [
   {
     slug: "ed-heart-health",
-    preparation: ["Bring your SHIM score", "Complete the five questions and choose Print / save as PDF. Bring the result with a list of current medicines and any questions about recent changes.", "/tools/erectile-function-score", "Take the SHIM self-check"],
+    preparation: ["Bring your SHIM score", "Complete the five questions and choose Print / save as PDF. Bring the result with a list of current medicines and any questions about recent changes.", "/tools/shim", "Take the SHIM self-check"],
     title: "ED and heart health",
     description: "Explore erectile dysfunction and cardiovascular health, prepare for an evaluation and bring a private SHIM score to your appointment.",
     question: "My erections have changed. What should I ask about my heart health?",
     intro: "Write down when the change began, whether it varies by situation and which medicines you take. Bring any recent blood pressure or cholesterol results you already have.",
     articles: ["erectile-function-signal", "ed-workup", "training-for-erections"],
     prompts: ["Which cardiovascular risk factors should we review together?", "Would any of my current medicines affect the options we discuss?"],
-    action: "Take the SHIM self-check", href: "/tools/erectile-function-score",
+    action: "Take the SHIM self-check", href: "/tools/shim",
     extra: "Review the ED workup checklist", more: "/labs#ed-workup",
   },
   {
