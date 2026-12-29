@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("a short phone shows the opening answer or emergency action on every article", async ({ page, request }) => {
+test("a short phone shows the moment title or emergency action on every article", async ({ page, request }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 320, height: 640 });
   const sitemap = await (await request.get("/sitemap.xml")).text();
@@ -9,7 +9,7 @@ test("a short phone shows the opening answer or emergency action on every articl
   for (const path of paths) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
-    const opening = page.locator("article [role=alert], .journal-byline__deck").first();
+    const opening = page.locator("article [role=alert], .night-scene h1").first();
     await expect.soft(opening, path).toBeInViewport({ ratio: 1, timeout: 1000 });
     expect.soft(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320);
   }

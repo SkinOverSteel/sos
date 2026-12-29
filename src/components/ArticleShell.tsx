@@ -1,3 +1,4 @@
+import { articles } from "@/lib/articles";
 import { ArticleMeta } from "./ArticleMeta";
 import { RelatedArticles } from "./RelatedArticles";
 import { EmergencyNotice } from "./EmergencyNotice";
@@ -72,6 +73,7 @@ export function ArticleShell({ toc, slug, children, className = "sos-article" }:
   const nodes = Children.toArray(children);
   const header = nodes.findIndex(node => isValidElement(node) && node.type === ArticleMeta);
   if (slug && header >= 0) {
+    const series = articles.find(a => a.slug === slug)?.afterHoursSeries;
     const schema = nodes.filter(node => isValidElement(node) && node.type === JsonLd);
     const body = nodes.slice(header + 1).filter(node =>
       !isValidElement(node) || (node.type !== MorseSOS && node.type !== RelatedArticles && node.type !== JsonLd));
@@ -85,6 +87,7 @@ export function ArticleShell({ toc, slug, children, className = "sos-article" }:
       <div className="night-paper">
         <div className={className + " sos-reading__body"}>
           <Breadcrumbs slug={slug} />
+          {series && <a className="series-return" href={`/after-hours#${series}`}>After Hours</a>}
           {prepareBody(body, toc ? undefined : items, slug)}
           {references}
           <RelatedArticles slug={slug} />

@@ -14,7 +14,7 @@ export type SafeAnalyticsEvent =
 // Exclude sensitive surfaces even when a shared navigation link is clicked.
 export function canTrackPath(path: string): boolean {
   if (path.includes("%") || path.includes("//")) return false;
-  return !/^\/(log|vault|prep-packet|support|near-me|map|tools\/(appointment-sheet|erectile-function-score))(\/|$)/i.test(path);
+  return !/^\/(log|vault|prep-packet|support|near-me|map|tools\/(appointment-sheet|shim|erectile-function-score))(\/|$)/i.test(path);
 }
 
 export const filterAnalytics: BeforeSend = (event) => {

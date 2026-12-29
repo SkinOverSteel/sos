@@ -1,7 +1,7 @@
 /* The safety bar keeps its own space at the end of the document.
    Its measured height is also reserved when tabbing or following a fragment. */
 @media screen {
-  html[data-theme="dark"] {
+  html[data-theme="dark"] body.night {
     --journal-paper:#0b0f14;
     --journal-panel:#121820;
     --journal-ink:#f2ede6;
@@ -42,15 +42,15 @@
     display:flex; align-items:center; justify-content:space-between; gap:clamp(1rem,3.3vw,3.5rem);
   }
   .night-head .night-width { min-height:calc(var(--mast) - 1px); }
-  .night-head a,.night-foot a { display:flex; align-items:center; min-height:44px; color:#f2ede6; font:500 1rem/1.2 var(--sos-sans); text-decoration:none; }
-  .night-head a[aria-current],.night-head a:hover,.night-foot a:hover { color:#e8a06a; text-decoration:underline; text-underline-offset:.4em; }
+  .night .night-head a,.night .night-foot a { display:flex; align-items:center; min-height:44px; color:#f2ede6; font:500 1rem/1.2 var(--sos-sans); text-decoration:none; }
+  .night .night-head a[aria-current],.night .night-head a:hover,.night .night-foot a:hover { color:#e8a06a; text-decoration:underline; text-underline-offset:.4em; }
   .night-foot { padding:2.75rem 0; border-top:1px solid var(--sos-line); margin-top:5rem; flex-wrap:wrap; }
   .night-foot nav,.tool-paths { flex-wrap:wrap; }
-  .night-foot a { font-size:.9rem;color:#acb5bf; }
+  .night .night-foot a { font-size:.9rem;color:#acb5bf; }
   .safety-bar { position:sticky; bottom:0; z-index:100; border-top:1px solid #68332f; background:#0b0f14; padding-bottom:env(safe-area-inset-bottom); max-height:42dvh; overflow:auto; }
-  .safety-bar a {
+  html body.night .safety-bar a {
     display:block; padding:.85rem 1rem; text-align:center; font:500 clamp(.84rem,1.2vw,1rem)/1.4 var(--sos-sans);
-    color:#ff4a3d; text-decoration:none;
+    color:#ff4a3d!important; text-decoration:none;
   }
   .safety-bar a:focus-visible { outline-offset:-4px; }
   .safety-bar strong { font-weight:650; text-decoration:underline; text-underline-offset:.18em; }
@@ -102,6 +102,7 @@
   .night-strip>a { grid-column:2; color:#f2ede6; font:400 1.6rem/1.3 var(--sos-serif); text-decoration:none; border-bottom:1px solid #353c45; padding-bottom:1rem; }
   .night-strip>a:hover { color:#e8a06a; }
   .instruments>a { font:400 1.05rem/1.5 var(--sos-sans); }
+  .appointment-sheet :is(input,select,textarea,div,section) { max-width:100%; min-width:0; }
   .night-index { padding-block:4rem; }
   .night-index h1 { margin-bottom:1.5rem; }
   .night-index section { margin-top:3rem; }
@@ -128,22 +129,25 @@
     --sos-e0:#f0e9de; --sos-e1:#f0e9de; --sos-e2:#f0e9de; --sos-e3:#e8dfd3;
     --sos-text-hi:#1c1f22; --sos-text-md:#3a3f45; --sos-text-lo:#474f57;
     --sos-line:#d8cfc0; --sos-line-soft:#d8cfc0; --sos-copper:#783d12; --sos-mark:#b4611f;
-    --sos-emergency:#962016; --sos-grade-established:#22523c; --sos-grade-emerging:#624008;
+    --sos-copper-hot:#783d12; --sos-emergency-hot:#962016; --sos-emergency:#962016; --sos-grade-established:#22523c; --sos-grade-emerging:#624008;
     --sos-grade-anecdote:#474f57; --sos-grade-high-risk:#962016;
     background:#f0e9de; color:#3a3f45; border-radius:3px;
     padding:clamp(2rem,5vw,4rem) clamp(1.15rem,4vw,3rem); max-width:816px; margin:auto;
     font:400 1.24rem/1.6 var(--sos-serif); overflow-wrap:anywhere;
   }
+  .night .night-paper .series-return { display:inline-block; margin-bottom:1rem; color:#783d12; }
   .night .night-paper .sos-reading__body { width:100%; max-width:min(68ch,720px); padding:0; margin:auto; }
   .night .night-paper :is(h2,h3,.sos-h2) { font-family:var(--sos-serif); color:#1c1f22; text-transform:none; line-height:1.15; }
   .night .night-paper .sos-prose { font:400 1.24rem/1.6 var(--sos-serif); }
+  .night .night-paper :is(.sos-note,.sos-kicker,.sos-callout__label) { color:#474f57; }
+  .night .night-paper .sos-callout--alert .sos-callout__label { color:#962016; }
   .night .night-paper :focus-visible { outline-offset:2px; box-shadow:0 0 0 5px #1c1f22!important; }
   .next-reading { display:block; margin-top:2rem; border-top:1px solid #b4611f; padding-top:1.5rem; color:#783d12; }
   @media (max-width:760px) {
-    html[data-theme="dark"] { --mast:6.2rem; }
+    html[data-theme="dark"] body.night { --mast:6.2rem; }
     .night-head .night-width { flex-direction:column; align-items:start; justify-content:center; gap:0; }
     .night-head nav { width:100%; gap:.35rem; }
-    .night-head nav a { font-size:clamp(.79rem,3.7vw,.95rem); }
+    .night .night-head nav a { font-size:clamp(.79rem,3.7vw,.95rem); }
     .night-head .sos-emblem { width:46px; }
     .night .night-credit { font-size:.73rem; max-width:38ch; }
     .cover .scene-photo { object-position:50% 75%; }

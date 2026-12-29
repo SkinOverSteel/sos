@@ -35,7 +35,7 @@ test("inline prose links get the editorial focus ring", async ({ page }) => {
 test("components with their own focus treatment keep it", async ({ page }) => {
   await page.goto("/");
   const hdr = await page.evaluate(() => {
-    const a = document.querySelector(".sos-header__link") as HTMLElement | null;
+    const a = document.querySelector(".night-link") as HTMLElement | null;
     if (!a) return null;
     a.focus();
     const cs = getComputedStyle(a);

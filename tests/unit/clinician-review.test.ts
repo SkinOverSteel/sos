@@ -28,10 +28,10 @@ test("published reviewers carry a complete public record", () => {
   }
 });
 
-test("no sign-off renders as editorial review, never as medical review", () => {
+test("no sign-off leaves the optional medical byline empty", () => {
   expect(clinicianReview({ slug: "sample" }, [fixture])).toBeNull();
   const html = renderToStaticMarkup(createElement(ReviewStatus, { review: null }));
-  expect(html).toContain("Editorial review, no clinician credited.");
+  expect(html).toBe("");
   expect(html).not.toContain("Medically reviewed");
 });
 

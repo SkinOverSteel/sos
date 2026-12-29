@@ -10,8 +10,12 @@ import About from "@/app/about/layout";
 import Methodology from "@/app/methodology/layout";
 import Series from "@/app/reputation-vs-label/layout";
 
-test("reading pages lead with one hidden Morse 01 divider", () => {
-  for (const Layout of [Learn, Guides, About, Methodology, Series]) {
+test("Learn lets the scene reach both edges without a paper wrapper", () => {
+  expect(renderToStaticMarkup(createElement(Learn, null, createElement("main")))).toBe("<main></main>");
+});
+
+test("reference pages lead with one hidden Morse 01 divider", () => {
+  for (const Layout of [Guides, About, Methodology, Series]) {
     const html = renderToStaticMarkup(createElement(Layout, null, createElement("main")));
     expect(html.match(/class="sos-seam" aria-hidden="true"/g)).toHaveLength(1);
     expect(html.match(/sos-seam__(dash|dot)/g)?.map(mark => mark.endsWith("dot") ? "." : "-").join("")).toBe("-----.----");

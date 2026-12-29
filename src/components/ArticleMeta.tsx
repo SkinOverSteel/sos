@@ -31,7 +31,7 @@ export function ArticleMeta({
   return (
     <>
       <Scene slug={slug}><h1>{moment.title}</h1></Scene>
-      <div className="opening">
+      <div className="opening journal-byline">
         <div className="review-strip">
           <GradeChip grade={a.grade} note={gradeNote?.replace(" Editorial review, not a clinician sign-off.", "")} />
           <Link prefetch={false} href="/methodology#who-reviews">

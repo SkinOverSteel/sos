@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 /**
  * Payload budget for the front door. The homepage is static HTML, one CSS
- * file, the fonts, a static map image and the framework runtime. Nothing
+ * file, the fonts, a single room photograph and the framework runtime. Nothing
  * page-specific from elsewhere should ride along: the hex map and the Log
  * tool are split into on-demand chunks precisely so that linking to them
  * from the header does not pull them onto every page.
@@ -66,7 +66,7 @@ for (const width of [390, 1440]) {
       "/reputation-vs-label", "/reputation-vs-label/xyrem",
     ]) {
       await page.goto(path);
-      await expect(page.locator('a[aria-keyshortcuts="/"]')).toBeVisible();
+      await expect(page.locator('.safety-bar a')).toBeVisible();
       // Let IntersectionObserver see inline links, the reading list and the footer.
       await page.evaluate(async () => {
         const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -76,7 +76,7 @@ for (const width of [390, 1440]) {
           await frame();
         }
       });
-      await page.getByRole("contentinfo").getByText(/Fees never move/).hover();
+      await page.getByRole("contentinfo").getByText("Disclosure").hover();
       await page.waitForLoadState("networkidle");
       expect(paths, `Unexpected route downloads while reading ${path}`).toEqual([]);
     }
@@ -109,8 +109,8 @@ test("map and article links navigate on demand, including series fragments", asy
   await expect(page.locator("h1")).toContainText("Dallas");
 
   await page.goto("/learn/alcohol-exception");
-  await page.locator('article a[href="/reputation-vs-label#miami-after-hours"]').click();
-  await expect(page).toHaveURL(/\/reputation-vs-label#miami-after-hours$/);
+  await page.locator('article a[href="/after-hours#miami-after-hours"]').click();
+  await expect(page).toHaveURL(/\/after-hours#miami-after-hours$/);
   await expect(page.locator("#miami-after-hours")).toBeInViewport();
 });
 
@@ -127,7 +127,7 @@ for (const width of [390, 1440]) {
       const entries = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
       const total = (pattern: RegExp) => entries.filter(e => pattern.test(e.name))
         .reduce((sum, entry) => sum + entry.decodedBodySize, 0);
-      return { fonts: total(/\.woff2$/), plate: total(/heart-steel/), css: total(/\.css$/) };
+      return { fonts: total(/\.woff2$/), plate: total(/after-hours\.jpg/), css: total(/\.css$/) };
     });
     expect(sizes.fonts).toBeGreaterThan(0);
     expect(sizes.fonts).toBeLessThan(290 * 1024);
@@ -135,6 +135,7 @@ for (const width of [390, 1440]) {
     expect(sizes.plate).toBeLessThan(32 * 1024);
     expect(sizes.css).toBeLessThan(155 * 1024);
     expect(indexes).toHaveLength(0);
+    await page.goto("/learn");
     await page.getByRole("link", { name: "Search articles" }).click();
     await page.getByRole("combobox").fill("testosterone");
     await expect(page.getByRole("option").first()).toBeVisible();

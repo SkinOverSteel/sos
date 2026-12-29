@@ -1,3 +1,4 @@
+import { ArticleSearch } from "@/components/ArticleSearch";
 import { pageMetadata } from "@/lib/page-metadata";
 import { articles } from "@/lib/articles";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,6 +19,7 @@ export default function LearnHub() {
     <JsonLd data={learnHubJsonLd()} />
     <h1>The library</h1>
     <nav className="tool-paths" aria-label="More reading">
+      <ArticleSearch />
       <a href="/after-hours">After Hours →</a><a href="/series">Series →</a>
       <a href="/methodology">How we grade evidence →</a>
     </nav>

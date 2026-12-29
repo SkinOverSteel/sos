@@ -48,7 +48,7 @@ const startingPoints = new Map([
   ["low testosterone", "/learn/testosterone-therapy"],
   ["free testosterone", "/tools/free-testosterone"],
   ["trt", "/learn/testosterone-therapy"],
-  ["shim", "/tools/erectile-function-score"],
+  ["shim", "/tools/shim"],
 ]);
 
 // Reuse only the published vocabulary, never a visitor's search terms.

@@ -17,7 +17,7 @@ export function PrimaryNav() {
   return (
     <nav aria-label="Primary">
       {sections.map(([href, label]) => (
-        <Link key={href} href={href} prefetch={false}
+        <Link className="night-link" key={href} href={href} prefetch={false}
           aria-current={pathname === href ? "page" : section === href ? "location" : undefined}>
           {label}
         </Link>
