@@ -15,11 +15,8 @@ import { EmptyState } from "@/components/EmptyState";
 import { Prose } from "@/components/Prose";
 
 /**
- * The library, browsable. A flat column of identical cards for every article
- * made the reader scroll blind; this groups them by section in reading order,
- * lets them narrow by section, series, evidence grade, or a word in the title, and
- * keeps every row compact enough to scan. Everything renders on the server
- * with no filter applied, so the page works (and indexes) without JS.
+ * Render the full reading order on the server. Hydration enables private
+ * search, sorting and filters without putting the query in a URL.
  */
 
 /** Moments for the sections: why → how to look → what's wrong → what to do → how to buy it safely. */
@@ -94,7 +91,6 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
 
   const isFiltered = section !== "all" || grade !== "all" || series !== "all" || needle !== "";
 
-  // On wide screens the controls remain in reach while the list scrolls.
   function showFirstResult() {
     const list = library.current;
     if (list && window.matchMedia("(min-width: 936px)").matches && list.getBoundingClientRect().top < 0) list.scrollIntoView();
@@ -112,13 +108,6 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
   return (
     <div id="library" className="sos-lib" ref={library}>
       <div className="sos-lib__controls" inert={!ready}>
-        <label className="flex items-center justify-between gap-2 mb-3">Sort
-          <select value={sort} onChange={e => { showFirstResult(); setSort(e.target.value); }}>
-            <option value="reading">Reading order</option>
-            <option value="review">Review date</option>
-            <option value="grade">Grade</option>
-          </select>
-        </label>
         <div className="sos-lib__search">
           <label htmlFor={searchId} className="sos-label">
             Find an article
@@ -136,57 +125,69 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
           />
         </div>
 
-        <div className="sos-lib__chips" role="group" aria-label="Filter by section">
-          <button
-            type="button"
-            className="sos-chip"
-            aria-pressed={section === "all"}
-            onClick={() => { showFirstResult(); setSection("all"); }}
-          >
-            All sections <b>{articles.length}</b>
-          </button>
-          {sections.map((s) => (
+        <details className="library-filters">
+          <summary>Filter and sort</summary>
+          <label className="flex items-center justify-between gap-2 mb-3">Sort
+            <select value={sort} onChange={e => { showFirstResult(); setSort(e.target.value); }}>
+              <option value="reading">Reading order</option>
+              <option value="review">Review date</option>
+              <option value="grade">Grade</option>
+            </select>
+          </label>
+          <div className="sos-lib__chips" role="group" aria-label="Filter by section">
             <button
-              key={s.name}
               type="button"
               className="sos-chip"
-              aria-pressed={section === s.name}
-              onClick={() => { showFirstResult(); setSection(section === s.name ? "all" : s.name); }}
+              aria-pressed={section === "all"}
+              onClick={() => { showFirstResult(); setSection("all"); }}
             >
-              {s.name} <b>{s.count}</b>
+              All sections <b>{articles.length}</b>
             </button>
-          ))}
-        </div>
-
-        <div className="sos-lib__chips" role="group" aria-label="Filter by series">
-          <Link prefetch={false} href="/series">Browse series</Link>
-          {(["all", ...seriesIds] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="sos-chip"
-              aria-pressed={series === id}
-              onClick={() => { showFirstResult(); setSeries(series === id ? "all" : id); }}
-            >
-              {id === "all" ? "All" : seriesLabels[id]}
-            </button>
-          ))}
-        </div>
-
-        <div className="sos-lib__row">
-          <div className="sos-seg" role="group" aria-label="Filter by evidence grade">
-            {GRADES.map((g) => (
+            {sections.map((s) => (
               <button
-                key={g.value}
+                key={s.name}
                 type="button"
-                aria-pressed={grade === g.value}
-                onClick={() => { showFirstResult(); setGrade(g.value); }}
+                className="sos-chip"
+                aria-pressed={section === s.name}
+                onClick={() => { showFirstResult(); setSection(section === s.name ? "all" : s.name); }}
               >
-                {g.value !== "all" && <EvidenceMark grade={g.value} />}
-                {g.label} ({articles.filter(a => g.value === "all" || a.grade === g.value).length})
+                {s.name} <b>{s.count}</b>
               </button>
             ))}
           </div>
+
+          <div className="sos-lib__chips" role="group" aria-label="Filter by series">
+            <Link prefetch={false} href="/series">Browse series</Link>
+            {(["all", ...seriesIds] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="sos-chip"
+                aria-pressed={series === id}
+                onClick={() => { showFirstResult(); setSeries(series === id ? "all" : id); }}
+              >
+                {id === "all" ? "All" : seriesLabels[id]}
+              </button>
+            ))}
+          </div>
+
+          <div className="sos-lib__row">
+            <div className="sos-seg" role="group" aria-label="Filter by evidence grade">
+              {GRADES.map((g) => (
+                <button
+                  key={g.value}
+                  type="button"
+                  aria-pressed={grade === g.value}
+                  onClick={() => { showFirstResult(); setGrade(g.value); }}
+                >
+                  {g.value !== "all" && <EvidenceMark grade={g.value} />}
+                  {g.label} ({articles.filter(a => g.value === "all" || a.grade === g.value).length})
+                </button>
+              ))}
+            </div>
+          </div>
+        </details>
+        <div className="sos-lib__row">
           <p id={countId} className="sos-note sos-lib__count" aria-live="polite">
             {filtered.length === articles.length
               ? `${articles.length} articles`
@@ -224,9 +225,11 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
                 <h2 id={`lib-${slugify(name)}`} className="sos-h2">
                   {name}
                 </h2>
-                <span className="sos-note">
-                  {list.length} {list.length === 1 ? "article" : "articles"}
-                </span>
+                {groups.length > 1 && (
+                  <span className="sos-note">
+                    {list.length} {list.length === 1 ? "article" : "articles"}
+                  </span>
+                )}
               </div>
               <ul className="sos-lib__list">
                 {list.map(a => (

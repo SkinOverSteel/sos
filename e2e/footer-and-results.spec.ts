@@ -61,12 +61,12 @@ for (const [device, width] of [["phone", 375], ["desktop", 1280]] as const) {
   });
 }
 
-// Temporary review output for this redesign. Only the seven public UI fixtures,
+// Temporary review output for this redesign. Only the national map fixture,
 // on the runner's first attempt, with synthetic map data and an empty Log.
 test.afterEach(async ({}, info) => {
   if (info.retry !== 0 || !info.title.includes("visual regression")) return;
   for (const file of readdirSync(info.outputDir)) {
-    const name = /^(phone|desktop)-(navigation|takeaways|sources|score-bands|near-me|log|footer)-actual\.png$/.exec(file);
+    const name = /^(phone)-(near-me)-actual\.png$/.exec(file);
     if (!name) continue;
     const bytes = readFileSync(info.outputPath(file)).toString("base64");
     for (let i = 0; i < bytes.length; i += 4096) {

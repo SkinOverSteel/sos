@@ -46,6 +46,9 @@ test("grade filters work with a keyboard and reset to the full Journal", async (
   await page.goto("/learn#library");
   const articles = page.locator(".moment-row");
   const count = await articles.count();
+  const filters = page.locator(".library-filters summary");
+  await expect(filters).toHaveText("Filter and sort");
+  await filters.press("Enter");
   const controls = page.getByRole("group", { name: "Filter by evidence grade" });
   const emerging = controls.getByRole("button", { name: "Emerging" });
   await expect(emerging.locator("svg")).toHaveAttribute("aria-hidden", "true");
@@ -65,6 +68,9 @@ test("grade filters work with a keyboard and reset to the full Journal", async (
 test("the Journal and tools directory fit a narrow phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/learn#library");
+  await expect(page.locator(".moment-row").first()).toBeInViewport();
+  await page.locator(".library-filters summary").click();
+  await expect(page.getByRole("group", { name: "Filter by section" })).toBeVisible();
   for (const button of await page.locator(".sos-lib__controls button").all()) {
     expect(await button.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   }

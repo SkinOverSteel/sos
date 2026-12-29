@@ -1,4 +1,3 @@
-import { readdirSync, readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
 test("primary navigation identifies the current page or parent section", async ({ page }) => {
@@ -100,18 +99,4 @@ test("a blocked packet write keeps the SHIM result printable without claiming a 
   await expect(page.getByText(/browser couldn’t save/)).toBeVisible();
   await expect(page.getByText(/SHIM score added/)).toHaveCount(0);
   await expect(page.locator(".sos-letterhead")).toContainText("15");
-});
-
-// Temporary review output for this redesign. Only the seven public UI fixtures,
-// on the runner's first attempt, with synthetic map data and an empty Log.
-test.afterEach(async ({}, info) => {
-  if (info.retry !== 0 || !info.title.includes("visual regression")) return;
-  for (const file of readdirSync(info.outputDir)) {
-    const name = /^(phone|desktop)-(navigation|takeaways|sources|score-bands|near-me|log|footer)-actual\.png$/.exec(file);
-    if (!name) continue;
-    const bytes = readFileSync(info.outputPath(file)).toString("base64");
-    for (let i = 0; i < bytes.length; i += 4096) {
-      console.log("UI-PNG", name[1]+"-"+name[2], i, bytes.slice(i, i+4096));
-    }
-  }
 });

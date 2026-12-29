@@ -112,6 +112,8 @@
   .tool-paths { justify-content:start; margin-block:2rem; }
   .night-index .sos-lib,.night-index .sos-lib__list { display:block; }
   .night-index .sos-lib .sos-lib__controls { position:static; max-height:none; overflow:visible; }
+  .library-filters summary { padding:.75rem 0; min-height:44px; color:var(--sos-copper); }
+  .library-filters .sos-lib__chips { margin-block:1rem; }
   .night-index .sos-lib__list li { border:0; }
   .night-index .sos-lib__head { margin-top:2rem; }
   .night-index .sos-lib__head h2 { margin:0; }
