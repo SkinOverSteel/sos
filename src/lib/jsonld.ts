@@ -1,5 +1,7 @@
 import { SITE, editorialEntity } from "@/lib/site";
-import { articleCount, articles } from "@/lib/articles";
+import { momentGroups } from "./moment-groups";
+import { moments } from "./moments";
+import { articles } from "@/lib/articles";
 import { related } from "@/lib/related";
 import { DIRECTORY_CHANGED, LIBRARY_CHANGED } from "@/lib/last-modified";
 import { PAGE_DATES } from "@/lib/page-dates";
@@ -165,12 +167,24 @@ export function learnHubJsonLd() {
     publisher: ORG_REF,
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: articleCount,
-      itemListElement: articles.map((a, i) => ({
+      numberOfItems: momentGroups.length,
+      itemListElement: momentGroups.map(({ id, name, slugs }, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        url: `${SITE.url}/learn/${a.slug}`,
-        name: a.title,
+        name,
+        url: `${SITE.url}/learn#${id}`,
+        item: {
+          "@type": "ItemList",
+          "@id": `${SITE.url}/learn#${id}`,
+          name,
+          numberOfItems: slugs.length,
+          itemListElement: slugs.map((slug, j) => ({
+            "@type": "ListItem",
+            position: j + 1,
+            name: moments[slug].title,
+            url: `${SITE.url}/learn/${slug}`,
+          })),
+        },
       })),
     },
   };

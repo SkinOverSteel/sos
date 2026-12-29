@@ -3,6 +3,7 @@
 import { matchesArticle } from "@/lib/article-search";
 import { useId, useMemo, useRef, useState } from "react";
 import { MomentRow } from "./MomentRow";
+import { momentGroups } from "@/lib/moment-groups";
 import { moments } from "@/lib/moments";
 import { useReady } from "./ReadyForm";
 import Link from "next/link";
@@ -68,7 +69,9 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         .filter((a) => section === "all" || a.section === section)
         .filter((a) => series === "all" || a.afterHoursSeries === series)
         .filter((a) => grade === "all" || a.grade === grade)
-        .filter(a => matchesArticle(a, needle) || moments[a.slug].title.toLowerCase().includes(needle))
+        .filter(a => matchesArticle(a, needle) ||
+          [moments[a.slug].title, moments[a.slug].query, moments[a.slug].deck]
+            .some(text => text.toLowerCase().includes(needle)))
         .slice()
         .sort(
           (a, b) =>
@@ -79,14 +82,13 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
   );
 
   const groups = useMemo(() => {
-    const m = new Map<string, Article[]>();
-    for (const a of filtered) {
-      const group = sort === "review" ? "Latest reviews" : sort === "grade" ? evidence[a.grade].label : "Moments";
-      const list = m.get(group);
-      if (list) list.push(a);
-      else m.set(group, [a]);
-    }
-    return [...m.entries()];
+    const bySlug = new Map(filtered.map(a => [a.slug, a]));
+    return momentGroups.map(({ id, name, slugs }) => ({
+      id, name,
+      list: sort === "reading"
+        ? slugs.flatMap(slug => bySlug.get(slug) ?? [])
+        : filtered.filter(a => slugs.includes(a.slug)),
+    })).filter(group => group.list.length);
   }, [filtered, sort]);
 
   const isFiltered = section !== "all" || grade !== "all" || series !== "all" || needle !== "";
@@ -219,11 +221,11 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
             </p>
           </EmptyState>
         ) : (
-          groups.map(([name, list]) => (
-            <section key={name} className="sos-lib__group" aria-labelledby={`lib-${slugify(name)}`}>
+          groups.map(({id, name, list}) => (
+            <section key={id} id={id} className="sos-lib__group" aria-labelledby={`lib-${id}`}>
               <div className="sos-lib__head">
-                <h2 id={`lib-${slugify(name)}`} className="sos-h2">
-                  {name}
+                <h2 id={`lib-${id}`} className="sos-h2">
+                  <a href={`#${id}`}>{name}</a>
                 </h2>
                 {groups.length > 1 && (
                   <span className="sos-note">
@@ -242,8 +244,4 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
       </div>
     </div>
   );
-}
-
-function slugify(s: string) {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
