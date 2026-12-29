@@ -11,6 +11,6 @@ test("the editorial desk page lists articles and those links resolve", async ({ 
   const response = await page.goto(href!);
   expect(response?.ok()).toBe(true);
   await expect(page.locator(".journal-byline a[href='/authors/editorial-desk']")).toHaveText(
-    "Skin Over Steel editorial desk",
+    "editorial desk",
   );
 });

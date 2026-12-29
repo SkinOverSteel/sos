@@ -16,10 +16,10 @@ test("every Learn article renders the byline and the grade explainer", async ({ 
     expect(response?.ok(), path).toBe(true);
     const byline = page.locator(".journal-byline");
     await expect(byline.locator('a[href="/authors/editorial-desk"]'), path).toHaveText(
-      "Skin Over Steel editorial desk",
+      "editorial desk",
     );
     await expect(byline.locator(".journal-byline__dates").first(), path).toContainText(
-      "By Skin Over Steel editorial desk",
+      "By the editorial desk",
     );
     const explainer = byline.locator("details.grade-context");
     await expect(explainer.locator("summary"), path).toHaveText(/^(Established|Emerging|Anecdote|High risk)$/i);
