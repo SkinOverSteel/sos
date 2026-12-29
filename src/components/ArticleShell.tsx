@@ -89,6 +89,7 @@ export function ArticleShell({ toc, slug, children, className = "sos-article" }:
         <div className={className + " sos-reading__body"}>
           <Breadcrumbs slug={slug} />
           {topics.filter(t => t.articles.includes(slug)).map(t => <a key={t.slug} href={topicPath(t)} className="series-return">{t.title}</a>)}
+          {slug === "miami-vegas-after-dark" && <Link prefetch={false} className="series-return" href="/reputation-vs-label#sin-dept">Sin Dept.</Link>}
           {series && <a className="series-return" href={`/after-hours#${series}`}>After Hours</a>}
           {prepareBody(body, toc ? undefined : items, slug)}
           {references}

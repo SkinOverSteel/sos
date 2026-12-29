@@ -63,7 +63,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/tools/erectile-function-score", destination: "/tools/shim", permanent: true },
       {
         // Consolidated into the enhancement map (2026-08-04).
         source: "/learn/jelqing-and-peptides",

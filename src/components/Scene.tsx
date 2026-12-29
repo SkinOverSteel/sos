@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { frames, panoramas } from "@/assets/brand/editorial";
 
 export function Scene({slug, children}: {slug?: string; children: ReactNode}) {
-  const frame = slug && frames[slug];
+  const frame = slug === "sleep-and-erections" ? undefined : slug && frames[slug];
   const wide = panoramas.some(name => name === frame);
   const cover = !slug;
   return (

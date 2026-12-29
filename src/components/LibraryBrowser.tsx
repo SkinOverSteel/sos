@@ -76,8 +76,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         .sort(
           (a, b) =>
             sort === "review" ? b.reviewed.localeCompare(a.reviewed) :
-            sort === "grade" ? GRADES.findIndex(g => g.value === a.grade) - GRADES.findIndex(g => g.value === b.grade) :
-            0,
+            sort === "grade" ? GRADES.findIndex(g => g.value === a.grade) - GRADES.findIndex(g => g.value === b.grade) : 0,
         ),
     [articles, section, grade, series, needle, sort],
   );

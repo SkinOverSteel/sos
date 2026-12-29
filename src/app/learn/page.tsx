@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { topics, topicPath } from "@/lib/topics";
 import { ArticleSearch } from "@/components/ArticleSearch";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -21,9 +22,9 @@ export default function LearnHub() {
     <h1>The library</h1>
     <nav className="tool-paths" aria-label="More reading">
       <ArticleSearch />
-      <a href="/after-hours">After Hours →</a><a href="/series">Series →</a>
-      <a href="/reputation-vs-label">Reputation vs. Label →</a>
-      <a href="/methodology">How we grade evidence →</a>
+      <Link prefetch={false} href="/after-hours">After Hours →</Link><Link prefetch={false} href="/series">Series →</Link>
+      <Link prefetch={false} href="/reputation-vs-label">Reputation vs. Label →</Link>
+      <Link prefetch={false} href="/methodology">How we grade evidence →</Link>
     </nav>
     <details id="topics">
       <summary>Topic guides</summary>

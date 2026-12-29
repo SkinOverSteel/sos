@@ -122,7 +122,12 @@
   .opening .journal-byline__dates { margin:.8rem 0 2rem; color:#acb5bf; }
   .opening .journal-byline__deck { margin:1.75rem 0; color:#f2ede6; }
   .opening .dialogue { margin-top:.6rem; color:#f2ede6; font-style:italic; }
-  .opening details[open] { flex-basis:100%; }
+  .night .opening .review-strip { flex-direction:row; align-items:center; position:static; }
+  .night .opening .grade-context[open] { flex-basis:100%; }
+  .night .opening .grade-context > div { position:static; width:100%; margin-top:.8rem; }
+  .night .night-paper :is(.sos-lead,.sos-prose) { max-width:min(68ch,720px); }
+  .night .night-paper .sos-lead { font-size:1.24rem; }
+  .night .night-paper .sos-reading__body > :is(p,section) { content-visibility:visible; }
   .opening details[open] p { font:400 1rem/1.5 var(--sos-sans); }
   .night main .night-paper {
     color-scheme:light;
