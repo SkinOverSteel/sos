@@ -11,7 +11,7 @@ function pageSource(slug: string) {
 
 describe("article byline and grade explainer", () => {
   it("keeps the byline and the grade explainer in the shared article header", () => {
-    expect(meta).toMatch(/By <Link\b[^>]*\bhref=\{editorialPath\}[^>]*>\{EDITORIAL\.name\}<\/Link>/);
+    expect(meta).toMatch(/By the <Link\b[^>]*\bhref=\{editorialPath\}[^>]*>editorial desk<\/Link>/);
     expect(meta).toContain("What this grade means");
     expect(meta).toContain("if (!a) throw new Error");
   });
