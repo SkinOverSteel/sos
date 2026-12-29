@@ -1,7 +1,5 @@
-import { ToolIcon } from "@/components/ToolIcon";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
-import { HubLead } from "@/components/StepHeader";
 import Link from "next/link";
 import { tools } from "@/lib/tools";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,18 +16,20 @@ export default function ToolsHub() {
   return (
     <div className="sos-container tools-index">
       <JsonLd data={toolsHubJsonLd()} />
-      <HubLead step="measure" title={<>Tools for your <em>next visit</em></>}>
-        These tools run in your browser. SHIM scores and free testosterone
-        results save to the Prep Packet in this browser. Cost estimates and
-        appointment sheets save only if you choose.
-      </HubLead>
+      <h1 className="sos-h1">Tools</h1>
+      <p>Tools run entirely in your browser. No tracking cookies or third-party analytics.</p>
+      <p>SHIM scores and free testosterone results save to your <Link href="/prep-packet" prefetch={false}>Clinician Prep Packet</Link> on this device.
+        Cost estimates and appointment sheets save only when you choose.</p>
+      <nav className="tool-paths" aria-label="Records and labs">
+        <a href="/log">The Log →</a>
+        <a href="/labs">Lab checklists →</a>
+      </nav>
 
       <div className="tool-grid">
         {tools.map((t) => {
           const inner = (
             <>
               <div className="tool-grid__head">
-                <ToolIcon slug={t.slug} className="instrument-mark" />
                 <div>
                   <span className="sos-kicker">
                     {t.status === "live" ? t.kind : `${t.kind} · In development`}
@@ -63,13 +63,7 @@ export default function ToolsHub() {
           );
         })}
       </div>
-      <p className="sos-note" style={{ marginTop: "22px" }}>
-        Need the numbers before a tool is any use?{" "}
-        <Link prefetch={false} href="/labs" data-track="labs_entry" data-track-from="tools">
-          The lab checklists
-        </Link>{" "}
-        list which blood tests belong to which conversation, and why.
-      </p>
+
     </div>
   );
 }

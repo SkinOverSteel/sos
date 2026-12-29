@@ -6,8 +6,6 @@ import path from "node:path";
 //   required for script-src without a nonce (a nonce would force dynamic rendering
 //   and defeat static prerendering). 'unsafe-eval' is deliberately NOT allowed.
 // - Fonts are self-hosted via next/font, so no external font origins.
-// - Vercel Analytics loads from va.vercel-scripts.com and posts to
-//   vitals.vercel-insights.com.
 // - The Near Me data shards (hex layers, POIs, zips) are fetched from Vercel
 //   Blob in production (NEXT_PUBLIC_NEARME_DATA_BASE), hence its host in
 //   connect-src. The map's geography outlines are fetched from the same Blob
@@ -20,11 +18,11 @@ const csp = [
   "frame-ancestors 'none'",
   "frame-src 'none'",
   "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://*.public.blob.vercel-storage.com",
+  "connect-src 'self' https://*.public.blob.vercel-storage.com",
   "media-src 'self'",
   "manifest-src 'self'",
   "worker-src 'self'",
@@ -65,6 +63,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/tools/erectile-function-score", destination: "/tools/shim", permanent: true },
       {
         // Consolidated into the enhancement map (2026-08-04).
         source: "/learn/jelqing-and-peptides",

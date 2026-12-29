@@ -2,9 +2,11 @@
 
 import { matchesArticle } from "@/lib/article-search";
 import { useId, useMemo, useRef, useState } from "react";
-import { ArticleArt } from "@/components/EditorialFrame";
+import { MomentRow } from "./MomentRow";
+import { moments } from "@/lib/moments";
+import { useReady } from "./ReadyForm";
 import Link from "next/link";
-import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
+import type { Grade } from "@/components/EvidenceBadge";
 import { EvidenceMark } from "@/components/graphics/Signals";
 import { evidence } from "@/assets/brand/signals";
 import { seriesIds, seriesLabels, type AfterHoursSeries } from "@/lib/after-hours";
@@ -20,7 +22,7 @@ import { Prose } from "@/components/Prose";
  * with no filter applied, so the page works (and indexes) without JS.
  */
 
-/** Reading order for the sections: why → how to look → what's wrong → what to do → how to buy it safely. */
+/** Moments for the sections: why → how to look → what's wrong → what to do → how to buy it safely. */
 export const SECTION_ORDER = [
   "Why it matters",
   "Foundations",
@@ -42,12 +44,8 @@ function sectionRank(s: string) {
   return i === -1 ? SECTION_ORDER.length : i;
 }
 
-function monthYear(iso: string) {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-}
-
 export function LibraryBrowser({ articles }: { articles: Article[] }) {
+  const ready = useReady();
   const [sort, setSort] = useState("reading");
   const [section, setSection] = useState<string>("all");
   const [grade, setGrade] = useState<Grade | "all">("all");
@@ -73,14 +71,13 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
         .filter((a) => section === "all" || a.section === section)
         .filter((a) => series === "all" || a.afterHoursSeries === series)
         .filter((a) => grade === "all" || a.grade === grade)
-        .filter(a => matchesArticle(a, needle))
+        .filter(a => matchesArticle(a, needle) || moments[a.slug].title.toLowerCase().includes(needle))
         .slice()
         .sort(
           (a, b) =>
             sort === "review" ? b.reviewed.localeCompare(a.reviewed) :
             sort === "grade" ? GRADES.findIndex(g => g.value === a.grade) - GRADES.findIndex(g => g.value === b.grade) :
-            sectionRank(a.section) - sectionRank(b.section) ||
-            b.published.localeCompare(a.published),
+            0,
         ),
     [articles, section, grade, series, needle, sort],
   );
@@ -88,7 +85,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
   const groups = useMemo(() => {
     const m = new Map<string, Article[]>();
     for (const a of filtered) {
-      const group = sort === "review" ? "Latest reviews" : sort === "grade" ? evidence[a.grade].label : a.section;
+      const group = sort === "review" ? "Latest reviews" : sort === "grade" ? evidence[a.grade].label : "Moments";
       const list = m.get(group);
       if (list) list.push(a);
       else m.set(group, [a]);
@@ -115,7 +112,7 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
 
   return (
     <div id="library" className="sos-lib" ref={library}>
-      <div className="sos-lib__controls">
+      <div className="sos-lib__controls" inert={!ready}>
         <label className="flex items-center justify-between gap-2 mb-3">Sort
           <select value={sort} onChange={e => { showFirstResult(); setSort(e.target.value); }}>
             <option value="reading">Reading order</option>
@@ -225,27 +222,16 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
           groups.map(([name, list]) => (
             <section key={name} className="sos-lib__group" aria-labelledby={`lib-${slugify(name)}`}>
               <div className="sos-lib__head">
-                <h3 id={`lib-${slugify(name)}`} className="sos-h2">
+                <h2 id={`lib-${slugify(name)}`} className="sos-h2">
                   {name}
-                </h3>
+                </h2>
                 <span className="sos-note">
                   {list.length} {list.length === 1 ? "article" : "articles"}
                 </span>
               </div>
               <ul className="sos-lib__list">
-                {list.map((a, index) => (
-                  <li key={a.slug}>
-                    <Link href={`/learn/${a.slug}`} className="sos-lib__item" prefetch={false}>
-                      {index === 0 && <ArticleArt slug={a.slug} />}
-                      <div className="sos-lib__meta">
-                        <EvidenceBadge grade={a.grade} />
-                        <span className="sos-note">Reviewed {monthYear(a.reviewed)}</span>
-                        {a.clinicianReview && <span className="sos-note">· Clinician reviewed</span>}
-                      </div>
-                      <span className="sos-lib__title">{a.title}</span>
-                      <span className="sos-lib__deck">{a.deck}</span>
-                    </Link>
-                  </li>
+                {list.map(a => (
+                  <li key={a.slug}><MomentRow article={a} /></li>
                 ))}
               </ul>
             </section>

@@ -1,4 +1,4 @@
-import { track, type BeforeSend } from "@vercel/analytics";
+import type { BeforeSend } from "@vercel/analytics";
 import { isKnownScenarioId } from "@/lib/scenarios";
 
 export type SafeAnalyticsEvent =
@@ -9,14 +9,7 @@ export type SafeAnalyticsEvent =
   | "directory_filter_changed"
   | "partner_link_clicked";
 
-const ALLOWED_EVENTS = new Set<SafeAnalyticsEvent>([
-  "tool_launched",
-  "calculator_calculated",
-  "estimate_pinned",
-  "cost_compared",
-  "directory_filter_changed",
-  "partner_link_clicked",
-]);
+
 
 // Exclude sensitive surfaces even when a shared navigation link is clicked.
 export function canTrackPath(path: string): boolean {
@@ -50,16 +43,8 @@ export function sanitizeAnalyticsProps(
   return clean;
 }
 
-export function trackSafeEvent(
-  event: SafeAnalyticsEvent,
-  props?: Record<string, unknown>
-): void {
-  if (!ALLOWED_EVENTS.has(event)) return;
-  const safeProps = sanitizeAnalyticsProps(props);
-  if (typeof window === "undefined" || !canTrackPath(window.location.pathname)) return;
-  try {
-    track(event, safeProps);
-  } catch {
-    // Never break UI on analytics failure
-  }
+/** Public tools have no telemetry. Keep the existing UI call signature. */
+export function trackSafeEvent(event: SafeAnalyticsEvent, props?: Record<string, unknown>): void {
+  void event;
+  void props;
 }
