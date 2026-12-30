@@ -261,7 +261,7 @@ export const moments: Record<string, Moment> = {
   "ed-workup": {
     title: "Clipboard in hand, you get to the list of medicines",
     query: "The ED workup, start to finish",
-    deck: "See which questions and tests to expect first and when a referral might help.",
+    deck: "See which tests come first and when a referral might help.",
     scene: "The receptionist hands you a clipboard. You find a pen in your coat.",
     dialogue: "“Should I include the things I take occasionally?”",
   },

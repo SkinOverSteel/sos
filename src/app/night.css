@@ -148,6 +148,7 @@
   .night :is(.opening,.night-home,.night-index) .evidence-badge { font:500 .8rem/1.4 var(--sos-mono); text-transform:none; letter-spacing:0; white-space:nowrap; }
   .opening { max-width:720px; width:calc(100% - 2 * var(--gutter)); margin:0 auto; padding:2rem 0 3rem; }
   .opening .review-strip { display:flex; gap:.75rem 1rem; align-items:center; flex-wrap:wrap; }
+  .opening .review-strip > span { line-height:1.5rem; }
   .opening .review-strip a,.opening .journal-byline__dates a { color:#e8a06a; }
   .opening .journal-byline__dates { margin:.8rem 0 2rem; color:#acb5bf; }
   .opening .journal-byline__deck { margin:1.75rem 0; color:#f2ede6; }
