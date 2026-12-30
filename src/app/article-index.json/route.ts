@@ -1,5 +1,6 @@
 import { topics, topicPath } from "@/lib/topics";
 import { published } from "@/lib/reputation-vs-label/registry";
+import { moments } from "@/lib/moments";
 import { articles } from "@/lib/articles";
 import { liveTools } from "@/lib/tools";
 import { labCostGuides } from "@/lib/lab-cost-guides";
@@ -16,8 +17,11 @@ const aliases: Record<string, string> = {
 };
 
 export function GET() {
-  const library = articles.map(({ slug, title, deck, summary, section, grade, afterHoursSeries }): SearchArticle =>
-    ({ slug, title, deck, summary, section, grade, afterHoursSeries }));
+  const library = articles.map(({ slug, title, deck, summary, section, grade, afterHoursSeries }): SearchArticle => {
+    const { title: headline, query, deck: description } = moments[slug];
+    return { slug, title, deck, summary, section, grade, afterHoursSeries,
+      moment: { title: headline, query, deck: description } };
+  });
   const resources: SearchResource[] = [
     ...published.map(({slug, brand, generic, labelTruth}): SearchResource => ({
       href: "/reputation-vs-label/" + slug, title: brand + " · " + generic,

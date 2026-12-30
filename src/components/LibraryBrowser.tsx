@@ -1,6 +1,6 @@
 "use client";
 
-import { matchesArticle } from "@/lib/article-search";
+import { articleMatcher } from "@/lib/article-search";
 import { useId, useMemo, useRef, useState } from "react";
 import { MomentRow } from "./MomentRow";
 import { momentGroups } from "@/lib/moment-groups";
@@ -63,22 +63,21 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
   }, [articles]);
 
   const needle = q.trim().toLowerCase();
+  const searchable = useMemo(() => articles.map(a => ({ ...a, moment: moments[a.slug] })), [articles]);
+  const matches = useMemo(() => articleMatcher(needle), [needle]);
   const filtered = useMemo(
     () =>
-      articles
+      searchable
         .filter((a) => section === "all" || a.section === section)
         .filter((a) => series === "all" || a.afterHoursSeries === series)
         .filter((a) => grade === "all" || a.grade === grade)
-        .filter(a => matchesArticle(a, needle) ||
-          [moments[a.slug].title, moments[a.slug].query, moments[a.slug].deck]
-            .some(text => text.toLowerCase().includes(needle)))
-        .slice()
+        .filter(matches)
         .sort(
           (a, b) =>
             sort === "review" ? b.reviewed.localeCompare(a.reviewed) :
             sort === "grade" ? GRADES.findIndex(g => g.value === a.grade) - GRADES.findIndex(g => g.value === b.grade) : 0,
         ),
-    [articles, section, grade, series, needle, sort],
+    [searchable, section, grade, series, matches, sort],
   );
 
   const groups = useMemo(() => {
@@ -205,6 +204,12 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
           </p>
         </div>
       </div>
+
+      {groups.length > 1 && (
+        <nav className="sos-lib__jumps" aria-label="Jump to a moment">
+          {groups.map(({id, name}) => <a key={id} href={`#${id}`}>{name}</a>)}
+        </nav>
+      )}
 
       <div className="sos-lib__results">
         {groups.length === 0 ? (

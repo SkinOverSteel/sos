@@ -91,3 +91,37 @@ test("retry keeps the query in the dialog and recovers from a broken index", asy
   await expect(input).toHaveValue("");
   expect(calls).toBe(3);
 });
+
+test("library jumps follow the visible groups and search opens the matching moment", async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await page.goto("/learn#library");
+  const jumps = page.getByRole("navigation", {name:"Jump to a moment"});
+  const links = jumps.getByRole("link");
+  const headings = page.locator(".sos-lib__head h2 a");
+  await expect(links).toHaveText(await headings.allTextContents());
+  await jumps.getByRole("link", {name:"3 a.m."}).press("Enter");
+  await expect(page).toHaveURL(/\/learn#3-am$/);
+  await expect(page.locator('[id="3-am"] h2')).toBeInViewport();
+  const input = page.getByRole("searchbox");
+  await input.fill("sleep");
+  await expect(links).toHaveText(await headings.allTextContents());
+  await input.fill("3am");
+  await expect(jumps).toHaveCount(0);
+  const row = page.locator(".moment-row");
+  await expect(row).toHaveCount(1);
+  const title = await row.locator(".moment-text > span").innerText();
+  await page.getByRole("button", {name:"Clear filters"}).click();
+  await expect(links).toHaveCount(6);
+  await page.getByRole("link",{name:"Search articles"}).click();
+  const box = page.getByRole("combobox",{name:"Search the library"});
+  const first = page.getByRole("listbox").getByRole("option").first();
+  for (const phrase of [title, "How sleep affects erections"]) {
+    await box.fill(phrase);
+    await expect(first).toHaveAttribute("href","/learn/sleep-and-erections");
+    await expect(first).toContainText(title);
+    await expect(first).toContainText("How sleep affects erections");
+  }
+  await expect(page).toHaveURL(/\/learn#3-am$/);
+  await box.press("Enter");
+  await expect(page.locator("h1")).toHaveText(title);
+});
