@@ -42,9 +42,6 @@ for (const [device, width] of [["phone", 375], ["desktop", 1280]] as const) {
     await page.evaluate(() => document.fonts.ready);
     await expect.soft(page.getByRole("banner")).toHaveScreenshot(`${device}-navigation.png`, options);
     await expect.soft(page.locator(".sos-takeaways")).toHaveScreenshot(`${device}-takeaways.png`, options);
-    // Capture the two changed source baselines on the CI Chromium platform.
-    const image = await page.locator(".journal-sources").screenshot({ animations: "disabled" });
-    for (const part of image.toString("base64").match(/.{1,3000}/g) ?? []) console.log("BIB-" + device + " " + part);
     await expect.soft(page.locator(".journal-sources")).toHaveScreenshot(`${device}-sources.png`, options);
     await page.goto("/tools/erectile-function-score");
     for (const group of await page.locator(".shim-options").all()) {
