@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { momentGroups } from "../src/lib/moment-groups";
 import { articles } from "../src/lib/articles";
 import { categories, published } from "../src/lib/reputation-vs-label/registry";
 
@@ -97,7 +98,8 @@ test("readers can reach Sin Dept from sexual health and treatment articles", asy
     await page.locator(".night-head a[href='/learn']").click();
     await page.locator(`.moment-row[href="${path}"]`).click();
     await expect(page).toHaveURL(path);
-    await expect(page.locator(`article a[href="/after-hours#miami-after-hours"]`)).toBeVisible();
+    const group = momentGroups.find(g => g.slugs.includes(to))!;
+    await expect(page.locator(`article a[href="/after-hours#${group.id}"]`)).toBeVisible();
     expect(xml).toContain(path + "</loc>");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
@@ -128,7 +130,8 @@ test("Chemsex has its own hub, library filter and article return links", async (
     expect(xml).toContain(path + "</loc>");
     await page.goto(path);
     const article = page.locator("article");
-    await expect(article.getByRole("link", { name: "After Hours" })).toHaveAttribute("href", "/after-hours#chemsex");
+    const group = momentGroups.find(g => g.slugs.includes(path.slice("/learn/".length)))!;
+    await expect(article.getByRole("link", { name: "After Hours" })).toHaveAttribute("href", `/after-hours#${group.id}`);
     await expect(article.locator(".journal-sources a").first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }

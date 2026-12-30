@@ -65,7 +65,7 @@
   .night-scene.cover { min-height:calc(100svh - var(--mast) - var(--safety-height, 3.1rem)); }
   .night-scene.feature { min-height:60svh; }
   .night-scene .scene-photo { position:absolute; inset:-12px 0 0; height:calc(100% + 12px); width:100%; object-fit:cover; z-index:-2; }
-  .cover .scene-photo { object-position:50% 52%; }
+  .cover .scene-photo { object-position:50% 36%; }
   /* The entire text block is backed by >=86% midnight, even if it wraps.
      The fade starts above the block so contrast is independent of crop. */
   .night-caption { width:100%; position:relative; padding:1rem 0 clamp(2rem,7vh,6rem); }
@@ -103,7 +103,7 @@
   .night-key,.night-strip { border-top:1px solid #353c45; padding:3rem 0; display:grid; grid-template-columns:28% 1fr; gap:.5rem 1rem; }
   .night .night-key h2,.night .night-strip h2 { font:500 1.15rem/1.4 var(--sos-sans); letter-spacing:0; margin:0; }
   .night-key dl { max-width:80ch; }
-  .night-key dl>div { display:grid; grid-template-columns:9rem 1fr; gap:.5rem; margin-bottom:1rem; }
+  .night-key dl>div { display:grid; grid-template-columns:8rem 1fr; align-items:center; gap:.75rem; margin-bottom:1rem; }
   .night-key dd,.night-key a,.instruments small,.care-exits { font:400 .93rem/1.5 var(--sos-sans); color:var(--journal-muted); }
   .instruments small { display:block; margin-top:.25rem; }
   .care-exits { margin-left:calc(28% + 1rem); }
@@ -111,7 +111,7 @@
   .night .query-kicker,.night .opening .opening-label {
     display:block; margin-bottom:.75rem; color:var(--journal-body); font:400 .875rem/1.5 var(--sos-mono);
   }
-  .night .opening .opening-label { width:fit-content; color:var(--sos-copper); text-underline-offset:.2em; }
+  .night .opening .opening-label { width:fit-content; color:var(--sos-copper); }
   .night-strip>a { grid-column:2; color:#f2ede6; font:400 1.6rem/1.3 var(--sos-serif); text-decoration:none; border-bottom:1px solid #353c45; padding-bottom:1rem; }
   .night-strip>a:hover { color:#e8a06a; }
   .instruments>a { font:400 1.05rem/1.5 var(--sos-sans); }
@@ -197,7 +197,7 @@
     .moment-row:not(:has(.night-number)) :is(.moment-text,.moment-meta) { grid-column:1; }
     .night-strip,.night-key { grid-template-columns:1fr; gap:1.4rem; }
     .night-strip>a { grid-column:1; }
-    .night-key dl>div { grid-template-columns:1fr; }
+    .night-key dd { font-size:.875rem; }
     .care-exits { margin-left:0; }
     .night-foot nav { gap:.4rem 1rem; }
     .night .night-paper :is(.sos-prose,.sos-lead) { font-size:1.15rem; }

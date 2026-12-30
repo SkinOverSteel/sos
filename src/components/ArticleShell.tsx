@@ -1,4 +1,5 @@
 import { topics, topicPath } from "@/lib/topics";
+import { momentGroups } from "@/lib/moment-groups";
 import { articles } from "@/lib/articles";
 import { ArticleMeta } from "./ArticleMeta";
 import { RelatedArticles } from "./RelatedArticles";
@@ -74,7 +75,8 @@ export function ArticleShell({ toc, slug, children, className = "sos-article" }:
   const nodes = Children.toArray(children);
   const header = nodes.findIndex(node => isValidElement(node) && node.type === ArticleMeta);
   if (slug && header >= 0) {
-    const series = articles.find(a => a.slug === slug)?.afterHoursSeries;
+    const selection = articles.find(a => a.slug === slug)?.afterHours;
+    const moment = selection && momentGroups.find(group => group.slugs.includes(slug));
     const schema = nodes.filter(node => isValidElement(node) && node.type === JsonLd);
     const body = nodes.slice(header + 1).filter(node =>
       !isValidElement(node) || (node.type !== MorseSOS && node.type !== RelatedArticles && node.type !== JsonLd));
@@ -90,7 +92,7 @@ export function ArticleShell({ toc, slug, children, className = "sos-article" }:
           <Breadcrumbs slug={slug} />
           {topics.filter(t => t.articles.includes(slug)).map(t => <a key={t.slug} href={topicPath(t)} className="series-return">{t.title}</a>)}
           {slug === "miami-vegas-after-dark" && <Link prefetch={false} className="series-return" href="/reputation-vs-label#sin-dept">Sin Dept.</Link>}
-          {series && <a className="series-return" href={`/after-hours#${series}`}>After Hours</a>}
+          {moment && <a className="series-return" href={`/after-hours#${moment.id}`}>After Hours</a>}
           {prepareBody(body, toc ? undefined : items, slug)}
           {references}
           <RelatedArticles slug={slug} />

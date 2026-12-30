@@ -103,6 +103,15 @@ test("library jumps follow the visible groups and search opens the matching mome
   await expect(page).toHaveURL(/\/learn#3-am$/);
   await expect(page.locator('[id="3-am"] h2')).toBeInViewport();
   const input = page.getByRole("searchbox");
+  for (const [term, slug] of [
+    ["The date went well and now you’re wondering", "psychogenic-ed"],
+    ["Poppers and ED pills", "poppers-and-ed-pills"],
+    ["TRT and fertility before treatment", "trt-fertility"],
+  ]) {
+    await input.fill(term);
+    await expect(page.locator(".moment-row").first()).toHaveAttribute("href", "/learn/" + slug);
+    await expect(page).toHaveURL(/\/learn#3-am$/);
+  }
   await input.fill("sleep");
   await expect(links).toHaveText(await headings.allTextContents());
   await input.fill("3am");
@@ -111,7 +120,7 @@ test("library jumps follow the visible groups and search opens the matching mome
   await expect(row).toHaveCount(1);
   const title = await row.locator(".moment-text > span").innerText();
   await page.getByRole("button", {name:"Clear filters"}).click();
-  await expect(links).toHaveCount(6);
+  await expect(links).toHaveCount(7);
   await page.getByRole("link",{name:"Search articles"}).click();
   const box = page.getByRole("combobox",{name:"Search the library"});
   const first = page.getByRole("listbox").getByRole("option").first();

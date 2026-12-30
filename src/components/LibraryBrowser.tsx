@@ -1,9 +1,9 @@
 "use client";
 
-import { articleMatcher } from "@/lib/article-search";
+import { searchIndex } from "@/lib/article-search";
 import { useId, useMemo, useRef, useState } from "react";
 import { MomentRow } from "./MomentRow";
-import { momentGroups } from "@/lib/moment-groups";
+import { groupMoments } from "@/lib/moment-groups";
 import { moments } from "@/lib/moments";
 import { useReady } from "./ReadyForm";
 import Link from "next/link";
@@ -64,31 +64,20 @@ export function LibraryBrowser({ articles }: { articles: Article[] }) {
 
   const needle = q.trim().toLowerCase();
   const searchable = useMemo(() => articles.map(a => ({ ...a, moment: moments[a.slug] })), [articles]);
-  const matches = useMemo(() => articleMatcher(needle), [needle]);
-  const filtered = useMemo(
-    () =>
-      searchable
-        .filter((a) => section === "all" || a.section === section)
-        .filter((a) => series === "all" || a.afterHoursSeries === series)
-        .filter((a) => grade === "all" || a.grade === grade)
-        .filter(matches)
-        .sort(
-          (a, b) =>
-            sort === "review" ? b.reviewed.localeCompare(a.reviewed) :
-            sort === "grade" ? GRADES.findIndex(g => g.value === a.grade) - GRADES.findIndex(g => g.value === b.grade) : 0,
-        ),
-    [searchable, section, grade, series, matches, sort],
-  );
+  const filtered = useMemo(() => {
+    const candidates = searchable
+      .filter(a => section === "all" || a.section === section)
+      .filter(a => series === "all" || a.afterHoursSeries === series)
+      .filter(a => grade === "all" || a.grade === grade);
+    const results = needle ? searchIndex(candidates, needle) : candidates;
+    if (sort === "review") results.sort((a, b) => b.reviewed.localeCompare(a.reviewed));
+    if (sort === "grade") results.sort((a, b) =>
+      GRADES.findIndex(g => g.value === a.grade) - GRADES.findIndex(g => g.value === b.grade));
+    return results;
+  }, [searchable, section, grade, series, needle, sort]);
 
-  const groups = useMemo(() => {
-    const bySlug = new Map(filtered.map(a => [a.slug, a]));
-    return momentGroups.map(({ id, name, slugs }) => ({
-      id, name,
-      list: sort === "reading"
-        ? slugs.flatMap(slug => bySlug.get(slug) ?? [])
-        : filtered.filter(a => slugs.includes(a.slug)),
-    })).filter(group => group.list.length);
-  }, [filtered, sort]);
+  const groups = useMemo(() => groupMoments(filtered, needle ? "search" : sort === "reading" ? "reading" : "sorted"),
+    [filtered, needle, sort]);
 
   const isFiltered = section !== "all" || grade !== "all" || series !== "all" || needle !== "";
 

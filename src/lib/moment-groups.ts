@@ -4,18 +4,16 @@ export const momentGroups = [
     id: "before-the-night",
     name: "Before the night",
     slugs: [
+      "other-side-of-the-pump",
       "miami-vegas-after-dark",
       "how-to-shave-beard-back",
+      "acid-lineup",
       "alcohol-free-bodybuilder",
       "cialis-generation",
       "pde5-lineup",
       "product-forms",
       "honey-packets",
       "bremelanotide-pde5",
-      "cialis-pre-workout",
-      "other-side-of-the-pump",
-      "what-is-chemsex",
-      "afterparty-consent",
     ],
     plates: [
       {
@@ -31,15 +29,14 @@ export const momentGroups = [
       "alcohol-exception",
       "sober-at-space",
       "south-beach-at-35",
+      "afterparty-consent",
       "poppers-and-ed-pills",
       "overdose-on-a-night-out",
       "psychogenic-ed",
       "premature-ejaculation",
-      "venous-leak",
       "low-desire-vs-ed",
       "delayed-ejaculation",
       "death-grip",
-      "acid-lineup",
     ],
     plates: [
       {
@@ -58,12 +55,10 @@ export const momentGroups = [
       "hard-flaccid",
       "peyronies-disease",
       "enhancement",
-      "pegym-decade",
-      "wolverine-blend",
       "retatrutide",
       "atx-304",
+      "high-testosterone-low-desire",
       "read-your-labs",
-      "penile-doppler-ultrasound",
     ],
     plates: [
       {
@@ -83,8 +78,6 @@ export const momentGroups = [
       "six-am-physique-check",
       "recovery-score",
       "morning-erections",
-      "bodybuilders-bedroom-paradox",
-      "semen-retention",
     ],
     plates: [
       {
@@ -102,10 +95,13 @@ export const momentGroups = [
       "ed-workup",
       "telemedicine-visit",
       "lying-to-your-urologist",
+      "what-is-chemsex",
       "chemsex-and-your-clinician",
       "how-an-erection-works",
       "pelvic-floor-and-erections",
       "nocturnal-tumescence-testing",
+      "venous-leak",
+      "penile-doppler-ultrasound",
       "cavernosography",
       "xiaflex-collagenase",
       "penile-injections",
@@ -129,16 +125,32 @@ export const momentGroups = [
     id: "the-long-run",
     name: "The long run",
     slugs: [
+      "cialis-pre-workout",
       "training-for-erections",
       "is-it-helping",
       "pde5-long-term",
-      "high-testosterone-low-desire",
+      "bodybuilders-bedroom-paradox",
       "trt-high-hematocrit",
       "trt-fertility",
       "fertility-bill",
       "post-prostatectomy-rehabilitation",
       "what-it-costs",
       "generic-pde5-value",
+    ],
+    plates: [
+      {
+        src: "/editorial/avenue.jpg", width: 1024, height: 683,
+        alt: "Two rows of white streetlights recede along an empty avenue at night.",
+      },
+    ],
+  },
+  {
+    id: "the-archive",
+    name: "The archive",
+    slugs: [
+      "pegym-decade",
+      "semen-retention",
+      "wolverine-blend",
       "original-biohackers",
       "ghb-supplement-years",
       "proviron-underground",
@@ -149,17 +161,13 @@ export const momentGroups = [
         src: "/editorial/mist.jpg", width: 1536, height: 1024,
         alt: "A single streetlamp shines through fog between a tree and dark houses.",
       },
-      {
-        src: "/editorial/avenue.jpg", width: 1024, height: 683,
-        alt: "Two rows of white streetlights recede along an empty avenue at night.",
-      },
     ],
   },
 ];
 
 const cover = {
-  src: "/editorial/after-hours.jpg", width: 683, height: 1024,
-  alt: "Light from a bedside lamp falls across white pillows beneath a narrow hotel window.",
+  src: "/editorial/after-hours.jpg", width: 679, height: 1024,
+  alt: "A half-open lounge door spills red light onto the steps beside a blue-lit window.",
 };
 
 export function scenePlate(slug?: string) {
@@ -169,4 +177,20 @@ export function scenePlate(slug?: string) {
     if (index >= 0) return plates[index % plates.length];
   }
   throw new Error(`Missing moment group for ${slug}`);
+}
+
+/** Keep the editorial sequence unless the reader searches or sorts. */
+export function groupMoments<T extends { slug: string }>(
+  articles: T[], order: "reading" | "sorted" | "search" = "reading",
+) {
+  const bySlug = new Map(articles.map(a => [a.slug, a]));
+  const groups = momentGroups.map(({ id, name, slugs }) => ({
+    id, name,
+    list: order === "reading"
+      ? slugs.flatMap(slug => bySlug.get(slug) ?? [])
+      : articles.filter(a => slugs.includes(a.slug)),
+  })).filter(group => group.list.length);
+  // Lead with the section containing the best result, including on short queries.
+  if (order === "search") groups.sort((a, b) => articles.indexOf(a.list[0]) - articles.indexOf(b.list[0]));
+  return groups;
 }

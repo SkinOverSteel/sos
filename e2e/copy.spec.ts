@@ -63,7 +63,9 @@ test("every page keeps the brand voice and the support link", async ({ page, req
       const query = (await page.title()).replace(/ \| Skin Over Steel$/, "");
       await expect(page.locator(".feature .query-kicker")).toHaveText(query);
       await expect(page.locator(".feature .query-kicker + h1")).toHaveCount(1);
-      await expect(page.locator('.opening-label[href="/methodology#who-reviews"]')).toHaveText("Editorial opening");
+      await expect(page.locator("span.opening-label")).toHaveText("Editorial opening");
+      await expect(page.getByRole("link", {name: "Editorial opening"})).toHaveCount(0);
+      await expect(page.locator('.review-strip time + a')).toHaveAttribute("href", "/methodology#who-reviews");
     }
 
     const support = page.locator("header a[href='/support']");
