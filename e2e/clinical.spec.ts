@@ -100,32 +100,3 @@ test("a blocked packet write keeps the SHIM result printable without claiming a 
   await expect(page.getByText(/SHIM score added/)).toHaveCount(0);
   await expect(page.locator(".sos-letterhead")).toContainText("15");
 });
-
-// Temporary CI comparison of the two unchanged paper panels on Linux.
-test("measure phone paper layout after the byline changes", async ({page}) => {
-  await page.setViewportSize({width:375,height:900});
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/learn/ed-workup");
-  await page.evaluate(() => document.fonts.ready);
-  for (const sample of ["current", "original"]) {
-    if (sample === "original") {
-      await page.evaluate(() => {
-        document.querySelector(".query-kicker")!.remove();
-        document.querySelector(".opening-label")!.remove();
-        document.querySelector(".feature h1")!.textContent = "You booked the first appointment";
-        document.querySelector(".journal-byline__dates")!.firstChild!.textContent = "By ";
-        document.querySelector(".journal-byline__dates a")!.textContent = "Skin Over Steel editorial desk";
-        document.querySelector(".journal-byline__deck")!.textContent = "What to expect during an erectile function workup.";
-      });
-    }
-    const layout = await page.evaluate(() => Array.from(document.querySelectorAll(".night-scene,.opening,.journal-byline__dates,.journal-byline__deck,.opening-label,.night-paper,.sos-takeaways,.journal-sources")).map(el => [el.className, el.getBoundingClientRect().top + scrollY, el.getBoundingClientRect().height, getComputedStyle(el).lineHeight]));
-    console.log("paper-layout",sample,JSON.stringify(layout));
-    if (sample === "current") {
-      for (const [name,selector] of [["takeaways",".sos-takeaways"],["sources",".journal-sources"]]) {
-        const bytes = await page.locator(selector).screenshot({ animations: "disabled" });
-        const chunks = bytes.toString("base64").match(/.{1,1800}/g)!;
-        chunks.forEach((part,i) => console.log("paper-panel",name,i,chunks.length,part));
-      }
-    }
-  }
-});
