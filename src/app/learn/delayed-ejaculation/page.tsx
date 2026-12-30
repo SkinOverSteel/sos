@@ -149,7 +149,7 @@ export default function DelayedEjaculationPage() {
           condition is well recognized, but <em>no medication is FDA-approved
           to treat it.</em> The drugs that get tried, including bupropion,
           cabergoline, bethanechol, oxytocin, and others, are all
-          off-label, and the evidence behind them is limited. [2] So
+          off-label, and the evidence behind them is limited. [1] So
           go after the <em>reversible</em>{" "}causes first. For a great many men, the fix is a medication change or
           treating a hormonal issue, not adding another drug on top.
         </Prose>

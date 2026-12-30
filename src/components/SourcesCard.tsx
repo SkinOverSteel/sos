@@ -17,38 +17,49 @@ export function SourceLink({ anchor, children }: { anchor: string; children: str
   );
 }
 
-export function SourcesCard({ slug, note, renderNote, annotations }: SourcesCardProps) {
-  const sourceNote = articles.find(article => article.slug === slug)?.sourceNote ?? note;
-  if (!sourceNote) throw new Error(`Missing source note for ${slug}`);
-
-  return (
-    <div className="sos-card sos-card--deep journal-sources">
-      <CitationLinks />
-      <p className="sos-kicker">Sources</p>
-      {annotations ? (
-        <ul className="sos-note" style={{ listStyle: "none", padding: 0, display: "grid", gap: "14px" }}>
-          {SOURCES[slug].map(({ title, url }, index) => {
-            const annotation = annotations[url];
-            if (!annotation) throw new Error(`Missing annotation for ${slug}: ${url}`);
-            return (
-              <li id={"citation-"+(index+1)} key={url} style={{ scrollMarginTop: "100px" }}>
-                <a id={annotation.anchor} href={url} target="_blank" rel="noopener noreferrer">[{index + 1}] {title}</a>. {annotation.note} <BackLink number={index+1} />
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="sos-note">
-          {SOURCES[slug].map(({ title, url }, index) => (
-            <span key={url} id={"citation-"+(index+1)}><a href={url}>[{index + 1}] {title}</a> <BackLink number={index+1} /></span>
-          ))}
-        </p>
-      )}
-      <p className="sos-note">{renderNote ? renderNote(sourceNote) : sourceNote}</p>
-    </div>
-  );
+// Preserve the supplied text verbatim. Only style explicit credits and dates.
+function SourceTitle({ title }: { title: string }) {
+  const credit = title.match(/^(.+? · |.+? et al\.[, ]+|(?:NIDDK|StatPearls|CDC|FDA|AUA): )/)?.[0];
+  const rest = title.slice(credit?.length ?? 0);
+  return <>{credit && <span className="source-credit">{credit}</span>}
+    {rest.split(/(\b(?:19|20)\d{2}\b)/).map((text, i) =>
+      i % 2 ? <span key={i} className="source-year">{text}</span> : text)}
+  </>;
 }
 
-export function BackLink({ number }: { number: number }) {
-  return <a hidden className="cite-back" aria-label={`Back to first citation of source ${number}`}>↑</a>;
+export function SourcesCard({ slug, note, renderNote, annotations }: SourcesCardProps) {
+  const sourceNote = articles.find(article => article.slug === slug)?.sourceNote ?? note;
+  // Miami has its disclosure in the byline and never had a closing note.
+  if (!sourceNote && slug !== "miami-vegas-after-dark") throw new Error(`Missing source note for ${slug}`);
+
+  return (
+    <section className="journal-sources" aria-labelledby="sources">
+      <CitationLinks />
+      <h2 id="sources">Sources</h2>
+      <ol role="list">
+        {SOURCES[slug].map(({ title, url }, index) => {
+          const annotation = annotations?.[url];
+          if (annotations && !annotation) throw new Error(`Missing annotation for ${slug}: ${url}`);
+          const number = index + 1;
+          return (
+            <li id={`citation-${number}`} key={url} tabIndex={-1}>
+              {/* Two labels once pointed at the same guideline. Keep old bookmarks. */}
+              <span className="source-number" id={slug === "delayed-ejaculation" && number === 1 ? "citation-2" : undefined}>
+                [{number}]
+              </span>
+              <div>
+                <a className="source-title" id={annotation?.anchor} href={url}
+                  target={annotation ? "_blank" : undefined} rel="noopener noreferrer">
+                  <SourceTitle title={title} />
+                </a>
+                {annotation && <p className="source-annotation">{annotation.note}</p>}
+                <a className="cite-back" hidden aria-label={`Return to reading at source ${number}`}>Return to reading ↑</a>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      {sourceNote && <p className="source-disclosure">{renderNote ? renderNote(sourceNote) : sourceNote}</p>}
+    </section>
+  );
 }

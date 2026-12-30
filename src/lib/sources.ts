@@ -460,11 +460,7 @@ export const SOURCES: Record<string, Citation[]> = {
   "delayed-ejaculation": [
     {
       "url": "https://pubmed.ncbi.nlm.nih.gov/34961344/",
-      "title": "Disorders of Ejaculation: An AUA/SMSNA Guideline"
-    },
-    {
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34961344/",
-      "title": "J Urol 2022, PMID 34961344"
+      "title": "Disorders of Ejaculation: An AUA/SMSNA Guideline, J Urol 2022, PMID 34961344"
     }
   ],
   "ed-workup": [

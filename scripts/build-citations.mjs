@@ -13,14 +13,14 @@
 
 import { chromium } from "playwright";
 import { execSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 
 const base = process.argv[2] || "http://localhost:3000";
 const slugs = execSync("ls src/app/learn")
   .toString()
   .trim()
   .split("\n")
-  .filter((s) => s !== "page.tsx")
+  .filter((s) => existsSync(`src/app/learn/${s}/page.tsx`))
   .sort();
 
 const browser = await chromium.launch();
@@ -30,21 +30,14 @@ const out = {};
 for (const slug of slugs) {
   await page.goto(`${base}/learn/${slug}`, { waitUntil: "domcontentloaded" });
   const cites = await page.evaluate(() => {
-    const kick = [...document.querySelectorAll(".sos-card .sos-kicker, .sos-card p")].find((e) =>
-      /^\s*Sources\b/i.test(e.textContent || ""),
-    );
-    if (!kick) return [];
-    let para = kick.nextElementSibling;
-    while (para && para.querySelectorAll('a[href^="http"]').length === 0) para = para.nextElementSibling;
-    if (!para) return [];
-    return [...para.querySelectorAll('a[href^="http"]')]
-      .filter((a) => !/skinoversteel\.com/.test(a.href))
+    return [...document.querySelectorAll(".journal-sources ol a.source-title")]
       .map((a) => ({
         url: a.href,
         title: (a.textContent || "").trim().replace(/^\[\d+\]\s*/, "").replace(/\s+/g, " "),
       }));
   });
-  if (cites.length) out[slug] = cites;
+  if (!cites.length) throw new Error("No bibliography for " + slug);
+  out[slug] = cites;
 }
 
 await browser.close();
