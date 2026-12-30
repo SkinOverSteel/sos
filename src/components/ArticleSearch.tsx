@@ -149,7 +149,8 @@ export function ArticleSearch() {
           {results.map((a,i) => <li key={destination(a)} role="presentation">
             <a role="option" id={"match-"+i} aria-selected={i===active} href={destination(a)} tabIndex={-1}>
               {"slug" in a && a.moment ? a.moment.title : a.title}
-              <small className="block">{"slug" in a && a.moment ? a.moment.query : a.section}{"grade" in a && <> · {evidence[a.grade].label} · {a.afterHoursSeries ? seriesLabels[a.afterHoursSeries] : "Standalone"}</>}</small>
+              {"slug" in a && a.moment && <small className="block">{a.moment.query}</small>}
+              <small className="block">{a.section}{"grade" in a && <> · {evidence[a.grade].label} · {a.afterHoursSeries ? seriesLabels[a.afterHoursSeries] : "Standalone"}</>}</small>
             </a>
           </li>)}
         </ul>
