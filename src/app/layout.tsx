@@ -79,6 +79,7 @@ export default function RootLayout({
         <a href="#main" className="sos-skip">
           Skip to content
         </a>
+        <SafetyBar />
         <script
           type="application/ld+json"
           // Site-wide Organization + WebSite entity graph. Content is all
@@ -97,7 +98,6 @@ export default function RootLayout({
         </header>
         <main id="main" className="flex flex-1 flex-col">{children}</main>
         <Footer />
-        <SafetyBar />
       </body>
     </html>
   );

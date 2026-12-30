@@ -58,6 +58,14 @@ test("every page keeps the brand voice and the support link", async ({ page, req
       if (m) failures.push(`${path}: "${m[0]}"`);
     }
 
+    if (/strong support/i.test(text)) failures.push(`${path}: abbreviated grade definition`);
+    if (await page.locator(".night-story").count()) {
+      const query = (await page.title()).replace(/ \| Skin Over Steel$/, "");
+      await expect(page.locator(".feature .query-kicker")).toHaveText(query);
+      await expect(page.locator(".feature .query-kicker + h1")).toHaveCount(1);
+      await expect(page.locator('.opening-label[href="/methodology#who-reviews"]')).toHaveText("Editorial opening");
+    }
+
     const support = page.locator("header a[href='/support']");
     if ((await support.count()) === 0) failures.push(`${path}: no support link in header`);
   }

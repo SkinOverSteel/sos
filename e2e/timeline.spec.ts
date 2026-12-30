@@ -43,6 +43,6 @@ for (const path of ["/log", "/prep-packet"]) {
     await page.emulateMedia({ media: "screen" });
     await timeline.getByRole("link").click();
     await expect(page).toHaveURL(/\/learn\/is-it-helping$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("You’re not sure what changed");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Next week’s follow-up has one question beside it");
   });
 }

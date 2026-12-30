@@ -7,22 +7,25 @@ export function SafetyBar() {
   useEffect(() => {
     const root = document.documentElement;
     const bar = ref.current!;
-    const observer = new ResizeObserver(() => {
-      root.style.setProperty("--safety-height", bar.offsetHeight + "px");
-    });
-    observer.observe(bar);
-    // Sticky positioning can leave an already visible focus target behind
-    // the bar. Correct that case, including reverse tabbing through long forms.
-    function reveal(event: FocusEvent) {
-      const target = event.target;
+    function reveal(target: EventTarget | null) {
       if (!(target instanceof HTMLElement) || bar.contains(target)) return;
       const overlap = target.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
-      if (overlap > 0) target.scrollIntoView({block: "center", behavior: "instant"});
+      if (overlap > -6) target.scrollIntoView({block: "center", behavior: "instant"});
     }
-    document.addEventListener("focusin", reveal);
+    function onFocus(event: FocusEvent) {
+      reveal(event.target);
+    }
+    function measure() {
+      root.style.setProperty("--safety-height", Math.ceil(bar.getBoundingClientRect().height) + "px");
+      if (document.activeElement !== document.body) reveal(document.activeElement);
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    document.addEventListener("focusin", onFocus);
     return () => {
       observer.disconnect();
-      document.removeEventListener("focusin", reveal);
+      document.removeEventListener("focusin", onFocus);
       root.style.removeProperty("--safety-height");
     };
   }, []);

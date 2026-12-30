@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Scene } from "@/components/Scene";
 import { MomentRow, monthYear } from "@/components/MomentRow";
+import { GRADES } from "@/lib/grade-definitions";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { articles } from "@/lib/articles";
 import { LIBRARY_CHANGED } from "@/lib/last-modified";
@@ -37,9 +38,17 @@ export default function Home() {
         </section>
         <section className="night-key">
           <h2>The grade</h2>
-          <p><EvidenceBadge grade="established" /> means strong support, <EvidenceBadge grade="emerging" /> marks early or mixed research,
-            {" "}<EvidenceBadge grade="anecdote" /> identifies a personal account and <EvidenceBadge grade="high-risk" /> flags a risk of injury.
-            {" "}<a href="/methodology">How we grade evidence →</a></p>
+          <div>
+            <dl>
+              {GRADES.map(({grade, def}) => (
+                <div key={grade}>
+                  <dt><EvidenceBadge grade={grade} /></dt>
+                  <dd>{def}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href="/methodology">How we grade evidence →</a>
+          </div>
         </section>
         <section className="night-strip">
           <h2><a href="/after-hours">After Hours →</a></h2>
@@ -48,10 +57,11 @@ export default function Home() {
         </section>
         <section className="night-strip instruments">
           <h2><a href="/tools">Tools →</a></h2>
-          <a href="/tools/shim">SHIM score (IIEF-5)</a>
-          <a href="/tools/free-testosterone">Free testosterone calculator</a>
-          <a href="/tools/treatment-cost">Treatment cost estimator</a>
+          <a href="/tools/shim">SHIM score (IIEF-5)<small>Answer five questions about erectile function and see your score.</small></a>
+          <a href="/tools/free-testosterone">Free testosterone calculator<small>Estimate free testosterone from total testosterone, SHBG and albumin.</small></a>
+          <a href="/tools/treatment-cost">Treatment cost estimator<small>Compare medication, visit and lab costs across providers.</small></a>
         </section>
+        <p className="care-exits"><a href="/directory">Compare providers</a> or <a href="/near-me">find care near you</a>.</p>
       </div>
     </div>
   );

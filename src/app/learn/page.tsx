@@ -6,7 +6,6 @@ import { articles } from "@/lib/articles";
 import { JsonLd } from "@/components/JsonLd";
 import { learnHubJsonLd } from "@/lib/jsonld";
 import { LibraryBrowser } from "@/components/LibraryBrowser";
-import { tonight } from "@/lib/moments";
 
 export const metadata = pageMetadata({
   title: "Learn",
@@ -15,8 +14,6 @@ export const metadata = pageMetadata({
 });
 
 export default function LearnHub() {
-  const order = [...tonight.map(slug => articles.find(a => a.slug === slug)!),
-    ...articles.filter(a => !tonight.includes(a.slug))];
   return <div className="night-index night-width">
     <JsonLd data={learnHubJsonLd()} />
     <h1>The library</h1>
@@ -32,6 +29,6 @@ export default function LearnHub() {
         {topics.map(t => <a key={t.slug} href={topicPath(t)}>{t.title}</a>)}
       </nav>
     </details>
-    <LibraryBrowser articles={order} />
+    <LibraryBrowser articles={articles} />
   </div>;
 }

@@ -62,7 +62,7 @@ test("the evidence note is readable by keyboard on a phone", async ({ page }) =>
   const context = page.locator(".grade-context");
   await context.locator("summary").press("Enter");
   await expect(context.getByText(/nitrate contraindication/)).toBeVisible();
-  await expect(page.locator(".journal-byline__dates")).toContainText("Skin Over Steel editorial desk");
+  await expect(page.locator(".journal-byline__dates")).toContainText("By the editorial desk");
   await expect(page.locator(".review-status")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

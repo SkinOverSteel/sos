@@ -4,10 +4,10 @@ import { useState } from "react";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import type { Article } from "@/lib/articles";
 
-type Entry = Pick<Article,"slug"|"title"> & {date: string} & (
+export type Entry = {kind:"edit"; date: string; note: string} | Pick<Article,"slug"|"title"> & {date: string} & (
   {kind:"review"; grade: Article["grade"]} | NonNullable<Article["changes"]>[number]
 );
-const filters = [["all","All"],["review","Review"],["grade","Grade change"],["correction","Correction"]] as const;
+const filters = [["all","All"],["edit","Edit"],["review","Review"],["grade","Grade change"],["correction","Correction"]] as const;
 
 export function UpdateFeed({entries}: {entries: Entry[]}) {
   const [filter,setFilter] = useState<Entry["kind"]|"all">("all");
@@ -18,13 +18,17 @@ export function UpdateFeed({entries}: {entries: Entry[]}) {
       {filters.map(([id,label]) => <button key={id} className="sos-chip" aria-pressed={filter===id}
         onClick={() => setFilter(id)}>{label} <b>{entries.filter(row => id==="all" || row.kind===id).length}</b></button>)}
     </div>
-    {!visible.length && <p role="status">No {filter === "grade" ? "grade changes" : "corrections"} recorded.</p>}
+    {!visible.length && <p role="status">No {filter === "grade" ? "grade changes" : filter === "edit" ? "edits" : "corrections"} recorded.</p>}
     <nav aria-label="Years" className="flex gap-4 mb-4">
       {years.map(year => <a key={year} href={"#year-"+year}>{year}</a>)}
     </nav>
     {years.map(year => <section key={year} id={"year-"+year}>
       <h2 className="sos-h2">{year}</h2>
       <ol>{visible.filter(row => row.date.startsWith(year)).map((row,i) =>
+        row.kind === "edit" ? <li key={row.date}>
+          <time dateTime={row.date}>{new Date(row.date).toLocaleDateString("en-US", {month:"short",day:"numeric",timeZone:"UTC"})}</time>
+          {" — "}{row.note}
+        </li> :
         <li key={row.slug+row.date+i}>
           <time dateTime={row.date}>{row.date}</time> · {" "}
           {row.kind === "review" ? <>Review <EvidenceBadge grade={row.grade} /></>
