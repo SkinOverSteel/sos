@@ -69,7 +69,11 @@ function check(ids, list) {
   for (const id of [...ids].sort((a, b) => a - b)) {
     if (id < 1 || id > list.length) defects.push(`MISSING SOURCE [${id}]`);
   }
-  list.forEach(({ title }, index) => {
+  const seen = new Map();
+  list.forEach(({ title, url }, index) => {
+    const key = new URL(url).href.replace(/\/$/, "");
+    if (seen.has(key)) defects.push(`DUPLICATE SOURCE [${index + 1}] repeats [${seen.get(key)}]`);
+    seen.set(key, index + 1);
     if (!ids.has(index + 1)) defects.push(`ORPHAN SOURCE [${index + 1}] ${title}`);
   });
   return defects;

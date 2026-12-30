@@ -57,18 +57,17 @@ test("mobile article deep links and citation cards survive deferred layout", asy
   await expect(page.locator(".sos-reading__body > section").last()).toHaveCSS("content-visibility", "visible");
 });
 
-test("a citation range highlights every source and returns to its first mention", async ({page}) => {
+test("a citation range highlights every source and returns to the selected passage", async ({page}) => {
   await page.goto("/learn/acid-lineup");
   const marker = page.locator('[data-citations="9 10 11"]').first();
   await expect(marker).toHaveAttribute("href","#citation-9");
-  await expect(page.locator("#citation-11 .cite-back")).toBeVisible();
+  await expect(page.locator("#citation-11 .cite-back")).toHaveAttribute("href", /^#cite-/);
   await marker.press("Enter");
   await expect(page).toHaveURL(/#citation-9$/);
   await expect(page.locator(".citation-hit")).toHaveCount(3);
   for (const id of [9,10,11]) {
     await expect(page.locator("#citation-"+id)).toHaveClass(/citation-hit/);
   }
-  const first = page.locator('[data-citations~="11"]').first();
   await page.locator("#citation-11 .cite-back").click();
-  await expect(first).toBeFocused();
+  await expect(marker).toBeFocused();
 });
