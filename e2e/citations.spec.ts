@@ -1,4 +1,6 @@
 import { articles } from "../src/lib/articles";
+import { nextSteps } from "../src/lib/related";
+import { SITE } from "../src/lib/site";
 import { test, expect } from "@playwright/test";
 
 /**
@@ -10,7 +12,7 @@ import { test, expect } from "@playwright/test";
  * the reviewer actually vetted. Sourced from src/lib/sources.ts.
  */
 
-test("every article's sources appear in its citation schema", async ({ page, request }) => {
+test("article sources and the single next step match the published schema", async ({ page, request }) => {
   test.setTimeout(300_000);
 
   const xml = await (await request.get("/sitemap.xml")).text();
@@ -19,9 +21,25 @@ test("every article's sources appear in its citation schema", async ({ page, req
 
   const norm = (u: string) => u.replace(/\/$/, "");
   const failures: string[] = [];
+  const checked = new Set<string>();
+  expect(new Set(slugs)).toEqual(new Set(Object.keys(nextSteps)));
 
   for (const slug of slugs) {
     await page.goto(`/learn/${slug}`);
+
+    const ending = page.locator(".night-story .next-reading");
+    const { href, label } = nextSteps[slug];
+    await expect(ending).toHaveCount(1);
+    await expect(ending).toHaveAttribute("href", href);
+    await expect(ending).toHaveText(label + " →");
+    expect(await ending.evaluate(el => el.previousElementSibling?.classList.contains("journal-sources")), slug).toBe(true);
+    if (!checked.has(href)) {
+      const [path, fragment] = href.split("#");
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status(), href).toBe(200);
+      if (fragment) expect(await response.text(), href).toContain(`id="${fragment}"`);
+      checked.add(href);
+    }
 
     const summary = articles.find((item) => item.slug === slug)?.summary;
     expect(summary, slug).toBeTruthy();
@@ -34,9 +52,10 @@ test("every article's sources appear in its citation schema", async ({ page, req
         document.querySelector('meta[property="og:description"]')?.getAttribute("content"),
         document.querySelector('meta[name="twitter:description"]')?.getAttribute("content"),
         schema?.description,
+        schema?.relatedLink,
       ];
     });
-    expect.soft(descriptions, slug).toEqual(Array(4).fill(summary));
+    expect.soft(descriptions, slug).toEqual([...Array(4).fill(summary), [SITE.url + href]]);
 
     // Visible citations: external links in the first link-bearing paragraph of
     // the "Sources" card (mirrors how src/lib/sources.ts was built).

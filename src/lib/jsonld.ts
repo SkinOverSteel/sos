@@ -2,7 +2,7 @@ import { SITE, editorialEntity } from "@/lib/site";
 import { momentGroups } from "./moment-groups";
 import { moments } from "./moments";
 import { articles } from "@/lib/articles";
-import { related } from "@/lib/related";
+import { nextSteps } from "@/lib/related";
 import { DIRECTORY_CHANGED, LIBRARY_CHANGED } from "@/lib/last-modified";
 import { PAGE_DATES } from "@/lib/page-dates";
 import { clinicianReview, lastChanged } from "@/lib/review";
@@ -108,8 +108,6 @@ export function reviewerEntity(reviewer: Reviewer) {
 export function withReview<T extends Record<string, unknown>>(base: T, slug: string) {
   const a = articles.find((x) => x.slug === slug);
   if (!a) return base;
-  // The same curated list the reader sees under "Continue reading".
-  const relatedLink = (related[slug] ?? []).map((target) => `${SITE.url}/learn/${target}`);
   // Who reviewed it: a named clinician when one has signed off, otherwise the
   // editorial desk. lastReviewed is always the date of that same review.
   const clinician = clinicianReview(a);
@@ -144,7 +142,7 @@ export function withReview<T extends Record<string, unknown>>(base: T, slug: str
     inLanguage: "en-US",
     lastReviewed: clinician?.date ?? a.reviewed,
     isPartOf: { "@type": "CollectionPage", name: "Learn", url: `${SITE.url}/learn` },
-    ...(relatedLink.length ? { relatedLink } : {}),
+    relatedLink: [SITE.url + nextSteps[slug].href],
     ...(citation.length ? { citation } : {}),
   };
 }
