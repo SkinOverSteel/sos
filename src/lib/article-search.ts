@@ -1,6 +1,9 @@
 import type { Article } from "./articles";
+import type { Moment } from "./moments";
 
-export type SearchArticle = Pick<Article, "slug" | "title" | "deck" | "summary" | "section" | "grade" | "afterHoursSeries">;
+export type SearchArticle = Pick<Article, "slug" | "title" | "deck" | "summary" | "section" | "grade" | "afterHoursSeries"> & {
+  moment?: Pick<Moment, "title" | "query" | "deck">;
+};
 export type SearchResource = {
   href: string;
   title: string;
@@ -24,6 +27,7 @@ export const destination = (item: SearchItem) =>
 // match the last two letters of an unrelated word.
 function terms(value: string) {
   return value.toLowerCase()
+    .replace(/\b(\d{1,2})\s*([ap])\.?\s*m\b/g, "$1$2m")
     .replace(/[^a-z0-9]+/g, " ")
     .replace(/\berectile (dysfunction|function)\b/g, "ed")
     .replace(/\btestosterone replacement( therapy)?\b/g, "trt")
@@ -52,23 +56,31 @@ const startingPoints = new Map([
 ]);
 
 // Reuse only the published vocabulary, never a visitor's search terms.
-const vocabulary = new WeakMap<SearchItem, { title: string[]; keywords: string[]; body: string[] }>();
+const vocabulary = new WeakMap<SearchItem, { title: string[]; headlines: string[]; keywords: string[]; body: string[] }>();
 
 function indexedTerms(item: SearchItem) {
   const cached = vocabulary.get(item);
   if (cached) return cached;
-  const title = terms(item.title);
+  const moment = "slug" in item ? item.moment : undefined;
+  const labels = moment ? [item.title, moment.title, moment.query] : [item.title];
+  const fieldsByTitle = labels.map(terms);
+  const title = fieldsByTitle.flat();
+  const headlines = fieldsByTitle.map(words => [...new Set(words)].join(" "));
   const keywords = terms("keywords" in item ? item.keywords ?? "" : "");
-  const body = terms([item.deck, "summary" in item ? item.summary : item.section].join(" "));
-  const fields = { title, keywords, body };
+  const body = terms([item.deck, moment?.deck, "summary" in item ? item.summary : item.section].join(" "));
+  const fields = { title, headlines, keywords, body };
   vocabulary.set(item, fields);
   return fields;
+}
+
+function queryTokens(query: string) {
+  return [...new Set(terms(query))];
 }
 
 function rank(item: SearchItem, tokens: string[]) {
   const phrase = tokens.join(" ");
   if (startingPoints.get(phrase) === destination(item)) return 50;
-  const { title, keywords, body } = indexedTerms(item);
+  const { title, headlines, keywords, body } = indexedTerms(item);
   let score = 0;
   for (const token of tokens) {
     const match = (word: string) => word === token || (token.length >= 4 && word.startsWith(token));
@@ -80,12 +92,12 @@ function rank(item: SearchItem, tokens: string[]) {
   }
   // Exact brand or generic matches take precedence over incidental mentions.
   if (item.section === "Medication" && tokens.every(token => title.includes(token))) score += 12;
-  return score + (title.join(" ") === phrase ? 20 : 0);
+  return score + (headlines.includes(phrase) ? 20 : 0);
 }
 
 export function searchIndex(items: SearchItem[], query: string) {
   if (!query.trim()) return items.filter(item => "slug" in item);
-  const tokens = [...new Set(terms(query))];
+  const tokens = queryTokens(query);
   if (!tokens.length) return [];
   return items.map(item => ({ item, score: rank(item, tokens) }))
     .filter(row => row.score > 0)
@@ -93,7 +105,8 @@ export function searchIndex(items: SearchItem[], query: string) {
     .map(row => row.item);
 }
 
-export function matchesArticle(article: SearchArticle, needle: string) {
-  const tokens = terms(needle);
-  return !needle || (tokens.length > 0 && rank(article, tokens) > 0);
+export function articleMatcher(query: string) {
+  if (!query.trim()) return () => true;
+  const tokens = queryTokens(query);
+  return (article: SearchArticle) => tokens.length > 0 && rank(article, tokens) > 0;
 }

@@ -50,6 +50,8 @@ export function ArticleSearch() {
           typeof item.section === "string" && (item.keywords == null || typeof item.keywords === "string") &&
           ("slug" in item
             ? !("href" in item) && typeof item.slug === "string" && Object.hasOwn(evidence, item.grade)
+              && (item.moment == null || (typeof item.moment.title === "string" &&
+                typeof item.moment.query === "string" && typeof item.moment.deck === "string"))
             : typeof item.href === "string" && /^\/[a-z][a-z0-9/#-]*$/.test(item.href))
         )) throw new Error("Invalid search index");
         setArticles(data);
@@ -145,8 +147,9 @@ export function ArticleSearch() {
         )}
         <ul id="matches" role="listbox" aria-label="Matching articles and resources">
           {results.map((a,i) => <li key={destination(a)} role="presentation">
-            <a role="option" id={"match-"+i} aria-selected={i===active} href={destination(a)} tabIndex={-1}>{a.title}
-              <small className="block">{a.section}{"grade" in a && <> · {evidence[a.grade].label} · {a.afterHoursSeries ? seriesLabels[a.afterHoursSeries] : "Standalone"}</>}</small>
+            <a role="option" id={"match-"+i} aria-selected={i===active} href={destination(a)} tabIndex={-1}>
+              {"slug" in a && a.moment ? a.moment.title : a.title}
+              <small className="block">{"slug" in a && a.moment ? a.moment.query : a.section}{"grade" in a && <> · {evidence[a.grade].label} · {a.afterHoursSeries ? seriesLabels[a.afterHoursSeries] : "Standalone"}</>}</small>
             </a>
           </li>)}
         </ul>

@@ -127,6 +127,13 @@
   .night-index .sos-lib .sos-lib__controls { position:static; max-height:none; overflow:visible; }
   .library-filters summary { padding:.75rem 0; min-height:44px; color:var(--sos-copper); }
   .library-filters .sos-lib__chips { margin-block:1rem; }
+  .night-index .sos-lib__jumps {
+    display:flex; flex-wrap:wrap; gap:0 1.25rem; margin-top:.75rem; font-size:.9375rem;
+  }
+  .night-index .sos-lib__jumps a { display:inline-flex; align-items:center; min-height:44px; }
+  @media (max-width:30rem) {
+    .night-index .sos-lib__jumps a { flex-basis:calc(50% - .625rem); }
+  }
   .night-index .sos-lib__list li { border:0; }
   .night-index .sos-lib__head { margin-top:2rem; }
   .night-index .sos-lib__head h2 { margin:0; }
