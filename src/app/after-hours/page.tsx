@@ -1,5 +1,5 @@
 import { articles } from "@/lib/articles";
-import { seriesIds, seriesLabels, seriesDetails } from "@/lib/after-hours";
+import { groupMoments } from "@/lib/moment-groups";
 import { pageMetadata } from "@/lib/page-metadata";
 import { MomentRow } from "@/components/MomentRow";
 
@@ -10,18 +10,18 @@ export const metadata = pageMetadata({
 });
 
 export default function AfterHours() {
+  const groups = groupMoments(articles.filter(a => a.afterHours));
   return <div className="night-index night-width">
     <h1>After Hours</h1>
+    <p>After Hours is a selection. <a href="/learn">The full library is organized by moment.</a></p>
     <a href="/series">All series →</a>
-    {seriesIds.map(id => {
-      const {start, frame} = seriesDetails[id];
-      const group = articles.filter(a => a.afterHoursSeries === id);
-      return <section key={id} id={id}>
-        <h2>{seriesLabels[id]}</h2>
-        <p>{frame}</p>
-        {[group.find(a => a.slug === start)!, ...group.filter(a => a.slug !== start)]
-          .map(article => <MomentRow key={article.slug} article={article} />)}
-      </section>;
-    })}
+    {groups.map(({ id, name, list }) => (
+      <section key={id} id={id} aria-labelledby={`selection-${id}`}>
+        <div className="sos-lib__head">
+          <h2 id={`selection-${id}`}><a href={`#${id}`}>{name}</a></h2>
+        </div>
+        {list.map(article => <MomentRow key={article.slug} article={article} />)}
+      </section>
+    ))}
   </div>;
 }

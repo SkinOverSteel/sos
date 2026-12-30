@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/article-index.json/route";
-import { articleMatcher, destination, searchIndex, type SearchItem } from "@/lib/article-search";
+import { groupMoments } from "@/lib/moment-groups";
+import { destination, searchIndex, type SearchItem } from "@/lib/article-search";
 import { articles } from "@/lib/articles";
 import { moments } from "@/lib/moments";
 
@@ -16,7 +17,9 @@ describe("After Hours search", () => {
       for (const phrase of [title, query, deck]) {
         const results = searchIndex(index, phrase);
         expect(destination(results[0]), phrase).toBe(path);
-        expect(library.filter(articleMatcher(phrase)).map(destination).sort(), phrase)
+        const groups = groupMoments(searchIndex(library, phrase), "search");
+        expect(destination(groups[0].list[0]), phrase).toBe(path);
+        expect(groups.flatMap(group => group.list.map(destination)).sort(), phrase)
           .toEqual(results.filter(a => "slug" in a).map(destination).sort());
       }
     }

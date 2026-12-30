@@ -95,7 +95,7 @@ function rank(item: SearchItem, tokens: string[]) {
   return score + (headlines.includes(phrase) ? 20 : 0);
 }
 
-export function searchIndex(items: SearchItem[], query: string) {
+export function searchIndex<T extends SearchItem>(items: T[], query: string): T[] {
   if (!query.trim()) return items.filter(item => "slug" in item);
   const tokens = queryTokens(query);
   if (!tokens.length) return [];
@@ -103,10 +103,4 @@ export function searchIndex(items: SearchItem[], query: string) {
     .filter(row => row.score > 0)
     .sort((a,b) => b.score - a.score)
     .map(row => row.item);
-}
-
-export function articleMatcher(query: string) {
-  if (!query.trim()) return () => true;
-  const tokens = queryTokens(query);
-  return (article: SearchArticle) => tokens.length > 0 && rank(article, tokens) > 0;
 }

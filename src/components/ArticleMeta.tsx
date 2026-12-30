@@ -37,9 +37,10 @@ export function ArticleMeta({
       <div className="opening journal-byline">
         <div className="review-strip">
           <GradeChip grade={a.grade} note={gradeNote?.replace(" Editorial review, not a clinician sign-off.", "")} />
-          <Link prefetch={false} href="/methodology#who-reviews">
+          <span>
             Reviewed <time dateTime={a.reviewed} title={isoDate(a.reviewed)}>{monthYear(a.reviewed)}</time>
-          </Link>
+            {" · "}<Link prefetch={false} href="/methodology#who-reviews">Who reviews</Link>
+          </span>
         </div>
         <p className="journal-byline__dates">By the <Link prefetch={false} href={editorialPath}>editorial desk</Link>
           {" · "}Published <time dateTime={a.published}>{isoDate(a.published)}</time>
@@ -47,7 +48,7 @@ export function ArticleMeta({
         </p>
         <ReviewStatus review={clinicianReview(a)} />
         <p className="journal-byline__deck">{moment.deck}</p>
-        <Link className="opening-label" prefetch={false} href="/methodology#who-reviews">Editorial opening</Link>
+        <span className="opening-label">Editorial opening</span>
         <p>{moment.scene}</p>
         <p className="dialogue">{moment.dialogue}</p>
       </div>

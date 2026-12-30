@@ -51,6 +51,13 @@ for (const width of [320,390,1440]) {
       return height === parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safety-height"))
         && parseFloat(getComputedStyle(document.body).paddingBottom) >= height;
     })).toBe(true);
+    for (const row of await page.locator(".night-key dl > div").all()) {
+      const badge = await row.locator(".evidence-badge").boundingBox();
+      const phrase = await row.locator("dd").boundingBox();
+      expect(badge!.x + badge!.width).toBeLessThan(phrase!.x);
+      expect(Math.abs(phrase!.y - badge!.y)).toBeLessThan(5);
+      expect(phrase!.height).toBeLessThanOrEqual(badge!.height);
+    }
     await expect(link).toHaveAttribute("href","/support");
     await expect(link).toHaveCSS("color","rgb(255, 74, 61)");
     await expect(link).toBeInViewport({ratio:1});
@@ -80,7 +87,9 @@ test("the grade key, tool descriptions and care links are in the homepage body",
   await expect(rows).toHaveCount(4);
   for (const row of await rows.all()) {
     const id = await row.locator("dt .evidence-badge").getAttribute("aria-describedby");
-    await expect(row.locator("dd")).toHaveText((await page.locator("#" + id).textContent())!);
+    const phrase = await row.locator("dd").innerText();
+    expect(phrase.trim().split(/\s+/).length).toBeLessThan(12);
+    await expect(row.locator("dt .evidence-badge")).toHaveAccessibleDescription((await page.locator("#" + id).textContent())!);
   }
   await expect(page.locator(".instruments > a small")).toHaveCount(3);
   for (const path of ["/directory", "/near-me"]) {
@@ -88,13 +97,13 @@ test("the grade key, tool descriptions and care links are in the homepage body",
   }
 });
 
-test("the six library sections share fragment links and order with the ItemList", async ({page}) => {
+test("the seven library sections share fragment links and order with the ItemList", async ({page}) => {
   await page.goto("/learn");
   const sections = page.locator(".sos-lib__group");
-  await expect(sections).toHaveCount(6);
+  await expect(sections).toHaveCount(7);
   const schema = await page.locator('main script[type="application/ld+json"]').evaluateAll(nodes =>
     nodes.map(node => JSON.parse(node.textContent!)).find(data => data["@type"] === "CollectionPage"));
-  expect(schema.mainEntity.numberOfItems).toBe(6);
+  expect(schema.mainEntity.numberOfItems).toBe(7);
   for (const [i, section] of (await sections.all()).entries()) {
     const group = schema.mainEntity.itemListElement[i];
     await expect(section.locator("h2 a")).toHaveText(group.name);
@@ -116,4 +125,14 @@ test("one editorial event covers the December opening pass", async ({page}) => {
   const event = page.locator('main li:has(time[datetime="2026-12-29"])');
   await expect(event).toHaveCount(1);
   await expect(event).toHaveText("Dec 29 — all 75 articles received new editorial openings and moment titles.");
+});
+
+test("After Hours keeps the library headings, hashes and all 23 members", async ({page}) => {
+  await page.goto("/learn");
+  const headings = page.locator(".sos-lib__head h2 a");
+  const links = await headings.evaluateAll(nodes => nodes.map(a => [a.textContent, a.getAttribute("href")]));
+  await page.goto("/after-hours");
+  await expect(page.locator("main p").first()).toHaveText("After Hours is a selection. The full library is organized by moment.");
+  expect(await headings.evaluateAll(nodes => nodes.map(a => [a.textContent, a.getAttribute("href")]))).toEqual(links);
+  await expect(page.locator(".moment-row")).toHaveCount(23);
 });

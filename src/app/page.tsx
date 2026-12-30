@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Scene } from "@/components/Scene";
 import { MomentRow, monthYear } from "@/components/MomentRow";
 import { GRADES } from "@/lib/grade-definitions";
-import { EvidenceBadge } from "@/components/EvidenceBadge";
+import { EvidenceBadge, type Grade } from "@/components/EvidenceBadge";
 import { articles } from "@/lib/articles";
 import { LIBRARY_CHANGED } from "@/lib/last-modified";
 import { SITE } from "@/lib/site";
@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "/", siteName: SITE.name, images: [SITE_CARD] },
 };
+
+const gradePhrases = {
+  established: "Strong evidence",
+  emerging: "Early or mixed data",
+  anecdote: "Individual reports",
+  "high-risk": "Evidence of injury",
+} satisfies Record<Grade, string>;
 
 const sourceCount = new Set(articles.flatMap(({ slug }) =>
   SOURCES[slug].map(({ url }) => url.replace(/#.*$/, "").replace(/\/$/, ""))
@@ -40,10 +47,10 @@ export default function Home() {
           <h2>The grade</h2>
           <div>
             <dl>
-              {GRADES.map(({grade, def}) => (
+              {GRADES.map(({grade}) => (
                 <div key={grade}>
                   <dt><EvidenceBadge grade={grade} /></dt>
-                  <dd>{def}</dd>
+                  <dd>{gradePhrases[grade]}</dd>
                 </div>
               ))}
             </dl>

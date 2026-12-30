@@ -109,9 +109,9 @@ test("map and article links navigate on demand, including series fragments", asy
   await expect(page.locator("h1")).toContainText("Dallas");
 
   await page.goto("/learn/alcohol-exception");
-  await page.locator('article a[href="/after-hours#miami-after-hours"]').click();
-  await expect(page).toHaveURL(/\/after-hours#miami-after-hours$/);
-  await expect(page.locator("#miami-after-hours")).toBeInViewport();
+  await page.locator('article a[href="/after-hours#the-night-of"]').click();
+  await expect(page).toHaveURL(/\/after-hours#the-night-of$/);
+  await expect(page.locator("#the-night-of")).toBeInViewport();
 });
 
 for (const width of [390, 1440]) {
