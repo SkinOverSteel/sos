@@ -27,6 +27,7 @@ export default function LabBill() {
         <p className="lab-notes">Date, contact, reference number and outstanding questions</p>
       </section>
       <LabComparison />
+      <p className="no-print">A bill arrived after the draw? Open <a href="/second-bill" target="_blank" rel="noopener noreferrer">The Second Bill</a> in a new tab to check one claim without losing your estimates.</p>
       <aside className="rx-notes no-print" aria-label="US sources">
         <h2>Check the details</h2>
         <p>Ask your clinician before changing labs or skipping a test. MedlinePlus explains <a href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/">why results can vary between labs</a>. For US billing questions, see <a href="https://www.healthcare.gov/using-marketplace-coverage/getting-medical-care/">HealthCare.gov on network coverage</a> and <a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/what-good-faith-estimate">CMS on good faith estimates</a>.</p>

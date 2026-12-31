@@ -47,6 +47,7 @@ export default function HealthcareNavigation() {
         <p className="call-line">What the fee adds, final bill and last day to cancel</p>
       </section>
 
+      <p className="no-print">Already have a bill? <a href="/second-bill">The Second Bill</a> walks through an explanation of benefits and helps you check a payment.</p>
       <aside aria-label="US coverage and billing sources">
         <h2>Check the details</h2>
         <p>HealthCare.gov covers <a href="https://www.healthcare.gov/using-marketplace-coverage/getting-medical-care/">finding care in your network</a>, <a href="https://www.healthcare.gov/choose-a-plan/plan-types/">referral rules by plan</a> and <a href="https://www.healthcare.gov/using-marketplace-coverage/prescription-medications/">prescription coverage</a>. See also the <a href="https://www.cms.gov/medical-bill-rights/help/guides/good-faith-estimate">CMS guide to good faith estimates</a> and the <a href="https://consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions">FTC guide to automatic renewals</a>.</p>

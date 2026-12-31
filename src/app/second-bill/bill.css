@@ -1,0 +1,15 @@
+.second-bill details { border-bottom: 1px solid #b8ab99; }
+.second-bill summary { padding-block: .75rem; cursor: pointer; min-height: 44px; }
+.second-bill summary b { float: right; font-family: var(--sos-mono); }
+.second-bill summary::after { content: ""; display: block; clear: both; }
+.second-bill [role=status] { border-inline-start: 3px solid currentColor; padding-inline-start: 1rem; }
+@media screen {
+  .second-bill .bill-paper { display: none; }
+  .second-bill.rx-gap button { width: fit-content; background: #783d12; color: white; }
+}
+@media print {
+  .second-bill.rx-gap .no-print { display: none !important; }
+  .second-bill :is(p, h2) { margin-block: 6pt; }
+  .second-bill [role=status] { break-inside: avoid; }
+  .second-bill .rx-notes::after { content: ""; display: block; height: 36pt; border-bottom: 1pt solid; }
+}
