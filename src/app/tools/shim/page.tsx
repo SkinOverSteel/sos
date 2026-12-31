@@ -57,7 +57,7 @@ export default function ErectileFunctionScorePage() {
       <JsonLd data={breadcrumbLd} />
 
       <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
-        The SHIM self-check takes about two minutes. Answer five questions about erectile function and bring your score to a clinician.
+        Think back over the past six months. The SHIM self-check takes about two minutes and gives you a score to discuss with your clinician.
       </Prose>
 
       <MorseSOS style={{ margin: "28px 0 34px" }} />

@@ -212,3 +212,100 @@
   .night-head,.night-foot,.safety-bar,.night-scene img { display:none!important; }
   .night { background:white!important; color:black!important; }
 }
+
+/* The input area shares the worksheet paper. Results keep their instrument colors. */
+@media screen {
+  .tools-index .tool-intro {
+    max-width: 58ch;
+    margin-top: 1rem;
+    color: var(--journal-body);
+    font: 400 1.125rem/1.55 var(--sos-sans);
+  }
+  .tool-intro a { color: var(--journal-accent); text-decoration: underline; }
+  .tools-index .tool-row small {
+    display: block;
+    margin-top: .45rem;
+    font: 400 .92rem/1.5 var(--sos-sans);
+    color: var(--journal-muted);
+  }
+  .tools-index .tool-row .sos-kicker { color: var(--journal-accent); }
+  .tool-workspace .sos-tool-title { max-width: 24ch; text-wrap: balance; }
+  .tool-workspace .sos-tool-peers__list a,
+  .tool-workspace .sos-tool-exit a, .tools-index .tool-paths a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .tool-workspace .sos-tool-peers__list a:focus-visible { text-decoration: underline; }
+  :is(.night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) {
+    --journal-paper: #f0e9de;
+    --journal-panel: #faf6ef;
+    --journal-ink: #1c1f22;
+    --journal-body: #30363b;
+    --journal-muted: #41484e;
+    --journal-rule: #cec4b4;
+    --journal-control: #776e60;
+    --journal-accent: #71380e;
+    --sos-copper: var(--journal-accent);
+    --sos-copper-hot: #572b0b;
+    --sos-text-hi: var(--journal-ink);
+    --sos-text-md: var(--journal-body);
+    --sos-text-lo: var(--journal-muted);
+    --sos-line: var(--journal-rule);
+    --sos-e0: var(--journal-paper);
+    --sos-e1: var(--journal-panel);
+    --sos-e2: var(--journal-paper);
+    color-scheme: light;
+    color: var(--journal-body);
+    background: var(--journal-paper);
+    --sos-e3: #e4dacb;
+    --bg-canvas: var(--journal-panel);
+    --bg-panel: var(--journal-panel);
+    --border-instrument: var(--journal-control);
+    --bg-panel-elevated: var(--journal-panel);
+    --ink-primary: var(--journal-ink);
+    --ink-secondary: var(--journal-muted);
+    --sos-signal: var(--journal-accent);
+    border-radius: var(--journal-radius);
+    overflow-wrap: anywhere;
+  }
+  :is(.night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) :focus-visible {
+    box-shadow: 0 0 0 6px var(--journal-ink) !important;
+  }
+  .tool-workspace .sos-field::placeholder { color: var(--journal-muted); opacity: 1; }
+
+  .night .appointment-sheet { padding: clamp(1rem, 4vw, 2.25rem); }
+  .tool-workspace .sos-frame__head {
+    gap: .5rem 1rem;
+    flex-wrap: wrap;
+    background: transparent;
+    color: var(--journal-muted);
+    border-color: var(--journal-rule);
+  }
+  .tool-workspace .sos-frame__head > span { text-align: start; }
+  .tool-workspace .sos-frame :is(.sos-btn, .sos-field, .sos-seg button) {
+    min-height: 44px;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .tool-workspace .sos-frame .sos-btn--primary:not(:disabled) {
+    background: var(--journal-accent);
+    color: white;
+  }
+  .tool-workspace .sos-frame .sos-btn--ghost {
+    color: var(--journal-ink);
+    border-color: var(--journal-control);
+  }
+  .tool-workspace .sos-frame .sos-field { color: var(--journal-ink); background: var(--journal-panel); }
+  .tool-workspace .sos-frame .sos-seg { flex-wrap: wrap; }
+  .tool-workspace .shim .sos-opt--sel { background: var(--sos-e3); }
+  .tool-workspace .shim .sos-opt:has(input:focus-visible) { outline: 2px solid var(--journal-ink); }
+  @media (max-width: 600px) {
+    .tool-workspace .sos-frame__head { flex-direction: column; }
+    .tool-workspace .sos-frame .sos-field { font-size: 16px; }
+    .tool-workspace .sos-frame .sos-btn--primary { width: 100%; }
+    .tool-workspace .sos-tool-peers__list { display: grid; grid-template-columns: minmax(0, 1fr); }
+  }
+}
