@@ -1,3 +1,4 @@
+import { CostOfCareLink } from "@/components/CostOfCareLink";
 import { VisitPrepLinks } from "@/components/VisitPrepLinks";
 import { Suspense } from "react";
 import { CATEGORY_LABELS, CATEGORY_ORDER, providerLink, rankedByCategory, TRUST_CRITERIA } from "@/lib/providers";
@@ -22,6 +23,7 @@ export default function Page() {
       <Matrix listings={listings} criteria={TRUST_CRITERIA} />
     </Suspense>
     <p className="sos-note no-print">Comparing pharmacy quotes? <a href="/prescription-price-gap" target="_blank" rel="noopener noreferrer">The Prescription Price Gap</a> opens in a new tab so your entries stay here.</p>
+    <p className="sos-note no-print">For the full guide from the first call to the last bill, see <CostOfCareLink stage="prices" />.</p>
     <VisitPrepLinks />
   </article>;
 }

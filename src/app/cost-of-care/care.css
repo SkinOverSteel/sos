@@ -1,0 +1,18 @@
+.care-collection section { scroll-margin-top: 6rem; }
+.care-collection h2 span { display: block; font: 500 .88rem/1.5 var(--sos-mono); margin-bottom: .5rem; }
+.care-collection ul { padding: 0; list-style: none; }
+.care-collection li p { margin: 0 0 .75rem; }
+.care-collection li { break-inside: avoid; }
+@media screen {
+  .care-collection nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-size: 1rem; }
+  .care-collection a { display: inline-block; padding-block: .6rem; min-height: 44px; font-weight: 500; }
+  .care-collection h2 span, .care-collection .care-keep strong { color: #783d12; }
+  .care-collection li { border-top: 1px solid #cfc5b7; }
+  .care-collection li p, .care-collection .care-keep { font-size: 1rem; }
+  .care-collection .care-keep { margin: 1.35rem 0 0; }
+}
+@media print {
+  .care-collection li a { font-weight: 600; }
+  .care-collection li a::after { content: "  skinoversteel.com" attr(href); font-weight: 400; }
+  .care-collection li a span { display: none; }
+}

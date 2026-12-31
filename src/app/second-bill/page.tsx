@@ -1,3 +1,4 @@
+import { CostOfCareLink } from "@/components/CostOfCareLink";
 import { pageMetadata } from "@/lib/page-metadata";
 import { BillWorksheet } from "./BillWorksheet";
 import "../prescription-price-gap/price.css";
@@ -19,7 +20,7 @@ const example = [
 export default function SecondBill() {
   return <article className="sos-container">
     <div className="sos-paper rx-gap second-bill">
-      <a className="no-print" href="/healthcare-navigation">← The Healthcare Navigation Playbook</a>
+      <span className="no-print"><CostOfCareLink stage="bill" /> · <a href="/healthcare-navigation" target="_blank" rel="noopener noreferrer">The Healthcare Navigation Playbook ↗</a></span>
       <h1>The Second Bill</h1>
       <section className="no-print" aria-labelledby="sample-eob">
         <p className="rx-lead">You paid $15 at the desk. Six weeks later the lab asks for $40. Where did the first $15 go?</p>

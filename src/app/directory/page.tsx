@@ -1,3 +1,4 @@
+import { CostOfCareLink } from "@/components/CostOfCareLink";
 import { VisitPrepLinks } from "@/components/VisitPrepLinks";
 import { pageMetadata } from "@/lib/page-metadata";
 import { CompareBox, CompareSelection } from "./Selection";
@@ -157,6 +158,7 @@ export default function DirectoryPage() {
         );
       })}
       </CompareSelection>
+      <p className="sos-note no-print">Comparing lab, prescription or membership prices? See <CostOfCareLink stage="prices" />.</p>
       <VisitPrepLinks />
 
     </div>

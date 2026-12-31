@@ -12,6 +12,7 @@ export default function HealthcareNavigation() {
   return <article className="sos-container">
     <div className="sos-paper care-playbook">
       <header>
+        <a className="no-print" href="/cost-of-care#appointment">← The Cost of Care</a>
         <p className="sos-kicker">The Healthcare Navigation Playbook · US</p>
         <h1>Before you buy another year of care</h1>
         <p>The checkout page says “labs included.” You have results in your inbox from last Thursday. Does anyone need to draw blood again?</p>
