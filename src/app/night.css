@@ -453,3 +453,28 @@
   .quote-print .quote-costs { break-inside: auto; }
   .quote-print tr { break-inside: avoid; }
 }
+
+/* Keep annual changes in the same order on screen and on the worksheet. */
+.quote-difference { margin-top: 1.2rem; overflow-wrap: anywhere; }
+.quote-difference p { margin-block: .5rem; }
+.quote-difference ul { padding: 0; margin: .5rem 0; list-style: none; }
+.quote-difference li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .2rem 1rem;
+  padding-block: .35rem;
+}
+.quote-difference li strong { font-variant-numeric: tabular-nums; }
+@media screen {
+  .quote-difference { border-top: 1px solid var(--journal-control); padding-top: 1rem; }
+  .quote-difference h3 { font: 500 1.25rem/1.3 var(--sos-serif); color: var(--journal-ink); }
+  .quote-difference li { border-bottom: 1px solid var(--journal-rule); }
+  .quote-difference li strong { font-family: var(--sos-mono); }
+  .quote-break-even strong { color: var(--journal-accent); }
+}
+@media print {
+  .quote-difference { break-inside: avoid; margin-top: 8pt; }
+  .quote-difference ul, .quote-difference p { margin-block: 3pt; }
+  .quote-difference li { padding-block: 1pt; }
+}

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { annualQuote, emptyQuote, reviewQuote, bookingQuestions } from "@/lib/provider-quote";
+import { compareQuotes, type QuoteDraft, annualQuote, emptyQuote, reviewQuote, bookingQuestions } from "@/lib/provider-quote";
 
 it("sums monthly charges, one-time fees and separately billed care in cents", () => {
   expect(annualQuote({monthly:"$100.01",fees:".50",extras:"$1,200.20"}).total).toBe(240082);
@@ -44,5 +44,44 @@ it("flags missing and malformed items without exporting an invalid sum", () => {
     const review = reviewQuote({ ...quote, charges: { Supplies: { basis: "monthly", amount } } });
     expect(review.total).toBe(amount ? null : 24000);
     expect(review.gaps.join(" ")).toContain(amount ? "amount invalid" : "amount missing");
+  }
+});
+
+function provider(name: string, quote: Partial<QuoteDraft>, category = "Clinic") {
+  return {
+    item: { name, slug: name, category },
+    review: reviewQuote({ monthly: "100", fees: "0", extras: "0", ...quote }),
+  };
+}
+
+it("reverses direction when costs cross and reconciles every pair to the cent", () => {
+  const a = provider("A", { extras: "" });
+  const b = provider("B", { monthly: "110" });
+  const c = provider("C", { fees: ".01" });
+  expect(compareQuotes([a,b]).pairs[0]).toMatchObject({ from: "B", to: "A", gap: 12000, partial: true });
+  const updated = provider("A", { extras: "240" });
+  const { pairs } = compareQuotes([updated,b,c]);
+  expect(pairs).toHaveLength(3);
+  expect(pairs[0]).toMatchObject({ from: "A", to: "B", gap: 12000, partial: false });
+  expect(pairs[0].changes.map(x => x.cents)).toEqual([12000,-24000]);
+  for (const pair of pairs) {
+    expect(pair.changes.reduce((sum, x) => sum + x.cents, 0)).toBe(-pair.gap);
+  }
+});
+
+it("shows offsetting service costs for ties and groups extras for unlike formats", () => {
+  const a = provider("A", { itemized: true, charges: { Medication: { basis: "monthly", amount: "10" } } });
+  const b = provider("B", { itemized: true, charges: { Supplies: { basis: "yearly", amount: "120" } } });
+  const tie = compareQuotes([a,b]).pairs[0];
+  expect(tie.gap).toBe(0);
+  expect(tie.changes).toEqual([{ label: "Medication", cents: 12000 }, { label: "Supplies", cents: -12000 }]);
+  expect(compareQuotes([a,provider("C", {})]).pairs[0].changes).toEqual([{ label: "Yearly extras", cents: -12000 }]);
+});
+
+it("withholds differences for incomplete, invalid, single and mixed quotes", () => {
+  const a = provider("A", {});
+  for (const entries of [[a], [a, provider("B", { monthly: "" })], [a, provider("B", { fees: "-1" })],
+    [a, provider("B", {}, "Pharmacy")]]) {
+    expect(compareQuotes(entries).pairs).toEqual([]);
   }
 });

@@ -96,15 +96,18 @@ test("the first-year summary accounts for extras and preserves provider order", 
     await quote.getByLabel("Monthly cost (USD)").fill("$100.01");
     await quote.getByLabel("One-time fees (USD)").fill("0");
   }
-  await expect(summary).toContainText("totals are equal");
+  await expect(summary).toContainText("same first-year subtotal");
+  await expect(summary).not.toContainText("Break-even");
   const extras = page.getByLabel(/Yearly extras/).first();
   await extras.fill("185.75");
   await expect(summary.locator("dt").first()).toHaveText("Defy Medical");
   await expect(summary.locator("dd").first()).toHaveText("$1,385.87");
-  await expect(summary).toContainText("$185.75 separates");
+  await expect(summary).toContainText("Marek Health’s first-year subtotal is $185.75 lower than Defy Medical’s");
+  await expect(summary).toContainText("An extra $185.75 in the first year");
+  await expect(summary).not.toContainText("a month)");
   await extras.fill("12,30");
   await expect(extras).toHaveAttribute("aria-invalid","true");
-  await expect(summary).not.toContainText("separates");
+  await expect(summary).not.toContainText("lower than");
   await summary.getByRole("button", {name:"Clear all quotes"}).click();
   await expect(summary.locator("dd")).toHaveText(["Incomplete","Incomplete"]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -176,7 +179,7 @@ test("the print worksheet uses validated amounts and flags incomplete quotes", a
   await expect(sheet).toContainText("Check amount");
   await expect(sheet).not.toContainText("invalid private text");
   await expect(sheet).toContainText("A pharmacy quote may cover medication alone");
-  await expect(sheet).not.toContainText("separates");
+  await expect(sheet).not.toContainText("lower than");
   await page.emulateMedia({media:"screen"});
   await expect(cards.first().getByLabel("Monthly cost (USD)")).toHaveValue("$105.00");
 });
@@ -192,7 +195,7 @@ for (const width of [320, 1440]) {
       await card.getByLabel("One-time fees (USD)").fill("0");
     }
     const summary = page.getByRole("region", {name:"First-year totals"});
-    await expect(summary).toContainText("$120.00 separates");
+    await expect(summary).toContainText("Defy Medical’s first-year subtotal is $120.00 lower than Marek Health’s");
     await expect(summary).toContainText("Yearly extras unconfirmed");
     const first = cards.first();
     await first.getByLabel(/Yearly extras/).fill("999");
@@ -204,6 +207,12 @@ for (const width of [320, 1440]) {
     await first.getByLabel("Appointments", {exact:true}).selectOption("included");
     await first.getByLabel("Supplies", {exact:true}).selectOption("excluded");
     await expect(first.locator("output")).toHaveText("Year one · $1,440.00");
+    const difference = summary.locator(".quote-difference");
+    await expect(difference).toContainText("Marek Health’s first-year subtotal is $120.00 lower than Defy Medical’s");
+    await expect(difference).toContainText("Partial comparison");
+    await expect(difference).toContainText("−$240.00");
+    await expect(difference).toContainText("+$120.00");
+    await expect(difference).toContainText("($10.00 a month) for Marek Health");
     await expect(first).toContainText("$120.00 avg/mo");
     await expect(summary).toContainText("Supplies excluded");
     await first.getByText("Questions before booking").click();
@@ -218,6 +227,8 @@ for (const width of [320, 1440]) {
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText("Can I cancel online?");
     await expect(sheet).toContainText("$1,500.00");
+    await expect(sheet.locator(".quote-difference")).toContainText("$180.00 lower than Defy Medical’s");
+    await expect(sheet.locator(".quote-difference")).toContainText("($15.00 a month) for Marek Health");
     await expect(sheet).not.toContainText("999");
     await page.emulateMedia({media:"screen"});
     await first.getByRole("button", {name:"Reset suggestions"}).click();
