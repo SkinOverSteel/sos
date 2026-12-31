@@ -1,3 +1,4 @@
+import { CostOfCareLink } from "@/components/CostOfCareLink";
 import { pageMetadata } from "@/lib/page-metadata";
 import { LabComparison } from "./LabComparison";
 import "../prescription-price-gap/price.css";
@@ -12,7 +13,7 @@ export const metadata = pageMetadata({
 export default function LabBill() {
   return <article className="sos-container">
     <div className="sos-paper rx-gap lab-bill">
-      <a className="no-print" href="/healthcare-navigation">← The Healthcare Navigation Playbook</a>
+      <span className="no-print"><CostOfCareLink stage="prices" /> · <a href="/healthcare-navigation" target="_blank" rel="noopener noreferrer">The Healthcare Navigation Playbook ↗</a></span>
       <h1>The Lab Bill Nobody Explained</h1>
       <p className="rx-lead no-print">The blood draw took four minutes. The second bill arrived six weeks later.</p>
       <p className="no-print">Start with one question for the person who ordered the tests. “I have my last report. Would it answer what you need to know, or do you need a new sample?”</p>

@@ -44,9 +44,10 @@ export default function ToolsHub() {
       <p className="tool-intro">Your entries stay in this browser. You can review or clear saved items in your{" "}
         <Link href="/prep-packet" prefetch={false}>Clinician Prep Packet</Link>.
       </p>
-      <nav className="tool-paths" aria-label="Records and labs">
+      <nav className="tool-paths" aria-label="Records, labs and care costs">
         <a href="/log">The Log →</a>
         <a href="/labs">Lab checklists →</a>
+        <a href="/cost-of-care">The Cost of Care →</a>
       </nav>
 
       <nav className="tool-grid" aria-label="Choose a tool">

@@ -1,3 +1,4 @@
+import { CostOfCareLink } from "@/components/CostOfCareLink";
 import { pageMetadata } from "@/lib/page-metadata";
 import { PriceComparison } from "./PriceComparison";
 import "./price.css";
@@ -12,7 +13,7 @@ export default function PrescriptionPriceGap() {
   return <article className="sos-container">
     <div className="sos-paper rx-gap">
       <div className="no-print">
-        <a href="/healthcare-navigation">← The Healthcare Navigation Playbook</a>
+        <span className="no-print"><CostOfCareLink stage="prices" /> · <a href="/healthcare-navigation" target="_blank" rel="noopener noreferrer">The Healthcare Navigation Playbook ↗</a></span>
       </div>
       <h1>The Prescription Price Gap</h1>
       <p className="rx-lead no-print">The refill is $5 cheaper. Delivery is $6. Over twelve fills, that’s $12 more.</p>
