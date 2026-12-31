@@ -180,3 +180,52 @@ test("the print worksheet uses validated amounts and flags incomplete quotes", a
   await page.emulateMedia({media:"screen"});
   await expect(cards.first().getByLabel("Monthly cost (USD)")).toHaveValue("$105.00");
 });
+
+for (const width of [320, 1440]) {
+  test(`quote coverage, question edits and the printout agree at ${width}px`, async ({page}) => {
+    await page.setViewportSize({ width, height: 820 });
+    await page.goto("/directory/compare?a=defy-medical&b=marek-health");
+    const cards = page.locator(".quote");
+    await expect(cards).toHaveCount(2);
+    for (const [index, card] of (await cards.all()).entries()) {
+      await card.getByLabel("Monthly cost (USD)").fill(index ? "110" : "100");
+      await card.getByLabel("One-time fees (USD)").fill("0");
+    }
+    const summary = page.getByRole("region", {name:"First-year totals"});
+    await expect(summary).toContainText("$120.00 separates");
+    await expect(summary).toContainText("Yearly extras unconfirmed");
+    const first = cards.first();
+    await first.getByLabel(/Yearly extras/).fill("999");
+    await first.getByLabel("Itemize extras").check();
+    await first.getByLabel("Medication", {exact:true}).selectOption("monthly");
+    await first.getByLabel("Medication per month (USD)").fill("15");
+    await first.getByLabel("Lab work", {exact:true}).selectOption("yearly");
+    await first.getByLabel("Lab work per year (USD)").fill("60");
+    await first.getByLabel("Appointments", {exact:true}).selectOption("included");
+    await first.getByLabel("Supplies", {exact:true}).selectOption("excluded");
+    await expect(first.locator("output")).toHaveText("Year one · $1,440.00");
+    await expect(first).toContainText("$120.00 avg/mo");
+    await expect(summary).toContainText("Supplies excluded");
+    await first.getByText("Questions before booking").click();
+    const questions = first.getByLabel("Questions for Defy Medical");
+    await expect(questions).toHaveValue(/accreditation/);
+    await questions.fill("What is included?\nCan I cancel online?");
+    await first.getByLabel("Medication per month (USD)").fill("20");
+    await expect(questions).toHaveValue(/cancel online/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await page.emulateMedia({media:"print"});
+    const sheet = page.locator(".quote-print");
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText("Can I cancel online?");
+    await expect(sheet).toContainText("$1,500.00");
+    await expect(sheet).not.toContainText("999");
+    await page.emulateMedia({media:"screen"});
+    await first.getByRole("button", {name:"Reset suggestions"}).click();
+    await expect(questions).toHaveValue(/accreditation/);
+    await first.getByLabel("Itemize extras").uncheck();
+    await expect(first.locator("output")).toHaveText("Year one · $2,199.00");
+    await page.reload();
+    await expect(first.getByLabel("Monthly cost (USD)")).toHaveValue("");
+    await expect(first.getByLabel("Itemize extras")).not.toBeChecked();
+  });
+}
