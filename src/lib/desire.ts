@@ -170,8 +170,8 @@ export const volumeTwo = [
   {
     slug: "close-tonight",
     title: "We agreed a kiss could be enough.",
-    search: "Affection and intimacy without pressure for sex",
-    deck: "What changes when both people know where a kiss can end?",
+    search: "Intimacy without pressure for sex",
+    deck: "At the kitchen sink, Mara explains why she sometimes pulls away from a hug she started.",
     scene: [
       "At the sink Mara slipped her hands around his waist. He dried his hands and turned. Her arms came loose.",
       "“Did I do something?”",
