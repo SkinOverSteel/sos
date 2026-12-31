@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...topics.map(t => ({ path: topicPath(t), priority: 0.6, changed: PAGE_DATES["/guides"] })),
     ...labCostGuides.map(g => ({ path: `/guides/labs-and-cost/${g.slug}`, priority: 0.5, changed: PAGE_DATES["/guides/labs-and-cost"] })),
     { path: "/labs", priority: 0.7, changed: PAGE_DATES["/labs"] },
+    { path: "/prescription-price-gap", priority: 0.6, changed: PAGE_DATES["/prescription-price-gap"] },
     { path: "/healthcare-navigation", priority: 0.6, changed: PAGE_DATES["/healthcare-navigation"] },
     { path: "/directory", priority: 0.7, changed: DIRECTORY_CHANGED },
     { path: "/near-me", priority: 0.8, changed: latest(PAGE_DATES["/near-me"], META.built) },
