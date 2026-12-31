@@ -59,7 +59,7 @@ export function ToolShell({
     crumb ?? (typeof title === "string" ? title : title != null ? String(title) : "");
 
   return (
-    <div className={["sos-container", className].filter(Boolean).join(" ")}>
+    <div className={["sos-container", chrome && slug !== "log" && "tool-workspace", className].filter(Boolean).join(" ")}>
       {chrome ? (
         <>
           <nav aria-label="Breadcrumb" className="sos-tool-crumb">

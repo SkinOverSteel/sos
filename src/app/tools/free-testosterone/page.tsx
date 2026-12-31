@@ -58,12 +58,7 @@ export default function FreeTestosteronePage() {
       <JsonLd data={breadcrumbLd} />
 
       <Prose style={{ maxWidth: "60ch", marginBottom: "18px" }}>
-        Most of your testosterone is bound up and unavailable: tightly to SHBG,
-        loosely to albumin. <strong>Free</strong>{" "}and <strong>bioavailable</strong>{" "}
-        testosterone are the fractions your body can actually use, and when SHBG runs
-        high or low, a normal-looking total can hide the real story. This estimates
-        both from your labs using the <strong>Vermeulen equation</strong>, the method
-        that tracks closest to the gold standard.
+        Estimate free and bioavailable testosterone using the Vermeulen equation. Have your total testosterone and SHBG results handy, plus albumin if it’s on the report.
       </Prose>
 
       <BindingDiagram />

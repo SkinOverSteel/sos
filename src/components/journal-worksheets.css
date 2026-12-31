@@ -16,36 +16,6 @@
 .assay-findings strong { display: block; font: 600 17px/1.4 var(--sos-sans); }
 @media screen {
   .assay-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  /* Override the shared dark calculator palette on this worksheet only. */
-  .night .appointment-sheet {
-    --journal-paper: #f0e9de;
-    --journal-panel: #faf6ef;
-    --journal-ink: #1c1f22;
-    --journal-body: #30363b;
-    --journal-muted: #41484e;
-    --journal-rule: #cec4b4;
-    --journal-control: #776e60;
-    --journal-accent: #71380e;
-    --sos-copper: var(--journal-accent);
-    --sos-copper-hot: #572b0b;
-    --sos-text-hi: var(--journal-ink);
-    --sos-text-md: var(--journal-body);
-    --sos-text-lo: var(--journal-muted);
-    --sos-line: var(--journal-rule);
-    --sos-e0: var(--journal-paper);
-    --sos-e1: var(--journal-panel);
-    --sos-e2: var(--journal-paper);
-    color-scheme: light;
-    color: var(--journal-body);
-    background: var(--journal-paper);
-    padding: clamp(1rem, 4vw, 2.25rem);
-    border-radius: var(--journal-radius);
-    overflow-wrap: anywhere;
-  }
-  .night .appointment-sheet :focus-visible {
-    box-shadow: 0 0 0 6px var(--journal-ink) !important;
-  }
-  .appointment-sheet .sos-field::placeholder { color: var(--journal-muted); opacity: 1; }
   .appointment-sheet .visit-question {
     min-inline-size: 0;
     margin: 0 0 1.5rem;
