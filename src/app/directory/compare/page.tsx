@@ -9,7 +9,7 @@ export default function Page() {
   const listings = CATEGORY_ORDER.flatMap(rankedByCategory).map((provider) => {
     const {slug,name,criteria,unmet,linkChecked,category,jurisdictions,record} = provider;
     return {
-      slug,name,record,checked:linkChecked,category:CATEGORY_LABELS[category],jurisdictions,
+      slug,name,record,clinic: category === "telemedicine",checked:linkChecked,category:CATEGORY_LABELS[category],jurisdictions,
       referral: providerLink(provider).isReferral,
       marks:TRUST_CRITERIA.map(({key}) => criteria[key] ? "✓" : unmet?.includes(key) ? "✗" : "–"),
     };

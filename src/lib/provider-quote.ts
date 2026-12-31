@@ -3,7 +3,7 @@ export const emptyQuote: QuoteAmounts = { monthly: "", fees: "", extras: "" };
 
 // US dollar input, including copied currency strings. Reject misplaced
 // separators instead of interpreting a decimal comma as a thousands mark.
-function cents(input: string) {
+export function cents(input: string) {
   const value = input.trim().replace(/^\$\s*/, "");
   if (!/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{0,2})?|\.\d{1,2})$/.test(value)) return null;
   const [whole, fraction = ""] = value.replaceAll(",", "").split(".");
@@ -35,6 +35,7 @@ export type QuoteDraft = QuoteAmounts & {
   itemized?: boolean;
   charges?: Partial<Record<Service, Charge>>;
   questions?: string;
+  terms?: Terms;
 };
 
 export function reviewQuote(draft: QuoteDraft) {
@@ -183,4 +184,43 @@ export function crossover(a: Projection, b: Projection) {
   }
   const lead = tie > 0 && tie < pass ? `The projections tie in month ${tie}. ` : "";
   return lead + `${late.name} first costs less in month ${pass}.`;
+}
+
+export type Terms = {
+  renewal?: "none" | "monthly" | "other";
+  minimum?: string;
+  notice?: string;
+  fee?: string;
+};
+
+function months(value = "") {
+  return /^\d{1,2}$/.test(value.trim()) && Number(value) <= projectionMonths ? Number(value) : null;
+}
+
+export function leavingCosts(row: Projection | null, terms: Terms = {}) {
+  const { renewal } = terms;
+  const simple = renewal === "none";
+  const minimum = simple ? 0 : months(terms.minimum);
+  const notice = simple ? 0 : months(terms.notice);
+  const fee = simple ? 0 : cents(terms.fee ?? "");
+  const questions: string[] = [];
+  if (!renewal) questions.push("Does this renew automatically, and how often?");
+  if (renewal === "other") {
+    questions.push("What is the renewal date and the last day to opt out?",
+      "What would I owe if I gave notice after 3, 6 or 12 months, including any fees or refunds?");
+  } else {
+    if (minimum === null) questions.push("How long is the minimum paid term?");
+    if (notice === null) questions.push("How much notice do you need and when does billing stop?");
+    if (fee === null) questions.push("Is there an exit fee and when does it apply?");
+  }
+  if (!simple) questions.push("How do I cancel and get written confirmation?");
+  const ready = renewal === "monthly" || simple;
+  const scenarios = ready && row && minimum !== null && notice !== null && fee !== null
+    ? [3,6,12].map(month => {
+        const end = Math.max(minimum, month + notice);
+        const total = row.totals[end] + fee;
+        if (end > projectionMonths || !Number.isSafeInteger(total)) return { month, end, total: null, extra: null };
+        return { month, end, total, extra: total - row.totals[month] };
+      }) : [];
+  return { questions, scenarios, minimum, notice, fee };
 }
