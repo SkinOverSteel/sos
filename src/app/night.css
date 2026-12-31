@@ -424,3 +424,32 @@
     .care-directory .compare-bar a { padding-inline: 8px; }
   }
 }
+
+@media screen {
+  .comparison .itemize-toggle, .comparison .booking-questions summary {
+    min-height: 44px;
+    padding-block: .7rem;
+    color: var(--journal-accent);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .comparison .itemize-toggle { display: flex; align-items: center; gap: .6rem; }
+  .comparison .itemize-toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--journal-accent); }
+  .comparison .service-charge, .comparison .booking-questions {
+    margin-block: .8rem;
+    border-top: 1px solid var(--journal-rule);
+  }
+  .comparison .service-charge .sos-field-stack { margin-block: .6rem; }
+  .comparison .quote-detail { font-size: .94rem; line-height: 1.5; color: var(--journal-muted); overflow-wrap: anywhere; }
+  .comparison .quote-detail span { font-variant-numeric: tabular-nums; color: var(--journal-ink); }
+  .comparison .quote-summary dl { margin-bottom: .3rem; }
+  .comparison .quote-summary > p { margin-block: 1.2rem; }
+  .comparison .booking-questions textarea.sos-field { height: auto; resize: vertical; line-height: 1.5; }
+  .comparison .booking-questions .sos-field-stack { margin-block: 1rem; }
+}
+@media print {
+  .quote-print .booking-print h3 { break-after: avoid; }
+  .quote-print .booking-print p { break-inside: avoid; overflow-wrap: anywhere; margin-block: 3pt; }
+  .quote-print .quote-costs { break-inside: auto; }
+  .quote-print tr { break-inside: avoid; }
+}

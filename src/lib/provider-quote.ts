@@ -24,3 +24,80 @@ export function annualQuote(quote: QuoteAmounts) {
     ? null : monthly * 12 + fees + extras;
   return { total, invalid, amountsInCents: { monthly, fees, extras } };
 }
+
+export const services = ["Medication", "Appointments", "Lab work", "Supplies", "Other costs"] as const;
+export type Service = typeof services[number];
+export type Charge = {
+  basis: "unknown" | "included" | "monthly" | "yearly" | "excluded";
+  amount: string;
+};
+export type QuoteDraft = QuoteAmounts & {
+  itemized?: boolean;
+  charges?: Partial<Record<Service, Charge>>;
+  questions?: string;
+};
+
+export function reviewQuote(draft: QuoteDraft) {
+  const base = annualQuote(draft.itemized ? { ...draft, extras: "" } : draft);
+  const gaps: string[] = [];
+  for (const [key, label] of [["monthly", "monthly cost"], ["fees", "one-time fees"]] as const) {
+    if (base.invalid[key]) gaps.push("Check " + label);
+    else if (base.amountsInCents[key] === null) gaps.push("Missing " + label);
+  }
+
+  const lines = (draft.itemized ? services : []).map(service => {
+    const charge: Charge = draft.charges?.[service] ?? { basis: "unknown", amount: "" };
+    const { basis, amount } = charge;
+    const billed = basis === "monthly" || basis === "yearly";
+    const value = billed ? cents(amount) : null;
+    const invalid = billed && value === null && !!amount.trim();
+    const yearly = value === null ? null : value * (basis === "monthly" ? 12 : 1);
+    if (basis === "unknown") gaps.push(service + " unconfirmed");
+    if (basis === "excluded") gaps.push(service + " excluded");
+    if (billed && value === null) gaps.push(service + (invalid ? " amount invalid" : " amount missing"));
+    return { service, charge, billed, invalid, yearly };
+  });
+
+  if (!draft.itemized) {
+    if (!draft.extras.trim()) gaps.push("Yearly extras unconfirmed");
+    if (base.invalid.extras) gaps.push("Check yearly extras");
+  }
+  const extras = draft.itemized
+    ? lines.reduce((sum, line) => sum + (line.yearly ?? 0), 0)
+    : base.amountsInCents.extras;
+  const sum = base.total === null ? null : base.total + (draft.itemized ? extras ?? 0 : 0);
+  const overflow = sum !== null && !Number.isSafeInteger(sum);
+  if (overflow) gaps.push("Combined amount too large");
+  const invalid = { ...base.invalid, extras: base.invalid.extras || lines.some(line => line.invalid) || overflow };
+  return {
+    lines, gaps, invalid,
+    amountsInCents: { ...base.amountsInCents, extras },
+    total: invalid.extras ? null : sum,
+  };
+}
+
+const prompts: Record<string, string> = {
+  thirdPartyVerified: "Where can I check your current accreditation or independent verification?",
+  credentialVerified: "How can I verify the credentials of the clinician or pharmacist?",
+  priceTransparent: "Can I get a written breakdown of all charges before I pay?",
+  privacyRespecting: "Who can access my information and how is it shared?",
+  noDarkPatterns: "How do I cancel and what would I owe?",
+  fastAccess: "How long does it take to get started?",
+};
+
+export function bookingQuestions(review: ReturnType<typeof reviewQuote>, unpublished: string[]) {
+  const questions: string[] = [];
+  if (review.amountsInCents.monthly === null) questions.push("What is the monthly charge?");
+  if (review.amountsInCents.fees === null) questions.push("Are there one-time fees, and how much are they?");
+  if (!review.lines.length) {
+    questions.push(review.gaps.some(gap => gap.toLowerCase().includes("extras"))
+      ? "What would I pay separately for medication, visits, lab work and supplies over a year?"
+      : "Which services are covered by this quote and what costs extra?");
+  } else {
+    const missing = review.lines.filter(line => line.yearly === null && line.charge.basis !== "included");
+    if (missing.length) questions.push("What would I pay separately for these items? " +
+      missing.map(line => line.service.toLowerCase()).join(", ") + ".");
+  }
+  for (const key of unpublished) if (prompts[key]) questions.push(prompts[key]);
+  return questions.join("\n");
+}

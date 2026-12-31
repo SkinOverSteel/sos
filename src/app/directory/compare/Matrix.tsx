@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Field } from "@/components/Field";
 import { useState, useSyncExternalStore } from "react";
-import { annualQuote, emptyQuote, type QuoteAmounts } from "@/lib/provider-quote";
+import { bookingQuestions, emptyQuote, reviewQuote, type Charge, type QuoteDraft, type QuoteAmounts } from "@/lib/provider-quote";
 import type { RegulatorAction, TrustCriterion } from "@/lib/providers";
 import { ProviderRecord } from "../ProviderRecord";
 
@@ -54,44 +54,72 @@ export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustC
 
 const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
 
+type Review = ReturnType<typeof reviewQuote>;
+
+function equivalents(yearly: number) {
+  return dollars.format(yearly / 1200) + " avg/mo · " + dollars.format(yearly / 100) + "/yr";
+}
+
+function describeLine({ charge, yearly, invalid }: Review["lines"][number]) {
+  if (yearly !== null) return equivalents(yearly);
+  if (charge.basis === "included") return "Included in base";
+  if (charge.basis === "excluded") return "Excluded from total";
+  if (charge.basis === "unknown") return "Unconfirmed";
+  return invalid ? "Check amount" : "Amount missing";
+}
+
+function coverage({ total, gaps }: Review) {
+  if (!gaps.length) return "All entered charges counted";
+  return (total === null ? "" : "Partial · ") + gaps.join(" · ");
+}
+
 function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: TrustCriterion[]}) {
-  const [quotes, setQuotes] = useState<Record<string, QuoteAmounts>>({});
+  const [quotes, setQuotes] = useState<Record<string, QuoteDraft>>({});
   const entries = selected.map(item => {
-    const amounts = quotes[item.slug] ?? emptyQuote;
-    return {item, amounts, ...annualQuote(amounts)};
+    const amounts: QuoteDraft = quotes[item.slug] ?? emptyQuote;
+    const review = reviewQuote(amounts);
+    const unpublished = criteria.filter((_, i) => item.marks[i] === "–").map(c => c.key);
+    const questions = amounts.questions ?? bookingQuestions(review, unpublished);
+    return { item, amounts, review, questions, ...review };
   });
   const mixed = selected.some(item => item.category !== selected[0].category);
   const totals = entries.flatMap(({total}) => total === null ? [] : [total]);
   const difference = totals.length ? Math.max(...totals) - Math.min(...totals) : 0;
+  const partial = entries.some(entry => entry.gaps.length);
   const comparison = mixed ? "A pharmacy quote may cover medication alone. Compare visits and labs separately."
     : totals.length !== entries.length ? "Complete each quote to compare totals."
-    : difference === 0 ? "The entered totals are equal."
-    : dollars.format(difference / 100) + " separates the highest and lowest totals.";
+    : (partial ? "Only entered charges are compared. Unconfirmed or excluded costs could change the difference. " : "")
+      + (difference === 0 ? "The entered totals are equal."
+        : dollars.format(difference / 100) + " separates the highest and lowest entered totals.");
   return <section className="quotes">
     <h2 className="sos-h2">Compare written quotes</h2>
     <p>Use the same services for each quote. Ask about medication, visits, labs and supplies.</p>
-    <p className="sos-note">Year one includes 12 monthly payments and one-time fees. Enter 0 for a waived fee. Add any separately billed care for the year once. A blank extras field leaves those costs out.</p>
-    <p className="sos-note">These amounts stay in this tab and never affect rankings. Printing includes the figures you enter.</p>
+    <p className="sos-note">Start with 12 monthly payments and any one-time fees. Enter 0 for a waived fee. Add extras as one yearly figure or itemize them. Monthly averages spread the first year’s cost over 12 months.</p>
+    <p className="sos-note">Amounts and questions stay in this tab and never affect rankings. Reloading or clearing a quote resets its entries and edits.</p>
     <div className="quote-grid">
-      {entries.map(({item, amounts, invalid, total}) =>
-        <Quote key={item.slug} item={item} criteria={criteria} amounts={amounts} invalid={invalid} total={total}
+      {entries.map(({item, amounts, review, questions}) =>
+        <Quote key={item.slug} item={item} criteria={criteria} amounts={amounts} review={review} questions={questions}
           update={next => setQuotes(previous => ({...previous, [item.slug]:next}))} />
       )}
     </div>
     {entries.length > 1 && <section className="quote-summary" aria-label="First-year totals">
       <h3 className="sos-kicker">First-year totals</h3>
-      <dl>{entries.map(({item, total, invalid}) =>
+      {entries.map(({item, total, invalid, review}) =>
         <div key={item.slug}>
-          <dt>{item.name}</dt>
-          <dd>{total === null ? (Object.values(invalid).some(Boolean) ? "Check amount" : "Incomplete") : dollars.format(total / 100)}</dd>
+          <dl><div><dt>{item.name}</dt>
+          <dd>{total === null ? (Object.values(invalid).some(Boolean) ? "Check amount" : "Incomplete") : dollars.format(total / 100)}</dd></div></dl>
+          <p className="quote-detail">
+            {total !== null && <span>{dollars.format(total / 1200)} avg/mo · </span>}
+            {coverage(review)}
+          </p>
         </div>
-      )}</dl>
+      )}
       <p aria-live="polite">{comparison}</p>
       <button type="button" className="sos-btn sos-btn--ghost" onClick={() => setQuotes({})}>Clear all quotes</button>
     </section>}
     <div className="quote-actions">
       <button type="button" className="sos-btn sos-btn--primary" onClick={() => window.print()}>Print comparison / save PDF</button>
-      <p className="sos-note">Includes the providers, criteria and quote breakdown. Leave amounts blank for a worksheet.</p>
+      <p className="sos-note">Includes the providers, criteria, active costs and questions below each quote. Review your edits before printing.</p>
     </div>
     <div className="sos-clinician-print quote-print">
       <p className="quote-masthead">Skin Over Steel · Provider directory</p>
@@ -120,10 +148,21 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
             <th scope="row">{{monthly:"Monthly cost", fees:"One-time fees", extras:"Yearly extras"}[key]}</th>
             {entries.map(({item,amounts,amountsInCents}) => {
               const amount = amountsInCents[key];
-              return <td key={item.slug}>{!amounts[key].trim() ? (key === "extras" ? "Excluded" : "________")
+              return <td key={item.slug}>{key === "extras" && amounts.itemized ? "See items below" : !amounts[key].trim() ? (key === "extras" ? "Unconfirmed" : "________")
                 : amount === null ? "Check amount" : dollars.format(amount / 100)}</td>;
             })}
           </tr>)}
+          {entries.find(entry => entry.lines.length)?.lines.map(({service}, index) =>
+            <tr key={service}><th scope="row">{service}</th>{entries.map(({item, lines}) =>
+              <td key={item.slug}>{lines[index] ? describeLine(lines[index]) : "Not itemized"}</td>
+            )}</tr>
+          )}
+          <tr><th scope="row">Coverage</th>{entries.map(({item, review}) =>
+            <td key={item.slug}>{coverage(review)}</td>
+          )}</tr>
+          <tr><th scope="row">Monthly average</th>{entries.map(({item, total}) =>
+            <td key={item.slug}>{total === null ? "Incomplete" : dollars.format(total / 1200)}</td>
+          )}</tr>
           <tr><th scope="row">Year one</th>{entries.map(({item,total}) =>
             <td key={item.slug}>{total === null ? "Incomplete" : dollars.format(total / 100)}</td>
           )}</tr>
@@ -132,19 +171,28 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
       {entries.length > 1 && <p>{comparison}</p>}
       <h3>Before booking</h3>
       <p>Confirm the clinician’s license, state coverage, follow-up visits, medication, labs and cancellation fees. Dates above refer only to website links.</p>
+      {entries.map(({ item, questions }) => questions.trim() && (
+        <section key={item.slug} className="booking-print">
+          <h3>{item.name}</h3>
+          {questions.split("\n").filter(line => line.trim()).map((line, i) => <p key={i}>□ {line}</p>)}
+        </section>
+      ))}
       <div className="quote-notes">Notes</div>
     </div>
   </section>;
 }
 
-type QuoteProps = Pick<ReturnType<typeof annualQuote>, "total" | "invalid"> & {
+type QuoteProps = {
+  review: Review;
+  questions: string;
   item: Listing;
   criteria: TrustCriterion[];
-  amounts: QuoteAmounts;
-  update: (next: QuoteAmounts) => void;
+  amounts: QuoteDraft;
+  update: (next: QuoteDraft) => void;
 };
 
-function Quote({item, criteria, amounts, invalid, total, update}: QuoteProps) {
+function Quote({item, criteria, amounts, review, questions, update}: QuoteProps) {
+  const { invalid, total, lines } = review;
   const field = (key: keyof QuoteAmounts, label: string) => (
     <Field label={label}>
       <input className="sos-field" inputMode="decimal" autoComplete="off" value={amounts[key]}
@@ -165,10 +213,59 @@ function Quote({item, criteria, amounts, invalid, total, update}: QuoteProps) {
     </dl>
     {field("monthly", "Monthly cost (USD)")}
     {field("fees", "One-time fees (USD)")}
-    {field("extras", "Yearly extras (USD, optional)")}
+    <label className="itemize-toggle">
+      <input type="checkbox" checked={!!amounts.itemized}
+        onChange={e => update({...amounts, itemized: e.target.checked})} />
+      Itemize extras
+    </label>
+    {amounts.itemized ? <>
+      <p className="sos-note">These items replace the yearly extras figure. Mark anything already in the base price as included. Leave out costs you won’t pay.</p>
+      {lines.map(line => {
+        const { service, charge, billed } = line;
+        const change = (patch: Partial<Charge>) => update({
+          ...amounts, charges: {...amounts.charges, [service]: {...charge, ...patch}},
+        });
+        return <div className="service-charge" key={service}>
+          <Field label={service}>
+            <select className="sos-field" value={charge.basis}
+              onChange={e => change({basis: e.target.value as Charge["basis"]})}>
+              <option value="unknown">Unconfirmed</option>
+              <option value="included">Included in base</option>
+              <option value="monthly">Billed monthly</option>
+              <option value="yearly">Yearly amount</option>
+              <option value="excluded">Exclude from total</option>
+            </select>
+          </Field>
+          {billed && <Field label={service + (charge.basis === "monthly" ? " per month" : " per year") + " (USD)"}>
+            <input className="sos-field" inputMode="decimal" autoComplete="off" value={charge.amount}
+              aria-invalid={line.invalid} onChange={e => change({amount: e.target.value})} />
+          </Field>}
+          {billed && <p className="sos-note">{describeLine(line)}</p>}
+        </div>;
+      })}
+    </> : <>
+      {field("extras", "Yearly extras (USD, optional)")}
+      <p className="sos-note">Leave blank if unknown. Enter 0 if there are no extra charges.</p>
+    </>}
     <output aria-live="polite">{Object.values(invalid).some(Boolean) ? "Enter a nonnegative amount like 125.50."
       : total === null ? "Enter both monthly cost and one-time fees."
       : "Year one · " + dollars.format(total / 100)}</output>
+    <p className="quote-detail">
+      {total !== null && <span>{dollars.format(total / 1200)} avg/mo · </span>}
+      {coverage(review)}
+    </p>
+    <details className="booking-questions">
+      <summary>Questions before booking</summary>
+      <p className="sos-note">{amounts.questions === undefined
+        ? "Suggestions follow missing costs and unpublished criteria. Edit one question per line to keep your own list."
+        : "Your edits replace suggestions until you reset this list."}</p>
+      <Field label={"Questions for " + item.name}>
+        <textarea className="sos-field" autoComplete="off" rows={6} value={questions}
+          onChange={e => update({...amounts, questions: e.target.value})} />
+      </Field>
+      {amounts.questions !== undefined && <button className="sos-btn sos-btn--ghost" type="button"
+        onClick={() => update({...amounts, questions: undefined})}>Reset suggestions</button>}
+    </details>
     <button type="button" className="sos-btn sos-btn--ghost" onClick={() => update(emptyQuote)}>Clear quote</button>
   </fieldset>;
 }
