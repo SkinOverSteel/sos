@@ -1,4 +1,4 @@
-import { essays, essayPath, volume } from "@/lib/desire";
+import { volumeOne, volumeTwo, secondTitle, essayPath, volume } from "@/lib/desire";
 import { pageMetadata } from "@/lib/page-metadata";
 import { seriesDetails, seriesIds, seriesLabels } from "@/lib/after-hours";
 import { evidence } from "@/assets/brand/signals";
@@ -18,8 +18,15 @@ export default function Page() {
       <section id="chemistry-of-desire">
         <h2 className="sos-h2">{volume} · Volume I</h2>
         <p>A pair of earrings, a voice he’s never heard and a text at 2:17. Three essays about one couple and the distance between wanting and feeling.</p>
-        <ol>{essays.map((essay,i) => <li key={essay.slug}>
+        <ol>{volumeOne.map((essay,i) => <li key={essay.slug}>
           {i === 0 && <strong>Start here · </strong>}
+          <a href={essayPath(essay.slug)}>{essay.title}</a> · {evidence[essay.grade].label}
+        </li>)}</ol>
+      </section>
+      <section id="chemistry-of-desire-ii">
+        <h2 className="sos-h2">{volume} · Volume II · {secondTitle}</h2>
+        <p>One Thursday evening, told twice. Follow him from the hotel bar to the kitchen sink. Open The Other Side in each essay to hear Mara’s version.</p>
+        <ol>{volumeTwo.map(essay => <li key={essay.slug}>
           <a href={essayPath(essay.slug)}>{essay.title}</a> · {evidence[essay.grade].label}
         </li>)}</ol>
       </section>

@@ -1,5 +1,5 @@
 export const volume = "The Chemistry of Desire";
-export const essays = [
+export export const volumeOne = [
   {
     slug: "the-erection",
     title: "The erection was there. The desire wasn’t.",
@@ -96,3 +96,112 @@ export const essays = [
 ] as const;
 
 export const essayPath = (slug: string) => `/series/chemistry-of-desire/${slug}` as const;
+
+export const secondTitle = "What We Finally Say";
+export const volumeTwo = [
+  {
+    slug: "the-seat-beside-you",
+    title: "I watched someone else want you.",
+    search: "Jealousy and comparison in a relationship",
+    deck: "A stranger saves Mara a seat. On the way home, her partner catches himself trying to become a little more like him.",
+    scene: [
+      "On Thursday he went to collect Mara from the hotel bar across the street. Dinner was in the oven. He had twelve minutes.",
+      "A man at the end of the bar had his jacket on the stool beside him. Every time somebody asked for the seat he shook his head. When Mara came back from the ladies’ room he lifted the jacket in one smooth, practiced sweep.",
+      "He knew that move. He’d once kept a seat for her through an entire first set with nothing but a folded newspaper.",
+      "By the time they got to the elevator in their building he’d decided he could probably pull off a linen suit. He said so.",
+    ],
+    other: [
+      "Mara had spent the last ten minutes trying to catch a glimpse of the lobby through the bottles behind the bar.",
+      "There he was in the blue shirt. She watched him check his watch, remembered what he’d said about the oven and started laughing.",
+      "He’d worn it to cook in.",
+    ],
+    heading: "How did the suit get into it?",
+    body: [
+      "He could account for the first few seconds. A little jealousy, a little embarrassment at how quickly it came on. What surprised him was finding himself in the elevator mirror, trying out the other man’s rolled sleeves.",
+      "In three studies, Erica Slotter and colleagues found that when people believed their partner found a rival attractive, jealousy could shift how they described themselves. They saw more of the rival’s qualities in themselves.",
+      "There’s a gap between that finding and the man in the elevator. The researchers studied self-perception. He was considering a purchase. And he’d skipped a step altogether. He knew who had saved Mara a seat. He had no idea whom she’d been looking at.",
+    ],
+    turn: "“That guy at the bar. I used to do that for you.”",
+    ending: [
+      "“What, wear linen?”",
+      "“Save you a seat. I’d get there half an hour early.”",
+      "“I know. I’d get there early too. I used to sit in the car until the music started.”",
+      "The elevator doors opened. He held them. “How early?”",
+    ],
+    grade: "emerging",
+    scope: "The studies concern perceived rivalry and self-image. They cannot establish attraction from a gesture or tell us whether jealousy increases desire.",
+    sources: [["23812927", "Slotter and colleagues · Jealousy and perceived similarity to a romantic rival · 2013"]],
+  },
+  {
+    slug: "wanted-first",
+    title: "I wanted to be wanted first.",
+    search: "Why feeling desired matters to men",
+    deck: "Over dinner, a question about who initiates sex turns into a much smaller request.",
+    scene: [
+      "“Twenty minutes,” Mara said. “Sometimes I’d get through half an album.”",
+      "Over dinner they worked out that for most of their first summer they’d spent the better part of an hour a week waiting for each other on opposite sides of a brick wall.",
+      "“I wish you’d come in once,” he said.",
+      "“And spoil your big move with the newspaper?”",
+      "He smiled. He’d been trying for months to find a way into this conversation. Here it was, between the potatoes and the salt.",
+      "“I’d have liked to walk in and find you saving a seat for me.”",
+    ],
+    other: [
+      "Mara thought of Tuesday, standing in the stairwell at work, typing and deleting the last line of the invitation.",
+      "Wear the blue shirt. Too bossy? She’d sent it anyway.",
+      "Across the table he was wearing the shirt. She’d been counting that as an answer.",
+    ],
+    heading: "What counts as making the first move?",
+    body: [
+      "He’d nearly opened with “I always start things.” The text about the blue shirt would have sunk that last word. Then they’d have spent dinner going through their messages.",
+      "Researchers asked 300 heterosexual men recruited on Reddit how they knew a partner desired them. Some described a partner initiating sex. Others talked about affectionate touch outside of sex. The men had different ways of recognizing the same feeling.",
+      "It’s easy to hear a request about frequency in the word more. He liked Thursday just as it was. He wanted to know what had gone through her head when she picked the shirt.",
+    ],
+    turn: "“The sleeves,” she said.",
+    ending: [
+      "“You roll them up to do the dishes. I like watching you do that.”",
+      "He put his fork down. “Could you say that part out loud sometimes? Right when you’re thinking it?”",
+      "“I just did.”",
+      "He got up to clear the table. From behind him came a low, appreciative whistle.",
+    ],
+    grade: "emerging",
+    scope: "These are accounts from a self-selected group of men. They offer examples of feeling desired, with no universal rule about who should initiate.",
+    sources: [["33627046", "I Want You to Want Me · Qualitative study of men’s experiences of feeling desired · 2021"]],
+  },
+  {
+    slug: "close-tonight",
+    title: "We agreed a kiss could be enough.",
+    search: "Affection and intimacy without pressure for sex",
+    deck: "What changes when both people know where a kiss can end?",
+    scene: [
+      "At the sink Mara slipped her hands around his waist. He dried his hands and turned. Her arms came loose.",
+      "“Did I do something?”",
+      "“You dried your hands.”",
+      "He looked down at the towel. “I can get them wet again.”",
+    ],
+    other: [
+      "She loved those few seconds with her cheek against his back. Lately she’d been cutting them short.",
+      "Once or twice she’d seen his face fall when she said she wanted to stop at a kiss. He’d stopped each time. She still remembered the look.",
+      "Tonight she wanted to stay there long enough to feel him laugh.",
+    ],
+    heading: "The part before he turned around",
+    body: [
+      "Mara told him about the look. He remembered one of those nights especially well. He’d been disappointed. He’d also been glad she told him. It occurred to him that she’d only seen the first part.",
+      "“I’d like to kiss you,” she said. “That’s as far as I want to go tonight.”",
+      "“I’d like that too.”",
+      "In a weeklong diary study, both partners in 102 dating couples checked in four times a day. When people reported more touch from a partner, they also tended to report feeling closer and in a better mood. The researchers looked at how those experiences traveled together.",
+      "The diaries leave a question open at the sink. What kind of touch would feel good to each of them right now? Mara had an unusually precise answer.",
+    ],
+    turn: "“Would you mind facing the dishes again?”",
+    ending: [
+      "He turned. She put her cheek against his back. This time she got the laugh.",
+      "Later, in bed, he lifted the covers. “Both feet?”",
+      "“One at a time,” she said.",
+      "She took off her earrings, set them on the nightstand, and reached for him first.",
+    ],
+    grade: "emerging",
+    scope: "Diary associations cannot predict how touch will feel or whether desire will follow. Agreeing to a kiss gives no permission for anything further. Either person can stop.",
+    sources: [["23885034", "Debrot and colleagues · Touch, intimacy and mood in couples’ daily lives · 2013"]],
+  },
+] as const;
+
+export const essays = [...volumeOne, ...volumeTwo] as const;
