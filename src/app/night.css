@@ -478,3 +478,45 @@
   .quote-difference ul, .quote-difference p { margin-block: 3pt; }
   .quote-difference li { padding-block: 1pt; }
 }
+
+.cost-timeline { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media screen {
+  .cost-timeline { margin-block: 2rem; padding-top: 1rem; border-top: 1px solid var(--journal-control); }
+  .cost-timeline h3 { font: 500 1.5rem/1.2 var(--sos-serif); color: var(--journal-ink); }
+  .cost-timeline p { margin-block: .65rem; }
+  .cost-warning { padding-left: 1rem; border-left: 3px solid var(--journal-accent); }
+  .cost-chart { margin-block: 1.5rem; color: var(--journal-ink); }
+  .cost-chart svg { display: block; width: 100%; height: clamp(145px, 24vw, 240px); margin-bottom: .75rem; }
+  .cost-chart polyline { stroke: var(--journal-accent); stroke-width: 3; }
+  .cost-chart polyline:nth-of-type(2) { stroke: #135d57; stroke-dasharray: 10 5; }
+  .cost-chart polyline:nth-of-type(3) { stroke: var(--journal-ink); stroke-dasharray: 3 4; }
+  .cost-chart label, .cost-chart input { display: block; width: 100%; min-width: 0; margin: 0; }
+  .cost-chart label span { color: var(--journal-body); }
+  .cost-chart input { height: 44px; accent-color: var(--journal-accent); }
+  .cost-stops { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+  .cost-stops button { min-height: 44px; min-width: 44px; font: 500 .875rem var(--sos-mono);
+    background: transparent; color: inherit; border: 1px solid var(--journal-control); cursor: pointer; }
+  .cost-stops button[aria-pressed="true"] { color: white; background: var(--journal-accent); }
+  .cost-chart ul { list-style: none; margin: .5rem 0; padding: 0; }
+  .cost-chart li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+  .cost-chart li span::before { content: ""; display: inline-block; width: 2rem; margin-right: .5rem;
+    vertical-align: middle; border-top: 3px solid var(--journal-accent); }
+  .cost-chart li:nth-child(2) span::before { border-top: 3px dashed #135d57; }
+  .cost-chart li:nth-child(3) span::before { border-top: 3px dotted var(--journal-ink); }
+  .cost-timeline table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .cost-timeline caption { text-align: left; font: 500 1.15rem var(--sos-serif); }
+  .cost-timeline :is(th, td) { text-align: right; padding: .55rem .25rem; border-bottom: 1px solid var(--journal-rule); }
+  .cost-timeline th:first-child { text-align: left; }
+  .cost-timeline td, .cost-chart b { font: 500 .92rem var(--sos-mono); }
+  .cost-timeline .cost-crossing { margin-top: 1rem; }
+}
+@media screen and (max-width: 760px) {
+  .cost-timeline thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .cost-timeline :is(table, caption, tbody, tr, th) { display: block; }
+  .cost-timeline td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; }
+  .cost-timeline td::before { content: attr(data-provider); text-align: left; }
+}
+@media print {
+  .quote-print .cost-timeline h3, .quote-print .cost-timeline caption { break-after: avoid; }
+  .quote-print .cost-timeline p { margin-block: 3pt; break-inside: avoid; }
+}

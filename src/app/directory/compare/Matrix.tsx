@@ -3,7 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { Field } from "@/components/Field";
 import { useState, useSyncExternalStore } from "react";
-import { compareQuotes, bookingQuestions, emptyQuote, reviewQuote, type Charge, type QuoteDraft, type QuoteAmounts } from "@/lib/provider-quote";
+import { CostTimeline } from "./CostTimeline";
+import { projectQuote, compareQuotes, bookingQuestions, emptyQuote, reviewQuote, type Charge, type QuoteDraft, type QuoteAmounts } from "@/lib/provider-quote";
 import type { RegulatorAction, TrustCriterion } from "@/lib/providers";
 import { ProviderRecord } from "../ProviderRecord";
 
@@ -107,7 +108,10 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
     const questions = amounts.questions ?? bookingQuestions(review, unpublished);
     return { item, amounts, review, questions, ...review };
   });
-  const comparison = <QuoteDifferences analysis={compareQuotes(entries)} />;
+  const analysis = compareQuotes(entries);
+  const comparison = <QuoteDifferences analysis={analysis} />;
+  const rows = entries.map(projectQuote).filter(row => row !== null);
+  const showTimeline = !analysis.notice && rows.length === entries.length;
   return <section className="quotes">
     <h2 className="sos-h2">Compare written quotes</h2>
     <p>Use the same services for each quote. Ask about medication, visits, labs and supplies.</p>
@@ -134,13 +138,14 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
       <div aria-live="polite">{comparison}</div>
       <button type="button" className="sos-btn sos-btn--ghost" onClick={() => setQuotes({})}>Clear all quotes</button>
     </section>}
+    {showTimeline && <CostTimeline rows={rows} />}
     <div className="quote-actions">
       <button type="button" className="sos-btn sos-btn--primary" onClick={() => window.print()}>Print comparison / save PDF</button>
-      <p className="sos-note">Includes the providers, criteria, active costs and questions below each quote. Review your edits before printing.</p>
+      <p className="sos-note">Includes the providers, criteria, active costs, available projections and questions below each quote. Review your edits before printing.</p>
     </div>
     <div className="sos-clinician-print quote-print">
       <p className="quote-masthead">Skin Over Steel · Provider directory</p>
-      <h2>First-year care comparison</h2>
+      <h2>Care cost comparison</h2>
       <p>Estimates from your quotes in USD. The total includes 12 monthly payments, one-time fees and any yearly extras entered.</p>
       <table>
         <thead><tr><th scope="col">Provider</th>{entries.map(({item}) =>
@@ -186,6 +191,7 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
         </tbody>
       </table>
       {entries.length > 1 && comparison}
+      {showTimeline && <CostTimeline rows={rows} print />}
       <h3>Before booking</h3>
       <p>Confirm the clinician’s license, state coverage, follow-up visits, medication, labs and cancellation fees. Dates above refer only to website links.</p>
       {entries.map(({ item, questions }) => questions.trim() && (
