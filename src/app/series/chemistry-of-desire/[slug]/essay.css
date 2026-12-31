@@ -1,0 +1,12 @@
+.desire-essay .desire-label { font: 500 .8rem/1.55 var(--sos-mono); }
+.desire-essay h2 { margin-block-start: 1.6em; }
+.desire-essay footer a { display: block; padding-block: .6rem; font-family: var(--sos-serif); }
+.desire-essay li + li { margin-block-start: .8rem; }
+@media screen {
+  .sos-paper.desire-essay { font: 400 clamp(1.2rem, 1.8vw, 1.38rem)/1.56 var(--sos-serif); }
+  .desire-essay .desire-deck, .desire-essay aside { font: 400 1.04rem/1.55 var(--sos-sans); }
+  .desire-essay .desire-deck { padding-bottom: 1.5rem; border-bottom: 1px solid #b8ab99; }
+  .desire-essay .desire-turn { color: #783d12; font-size: 1.35em; line-height: 1.25; }
+  .desire-essay aside { --sos-grade-established: #25553a; --sos-grade-emerging: #70410b; }
+  .desire-essay footer a { font-size: 1.45rem; line-height: 1.25; }
+}
