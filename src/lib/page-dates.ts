@@ -18,7 +18,7 @@ export const PAGE_DATES = {
   "/tools/free-testosterone": "2026-12-28",
   "/tools/assay-grader": "2026-12-15",
   "/tools/treatment-cost": "2026-12-28",
-  "/tools/appointment-sheet": "2026-12-28",
+  "/tools/appointment-sheet": "2026-12-30",
   "/guides": "2026-12-28",
   "/guides/labs-and-cost": "2026-12-28",
   "/reputation-vs-label": "2026-12-28",

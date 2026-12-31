@@ -1,4 +1,4 @@
-type NextStep = { href: `/${string}`; label: string };
+type NextStep = { href: `/${string}`; label: string; question?: string };
 
 const support: NextStep = { href: "/support", label: "Get support now" };
 
@@ -8,8 +8,8 @@ export const nextSteps: Record<string, NextStep> = {
   // Before the night
   "other-side-of-the-pump": { href: "/learn/cialis-pre-workout", label: "See what the Cialis workout studies measured" },
   "miami-vegas-after-dark": { href: "/learn/south-beach-at-35", label: "Plan a night out around an early flight" },
-  "how-to-shave-beard-back": { href: "/tools/appointment-sheet", label: "Note when the irritation started for your dermatologist" },
-  "acid-lineup": { href: "/tools/appointment-sheet", label: "List your reflux symptoms and medicines" },
+  "how-to-shave-beard-back": { href: "/tools/appointment-sheet", label: "Note when the irritation started for your dermatologist", question: "What could be causing the irritation after I shave?" },
+  "acid-lineup": { href: "/tools/appointment-sheet", label: "List your reflux symptoms and medicines", question: "Could any of my medicines be making my reflux worse?" },
   "alcohol-free-bodybuilder": { href: "/learn/sober-at-space", label: "Plan a night out without the bottle split" },
   "cialis-generation": { href: "/learn/psychogenic-ed", label: "Explore how anxiety can change an erection" },
   "pde5-lineup": { href: "/learn/generic-pde5-value", label: "Compare pharmacy quotes for the same ED medicine" },
@@ -25,13 +25,13 @@ export const nextSteps: Record<string, NextStep> = {
   "poppers-and-ed-pills": support,
   "overdose-on-a-night-out": support,
   "psychogenic-ed": { href: "/learn/ed-workup", label: "See how a clinician checks for other causes" },
-  "premature-ejaculation": { href: "/tools/appointment-sheet", label: "Write down what bothers you about timing and control" },
+  "premature-ejaculation": { href: "/tools/appointment-sheet", label: "Write down what bothers you about timing and control", question: "How can we talk about timing and control during sex?" },
   "low-desire-vs-ed": { href: "/learn/urologist-visit", label: "Find words for what changed before your visit" },
-  "delayed-ejaculation": { href: "/tools/appointment-sheet", label: "Record when the delay began and what you take" },
+  "delayed-ejaculation": { href: "/tools/appointment-sheet", label: "Record when the delay began and what you take", question: "Could one of my medications be contributing to the delay?" },
   "death-grip": { href: "/learn/delayed-ejaculation", label: "Explore other reasons it takes longer to finish" },
 
   // 3 a.m.
-  "sleep-and-erections": { href: "/tools/appointment-sheet", label: "Note what changed in your sleep and erections" },
+  "sleep-and-erections": { href: "/tools/appointment-sheet", label: "Note what changed in your sleep and erections", question: "Could my sleep be affecting my erections?" },
   "priapism-clock": support,
   "stuck-cock-ring": support,
   "hard-flaccid": { href: "/learn/pelvic-floor-and-erections", label: "Explore what a pelvic floor assessment can tell you" },
@@ -53,12 +53,12 @@ export const nextSteps: Record<string, NextStep> = {
 
   // The visit
   "erectile-function-signal": { href: "/guides/ed-heart-health", label: "Prepare questions about ED and heart health" },
-  "urologist-visit": { href: "/tools/appointment-sheet", label: "Put your questions on an appointment sheet" },
+  "urologist-visit": { href: "/tools/appointment-sheet", label: "Put your questions on an appointment sheet", question: "What should I keep track of before our next visit?" },
   "ed-workup": { href: "/labs#ed-workup", label: "Review the ED workup checklist" },
   "telemedicine-visit": { href: "/guides/finding-care", label: "Check who handles follow-up after an online visit" },
-  "lying-to-your-urologist": { href: "/tools/appointment-sheet", label: "Add the medicines and supplements you left out" },
+  "lying-to-your-urologist": { href: "/tools/appointment-sheet", label: "Add the medicines and supplements you left out", question: "How might the medicines or supplements I left out affect my care?" },
   "what-is-chemsex": { href: "/learn/chemsex-and-your-clinician", label: "Find a way to bring up chemsex at a visit" },
-  "chemsex-and-your-clinician": { href: "/tools/appointment-sheet", label: "Write down the support you want to ask for" },
+  "chemsex-and-your-clinician": { href: "/tools/appointment-sheet", label: "Write down the support you want to ask for", question: "What support is available if I want to change how I use drugs during sex?" },
   "how-an-erection-works": { href: "/learn/erectile-function-signal", label: "See what a change in erections can signal" },
   "pelvic-floor-and-erections": { href: "/learn/urologist-visit", label: "Prepare questions about pain or tightness" },
   "nocturnal-tumescence-testing": { href: "/learn/morning-erections", label: "See what you can learn from mornings at home" },
@@ -79,9 +79,9 @@ export const nextSteps: Record<string, NextStep> = {
   "pde5-long-term": { href: "/learn/is-it-helping", label: "Weigh benefits and side effects before your next refill" },
   "bodybuilders-bedroom-paradox": { href: "/learn/low-desire-vs-ed", label: "Separate a change in desire from trouble with erections" },
   "trt-high-hematocrit": { href: "/labs#on-therapy", label: "Open the testosterone monitoring checklist" },
-  "trt-fertility": { href: "/tools/appointment-sheet", label: "Bring your fertility questions to the prescriber" },
+  "trt-fertility": { href: "/tools/appointment-sheet", label: "Bring your fertility questions to the prescriber", question: "How could testosterone treatment affect my fertility goals?" },
   "fertility-bill": { href: "/learn/trt-fertility", label: "Explore testosterone therapy and sperm production" },
-  "post-prostatectomy-rehabilitation": { href: "/tools/appointment-sheet", label: "Write down your recovery goals for follow-up" },
+  "post-prostatectomy-rehabilitation": { href: "/tools/appointment-sheet", label: "Write down your recovery goals for follow-up", question: "What recovery milestones should I expect after surgery?" },
   "what-it-costs": { href: "/tools/treatment-cost", label: "Open the treatment cost estimator" },
   "generic-pde5-value": { href: "/tools/treatment-cost", label: "Compare a year of prescription costs" },
 

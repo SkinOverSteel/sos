@@ -4,6 +4,7 @@ import "./journal-calculator.css";
 import "./journal-worksheets.css";
 
 import { useId, useState, useSyncExternalStore } from "react";
+import { useVisitQuestion } from "./VisitQuestion";
 import Link from "next/link";
 import { ClinicianLetterhead } from "@/components/ClinicianLetterhead";
 import { PrepPacketBanner, type SaveStatus } from "@/components/PrepPacketBanner";
@@ -60,6 +61,7 @@ const localDate = () => new Date().toLocaleDateString("en-US", {
 
 export function AppointmentSheet() {
   const uid = useId();
+  const suggestion = useVisitQuestion();
   const ready = useReady();
   const [situation, setSituation] = useState("");
   const [started, setStarted] = useState("");
@@ -77,8 +79,8 @@ export function AppointmentSheet() {
   const stamp = useSyncExternalStore(subscribe, localDate, () => "");
   const own = ownQuestions.split("\n").map((q) => q.trim()).filter(Boolean);
   const allQuestions = [...new Set([...questions, ...own])];
-  const empty =
-    !situation && !started && !onset && !morning && !shimValid && !taking && labs.length === 0 && allQuestions.length === 0;
+  const hasHistory = Boolean(situation || started || onset || morning || labs.length);
+  const empty = !hasHistory && !shimValid && !taking && allQuestions.length === 0;
 
   function questionChoice(q: string) {
     return (
@@ -92,6 +94,13 @@ export function AppointmentSheet() {
 
   return (
     <div className="journal-calculator appointment-sheet" inert={!ready} aria-busy={!ready} onChange={() => setSaved("idle")}>
+      {suggestion && (
+        <fieldset className="visit-question">
+          <legend>From the article</legend>
+          {questionChoice(suggestion)}
+          <p className="sos-note">Check to include this question, or write your own in section 05.</p>
+        </fieldset>
+      )}
       <section className="sos-frame sos-frame--pad" style={{ marginBottom: "18px" }}>
         <h2 className="sos-h2" style={{ marginBottom: "16px" }}><span className="sos-index-n">01</span> What is happening</h2>
         <label className="sos-label" htmlFor={`${uid}-sit`}>In your words</label>
@@ -104,9 +113,9 @@ export function AppointmentSheet() {
           aria-describedby={`${uid}-sit-hint`}
         />
         <p id={`${uid}-sit-hint`} className="sos-note" style={{ margin: "6px 0 16px", fontSize: "13px" }}>
-          Which situations fail and which don’t, and what has changed.
+          What changed, when you notice it and what you want help with.
         </p>
-        <div style={{ display: "grid", gap: "16px", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+        <div className="visit-timing">
           <div>
             <label className="sos-label" htmlFor={`${uid}-start`}>When it started</label>
             <input
@@ -128,7 +137,7 @@ export function AppointmentSheet() {
             </select>
           </div>
           <div>
-            <label className="sos-label" htmlFor={`${uid}-am`}>Morning erections</label>
+            <label className="sos-label" htmlFor={`${uid}-am`}>Morning erections · optional</label>
             <select id={`${uid}-am`} className="sos-field" value={morning} onChange={(e) => setMorning(e.target.value)}>
               <option value="">Choose one</option>
               {MORNING.map((o) => (
@@ -250,7 +259,7 @@ export function AppointmentSheet() {
                 .map((q, i) => ({ id: `q-sheet-${Date.now()}-${i}`, text: q }));
               return {
                 ...prev,
-                appointment: { situation, started, onset, morning, labsBringing: LABS.filter((l) => labs.includes(l)), updatedAt: new Date().toISOString() },
+                appointment: hasHistory ? { situation, started, onset, morning, labsBringing: LABS.filter((l) => labs.includes(l)), updatedAt: new Date().toISOString() } : prev.appointment,
                 medicationsHistory: taking
                   ? { whatChanged: prev.medicationsHistory?.whatChanged ?? "", duration: prev.medicationsHistory?.duration ?? "", currentMeds: taking }
                   : prev.medicationsHistory,
@@ -275,47 +284,57 @@ export function AppointmentSheet() {
       <div className="sos-clinician-print">
         <ClinicianLetterhead title="Appointment sheet" date={stamp}>
           <p style={{ marginTop: 0 }}>
-            Written by the patient before the visit, to make the history quicker to take.
+            Patient notes and questions for the visit
           </p>
           <dl className="sos-sheet__out">
-            <div>
-              <dt>What is happening</dt>
-              <dd>{situation || "—"}</dd>
-            </div>
-            <div>
-              <dt>Onset</dt>
-              <dd>{[started, onset && `${onset} onset`].filter(Boolean).join(" · ") || "—"}</dd>
-            </div>
-            <div>
-              <dt>Morning erections</dt>
-              <dd>{morning || "—"}</dd>
-            </div>
-            <div>
-              <dt>SHIM (IIEF-5) total</dt>
-              <dd>{shimValid ? `${shimNum} of 25, self-scored` : "—"}</dd>
-            </div>
-            <div>
-              <dt>Currently taking</dt>
-              <dd>{taking || "—"}</dd>
-            </div>
-            <div>
-              <dt>Lab results brought</dt>
-              <dd>{labs.length ? LABS.filter((l) => labs.includes(l)).join(", ") : "—"}</dd>
-            </div>
-            <div>
-              <dt>Questions</dt>
-              <dd>
-                {allQuestions.length ? (
+            {situation && (
+              <div>
+                <dt>What is happening</dt>
+                <dd>{situation}</dd>
+              </div>
+            )}
+            {(started || onset) && (
+              <div>
+                <dt>Onset</dt>
+                <dd>{[started, onset && `${onset} onset`].filter(Boolean).join(" · ")}</dd>
+              </div>
+            )}
+            {morning && (
+              <div>
+                <dt>Morning erections</dt>
+                <dd>{morning}</dd>
+              </div>
+            )}
+            {shimValid && (
+              <div>
+                <dt>SHIM (IIEF-5) total</dt>
+                <dd>{`${shimNum} of 25, self-scored`}</dd>
+              </div>
+            )}
+            {taking && (
+              <div>
+                <dt>Currently taking</dt>
+                <dd>{taking}</dd>
+              </div>
+            )}
+            {labs.length > 0 && (
+              <div>
+                <dt>Lab results brought</dt>
+                <dd>{LABS.filter((l) => labs.includes(l)).join(", ")}</dd>
+              </div>
+            )}
+            {allQuestions.length > 0 && (
+              <div>
+                <dt>Questions</dt>
+                <dd>
                   <ol>
                     {allQuestions.map((q) => (
                       <li key={q}>{q}</li>
                     ))}
                   </ol>
-                ) : (
-                  "—"
-                )}
-              </dd>
-            </div>
+                </dd>
+              </div>
+            )}
           </dl>
         </ClinicianLetterhead>
       </div>

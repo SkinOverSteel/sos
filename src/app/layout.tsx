@@ -1,3 +1,4 @@
+import { VisitQuestionProvider } from "@/components/VisitQuestion";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
@@ -96,7 +97,9 @@ export default function RootLayout({
             <PrimaryNav />
           </div>
         </header>
-        <main id="main" className="flex flex-1 flex-col">{children}</main>
+        <main id="main" className="flex flex-1 flex-col">
+          <VisitQuestionProvider>{children}</VisitQuestionProvider>
+        </main>
         <Footer />
       </body>
     </html>

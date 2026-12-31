@@ -16,8 +16,73 @@
 .assay-findings strong { display: block; font: 600 17px/1.4 var(--sos-sans); }
 @media screen {
   .assay-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  /* Override the shared dark calculator palette on this worksheet only. */
+  .night .appointment-sheet {
+    --journal-paper: #f0e9de;
+    --journal-panel: #faf6ef;
+    --journal-ink: #1c1f22;
+    --journal-body: #30363b;
+    --journal-muted: #41484e;
+    --journal-rule: #cec4b4;
+    --journal-control: #776e60;
+    --journal-accent: #71380e;
+    --sos-copper: var(--journal-accent);
+    --sos-copper-hot: #572b0b;
+    --sos-text-hi: var(--journal-ink);
+    --sos-text-md: var(--journal-body);
+    --sos-text-lo: var(--journal-muted);
+    --sos-line: var(--journal-rule);
+    --sos-e0: var(--journal-paper);
+    --sos-e1: var(--journal-panel);
+    --sos-e2: var(--journal-paper);
+    color-scheme: light;
+    color: var(--journal-body);
+    background: var(--journal-paper);
+    padding: clamp(1rem, 4vw, 2.25rem);
+    border-radius: var(--journal-radius);
+    overflow-wrap: anywhere;
+  }
+  .night .appointment-sheet :focus-visible {
+    box-shadow: 0 0 0 6px var(--journal-ink) !important;
+  }
+  .appointment-sheet .sos-field::placeholder { color: var(--journal-muted); opacity: 1; }
+  .appointment-sheet .visit-question {
+    min-inline-size: 0;
+    margin: 0 0 1.5rem;
+    padding: 0 0 0 1rem;
+    border: 0;
+    border-inline-start: 3px solid var(--journal-accent);
+  }
+  .appointment-sheet .visit-question legend {
+    border: 0;
+    padding: 0;
+    color: var(--journal-accent);
+    font: 500 .8rem/1.5 var(--sos-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .appointment-sheet .visit-question .sos-sheet__check {
+    border: 0;
+    font: 500 1.32rem/1.3 var(--sos-serif);
+  }
+  .appointment-sheet .visit-timing {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .appointment-sheet .sos-sheet__checks:not(.sos-sheet__checks--wide) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+  .appointment-sheet .sos-sheet__check:has(:checked) { color: var(--journal-accent); }
+  .appointment-sheet .sos-sheet__check input { width: 18px; height: 18px; }
+  .appointment-sheet .sos-btn { white-space: normal; max-width: 100%; min-height: 48px; }
+  .appointment-sheet .sos-btn.sos-btn--primary { background: var(--journal-accent); color: white; }
+  .appointment-sheet .sos-btn.sos-btn--ghost { color: var(--journal-ink); border-color: var(--journal-control); }
+  .appointment-sheet :is(.sos-label, .sos-note) { color: var(--journal-muted); }
   .appointment-sheet .sos-frame {
-    padding: clamp(16px, 4vw, 32px);
+    padding: 1.35rem 0 .5rem;
+    background: transparent;
+    border-color: var(--journal-rule);
     border-width: 1px 0 0;
     border-radius: 0;
   }
@@ -28,23 +93,23 @@
     margin-top: 0;
   }
   .appointment-sheet .sos-index-n {
-    font: 500 16px/1 var(--sos-serif);
+    font: 500 .9rem/1 var(--sos-mono);
     font-variant-numeric: tabular-nums;
-    color: var(--journal-muted);
+    color: var(--journal-accent);
   }
-  .appointment-sheet :is(select, textarea).sos-field {
+  .appointment-sheet :is(select, textarea, input).sos-field {
     min-height: 44px;
     font: 400 16px/1.45 var(--sos-sans);
     background: var(--journal-panel);
     border: 1px solid var(--journal-control);
     border-radius: var(--journal-radius);
   }
-  .appointment-sheet :is(select, textarea).sos-field:focus-visible {
-    outline: var(--journal-focus-width) solid var(--sos-signal);
+  .appointment-sheet :is(select, textarea, input).sos-field:focus-visible {
+    outline: 2px solid var(--journal-ink);
     outline-offset: var(--journal-focus-offset);
   }
   .appointment-sheet .sos-sheet__check {
-    align-items: baseline;
+    align-items: start;
     padding-block: 10px;
     min-height: 44px;
     border-top: 1px solid var(--journal-rule);
@@ -92,4 +157,19 @@
 .topic-choices [role="group"]:target {
   border-inline-start: 3px solid var(--sos-copper);
   padding-inline-start: 12px;
+}
+
+@media print {
+  .appointment-sheet .sos-letterhead__head { border-bottom: 1.5pt solid #71380e; }
+  .appointment-sheet .sos-sheet__out { margin-top: 10pt; }
+  .appointment-sheet .sos-sheet__out > div {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 12pt;
+    padding-block: 6pt;
+    border-top: .5pt solid #bbb;
+    break-inside: avoid;
+  }
+  .appointment-sheet .sos-sheet__out dt { font: 600 10pt/1.4 var(--sos-sans); text-transform: none; letter-spacing: normal; }
+  .appointment-sheet .sos-sheet__out dd { font: 400 11pt/1.4 var(--sos-sans); overflow-wrap: anywhere; }
+  .appointment-sheet .sos-sheet__out li { break-inside: avoid; margin-bottom: 3pt; }
 }
