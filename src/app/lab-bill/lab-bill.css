@@ -1,0 +1,18 @@
+.lab-questions ol { list-style: decimal; padding-inline-start: 1.4em; max-width: 65ch; }
+.lab-questions li { margin-block: .75em; }
+.lab-pair { margin-top: 1em; }
+.lab-pair p { margin-top: .2em; font-size: .95em; }
+@media screen {
+  .lab-notes { display: none; }
+  .lab-bill .lab-included, .lab-bill .lab-match { display: flex; align-items: center; gap: .55rem; min-height: 44px; margin-top: 0; cursor: pointer; }
+  .lab-bill input[type=checkbox] { flex: none; }
+  .lab-bill .lab-charge input:disabled { background: transparent; border-style: dashed; }
+  .lab-bill.rx-gap button { background: #783d12; color: white; width: fit-content; max-width: 100%; }
+}
+@media print {
+  .lab-bill .lab-questions { break-inside: avoid; }
+  .lab-bill .lab-questions li { padding-bottom: 28pt; border-bottom: 1px solid currentColor; }
+  .lab-bill .lab-notes { padding-bottom: 40pt; border-bottom: 1px solid currentColor; }
+  .lab-bill .lab-estimates { break-before: page; }
+  .lab-pair { break-inside: avoid; }
+}
