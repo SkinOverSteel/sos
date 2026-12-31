@@ -31,6 +31,7 @@ export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustC
   const columns = mobile ? labels : names;
   const rows = mobile ? names : labels;
   return <>
+  {mobile && <p className="sos-note matrix-hint">Scroll sideways for more criteria. Provider names stay on the left.</p>}
   <div className="matrix" role="region" aria-label="Provider comparison" tabIndex={0}>
     <table>
       <thead><tr><th scope="col">{mobile ? "Provider" : "Criterion"}</th>
@@ -165,7 +166,7 @@ function Quote({item, criteria, amounts, invalid, total, update}: QuoteProps) {
     {field("monthly", "Monthly cost (USD)")}
     {field("fees", "One-time fees (USD)")}
     {field("extras", "Yearly extras (USD, optional)")}
-    <output>{Object.values(invalid).some(Boolean) ? "Enter a nonnegative amount like 125.50."
+    <output aria-live="polite">{Object.values(invalid).some(Boolean) ? "Enter a nonnegative amount like 125.50."
       : total === null ? "Enter both monthly cost and one-time fees."
       : "Year one · " + dollars.format(total / 100)}</output>
     <button type="button" className="sos-btn sos-btn--ghost" onClick={() => update(emptyQuote)}>Clear quote</button>

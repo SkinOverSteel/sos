@@ -239,7 +239,7 @@
     white-space: normal;
   }
   .tool-workspace .sos-tool-peers__list a:focus-visible { text-decoration: underline; }
-  :is(.night .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar), .night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) {
+  :is(.night :is(.care-lookup, .directory-terms, .comparison .matrix, .comparison .quotes), .night .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar), .night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) {
     --journal-paper: #f0e9de;
     --journal-panel: #faf6ef;
     --journal-ink: #1c1f22;
@@ -271,7 +271,7 @@
     border-radius: var(--journal-radius);
     overflow-wrap: anywhere;
   }
-  :is(.night .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar), .night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) :focus-visible {
+  :is(.night :is(.care-lookup, .directory-terms, .comparison .matrix, .comparison .quotes), .night .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar), .night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) :focus-visible {
     box-shadow: 0 0 0 6px var(--journal-ink) !important;
   }
   .tool-workspace .sos-field::placeholder { color: var(--journal-muted); opacity: 1; }
@@ -343,4 +343,84 @@
   .sos-packet__grid .sos-packet__mini { margin-top: .4rem; }
   .sos-packet .visit-preview .sos-sheet__out > div { grid-template-columns: minmax(0, 1fr); }
   .sos-packet .visit-preview pre { overflow-wrap: anywhere; }
+}
+
+/* Care search and comparison use the same paper as the visit worksheets. */
+@media screen {
+  .care-index .care-lookup, .directory-terms, .comparison .quotes {
+    padding: clamp(1rem, 3vw, 2rem);
+    margin-block: 1.5rem;
+  }
+  .care-index .care-lookup > div, .care-index .care-lookup .sos-note { min-width: 0; }
+  .care-index .care-lookup .sos-note { color: var(--journal-muted); }
+  .care-index .care-lookup [role="alert"] { color: var(--journal-ink); background: var(--journal-panel); margin: 0; padding: .75rem; }
+  .night :is(.care-lookup, .quotes) .sos-field {
+    background: var(--journal-panel);
+    color: var(--journal-ink);
+    border-color: var(--journal-control);
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .night :is(.care-lookup, .quotes) .sos-field::placeholder { color: var(--journal-muted); opacity: 1; }
+  .night :is(.care-lookup, .quotes) .sos-btn--primary { background: var(--journal-accent); color: white; }
+  .night .quotes .sos-btn--ghost { color: var(--journal-ink); border-color: var(--journal-control); }
+  .care-jumps, .directory-jumps { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1.25rem; }
+  .care-jumps button, .directory-jumps a, .care-visit a {
+    color: var(--journal-accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .care-jumps button, .directory-jumps a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .care-jumps button span { font: 400 .8rem var(--sos-mono); color: var(--journal-muted); flex: none; }
+  .care-results h2, .directory-category, .directory-terms { scroll-margin-top: 7rem; }
+  .care-results .care-listing {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: .6rem;
+    align-items: start;
+    overflow-wrap: anywhere;
+    border-top: 1px solid var(--sos-line);
+    padding-block: 1rem;
+  }
+  .care-distance { text-align: right; font-family: var(--sos-mono); white-space: nowrap; }
+  .care-visit { margin-block: 2rem; padding-block: 1.4rem; border-block: 1px solid var(--sos-line); overflow-wrap: anywhere; }
+  .care-visit p { margin-top: .7rem; max-width: 62ch; line-height: 1.65; }
+  .night :is(.care-visit, .directory-terms, .quotes) .sos-h2,
+  .night .quotes legend { font-family: var(--sos-serif); line-height: 1.2; color: var(--journal-ink); }
+  .directory-category { margin-bottom: 2.5rem; }
+  .directory-terms :is(.sos-prose, .sos-note), .comparison .quotes .sos-note { color: var(--journal-body); }
+  .directory-terms a { color: var(--journal-accent); text-decoration: underline; }
+  .criteria-weights { list-style: none; padding: 0; }
+  .criteria-weights li { display: flex; justify-content: space-between; gap: .75rem; padding-block: .6rem; border-top: 1px solid var(--journal-rule); }
+  .criteria-weights li span:last-child { flex: none; }
+  .directory-funding { margin: 1rem 0 .75rem; border-top: 2px solid var(--journal-accent); padding-top: 1rem; }
+  .care-directory .compare-box, .care-directory .compare-bar button { min-height: 44px; cursor: pointer; }
+  .care-directory .compare-box:has(:checked) { color: var(--journal-accent); font-weight: 600; }
+  .care-directory .sos-entry { overflow-wrap: anywhere; scroll-margin-bottom: calc(var(--safety-height, 6rem) + 7rem); }
+  .comparison .matrix { max-width: 100%; }
+  .matrix-hint { margin-top: 1rem; }
+  .matrix-hint + .matrix { margin-top: .5rem; }
+  .comparison .quote legend { max-width: 100%; }
+  .comparison .quote dl div { flex-wrap: wrap; gap: .25rem .75rem; }
+  .comparison .quote output { font: 500 1rem/1.5 var(--sos-mono); border-top: 1px solid var(--journal-rule); margin-top: 1rem; }
+  .comparison .quotes .sos-btn { max-width: 100%; white-space: normal; min-height: 44px; }
+  @media (max-width: 560px) {
+    .care-index .care-lookup { grid-template-columns: minmax(0, 1fr) auto; }
+    .care-jumps, .directory-jumps { display: grid; }
+    .care-jumps button, .directory-jumps a { border-bottom: 1px solid var(--sos-line); padding-block: .55rem; }
+    .care-results .care-listing { grid-template-columns: minmax(0, 1fr) auto; }
+    .care-listing > span:first-child { display: none; }
+    .care-directory .compare-bar { gap: 4px 8px; padding: 6px; }
+    .care-directory .compare-bar a { padding-inline: 8px; }
+  }
 }
