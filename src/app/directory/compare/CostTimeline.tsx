@@ -1,3 +1,4 @@
+import "./cost-timeline.css";
 import { useState } from "react";
 import { crossover, projectionMonths, type Projection } from "@/lib/provider-quote";
 
