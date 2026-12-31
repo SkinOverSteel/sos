@@ -21,6 +21,7 @@ export default function Page() {
     <Suspense fallback={<p>Loading comparison…</p>}>
       <Matrix listings={listings} criteria={TRUST_CRITERIA} />
     </Suspense>
+    <p className="sos-note no-print">Comparing pharmacy quotes? <a href="/prescription-price-gap" target="_blank" rel="noopener noreferrer">The Prescription Price Gap</a> opens in a new tab so your entries stay here.</p>
     <VisitPrepLinks />
   </article>;
 }

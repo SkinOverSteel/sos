@@ -67,6 +67,7 @@ export default function TreatmentCostPage() {
       <MorseSOS style={{ margin: "28px 0 34px" }} />
 
       <TreatmentCostCalc />
+      <p className="sos-note no-print">Pricing the same prescription at different pharmacies? Open <a href="/prescription-price-gap" target="_blank" rel="noopener noreferrer">The Prescription Price Gap</a> in a new tab to compare fills and fees.</p>
 
       <div className="sos-card sos-card--deep" style={{ marginTop: "44px" }}>
         <p className="sos-kicker" style={{ marginBottom: "10px" }}>

@@ -33,6 +33,7 @@ export default function HealthcareNavigation() {
         <p>Get the lab’s name from the office first. Ask whether you need a referral or advance approval and who submits it. For a prescription, check the drug list, any coverage restrictions and the cost for the same quantity at your pharmacy.</p>
         <p>Write down the date and call reference. Ask when the deductible resets if you’re pricing a full year.</p>
         <p><strong>Paying directly?</strong> Ask each office and lab for a written good faith estimate before scheduling. Ask whether the draw, testing and follow-up are priced separately.</p>
+        <p className="no-print">Have a cash price and an insurance quote? <a href="/prescription-price-gap">The Prescription Price Gap</a> compares a year of fills and fees.</p>
         <p className="call-line">Office, lab, pharmacy and call reference</p>
       </section>
 
