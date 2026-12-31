@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Field } from "@/components/Field";
 import { useState, useSyncExternalStore } from "react";
-import { bookingQuestions, emptyQuote, reviewQuote, type Charge, type QuoteDraft, type QuoteAmounts } from "@/lib/provider-quote";
+import { compareQuotes, bookingQuestions, emptyQuote, reviewQuote, type Charge, type QuoteDraft, type QuoteAmounts } from "@/lib/provider-quote";
 import type { RegulatorAction, TrustCriterion } from "@/lib/providers";
 import { ProviderRecord } from "../ProviderRecord";
 
@@ -73,6 +73,31 @@ function coverage({ total, gaps }: Review) {
   return (total === null ? "" : "Partial · ") + gaps.join(" · ");
 }
 
+function QuoteDifferences({ analysis }: { analysis: ReturnType<typeof compareQuotes> }) {
+  if (analysis.notice) return <p>{analysis.notice}</p>;
+  return <>{analysis.pairs.map(({ key, from, to, gap, changes, partial }) => (
+    <section className="quote-difference" key={key}>
+      <h3>{gap === 0
+        ? `${to} and ${from} have the same first-year subtotal.`
+        : `${to}’s first-year subtotal is ${dollars.format(gap / 100)} lower than ${from}’s.`}</h3>
+      {partial && <p className="sos-note">Partial comparison. Unconfirmed or excluded costs could change the result.</p>}
+      {changes.length > 0 && <>
+        <p>Change in entered charges from {from} to {to}</p>
+        <ul>
+          {changes.map(change => <li key={change.label}>
+            <span>{change.label}</span>
+            <strong>{change.cents > 0 ? "+" : "−"}{dollars.format(Math.abs(change.cents) / 100)}</strong>
+          </li>)}
+        </ul>
+      </>}
+      {gap > 0 && <p className="quote-break-even">
+        <strong>Break-even</strong> · An extra {dollars.format(gap / 100)} in the first year
+        {gap % 12 === 0 && <> ({dollars.format(gap / 1200)} a month)</>} for {to} would make the entered totals equal if the other quote stayed unchanged.
+      </p>}
+    </section>
+  ))}</>;
+}
+
 function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: TrustCriterion[]}) {
   const [quotes, setQuotes] = useState<Record<string, QuoteDraft>>({});
   const entries = selected.map(item => {
@@ -82,15 +107,7 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
     const questions = amounts.questions ?? bookingQuestions(review, unpublished);
     return { item, amounts, review, questions, ...review };
   });
-  const mixed = selected.some(item => item.category !== selected[0].category);
-  const totals = entries.flatMap(({total}) => total === null ? [] : [total]);
-  const difference = totals.length ? Math.max(...totals) - Math.min(...totals) : 0;
-  const partial = entries.some(entry => entry.gaps.length);
-  const comparison = mixed ? "A pharmacy quote may cover medication alone. Compare visits and labs separately."
-    : totals.length !== entries.length ? "Complete each quote to compare totals."
-    : (partial ? "Only entered charges are compared. Unconfirmed or excluded costs could change the difference. " : "")
-      + (difference === 0 ? "The entered totals are equal."
-        : dollars.format(difference / 100) + " separates the highest and lowest entered totals.");
+  const comparison = <QuoteDifferences analysis={compareQuotes(entries)} />;
   return <section className="quotes">
     <h2 className="sos-h2">Compare written quotes</h2>
     <p>Use the same services for each quote. Ask about medication, visits, labs and supplies.</p>
@@ -114,7 +131,7 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
           </p>
         </div>
       )}
-      <p aria-live="polite">{comparison}</p>
+      <div aria-live="polite">{comparison}</div>
       <button type="button" className="sos-btn sos-btn--ghost" onClick={() => setQuotes({})}>Clear all quotes</button>
     </section>}
     <div className="quote-actions">
@@ -168,7 +185,7 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
           )}</tr>
         </tbody>
       </table>
-      {entries.length > 1 && <p>{comparison}</p>}
+      {entries.length > 1 && comparison}
       <h3>Before booking</h3>
       <p>Confirm the clinician’s license, state coverage, follow-up visits, medication, labs and cancellation fees. Dates above refer only to website links.</p>
       {entries.map(({ item, questions }) => questions.trim() && (

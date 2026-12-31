@@ -101,3 +101,43 @@ export function bookingQuestions(review: ReturnType<typeof reviewQuote>, unpubli
   for (const key of unpublished) if (prompts[key]) questions.push(prompts[key]);
   return questions.join("\n");
 }
+
+type ReviewedProvider = {
+  item: { slug: string; name: string; category: string };
+  review: ReturnType<typeof reviewQuote>;
+};
+
+// Only compare the amounts actually entered. Unknown costs remain flagged
+// even when their contribution to the current subtotal is zero.
+export function compareQuotes(entries: ReviewedProvider[]) {
+  if (entries.length < 2) return { notice: "", pairs: [] };
+  if (entries.some(entry => entry.item.category !== entries[0].item.category)) {
+    return { notice: "A pharmacy quote may cover medication alone. Compare visits and labs separately.", pairs: [] };
+  }
+  if (entries.some(entry => entry.review.total === null)) {
+    return { notice: "Complete each quote to compare totals.", pairs: [] };
+  }
+
+  const pairs = entries.flatMap((first, index) => entries.slice(index + 1).map(second => {
+    const delta = first.review.total! - second.review.total!;
+    const [from, to] = delta > 0 ? [first, second] : [second, first];
+    const a = from.review.amountsInCents;
+    const b = to.review.amountsInCents;
+    const itemized = from.review.lines.length > 0 && to.review.lines.length > 0;
+    const changes = [
+      { label: "12 monthly payments", cents: (b.monthly! - a.monthly!) * 12 },
+      { label: "One-time fees", cents: b.fees! - a.fees! },
+      ...(itemized ? services.map((label, i) => ({
+        label,
+        cents: (to.review.lines[i].yearly ?? 0) - (from.review.lines[i].yearly ?? 0),
+      })) : [{ label: "Yearly extras", cents: b.extras! - a.extras! }]),
+    ].filter(change => change.cents !== 0);
+    return {
+      key: first.item.slug + "/" + second.item.slug,
+      from: from.item.name, to: to.item.name,
+      gap: Math.abs(delta), changes,
+      partial: Boolean(from.review.gaps.length || to.review.gaps.length),
+    };
+  }));
+  return { notice: "", pairs };
+}
