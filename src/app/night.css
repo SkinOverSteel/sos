@@ -330,9 +330,9 @@
   .sos-packet .sos-field::placeholder { opacity: 1; color: var(--journal-muted); }
   .sos-packet :is(.sos-field, .sos-btn, .sos-packet__mini) {
     max-width: 100%;
-    white-space: normal;
     min-height: 44px;
   }
+  .sos-packet .sos-btn { white-space: normal; }
   .sos-packet .sos-btn--primary { background: var(--journal-accent); color: white; }
   .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar) :is(.sos-btn--ghost, .sos-packet__mini) {
     color: var(--journal-ink);

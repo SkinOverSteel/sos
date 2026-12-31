@@ -248,11 +248,11 @@ for (const width of [320, 1440]) {
     await expect(button("Remove lab snapshot")).toBeVisible();
     await expect(page.locator(".visit-overview")).toHaveCSS("background-color", "rgb(240, 233, 222)");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    await button("Remove LH (mIU/mL)").click();
+    await button("Remove LH").click();
     expect((await snapshot()).labSnapshot.freeT).toBe(10);
     await button("Remove calculated free T").click();
     expect((await snapshot()).labSnapshot).not.toHaveProperty("freeTPct");
-    await button("Remove Albumin (g/dL)").click();
+    await button("Remove Albumin").click();
     expect((await snapshot()).labSnapshot).toEqual({ date: "Jan 12", totalT: 520 });
     page.once("dialog", dialog => dialog.dismiss());
     await button("Remove lab snapshot").click();

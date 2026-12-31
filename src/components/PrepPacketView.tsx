@@ -532,7 +532,7 @@ export function PrepPacketView() {
                   onChange={e => editInput(field, Number.isFinite(e.target.valueAsNumber) ? e.target.valueAsNumber : undefined)}
                 />
                 {labs?.[field] != null && (
-                  <button type="button" className="sos-packet__mini" aria-label={`Remove ${label}`}
+                  <button type="button" className="sos-packet__mini" aria-label={`Remove ${label.split(" (")[0]}`}
                     onClick={() => editInput(field)}>Remove</button>
                 )}
               </div>
@@ -573,7 +573,7 @@ export function PrepPacketView() {
                   onChange={(e) => setLab({ [field]: e.target.value })}
                 />
                 {labs?.[field] && (
-                  <button type="button" className="sos-packet__mini" aria-label={`Remove ${label}`}
+                  <button type="button" className="sos-packet__mini" aria-label={`Remove ${label.split(" (")[0]}`}
                     onClick={() => setLab({ [field]: undefined }, true)}>Remove</button>
                 )}
               </div>
