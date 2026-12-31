@@ -1,5 +1,5 @@
 export const volume = "The Chemistry of Desire";
-export export const volumeOne = [
+export const volumeOne = [
   {
     slug: "the-erection",
     title: "The erection was there. The desire wasn’t.",
