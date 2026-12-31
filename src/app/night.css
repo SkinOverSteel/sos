@@ -239,7 +239,7 @@
     white-space: normal;
   }
   .tool-workspace .sos-tool-peers__list a:focus-visible { text-decoration: underline; }
-  :is(.night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) {
+  :is(.night .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar), .night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) {
     --journal-paper: #f0e9de;
     --journal-panel: #faf6ef;
     --journal-ink: #1c1f22;
@@ -271,7 +271,7 @@
     border-radius: var(--journal-radius);
     overflow-wrap: anywhere;
   }
-  :is(.night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) :focus-visible {
+  :is(.night .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar), .night .appointment-sheet, .tool-workspace :is(.journal-calculator:not(.appointment-sheet), .shim) > .sos-frame) :focus-visible {
     box-shadow: 0 0 0 6px var(--journal-ink) !important;
   }
   .tool-workspace .sos-field::placeholder { color: var(--journal-muted); opacity: 1; }
@@ -308,4 +308,39 @@
     .tool-workspace .sos-frame .sos-btn--primary { width: 100%; }
     .tool-workspace .sos-tool-peers__list { display: grid; grid-template-columns: minmax(0, 1fr); }
   }
+
+  .night .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar) {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--journal-rule);
+  }
+  .sos-packet :is(.sos-card, .visit-review) .sos-h2 {
+    font-family: var(--sos-serif);
+    color: var(--journal-ink);
+    line-height: 1.18;
+  }
+  .sos-packet .sos-packet__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  .sos-packet .sos-field {
+    font-size: 1rem;
+    background: var(--journal-panel);
+    color: var(--journal-ink);
+    border-color: var(--journal-control);
+    min-width: 0;
+    width: 100%;
+  }
+  .sos-packet .sos-field::placeholder { opacity: 1; color: var(--journal-muted); }
+  .sos-packet :is(.sos-field, .sos-btn, .sos-packet__mini) {
+    max-width: 100%;
+    min-height: 44px;
+  }
+  .sos-packet .sos-btn { white-space: normal; }
+  .sos-packet .sos-btn--primary { background: var(--journal-accent); color: white; }
+  .sos-packet :is(.sos-card, .visit-review, .sos-packet__bar) :is(.sos-btn--ghost, .sos-packet__mini) {
+    color: var(--journal-ink);
+    border-color: var(--journal-control);
+  }
+  .sos-packet .sos-packet__qtools { flex-wrap: wrap; }
+  .sos-packet .packet-remove { margin-top: 1rem; }
+  .sos-packet__grid .sos-packet__mini { margin-top: .4rem; }
+  .sos-packet .visit-preview .sos-sheet__out > div { grid-template-columns: minmax(0, 1fr); }
+  .sos-packet .visit-preview pre { overflow-wrap: anywhere; }
 }

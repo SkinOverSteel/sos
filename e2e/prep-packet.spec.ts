@@ -226,3 +226,52 @@ test("editing a free T example cannot replace personal lab results", async ({ pa
   await expect(page.getByRole("button", { name: "Calculate free T" })).toBeDisabled();
   expect(await saved()).toEqual(original);
 });
+
+for (const width of [320, 1440]) {
+  test(`packet removals persist, preserve other sections and keep exports sparse at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/prep-packet");
+    const log = JSON.stringify({ baseline: { date: "2026-01-10", shim: 15 }, checkins: [] });
+    await page.evaluate(({ key, log }) => {
+      localStorage.setItem("sos.log.v1", log);
+      localStorage.setItem(key, JSON.stringify({
+        version: 1, updatedAt: "2026-01-12", questions: [{ id: "mine", text: "Keep this question" }],
+        labSnapshot: { date: "Jan 12", totalT: 520, albumin: 4.3, albuminAssumed: true, lh: "pending",
+          freeT: 10, freeTPct: 2, bioavailableT: 210, bioavailableTPct: 40 },
+        appointment: { situation: "Visit details", started: "", morning: "", onset: "", labsBringing: ["Panel A"] },
+        medicationsHistory: { currentMeds: "Medication A", whatChanged: "", duration: "" },
+      }));
+    }, { key: PACKET, log });
+    await page.reload();
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const snapshot = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)!), PACKET);
+    await expect(button("Remove lab snapshot")).toBeVisible();
+    await expect(page.locator(".visit-overview")).toHaveCSS("background-color", "rgb(240, 233, 222)");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await button("Remove LH").click();
+    expect((await snapshot()).labSnapshot.freeT).toBe(10);
+    await button("Remove calculated free T").click();
+    expect((await snapshot()).labSnapshot).not.toHaveProperty("freeTPct");
+    await button("Remove Albumin").click();
+    expect((await snapshot()).labSnapshot).toEqual({ date: "Jan 12", totalT: 520 });
+    page.once("dialog", dialog => dialog.dismiss());
+    await button("Remove lab snapshot").click();
+    expect((await snapshot()).labSnapshot.totalT).toBe(520);
+    for (const label of ["lab snapshot", "medications and history", "appointment notes and report list"]) {
+      page.once("dialog", dialog => dialog.accept());
+      await button("Remove " + label).click();
+      if (label === "lab snapshot") await expect(page.locator(".sos-packet__print")).toContainText("Panel A");
+    }
+    await page.reload();
+    await expect(page.locator(".sos-packet__qs textarea").first()).toHaveValue("Keep this question");
+    expect(await page.evaluate(() => localStorage.getItem("sos.log.v1"))).toBe(log);
+    const dialog = page.getByRole("dialog");
+    for (const name of ["Print / save as PDF", "Copy as plain text", "Export JSON"]) {
+      await button(name).click();
+      const preview = dialog.locator(".visit-preview");
+      await expect(preview).toContainText("Keep this question");
+      await expect(preview).not.toContainText(/Visit details|Medication A|Panel A|Not recorded yet|labSnapshot|medicationsHistory|appointment|LAB SNAPSHOT|Currently taking|Onset · morning/);
+      await button("Cancel").click();
+    }
+  });
+}
