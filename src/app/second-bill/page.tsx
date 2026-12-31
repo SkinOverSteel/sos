@@ -4,7 +4,7 @@ import "../prescription-price-gap/price.css";
 import "./bill.css";
 
 export const metadata = pageMetadata({
-  title: "The Second Bill | Reading an EOB",
+  title: "The Second Bill — How to Read an EOB",
   description: "Read a sample explanation of benefits, compare one claim with a provider bill and print questions about payments or unexpected charges.",
   path: "/second-bill",
 });
