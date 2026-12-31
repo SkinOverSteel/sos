@@ -58,15 +58,13 @@ export default function AppointmentSheetPage() {
       <JsonLd data={breadcrumbLd} />
 
       <Prose style={{ maxWidth: "60ch", marginBottom: "14px" }}>
-        The visit is short, and the most useful part of it is what you tell
-        the clinician. Write it down the night before: what changed, what you
-        take, what results you have and what you want answered. Then print
-        one page and hand it over.
+        Start with what you want to ask. Fill in only the sections that matter
+        for this visit, then print a copy to bring along.
       </Prose>
       <p className="sos-note" style={{ maxWidth: "62ch" }}>
         Nothing you type here is sent, and nothing is saved unless you choose
         “Save to Prep Packet”, which keeps it in this browser only. Otherwise it
-        stays in this tab until you print it or close it. The reasoning behind each section is in{" "}
+        stays in this tab until you leave or reload the page. The reasoning behind each section is in{" "}
         <Link prefetch={false} href="/learn/urologist-visit">the urologist visit, on your terms</Link>.
       </p>
 
