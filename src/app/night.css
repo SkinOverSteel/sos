@@ -261,6 +261,9 @@
     color: var(--journal-body);
     background: var(--journal-paper);
     --sos-e3: #e4dacb;
+    --bg-canvas: var(--journal-panel);
+    --bg-panel: var(--journal-panel);
+    --border-instrument: var(--journal-control);
     --bg-panel-elevated: var(--journal-panel);
     --ink-primary: var(--journal-ink);
     --ink-secondary: var(--journal-muted);

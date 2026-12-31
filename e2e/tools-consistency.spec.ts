@@ -24,6 +24,9 @@ for (const width of [320, 1440]) {
       await expect(tool.locator(".sos-tool-title")).toHaveText(title);
       const paper = tool.locator(slug === "appointment-sheet" ? ".appointment-sheet" : ".sos-frame").first();
       await expect(paper).toHaveCSS("background-color", "rgb(240, 233, 222)");
+      if (slug === "free-testosterone" || slug === "treatment-cost") {
+        await expect(paper.locator("input.sos-field").first()).toHaveCSS("background-color", "rgb(250, 246, 239)");
+      }
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), slug).toBe(width);
       const peers = tool.getByRole("navigation", { name: "All tools" });
