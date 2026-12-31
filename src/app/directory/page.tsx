@@ -1,3 +1,4 @@
+import { VisitPrepLinks } from "@/components/VisitPrepLinks";
 import { pageMetadata } from "@/lib/page-metadata";
 import { CompareBox, CompareSelection } from "./Selection";
 import { EditorialFrame } from "@/components/EditorialFrame";
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function DirectoryPage() {
   return (
-    <div className="sos-container">
+    <div className="sos-container care-directory">
       <JsonLd data={directoryHubJsonLd()} />
       <StepHeader as="h1" step="care" title={<>Compare <em>providers</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Find care near you →" }}>
         Compare telemedicine providers and pharmacies by licensing, pricing, privacy and access.
@@ -68,7 +69,13 @@ export default function DirectoryPage() {
       )}
 
 
-      <div className="sos-card sos-card--deep" style={{ marginBottom: "44px" }}>
+      <nav className="directory-jumps" aria-label="Provider categories">
+        {CATEGORY_ORDER.filter(cat => rankedByCategory(cat).length > 0).map(cat => (
+          <a key={cat} href={"#" + cat}>{CATEGORY_LABELS[cat]}</a>
+        ))}
+        <a href="#ranking">How we rank and who pays us</a>
+      </nav>
+      <div className="directory-terms" id="ranking">
         <h2 className="sos-h2" style={{ marginBottom: "12px" }}>
           Required to be listed
         </h2>
@@ -89,17 +96,17 @@ export default function DirectoryPage() {
           not measure treatment results or regulator actions, which we show
           beside the listing.
         </p>
-        <ul className="sos-prose" style={listStyle}>
+        <ul className="criteria-weights">
           {TRUST_CRITERIA.map((c) => (
             <li key={c.key}>
-              {c.label}{" "}
+              <span>{c.label}</span>
               <span style={{ fontFamily: "var(--sos-mono)", color: "var(--sos-text-lo)", fontSize: "13px" }}>
                 ({c.weight} {c.weight === 1 ? "point" : "points"})
               </span>
             </li>
           ))}
         </ul>
-        <h2 className="sos-h2" style={{ margin: "22px 0 12px" }}>
+        <h2 className="sos-h2 directory-funding">
           Who pays us
         </h2>
         <p className="sos-note">
@@ -126,12 +133,13 @@ export default function DirectoryPage() {
         provider’s site. It is not a review of the criteria, so confirm licensing, price and
         cancellation terms before you book.
       </p>
+      <p className="sos-note">Select up to three providers to compare criteria and enter written quotes. The comparison link includes the provider names.</p>
       <CompareSelection>
       {CATEGORY_ORDER.map((cat) => {
         const list = rankedByCategory(cat);
         if (list.length === 0) return null;
         return (
-          <section key={cat} id={cat} style={{ marginBottom: "40px", scrollMarginTop: "24px" }}>
+          <section key={cat} id={cat} className="directory-category">
             <EditorialFrame frame={cat === "pharmacy" ? "linen" : "neck"} />
             <h2 className="sos-h2" style={{ marginBottom: "8px" }}>
               {CATEGORY_LABELS[cat]}
@@ -148,6 +156,7 @@ export default function DirectoryPage() {
         );
       })}
       </CompareSelection>
+      <VisitPrepLinks />
 
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { VisitPrepLinks } from "@/components/VisitPrepLinks";
 import { ReadyForm } from "@/components/ReadyForm";
 import { Icon } from "@/components/graphics/Icon";
 
@@ -26,6 +27,7 @@ import {
   sourceLabel,
   titleCase,
   type Kind,
+  type Ranked,
   type Poi,
   type ZipHit,
 } from "@/lib/nearme";
@@ -78,9 +80,11 @@ export function NearMeTool() {
     setHit(null);
     setPool([]);
     if (!/^\d{5}$/.test(z)) {
+      input.current?.focus();
       setErr("Enter a 5-digit ZIP code.");
       return;
     }
+    setZip(z);
     setBusy(true);
     setErr("");
     replaceZip(z); // Before the lookup, so a refresh while it loads keeps the ZIP.
@@ -129,6 +133,10 @@ export function NearMeTool() {
     };
   }, []);
 
+  const groups = useMemo(() => hit ? KINDS.map(kind => ({
+    kind, list: nearest(pool, hit.lat, hit.lon, kind),
+  })) : [], [hit, pool]);
+
   const metro = hit ? metroFor(hit.lat, hit.lon) : undefined;
   const region = metro ? `metros/${metro.slug}` : hit ? `states/${hit.state.toLowerCase()}` : "us";
   const resolutions = metro ? [7, 8, 9] : hit ? [6, 7] : [4, 5];
@@ -141,6 +149,7 @@ export function NearMeTool() {
           e.preventDefault();
           run(zip.trim());
         }}
+        noValidate
         className="care-lookup"
       >
         <div>
@@ -150,19 +159,20 @@ export function NearMeTool() {
             id="nm-zip"
             className="sos-field"
             inputMode="numeric"
-            pattern="[0-9]{5}"
-            maxLength={5}
+            enterKeyHint="search"
+            aria-invalid={err && !/^\d{5}$/.test(zip.trim()) ? true : undefined}
+            aria-describedby={err ? "zip-help zip-error" : "zip-help"}
             placeholder="75201"
             autoComplete="postal-code"
             value={zip}
-            onChange={(e) => edit(e.target.value.replace(/\D/g, ""))}
+            onChange={(e) => edit(e.target.value)}
           />
         </div>
         <button type="submit" className="sos-btn sos-btn--primary" disabled={busy} style={{ border: 0, cursor: "pointer" }}>
           {busy ? "Loading" : "Find"}
         </button>
-        <p className="sos-note">Distances start at the center of your ZIP code. Prices use published ranges until three members report what they paid.</p>
-        {(hit || busy || err) && <div className="care-actions">
+        <p className="sos-note" id="zip-help">Enter five digits. Distances start at the center of your ZIP code. Searching adds the ZIP code to this page’s address.</p>
+        {(zip || busy || err) && <div className="care-actions">
           {hit && <button type="button" onClick={() => {
             results.current?.focus({preventScroll:true});
             results.current?.scrollIntoView({block:"start"});
@@ -174,11 +184,25 @@ export function NearMeTool() {
           {hit && <span>The link includes ZIP {hit.zip}.</span>}
         </div>}
         {err && (
-          <ErrorState tone="signal" className="sos-note" style={{ flexBasis: "100%" }}>
-            {err}
+          <ErrorState tone="signal" className="sos-note">
+            <span id="zip-error">{err}</span>
           </ErrorState>
         )}
       </ReadyForm>
+
+      {hit && (
+        <nav className="care-jumps" aria-label="Listings by category">
+          {groups.map(({ kind, list }) => (
+            <button type="button" key={kind} onClick={() => {
+              const heading = document.getElementById("near-" + kind);
+              heading?.focus({ preventScroll: true });
+              heading?.scrollIntoView({ block: "start" });
+            }}>
+              {KIND_LABELS[kind]} <span>{list.length} shown</span>
+            </button>
+          ))}
+        </nav>
+      )}
 
       <HexMap
         showLegend
@@ -199,10 +223,10 @@ export function NearMeTool() {
             Near {hit.zip} · <b>{hit.city}, {hit.state}</b>{metro ? ` · ${metro.name}` : ""} · within 25 mi
           </p>
           <p className="sos-note" style={{marginBottom:18}}>
-            Registry dataset dated <time dateTime={META.built}>{META.built}</time>. Confirm services and fees directly with the location.
+            Registry dataset dated <time dateTime={META.built}>{META.built}</time>. Prices use published ranges until three members report what they paid. Confirm services and fees directly with the location.
           </p>
-          {KINDS.map((k) => (
-            <KindList key={k} kind={k} pool={pool} lat={hit.lat} lon={hit.lon} inMetro={!!metro} />
+          {groups.map(({ kind, list }) => (
+            <KindList key={kind} kind={kind} list={list} inMetro={!!metro} />
           ))}
           <p className="sos-note" style={{ marginTop: 24 }}>
             Listings are businesses from public registries (NPI, CMS Open Payments, FDA and state
@@ -212,6 +236,7 @@ export function NearMeTool() {
         </div>
       )}
 
+      <VisitPrepLinks />
     </div>
   );
 }
@@ -234,12 +259,11 @@ const categoryPaths: Record<Kind, string> = {
   gym: "M3 8v8m4-11v14m0-7h10m0-7v14m4-11v8",
 };
 
-function KindList({ kind, pool, lat, lon, inMetro }: { kind: Kind; pool: Poi[]; lat: number; lon: number; inMetro: boolean }) {
-  const list = nearest(pool, lat, lon, kind);
+function KindList({ kind, list, inMetro }: { kind: Kind; list: Ranked[]; inMetro: boolean }) {
   const pub = PUBLISHED_PRICE[kind];
   return (
     <section style={{ marginBottom: 30 }}>
-      <h2 className="sos-h2" style={{ marginBottom: 4 }}><Icon className="category-mark"><path d={categoryPaths[kind]} /></Icon>{KIND_LABELS[kind]}</h2>
+      <h2 id={"near-" + kind} tabIndex={-1} className="sos-h2" style={{ marginBottom: 4 }}><Icon className="category-mark"><path d={categoryPaths[kind]} /></Icon>{KIND_LABELS[kind]}</h2>
       <p className="sos-note" style={{ marginBottom: 12 }}>
         Published range ${pub.low}–${pub.high}{pub.unit} · <Link prefetch={false} href={pub.href}>{pub.source}</Link>
         {SCORED[kind] && <> · <Link prefetch={false} href={SCORED[kind].href}>{SCORED[kind].label}</Link></>}
@@ -258,7 +282,7 @@ function KindList({ kind, pool, lat, lon, inMetro }: { kind: Kind; pool: Poi[]; 
             const price = priceLabel(p);
             const loc = locationLabel(p);
             return (
-              <li key={p.id} className="sos-row" style={{ display: "grid", gridTemplateColumns: "24px minmax(0, 1fr) auto", overflowWrap: "anywhere", gap: 10, alignItems: "start" }}>
+              <li key={p.id} className="sos-row care-listing">
                 <span style={{ fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-lo)", paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
                 <div style={{ minWidth: 0 }}>
                   <p className="sos-entry__name" style={{ margin: 0 }}>{titleCase(p.n)}</p>
@@ -273,7 +297,7 @@ function KindList({ kind, pool, lat, lon, inMetro }: { kind: Kind; pool: Poi[]; 
                     {price.text}
                   </p>
                 </div>
-                <div style={{ textAlign: "right", fontFamily: "var(--sos-mono)", fontSize: 12, color: "var(--sos-text-md)", whiteSpace: "nowrap" }}>
+                <div className="care-distance">
                   <div className="sos-num" style={{ color: "var(--sos-text-hi)", fontSize: 14 }}>{p.miles < 10 ? p.miles.toFixed(1) : Math.round(p.miles)} mi</div>
                 </div>
                 <ListingReport poi={p} showPrice />

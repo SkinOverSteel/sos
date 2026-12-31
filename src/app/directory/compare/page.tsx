@@ -1,3 +1,4 @@
+import { VisitPrepLinks } from "@/components/VisitPrepLinks";
 import { Suspense } from "react";
 import { CATEGORY_LABELS, CATEGORY_ORDER, providerLink, rankedByCategory, TRUST_CRITERIA } from "@/lib/providers";
 import { Matrix } from "./Matrix";
@@ -16,9 +17,10 @@ export default function Page() {
   return <article className="sos-container comparison">
     <a href="/directory">← Provider directory</a>
     <h1 className="sos-h1 my-6">Side-by-side comparison</h1>
-    <p className="sos-note">✓ Met · – Not published · ✗ Not met. “Link checked” is the day we last opened the provider’s site, not a review of the criteria. <a href="/directory">How we rank and who pays us</a></p>
+    <p className="sos-note">✓ Met · – Not published · ✗ Not met. “Link checked” is the day we last opened the provider’s site, not a review of the criteria. <a href="/directory#ranking">How we rank and who pays us</a></p>
     <Suspense fallback={<p>Loading comparison…</p>}>
       <Matrix listings={listings} criteria={TRUST_CRITERIA} />
     </Suspense>
+    <VisitPrepLinks />
   </article>;
 }
