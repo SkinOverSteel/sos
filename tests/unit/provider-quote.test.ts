@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { compareQuotes, type QuoteDraft, annualQuote, emptyQuote, reviewQuote, bookingQuestions } from "@/lib/provider-quote";
+import { projectQuote, crossover, compareQuotes, type QuoteDraft, annualQuote, emptyQuote, reviewQuote, bookingQuestions } from "@/lib/provider-quote";
 
 it("sums monthly charges, one-time fees and separately billed care in cents", () => {
   expect(annualQuote({monthly:"$100.01",fees:".50",extras:"$1,200.20"}).total).toBe(240082);
@@ -84,4 +84,39 @@ it("withholds differences for incomplete, invalid, single and mixed quotes", () 
     [a, provider("B", {}, "Pharmacy")]]) {
     expect(compareQuotes(entries).pairs).toEqual([]);
   }
+});
+
+it("counts upfront fees once and separates a tie from a change in lead", () => {
+  const a = projectQuote(provider("A", { fees: "120" }))!;
+  const b = projectQuote(provider("B", { monthly: "110" }))!;
+  expect([0,12,24,36].map(m => a.totals[m])).toEqual([12000,132000,252000,372000]);
+  expect([0,12,24,36].map(m => b.totals[m])).toEqual([0,132000,264000,396000]);
+  expect(crossover(a,b)).toBe("The projections tie in month 12. A first costs less in month 13.");
+  expect(crossover(b,a)).toBe(crossover(a,b));
+});
+
+it("carries fractional cents and counts only active itemized charges", () => {
+  const entry = provider("A", { itemized: true, extras: "999", charges: {
+    Medication: { basis: "monthly", amount: "5" },
+    "Lab work": { basis: "yearly", amount: ".07" },
+    Supplies: { basis: "included", amount: "200" },
+  } });
+  const row = projectQuote(entry)!;
+  expect(row.recurring).toBe(10500);
+  expect(row.annualExtras).toBe(7);
+  expect(row.totals[12]).toBe(entry.review.total);
+  expect(row.totals[36]).toBe(378021);
+  expect(row.gaps).toContain("Appointments unconfirmed");
+});
+
+it("keeps missing, invalid, oversized and unlike quotes distinct", () => {
+  expect(projectQuote(provider("A", { extras: "" }))!.annualExtras).toBeNull();
+  expect(projectQuote(provider("A", { fees: "" }))).toBeNull();
+  expect(projectQuote(provider("A", { extras: "-1" }))).toBeNull();
+  expect(projectQuote(provider("A", { monthly: "3000000000000" }))).toBeNull();
+  const a = projectQuote(provider("A", {}))!;
+  expect(crossover(a, projectQuote(provider("B", {}, "Pharmacy"))!)).toBeNull();
+  expect(crossover(a, projectQuote(provider("B", {}))!)).toContain("equal throughout");
+  expect(crossover(a, projectQuote(provider("B", { fees: "1" }))!)).toContain("A stays lower");
+  expect(crossover(a, projectQuote(provider("B", { monthly: "101" }))!)).toContain("month 1.");
 });

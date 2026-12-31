@@ -141,3 +141,46 @@ export function compareQuotes(entries: ReviewedProvider[]) {
   }));
   return { notice: "", pairs };
 }
+
+export const projectionMonths = 36;
+
+export function projectQuote({ item, review }: ReviewedProvider) {
+  const { monthly, fees } = review.amountsInCents;
+  if (review.total === null || monthly === null || fees === null) return null;
+
+  // Derive recurring costs from the validated active quote, never hidden inputs.
+  const yearly = review.total - fees;
+  if (!Number.isSafeInteger(fees + yearly * 3)) return null;
+  const monthlyItems = review.lines.reduce((sum, line) =>
+    sum + (line.charge.basis === "monthly" ? (line.yearly ?? 0) / 12 : 0), 0);
+  const recurring = monthly + monthlyItems;
+  const annualExtras = !review.lines.length && review.gaps.length ? null : yearly - recurring * 12;
+
+  // Round cumulative amounts only. Carry fractional cents across months so
+  // every anniversary agrees with the yearly quote, even for odd-cent extras.
+  const totals = Array.from({ length: projectionMonths + 1 }, (_, month) =>
+    fees + Math.floor(yearly / 12) * month + Math.round((yearly % 12) * month / 12));
+  return { ...item, fees, recurring, annualExtras, totals, gaps: review.gaps };
+}
+
+export type Projection = NonNullable<ReturnType<typeof projectQuote>>;
+
+export function crossover(a: Projection, b: Projection) {
+  if (a.category !== b.category) return null;
+  const [early, late] = a.fees <= b.fees ? [a, b] : [b, a];
+  if (early.fees === late.fees) {
+    if (early.totals[36] === late.totals[36]) return "Both projections are equal throughout.";
+    const lower = early.totals[36] < late.totals[36] ? early : late;
+    const other = lower === early ? late : early;
+    const start = lower.totals.findIndex((value, i) => value < other.totals[i]);
+    return `Upfront fees are equal. ${lower.name} first costs less in month ${start}.`;
+  }
+  const pass = late.totals.findIndex((value, month) => value < early.totals[month]);
+  const tie = early.totals.findIndex((value, month) => value === late.totals[month]);
+  if (pass < 0) {
+    if (tie >= 0) return `The projections tie in month ${tie}. Neither overtakes the other within 36 months.`;
+    return `${early.name} stays lower through month 36.`;
+  }
+  const lead = tie > 0 && tie < pass ? `The projections tie in month ${tie}. ` : "";
+  return lead + `${late.name} first costs less in month ${pass}.`;
+}
