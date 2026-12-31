@@ -14,6 +14,7 @@ import {
   formatLabEntry,
   getSeededQuestions,
   getSmartPrompts,
+  hasLabResults,
   LabSnapshot,
   parsePacket,
   packetRaw,
@@ -104,12 +105,32 @@ export function PrepPacketView() {
     else setDraft({ base: draft ? draft.base : raw, packet: next });
   }
 
-  function setLab(patch: Partial<LabSnapshot>) {
-    updatePacket((prev) => ({
-      ...prev,
-      labSnapshot: { ...prev.labSnapshot, date: today(), ...patch },
-    }));
+  function setLab(patch: Partial<LabSnapshot>, removing = false) {
+    updatePacket(prev => {
+      const next = { ...prev.labSnapshot, date: removing && prev.labSnapshot ? prev.labSnapshot.date : today(), ...patch };
+      return { ...prev, labSnapshot: hasLabResults(next) ? next : undefined };
+    });
   }
+
+  function editInput(field: typeof LAB_NUM_FIELDS[number][0], value?: number) {
+    setLab({
+      [field]: value,
+      ...(field === "albumin" && { albuminAssumed: undefined }),
+      ...(field === "totalT" && value === undefined && { totalTUnit: undefined }),
+      freeT: undefined, bioavailableT: undefined, freeTPct: undefined, bioavailableTPct: undefined,
+    }, value === undefined);
+  }
+
+  function removeSection(field: "labSnapshot" | "appointment" | "medicationsHistory", label: string) {
+    return (
+      <button type="button" className="sos-btn sos-btn--ghost packet-remove" onClick={() => {
+        if (window.confirm(`Remove ${label} from this packet? Saved questions and The Log will stay unchanged.`)) {
+          updatePacket(prev => ({ ...prev, [field]: undefined }));
+        }
+      }}>Remove {label}</button>
+    );
+  }
+
 
   function setAppointment(patch: Partial<AppointmentNotes>) {
     updatePacket((prev) => ({
@@ -229,7 +250,7 @@ export function PrepPacketView() {
   const sections = [
     ["Symptoms", packet.symptomBaseline || ap?.situation.trim() || ap?.started.trim() || ap?.onset || ap?.morning],
     ["Medications", meds?.currentMeds.trim() || meds?.whatChanged.trim() || meds?.duration.trim()],
-    ["Labs", ap?.labsBringing.length || LAB_NUM_FIELDS.some(([key]) => labs?.[key] != null) || LAB_TEXT_FIELDS.some(([key]) => labs?.[key]?.trim())],
+    ["Labs", ap?.labsBringing.length || hasLabResults(labs)],
     ["Costs", packet.costEstimate],
     ["Log", logSummary],
     [isGenerated ? "Suggested questions" : "Your questions", questions.some(q => q.text.trim())],
@@ -240,56 +261,42 @@ export function PrepPacketView() {
         Patient-reported history for discussion. Calculated values are estimates.
       </p>
       <dl className="sos-sheet__out">
-        <div>
-          <dt>IIEF-5 (SHIM)</dt>
-          <dd>
-            {packet.symptomBaseline
-              ? `${packet.symptomBaseline.score} of 25, self-scored (${packet.symptomBaseline.severity}) · ${packet.symptomBaseline.date}`
-              : "—"}
-          </dd>
-        </div>
-        <div>
-          <dt>What is happening</dt>
-          <dd>{ap?.situation || "—"}</dd>
-        </div>
-        <div>
-          <dt>Onset · morning</dt>
-          <dd>
-            {[ap?.started, ap?.onset && `${ap.onset} onset`, ap?.morning && `morning erections: ${ap.morning.toLowerCase()}`]
-              .filter(Boolean)
-              .join(" · ") || "—"}
-          </dd>
-        </div>
-        <div>
-          <dt>Labs{labs && <><br />Saved {labs.date}</>}</dt>
-          <dd>
-            {labs
-              ? [
-                  labs.totalT !== undefined && `Total T ${labs.totalT} ${labs.totalTUnit ?? "ng/dL"}`,
-                  labs.shbg !== undefined && `SHBG ${labs.shbg} nmol/L`,
-                  labs.albumin !== undefined && `Albumin ${labs.albumin} g/dL${labs.albuminAssumed ? " (assumed)" : ""}`,
-                  labs.freeT !== undefined && `Calc. free T ${fmt(labs.freeT, 2)} ng/dL`,
-                  labs.bioavailableT !== undefined && `Bioavailable T ${fmt(labs.bioavailableT, 0)} ng/dL`,
-                  labs.lh && `LH ${formatLabEntry(labs.lh, " mIU/mL")}`,
-                  labs.fsh && `FSH ${formatLabEntry(labs.fsh, " mIU/mL")}`,
-                  labs.hba1c && `HbA1c ${formatLabEntry(labs.hba1c, "%")}`,
-                  labs.hsCrp && `hs-CRP ${formatLabEntry(labs.hsCrp, " mg/L")}`,
-                  labs.fastingInsulin && `Fasting insulin ${formatLabEntry(labs.fastingInsulin, " µIU/mL")}`,
-                ]
-                  .filter(Boolean)
-                  .join(" · ") || "—"
-              : "—"}
-            {ap?.labsBringing.length ? `\nReports brought: ${ap.labsBringing.join(", ")}` : ""}
-          </dd>
-        </div>
-        <div>
-          <dt>Currently taking</dt>
-          <dd>{meds?.currentMeds || "—"}</dd>
-        </div>
-        {(meds?.whatChanged || meds?.duration) && (
+        {packet.symptomBaseline && (
+          <div>
+            <dt>IIEF-5 (SHIM)</dt>
+            <dd>{packet.symptomBaseline.score} of 25, self-scored ({packet.symptomBaseline.severity}) · {packet.symptomBaseline.date}</dd>
+          </div>
+        )}
+        {ap?.situation.trim() && <div><dt>What is happening</dt><dd>{ap.situation}</dd></div>}
+        {(ap?.started.trim() || ap?.onset || ap?.morning) && (
+          <div>
+            <dt>Onset · morning</dt>
+            <dd>{[ap.started.trim(), ap.onset && `${ap.onset} onset`, ap.morning && `morning erections: ${ap.morning.toLowerCase()}`].filter(Boolean).join(" · ")}</dd>
+          </div>
+        )}
+        {hasLabResults(labs) && (
+          <div>
+            <dt>Labs<br />Saved {labs.date}</dt>
+            <dd>{[
+              labs.totalT !== undefined && `Total T ${labs.totalT} ${labs.totalTUnit ?? "ng/dL"}`,
+              labs.shbg !== undefined && `SHBG ${labs.shbg} nmol/L`,
+              labs.albumin !== undefined && `Albumin ${labs.albumin} g/dL${labs.albuminAssumed ? " (assumed)" : ""}`,
+              labs.freeT !== undefined && `Calc. free T ${fmt(labs.freeT, 2)} ng/dL`,
+              labs.bioavailableT !== undefined && `Bioavailable T ${fmt(labs.bioavailableT, 0)} ng/dL`,
+              labs.lh?.trim() && `LH ${formatLabEntry(labs.lh, " mIU/mL")}`,
+              labs.fsh?.trim() && `FSH ${formatLabEntry(labs.fsh, " mIU/mL")}`,
+              labs.hba1c?.trim() && `HbA1c ${formatLabEntry(labs.hba1c, "%")}`,
+              labs.hsCrp?.trim() && `hs-CRP ${formatLabEntry(labs.hsCrp, " mg/L")}`,
+              labs.fastingInsulin?.trim() && `Fasting insulin ${formatLabEntry(labs.fastingInsulin, " µIU/mL")}`,
+            ].filter(Boolean).join(" · ")}</dd>
+          </div>
+        )}
+        {!!ap?.labsBringing.length && <div><dt>Reports brought</dt><dd>{ap.labsBringing.join(", ")}</dd></div>}
+        {meds?.currentMeds.trim() && <div><dt>Currently taking</dt><dd>{meds.currentMeds}</dd></div>}
+        {(meds?.whatChanged.trim() || meds?.duration.trim()) && (
           <div>
             <dt>What changed</dt>
-            <dd>{[meds.whatChanged, meds.duration].filter(Boolean).join(" · ")}</dd>
+            <dd>{[meds.whatChanged.trim(), meds.duration.trim()].filter(Boolean).join(" · ")}</dd>
           </div>
         )}
         {logSummary && (
@@ -318,18 +325,12 @@ export function PrepPacketView() {
             </dd>
           </div>
         )}
-        <div>
-          <dt>Questions</dt>
-          <dd>
-            {questions.some((q) => q.text.trim()) ? (
-              <ol>
-                {questions.filter((q) => q.text.trim()).map((q) => <li key={q.id}>{q.text}</li>)}
-              </ol>
-            ) : (
-              "—"
-            )}
-          </dd>
-        </div>
+        {questions.some(q => q.text.trim()) && (
+          <div>
+            <dt>Questions</dt>
+            <dd><ol>{questions.filter(q => q.text.trim()).map(q => <li key={q.id}>{q.text}</li>)}</ol></dd>
+          </div>
+        )}
       </dl>
     </ClinicianLetterhead>
   );
@@ -372,9 +373,14 @@ export function PrepPacketView() {
       <VisitTimeline packet={packet} log={logSummary} />
       <dialog ref={dialog} className="visit-review no-print" aria-labelledby={uid + "-review"} onClose={() => setReview(null)}>
         <h2 className="sos-h2" id={uid + "-review"}>Review before sharing</h2>
-        <p className="sos-note">Questions can contain personal details. {active?.format === "json"
-          ? "JSON includes packet fields and questions, without the separate Log."
-          : active?.format === "text" ? "Check the text below before copying." : "Print includes a Log summary without free-text check-in notes."}</p>
+        {active && <p className="sos-note">
+          {active.format === "json"
+            ? "JSON includes packet fields, dates and questions. The separate Log stays out."
+            : active.format === "text"
+              ? "Copied text includes filled sections, questions and any Log summary. The latest Log note is optional."
+              : "Print and PDF include filled sections, questions and any Log summary. Check-in notes stay out."}
+          {" "}Review your questions for personal details, including details from The Log.
+        </p>}
         {changed && <p role="alert">Your packet or Log changed. Close this preview and review the updated details before sharing.</p>}
         {active?.format === "text" && active.log?.latestNotes && (
           <label>
@@ -507,6 +513,7 @@ export function PrepPacketView() {
               {labs?.freeT !== undefined ? "Recalculate free T" : "Calculate free T →"}
             </Link>
           </header>
+          <p className="sos-note">Changing or removing Total T, SHBG or albumin clears both calculated estimates.</p>
           {labs?.albuminAssumed && <p className="sos-note">Albumin was assumed by the calculator. Replace it if you have a measured result.</p>}
           <div className="sos-packet__grid">
             {LAB_NUM_FIELDS.map(([field, label]) => (
@@ -522,20 +529,12 @@ export function PrepPacketView() {
                   min={0}
                   step="any"
                   value={labs?.[field] ?? ""}
-                  onChange={(e) => {
-                    const raw = e.target.value;
-                    const n = parseFloat(raw);
-                    // Editing an input invalidates the stored calculated values.
-                    setLab({
-                      [field]: raw === "" || !Number.isFinite(n) ? undefined : n,
-                      ...(field === "albumin" && { albuminAssumed: false }),
-                      freeT: undefined,
-                      bioavailableT: undefined,
-                      freeTPct: undefined,
-                      bioavailableTPct: undefined,
-                    });
-                  }}
+                  onChange={e => editInput(field, Number.isFinite(e.target.valueAsNumber) ? e.target.valueAsNumber : undefined)}
                 />
+                {labs?.[field] != null && (
+                  <button type="button" className="sos-packet__mini" aria-label={`Remove ${label}`}
+                    onClick={() => editInput(field)}>Remove</button>
+                )}
               </div>
             ))}
             <div>
@@ -545,6 +544,10 @@ export function PrepPacketView() {
                   ? `${fmt(labs.freeT, 2)} ng/dL (${fmt(labs.freeTPct, 1)}%)`
                   : "Recalculate after editing"}
               </p>
+              {labs?.freeT != null && (
+                <button type="button" className="sos-packet__mini" aria-label="Remove calculated free T"
+                  onClick={() => setLab({ freeT: undefined, freeTPct: undefined }, true)}>Remove</button>
+              )}
             </div>
             <div>
               <p className="sos-label">Bioavailable T</p>
@@ -553,6 +556,10 @@ export function PrepPacketView() {
                   ? `${fmt(labs.bioavailableT, 0)} ng/dL (${fmt(labs.bioavailableTPct, 0)}%)`
                   : "—"}
               </p>
+              {labs?.bioavailableT != null && (
+                <button type="button" className="sos-packet__mini" aria-label="Remove bioavailable T"
+                  onClick={() => setLab({ bioavailableT: undefined, bioavailableTPct: undefined }, true)}>Remove</button>
+              )}
             </div>
             {LAB_TEXT_FIELDS.map(([field, label]) => (
               <div key={field}>
@@ -565,9 +572,14 @@ export function PrepPacketView() {
                   value={labs?.[field] ?? ""}
                   onChange={(e) => setLab({ [field]: e.target.value })}
                 />
+                {labs?.[field] && (
+                  <button type="button" className="sos-packet__mini" aria-label={`Remove ${label}`}
+                    onClick={() => setLab({ [field]: undefined }, true)}>Remove</button>
+                )}
               </div>
             ))}
           </div>
+          {labs && removeSection("labSnapshot", "lab snapshot")}
         </section>
 
         {/* ---------- 3. what is happening ---------- */}
@@ -619,6 +631,8 @@ export function PrepPacketView() {
               </select>
             </div>
           </div>
+          {!!ap?.labsBringing.length && <p className="sos-note">Reports brought · {ap.labsBringing.join(", ")}</p>}
+          {ap && removeSection("appointment", "appointment notes and report list")}
         </section>
 
         {/* ---------- 4. medications ---------- */}
@@ -645,6 +659,7 @@ export function PrepPacketView() {
               </div>
             ))}
           </div>
+          {meds && removeSection("medicationsHistory", "medications and history")}
         </section>
 
         {/* ---------- 5. cost ---------- */}

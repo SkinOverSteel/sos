@@ -494,6 +494,13 @@ export function formatLabEntry(raw: string, unit: string) {
   return /^[<>≤≥]?\s*\d+(?:[.,]\d+)?$/.test(value) ? value + unit : value;
 }
 
+export function hasLabResults(labs?: LabSnapshot): labs is LabSnapshot {
+  return !!labs && (
+    [labs.totalT, labs.shbg, labs.albumin, labs.freeT, labs.bioavailableT].some(n => n != null) ||
+    [labs.lh, labs.fsh, labs.hba1c, labs.hsCrp, labs.fastingInsulin].some(value => value?.trim())
+  );
+}
+
 export function packetToPlainText(
   packet: ClinicianPrepPacket,
   logSummary: LogSummary | null,
@@ -510,19 +517,17 @@ export function packetToPlainText(
     "",
   ];
 
-  lines.push("1. SYMPTOM BASELINE (IIEF-5 / SHIM)");
   if (packet.symptomBaseline) {
+    lines.push("SYMPTOM BASELINE (IIEF-5 / SHIM)");
     lines.push(
       `   Score: ${packet.symptomBaseline.score}/25 (${packet.symptomBaseline.severity})`
     );
     lines.push(`   Date: ${packet.symptomBaseline.date}`);
-  } else {
-    lines.push("   Not recorded yet.");
+    lines.push("");
   }
-  lines.push("");
 
-  lines.push("2. LAB SNAPSHOT");
-  if (packet.labSnapshot) {
+  if (hasLabResults(packet.labSnapshot)) {
+    lines.push("LAB SNAPSHOT");
     const l = packet.labSnapshot;
     lines.push(`   Saved ${l.date} · Patient-reported inputs, calculated values are estimates.`);
     if (l.totalT !== undefined)
@@ -537,49 +542,43 @@ export function packetToPlainText(
       lines.push(
         `   Bioavailable T: ${l.bioavailableT.toFixed(1)} ng/dL (${l.bioavailableTPct?.toFixed(1) ?? "—"}%)`
       );
-    if (l.lh) lines.push(`   LH: ${formatLabEntry(l.lh, " mIU/mL")}`);
-    if (l.fsh) lines.push(`   FSH: ${formatLabEntry(l.fsh, " mIU/mL")}`);
-    if (l.hba1c) lines.push(`   HbA1c: ${formatLabEntry(l.hba1c, "%")}`);
-    if (l.hsCrp) lines.push(`   hs-CRP: ${formatLabEntry(l.hsCrp, " mg/L")}`);
-    if (l.fastingInsulin) lines.push(`   Fasting Insulin: ${formatLabEntry(l.fastingInsulin, " µIU/mL")}`);
-  } else {
-    lines.push("   Not recorded yet.");
+    if (l.lh?.trim()) lines.push(`   LH: ${formatLabEntry(l.lh, " mIU/mL")}`);
+    if (l.fsh?.trim()) lines.push(`   FSH: ${formatLabEntry(l.fsh, " mIU/mL")}`);
+    if (l.hba1c?.trim()) lines.push(`   HbA1c: ${formatLabEntry(l.hba1c, "%")}`);
+    if (l.hsCrp?.trim()) lines.push(`   hs-CRP: ${formatLabEntry(l.hsCrp, " mg/L")}`);
+    if (l.fastingInsulin?.trim()) lines.push(`   Fasting Insulin: ${formatLabEntry(l.fastingInsulin, " µIU/mL")}`);
+    lines.push("");
   }
-  lines.push("");
 
-  lines.push("3. WHAT IS HAPPENING (APPOINTMENT WORKSHEET)");
   const ap = packet.appointment;
-  if (ap && (ap.situation || ap.started || ap.onset || ap.morning || ap.labsBringing.length)) {
-    if (ap.situation) lines.push(`   In my words: ${ap.situation}`);
-    if (ap.started || ap.onset)
-      lines.push(`   Onset: ${[ap.started, ap.onset && `${ap.onset} onset`].filter(Boolean).join(" · ")}`);
+  if (ap && (ap.situation.trim() || ap.started.trim() || ap.onset || ap.morning || ap.labsBringing.length)) {
+    lines.push("WHAT IS HAPPENING (APPOINTMENT WORKSHEET)");
+    if (ap.situation.trim()) lines.push(`   In my words: ${ap.situation}`);
+    if (ap.started.trim() || ap.onset)
+      lines.push(`   Onset: ${[ap.started.trim(), ap.onset && `${ap.onset} onset`].filter(Boolean).join(" · ")}`);
     if (ap.morning) lines.push(`   Morning erections: ${ap.morning}`);
     if (ap.labsBringing.length) lines.push(`   Lab reports brought: ${ap.labsBringing.join(", ")}`);
-  } else {
-    lines.push("   Not recorded yet.");
+    lines.push("");
   }
-  lines.push("");
 
-  lines.push("4. CURRENT MEDICATIONS & HISTORY");
-  if (packet.medicationsHistory) {
-    const m = packet.medicationsHistory;
-    if (m.whatChanged) lines.push(`   What changed: ${m.whatChanged}`);
-    if (m.currentMeds) lines.push(`   Current meds/supplements: ${m.currentMeds}`);
-    if (m.duration) lines.push(`   Duration: ${m.duration}`);
-  } else {
-    lines.push("   Not recorded yet.");
+  const m = packet.medicationsHistory;
+  if (m && [m.whatChanged, m.currentMeds, m.duration].some(value => value.trim())) {
+    lines.push("CURRENT MEDICATIONS & HISTORY");
+    if (m.whatChanged.trim()) lines.push(`   What changed: ${m.whatChanged}`);
+    if (m.currentMeds.trim()) lines.push(`   Current meds/supplements: ${m.currentMeds}`);
+    if (m.duration.trim()) lines.push(`   Duration: ${m.duration}`);
+    lines.push("");
   }
-  lines.push("");
 
   if (packet.costEstimate) {
     const c = packet.costEstimate;
-    lines.push(c.example ? "5. COST ESTIMATE (HYPOTHETICAL EXAMPLE)" : "5. COST ESTIMATE");
+    lines.push(c.example ? "COST ESTIMATE (HYPOTHETICAL EXAMPLE)" : "COST ESTIMATE");
     lines.push(`   ${c.mode} · ${c.channel}: ~$${c.monthlyTotal}/mo, ~$${c.annualTotal}/yr (${c.date})`);
     lines.push("");
   }
 
   if (logSummary) {
-    lines.push("6. THE LOG (N=1 TRACKER) SUMMARY");
+    lines.push("THE LOG (N=1 TRACKER) SUMMARY");
     if (logSummary.interventionName) lines.push(`   Intervention: ${logSummary.interventionName}`);
     const comparison = compareLogScores(logSummary);
     if (comparison) lines.push(`   ${comparison.description}`);
@@ -600,13 +599,12 @@ export function packetToPlainText(
     lines.push("");
   }
 
-  lines.push("QUESTIONS FOR CLINICIAN");
-  if (packet.questions.length > 0) {
-    packet.questions.forEach((q, idx) => {
+  const questions = packet.questions.filter(q => q.text.trim());
+  if (questions.length) {
+    lines.push("QUESTIONS FOR CLINICIAN");
+    questions.forEach((q, idx) => {
       lines.push(`   ${idx + 1}. ${q.text}`);
     });
-  } else {
-    lines.push("   None added.");
   }
 
   return lines.join("\n");
