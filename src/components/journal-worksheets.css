@@ -16,7 +16,8 @@
 .assay-findings strong { display: block; font: 600 17px/1.4 var(--sos-sans); }
 @media screen {
   .assay-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  .appointment-sheet {
+  /* Override the shared dark calculator palette on this worksheet only. */
+  .night .appointment-sheet {
     --journal-paper: #f0e9de;
     --journal-panel: #faf6ef;
     --journal-ink: #1c1f22;
@@ -41,6 +42,10 @@
     border-radius: var(--journal-radius);
     overflow-wrap: anywhere;
   }
+  .night .appointment-sheet :focus-visible {
+    box-shadow: 0 0 0 6px var(--journal-ink) !important;
+  }
+  .appointment-sheet .sos-field::placeholder { color: var(--journal-muted); opacity: 1; }
   .appointment-sheet .visit-question {
     min-inline-size: 0;
     margin: 0 0 1.5rem;

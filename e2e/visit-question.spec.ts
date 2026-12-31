@@ -23,6 +23,9 @@ test("all ten article links offer one private, optional question", async ({ page
     await expect(page).toHaveURL(sheet);
     const choice = page.getByRole("checkbox", { name: question!, exact: true });
     await expect(choice).toBeVisible();
+    await expect(page.locator(".appointment-sheet")).toHaveCSS("background-color", "rgb(240, 233, 222)");
+    await expect(page.locator(".visit-question legend")).toHaveCSS("color", "rgb(113, 56, 14)");
+    await expect(page.getByLabel("In your words")).toHaveCSS("font-size", "16px");
     await expect(choice).not.toBeChecked();
     const summary = page.locator(".sos-clinician-print");
     await expect(summary).not.toContainText(question!);
@@ -33,6 +36,12 @@ test("all ten article links offer one private, optional question", async ({ page
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 740 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth), slug).toBe(width);
+      await choice.focus();
+      await expect.poll(() => choice.evaluate(input => {
+        const bar = document.querySelector(".safety-bar")!.getBoundingClientRect();
+        const rect = input.getBoundingClientRect();
+        return rect.top >= 0 && rect.bottom <= bar.top;
+      }), { message: slug }).toBe(true);
     }
     await choice.uncheck();
     await expect(summary).not.toContainText(question!);
@@ -60,6 +69,8 @@ test("a question-only save keeps appointment history and deduplicates the printo
   await page.emulateMedia({media:"print"});
   await expect(page.locator(".visit-question")).toBeHidden();
   await expect(page.locator(".sos-sheet__out li")).toHaveText([question]);
+  const pdf = await page.pdf({ format: "Letter" });
+  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
   await page.emulateMedia({media:"screen"});
   await save.click();
   const after = await packet();
