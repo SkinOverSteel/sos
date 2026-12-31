@@ -63,11 +63,14 @@ export function Commitment({ name, row, terms = {}, update }: {
   const result = leavingCosts(row, terms);
   const { renewal } = terms;
   const content = <>
+    {update && <p>Choose “No commitment” only if there’s no renewal, minimum, notice period or exit fee. For a fixed term or variable fee, choose “Other terms”.</p>}
     {update ? <Field label="Renewal terms">
       <select className="sos-field" value={renewal ?? ""} autoComplete="off"
         onChange={e => update({renewal: (e.target.value || undefined) as Terms["renewal"]})}>
         <option value="">Unconfirmed</option>
-        {Object.entries(choices).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
+        <option value="none">No commitment</option>
+        <option value="monthly">Renews monthly</option>
+        <option value="other">Other terms</option>
       </select>
     </Field> : <p>{renewal ? choices[renewal] : "Renewal unconfirmed"}</p>}
     {renewal === "monthly" && <>
