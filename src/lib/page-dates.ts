@@ -18,6 +18,7 @@ export const PAGE_DATES = {
   "/tools/free-testosterone": "2026-12-30",
   "/tools/assay-grader": "2026-12-30",
   "/tools/treatment-cost": "2026-12-31",
+  "/second-bill": "2026-12-31",
   "/lab-bill": "2026-12-31",
   "/prescription-price-gap": "2026-12-31",
   "/tools/appointment-sheet": "2026-12-30",
