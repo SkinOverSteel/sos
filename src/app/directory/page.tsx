@@ -46,6 +46,7 @@ export default function DirectoryPage() {
       <StepHeader as="h1" step="care" title={<>Compare <em>providers</em></>} className="sos-page-head" more={{ href: "/near-me", label: "Find care near you →" }}>
         Compare telemedicine providers and pharmacies by licensing, pricing, privacy and access.
       </StepHeader>
+      <p className="sos-note">Considering a membership? <a href="/healthcare-navigation">The Healthcare Navigation Playbook</a> has questions for your primary care office, plan and clinic.</p>
 
       {!DIRECTORY_LIVE && (
         <div

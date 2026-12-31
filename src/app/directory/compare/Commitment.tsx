@@ -20,6 +20,7 @@ export function PrimaryCare({ estimate, rows, update }: {
     <h3>Start with the office that knows you</h3>
     <p>“Which parts of this care could we handle here? Could we use my recent results? What would need a referral? Can I pay per visit without a membership?”</p>
     <p>Ask for a year’s estimate including visits, lab work, medication and supplies. If you use insurance, check the office, lab and pharmacy with your plan and ask what you’d pay toward your deductible. If you pay directly, ask for written prices.</p>
+    {update && <p><a href="/healthcare-navigation" target="_blank" rel="noopener noreferrer">The Healthcare Navigation Playbook</a> opens in a new tab so your quotes stay here.</p>}
     {update ? <details>
       <summary>Compare a primary care estimate</summary>
       <Field label="Primary care · first year out of pocket (USD)">
