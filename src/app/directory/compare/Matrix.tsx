@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Field } from "@/components/Field";
 import { useState, useSyncExternalStore } from "react";
+import { Commitment, PrimaryCare, blankEstimate } from "./Commitment";
 import { CostTimeline } from "./CostTimeline";
 import { projectQuote, compareQuotes, bookingQuestions, emptyQuote, reviewQuote, type Charge, type QuoteDraft, type QuoteAmounts } from "@/lib/provider-quote";
 import type { RegulatorAction, TrustCriterion } from "@/lib/providers";
@@ -17,7 +18,7 @@ function subscribe(update: () => void) {
   return () => media.removeEventListener("change",update);
 }
 
-type Listing = {slug:string; name:string; marks:string[]; checked?:string; category:string; jurisdictions:string; referral:boolean; record?:RegulatorAction[]};
+type Listing = {clinic:boolean; slug:string; name:string; marks:string[]; checked?:string; category:string; jurisdictions:string; referral:boolean; record?:RegulatorAction[]};
 
 export function Matrix({listings,criteria}: {listings:Listing[]; criteria:TrustCriterion[]}) {
   const params = useSearchParams();
@@ -101,6 +102,8 @@ function QuoteDifferences({ analysis }: { analysis: ReturnType<typeof compareQuo
 
 function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: TrustCriterion[]}) {
   const [quotes, setQuotes] = useState<Record<string, QuoteDraft>>({});
+  const [estimate, setEstimate] = useState(blankEstimate);
+  const clinics = selected.every(item => item.clinic);
   const entries = selected.map(item => {
     const amounts: QuoteDraft = quotes[item.slug] ?? emptyQuote;
     const review = reviewQuote(amounts);
@@ -117,10 +120,17 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
     <p>Use the same services for each quote. Ask about medication, visits, labs and supplies.</p>
     <p className="sos-note">Start with 12 monthly payments and any one-time fees. Enter 0 for a waived fee. Add extras as one yearly figure or itemize them. Monthly averages spread the first year’s cost over 12 months.</p>
     <p className="sos-note">Amounts and questions stay in this tab and never affect rankings. Reloading or clearing a quote resets its entries and edits.</p>
+    {clinics && <PrimaryCare estimate={estimate} rows={showTimeline ? rows : []} update={setEstimate} />}
     <div className="quote-grid">
       {entries.map(({item, amounts, review, questions}) =>
         <Quote key={item.slug} item={item} criteria={criteria} amounts={amounts} review={review} questions={questions}
-          update={next => setQuotes(previous => ({...previous, [item.slug]:next}))} />
+          update={next => {
+            if (next === emptyQuote && selected.length === 1) setEstimate(blankEstimate);
+            else if (next.monthly !== amounts.monthly || next.fees !== amounts.fees ||
+              next.extras !== amounts.extras || next.itemized !== amounts.itemized || next.charges !== amounts.charges)
+              setEstimate(previous => ({...previous, matched: false}));
+            setQuotes(previous => ({...previous, [item.slug]:next}));
+          }} />
       )}
     </div>
     {entries.length > 1 && <section className="quote-summary" aria-label="First-year totals">
@@ -136,12 +146,12 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
         </div>
       )}
       <div aria-live="polite">{comparison}</div>
-      <button type="button" className="sos-btn sos-btn--ghost" onClick={() => setQuotes({})}>Clear all quotes</button>
+      <button type="button" className="sos-btn sos-btn--ghost" onClick={() => { setQuotes({}); setEstimate(blankEstimate); }}>Clear all quotes</button>
     </section>}
     {showTimeline && <CostTimeline rows={rows} />}
     <div className="quote-actions">
       <button type="button" className="sos-btn sos-btn--primary" onClick={() => window.print()}>Print comparison / save PDF</button>
-      <p className="sos-note">Includes the providers, criteria, active costs, available projections and questions below each quote. Review your edits before printing.</p>
+      <p className="sos-note">Includes the providers, criteria, active costs, terms, available projections and questions below each quote. Review your edits before printing.</p>
     </div>
     <div className="sos-clinician-print quote-print">
       <p className="quote-masthead">Skin Over Steel · Provider directory</p>
@@ -192,6 +202,9 @@ function QuoteComparison({selected, criteria}: {selected: Listing[]; criteria: T
       </table>
       {entries.length > 1 && comparison}
       {showTimeline && <CostTimeline rows={rows} print />}
+      {clinics && <PrimaryCare estimate={estimate} rows={showTimeline ? rows : []} />}
+      {entries.map(entry => <Commitment key={entry.item.slug} name={entry.item.name}
+        terms={entry.amounts.terms} row={projectQuote(entry)} />)}
       <h3>Before booking</h3>
       <p>Confirm the clinician’s license, state coverage, follow-up visits, medication, labs and cancellation fees. Dates above refer only to website links.</p>
       {entries.map(({ item, questions }) => questions.trim() && (
@@ -277,6 +290,8 @@ function Quote({item, criteria, amounts, review, questions, update}: QuoteProps)
       {total !== null && <span>{dollars.format(total / 1200)} avg/mo · </span>}
       {coverage(review)}
     </p>
+    <Commitment name={item.name} row={projectQuote({item, review})} terms={amounts.terms}
+      update={terms => update({...amounts, terms})} />
     <details className="booking-questions">
       <summary>Questions before booking</summary>
       <p className="sos-note">{amounts.questions === undefined

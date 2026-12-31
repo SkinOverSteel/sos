@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { projectQuote, crossover, compareQuotes, type QuoteDraft, annualQuote, emptyQuote, reviewQuote, bookingQuestions } from "@/lib/provider-quote";
+import { leavingCosts, projectQuote, crossover, compareQuotes, type QuoteDraft, annualQuote, emptyQuote, reviewQuote, bookingQuestions } from "@/lib/provider-quote";
 
 it("sums monthly charges, one-time fees and separately billed care in cents", () => {
   expect(annualQuote({monthly:"$100.01",fees:".50",extras:"$1,200.20"}).total).toBe(240082);
@@ -119,4 +119,29 @@ it("keeps missing, invalid, oversized and unlike quotes distinct", () => {
   expect(crossover(a, projectQuote(provider("B", {}))!)).toContain("equal throughout");
   expect(crossover(a, projectQuote(provider("B", { fees: "1" }))!)).toContain("A stays lower");
   expect(crossover(a, projectQuote(provider("B", { monthly: "101" }))!)).toContain("month 1.");
+});
+
+it("overlaps notice with minimum payments and counts flat fees once", () => {
+  const row = projectQuote(provider("A", {fees:"25", extras:"120"}));
+  const result = leavingCosts(row, {renewal:"monthly", minimum:"6", notice:"1", fee:"15.50"});
+  expect(result.scenarios).toEqual([
+    {month:3, end:6, total:70050, extra:34550},
+    {month:6, end:7, total:81050, extra:12550},
+    {month:12, end:13, total:147050, extra:12550},
+  ]);
+  expect(result.questions).toEqual(["How do I cancel and get written confirmation?"]);
+});
+
+it("distinguishes unconfirmed terms, nonrenewing care and nonstandard agreements", () => {
+  const row = projectQuote(provider("A", {}));
+  expect(leavingCosts(row).questions).toHaveLength(5);
+  expect(leavingCosts(row, {renewal:"other"}).scenarios).toEqual([]);
+  expect(leavingCosts(row, {renewal:"none", fee:"500"}).scenarios[0]).toEqual({
+    month:3, end:3, total:30000, extra:0,
+  });
+  for (const notice of ["", "0.5", "-3", "37", "30 days"]) {
+    expect(leavingCosts(row, {renewal:"monthly", notice, minimum:"0", fee:"0"}).scenarios).toEqual([]);
+  }
+  expect(leavingCosts(row, {renewal:"monthly", notice:"1", minimum:"0", fee:"-1"}).scenarios).toEqual([]);
+  expect(leavingCosts(row, {renewal:"monthly", notice:"26", minimum:"0", fee:"0"}).scenarios[2].total).toBeNull();
 });
