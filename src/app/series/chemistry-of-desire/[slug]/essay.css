@@ -10,3 +10,19 @@
   .desire-essay aside { --sos-grade-established: #25553a; --sos-grade-emerging: #70410b; }
   .desire-essay footer a { font-size: 1.45rem; line-height: 1.25; }
 }
+
+.desire-essay .desire-other {
+  margin-block: 1.6em;
+  border-block: 1px solid #b8ab99;
+}
+.desire-other summary {
+  padding: .8em .25em;
+  cursor: pointer;
+  font-weight: 600;
+}
+.desire-other summary:focus-visible { outline: 2px solid currentColor; }
+.desire-other p { padding-inline: .75em; }
+@media screen {
+  .desire-other summary { color: #783d12; }
+  .desire-other[open] { background: rgb(120 61 18 / 5%); }
+}
