@@ -12,7 +12,7 @@ import { reviewers } from "@/lib/reviewers";
 import { labCostGuides } from "@/lib/lab-cost-guides";
 import { liveTools } from "@/lib/tools";
 import { META, METROS, STATES } from "@/lib/nearme";
-import { citiesWithPages } from "@/lib/nearme-cities";
+import { citiesWithPages, cityPath, isSearchable } from "@/lib/nearme-cities";
 
 /**
  * Every entry carries a lastmod a reader could verify: articles from their
@@ -81,8 +81,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const cityEntries = (["trt", "glp1"] as const).flatMap((kind) =>
-    citiesWithPages(kind).map((c) => ({
-      url: `${SITE.url}/${kind}/${c.state.toLowerCase()}/${c.slug}`,
+    citiesWithPages(kind).filter((c) => isSearchable(kind, c)).map((c) => ({
+      url: `${SITE.url}${cityPath(kind, c)}`,
       lastModified: new Date(META.built),
       changeFrequency: "monthly" as const,
       priority: 0.5,

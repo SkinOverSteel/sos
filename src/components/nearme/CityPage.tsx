@@ -35,7 +35,7 @@ import {
   type Kind,
   type NormalizationChange,
 } from "@/lib/nearme";
-import { cityBySlug, citiesToPrerender, citiesWithPages, nationalMedianCityMii } from "@/lib/nearme-cities";
+import { cityBySlug, citiesToLink, citiesToPrerender, isSearchable, nationalMedianCityMii } from "@/lib/nearme-cities";
 import { poisInCity } from "@/lib/nearme-server";
 import { Prose } from "@/components/Prose";
 import { ListingNotice } from "@/components/nearme/ListingNotice";
@@ -77,7 +77,7 @@ const COPY: Record<PageKind, { noun: string; article: { href: string; title: str
  * Params prerendered at build time — the busiest cities per kind only (see
  * citiesToPrerender). The rest of the eligible cities render on first request
  * via `dynamicParams = true` on the route, which keeps the long tail out of the
- * deployment's build output without 404ing or dropping them from the sitemap.
+ * deployment's build output without 404ing them.
  */
 export function cityStaticParams(kind: PageKind) {
   return citiesToPrerender(kind).map((c) => ({ state: c.state.toLowerCase(), city: c.slug }));
@@ -97,6 +97,8 @@ export async function cityMetadata(kind: PageKind, state: string, slug: string, 
   meta.alternates = page <= 1
     ? { canonical: `/${kind}/${state.toLowerCase()}/${slug}` }
     : { canonical: null };
+  // Applies to every list page of the city. Links are still followed.
+  if (!isSearchable(kind, c)) meta.robots = { index: false, follow: true };
   return meta;
 }
 
@@ -355,7 +357,7 @@ export async function CityPage({ kind, state, slug, page = 1 }: { kind: PageKind
       <section style={{ marginTop: 36 }}>
         <h2 className="sos-h2" style={{ marginBottom: 12 }}>Other cities in {stateName}</h2>
         <p className="sos-note" style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px" }}>
-          {citiesWithPages(kind, st).filter((x) => x.slug !== slug).slice(0, 24).map((x) => (
+          {citiesToLink(kind, st).filter((x) => x.slug !== slug).slice(0, 24).map((x) => (
             <Link key={x.slug} href={`/${kind}/${st.toLowerCase()}/${x.slug}`}>{x.city}</Link>
           ))}
         </p>

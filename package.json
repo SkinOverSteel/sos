@@ -24,6 +24,7 @@
     "map:preview": "node scripts/build-map-preview.mjs",
     "citations:build": "node scripts/build-citations.mjs",
     "citations:check": "node scripts/check-citations.mjs",
+    "cities:exceptions": "node scripts/city-search-exceptions.mjs",
     "seo:check": "node scripts/check-meta.mjs"
   },
   "dependencies": {

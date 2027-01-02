@@ -6,7 +6,7 @@ import { HexMap } from "@/components/nearme/HexMapLazy";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { KINDS, KIND_LABELS, META, METROS, STATES, metroBySlug, miiBand, stateByCode } from "@/lib/nearme";
-import { CITIES, citiesWithPages } from "@/lib/nearme-cities";
+import { CITIES, citiesToLink } from "@/lib/nearme-cities";
 import { dataDownloadUrl } from "@/lib/nearme-data";
 import cityCenters from "@/data/nearme/city-centers.json";
 import stateBoxes from "@/data/nearme/state-boxes.json";
@@ -68,8 +68,8 @@ export default async function RegionMapPage({ params }: { params: Params }) {
     .map((c) => ({ name: c.city, ...cityCenter(c.state, c.city) }))
     .filter(({ lat, lon }) => lat >= bbox.south && lat <= bbox.north && lon >= bbox.west && lon <= bbox.east)
     .slice(0, r.metro ? 14 : 10);
-  const trtCities = citiesWithPages("trt", r.state?.state).filter((c) => !r.metro || r.metro.states.includes(c.state)).slice(0, 30);
-  const glpCities = citiesWithPages("glp1", r.state?.state).filter((c) => !r.metro || r.metro.states.includes(c.state)).slice(0, 30);
+  const trtCities = citiesToLink("trt", r.state?.state).filter((c) => !r.metro || r.metro.states.includes(c.state)).slice(0, 30);
+  const glpCities = citiesToLink("glp1", r.state?.state).filter((c) => !r.metro || r.metro.states.includes(c.state)).slice(0, 30);
 
   const jsonLd = {
     "@context": "https://schema.org",
