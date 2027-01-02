@@ -6,6 +6,7 @@
  * code (city pages, the map region page, the sitemap) imports this file.
  */
 import cities from "@/data/nearme/cities.json";
+import searchExceptions from "@/data/nearme/search-exceptions.json";
 import type { City } from "@/lib/nearme";
 
 export const CITIES = cities as City[];
@@ -29,6 +30,34 @@ export function citiesWithPages(kind: "trt" | "glp1", state?: string): City[] {
   return CITIES.filter((c) => c.pages.includes(kind) && (!st || c.state === st));
 }
 
+/**
+ * Named practices a city needs before its page is offered to search engines.
+ * Every city page still opens for readers; those below the bar are
+ * noindexed and left out of the sitemap. 0 offers every page of that kind.
+ * GLP-1 goes first. The planned testosterone bar is 15, once the effect of the
+ * GLP-1 change is clear (docs/operations.md, "City pages in search").
+ */
+export const SEARCH_BAR: Record<"trt" | "glp1", number> = { trt: 0, glp1: 25 };
+
+/** Pages kept for their search traffic, written by `npm run cities:exceptions`. */
+const EXCEPTIONS = new Set<string>(searchExceptions);
+
+export function cityPath(kind: "trt" | "glp1", c: Pick<City, "state" | "slug">): string {
+  return `/${kind}/${c.state.toLowerCase()}/${c.slug}`;
+}
+
+/** The one rule for the sitemap, the robots tag and the order of city links. */
+export function isSearchable(kind: "trt" | "glp1", c: City): boolean {
+  return c.pages.includes(kind)
+    && ((c.named[kind] ?? 0) >= SEARCH_BAR[kind] || EXCEPTIONS.has(cityPath(kind, c)));
+}
+
+/** Cities with pages, searchable ones first, otherwise in dataset order. */
+export function citiesToLink(kind: "trt" | "glp1", state?: string): City[] {
+  const all = citiesWithPages(kind, state);
+  return [...all.filter((c) => isSearchable(kind, c)), ...all.filter((c) => !isSearchable(kind, c))];
+}
+
 function envCap(name: string, fallback: number): number {
   const raw = process.env[name];
   if (raw == null || raw === "") return fallback;
@@ -41,8 +70,8 @@ function envCap(name: string, fallback: number): number {
  * long tail out of the build output is what shrinks each deployment (the driver
  * of Vercel Deployment Storage). The capped-out pages are NOT dropped: the city
  * routes set `dynamicParams = true`, so a page beyond the cap renders on its
- * first request and is then cached, and every page stays in the sitemap and in
- * internal links. Override per build with NEARME_PRERENDER_TRT /
+ * first request and is then cached. This cap has no bearing on search: see
+ * `isSearchable`. Override per build with NEARME_PRERENDER_TRT /
  * NEARME_PRERENDER_GLP1; 0 means "prerender them all" (the previous behaviour).
  */
 const PRERENDER_CAP: Record<"trt" | "glp1", number> = {

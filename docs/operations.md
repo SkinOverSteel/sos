@@ -18,6 +18,7 @@ Everything you need to run, configure and ship skinoversteel.com. The short vers
 | `npm run citations:build`    | Regenerate `src/lib/sources.ts` from each `/learn` article's Sources section (`build-citations.mjs`) |
 | `npm run gsc`                | Google Search Console report (`gsc-report.mjs`)                                                   |
 | `npm run gsc:index`          | Request Google indexing for new/updated sitemap URLs (`gsc-request-indexing.mjs`)                 |
+| `npm run cities:exceptions`  | Keep city pages that earn search traffic indexable, from Search Console exports (`city-search-exceptions.mjs`) |
 | `npm run data:upload`        | Push the Near Me data shards to Vercel Blob (`upload-nearme-data.mjs`)                            |
 | `npm run geo:upload`         | Push the map geography outlines to Vercel Blob (`upload-geo.mjs`)                                 |
 | `npm run map:preview`        | Re-render the homepage's static national map, `public/map/us-preview.svg` (`build-map-preview.mjs`); commit the result after a data refresh |
@@ -181,6 +182,25 @@ outlines into `public/geo/` so they serve same-origin — dev, CI, and any build
 without the variable keep working with no token. `public/geo/` is gitignored.
 The Blob host is already in the CSP `connect-src` for the shards, and the
 outlines are fetched by the browser, so an upload is live without a redeploy.
+
+## City pages in search
+
+Every `/trt` and `/glp1` city page still opens for readers. `isSearchable` in
+`src/lib/nearme-cities.ts` decides which are offered to search engines; the rest
+are `noindex, follow` and absent from the sitemap. Never block them in
+`robots.txt`, or Google can't read the tag. State lists show searchable cities
+first and stop at 24 or 30, so in large states some of the rest drop off them.
+
+A page is searchable when it has enough named practices (`SEARCH_BAR`) or is
+listed in `src/data/nearme/search-exceptions.json`. To refresh that list, export
+Performance → Pages for the last 90 days, filtered to `/glp1/` and then `/trt/`
+(split by state past 1,000 rows), and pass every `Pages.csv` in one run:
+
+    npm run cities:exceptions -- glp1.csv trt.csv
+
+It keeps pages with at least 1 click or 20 impressions. Roll out GLP-1 first,
+compare about four weeks of Search Console data, then set the `trt` bar to 15.
+To undo a cut, set its bar to 0 and redeploy.
 
 ## Notes
 

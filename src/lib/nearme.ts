@@ -66,6 +66,8 @@ export type City = {
   state: string;
   slug: string;
   counts: Partial<Record<Kind, number>>;
+  /** Distinct practices listed by name, after merging duplicate records. */
+  named: Partial<Record<Kind, number>>;
   total: number;
   mii: number;
   pages: ("trt" | "glp1")[];
