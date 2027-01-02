@@ -34,10 +34,11 @@ export function citiesWithPages(kind: "trt" | "glp1", state?: string): City[] {
  * Named practices a city needs before its page is offered to search engines.
  * Every city page still opens for readers; those below the bar are
  * noindexed and left out of the sitemap. 0 offers every page of that kind.
- * GLP-1 goes first. The planned testosterone bar is 15, once the effect of the
- * GLP-1 change is clear (docs/operations.md, "City pages in search").
+ * Both are paused at 0 until search-exceptions.json holds the pages that earn
+ * traffic. Then GLP-1 goes to 25 and, later, testosterone to 15
+ * (docs/operations.md, "City pages in search").
  */
-export const SEARCH_BAR: Record<"trt" | "glp1", number> = { trt: 0, glp1: 25 };
+export const SEARCH_BAR: Record<"trt" | "glp1", number> = { trt: 0, glp1: 0 };
 
 /** Pages kept for their search traffic, written by `npm run cities:exceptions`. */
 const EXCEPTIONS = new Set<string>(searchExceptions);

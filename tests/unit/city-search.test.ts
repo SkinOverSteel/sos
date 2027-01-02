@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import sitemap from "@/app/sitemap";
 import { cityMetadata } from "@/components/nearme/CityPage";
 import exceptions from "@/data/nearme/search-exceptions.json";
@@ -11,7 +11,14 @@ vi.mock("server-only", () => ({}));
 
 const KINDS = ["trt", "glp1"] as const;
 
-describe("city pages in search", () => {
+// The rule is tested at the planned bars, whatever is switched on today.
+const live = { ...SEARCH_BAR };
+const planned = { trt: 15, glp1: 25 };
+
+describe.each([["live", live], ["planned", planned]])("sitemap and robots tag at the %s bars", (_, bars) => {
+  beforeEach(() => void Object.assign(SEARCH_BAR, bars));
+  afterEach(() => void Object.assign(SEARCH_BAR, live));
+
   it("lists a city page in the sitemap exactly when it is indexable", async () => {
     const listed = new Set(sitemap().map((e) => e.url.slice(SITE.url.length)).filter((p) => /^\/(trt|glp1)\//.test(p)));
     const wrong: string[] = [];
@@ -22,6 +29,11 @@ describe("city pages in search", () => {
     expect(wrong).toEqual([]);
     expect(listed.size).toBeGreaterThan(0);
   });
+});
+
+describe("city pages in search", () => {
+  beforeEach(() => void Object.assign(SEARCH_BAR, planned));
+  afterEach(() => void Object.assign(SEARCH_BAR, live));
 
   it("holds the bar, and lets links through on pages below it", async () => {
     const below = citiesWithPages("glp1").find((c) => !isSearchable("glp1", c))!;

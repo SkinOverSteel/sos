@@ -198,8 +198,11 @@ Performance → Pages for the last 90 days, filtered to `/glp1/` and then `/trt/
 
     npm run cities:exceptions -- glp1.csv trt.csv
 
-It keeps pages with at least 1 click or 20 impressions. Roll out GLP-1 first,
-compare about four weeks of Search Console data, then set the `trt` bar to 15.
+It keeps pages with at least 1 click or 20 impressions.
+
+**Paused:** both bars are 0, so every city page is searchable. Commit the
+exceptions first, and set the `glp1` bar to 25 in the same change. Compare about
+four weeks of Search Console data, then set the `trt` bar to 15.
 To undo a cut, set its bar to 0 and redeploy.
 
 ## Notes
